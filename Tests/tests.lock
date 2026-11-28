@@ -1,2 +1,8 @@
-# Locked test files: sha256, two spaces, path. See scripts/testlock.py.
+# Locked files: sha256, two spaces, path. See scripts/testlock.py and DECISIONS.md D-0003.
 0e6f899655e774275c5727bae9a44e0be968c6a0d67581851df4ddbe2c7abcab  Tests/GikhCoreTests/ScaffoldTests.swift
+5cdf54e5e0f97ad84ed00ced82b8b53cda118fee4537165ac906cc8eac58c7bb  scripts/check.sh
+e285e7a2257f870d93021531fa03ba8bcf7c125f07d18cb4e7f4c804c45df08e  scripts/checks/W00.ids
+59d7869c42b7d65811e405e5cffe4f9b0352f80119a245785574ee99da90213a  scripts/checks/W00.sh
+b1b99b3958ada7e7158ef7d54376dee1ddb8f96ea96422731785579470690812  scripts/checks/expected-test-count
+11cf00e50802c35eb3a83f7b5f4c28353ab59a606c98ac3e7a14542ff87dbdb7  scripts/testlock.py
+fd3174cbeda7bbb8fc5ee674d3b7d9a0c7da97335e58420efeefe62fbe981e73  scripts/validate_tasks.py
