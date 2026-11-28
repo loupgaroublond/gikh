@@ -228,7 +228,9 @@ Newest entries are at the bottom. IDs are never reused.
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00b (claude-sonnet) findings
 - **Tasks:** tasks/0007-harden-lock-after-review.md
-- **Reviewed by:** pending
+- **Reviewed by:** reviewer-w00b (claude-sonnet), at commit `37099ea`, after two refusals
+  (`evidence/W00/review-4-d0012.md`, `review-5-d0012.md`); sign-off in
+  `evidence/W00/review-6-d0012-signoff.md`
 - **Locked paths changed:** `scripts/check.sh`. No file under `Tests/` changes.
 - **Decision:** Two follow-ups the D-0011 review required before W01 locks real tests
   (`evidence/W00/review-3-d0011.md`, findings N11 and R1):

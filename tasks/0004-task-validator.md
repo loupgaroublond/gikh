@@ -1,16 +1,16 @@
 +++
 id = "0004"
 title = "Task files: template and validator"
-status = "review"
+status = "done"
 waypoint = "W00"
 kind = "chore"
 priority = 0
 owner = "orchestrator (claude-fable-5-2)"
 depends_on = ["0002"]
 created = 2026-11-28T02:20:00Z
-updated = 2026-11-28T02:35:00Z
+updated = 2026-11-28T03:20:00Z
 evidence = ["evidence/W00/check-pre-tag.log"]
-closed_reason = ""
+closed_reason = "Checks pass on the committed tree; independent reviewer agreed (evidence/W00/review-6-d0012-signoff.md)"
 +++
 
 `tasks/TEMPLATE.md` and `scripts/validate_tasks.py`. The validator confirms every file in `tasks/`
