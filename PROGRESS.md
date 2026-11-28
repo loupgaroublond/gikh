@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T21:05Z.
+Last updated: 2026-11-28T21:06Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -154,7 +154,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
 | reviewer-lockchg (opus) | 0008, 0032, 0038: independent review of the prepared lock changes (to become D-0028, D-0029) | scratch copy; reads `.worktrees/lockchg` | `evidence/W00/review-7-d0028-d0029.md` | 22:01Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 22:31Z |
-| app-d-swiftdata (sonnet) | 0054: English original of the SwiftData example (built, not launched) | `.mode-a/swiftdata/` | `evidence/W09/mode-a-swiftdata-report.md` | 21:58Z |
 | app-e-viewer (opus) | 0055: English original of the code viewer (built, not launched) | `.mode-a/viewer/` | `evidence/W09/mode-a-viewer-report.md` | 22:28Z |
 | translator-apps (opus) | 0057: words the example apps and their framework symbols need | `.worktrees/translate2` | `evidence/translations/example-app-words-report.md` (in the workspace) | 22:36Z |
 
