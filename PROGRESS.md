@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T06:35Z.
+Last updated: 2026-11-28T20:26Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -139,7 +139,30 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- reviewer-w01 (sonnet): deciding whether W01 and W02 may be tagged at `abd5e30`.
+**Nothing is running** (as of 2026-11-28T20:26Z).
+
+- The reviewer asked to decide whether W01 and W02 may be tagged (`reviewer-w01`) stopped
+  without delivering a report on 2026-11-28 at about 06:14Z. The orchestrator did not notice and
+  the build sat idle for about 13 hours. No tags were made and nothing was lost.
+- The user will run the build under a fixed-interval `/loop` from here, so an idle orchestrator
+  is woken on a clock.
+
+**Next, in order:**
+
+1. Write the unattended-run rules into `gikh-handover.md`: every wait has a watcher and a
+   deadline; reports are files at named paths; an agent that goes idle without its report has
+   failed; agents never end a turn waiting; keep more than one lane of work going; two kinds of
+   halt only (all done, or a show-stopper with no tentative answer); otherwise decide
+   tentatively, record it, move on; parallel agents in jj workspaces; `DECISIONS.md` is for Gikh
+   itself, process and tooling included, not the orchestrator's personal procedure.
+2. List in-flight work here with each agent's report path and overdue time.
+3. Re-run the W01/W02 tagging review (D-0023), then tag `w01-done`, `w02-done`, `w03-done` and
+   push.
+4. W04, with task 0041 (`$` inside identifiers) first.
+
+**GUI checks and the locked screen** (the user has not chosen otherwise): build everything that
+does not need the screen, queue the GUI checks, and run them whenever the screen is found
+unlocked. If it never is, the run ends needing about 15 minutes of unlocked screen.
 
 ## Recent decisions
 
