@@ -32,7 +32,7 @@ Run every check: `scripts/check.sh`.
 
 ## Last waypoint reached: W03 — Mode B lexer and parsing
 
-W01, W02 and W03 were tagged and pushed on 2026-11-28 at 20:44Z (D-0027;
+W01, W02 and W03 were tagged and pushed on 2026-11-28 at about 20:41Z (D-0027;
 `evidence/W03/ls-remote-after-tags.txt`). An independent reviewer reproduced the full run at
 `abd5e30` (29 of 29) and agreed on every W01 and W02 criterion, W01.1 under your module-name
 ruling (`evidence/W01/tag-review.md`). Its findings: `Spikes/` is not locked (task 0032, now due
