@@ -191,20 +191,23 @@ public struct Lexicon: Sendable {
         entries.filter { $0.english == english }
     }
 
-    /// Entries of ``entries`` whose `yiddish` equals `yiddish`, in ``entries`` order.
+    /// Entries of ``entries`` whose `yiddish` has exactly the scalars of `yiddish` (no
+    /// canonical equivalence: callers normalize first), in ``entries`` order.
     public func entries(yiddish: String) -> [LexiconEntry] {
-        entries.filter { $0.yiddish == yiddish }
+        entries.filter { HebrewText.sameScalars($0.yiddish, yiddish) }
     }
 
     /// The official spelling recorded for `variant` by an entry in ``entries``, or nil.
+    /// Variants compare by exact scalars (callers normalize first).
     public func officialSpelling(ofVariant variant: String) -> String? {
-        entries.first { $0.variants.contains(variant) }?.yiddish
+        entries.first { $0.variants.contains { HebrewText.sameScalars($0, variant) } }?.yiddish
     }
 
     /// True if `word` is the `yiddish` of some entry in ``entries`` (canonical or surviving
-    /// suggested). Variants and candidates do not count.
+    /// suggested). Variants and candidates do not count. Compares exact scalars, not
+    /// canonical equivalence: callers normalize first (``Orthography/normalize(_:)``).
     public func containsWord(_ word: String) -> Bool {
-        entries.contains { $0.yiddish == word }
+        entries.contains { HebrewText.sameScalars($0.yiddish, word) }
     }
 
     /// Dictionary 1 as data: one ``DictionaryEntry`` per entry with `keyword: true`, in

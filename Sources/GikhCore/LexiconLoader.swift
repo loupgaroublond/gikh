@@ -110,6 +110,16 @@ enum LexiconRules {
         if let english, casing(ofEnglish: english) == nil {
             throw .invalidValue(location, key: "english", problem: .invalidEnglishWord)
         }
+        // W02.13: an internal ״ belongs to acronyms written in capitals, never to a lower-case word.
+        if let english, casing(ofEnglish: english) == .word,
+            let offset = yiddish.unicodeScalars.firstIndex(where: HebrewText.isGershayim)
+        {
+            throw .invalidValue(
+                location, key: "yiddish",
+                problem: .disallowedCharacter(
+                    scalarOffset: yiddish.unicodeScalars.distance(from: yiddish.unicodeScalars.startIndex, to: offset),
+                    scalar: Orthography.gershayim))
+        }
         let sense = try entry.string("sense")
         if let sense, HebrewText.isBlank(sense) { throw .invalidValue(location, key: "sense", problem: .empty) }
         let note = try entry.string("note") ?? ""

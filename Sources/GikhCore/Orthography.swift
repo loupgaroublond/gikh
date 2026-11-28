@@ -102,14 +102,23 @@ public enum Orthography {
         }
     }
 
-    /// Checks the format-character rule for one name (W02.2) and nothing else.
+    /// True for every scalar forbidden inside a name (W02.2, W02.11): the scalars of
+    /// ``isForbiddenFormatCharacter(_:)`` and every Unicode default-ignorable code point or bidi
+    /// control (U+061C, U+00AD, U+FEFF, U+180E, variation selectors, tags, Hangul fillers, …).
+    /// Swift would read a name containing one as a different name than the reader sees.
+    public static func isForbiddenInName(_ scalar: Unicode.Scalar) -> Bool {
+        isForbiddenFormatCharacter(scalar) || scalar.properties.isDefaultIgnorableCodePoint
+            || scalar.properties.isBidiControl
+    }
+
+    /// Checks the format-character rule for one name (W02.2, W02.11) and nothing else.
     ///
     /// Throws ``GikhError/formatCharacterInName(name:scalarOffset:scalar:)`` for the first
-    /// forbidden scalar, where `scalarOffset` is its 0-based index in `name.unicodeScalars`.
+    /// scalar for which ``isForbiddenInName(_:)`` is true, where `scalarOffset` is its 0-based index in `name.unicodeScalars`.
     /// Returns normally for any name without one (including the empty string). Does not
     /// normalize first: offsets refer to `name` as given.
     public static func validateName(_ name: String) throws(GikhError) {
-        for (offset, scalar) in name.unicodeScalars.enumerated() where isForbiddenFormatCharacter(scalar) {
+        for (offset, scalar) in name.unicodeScalars.enumerated() where isForbiddenInName(scalar) {
             throw .formatCharacterInName(name: name, scalarOffset: offset, scalar: scalar)
         }
     }

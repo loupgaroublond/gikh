@@ -54,6 +54,26 @@ enum SignatureGrammar {
 enum ProjectDictionaryLoader {
     static let keys: Set<String> = ["namespace", "english", "yiddish", "note"]
 
+    /// A letter of the Latin script, ASCII or not (W02.12): a name's Yiddish must not contain
+    /// one. "Latin" means a letter (general category L*) in a Latin block of Unicode; the
+    /// standard library has no script property.
+    static func isLatinLetter(_ s: Unicode.Scalar) -> Bool {
+        if HebrewText.isASCIILetter(s) { return true }
+        switch s.properties.generalCategory {
+        case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter: break
+        default: return false
+        }
+        switch s.value {
+        case 0x00AA, 0x00BA, 0x00C0...0x024F, 0x0250...0x02AF, 0x1D00...0x1DBF, 0x1E00...0x1EFF,
+            0x2071, 0x207F, 0x2090...0x209C, 0x212A, 0x212B, 0x2132, 0x214E, 0x2160...0x2188,
+            0x2C60...0x2C7F, 0xA722...0xA7FF, 0xAB30...0xAB6F, 0xFB00...0xFB06, 0xFF21...0xFF3A,
+            0xFF41...0xFF5A, 0x10780...0x107BF, 0x1DF00...0x1DFFF:
+            return true
+        default:
+            return false
+        }
+    }
+
     /// The validated entries of a project dictionary, in file order (docs/lexicon-format.md 8).
     static func entries(_ source: SourceText) throws(GikhError) -> [DictionaryEntry] {
         let yaml = try YAMLFile(source)
@@ -75,8 +95,9 @@ enum ProjectDictionaryLoader {
                 (english.argumentLabels ?? []).allSatisfy({ $0 == "_" || SignatureGrammar.isASCIIIdentifier($0) })
             else { throw .invalidSignature(text: englishText, location: location) }
             let yiddishText = try item.string("yiddish") ?? ""
+            // A forbidden invisible scalar (W02.11) or a Latin letter (W02.12): the first one.
             for (offset, scalar) in yiddishText.unicodeScalars.enumerated()
-            where Orthography.isForbiddenFormatCharacter(scalar) {
+            where Orthography.isForbiddenInName(scalar) || isLatinLetter(scalar) {
                 throw .invalidValue(
                     location, key: "yiddish", problem: .disallowedCharacter(scalarOffset: offset, scalar: scalar))
             }

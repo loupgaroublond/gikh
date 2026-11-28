@@ -32,16 +32,17 @@ public enum LexiconCheck {
     /// of first use (entry order, then position in the signature). An empty result means the
     /// check passes. Callers pass the entries of dictionaries 1, 2, 3 and 5 in that order.
     public static func missingWords(in entries: [DictionaryEntry], lexicon: Lexicon) -> [MissingWord] {
-        let known = Set(lexicon.entries.map(\.yiddish))
+        // Keys are scalar arrays, so the check agrees with `containsWord` (exact scalars).
+        let known = Set(lexicon.entries.map { Array($0.yiddish.unicodeScalars) })
         var missing: [MissingWord] = []
-        var indexOfWord: [String: Int] = [:]
+        var indexOfWord: [[Unicode.Scalar]: Int] = [:]
         for entry in entries {
             var listed: Set<Int> = []
-            for word in yiddishWords(of: entry.yiddish) where !known.contains(word) {
-                if let index = indexOfWord[word] {
+            for word in yiddishWords(of: entry.yiddish) where !known.contains(Array(word.unicodeScalars)) {
+                if let index = indexOfWord[Array(word.unicodeScalars)] {
                     if listed.insert(index).inserted { missing[index].usedBy.append(entry) }
                 } else {
-                    indexOfWord[word] = missing.count
+                    indexOfWord[Array(word.unicodeScalars)] = missing.count
                     listed.insert(missing.count)
                     missing.append(MissingWord(word: word, usedBy: [entry]))
                 }

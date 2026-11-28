@@ -116,6 +116,11 @@ compares `Array(s.unicodeScalars)`, never `String ==`. Ligature vs two letters, 
 non-final, and pointed vs unpointed are *not* canonically equivalent, so `String ==` does tell
 those apart.
 
+**Lexicon lookups compare exact scalars (W02.14).** `Lexicon.containsWord(_:)`,
+`entries(yiddish:)` and `officialSpelling(ofVariant:)` match only a text with exactly the scalars
+of the stored word (or variant): a presentation form or another mark order does not match.
+Callers normalize first (`Orthography.normalize`). The lexicon check (§9) compares the same way.
+
 ### 2.3 Forbidden format characters (`Orthography.validateName`)
 
 A name must not contain any of:
@@ -128,6 +133,14 @@ A name must not contain any of:
 
 The design doc lists U+200B–U+200D; this format adds LRM and RLM (U+200E, U+200F), the marks
 Gikh's own bidi rule uses, so that they can never end up inside a name either.
+
+**Also forbidden (W02.11):** every scalar Unicode marks as a default-ignorable code point or a
+bidi control, for example U+061C ALM, U+00AD soft hyphen, U+FEFF, U+180E, U+034F, the Hangul
+fillers U+115F, U+1160, U+3164, U+FFA0, the variation selectors U+FE00–U+FE0F and
+U+E0100–U+E01EF, and U+E0000–U+E0FFF. Swift reads a name containing one as a different name than
+the reader sees. `Orthography.isForbiddenInName` is this whole set;
+`Orthography.isForbiddenFormatCharacter` stays exactly the three ranges of the table. Same error
+and position rule as below.
 
 The error is `GikhError.formatCharacterInName(name:scalarOffset:scalar:)` for the **first**
 forbidden scalar. **Positions are 0-based offsets in Unicode scalars** of the name as given
@@ -509,6 +522,7 @@ Applied to `yiddish` and to every item of `alternatives` (Y1–Y4), and to every
 |---|---|---|
 | `yiddish` | Y1–Y4 | as §6.2 |
 | `english` | lower-case ASCII letters, or two or more upper-case ASCII letters | `.invalidEnglishWord` |
+| `yiddish` (again, after `english`) | if `english` is word-class (lower case), `yiddish` contains no ״: the internal ״ is for acronyms in capitals (`URL` ↔ ור״ל, `url` ↔ ורל). Not checked for an entry without `english` (W02.13) | `invalidValue(<entry line>, key: "yiddish", problem: .disallowedCharacter(<offset of the first ״>, ״))` |
 | `sense`, `note`, `register`, `etymology` | not empty and not only whitespace | `.empty` |
 | `keyword` | if `true`, `english` is present and word-class | `.keywordNeedsLowerCaseEnglish` |
 | `variants` | each item Y1, Y2, Y3v | as §6.2 |
@@ -615,7 +629,7 @@ names:
 |---|---|---|---|
 | `namespace` | yes | valid namespace text (§7), not `#keyword` | `invalidNamespace(text:location:)` |
 | `english` | yes | parses as a signature; base (non-empty) and labels other than `_` are ASCII identifiers `[A-Za-z_][A-Za-z0-9_]*` | `invalidSignature(text:location:)` |
-| `yiddish` | yes | no forbidden format character (§2.3), at its scalar offset in the value | `invalidValue(<entry line>, key: "yiddish", problem: .disallowedCharacter(...))` |
+| `yiddish` | yes | no scalar forbidden in a name (§2.3, the whole set including W02.11) and no Latin letter (ASCII or any other letter of a Latin block, such as é or ł; W02.12), the first such scalar reported at its scalar offset in the whole value, labels included; digits stay allowed | `invalidValue(<entry line>, key: "yiddish", problem: .disallowedCharacter(...))` |
 | | | in stored form | `invalidValue(..., problem: .notStoredForm(...))` |
 | | | parses as a signature | `invalidSignature(text:location:)` |
 | `note` | no | not empty | `invalidValue(..., problem: .empty)` |

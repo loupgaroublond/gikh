@@ -141,7 +141,10 @@ comments and regex literals are part of those tokens' text, not `marker` tokens.
   U+2016–U+2017, U+2020–U+2027, U+2030–U+203E, U+2041–U+2053, U+2055–U+205E, U+2190–U+23FF,
   U+2500–U+2775, U+2794–U+2BFF, U+2E00–U+2E7F, U+3001–U+3003, U+3008–U+3020, U+3030 (Swift's
   operator-head, with `/` and `\` swapped). After the first scalar an operator may also contain
-  U+0300–U+036F, U+1DC0–U+1DFF, U+20D0–U+20FF, U+FE00–U+FE0F, U+FE20–U+FE2F, U+E0100–U+E01EF.
+  U+0300–U+036F, U+1DC0–U+1DFF, U+20D0–U+20FF, U+FE20–U+FE2F. Swift's operator-character set
+  also has the variation selectors U+FE00–U+FE0F and U+E0100–U+E01EF; Gikh leaves them out:
+  they are default-ignorable, so in code they are `forbiddenCharacter` (§4.1), never part of an
+  operator (D-0025 point 2).
 - **Whitespace:** U+0020, U+0009, U+000B, U+000C. **Line ends:** §2.
 
 The lexer does **not** check orthography: geresh, a presentation form, a pointed letter outside
@@ -177,10 +180,17 @@ of an interpolation), **string body**, and inside a comment or regex literal (co
   `#` + word, the `#`s and quote of a string opening, the `#`s and `/` of a regex opening, a
   `//` or `/*` comment opener, a dot operator), it looks past markers to the next scalar; if that
   scalar would continue the token, the first skipped marker is the error, at that marker's
-  position. In other words: a marker is an error exactly when deleting it would join the scalars
-  on its two sides into one token. `דאט⟨RLM⟩ן` (a name), `לא⟨RLM⟩ז` (a keyword), `1⟨RLM⟩2`,
-  `=⟨PDI⟩=`, `#⟨LRI⟩אויב`, `#⟨FSI⟩"…"#`, `/⟨RLM⟩/` and `ב⟨LRI⟩Foo⟨PDI⟩` are all errors. W03.2's
-  "a marker inside a name" is the word case.
+  position. In other words: a marker **in code state** is an error exactly when deleting it would
+  join the scalars on its two sides into one token. `דאט⟨RLM⟩ן` (a name), `לא⟨RLM⟩ז` (a keyword),
+  `1⟨RLM⟩2`, `=⟨PDI⟩=`, `#⟨LRI⟩אויב`, `#⟨FSI⟩"…"#`, `/⟨RLM⟩/` and `ב⟨LRI⟩Foo⟨PDI⟩` are all
+  errors. So are a marker between the `#`s of a delimiter (`#⟨RLM⟩#"…"##`), between the dots of
+  `..` or `...` (`.⟨RLM⟩.`), and between the parts of a decimal number (`1⟨RLM⟩.5`, `1.⟨RLM⟩5`)
+  (D-0025 point 4). W03.2's "a marker inside a name" is the word case.
+- **The rule stops at a string's opening quote.** Once the quote of a string opening is read,
+  the lexer is in string body state, where markers are text (next point): a marker right after
+  the opening quote (`"⟨RLM⟩…"`) is string text, not an error, even though deleting it could
+  make `"` and a following `""` read as `"""` (D-0025 point 3). Only the markers before the quote
+  (between `#`s, or between the last `#` and the quote) are part of the opening.
 - **Markers inside string text, comments and regex literals are text**: copied to the output,
   never errors (the design doc's rule 6 keeps `fmt` from placing them there; one that is there
   was typed by a person). Consequence: a marker inside a string's *closing* delimiter
@@ -191,8 +201,8 @@ of an interpolation), **string body**, and inside a comment or regex literal (co
   LRE…RLO, the U+2060 block, ALM U+061C, soft hyphen U+00AD, U+FEFF anywhere including offset 0,
   variation selectors, Mongolian free variation selectors, …). This is checked before word
   scanning, so such a scalar inside a name is `forbiddenCharacter`, not part of the name. This
-  folds in task 0026's proposed default for code (W02's `Orthography.validateName` is locked and
-  unchanged; see §11).
+  folds in task 0026's proposed default for code (W02's `Orthography.validateName` now applies
+  the same set to names, D-0026; see §11).
 - Any other scalar in code that starts no token (`'`, U+00A0 no-break space, a control character
   other than whitespace and line ends, …) is `ModeBError.unexpectedCharacter`.
 
@@ -232,7 +242,10 @@ comment; `\//` would become `///`.)
 
 A string literal starts at `#`ⁿ followed by `"` (n ≥ 0). If the quote is followed by two more
 quotes it is multi-line (`"""`), otherwise single-line. The opening delimiter (`#`ⁿ + quote(s)) is a
-`stringOpen` token. The closing delimiter is the same quote(s) followed by exactly n `#`.
+`stringOpen` token. The closing delimiter is the same quote(s) followed by exactly n `#`, and
+no further `#`: a quote followed by more than n `#` does not close the string (it is text), so
+`#"a"##` with nothing after it is `unterminatedString` (D-0025 point 1; Swift's own lexer closes
+at `"#` and then reports the extra `#`; either way it is an error).
 
 In the **string body**, at each position:
 
@@ -348,7 +361,10 @@ Engineering choice S0; listed for the user as a low-priority question (§13).
 
 `SlashFlip.toModeC` and `SlashFlip.toModeB` apply the slash mapping alone, using the same state
 machine as the lexer, without touching keywords or markers (markers are copied like any other
-scalar and never checked). They exist so the round trip can be tested (W03.4) and so W05's C→B
+scalar and never checked). Neither direction reports character or marker errors
+(`forbiddenCharacter`, `unexpectedCharacter`, `markerInsideToken`): those belong to the lexer
+(D-0025 point 6). Both directions track backticks: a backticked name is copied as it is, its
+contents are not re-read as code, so one containing no slash is unchanged (D-0025 point 5). They exist so the round trip can be tested (W03.4) and so W05's C→B
 can reuse the reverse.
 
 - `toModeC(b)`: code `/` (not a comment delimiter) → `\`; code `\` → `/`; string body
@@ -651,9 +667,9 @@ were added.
 ## 11. Tasks folded in
 
 - **0026** (other invisible characters): the lexer rejects every Default_Ignorable_Code_Point and
-  Bidi_Control scalar in code except the five markers (§4.1) — the task's proposed default. The
-  W02 function `Orthography.validateName` is unchanged (locked tests); the user's answer to 0026
-  still decides whether W02.2 changes.
+  Bidi_Control scalar in code except the five markers (§4.1) — the task's proposed default.
+  Since D-0026, `Orthography.validateName` rejects the same set in names (W02.11, through a
+  second predicate, so the locked W02.2 tests are unchanged).
 - **0028** (״ inside a lower-case word): not needed for W03; the keyword table builds such words
   without trouble. Stays a W02 loader question.
 - **0029** (canonical equivalence): every keyword-table lookup and every keyword match in the
