@@ -8,7 +8,7 @@ priority = 0
 owner = "checks-w01 (sonnet)"
 depends_on = []
 created = 2026-11-28T03:30:00Z
-updated = 2026-11-28T08:20:00Z
+updated = 2026-11-28T06:12:59Z
 evidence = ["evidence/W02/check-full-pass.log", "evidence/W01/checks-report.md", "evidence/W01/xcode-hello.png"]
 closed_reason = "All W01 checks pass; the screenshot path of launch-app.sh ran for real"
 +++

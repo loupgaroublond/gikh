@@ -7,8 +7,8 @@ kind = "feature"
 priority = 0
 owner = "impl-w03 (opus)"
 depends_on = ["0034"]
-created = 2026-11-28T07:10:00Z
-updated = 2026-11-28T09:20:00Z
+created = 2026-11-28T05:45:04Z
+updated = 2026-11-28T06:35:07Z
 evidence = ["evidence/W03/check.log", "evidence/W03/review.md", "evidence/W03/implementation-report.md", "evidence/W03/swift-test.log"]
 closed_reason = "W03.0-W03.7 pass in check.sh; reviewer found the implementation honest; timings in D-0025"
 +++

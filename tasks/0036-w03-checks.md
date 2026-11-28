@@ -7,8 +7,8 @@ kind = "test"
 priority = 0
 owner = "orchestrator (claude-fable-5-2)"
 depends_on = ["0034"]
-created = 2026-11-28T07:10:00Z
-updated = 2026-11-28T09:20:00Z
+created = 2026-11-28T05:45:04Z
+updated = 2026-11-28T06:35:07Z
 evidence = ["evidence/W03/check.log", "evidence/W03/review.md"]
 closed_reason = "Checks run the suites they claim; W03.7 shown to be a real staleness check"
 +++

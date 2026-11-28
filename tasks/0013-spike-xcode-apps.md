@@ -8,7 +8,7 @@ priority = 0
 owner = "spike-w01 (opus)"
 depends_on = ["0011"]
 created = 2026-11-28T03:30:00Z
-updated = 2026-11-28T08:20:00Z
+updated = 2026-11-28T06:12:59Z
 evidence = ["evidence/W02/check-full-pass.log", "evidence/W01/xcode-hello.png", "evidence/W01/xcode-yiddish.png", "evidence/W01/W01.6-run-unlocked.log", "evidence/W01/W01.8-run-unlocked.log"]
 closed_reason = "W01.6, W01.7 and W01.8 pass with real window screenshots"
 +++

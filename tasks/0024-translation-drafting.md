@@ -8,7 +8,7 @@ priority = 3
 owner = "translator (opus)"
 depends_on = ["0021"]
 created = 2026-11-28T04:20:00Z
-updated = 2026-11-28T06:40:00Z
+updated = 2026-11-28T05:16:20Z
 evidence = ["evidence/translations/keywords-report.md"]
 closed_reason = "Keyword round drafted: 66 suggestions, 129 candidates; lexicon check clean. Later rounds (example-app words) get their own tasks."
 +++

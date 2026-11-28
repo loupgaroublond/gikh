@@ -7,8 +7,8 @@ kind = "translation"
 priority = 1
 owner = ""
 depends_on = []
-created = 2026-11-28T08:40:00Z
-updated = 2026-11-28T08:40:00Z
+created = 2026-11-28T06:18:54Z
+updated = 2026-11-28T06:18:54Z
 evidence = []
 closed_reason = ""
 +++
