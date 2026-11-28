@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T21:10Z.
+Last updated: 2026-11-28T21:13Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -16,7 +16,7 @@ Run every check: `scripts/check.sh`.
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | **done** — tag `w01-done` (`abd5e30`), pushed |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
-| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | design in progress ◀ WE ARE HERE |
+| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | design accepted (D-0030); tests and checks being written ◀ WE ARE HERE |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | not started |
@@ -151,7 +151,8 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
+| tests-w04 (opus) | 0045: W04 tests and fixtures from the test plan | `.worktrees/w04-tests` | job tmp `w04-tests-report.md` | 22:45Z |
+| checks-w04 (sonnet) | 0047: check scripts W04.1–W04.6 and W04.4b | `.worktrees/w04-checks` | job tmp `w04-checks-report.md` | 22:15Z |
 | prep-lockchg (opus) | 0008, 0032: rework of the verifier change after review 7 refused it (a hole in the build-output exclusion) | `.worktrees/lockchg` | job tmp `lockchg-report-2.md` | 21:57Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 22:31Z |
 | app-e-viewer (opus) | 0055: English original of the code viewer (built, not launched) | `.mode-a/viewer/` | `evidence/W09/mode-a-viewer-report.md` | 22:28Z |
@@ -166,8 +167,8 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 2. Task 0041 is done: `$` inside identifiers (12 locked tests, check W04.0, 205 tests pass).
    Tasks 0026–0030 and 0040 are done too (33 more locked tests, checks W02.10–W02.14; 238
    tests pass).
-3. W04: record the design decisions, then test writer → lock → implementer → checks → review
-   (tasks 0044–0048).
+3. W04: the design is accepted (D-0030; `docs/b-to-c.md`, `docs/w04-test-plan.md`). Now: tests
+   and checks → lock → implementer → review (tasks 0045–0048).
 4. Done: 18 words for the compound keywords (the keyword table now has 114 of 114 rows) and
    221 common API words, all as suggestions (`QUESTIONS.md` C3, C4).
 
@@ -207,6 +208,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0030](DECISIONS.md) W04 design: B→C line for line, source map, fallbacks, build paths (part **tentative**)
 - [D-0029](DECISIONS.md) lock change: `nonsending` is the 115th keyword spelling (reviewed)
 - [D-0027](DECISIONS.md) W01, W02, W03 tagged; where `w03-done` points; tag checks
 - [D-0026](DECISIONS.md) **tentative** answers to four W02 review findings; real-lexicon check
@@ -234,6 +236,12 @@ with examples, options, the default in use and the cost of changing it later. In
 | B4 | Compound keywords built from words, or their own words? | built from words |
 | B5 | A name sharing a reserved keyword's Yiddish word | allowed; needs backticks |
 | B6 | Suggested words in the compiled keyword table | canonical first, then suggested |
+| B7 | Code that refers to a fallback member (`x.גוף`) | not renamed yet; only the declaration is |
+| B8 | What the column in `file.gikh:N:M` counts | Unicode scalars, markers included |
+| B9 | A project file `gikh-fallbacks.yaml` | allowed |
+| B10 | Markers typed inside string text | kept in Mode C |
+| B11 | `gikh compile` and modules before W07 | flags after `--` |
+| B12 | `@main` and other attributes | wait for dictionary 5 (W07) |
 | C1 | Review the 66 keyword suggestions | in use as placeholders |
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
 | C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |

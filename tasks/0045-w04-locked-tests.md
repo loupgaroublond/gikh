@@ -1,14 +1,14 @@
 +++
 id = "0045"
 title = "W04 locked tests and fixtures, written from the test plan"
-status = "open"
+status = "in_progress"
 waypoint = "W04"
 kind = "test"
 priority = 0
-owner = ""
+owner = "tests-w04 (opus)"
 depends_on = ["0044"]
 created = 2026-11-28T20:34:03Z
-updated = 2026-11-28T20:34:03Z
+updated = 2026-11-28T21:13:04Z
 evidence = []
 closed_reason = ""
 +++
