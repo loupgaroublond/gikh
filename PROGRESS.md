@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:42Z.
+Last updated: 2026-11-28T20:47Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -129,10 +129,8 @@ Design accepted (D-0021): `docs/mode-b-lexer.md`, `docs/w03-test-plan.md`, API s
 test functions and 66 fixtures were locked first (`evidence/W03/tests-report.md`); the
 implementation then passed all of them without any lock change. `scripts/check.sh` passes in
 full on the committed tree: 37 lines, 0 failures, GUI checks included
-(`evidence/W03/check.log`). The compiled keyword table has 100 of 114 keywords (32 canonical,
-68 suggested); the other 14 need words not drafted yet (task 0039), so until then `#if`
-blocks (`#elseif`, `#endif`), property observers (`willSet`, `didSet`), `#selector`, `#keyPath`,
-`#available` and precedence groups cannot be written fully in Yiddish.
+(`evidence/W03/check.log`). The compiled keyword table now has all 114 keywords (32 canonical,
+82 suggested); the last 14 were drafted on 2026-11-28 (task 0039, `QUESTIONS.md` C3).
 
 An independent reviewer agreed on W03.1–W03.6 after about 80 probes of its own
 (`evidence/W03/review.md`). It found one real defect by probing, a `$` inside an identifier
@@ -154,8 +152,8 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
-| tests-hardening (sonnet) | 0026–0030: tests for the W02 review follow-ups (D-0026) | `.worktrees/hardening` | job tmp `hardening-tests-report.md` | 21:30Z |
-| translator-0039 (opus) | 0039: words for the 14 missing keywords; then common API vocabulary | `.worktrees/translate` | `evidence/translations/compound-keywords-report.md` (in the workspace) | 22:14Z |
+| impl-hardening (opus) | 0026–0029, 0040: implementation against 33 locked tests (D-0026) | `.worktrees/hardening` | `evidence/W02/followups-implementation-report.md` (in the workspace) | 21:37Z |
+| (shell) | every non-GUI check at the head | `.worktrees/checks` | job tmp `nongui-check.log` | 21:10Z |
 
 **Next, in order:**
 
@@ -165,7 +163,8 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
    Next there: lock the follow-up tests, then an implementer (tasks 0026–0030).
 3. W04: record the design decisions, then test writer → lock → implementer → checks → review
    (tasks 0044–0048).
-4. Bring the translator's words in; regenerate the keyword table.
+4. Done: 18 words for the compound keywords (the keyword table now has 114 of 114 rows) and
+   221 common API words, all as suggestions (`QUESTIONS.md` C3, C4).
 
 Earlier: on 2026-11-28 at about 06:14Z a reviewer went idle without a report, the orchestrator
 did not notice, and the build sat idle for about 13 hours. Nothing was lost. The handover's
@@ -230,6 +229,8 @@ with examples, options, the default in use and the cost of changing it later. In
 | B6 | Suggested words in the compiled keyword table | canonical first, then suggested |
 | C1 | Review the 66 keyword suggestions | in use as placeholders |
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
+| C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |
+| C4 | Review 221 common API words | in use as placeholders |
 
 Answered: module names (D-0022); jj workspaces for parallel agents (D-0024).
 

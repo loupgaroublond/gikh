@@ -265,3 +265,29 @@ a "Reviewed by" line is true (it is in history for you to audit); history rewrit
 waypoint tag is pushed cannot be seen from inside the repository; a check could start a
 background process timed to change and restore files; local tags can be deleted or faked (the
 pushed tags are the anchor).
+
+### C3. Words for the 14 compound keywords
+
+Drafted on 2026-11-28 (`evidence/translations/compound-keywords-report.md`): 18 words, so that
+all 114 keyword spellings now have a Yiddish form. Examples: `#available` → `#פֿאַראַן`,
+`#elseif` → `#אַנדערשאויב`, `#keyPath` → `#שליסל־וועג`, `willSet` → `פֿאַרן־שטעלן`, `didSet` →
+`נאָכן־שטעלן`, `higherThan` → `העכער־ווי`.
+
+**Look at this one first:** `will` → פֿאַרן is the canonical `for` (פֿאַר) plus ־ן. The pair
+פֿאַרן / נאָכן ("before setting" / "after setting") is the natural Yiddish, but it sits close to
+a keyword. The alternatives are וועט for `will`, or the pair באַלד / שוין.
+
+**Default in use:** the drafted suggestions. **Cost of changing later:** low until the example
+apps are converted (W09); after that, each changed word means regenerating the examples.
+
+### C4. 221 common API words
+
+Drafted on 2026-11-28 as suggestions with candidates (same report, job 2): the words that
+standard-library, Foundation and SwiftUI names are built from (`string` שטריקל, `array` רײע,
+`view` בליק, `button` קנעפּל, …). The report's "Look at these first" list names the ones most
+worth your eye: two English words that now have two senses (`set`, `open`), words close to
+keyword words (`on` אויף next to `if` אויב), `data` דאַטן being the plural of `date` דאַטע, a
+dozen coinages, and words left undrafted because their form is your call (`of`, `id`, numeric
+type names, `leading`/`trailing`, `top`/`bottom`).
+
+**Default in use:** the drafted suggestions. **Cost of changing later:** the same as C3.

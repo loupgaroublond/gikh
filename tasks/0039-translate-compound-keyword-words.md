@@ -1,16 +1,16 @@
 +++
 id = "0039"
 title = "Draft suggestions for the 18 words the remaining 14 keywords are built from"
-status = "in_progress"
+status = "done"
 waypoint = "W04"
 kind = "translation"
 priority = 1
 owner = "translator-0039 (opus)"
 depends_on = []
 created = 2026-11-28T06:18:54Z
-updated = 2026-11-28T20:34:03Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T20:47:30Z
+evidence = ["evidence/translations/compound-keywords-report.md"]
+closed_reason = "18 suggestions with candidates; the compiled table has 114 of 114 rows; W02.9 and W03.7 re-run by the orchestrator. All are suggestions awaiting the user (QUESTIONS.md C3)"
 +++
 
 The compiled keyword table has rows for 100 of the 114 keyword spellings. The other 14 are
