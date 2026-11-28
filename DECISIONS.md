@@ -891,3 +891,48 @@ Newest entries are at the bottom. IDs are never reused.
   implementer has no write access to them by rule, and the recorded hashes show what changed
   and who changed it.
 
+## D-0033 — W07 design: the ביבליאטעק generator, its modules, dictionaries 2 and 5
+
+- **Date:** 2026-11-28
+- **Decided by:** design-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2).
+  **Tentative** throughout: several points are the user's to judge (`QUESTIONS.md` D1–D8).
+- **Tasks:** tasks/0049-w07-design.md
+- **Decision:** the design in `docs/bibliotek-generator.md` and the test plan in
+  `docs/w07-test-plan.md`. All 30 choices, each with alternatives and reason, are numbered in
+  `evidence/W07/design-report.md` section 3, backed by 22 experiments against the installed SDK
+  (section 2), and accepted as written. The ones that shape the rest of the build:
+  1. **A selection list, not everything.** The generator wraps the symbols the five example
+     apps use (`bibliotek/selection.yaml`), not every declaration of every framework (about
+     60,000 declarations and 6,200 words). Growing the list later needs no redesign (item 1).
+  2. **Objective-C APIs** (most of AppKit, and Foundation's classes) are in no
+     `.swiftinterface`; they are read through `swift-synthesize-interface`, which gives plain
+     Swift that the same reader parses (item 5). ArgumentParser's interface is committed
+     (item 6).
+  3. **What the generator emits:** `typealias` declarations and forwarding members in
+     extensions, one member per extension block, every call fully qualified, in a fixed order
+     so regeneration is byte-identical (items 7, 10, 11).
+  4. **Modules:** one Yiddish-named wrapper module per configured framework group
+     (`bibliotek/config.yaml`), plus the umbrella ביבליאָטעק; B→C adds an import of the
+     standard-library wrapper to every Mode C file, as Swift implicitly imports `Swift`
+     (items 4, 9, 30).
+  5. **Dictionary 2** reaches B→C as the generator's manifest, compiled into the `gikh` binary;
+     a check derives the same mapping from the generated sources and requires equality
+     (item 21).
+  6. **A missing word** leaves its symbol unwrapped and counted as a fallback; a missing
+     module-name word, or two symbols colliding on one Yiddish signature, fails generation
+     (items 18, 19).
+  7. **Macros.** In this SDK `@State` and `@Query` are macros, so a `typealias` would silently
+     select different code; they, `@Model`, `@Observable`, `#Predicate` and the rest go through
+     dictionary 5 (written in English in Mode C). Yiddish macro declarations are possible for
+     some macros but silently break `@Model`'s attributes, so none are generated now
+     (items 24, 25).
+  8. **What renames cannot do** (each a fallback class with a reproducer and the compiler's
+     answer, report section 5): protocol requirements (`body`, `id`, `run()`, `CodingKeys`),
+     overrides, enum cases in exhaustive `switch` and in patterns with payloads, variadic
+     functions such as `print`, macros and their arguments, `#selector`. Each becomes a
+     `fallback` task when W07 is implemented; W11 works through them.
+- **Alternatives:** listed per item in the report.
+- **Why:** every form the generator emits, and every form it refuses, was compiled and run
+  first. The fixture of the test plan was built end to end, and the client's binary has no
+  reference to the wrapper module: the renames cost nothing at run time.
+

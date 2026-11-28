@@ -360,3 +360,58 @@ points most worth your eye:
 
 **Default in use:** the drafted suggestions. **Cost of changing later:** low until the example
 apps are converted (W09); after that, each changed word means regenerating the examples.
+
+## D. The framework wrapper library (ביבליאטעק), from the W07 design
+
+Each is explained, with its experiment, in `evidence/W07/design-report.md` (sections 3 to 6).
+
+### D1. Wrap everything, or only what the examples use?
+
+Apple's interfaces hold about 60,000 declarations made of about 6,200 English words.
+**Default in use:** a selection list: the symbols the five example apps use. **Cost of changing
+later:** low; the generator is the same and only the list grows, but every new word needs a
+translation and every collision is your call.
+
+### D2. Things a rename cannot translate
+
+Found by experiment: a type must declare `body`, `id` and `run()` under those English names to
+conform; `override` needs the English name; enum cases cannot be renamed inside an exhaustive
+`switch` or a pattern with a payload; `print` and other variadic functions cannot be forwarded;
+macros (`@Model`, `@State`, `@Query`, `#Predicate`) and `#selector` need English. In all these
+places **Mode B stays Yiddish** and B→C writes the English name; each class is a `fallback` task
+for W11. **Default in use:** exactly that. Nothing to decide now, but this is the real size of
+"English that remains in Mode C".
+
+### D3. Words for the module names
+
+The wrapper modules are named after the frameworks (`״גיך־ו״י` for SwiftUI, a name for
+CoreGraphics, and so on), so their words (`core`, `graphics`, `observation`, `kit`, `uniform`,
+`identifiers`, `parser`, …) must be in the lexicon. **Default in use:** the drafted suggestions.
+Also yours: one Yiddish module per Apple framework, or fewer and larger ones? **Default in
+use:** one per framework the examples use.
+
+### D4. An implicit import in every Mode C file
+
+**Default in use:** B→C adds an import of the standard-library wrapper to every Mode C file, so
+`״שטריקל` works without an `import` line, as `String` does in Swift.
+
+### D5. English parameter names inside ביבליאטעק
+
+Internal parameter names and generic parameter names in the generated wrappers stay English.
+They never appear in `.gikh` files, but Xcode shows them in completion placeholders.
+**Default in use:** English.
+
+### D6. Yiddish macro declarations
+
+They work for `@Observable` and `#Predicate`, but silently lose `@Model`'s property attributes.
+**Default in use:** none; macros are written in English in Mode C through dictionary 5, and W11
+evaluates them one by one.
+
+### D7. Deprecated APIs
+
+**Default in use:** not wrapped. With warnings as errors the examples cannot use them anyway.
+
+### D8. Two symbols that collide on one Yiddish signature
+
+**Default in use:** generation fails and nothing is written; each such case comes to you.
+

@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T22:27Z.
+Last updated: 2026-11-28T22:28Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -19,7 +19,7 @@ Run every check: `scripts/check.sh`.
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | design accepted (D-0030); 37 tests locked; being implemented ◀ WE ARE HERE |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
-| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | not started |
+| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
 | **W08** Tooling | The rest of the command-line tools | not started |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -168,7 +168,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 |---|---|---|---|---|
 | impl-w04 (opus) | 0046: W04 implementation against 37 locked tests | `.worktrees/w04-impl` | `evidence/W04/implementation-report.md` (in the workspace) | 00:25Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:40Z |
-| design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 23:05Z |
 
 **The Mac slept from 21:37Z to 22:11Z** (lid closed, on battery; `pmset -g log`). Every agent, the
 watchers and the loop's clock froze and resumed on wake; nothing was lost. Deadlines above are
@@ -229,6 +228,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0033](DECISIONS.md) W07 design: a selection list; what renames can and cannot do; macros through dictionary 5 (**tentative**)
 - [D-0032](DECISIONS.md) W04's check scripts are locked after their first real run, before the merge
 - [D-0031](DECISIONS.md) the `.gikh` build warning: removed for Xcode targets, stays for SwiftPM packages (**tentative**)
 - [D-0030](DECISIONS.md) W04 design: B→C line for line, source map, fallbacks, build paths (part **tentative**)
@@ -267,6 +267,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | B11 | `gikh compile` and modules before W07 | flags after `--` |
 | B12 | `@main` and other attributes | wait for dictionary 5 (W07) |
 | B13 | A placeholder Swift file in SwiftPM packages to silence one build warning | no placeholder; the warning stays there |
+| D1–D8 | The wrapper library: wrap everything or a selection; what renames cannot translate; module names; macros | see `QUESTIONS.md` section D |
 | C1 | Review the 66 keyword suggestions | in use as placeholders |
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
 | C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |

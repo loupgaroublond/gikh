@@ -1,0 +1,44 @@
+// W07 skeleton: dictionary 5, macros and Objective-C selectors (W07.6).
+// Specification: docs/bibliotek-generator.md (cited as BG §12).
+
+/// Dictionary 5, `bibliotek/macros-and-selectors.yaml`, bundled with Gikh.
+///
+/// Every entry is a fallback: B→C writes the English name in Mode C (BG §12.3), and each entry
+/// names the `fallback` task that tracks it.
+public enum MacroSelectorDictionary {
+
+    /// The namespace of every macro entry: macro names are looked up wherever an attribute
+    /// (`@״מאָדעל`) or a freestanding macro (`#״פּרעדיקאַט`) is used.
+    public static let macroNamespace = Namespace("#macro")
+
+    /// The namespace of the selector entries for methods of `type`, a dictionary-2 type
+    /// namespace: `selectorNamespace(of: Namespace("AppKit.NSApplication"))` is
+    /// `#selector.AppKit.NSApplication`.
+    public static func selectorNamespace(of type: Namespace) -> Namespace {
+        fatalError("unimplemented: W07")
+    }
+
+    /// One loaded entry: the dictionary entry and the task that tracks it.
+    public struct Entry: Hashable, Sendable {
+        public var entry: DictionaryEntry
+        /// The task file id, `"0052"`.
+        public var task: String
+        /// `arguments: english`: inside this macro's arguments, members of ביבליאטעק types are
+        /// written in English (BG §12.3). Always false for selectors.
+        public var argumentsInEnglish: Bool
+
+        public init(entry: DictionaryEntry, task: String, argumentsInEnglish: Bool) {
+            self.entry = entry
+            self.task = task
+            self.argumentsInEnglish = argumentsInEnglish
+        }
+    }
+
+    /// Loads and validates dictionary 5 (BG §12.1): `macros` entries first, then `selectors`,
+    /// each in file order, with `dictionary: .macrosAndSelectors` and the `-` line as location.
+    /// Then the entries go through ``NameMap/init(entries:)`` (a failure is
+    /// ``BibliotekError/nameMap(_:)``); callers merge them with dictionaries 1–3 in one ``NameMap``.
+    public static func load(_ source: SourceText) throws(BibliotekError) -> [Entry] {
+        fatalError("unimplemented: W07")
+    }
+}

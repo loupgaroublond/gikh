@@ -1,0 +1,125 @@
+// W07 skeleton: the generator's mapping manifest, bibliotek/manifest.yaml (W07.3, W07.5),
+// which is also how dictionary 2 reaches B→C and A↔B.
+// Specification: docs/bibliotek-generator.md (cited as BG §9).
+
+/// One generated wrapper module.
+public struct WrapperModule: Hashable, Sendable {
+    /// The group's English name (`Foundation`).
+    public var english: String
+    /// Its Yiddish name, by the casing round trip (`״יסוד`). Also the SwiftPM target name.
+    public var yiddish: String
+    /// The module name the compiler sees (`_יסוד`), ``BibliotekGenerator/compiledModuleName(ofTarget:)``.
+    public var compiled: String
+    /// English names of the groups it re-exports.
+    public var reexports: [String]
+
+    public init(english: String, yiddish: String, compiled: String, reexports: [String]) {
+        self.english = english
+        self.yiddish = yiddish
+        self.compiled = compiled
+        self.reexports = reexports
+    }
+}
+
+/// One wrapped mapping: all overloads of one English signature in one namespace (BG §9.2).
+public struct ManifestEntry: Hashable, Sendable {
+    public var namespace: Namespace
+    public var english: Signature
+    public var yiddish: Signature
+    public var kind: DeclarationKind
+    /// Types only: whether the typealias has generic parameters. Nil for other kinds.
+    public var generic: Bool?
+    /// Contexts where Mode C must still write `english` (BG §10), in ``FallbackClass`` order.
+    public var fallback: [FallbackClass]
+
+    public init(
+        namespace: Namespace, english: Signature, yiddish: Signature, kind: DeclarationKind, generic: Bool?,
+        fallback: [FallbackClass]
+    ) {
+        self.namespace = namespace
+        self.english = english
+        self.yiddish = yiddish
+        self.kind = kind
+        self.generic = generic
+        self.fallback = fallback
+    }
+}
+
+/// A selected symbol with no wrapper, and why.
+public struct UnwrappedSymbol: Hashable, Sendable {
+    public var namespace: Namespace
+    public var english: Signature
+    public var reason: UnwrappedReason
+    /// The fallback class, or nil for ``UnwrappedReason/deprecated``,
+    /// ``UnwrappedReason/unavailable`` and ``UnwrappedReason/noRenameNeeded``.
+    public var fallback: FallbackClass?
+    /// For missing or ambiguous words: the English words, in order of first appearance.
+    public var words: [String]
+
+    public init(namespace: Namespace, english: Signature, reason: UnwrappedReason, fallback: FallbackClass?, words: [String]) {
+        self.namespace = namespace
+        self.english = english
+        self.reason = reason
+        self.fallback = fallback
+        self.words = words
+    }
+}
+
+/// The manifest (BG §9): what the generator emitted, in emission order.
+public struct BibliotekManifest: Hashable, Sendable {
+    public var sdkVersion: String
+    /// Labels (``SourceText/file``) of the interfaces read, in reading order.
+    public var inputs: [String]
+    public var modules: [WrapperModule]
+    /// The umbrella module's Yiddish name; its compiled name is the same text when it has no
+    /// ״ or ־.
+    public var umbrella: String
+    /// Task id per fallback class used in ``entries`` or ``unwrapped``, in ``FallbackClass`` order.
+    public var fallbackTasks: [FallbackClass: String]
+    public var entries: [ManifestEntry]
+    public var unwrapped: [UnwrappedSymbol]
+
+    public init(
+        sdkVersion: String, inputs: [String], modules: [WrapperModule], umbrella: String,
+        fallbackTasks: [FallbackClass: String], entries: [ManifestEntry], unwrapped: [UnwrappedSymbol]
+    ) {
+        self.sdkVersion = sdkVersion
+        self.inputs = inputs
+        self.modules = modules
+        self.umbrella = umbrella
+        self.fallbackTasks = fallbackTasks
+        self.entries = entries
+        self.unwrapped = unwrapped
+    }
+
+    /// The canonical YAML text (BG §9.1): what `bibliotek/manifest.yaml` contains, byte for byte.
+    public var text: String {
+        fatalError("unimplemented: W07")
+    }
+
+    /// The Swift source of `Sources/GikhCore/Generated/CompiledBibliotek.swift` (BG §8.4): the
+    /// manifest text and the dictionary-5 text embedded as two raw string constants, so the
+    /// `gikh` binary needs no file at run time.
+    public static func compiledSource(manifestText: String, macrosAndSelectorsText: String) -> String {
+        fatalError("unimplemented: W07")
+    }
+
+    /// Parses a manifest written by ``text``. `load(SourceText(text: m.text, file: f)) == m`.
+    public static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekManifest {
+        fatalError("unimplemented: W07")
+    }
+
+    /// The fallback contexts of the wrapped entry whose Yiddish signature is `yiddish` in
+    /// `namespace` (B→C, BG §16.1), or `[]` when there is none.
+    public func fallbackContexts(of yiddish: Signature, in namespace: Namespace) -> [FallbackClass] {
+        fatalError("unimplemented: W07")
+    }
+
+    /// Dictionary 2 as data (BG §9.3): first one entry per module in namespace
+    /// ``BibliotekDictionary/moduleNamespace`` (english = group name, yiddish = Yiddish module
+    /// name, both plain), then one per ``entries`` item, all with `dictionary: .bibliotek` and
+    /// `location: nil`, in that order.
+    public var dictionaryEntries: [DictionaryEntry] {
+        fatalError("unimplemented: W07")
+    }
+}
