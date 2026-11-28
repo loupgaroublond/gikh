@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T21:13Z.
+Last updated: 2026-11-28T21:14Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -154,6 +154,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | tests-w04 (opus) | 0045: W04 tests and fixtures from the test plan | `.worktrees/w04-tests` | job tmp `w04-tests-report.md` | 22:45Z |
 | checks-w04 (sonnet) | 0047: check scripts W04.1–W04.6 and W04.4b | `.worktrees/w04-checks` | job tmp `w04-checks-report.md` | 22:15Z |
 | prep-lockchg (opus) | 0008, 0032: rework of the verifier change after review 7 refused it (a hole in the build-output exclusion) | `.worktrees/lockchg` | job tmp `lockchg-report-2.md` | 21:57Z |
+| design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:05Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 22:31Z |
 | app-e-viewer (opus) | 0055: English original of the code viewer (built, not launched) | `.mode-a/viewer/` | `evidence/W09/mode-a-viewer-report.md` | 22:28Z |
 | translator-apps (opus) | 0057: words the example apps and their framework symbols need | `.worktrees/translate2` | `evidence/translations/example-app-words-report.md` (in the workspace) | 22:36Z |
