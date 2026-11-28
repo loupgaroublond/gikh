@@ -583,3 +583,49 @@ Newest entries are at the bottom. IDs are never reused.
 - **Alternatives:** one checkout with disjoint paths (D-0013); git worktrees (rejected by the
   user in D-0007).
 - **Why:** the user's instruction.
+
+## D-0025 — Choices made while implementing W03; W03 review follow-ups
+
+- **Date:** 2026-11-28
+- **Decided by:** impl-w03 (claude-opus); recorded by orchestrator (claude-fable-5-2) after
+  reviewer-w03 (claude-opus) found them unrecorded
+- **Tasks:** tasks/0035-w03-implementation.md and tasks 0038–0043
+- **Decision:** Readings the implementer chose where `docs/mode-b-lexer.md` was open and no
+  locked test decides:
+  1. **A raw string closes only on exactly as many `#` as opened it.** `#"a"##` is an
+     unterminated string. (Swift's own lexer closes at `"#` and then complains about the extra
+     `#`; either way it is an error, with a different message and position.)
+  2. **Invisible default-ignorable characters, variation selectors included, are never part of
+     an operator**, even in the ranges §3.2 of the doc lists as operator continuations. §3.2 and
+     §4.1 contradict each other on this; §4.1 wins. The doc is to be corrected (task 0040).
+  3. **A bidi marker after a string's opening quote is string text**, not an error, although
+     the doc's general rule calls a marker an error "if deleting it would join two tokens".
+     Markers inside string text are never touched (design doc); the doc's wording is to be
+     corrected (task 0040).
+  4. **A marker joining the `#`s of a delimiter, the dots of `..`, or the parts of a decimal
+     number is the "marker inside a token" error.**
+  5. **The slash flip tracks backticks**, so a backticked name containing no slash is unchanged
+     and its contents are not re-lexed.
+  6. **Neither direction of the slash flip reports character or marker errors**; those belong
+     to the lexer.
+  7. **`SlashFlip.toModeB` converts a Mode C bare regex literal as if its slashes were
+     division** (`/abc/` becomes `\abc\`), silently. Under the provisional rule for question B1
+     this should be reported instead; fixing it waits for the user's answer to B1 (task 0042).
+  8. **The drafted suggestion for `nonsending` lost its `keyword: true` flag** (by the
+     orchestrator): it is a real Swift 6.2 keyword, but not one of the 114 spellings the design
+     pins, and the flag made the real keyword table impossible to generate. Adding it to the
+     list is a lock change (task 0038).
+  9. **Build cost, measured** (the acceptance point of task 0035): a clean debug build of the
+     root package takes 20 s with swift-syntax; a clean `Spikes/plugin-hello` build 21 s; a
+     clean `Spikes/xcode-hello/build.sh` 32 s. A full `check.sh` run now takes roughly ten
+     minutes.
+- **Review findings turned into tasks:** a `$` inside an identifier splits the name, and a
+  keyword word inside such a name is converted (0041, a real defect found by the reviewer's
+  probing; Swift accepts `$` inside identifiers); `fmt` will need a tolerant way to lex a file
+  with a stray marker inside a token, since repairing that is `fmt`'s job (0043).
+- **Not a decision but stated here for honesty:** `evidence/W03/implementation-report.md` was
+  written before the `nonsending` fix and still says W03.7 fails and that `lexicon/` and
+  `tasks/` were untouched; `evidence/W03/check.log` is the current state.
+- **Alternatives:** n/a; recorded so none is silent.
+- **Why:** the handover requires every such choice in this log, and the reviewer made the W03
+  tag conditional on it.
