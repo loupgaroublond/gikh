@@ -1,14 +1,14 @@
 +++
 id = "0035"
 title = "Implement W03: Mode B lexer, keyword table generator, swift-syntax parsing and roles"
-status = "open"
+status = "in_progress"
 waypoint = "W03"
 kind = "feature"
 priority = 0
-owner = ""
+owner = "impl-w03 (opus)"
 depends_on = ["0034"]
 created = 2026-11-28T07:10:00Z
-updated = 2026-11-28T07:10:00Z
+updated = 2026-11-28T07:40:00Z
 evidence = []
 closed_reason = ""
 +++

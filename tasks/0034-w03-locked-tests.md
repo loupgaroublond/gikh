@@ -1,15 +1,15 @@
 +++
 id = "0034"
 title = "W03 locked tests for W03.1–W03.6"
-status = "in_progress"
+status = "review"
 waypoint = "W03"
 kind = "test"
 priority = 0
 owner = "tests-w03 (sonnet)"
 depends_on = ["0033"]
 created = 2026-11-28T07:10:00Z
-updated = 2026-11-28T07:10:00Z
-evidence = []
+updated = 2026-11-28T07:40:00Z
+evidence = ["evidence/W03/tests-report.md"]
 closed_reason = ""
 +++
 

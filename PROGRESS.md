@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T07:10Z.
+Last updated: 2026-11-28T07:40Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -15,7 +15,7 @@ Run every check: `scripts/check.sh`.
 | **W00** Scaffolding | Infrastructure every later waypoint relies on | **done** — tag `w00-done` (`6fdb74b`), pushed |
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | 6 of 8 criteria pass; 2 wait for an unlocked screen ◀ WE ARE HERE |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | all checks pass and reviewed; tag waits for W01 |
-| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | design accepted; tests being written |
+| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | tests and checks locked; implementation in progress |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | not started |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
@@ -115,8 +115,9 @@ Tasks (W02): 5 done, 2 open (review-and-tag; translation drafting). Follow-ups: 
 
 ## Next: W03 — Mode B lexer and parsing
 
-Design accepted (D-0021): `docs/mode-b-lexer.md`, `docs/w03-test-plan.md`, API skeleton. The
-locked tests are being written (task 0034); checks and implementation follow (0035, 0036).
+Design accepted (D-0021): `docs/mode-b-lexer.md`, `docs/w03-test-plan.md`, API skeleton. 81
+test functions and 66 fixtures are locked (`evidence/W03/tests-report.md`), with checks
+W03.0–W03.7; the implementation is in progress (task 0035).
 Same footing as D-0016: W03 cannot be tagged before W01 and W02.
 
 ## How far there is to go
@@ -127,7 +128,7 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- tests-w03 (sonnet): writing the W03 tests and fixtures from the test plan (task 0034).
+- impl-w03 (opus): implementing W03 against the locked tests; adds swift-syntax (task 0035).
 
 ## Recent decisions
 
