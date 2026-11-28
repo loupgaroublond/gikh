@@ -1,0 +1,31 @@
+# W01.6: a SwiftUI app whose only source is one .gikh file. GikhPlugin (from the root package,
+# used as a local package) turns it into Swift inside the Xcode build; the generated file lives
+# only in the plugin work directory under .build/DerivedData.
+name: XcodeHello
+options:
+  bundleIdPrefix: org.gikh.spike
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  gikh:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  XcodeHello:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+        buildPhase: sources
+    buildToolPlugins:
+      - plugin: GikhPlugin
+        package: gikh

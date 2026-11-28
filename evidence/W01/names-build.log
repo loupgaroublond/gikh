@@ -1,0 +1,25 @@
+# 2026-11-28T03:32:49Z on 27.0.1, swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+$ swift build --package-path Spikes/names -Xswiftc -warnings-as-errors
+Building for debugging...
+[Planning deferred tasks]
+[29 / 52]
+[33 / 58]
+[41 / 58] ״יסוד
+[51 / 92]
+[56 / 92]
+[59 / 92]
+[60 / 92]
+[64 / 92]
+[66 / 92]
+[69 / 92]
+[72 / 92]
+[74 / 92]
+[75 / 92]
+[86 / 93] פרוב-product
+[90 / 95] ״יסוד
+[93 / 95] פרוב-product
+Build complete! (5.20 sec)
+[exit status: 0]
+$ ls -d <bin>/*.swiftmodule (the module names SwiftPM gave the targets)
+/Users/yankee/Documents/Projects/gikh/Spikes/names/.build/out/Products/Debug/_פרוב_מאדול.swiftmodule
+/Users/yankee/Documents/Projects/gikh/Spikes/names/.build/out/Products/Debug/_יסוד.swiftmodule

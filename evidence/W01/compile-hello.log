@@ -1,0 +1,18 @@
+# 2026-11-28T03:33:14Z on 27.0.1, swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+$ swift build
+Building for debugging...
+[1 / 8]
+Build complete! (0.33 sec)
+[exit status: 0]
+$ /Users/yankee/Documents/Projects/gikh/.build/debug/gikh compile Spikes/compile-hello/hello.gikh -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/compile-hello
+[exit status: 0]
+$ /Users/yankee/.claude/jobs/7b2fa5e1/tmp/compile-hello
+[exit status: 0]
+גיך 1
+גיך 2
+גיך 3
+$ cmp /Users/yankee/.claude/jobs/7b2fa5e1/tmp/ch.out Spikes/compile-hello/expected-output.txt
+[exit status: 0]
+$ ls -A Spikes/compile-hello
+expected-output.txt
+hello.gikh

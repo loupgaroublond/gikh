@@ -1,0 +1,758 @@
+# 2026-11-28T03:33:48Z on 27.0.1, swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+$ bash Spikes/xcode-yiddish/build.sh
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+2026-11-27 19:33:49.961 xcodebuild[97993:17349107] [MT] DVTPlugInLoading: Failed to load code for plug-in com.apple.dt.DVTCoreDeviceCore (/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework), error = Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}, dyldError = dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice
+2026-11-27 19:33:49.961 xcodebuild[97993:17349107] [MT] DVTPlugInExtensionFaulting: Failed to fire fault for extension Xcode.Device.CoreDevice: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x772e3b8570 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
+2026-11-27 19:33:49.961 xcodebuild[97993:17349107] [MT] DVTAssertions: Warning in DVTFrameworks/DVTFoundation/Devices/DVTDevice.m:381
+Details:  No locator class for device extension 'Xcode.Device.CoreDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x772e3b8570 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
+  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
+Object:   <DVTDevice>
+Method:   +_knownDeviceLocators
+Thread:   <_NSMainThread: 0x103034e80>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+Command line invocation:
+    2026-11-27 19:33:49.966 xcodebuild[97993:17349140]  DVTErrorPresenter: Unable to load simulator devices.
+Domain: DVTCoreSimulatorAdditionsErrorDomain
+Code: 3
+Failure Reason: The version of the CoreSimulator framework installed on this Mac is out-of-date and not supported by this version of Xcode.
+Recovery Suggestion: Please ensure that you have installed all available updates to your Mac's software, and that you are running the most recent version of Xcode supported by macOS.
+--
+CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0).
+Domain: DVTCoreSimulatorAdditionsErrorDomain
+Code: 3
+--
+
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -project "/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj" -scheme "״העלא־אפ" -configuration Debug -destination platform=macOS -derivedDataPath /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData -skipPackagePluginValidation SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES2026-11-27 19:33:49.966 xcodebuild[97993:17349140]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0).}). Simulator device support disabled.
+
+
+Build settings from command line:
+    GCC_TREAT_WARNINGS_AS_ERRORS = YES
+    SWIFT_TREAT_WARNINGS_AS_ERRORS = YES
+
+Resolve Package Graph
+
+
+Resolved source packages:
+  gikh: /Users/yankee/Documents/Projects/gikh
+
+2026-11-27 19:33:52.016 xcodebuild[97993:17349107] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+ComputePackagePrebuildTargetDependencyGraph
+
+Prepare packages
+
+Compile plug-in “GikhPlugin” in package “gikh”
+[debug]: Compiling plugin to executable at /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/PluginExecutables/GikhPlugin
+[debug]: Using compiler /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc
+[debug]: Plugin compilation output directory '/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/PluginExecutables'
+[debug]: Computed hash of plugin compilation inputs: d3f9fb89ad5a366f0c56eae043883f277e216d87cf68bf390e325096c0956c2b
+
+
+Apply build tool plug-in “GikhPlugin” to target “״העלא־אפ” in project “״העלא־אפ”
+
+Process build tool plug-in results
+
+CreateBuildRequest
+
+SendProjectDescription
+
+CreateBuildOperation
+
+ComputeTargetDependencyGraph
+note: Building targets in dependency order
+note: Target dependency graph (5 targets)
+    Target '״העלא־אפ' in project '״העלא־אפ'
+        ➜ Explicit dependency on target 'GikhPlugin-product' in project 'gikh'
+    Target 'GikhPlugin-product' in project 'gikh'
+        ➜ Explicit dependency on target 'GikhPlugin' in project 'gikh'
+    Target 'GikhPlugin' in project 'gikh'
+        ➜ Explicit dependency on target 'GikhCore' in project 'gikh'
+        ➜ Explicit dependency on target 'gikh-product' in project 'gikh'
+    Target 'gikh-product' in project 'gikh'
+        ➜ Explicit dependency on target 'GikhCore' in project 'gikh'
+    Target 'GikhCore' in project 'gikh' (no dependencies)
+
+GatherProvisioningInputs
+
+CreateBuildDescription
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -x c -c /dev/null
+
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
+
+Build description signature: 0d53fa0fc31f2a62e608db5d308b0786
+Build description path: /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/XCBuildData/0d53fa0fc31f2a62e608db5d308b0786.xcbuilddata
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/CompilationCache.noindex
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/CompilationCache.noindex
+
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ-a91b37fd763b2fdce31a2874432412f2-VFS/all-product-headers.yaml
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ-a91b37fd763b2fdce31a2874432412f2-VFS/all-product-headers.yaml
+
+CreateBuildDirectory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/PackageFrameworks
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-create-build-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/PackageFrameworks
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.hmap (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.hmap
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/gikh.DependencyStaticMetadataFileList (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/gikh.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/gikh.DependencyMetadataFileList (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/gikh.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh_const_extract_protocols.json (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.LinkFileList (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.LinkFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh-OutputFileMap.json (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.SwiftFileList (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.SwiftFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.DependencyStaticMetadataFileList (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore_const_extract_protocols.json (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.DependencyMetadataFileList (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-own-target-headers.hmap (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-own-target-headers.hmap
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-project-headers.hmap (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-project-headers.hmap
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-generated-files.hmap (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-generated-files.hmap
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-all-non-framework-target-headers.hmap (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-all-non-framework-target-headers.hmap
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-all-target-headers.hmap (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-all-target-headers.hmap
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-DebugDylibPath-normal-arm64.txt (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-DebugDylibPath-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-DebugDylibInstallName-normal-arm64.txt (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-DebugDylibInstallName-normal-arm64.txt
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/empty-״העלא־אפ.plist (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/empty-״העלא־אפ.plist
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Script-61C9790830BA832000EA615D.sh (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Script-61C9790830BA832000EA615D.sh
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_const_extract_protocols.json (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_const_extract_protocols.json
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftFileList (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftConstValuesFileList (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ-OutputFileMap.json (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.LinkFileList (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.LinkFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftFileList (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources/Entitlements.plist (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources/Entitlements.plist
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftConstValuesFileList (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftConstValuesFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-OutputFileMap.json (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-OutputFileMap.json
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.LinkFileList (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.LinkFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.modulemap (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.modulemap
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.DependencyStaticMetadataFileList (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.DependencyStaticMetadataFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.DependencyMetadataFileList (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.DependencyMetadataFileList
+
+MkDir /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /bin/mkdir -p /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS
+
+MkDir /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /bin/mkdir -p /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents
+
+MkDir /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /bin/mkdir -p /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/GikhCore.modulemap /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.modulemap (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.modulemap /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps
+
+SwiftDriver GikhCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name GikhCore -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name gikh -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore_const_extract_protocols.json -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-Swift.h -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-4ERERHPPPAICK3DVPC4BVHUAS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-ETJJP9FR5CYU0OHSPHFQFG2RX.pcm
+
+SwiftCompile normal arm64 Compiling\ BuildOutput.swift /Users/yankee/Documents/Projects/gikh/Sources/GikhCore/BuildOutput.swift (in target 'GikhCore' from project 'gikh')
+
+SwiftCompile normal arm64 /Users/yankee/Documents/Projects/gikh/Sources/GikhCore/BuildOutput.swift (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-SwiftPerFileCompile BuildOutput.swift
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ GikhCore (in target 'GikhCore' from project 'gikh')
+
+SwiftCompile normal arm64 (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ GikhCore.swift /Users/yankee/Documents/Projects/gikh/Sources/GikhCore/GikhCore.swift (in target 'GikhCore' from project 'gikh')
+
+SwiftCompile normal arm64 /Users/yankee/Documents/Projects/gikh/Sources/GikhCore/GikhCore.swift (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-SwiftPerFileCompile GikhCore.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for GikhCore (in target 'GikhCore' from project 'gikh')
+
+SwiftDriver\ Compilation\ Requirements GikhCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name GikhCore -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name gikh -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore_const_extract_protocols.json -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-Swift.h -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/GikhCore-Swift.h /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-Swift.h (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    builtin-swiftHeaderTool -arch arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-Swift.h -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/GikhCore-Swift.h
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.swiftmodule/arm64-apple-macos.abi.json /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.abi.json (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.abi.json /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.swiftmodule/arm64-apple-macos.swiftdoc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftdoc (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftdoc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.swiftmodule/arm64-apple-macos.swiftmodule /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftmodule (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftmodule /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftsourceinfo (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftsourceinfo /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriver gikh normal arm64 com.apple.xcode.tools.swift.compiler (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name gikh -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/PackageFrameworks -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name gikh -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh_const_extract_protocols.json -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling GikhCore.swift (in target 'GikhCore' from project 'gikh')
+
+SwiftDriverJobDiscovery normal arm64 Compiling BuildOutput.swift (in target 'GikhCore' from project 'gikh')
+
+SwiftDriver\ Compilation GikhCore normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name GikhCore -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name gikh -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore_const_extract_protocols.json -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore-Swift.h -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.o normal (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.swiftmodule -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.o
+
+ExtractAppIntentsMetadata (in target 'GikhCore' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name GikhCore --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 27.0 --bundle-identifier gikh.GikhCore --output /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.appintents --target-triple arm64-apple-macos27.0 --binary-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/GikhCore.o --dependency-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore_dependency_info.dat --stringsdata-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftFileList --metadata-file-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.DependencyMetadataFileList --static-metadata-file-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/GikhCore.DependencyStaticMetadataFileList --swift-const-vals-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhCore-t.build/Objects-normal/arm64/GikhCore.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-27 19:33:54.737 appintentsmetadataprocessor[98120:17349601] Starting App Intents metadata extraction
+2026-11-27 19:33:54.799 appintentsmetadataprocessor[98120:17349601] Extracted no relevant App Intents symbols, skipping writing output
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-F4PKJ31O5058QXST766JCLJY0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ptrauth-2P9F4PWXKO7I5SGMD46B8X66X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-VSER3II6216MSF3MOY6RQASS.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-8KCG512OALCDRZTT0FAXMB6RZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-642KY757KRXSODCOE3LCZ2AF7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-90K56PCD11MKUXH8W6UDINJIV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-CXNBROI0S0GY7556MLBVN8CH8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-D3PWZ70GRPPXVZ4OJEM0N5R78.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-74RW643FB6RTITN3PWKFAEY2R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-6N5I2HD1R7E0CZ9BIS2CK04A9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/sys_types-ECLNRKPCMUCR2EW18Y4610Y6X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-CRDXA4TDPLS4S6O9P0SVHQKB3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/string_h-9XCT5XKHXNZ06FRPR5LJSVUOT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-99UQ8XK8QRMUJC3ORQ3SU2BSG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/libDER-8GXDEY8KCNISS0A5RKL5XHDKP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-A8O74OKOIPRCFUUTEK0ZL8MXW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Darwin-8AFYWGV7Q4JIW6MYP32XKYAI1.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/libkern-CFKMJG7S3909D37Y35EWXHUX6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/MachO-29WEZJU0JP5H29J6QIT99MXY6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/launch-8YFC8HKO4KQ5WE7WF2X23E8VU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-1ZV81PX71LLCCNEV0NINJNDOH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/os_object-78TJTI1JXCUW9QQJPVQJR8V1O.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-886WREJ3C1AE699YGWI3W7ZQ6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Dispatch-CWWHP7FYAZCJP09HV4ZRRFTCH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/XPC-ATFTCOCP9LUHT637JGNZZEU.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-71SECOBFLWOCPHZO22M01U9LW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-6HQ6CRSD31JCXHPOFQ06V9IC0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Security-F3KKVH419MZ4WNATYT4EGV395.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/IOKit-9CLLAYT3D22O3KLJPZWEH399Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/DiskArbitration-B2PWRD8AEKLH0ZS8U3KV0QP7B.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreServices-9W3BU74DDY9HT9MY2LVGKRRC7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Foundation-42V7WWIMJPML17XVUZVLH5U0W.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ gikh (in target 'gikh-product' from project 'gikh')
+
+SwiftCompile normal arm64 (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    
+
+SwiftCompile normal arm64 Compiling\ main.swift /Users/yankee/Documents/Projects/gikh/Sources/gikh/main.swift (in target 'gikh-product' from project 'gikh')
+
+SwiftCompile normal arm64 /Users/yankee/Documents/Projects/gikh/Sources/gikh/main.swift (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-SwiftPerFileCompile main.swift
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for gikh (in target 'gikh-product' from project 'gikh')
+
+SwiftDriver\ Compilation\ Requirements gikh normal arm64 com.apple.xcode.tools.swift.compiler (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name gikh -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/PackageFrameworks -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name gikh -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh_const_extract_protocols.json -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal arm64 Compiling main.swift (in target 'gikh-product' from project 'gikh')
+
+SwiftDriver\ Compilation gikh normal arm64 com.apple.xcode.tools.swift.compiler (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name gikh -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/PackageFrameworks -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name gikh -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh_const_extract_protocols.json -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/״העלא־אפ.xcodeproj -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/gikh normal (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -Xlinker -reproducible -target arm64-apple-macos27.0 -emit-executable -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -L/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/PackageFrameworks -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -Fsystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.LinkFileList -Xlinker -rpath -Xlinker @loader_path -Xlinker -rpath -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/PackageFrameworks -Xlinker -object_path_lto -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh_lto.o -Xclang-linker -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh_dependency_info.dat -link-objc-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/gikh-p.build/Objects-normal/arm64/gikh.swiftmodule -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/gikh
+
+RegisterExecutionPolicyException /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/gikh (in target 'gikh-product' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    builtin-RegisterExecutionPolicyException /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/gikh
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhPlugin.build/GikhPlugin.DependencyMetadataFileList (in target 'GikhPlugin' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhPlugin.build/GikhPlugin.DependencyMetadataFileList
+
+WriteAuxiliaryFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhPlugin.build/GikhPlugin.DependencyStaticMetadataFileList (in target 'GikhPlugin' from project 'gikh')
+    cd /Users/yankee/Documents/Projects/gikh
+    write-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/gikh.build/Debug/GikhPlugin.build/GikhPlugin.DependencyStaticMetadataFileList
+
+ProcessProductPackaging "" /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.app.xcent (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    
+    Entitlements:
+    
+    {
+    "com.apple.security.get-task-allow" = 1;
+}
+    
+    builtin-productPackagingUtility -entitlements -format xml -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.app.xcent
+
+ProcessProductPackagingDER /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.app.xcent /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.app.xcent.der (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /usr/bin/derq query -f xml -i /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.app.xcent -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.app.xcent.der --raw
+
+PhaseScriptExecution gikh\ transpile-for-build\ אפליקאציע.gikh /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Script-61C9790830BA832000EA615D.sh (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /bin/sh -c /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/\\״\\ה\\ע\\ל\\א\\־\\א\\פ.build/Debug/\\״\\ה\\ע\\ל\\א\\־\\א\\פ.build/Script-61C9790830BA832000EA615D.sh
+
+ProcessInfoPlistFile /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/Info.plist /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/empty-״העלא־אפ.plist (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-infoPlistUtility /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/empty-״העלא־אפ.plist -producttype com.apple.product-type.application -genpkginfo /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/PkgInfo -expandbuildsettings -platform macosx -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/Info.plist
+
+SwiftDriver ״העלא־אפ normal arm64 com.apple.xcode.tools.swift.compiler (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name _העלא_אפ -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-generated-files.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-own-target-headers.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ-a91b37fd763b2fdce31a2874432412f2-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-project-headers.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ-Swift.h -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/__preview.dylib normal (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -install_name @rpath/״העלא־אפ.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/__preview.dylib
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ptrauth-8JOX2IXWS0ECGST1DEE7Q4HUG.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-973P5QE71L0ZO9OGMW5XKK62D.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-2WT22002YGGZ1QPVIQ1FZ7XLQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-B9ABTO0O1S3TXGLVDBFOSG2I.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-1LB7IX3F2KWF1CQ2K4JX24QDP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-E3JBFW68EVL45HJX5P4E4X2Q0.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-8MHGFGVPYPIVB4WUAC18XLXK6.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-3YKZ2JHB6LYBKD4N4NJISQQ09.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-813KTX1WUEOT5GUX1GGFB3W78.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/DeveloperToolsSupport-4UQ85H06AZ9HCJZ1WF7D7CPB7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-2JPQ12D6RBAKTSD0X0IZ3CD35.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-6BIM23VZZ3P3XFZYJKVOEI058.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-2Z441Q2T3RY5F0SXOVRQF7QRC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-26DAI0GMQTL3OIXBUDOKZQLAY.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/string_h-844A1FLBI3PGUH8FR8F3511OI.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_tgmath-75FLAYFFDFFD68S2I4SDQ778S.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/sys_types-DCCQ1BY4342819R126DIFRDGX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_intrinsics-6QXXJRCEWN99CPIWEP5I8PLF7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-43V88H0GBDJ460Y86X9N34LN8.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdatomic-3OXV7CPCNLOYEDLCVEO71PRD3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/libDER-AGMUBOI6ESDQ851NHBTBQNPDJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-8A497DVQRBBVLNRFXZ0CAY4IJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Darwin-5GBCFNF6SSWM72GICCCCUXGET.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/simd-9YM7JC2S4AGSVLRUC3EGS1FV7.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/launch-CU0GBZB961OYDU44HV9B372V4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/MachO-CBUT36PO43PTPCOGZ86S0JZUA.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CUPS-3M62VMQAXWCPIL4UAIV8F8AP3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/libkern-903G27QK613YUV5WHZWHG43SL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-2RR3JN3TTQF68CL1B901SX43Q.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Spatial-5IPCV7NBZKCK78Y9LBOCYJUPW.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/os_object-E3OTSQUL8SII60XPJ1ZMMYA9V.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-8NQBIC723YU18IYZKCWMP4GKP.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Dispatch-ECVBSHGFSEOFZJQY6YA2SXRKN.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-B2YL431Y4LMLH504X9VQU514H.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/XPC-K1TU3LOYNWXCI34Y7RIZTAXZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/os-A5TXXZ6XDJNSRD88UXK7P2G1R.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Security-5T3EPZ0WPPML1D15I4ZCA1WAJ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-BPW87GZ9WSM2EHYTK2UFPOLQF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ColorSync-3A8Y6WEZHGBCQC0OZR8AQNBD9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreAudioTypes-9088BTB6444XVCLGH8US4NNEV.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/IOKit-3WUCLFZGN7RTF4VSM8MZEM1PE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreGraphics-XH5L9NRER16APUIHHQOGHZHC.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/DiskArbitration-8HBWU75VUGYTLF1XKOJSL9PCL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreServices-F3OCDE98G6ND0Z8MD1MNSUPD2.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreText-OXGAEPIHSE4WOJAYROBNK51N.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ImageIO-NB3HFVW89SMSJGO35YTKS4HT.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Foundation-CGX2I2Z1Y8TEBRXMVHTFFOXTH.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Symbols-93QBWFKD0MNPM0KJN23W8QK65.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-9VZNGTCXMB9335P0171Q914CZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreAudio-AB5LFEXXY4T8M35LF77ICMNJB.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreData-55R15VMR89RYQ5MT87CJR9OYE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/DataDetection-8IBWOXJ5N42HIPG9OPVIA03V4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/OSLog-7SQGY2WQBRX8SZNPDBO1M4BTQ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/IOSurface-W2EV7JW6XPP7OQDSTYVTVO3X.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreTransferable-46I6K1DTWC3ZE3H3SWO4UII5J.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/ApplicationServices-DQ675V6TCX06YM7YBMN649EJ4.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Accessibility-5N32EQJG34OBX7V6CIA0LYRLL.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/OpenGL-7IMFJAY42ITPKI4ZLOUIBJ4MF.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/Metal-EFY85DKURHKT08YB3XZ4KGRG9.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreVideo-89NVVLN2ISBFE1J7FE6J6HJZX.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreMedia-L0CU2ZGGYVDQ9YFEXNXYZYGK.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/CoreImage-D6TDGWGJSQOEQ6PROL8CN0Y37.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/QuartzCore-65PXZRCI09EF8UXOO5XJGW9WZ.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/SwiftUICore-817U1B4J9M8WF862IPLRHDVVE.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/AppKit-7UNNLNYUJELWTWB4KJZLBZ1G3.pcm
+
+SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules/SwiftUI-5USTMWEXXRTRTT0UAHLPKUWH2.pcm
+
+SwiftEmitModule normal arm64 Emitting\ module\ for\ _העלא_אפ (in target '״העלא־אפ' from project '״העלא־אפ')
+
+SwiftCompile normal arm64 (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    
+
+SwiftCompile normal arm64 Compiling\ אפליקאציע.swift /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/BuildToolPluginIntermediates/________.output/________/GikhPlugin/אפליקאציע.swift (in target '״העלא־אפ' from project '״העלא־אפ')
+
+SwiftCompile normal arm64 (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for _העלא_אפ (in target '״העלא־אפ' from project '״העלא־אפ')
+
+SwiftDriver\ Compilation\ Requirements ״העלא־אפ normal arm64 com.apple.xcode.tools.swift.compiler (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name _העלא_אפ -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-generated-files.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-own-target-headers.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ-a91b37fd763b2fdce31a2874432412f2-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-project-headers.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ-Swift.h -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish -experimental-emit-module-separately -disable-cmo
+
+SwiftMergeGeneratedHeaders /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources/_העלא_אפ-Swift.h /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ-Swift.h (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-swiftHeaderTool -arch arm64 /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ-Swift.h -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources/_העלא_אפ-Swift.h
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/_העלא_אפ.swiftmodule/arm64-apple-macos.abi.json /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.abi.json (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.abi.json /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/_העלא_אפ.swiftmodule/arm64-apple-macos.abi.json
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/_העלא_אפ.swiftmodule/arm64-apple-macos.swiftmodule /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftmodule (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftmodule /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/_העלא_אפ.swiftmodule/arm64-apple-macos.swiftmodule
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/_העלא_אפ.swiftmodule/arm64-apple-macos.swiftdoc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftdoc (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftdoc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/_העלא_אפ.swiftmodule/arm64-apple-macos.swiftdoc
+
+Copy /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/_העלא_אפ.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftsourceinfo (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftsourceinfo /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/_העלא_אפ.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling אפליקאציע.swift (in target '״העלא־אפ' from project '״העלא־אפ')
+
+SwiftDriver\ Compilation ״העלא־אפ normal arm64 com.apple.xcode.tools.swift.compiler (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name _העלא_אפ -Onone @/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -parse-as-library -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-generated-files.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-own-target-headers.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ-a91b37fd763b2fdce31a2874432412f2-VFS/all-product-headers.yaml -Xcc -iquote -Xcc /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-project-headers.hmap -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/include -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources/arm64 -Xcc -I/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ-Swift.h -working-directory /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish -experimental-emit-module-separately -disable-cmo
+
+Ld /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ.debug.dylib normal (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -filelist /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.LinkFileList -install_name @rpath/״העלא־אפ.debug.dylib -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/_העלא_אפ.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ.debug.dylib
+
+ConstructStubExecutorLinkFileList /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-ExecutorLinkFileList-normal-arm64.txt (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    construct-stub-executor-link-file-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-ExecutorLinkFileList-normal-arm64.txt
+note: Using stub executor library with Swift entry point. (in target '״העלא־אפ' from project '״העלא־אפ')
+
+Ld /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ normal (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -F/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ-ExecutorLinkFileList-normal-arm64.txt /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ
+
+CopySwiftLibs /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ.debug.dylib --scan-folder /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/Frameworks --scan-folder /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/PlugIns --scan-folder /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/Library/SystemExtensions --scan-folder /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
+
+ExtractAppIntentsMetadata (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name _העלא_אפ --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 27.0 --bundle-identifier org.gikh.spike.xcode-yiddish --output /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/Resources --target-triple arm64-apple-macos27.0 --binary-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ --dependency-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ_dependency_info.dat --stringsdata-file /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftFileList --metadata-file-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.DependencyMetadataFileList --static-metadata-file-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.DependencyStaticMetadataFileList --swift-const-vals-list /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/Objects-normal/arm64/״העלא־אפ.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-11-27 19:34:03.938 appintentsmetadataprocessor[98670:17350748] Starting App Intents metadata extraction
+2026-11-27 19:34:03.941 appintentsmetadataprocessor[98670:17350748] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+
+CodeSign /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ.debug.dylib (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ.debug.dylib
+
+CodeSign /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/__preview.dylib (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/__preview.dylib
+
+CodeSign /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    
+    Signing Identity:     "Sign to Run Locally"
+    
+    /usr/bin/codesign --force --sign - --entitlements /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/״העלא־אפ.build/Debug/״העלא־אפ.build/״העלא־אפ.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app
+
+RegisterExecutionPolicyException /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-RegisterExecutionPolicyException /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app
+
+Validate /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-validationUtility /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+
+Touch /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    /usr/bin/touch -c /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app
+
+RegisterWithLaunchServices /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app (in target '״העלא־אפ' from project '״העלא־אפ')
+    cd /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish
+    builtin-lsregisterurl --record-path /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app
+
+PruneExplicitPrecompiledModules /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/SDKExplicitPrecompiledModules
+
+note: A script phase disables sandboxing, forcing `EAGER_COMPILATION_ALLOW_SCRIPTS` to off (in target '״העלא־אפ' from project '״העלא־אפ')
+warning: no rule to process file '/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/Sources/אפליקאציע.gikh' of type 'text' for architecture 'arm64' (in target '״העלא־אפ' from project '״העלא־אפ')
+** BUILD SUCCEEDED **
+
+/Users/yankee/Documents/Projects/gikh/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app
+[exit status: 0]

@@ -1,0 +1,6 @@
+# 2026-11-28T03:33:06Z on 27.0.1, swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+$ /Users/yankee/Documents/Projects/gikh/Spikes/plugin-hello/.build/out/Products/Debug/hello
+[exit status: 0]
+שלום, גיך!
+$ cmp /Users/yankee/.claude/jobs/7b2fa5e1/tmp/ph.out Spikes/plugin-hello/expected-output.txt
+[exit status: 0]

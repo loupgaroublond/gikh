@@ -1,0 +1,22 @@
+// Mode C: a SwiftUI app in a target and product with Yiddish names, built through GikhPlugin.
+
+import SwiftUI
+
+@main
+struct ״העלא־אפ: App {
+    var body: some Scene {
+        WindowGroup {
+            ״באגריסונג()
+        }
+    }
+}
+
+struct ״באגריסונג: View {
+    let טעקסט = "שלום פֿון ״העלא־אפ!"
+
+    var body: some View {
+        Text(טעקסט)
+            .font(.largeTitle)
+            .padding(60)
+    }
+}

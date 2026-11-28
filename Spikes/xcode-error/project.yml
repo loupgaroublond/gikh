@@ -1,0 +1,30 @@
+# W01.7 (xcodebuild): built like xcode-hello, but the .gikh file has one deliberate error, and
+# xcodebuild must report it as error.gikh:<line> through the #sourceLocation that GikhPlugin adds.
+name: XcodeError
+options:
+  bundleIdPrefix: org.gikh.spike
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  gikh:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  XcodeError:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+        buildPhase: sources
+    buildToolPlugins:
+      - plugin: GikhPlugin
+        package: gikh

@@ -1,0 +1,8 @@
+# 2026-11-28T03:32:57Z on 27.0.1, swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+$ /Users/yankee/Documents/Projects/gikh/Spikes/names/.build/out/Products/Debug/פרוב
+[exit status: 0]
+שלום, וועלט!
+דאטן: 7, ב: 7
+צייט: 0.0
+$ cmp /Users/yankee/.claude/jobs/7b2fa5e1/tmp/names.out Spikes/names/expected-output.txt
+[exit status: 0]

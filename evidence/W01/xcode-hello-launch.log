@@ -1,0 +1,7 @@
+# 2026-11-28T03:35:03Z launch check: open -n, alive after 10 s (kill -0), then SIGTERM
+app: /Users/yankee/Documents/Projects/gikh/Spikes/xcode-hello/.build/DerivedData/Build/Products/Debug/XcodeHello.app
+executable: XcodeHello
+pid: 314
+alive after 10 seconds: yes
+quit: yes
+[exit status: 0]

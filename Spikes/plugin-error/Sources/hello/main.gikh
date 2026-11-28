@@ -1,0 +1,9 @@
+// Mode C with one deliberate type error on line 7.
+
+struct ״באגריסונג {
+    let נאמען: String
+}
+
+let צאל: Int = "ניט קיין צאל" // DELIBERATE-ERROR
+let באגריסונג = ״באגריסונג(נאמען: "גיך")
+print(באגריסונג.נאמען, צאל)
