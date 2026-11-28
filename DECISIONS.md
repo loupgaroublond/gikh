@@ -519,3 +519,51 @@ Newest entries are at the bottom. IDs are never reused.
 - **Alternatives:** given per choice in the report.
 - **Why:** each choice keeps the lexer a closed, mechanical step as the design doc requires,
   and leaves W04–W06 what they need without building it now.
+
+## D-0022 — Module names: B→C writes the mangled module name (the user's ruling)
+
+- **Date:** 2026-11-28
+- **Decided by:** the user, in session ("for module names, if the suggestion is 0 cost at
+  runtime, do it"); recorded by orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0017-decide-module-name-mechanism.md
+- **Decision:** The orchestrator's suggestion in D-0014 was to avoid alias flags. It costs
+  nothing at runtime: a module's name exists only at compile and link time. So:
+  1. **Mode B keeps the Yiddish module name as the casing rule gives it**:
+     `אימפּאָרט ״יסוד`.
+  2. **B→C rewrites a module name in an `import` (and in a `Module.name` qualification) to the
+     name SwiftPM and Xcode actually give the module**: ״ and ־ become `_`, so Mode C says
+     `import _יסוד`. Hebrew letters are unchanged. C→B reverses it from the same table. This is
+     a spelling the toolchain forces, not an English fallback.
+  3. **No `-module-alias` flags and no `unsafeFlags`** in ביבליאטעק, in the examples or in
+     `gikh compile`.
+  4. ביבליאטעק's targets are still *named* with ״ and ־ where the casing rule says so
+     (`״יסוד`); the compiled module is `_יסוד`.
+- **W01.1:** the stop criterion asked for a module whose name contains ״ and ־. The toolchain
+  cannot produce one; the user has now ruled on what to do instead, which is what a stop
+  criterion is for. The W01.1 fixture and check stay as they are: they prove the target name
+  builds and record the real module name and the alias in the log. The mechanism above is
+  proven in W04 (task 0017 stays open until the W04 Mode B hello imports a Yiddish-named module
+  through all three build paths).
+- **Alternatives:** alias flags on every consumer; module names with no ״ or ־ at all.
+- **Why:** the user's instruction; zero runtime cost; no unsafe flags; Mode B stays consistent
+  with the casing rule.
+
+## D-0023 — W01 and W02 are tagged at the commit where W02 was completed
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0014-review-tag-w01.md, tasks/0023-review-tag-w02.md
+- **Decision:** `w01-done` and `w02-done` both point at `abd5e30`, the commit where W02's
+  implementation, review and bookkeeping were complete and before any W03 test existed. There,
+  `scripts/check.sh` passes in full, 29 lines, including the two GUI checks, run while the
+  user had the screen unlocked (`evidence/W02/check-full-pass.log`). The run was made in a
+  clean clone of that commit, because the working copy was mid-way through W03's implementation
+  and the screen was unlocked for only a few minutes. On the newer commit `0e09012` every W00–W02
+  check also passes (`evidence/W01/check-screen-unlocked.log`); what fails there is W03, whose
+  tests exist and whose implementation does not yet (and W00.7, which counts those tests).
+  The screenshots and logs are committed after the tags, as D-0005 describes.
+- **Alternatives:** tag at the current head (its W03 checks fail, so `check.sh` does not pass in
+  full there); wait for W03 and tag all three together (loses the record that W01 and W02 were
+  each reached).
+- **Why:** preparing W03 ahead (D-0016) put its failing tests in the tree before W01 could be
+  tagged. A tag belongs on a tree where every check of the waypoints reached passes.

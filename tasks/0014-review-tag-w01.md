@@ -1,14 +1,14 @@
 +++
 id = "0014"
 title = "Review W01, tag w01-done, push"
-status = "open"
+status = "in_progress"
 waypoint = "W01"
 kind = "chore"
 priority = 0
-owner = ""
+owner = "orchestrator (claude-fable-5-2)"
 depends_on = ["0009", "0010", "0011", "0012", "0013"]
 created = 2026-11-28T03:30:00Z
-updated = 2026-11-28T03:30:00Z
+updated = 2026-11-28T08:20:00Z
 evidence = []
 closed_reason = ""
 +++

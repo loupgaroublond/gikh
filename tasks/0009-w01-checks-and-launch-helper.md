@@ -1,16 +1,16 @@
 +++
 id = "0009"
 title = "W01 checks W01.1–W01.8 and scripts/launch-app.sh"
-status = "review"
+status = "done"
 waypoint = "W01"
 kind = "test"
 priority = 0
 owner = "checks-w01 (sonnet)"
 depends_on = []
 created = 2026-11-28T03:30:00Z
-updated = 2026-11-28T06:00:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T08:20:00Z
+evidence = ["evidence/W02/check-full-pass.log", "evidence/W01/checks-report.md", "evidence/W01/xcode-hello.png"]
+closed_reason = "All W01 checks pass; the screenshot path of launch-app.sh ran for real"
 +++
 
 Write `scripts/checks/W01.1.sh` … `W01.8.sh` and `scripts/launch-app.sh` against the contract in

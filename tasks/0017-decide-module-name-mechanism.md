@@ -21,3 +21,8 @@ by the time W04 needs it, the orchestrator decides and records it.
 
 - A `DECISIONS.md` entry settles the mechanism, and the W04 Mode B hello imports a Yiddish-named
   module through it in all three build paths.
+
+## Decided
+
+The user ruled on 2026-11-28 (D-0022): B→C writes the mangled module name (`import _יסוד`); no
+alias flags. This task stays open until W04 proves it in all three build paths.

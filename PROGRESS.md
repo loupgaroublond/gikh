@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T07:40Z.
+Last updated: 2026-11-28T08:20Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -13,9 +13,9 @@ Run every check: `scripts/check.sh`.
 | Waypoint | Goal | Status |
 |---|---|---|
 | **W00** Scaffolding | Infrastructure every later waypoint relies on | **done** — tag `w00-done` (`6fdb74b`), pushed |
-| **W01** Toolchain risk spike | Prove every build path and naming assumption | 6 of 8 criteria pass; 2 wait for an unlocked screen ◀ WE ARE HERE |
-| **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | all checks pass and reviewed; tag waits for W01 |
-| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | tests and checks locked; implementation in progress |
+| **W01** Toolchain risk spike | Prove every build path and naming assumption | every check passes, screenshots taken; final review, then tag `w01-done` |
+| **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | every check passes and reviewed; tag `w02-done` follows W01's |
+| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | tests and checks locked; implementation in progress ◀ WE ARE HERE |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | not started |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
@@ -57,24 +57,25 @@ locked like the tests, each check is a standalone script, the runner verifies th
 fails. The lock-change process (decision entry → reviewer sign-off → `Lock-Change:` trailer) was
 used for real twice. Risks that remain are listed in D-0011 and D-0012 for you to judge.
 
-## Current waypoint: W01 — Toolchain risk spike
+## W01 — Toolchain risk spike: every check passes; being reviewed for its tag
 
-`scripts/check.sh`: 27 lines pass, 2 fail (`evidence/W02/check.log`). The two failures are the
-W01 screenshots. **W01 is not reached and not tagged.** It waits for two things from you: an
-unlocked screen, and an answer on module names (W01.1 is a stop criterion; see D-0020).
+`scripts/check.sh` passes in full at `abd5e30`: 29 lines, 0 failures, with the screen unlocked
+(`evidence/W02/check-full-pass.log`). Screenshots: `evidence/W01/xcode-hello.png`,
+`evidence/W01/xcode-yiddish.png`. You ruled on module names (D-0022). Tags `w01-done` and
+`w02-done` go on `abd5e30` once the last review is in (D-0023).
 
 | Check | What it proves | Result |
 |---|---|---|
-| W01.1 _(stop)_ | Target with Hebrew letters, leading ״, internal ־ builds; another target imports it by name | check passes, but **only through `-module-alias`**; the reviewer does not accept it as met as worded. Needs your answer (D-0014, D-0020) |
+| W01.1 _(stop)_ | Target with Hebrew letters, leading ״, internal ־ builds; another target imports it by name | PASS for the target name; the compiled module is `_פרוב_מאדול`. Settled by your ruling: B→C writes the mangled name (D-0022) |
 | W01.2 _(stop)_ | A Yiddish-named module re-exports Foundation | PASS |
 | W01.3 _(stop)_ | Type `״דאטן` and local `דאטן` coexist; declared names with ״ and ־ compile (W01.3b) | PASS |
 | W01.4 _(stop)_ | A `.gikh`-only package builds through the plugin; nothing generated outside `.build/` | PASS |
 | W01.5 | `gikh compile hello.gikh` produces a working executable | PASS |
-| W01.6 _(stop)_ | xcodegen SwiftUI app from one `.gikh` builds, launches, screenshot | **FAIL** — builds with warnings as errors, launches, alive after 10 s; screenshot impossible: screen locked |
+| W01.6 _(stop)_ | xcodegen SwiftUI app from one `.gikh` builds, launches, screenshot | PASS, screenshot saved |
 | W01.7 _(stop)_ | A deliberate error is reported at `<file>.gikh:N` by `swift build` and `xcodebuild` | PASS (`main.gikh:7`, `error.gikh:16`) |
-| W01.8 _(stop)_ | Xcode app with Yiddish product and target names builds and launches | **FAIL** — builds as `״העלא־אפ.app`, launches, alive after 10 s; screenshot impossible: screen locked |
+| W01.8 _(stop)_ | Xcode app with Yiddish product and target names builds and launches | PASS as `״העלא־אפ.app`, screenshot saved |
 
-Tasks (W01): 3 done, 1 in review, 1 blocked, 2 open.
+Tasks (W01): 5 done, 1 in progress (review and tag), 1 open (0008).
 
 **What the spike found** (full reports: `evidence/W01/spike-report.md`, `checks-report.md`):
 
@@ -88,7 +89,7 @@ Tasks (W01): 3 done, 1 in review, 1 blocked, 2 open.
 - Plugin builds print a build-system warning about `.gikh` files that warnings-as-errors does
   not catch (task 0018).
 
-## W02 — Orthography and lexicon core: every check passes; not tagged until W01 is
+## W02 — Orthography and lexicon core: every check passes; tag follows W01's
 
 | Check | What it proves | Result |
 |---|---|---|
@@ -147,70 +148,44 @@ none.** 16 waypoints remain.
 - [D-0019](DECISIONS.md) choices made while implementing W02
 - [D-0020](DECISIONS.md) W02 review follow-ups; **W01.1 is not "met as written"**
 - [D-0021](DECISIONS.md) W03 design: Mode B lexer, keyword table, parsing roles
+- [D-0022](DECISIONS.md) **module names: B→C writes the mangled name (your ruling)**
+- [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 
 ## Waiting for the user
 
-**1. Please unlock the Mac and keep the display awake.** W01.6 and W01.8 need a window
-screenshot, which is impossible with the screen locked. Every later GUI waypoint (W04, W09, W10)
-needs the same. After unlocking, `scripts/check.sh` should pass in full.
+Nothing blocks the work. **Every open question is explained in [`QUESTIONS.md`](QUESTIONS.md)**,
+with examples, options, the default in use and the cost of changing it later. In short:
 
-**2. Module names (D-0014).** SwiftPM cannot produce a module literally named `״יסוד`. Pick one:
-alias flags on every consumer; B→C rewrites the import to `_יסוד`; or module names without ״
-and ־. **W01 cannot be tagged without your answer** (W01.1 is a stop criterion, D-0020).
+| | Question | Default in use |
+|---|---|---|
+| A1 | װ / ײ ligatures, or two letters? | as each entry was written; the other form is a variant |
+| A2 | How much pointing in the canonical keywords? | exactly as your list spells them |
+| A3 | ביבליאָטעק or ביבליאטעק? An English name for the library? | pointed; no English name |
+| A4 | Words ending in a p- or f-sound vs "always a final form" | pointed last letters are left alone |
+| A5 | Acronyms: final form after ״? | yes (רמב״ם) |
+| A6 | One English word as a Yiddish compound | one word, no maqaf |
+| A7 | יסוד as the Yiddish of the English word `foundation` | yes |
+| A8 | Forbid U+061C, U+00AD, U+FEFF in names too? | yes |
+| B1 | Bare regex literals vs flipped key-path slashes | Mode B regexes only as `#/…/#` |
+| B2 | A literal `/(` inside string text | must be written with an escape |
+| B3 | Which spellings are "all Swift keywords"; where attributes go | 114 keywords; attributes via dictionary 5 |
+| B4 | Compound keywords built from words, or their own words? | built from words |
+| B5 | A name sharing a reserved keyword's Yiddish word | allowed; needs backticks |
+| B6 | Suggested words in the compiled keyword table | canonical first, then suggested |
+| C1 | Review the 66 keyword suggestions | in use as placeholders |
+| C2 | Accepted risks in the test lock | see D-0011, D-0012 |
+| C3 | jj workspaces for parallel agents | one checkout, disjoint paths |
 
-**3. Orthography and translation questions from the W02 design** (none blocks the work; each
-has a working default, shown in brackets; details in `evidence/W02/design-report.md`):
+Answered: module names (D-0022).
 
-1. **װ or וו?** The keyword list spells every double vav as two letters (וועקסל, וואַרטן); the
-   ligature װ is a single key on the layout. Which is official? [as the list spells them]
-2. **Pointing "only where needed":** keep the pointing in פֿונקציע, פֿאַר, אַנדערש, לאָז, טאָן
-   and the rest, or drop some? [kept exactly as listed]
-3. **ביבליאָטעק or ביבליאטעק?** Approved pointed; written unpointed everywhere else in the
-   design doc. Does the library have an English (Mode A) name at all? [pointed; no English name]
-4. **Word-final p and f.** Rule 3 says the last letter takes its final form, but a final p-sound
-   is written with non-final פּ (קאָפּ), and ףּ is not an allowed letter. [a pointed last letter
-   is left as it is; only bare letters get final forms]
-5. **Acronyms ending after ״:** final form (רמב״ם) or not (ק״מ)? [final form]
-6. **One English word as a Yiddish compound:** must it be one word with no maqaf? [yes]
-7. **יסוד = English `Foundation`**, so `import Foundation` ↔ `אימפּאָרט ״יסוד`? [yes; the
-   canonical file says `english: foundation`, which an agent inferred: task 0031]
-8. **Other invisible characters in names** (U+061C, U+00AD, U+FEFF): forbid them too?
-   [yes, planned as task 0026]
-
-**5. Questions from the W03 design** (the first two are real contradictions in the design doc;
-no locked test depends on them yet; working defaults in brackets; details in
-`docs/mode-b-lexer.md` §13):
-
-1. **Bare regex literals.** With slashes flipped, a Mode B `/` is both the key-path backslash
-   and the regex delimiter, and the text cannot tell them apart: `f(/.א, /.ב)` is two key paths
-   or one regex. [Mode B regexes are written only as `#/…/#`; importing English code with a bare
-   regex reports it]
-2. **A literal `/(` inside string text** reads as the flipped interpolation. [it must be written
-   with an escape; string text is never changed]
-3. **Which spellings count as "all Swift keywords"?** [a list of 114; `_`, the `#file` family
-   and attribute names such as `@escaping` go through the macro dictionary instead]
-4. **Compound keywords built from words** (`willSet` = will + set, `Self` = ״ + self), or their
-   own single words? [built from words]
-5. **A name whose Yiddish word is also a reserved keyword's word** must be written in backticks
-   in Mode B. Accept, or forbid such sharing? [accept]
-6. **Suggested words in the keyword table**: the design doc says the table is generated from
-   the canonical lexicon. [canonical first, suggested where there is no canonical word]
-
-**4. Keyword suggestions are ready for your review** (no action needed for the build): 66 Swift
-keywords drafted in `lexicon/suggested.yaml`, with alternatives, origin and reasoning for each in
-`lexicon/candidates.yaml`; a table to skim is in `evidence/translations/keywords-report.md`. The
-translator is least sure of any→אַבי, super→סופּער, unowned→הפֿקר, default→געוויינטלעך,
-init→שאַפֿן, and notes that canonical guard→היטער is a noun where the other statement keywords
-are infinitives. Nothing is approved until you move it to canonical.
+**GUI checks need an unlocked screen.** W01.6 and W01.8 (and later W04, W09, W10) take window
+screenshots. They passed while the screen was unlocked on 2026-11-28; a full `check.sh` run with
+the screen locked fails those two lines with a message that says so.
 
 For information:
 
-- Local `main` is one commit (`18fae58`, the v5 design docs) ahead of `origin/main`. Pushing
-  `attempt-003` publishes that commit on the `attempt-003` branch only; `main` is not pushed.
+- Local `main` is one commit (`18fae58`, the v5 design docs) ahead of `origin/main`. Only
+  `attempt-003` and the waypoint tags are pushed; `main` is not.
 - Your uncommitted `.explainer/index.html` is in its own jj change `xsylytow` on top of `main`.
-- **Open question (D-0007):** how parallel coding subagents should be isolated in this jj
-  repository (jj workspaces are the likely answer). Until it is settled, coding subagents run one
-  at a time in the main checkout.
-- **Accepted risks in the lock (D-0011, D-0012)** are listed there for your review.

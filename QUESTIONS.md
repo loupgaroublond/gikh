@@ -1,0 +1,273 @@
+# Questions for the user
+
+Every question the build has raised that only you can answer. None blocks the work: each has a
+**working default** that is in use now. Answer in any order, in any form; an answer that differs
+from the default becomes a task to change what was built on it.
+
+The short list is in [`PROGRESS.md`](PROGRESS.md). This file explains each one: what the question
+is, an example, the options and what each costs, and what the default is.
+
+Answered so far: **module names** (2026-11-28) — see [D-0022](DECISIONS.md).
+
+---
+
+## A. Orthography
+
+### A1. Double vav and double yud: ligature or two letters?
+
+The keyword list in the design doc spells every double vav as two separate letters:
+וועקסל (`switch`), וואַרטן (`await`), וואַרפֿן (`throw`), פּריוואַט (`private`). The design doc
+also says the ligatures װ ױ ײ are allowed letters and single keys on the Yiddish – QWERTY layout.
+To Swift, װ (one character) and וו (two) are different names, so each word needs exactly one
+official spelling, and `gikh fmt` rewrites the other into it.
+
+The keyword suggestions drafted since then made this visible: the translator kept double vav as
+two letters, to match your list, but wrote double yud as the ligature ײ. So the lexicon now
+mixes the two conventions.
+
+- **Option 1: two letters everywhere** (וו, יי, וי). Matches your keyword list as written.
+  Typing either form works, because `fmt` rewrites the ligature to two letters.
+- **Option 2: ligatures everywhere** (װ, ײ, ױ). Closer to YIVO practice. Your 29 canonical
+  keywords would be respelled (5 of them contain וו).
+- **Option 3: decide per word.** Most freedom, hardest to remember.
+
+**Default in use:** each word is spelled as its entry was written (your list: two vavs; the
+drafted keywords: ײ for double yud, וו for double vav), with the other spelling recorded as a
+variant. **Cost of changing later:** small. It is a respelling of lexicon entries, and every
+`.gikh` file is regenerated or passed through `fmt`.
+
+### A2. How much pointing do the canonical keywords keep?
+
+The design says: "Pointing is required only where Yiddish needs it for precision… Where a point is
+not needed, the official spelling omits it." Your keyword list is fully pointed in the YIVO
+manner: פֿונקציע, פֿאַר, אַנדערש, לאָז, טאָן, כאַפּן, אַסינכראָן, פּראָטאָקאָל. The design doc
+itself calls the list "canonical, pending a review of its spelling under the v5 orthography".
+
+The question is where "needed for precision" stops. For example:
+
+| Word | As listed | Minimal reading |
+|---|---|---|
+| `let` | לאָז | לאז |
+| `func` | פֿונקציע | פונקציע |
+| `for` | פֿאַר | פאר |
+| `private` | פּריוואַט | פריוואט |
+
+- **Option 1: keep full YIVO pointing** as listed. Familiar to readers of standard Yiddish;
+  more keystrokes (though each pointed letter is one key).
+- **Option 2: point only to tell words apart** (for example פּ versus פֿ where both readings
+  exist). Fewer marks; needs a per-word ruling.
+- **Option 3: no pointing in keywords.**
+
+**Default in use:** exactly as your list spells them, and the drafted suggestions follow the
+same full-pointing style so the lexicon is consistent. **Cost of changing later:** small, as A1.
+
+### A3. ביבליאָטעק or ביבליאטעק? And does the library have an English name?
+
+You approved the library name pointed, **ביבליאָטעק** (over ביבליאָטעקן). Everywhere else the
+design doc writes it unpointed, ביבליאטעק, including as the umbrella module's name. One of them
+has to be the official spelling.
+
+Separately: in Mode A (English), what is this library called? It has no Apple original to map
+back to. If English code says `import ביבליאטעק`, it is the one Yiddish word in an English file;
+if it has an English name (say `Bibliotek` or `GikhLibrary`), the lexicon needs that entry.
+
+**Default in use:** pointed, as approved, with no English name (the entry is Yiddish-only).
+**Cost of changing later:** small now; it grows once ביבליאטעק's modules exist (W07).
+
+### A4. Words that end in a p-sound or an f-sound
+
+Spelling rule 3 says the last letter of each word takes its final form, including before a maqaf.
+That is clear for ך ם ן ץ. For פ it collides with standard spelling:
+
+- A final **f** is written ף (שיף). Is it written with rafe, ףֿ? The design's allowed pointed
+  letters include פֿ but no pointed final form.
+- A final **p** is written with the *non-final* letter and a dagesh: קאָפּ, not קאָף. ףּ is not
+  in the allowed set either.
+
+So the rule "always a final form" cannot be applied to a word ending in פּ without either
+breaking standard spelling or leaving the allowed letters.
+
+- **Option 1 (default):** final forms apply only to bare letters. A pointed last letter is left
+  as it is: קאָפּ stays קאָפּ; a final f is plain ף.
+- **Option 2:** final f keeps its rafe, ףֿ (add it to the allowed letters).
+- **Option 3:** something else you prefer.
+
+**Cost of changing later:** small; it is one function and a handful of tests (changed through
+the reviewed lock-change process).
+
+### A5. Acronyms: does the last letter take a final form?
+
+The suggested pattern writes an acronym in Hebrew letters with a gershayim before the last letter:
+`URL` → ור״ל. When the last letter has a final form, Hebrew-script practice goes both ways:
+רמב״ם (final mem) but ק״מ for kilometre (non-final).
+
+**Default in use:** the mechanical rule: the last letter takes its final form (as רמב״ם).
+Each acronym is still your own decision, so this only sets what agents suggest.
+
+### A6. One English word that is a compound in Yiddish
+
+Some English words are most naturally two words in Yiddish. The maqaf already means "camelCase
+boundary", so if `fallthrough` were דורך־פֿאַלן, it would read back as `fallThrough` and the
+round trip to English would break.
+
+**Default in use:** one English word is always one Yiddish word with no maqaf (דורכפֿאַלן).
+The alternative is a second joiner character for "compound inside one English word", which the
+design doc has not got.
+
+### A7. יסוד as the Yiddish for the English word "Foundation"
+
+You approved **יסוד** for the Foundation wrapper module. For `import Foundation` to become
+`אימפּאָרט ״יסוד` and back, the lexicon needs an ordinary word entry: English `foundation` ↔
+Yiddish יסוד (capitalized `Foundation` then gets the ״ automatically). An agent added
+`english: foundation` to that canonical entry; you approved the word for the module, not
+necessarily as the translation of the English word in general (so `foundationDate` would become
+יסוד־דאַטע).
+
+**Default in use:** yes, as described. Confirm or correct (task 0031).
+
+### A8. Other invisible characters inside names
+
+The design forbids invisible format characters in names and lists three ranges. Three more
+characters outside those ranges have the same effect: U+061C (Arabic letter mark, a bidi
+control), U+00AD (soft hyphen) and U+FEFF. A name containing one looks identical to the name
+without it, and Swift treats them as two different names.
+
+**Default in use:** the lexer already rejects all of them in code; the plan (task 0026) is to
+reject them in every name everywhere. Say if you want only the ranges the design lists.
+
+---
+
+## B. The Mode B language
+
+### B1. Regex literals and flipped slashes cannot both be written bare
+
+The design flips slashes in Mode B: `/` is the key-path and interpolation backslash, `\` is
+division. It also says regex literals are "kept exactly as they are, delimiters and contents
+alike". A bare regex literal is delimited by `/`. So in Mode B one character starts both:
+
+```
+f(/.א, /.ב)
+```
+
+This is either two key paths (`\.a` and `\.b`) or one regex literal `/.a, /` followed by `.b)`.
+The text cannot tell them apart; Swift's own parser accepts the regex reading without an error.
+
+- **Option 1 (default): in Mode B, regex literals are written only in the extended form,
+  `#/…/#`**, which is unambiguous. Importing English code that contains a bare regex converts it
+  to the extended form and reports it. Costs: the round trip back to English gives `#/…/#`
+  where the original had `/…/` (same meaning, different bytes).
+- **Option 2: Swift's heuristics decide.** No new rule, but some lines that were meant as key
+  paths silently become regexes.
+- **Option 3: do not flip the key-path slash**, only division and interpolation.
+
+The design doc already parks "how regexes should work in Gikh". No locked test depends on this
+yet. **Cost of changing later:** moderate once A↔B exists (W06).
+
+### B2. A literal `/(` inside a string
+
+Interpolation is flipped: Mode B writes `"/(נאמען)"` for Swift's `"\(name)"`. The design also
+says "the text inside string literals … is never changed". Then a string whose text really
+contains the two characters `/(` — a URL fragment, a date format, a file path — cannot be written
+in Mode B: it would be read as an interpolation.
+
+- **Option 1 (default): string text is never changed; a literal `/(` must be written with an
+  escape** (`\u{2F}(`). Importing English code with such a string rewrites it that way, so the
+  round trip back gives the escaped form, not the original bytes.
+- **Option 2: in Mode B, `\(` means a literal `/(`** (the mirror image of Swift). Every round
+  trip is exact, but string text then differs between modes, which contradicts the sentence
+  quoted above.
+
+Rare in practice. No locked test depends on it yet.
+
+### B3. Which words count as "all Swift keywords"?
+
+The design says all Swift keywords are translated, with no exceptions. The working list has 114
+spellings: every declaration, statement, expression and pattern keyword, the contextual ones,
+`true`/`false`/`nil`, `self`/`Self`/`Any`, and the `#if` family.
+
+Left out of the *keyword* table and sent to the macros-and-selectors dictionary instead:
+
+- `_` (not a word),
+- `#file`, `#line`, `#function` and their relatives (in Swift 6 these are macros),
+- **attribute names**: `@escaping`, `@MainActor`, `@available`, `@objc`… The design doc lists
+  `@main` with the macros and never says where attributes are translated.
+
+**Default in use:** as above; attributes get Yiddish names through dictionary 5 when it is built
+(W07). Say if you want attributes treated as keywords instead.
+
+### B4. Compound keywords: built from words, or their own words?
+
+`willSet`, `didSet`, `fileprivate`, `associatedtype`, `Self`, `Any` are compounds or capitalized
+forms. The lexicon holds single lower-case words.
+
+- **Option 1 (default): build them with the ordinary casing rules**: `willSet` is the word for
+  `will`, a maqaf, the word for `set`; `Self` is ״ plus the word for `self`. Nothing new in the
+  lexicon, and it stays consistent with how names are formed.
+- **Option 2: give some of them their own single word** (the translator proposes פֿאַרן־שטעלן
+  and נאָכן־שטעלן for `willSet` and `didSet`, "before setting" and "after setting", which read
+  better than a literal will-set).
+
+Option 2 needs a small lexicon extension (an entry whose English is a compound). Tell me which
+keywords, if any, deserve it.
+
+### B5. A name that shares its Yiddish word with a reserved keyword
+
+One Yiddish word may serve several English words. If an API word shares its Yiddish word with a
+*reserved* keyword — say `repeat` (keyword) and `again` both became נאָכאַמאָל — then a variable
+named `again` would be the keyword's word in Mode B, and would have to be written in backticks,
+exactly as English Swift requires for a variable named `repeat`.
+
+- **Option 1 (default): allow the sharing; the lexicon check reports it; such names need
+  backticks.**
+- **Option 2: forbid it**: a reserved keyword's Yiddish word may not be used for any other
+  English word. Stricter lexicon, no backtick surprises.
+
+### B6. May suggested words appear in the compiled keyword table?
+
+The design says the keyword table is "generated from the canonical lexicon". Only 29 of the 114
+keywords are canonical. If the table used canonical words only, the other 85 keywords would stay
+English in Mode B, which breaks the 100%-Yiddish rule; the handover says never to block on
+translations.
+
+**Default in use:** canonical first, suggested where there is no canonical word; every row
+records which tier it came from, so a report can list what is still only suggested.
+
+---
+
+## C. For your review, when you have time
+
+### C1. Keyword suggestions
+
+66 Swift keywords are drafted in `lexicon/suggested.yaml`. For each, `lexicon/candidates.yaml`
+records the alternatives with origin, register, etymology and the reason for the pick. A table
+to skim: `evidence/translations/keywords-report.md`. Nothing is approved until you move it to
+`lexicon/canonical.yaml`.
+
+The translator is least sure of:
+
+| English | Suggested | Doubt |
+|---|---|---|
+| `any` | אַבי | colloquial; "any at all" |
+| `super` | סופּער | a loanword that reads as "great" |
+| `unowned` | הפֿקר | witty, but "ownerless property" may be too strong |
+| `default` | געוויינטלעך | "usual"; a noun might fit `default:` better |
+| `init` | שאַפֿן | the API word `create` will want the same word |
+
+It also notes that canonical `guard` → היטער is a noun ("guardian") where the other statement
+keywords are verbs.
+
+### C2. Risks accepted in the test lock
+
+The lock that stops tests being rewritten to pass was attacked by an independent reviewer over
+six rounds. What remains open is written in [D-0011 and D-0012](DECISIONS.md): nothing can prove
+a "Reviewed by" line is true (it is in history for you to audit); history rewritten before a
+waypoint tag is pushed cannot be seen from inside the repository; a check could start a
+background process timed to change and restore files; local tags can be deleted or faked (the
+pushed tags are the anchor).
+
+### C3. How parallel coding agents are isolated
+
+You left jj workspaces for subagents "tbd". So far agents have shared the main checkout on
+disjoint paths, one build at a time (D-0013), which worked but makes concurrent builds collide.
+From W04 on, more work could run in parallel if each agent had its own jj workspace. Say if you
+want that, or want to keep everything in one checkout.

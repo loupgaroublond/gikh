@@ -1,0 +1,10 @@
+target name: ״העלא־אפ
+built: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/shots/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app
+launch-app: started pid 79869 (/Users/yankee/.claude/jobs/7b2fa5e1/tmp/shots/Spikes/xcode-yiddish/.build/DerivedData/Build/Products/Debug/״העלא־אפ.app/Contents/MacOS/״העלא־אפ)
+launch-app: still running after 10s
+launch-app: window id 12247
+launch-app: screenshot 900x450 distinct=64
+launch-app: saved screenshot /var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.zOwgbx2wgP/xcode-yiddish.png
+launch-app: app ran 10s and was stopped
+evidence saved: evidence/W01/xcode-yiddish.png
+xcode-yiddish built as ״העלא־אפ.app, stayed running 10s, screenshot taken

@@ -1,0 +1,9 @@
+built: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/shots/Spikes/xcode-hello/.build/DerivedData/Build/Products/Debug/XcodeHello.app
+launch-app: started pid 79299 (/Users/yankee/.claude/jobs/7b2fa5e1/tmp/shots/Spikes/xcode-hello/.build/DerivedData/Build/Products/Debug/XcodeHello.app/Contents/MacOS/XcodeHello)
+launch-app: still running after 10s
+launch-app: window id 12234
+launch-app: screenshot 900x450 distinct=64
+launch-app: saved screenshot /var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.jpPjdltnaw/xcode-hello.png
+launch-app: app ran 10s and was stopped
+evidence saved: evidence/W01/xcode-hello.png
+xcode-hello built with warnings as errors, stayed running 10s, screenshot taken

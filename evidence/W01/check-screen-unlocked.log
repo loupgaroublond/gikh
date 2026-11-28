@@ -1,0 +1,39 @@
+# check.sh 2026-11-28T06:04:56Z commit 0e09012d4c792f800add8d93860a6752507a49f4 tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W00.1 swift build (with tests), warnings as errors
+PASS W00.2 check.sh prints PASS/FAIL per check and fails on any FAIL
+PASS W00.3 lock verifier rejects edited, unlocked, missing and symlinked files
+PASS W00.4 task files are valid
+PASS W00.5 PROGRESS.md ladder and DECISIONS.md template
+PASS W00.6 working branch pushed and w00-done tagged
+FAIL W00.7 swift test runs exactly the expected number of tests and they pass — swift test failed (full log: .build/check-logs/W00.7.log)
+PASS W01.1 a SwiftPM target named with Hebrew letters, leading ״ and internal ־ builds, and another target imports it
+PASS W01.2 a Yiddish-named module holding only "@_exported import Foundation" gives an importer Foundation's Date
+PASS W01.3 type ״דאטן and local דאטן coexist in one scope, and the Yiddish-named program runs with the expected output
+PASS W01.3b declared names with a leading ״ and an internal ־ compile and run (W01.3, first sentence)
+PASS W01.4 a package whose only source is one .gikh file builds through the plugin, runs, and leaves no new files
+PASS W01.5 gikh compile hello.gikh -o <path> produces an executable that prints the expected output, leaving nothing next to the source
+PASS W01.6 xcodegen SwiftUI app whose only source is one .gikh builds with warnings as errors, launches, stays up 10s, screenshot saved
+PASS W01.7 a deliberate error in a .gikh file is reported as <file>.gikh:N in both swift build and xcodebuild output
+PASS W01.8 an Xcode app whose target and product names are Yiddish (leading ״, internal ־) builds as <name>.app and launches
+PASS W02.0 lexicon files load and every validation rule rejects what it should
+PASS W02.1 every allowed pointed letter normalizes to the stored form; normalizing is idempotent
+PASS W02.2 a name containing a format character is rejected with its position
+PASS W02.3 final forms at the end of every word, including before a maqaf; non-final elsewhere
+PASS W02.4 English → Yiddish → English is identical for the fixture names, acronyms included
+PASS W02.5 known spelling variants rewrite to the official spelling; unknown words are untouched
+PASS W02.6 duplicate Yiddish form or signature in one namespace fails loading, naming both entries
+PASS W02.7 canonical wins over suggested, and the conflict is reported
+PASS W02.8 the lexicon check reports exactly the words missing from canonical and suggested
+PASS W02.9 the real lexicon/ loads cleanly and no suggested entry conflicts with canonical
+FAIL W03.0 the Mode B lexer accounts for every input scalar, reports exact positions and rejects malformed input — the W03_0_ tests failed or crashed (swift test exit 1) (full log: .build/check-logs/W03.0.log)
+FAIL W03.1 every keyword converts Yiddish → English and back; the table is generated from the lexicon — the W03_1_ tests failed or crashed (swift test exit 1) (full log: .build/check-logs/W03.1.log)
+FAIL W03.2 bidi markers between tokens are removed; a marker inside a name is an error — the W03_2_ tests failed or crashed (swift test exit 1) (full log: .build/check-logs/W03.2.log)
+FAIL W03.3 division, key paths and the interpolation backslash flip; string text, comments and regex literals do not — the W03_3_ tests failed or crashed (swift test exit 1) (full log: .build/check-logs/W03.3.log)
+FAIL W03.4 every string-literal form round-trips exactly — the W03_4_ tests failed or crashed (swift test exit 1) (full log: .build/check-logs/W03.4.log)
+FAIL W03.5 swift-syntax parses the converted corpus with no errors and every name has its expected role — the W03_5_ tests failed or crashed (swift test exit 1) (full log: .build/check-logs/W03.5.log)
+FAIL W03.6 contextual keywords used as names are handled as Swift handles them — the W03_6_ tests failed or crashed (swift test exit 1) (full log: .build/check-logs/W03.6.log)
+FAIL W03.7 the compiled keyword table is exactly what the real lexicon/ generates — Sources/GikhCore/Generated/CompiledKeywordTable.swift is missing or empty (full log: .build/check-logs/W03.7.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 28 passed, 9 failed
