@@ -559,6 +559,13 @@ builds/
 
 Directory names with ״ and ־ are raw U+05F4 and U+05BE.
 
+**Blank lines carry an RLM.** Every blank line of the four `.gikh` build fixtures holds exactly
+one `⟨RLM⟩` and its line end, because `gikh fmt` form starts every line with RLM (design doc,
+bidi rule 1) and from W05 the build plugin rejects unformatted `.gikh` files (W05.6); writing them
+so now avoids a lock change then. A marker-only line produces no Mode C token, so the Mode C text,
+the source maps, the program output and every position in §4.6 and §6.3 are the same as with empty
+lines. The corpus fixtures of §1.5 are not built by the plugin and keep their empty lines.
+
 #### `wrapper/Package.swift`
 
 ```swift
@@ -648,15 +655,15 @@ is then a lock change.
 
 ```text
 ⟨RLM⟩⟨RLI⟩אימפ⟨U+05BC⟩א⟨U+05B8⟩רט ״פרוב־יסוד⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩⟨RLI⟩סטרוקטור ״באגריסונג {⟨PDI⟩
 ⟨RLM⟩    ⟨RLI⟩לא⟨U+05B8⟩ז נאמען: ״שורה⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩    ⟨RLI⟩פ⟨U+05BF⟩ונקציע טעקסט() -> ״שורה {⟨PDI⟩
 ⟨RLM⟩        ⟨RLI⟩צוריק ⟨FSI⟩"שלום, /(נאמען)!"⟨PDI⟩⟨PDI⟩
 ⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
 ⟨RLM⟩⟨RLI⟩}⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩⟨RLI⟩לא⟨U+05B8⟩ז באגריסונג = ״באגריסונג(נאמען: ⟨FSI⟩"גיך"⟨PDI⟩)⟨PDI⟩
 ⟨RLM⟩⟨RLI⟩דרוקן(באגריסונג.טעקסט())⟨PDI⟩
 ⟨RLM⟩⟨RLI⟩פ⟨U+05BF⟩א⟨U+05B7⟩ר שלום־ווארט אין [⟨FSI⟩"א"⟨PDI⟩, ⟨FSI⟩"ב"⟨PDI⟩] {⟨PDI⟩
@@ -789,7 +796,7 @@ Tasks 0059 and 0060 (kind `fallback`) are created with the design (`tasks/0059-�
 
 ```text
 ⟨RLM⟩⟨RLI⟩אימפ⟨U+05BC⟩א⟨U+05B8⟩רט ״פרוב־בליקן⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩⟨RLI⟩סטרוקטור ״העלא־אפ: ״אפ {⟨PDI⟩
 ⟨RLM⟩    ⟨RLI⟩בא⟨U+05B7⟩שטימען גוף: ״פענצטער־גרופע<״באגריסונג> {⟨PDI⟩
 ⟨RLM⟩        ⟨RLI⟩״פענצטער־גרופע {⟨PDI⟩
@@ -797,15 +804,15 @@ Tasks 0059 and 0060 (kind `fallback`) are created with the design (`tasks/0059-�
 ⟨RLM⟩        ⟨RLI⟩}⟨PDI⟩
 ⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
 ⟨RLM⟩⟨RLI⟩}⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩⟨RLI⟩סטרוקטור ״באגריסונג: ״בליק {⟨PDI⟩
 ⟨RLM⟩    ⟨RLI⟩לא⟨U+05B8⟩ז טעקסט = ⟨FSI⟩"שלום, גיך!"⟨PDI⟩⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩    ⟨RLI⟩בא⟨U+05B7⟩שטימען גוף: ״יעדער־בליק {⟨PDI⟩
 ⟨RLM⟩        ⟨RLI⟩״יעדער־בליק(״טעקסט(טעקסט).אויספולונג(80))⟨PDI⟩
 ⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
 ⟨RLM⟩⟨RLI⟩}⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩⟨RLI⟩״העלא־אפ.הויפט()⟨PDI⟩
 ```
 
@@ -815,7 +822,7 @@ only suggested. The program starts through the forwarder for `App.main()` instea
 
 #### `error-app/Sources/main.gikh` (19 lines)
 
-`hello-app/Sources/main.gikh` with **line 13** (the empty line) replaced by:
+`hello-app/Sources/main.gikh` with **line 13** (the blank line, `⟨RLM⟩` alone) replaced by:
 
 ```text
 ⟨RLM⟩    ⟨RLI⟩לא⟨U+05B8⟩ז צאל = ״פרוב־בליקן.ניט־דא()⟨PDI⟩
@@ -828,12 +835,12 @@ Xcode reports `…/main.gikh:13:18: error: module '_פרוב_בליקן' has no 
 
 ```text
 ⟨RLM⟩⟨RLI⟩אימפ⟨U+05BC⟩א⟨U+05B8⟩רט ״פרוב־יסוד⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩⟨RLI⟩פ⟨U+05BF⟩ונקציע רעכענען() -> ״צאל {⟨PDI⟩
 ⟨RLM⟩    ⟨RLI⟩לא⟨U+05B8⟩ז רעזולטאט = ״פרוב־יסוד.ניט־דא()⟨PDI⟩
 ⟨RLM⟩    ⟨RLI⟩צוריק רעזולטאט⟨PDI⟩
 ⟨RLM⟩⟨RLI⟩}⟨PDI⟩
-
+⟨RLM⟩
 ⟨RLM⟩⟨RLI⟩דרוקן(⟨FSI⟩"/(רעכענען())"⟨PDI⟩)⟨PDI⟩
 ```
 
