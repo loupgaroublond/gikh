@@ -468,3 +468,54 @@ Newest entries are at the bottom. IDs are never reused.
   the user's answer first).
 - **Why:** the reviewer's findings must not be lost, and an overstated claim must be corrected
   where it was made.
+
+## D-0021 — W03 design: Mode B lexer, keyword table, parsing roles
+
+- **Date:** 2026-11-28
+- **Decided by:** design-w03 (claude-opus); reviewed and accepted by orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0033-w03-design.md
+- **Decision:** The design is `docs/mode-b-lexer.md`, the API skeleton is in `Sources/GikhCore/`
+  (`TextPosition`, `KeywordTable`, `ModeBLexer`, `ModeBParser`), the test plan is
+  `docs/w03-test-plan.md`. The designer's report, `evidence/W03/design-report.md`, lists 20
+  choices with alternatives and reasons; they are adopted as written. The ones that shape later
+  waypoints:
+  1. **The lexer converts every whole-word occurrence of a keyword's Yiddish word to English,
+     in every position, and swift-syntax decides whether it is a keyword or a name.** A
+     converted word that swift-syntax reads as an identifier is a name. Swift's own rules for
+     contextual keywords therefore apply unchanged (W03.6).
+  2. **The token stream is lossless** (whitespace, markers and comments are tokens; every token
+     keeps its Mode B text and source range), which is what W04's source map and W05's
+     byte-exact round trip need.
+  3. **Every operator containing a slash is flipped**, not only division. Comment delimiters
+     are not flipped.
+  4. **The compiled keyword table is a checked-in generated Swift file**
+     (`Sources/GikhCore/Generated/CompiledKeywordTable.swift`), written by
+     `gikh lexicon --keyword-table lexicon`, with a check that it is current. A build plugin
+     was rejected (the `gikh` tool is itself built by a plugin in consumers' builds).
+  5. **The table covers a fixed list of 114 keyword spellings.** Compound, capitalized and `#`
+     keywords are built from lexicon words by W02's name conversion (`willSet` = will + set,
+     `Self` = ״ + self); the lexicon needs no new fields.
+  6. **Canonical and suggested words both feed the table**, canonical first; each row records
+     its tier. (The design doc says "generated from the canonical lexicon"; without suggested
+     words most keywords would have no Yiddish yet. Question 7 for the user.)
+  7. **In code, the lexer rejects every default-ignorable or bidi-control character** other
+     than Gikh's own markers between tokens (task 0026's default), and matches keywords by
+     exact scalars (task 0029).
+  8. **Roles are syntactic:** the criterion's five (type, value, argument label, member,
+     attribute) plus tuple label, module, macro, compilation condition and other, each as
+     declaration or reference.
+  9. **swift-syntax 604.0.0, pinned exactly**, not exposed in the public API. Measured cost:
+     about 20 seconds per fresh debug build directory, so `check.sh` grows by two to three
+     minutes. Accepted for now; a prebuilt tool for consumers is the fallback if Xcode builds
+     become painful (W09 or later).
+  10. **Provisional rules for two contradictions in the design doc** (questions 1 and 2 for the
+      user; no locked W03 test depends on them): Mode B regex literals are written only in the
+      extended form `#/…/#`, because a bare `/…/` cannot be told from a flipped key path; and a
+      literal `/(` in string text must be written with an escape, because `/(` is the flipped
+      interpolation.
+- **Gaps found in the design doc:** listed in the report (ten items), among them: the bidi rule
+  cannot hold for line comments or for lines inside multi-line strings and comments (a W05
+  matter), and where attributes such as `@escaping` are translated.
+- **Alternatives:** given per choice in the report.
+- **Why:** each choice keeps the lexer a closed, mechanical step as the design doc requires,
+  and leaves W04–W06 what they need without building it now.

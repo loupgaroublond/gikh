@@ -1,16 +1,16 @@
 +++
 id = "0033"
 title = "W03 design: Mode B lexer, keyword table, parsing roles, test plan"
-status = "in_progress"
+status = "done"
 waypoint = "W03"
 kind = "feature"
 priority = 0
 owner = "design-w03 (opus)"
 depends_on = []
 created = 2026-11-28T06:10:00Z
-updated = 2026-11-28T06:10:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T07:10:00Z
+evidence = ["evidence/W03/design-report.md"]
+closed_reason = "Design, skeleton and test plan delivered; reviewed and accepted in D-0021"
 +++
 
 Design doc `docs/mode-b-lexer.md`, API skeleton in `Sources/GikhCore/` (bodies unimplemented) and

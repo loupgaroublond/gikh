@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T06:00Z.
+Last updated: 2026-11-28T07:10Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -15,7 +15,7 @@ Run every check: `scripts/check.sh`.
 | **W00** Scaffolding | Infrastructure every later waypoint relies on | **done** — tag `w00-done` (`6fdb74b`), pushed |
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | 6 of 8 criteria pass; 2 wait for an unlocked screen ◀ WE ARE HERE |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | all checks pass and reviewed; tag waits for W01 |
-| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | not started |
+| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | design accepted; tests being written |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | not started |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
@@ -115,7 +115,9 @@ Tasks (W02): 5 done, 2 open (review-and-tag; translation drafting). Follow-ups: 
 
 ## Next: W03 — Mode B lexer and parsing
 
-Preparation can start (design and locked tests), on the same footing as D-0016.
+Design accepted (D-0021): `docs/mode-b-lexer.md`, `docs/w03-test-plan.md`, API skeleton. The
+locked tests are being written (task 0034); checks and implementation follow (0035, 0036).
+Same footing as D-0016: W03 cannot be tagged before W01 and W02.
 
 ## How far there is to go
 
@@ -125,8 +127,7 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- design-w03 (opus): designing the Mode B lexer, keyword table, parsing roles and W03 test plan
-  (task 0033). No tests, no implementation.
+- tests-w03 (sonnet): writing the W03 tests and fixtures from the test plan (task 0034).
 
 ## Recent decisions
 
@@ -144,6 +145,7 @@ none.** 16 waypoints remain.
 - [D-0018](DECISIONS.md) lock change: a self-contradictory count in a W02.1 test
 - [D-0019](DECISIONS.md) choices made while implementing W02
 - [D-0020](DECISIONS.md) W02 review follow-ups; **W01.1 is not "met as written"**
+- [D-0021](DECISIONS.md) W03 design: Mode B lexer, keyword table, parsing roles
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 
@@ -175,6 +177,25 @@ has a working default, shown in brackets; details in `evidence/W02/design-report
    canonical file says `english: foundation`, which an agent inferred: task 0031]
 8. **Other invisible characters in names** (U+061C, U+00AD, U+FEFF): forbid them too?
    [yes, planned as task 0026]
+
+**5. Questions from the W03 design** (the first two are real contradictions in the design doc;
+no locked test depends on them yet; working defaults in brackets; details in
+`docs/mode-b-lexer.md` §13):
+
+1. **Bare regex literals.** With slashes flipped, a Mode B `/` is both the key-path backslash
+   and the regex delimiter, and the text cannot tell them apart: `f(/.א, /.ב)` is two key paths
+   or one regex. [Mode B regexes are written only as `#/…/#`; importing English code with a bare
+   regex reports it]
+2. **A literal `/(` inside string text** reads as the flipped interpolation. [it must be written
+   with an escape; string text is never changed]
+3. **Which spellings count as "all Swift keywords"?** [a list of 114; `_`, the `#file` family
+   and attribute names such as `@escaping` go through the macro dictionary instead]
+4. **Compound keywords built from words** (`willSet` = will + set, `Self` = ״ + self), or their
+   own single words? [built from words]
+5. **A name whose Yiddish word is also a reserved keyword's word** must be written in backticks
+   in Mode B. Accept, or forbid such sharing? [accept]
+6. **Suggested words in the keyword table**: the design doc says the table is generated from
+   the canonical lexicon. [canonical first, suggested where there is no canonical word]
 
 **4. Keyword suggestions are ready for your review** (no action needed for the build): 66 Swift
 keywords drafted in `lexicon/suggested.yaml`, with alternatives, origin and reasoning for each in
