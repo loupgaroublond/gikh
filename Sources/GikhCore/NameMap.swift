@@ -50,12 +50,16 @@ public struct Signature: Hashable, Sendable, CustomStringConvertible {
     /// whitespace; `base` may be empty only if the parenthesized part is present. Anything else
     /// throws ``GikhError/invalidSignature(text:location:)`` with `location: nil`.
     public init(parsing text: String) throws(GikhError) {
-        fatalError("unimplemented: W02")
+        guard let parsed = SignatureGrammar.parse(text) else {
+            throw .invalidSignature(text: text, location: nil)
+        }
+        self = parsed
     }
 
     /// The text form, the inverse of ``init(parsing:)``.
     public var text: String {
-        fatalError("unimplemented: W02")
+        guard let argumentLabels else { return baseName }
+        return baseName + "(" + argumentLabels.map { $0 + ":" }.joined() + ")"
     }
 
     public var description: String { text }
@@ -94,6 +98,15 @@ public struct DictionaryEntry: Hashable, Sendable {
 /// The merged, strict map of dictionaries 1, 2, 3 and 5 (W02.6).
 public struct NameMap: Sendable {
 
+    private struct NameKey: Hashable, Sendable {
+        var namespace: Namespace
+        var signature: Signature
+    }
+
+    private let storedEntries: [DictionaryEntry]
+    private let byYiddish: [NameKey: DictionaryEntry]
+    private let byEnglish: [NameKey: DictionaryEntry]
+
     /// Builds the map, checking entries in the order given. For each entry:
     /// 1. if its two signatures differ in shape (one has `argumentLabels` and the other not, or
     ///    the label counts differ), throws ``GikhError/signatureShapeMismatch(_:)``;
@@ -106,22 +119,45 @@ public struct NameMap: Sendable {
     /// signature in different namespaces is fine. Signature equality is field-wise `String`
     /// equality (so two spellings that are canonically equivalent count as equal).
     public init(entries: [DictionaryEntry]) throws(GikhError) {
-        fatalError("unimplemented: W02")
+        var byYiddish: [NameKey: DictionaryEntry] = [:]
+        var byEnglish: [NameKey: DictionaryEntry] = [:]
+        for entry in entries {
+            let shapesMatch: Bool
+            switch (entry.english.argumentLabels, entry.yiddish.argumentLabels) {
+            case (nil, nil): shapesMatch = true
+            case let (english?, yiddish?): shapesMatch = english.count == yiddish.count
+            default: shapesMatch = false
+            }
+            guard shapesMatch else { throw .signatureShapeMismatch(entry) }
+            let yiddishKey = NameKey(namespace: entry.namespace, signature: entry.yiddish)
+            if let first = byYiddish[yiddishKey] {
+                throw .duplicateYiddishName(namespace: entry.namespace, first: first, second: entry)
+            }
+            let englishKey = NameKey(namespace: entry.namespace, signature: entry.english)
+            if let first = byEnglish[englishKey] {
+                throw .duplicateEnglishName(namespace: entry.namespace, first: first, second: entry)
+            }
+            byYiddish[yiddishKey] = entry
+            byEnglish[englishKey] = entry
+        }
+        self.storedEntries = entries
+        self.byYiddish = byYiddish
+        self.byEnglish = byEnglish
     }
 
     /// The entries, in the order given to ``init(entries:)``.
     public var entries: [DictionaryEntry] {
-        fatalError("unimplemented: W02")
+        storedEntries
     }
 
     /// The Yiddish signature mapped to `english` in `namespace`, or nil.
     public func yiddish(for english: Signature, in namespace: Namespace) -> Signature? {
-        fatalError("unimplemented: W02")
+        byEnglish[NameKey(namespace: namespace, signature: english)]?.yiddish
     }
 
     /// The English signature mapped to `yiddish` in `namespace`, or nil.
     public func english(for yiddish: Signature, in namespace: Namespace) -> Signature? {
-        fatalError("unimplemented: W02")
+        byYiddish[NameKey(namespace: namespace, signature: yiddish)]?.english
     }
 }
 
@@ -136,6 +172,6 @@ public enum ProjectDictionary {
     /// its `-` line. Throws the first error: file-level and per-entry rules in document order,
     /// then the ``NameMap/init(entries:)`` rules.
     public static func load(_ source: SourceText) throws(GikhError) -> NameMap {
-        fatalError("unimplemented: W02")
+        try NameMap(entries: ProjectDictionaryLoader.entries(source))
     }
 }

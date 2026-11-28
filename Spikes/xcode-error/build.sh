@@ -11,15 +11,17 @@ xcodegen generate --spec "$FIXTURE/project.yml" --project "$FIXTURE" || exit $?
 
 # -skipPackagePluginValidation: a command-line build cannot answer Xcode's "trust this plugin"
 # prompt; GikhPlugin comes from this repository.
+# Warnings are errors through project.yml's project-level settings (SWIFT_TREAT_WARNINGS_AS_ERRORS,
+# GCC_TREAT_WARNINGS_AS_ERRORS), not command-line overrides: a command-line build setting also
+# applies to package targets, and for a remote package (Yams, a dependency of the root package)
+# Xcode passes -suppress-warnings, which the compiler rejects next to -warnings-as-errors.
 xcodebuild build \
     -project "$FIXTURE/$PROJECT.xcodeproj" \
     -scheme "$PROJECT" \
     -configuration Debug \
     -destination "platform=macOS" \
     -derivedDataPath "$FIXTURE/.build/DerivedData" \
-    -skipPackagePluginValidation \
-    SWIFT_TREAT_WARNINGS_AS_ERRORS=YES \
-    GCC_TREAT_WARNINGS_AS_ERRORS=YES
+    -skipPackagePluginValidation
 status=$?
 [ "$status" -eq 0 ] || exit "$status"
 

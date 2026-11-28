@@ -31,8 +31,20 @@ public struct NameConversion: Hashable, Sendable {
 /// Inputs are not normalized or variant-rewritten here; callers do that first.
 public struct NameConverter: Sendable {
 
+    /// Entries with an `english`, by `english` and by `yiddish`, each list in entries order.
+    private let byEnglish: [String: [LexiconEntry]]
+    private let byYiddish: [String: [LexiconEntry]]
+
     public init(lexicon: Lexicon) {
-        fatalError("unimplemented: W02")
+        var byEnglish: [String: [LexiconEntry]] = [:]
+        var byYiddish: [String: [LexiconEntry]] = [:]
+        for entry in lexicon.entries {
+            guard let english = entry.english else { continue }
+            byEnglish[english, default: []].append(entry)
+            byYiddish[entry.yiddish, default: []].append(entry)
+        }
+        self.byEnglish = byEnglish
+        self.byYiddish = byYiddish
     }
 
     /// English → Yiddish.
@@ -47,7 +59,7 @@ public struct NameConverter: Sendable {
     /// reported as ``ConversionIssue/ambiguous(word:candidates:)``. A name none of whose words
     /// is translated comes back byte-identical.
     public func toYiddish(_ english: String) -> NameConversion {
-        fatalError("unimplemented: W02")
+        NameConversionAlgorithm.toYiddish(english) { byEnglish[$0] ?? [] }
     }
 
     /// Yiddish → English: the exact inverse of ``toYiddish(_:)`` on its output.
@@ -58,6 +70,6 @@ public struct NameConverter: Sendable {
     /// several) stay as written and are reported. Input outside the Yiddish name grammar in
     /// docs/lexicon-format.md returns unchanged with `[.unsupportedName]`.
     public func toEnglish(_ yiddish: String) -> NameConversion {
-        fatalError("unimplemented: W02")
+        NameConversionAlgorithm.toEnglish(yiddish) { byYiddish[$0] ?? [] }
     }
 }

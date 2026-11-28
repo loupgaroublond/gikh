@@ -19,9 +19,18 @@ public struct VariantRewrite: Hashable, Sendable {
 /// Rewrites known spelling variants to their official spelling, whole word by whole word.
 public struct VariantRewriter: Sendable {
 
+    /// Recorded variant → official spelling. Keys compare with Swift `String` equality.
+    private let officialByVariant: [String: String]
+
     /// Uses the variants of ``Lexicon/entries`` (canonical and surviving suggested only).
     public init(lexicon: Lexicon) {
-        fatalError("unimplemented: W02")
+        var officialByVariant: [String: String] = [:]
+        for entry in lexicon.entries {
+            for variant in entry.variants where officialByVariant[variant] == nil {
+                officialByVariant[variant] = entry.yiddish
+            }
+        }
+        self.officialByVariant = officialByVariant
     }
 
     /// Splits `text` into words exactly as ``Orthography/applyingFinalForms(_:)`` does. Each
@@ -32,6 +41,19 @@ public struct VariantRewriter: Sendable {
     ///
     /// Returns the new text and one ``VariantRewrite`` per replaced word, in input order.
     public func rewrite(_ text: String) -> (text: String, rewrites: [VariantRewrite]) {
-        fatalError("unimplemented: W02")
+        let scalars = Array(text.unicodeScalars)
+        var output = String.UnicodeScalarView()
+        var rewrites: [VariantRewrite] = []
+        var copied = 0
+        for range in HebrewText.wordRanges(scalars) {
+            let word = HebrewText.string(scalars[range])
+            guard let official = officialByVariant[word] else { continue }
+            output.append(contentsOf: scalars[copied..<range.lowerBound])
+            output.append(contentsOf: official.unicodeScalars)
+            copied = range.upperBound
+            rewrites.append(VariantRewrite(variant: word, official: official, scalarOffset: range.lowerBound))
+        }
+        output.append(contentsOf: scalars[copied...])
+        return (String(output), rewrites)
     }
 }

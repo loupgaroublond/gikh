@@ -1,0 +1,863 @@
+Building for debugging...
+[1 / 16]
+[2 / 12] GikhCore
+[13 / 23] GikhCore
+[17 / 26] GikhCore
+[24 / 29] gikh-product
+[29 / 32] GikhCoreTests-product
+[32 / 35] GikhCoreTests-product
+Build complete! (2.42 sec)
+Test Suite 'All tests' started at 2026-11-27 20:49:00.328.
+Test Suite 'All tests' passed at 2026-11-27 20:49:00.330.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite W02_7_TierPrecedence started.
+◇ Suite W02_1_Normalizer started.
+◇ Suite W02_2_FormatCharacters started.
+◇ Suite W02_8_LexiconCheck started.
+◇ Suite W02_0_LexiconLoading started.
+◇ Suite W02_3_FinalForms started.
+◇ Suite W02_6_StrictMaps started.
+◇ Suite W02_4_CasingRoundTrip started.
+◇ Test versionIsSet() started.
+◇ Test canonicalWinsInLookups() started.
+◇ Test oneSuggestedEntryWithTwoConflictsIsDroppedOnceAndReportedTwice() started.
+◇ Test spellingClashCases() started.
+◇ Test candidatesNeverConflictAndAreNeverUsed() started.
+◇ Test conflictsAreReportedInOrder() started.
+◇ Test theWordsFixtureHasNoConflicts() started.
+◇ Test "NameConverter.toYiddish on the tiers fixture" started.
+◇ Suite W02_5_SpellingVariants started.
+◇ Test sameYiddishForAnotherEnglishWordIsNotAConflict() started.
+◇ Test conflictsAreOrderedBySuggestedPositionThenCanonicalPosition() started.
+◇ Test "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test aSuggestedEntryForAnUnusedWordSurvives() started.
+◇ Test entriesAreCanonicalThenSurvivingSuggested() started.
+◇ Test "presentation form becomes the stored form" started.
+◇ Test senseKeyCases() started.
+◇ Test "these inputs are returned unchanged" started.
+◇ Test "letter inside a word, stored and presentation spelling" started.
+◇ Test "marks in any order, composed forms with marks" started.
+◇ Test atMostOneConflictPerPairAndSameSenseComesFirst() started.
+◇ Test "each presentation form with a canonical decomposition" started.
+◇ Test emptyStringStaysEmpty() started.
+◇ Test "stored form is unchanged" started.
+◇ Test repeatedMarksAreKept() started.
+◇ Test "runs that follow a Hebrew letter are sorted, others are not" started.
+◇ Test sixteenAllowedLetters() started.
+◇ Test "presentation forms inside words" started.
+◇ Test presentationRangeSweep() started.
+◇ Test everyOrderOfUpToThreeMarks() started.
+◇ Test "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test sweepOfTheDesignRangeU2000ToU207F() started.
+◇ Test "every scalar of every range is rejected by validateName with its offset" started.
+◇ Test sweepOfAllUnicodeScalars() started.
+◇ Test "a scalar just outside the ranges is accepted" started.
+◇ Test "names without a format character are accepted" started.
+◇ Test case passing 1 argument cs → session to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → data to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → time to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → hour to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → thing to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → stack to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → set to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → sessionData to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → hourStack to "NameConverter.toYiddish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → סעסיע to "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → זאך to "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → צייט to "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test case passing 1 argument cs → זיצונג to "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test case passing 1 argument letter → alef patah to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument cs → דאטן to "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test case passing 1 argument letter → alef qamats to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument cs → שטאפל to "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test case passing 1 argument letter → pe dagesh to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument cs → סכום to "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test case passing 1 argument letter → pe rafe to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument cs → שטעלן to "NameConverter.toEnglish on the tiers fixture" started.
+◇ Test case passing 1 argument letter → alef patah to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [5F0] -> [5F0] ligature vav-vav to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument letter → yiddish yud-yud patah to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument c → [5E9 5C2 5BC] -> [5E9 5BC 5C2] shin: sin dot before dagesh to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument letter → alef qamats to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [5F1] -> [5F1] ligature vav-yud to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument letter → kaf dagesh to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument c → [FB1D] -> [5D9 5B4]  to "each presentation form with a canonical decomposition" started.
+◇ Test aWordOnlyInTheCandidatesTierIsMissing() started.
+◇ Test case passing 1 argument letter → pe dagesh to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [5E9 5BC 5C2] -> [5E9 5BC 5C2] shin: already ordered to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument letter → sin to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument c → [5F2] -> [5F2] ligature yud-yud to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument letter → pe rafe to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [FB1F] -> [5F2 5B7]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument letter → tav dagesh to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument c → [FB2D] -> [5E9 5BC 5C2] FB2D shin dagesh sin dot to "marks in any order, composed forms with marks" started.
+◇ Test theKeywordDictionaryComesFromTheLexicon() started.
+◇ Test case passing 1 argument c → [5D5 5D5] -> [5D5 5D5] two vavs are not joined to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument letter → vav dagesh to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument c → [FB2A] -> [5E9 5C1]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument letter → kaf dagesh to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [FB2C] -> [5E9 5BC 5C1] FB2C shin dagesh shin dot to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument letter → alef patah to "stored form is unchanged" started.
+◇ Test case passing 1 argument letter → yud hiriq to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument letter → sin to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [5D9 5D9] -> [5D9 5D9] two yuds are not joined to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [FB2B] -> [5E9 5C2]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument letter → yiddish yud-yud patah to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument letter → alef qamats to "stored form is unchanged" started.
+◇ Test case passing 1 argument letter → bet dagesh to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument letter → tav dagesh to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [5E9 5C1 5BC] -> [5E9 5BC 5C1] shin: shin dot before dagesh to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument letter → bet rafe to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument letter → vav dagesh to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument letter → pe dagesh to "stored form is unchanged" started.
+◇ Test case passing 1 argument c → [FB2C] -> [5E9 5BC 5C1]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument letter → pe rafe to "stored form is unchanged" started.
+◇ Test case passing 1 argument letter → dalet dagesh to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument c → [5D9 5D9 5B7] -> [5D9 5D9 5B7] two yuds plus patah are not turned into the ligature to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument letter → yud hiriq to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [FB44 5B7] -> [5E4 5B7 5BC] pe dagesh form followed by patah to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument letter → yiddish yud-yud patah to "stored form is unchanged" started.
+◇ Test acronymsAndLowerCaseAcronymsAreLookedUpAsWholeWords() started.
+◇ Test case passing 1 argument letter → gimel dagesh to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument c → [FB2D] -> [5E9 5BC 5C2]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [FB20] -> [FB20] compatibility form: alternative ayin to "these inputs are returned unchanged" started.
+◇ Test "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument letter → bet dagesh to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument letter → kaf dagesh to "stored form is unchanged" started.
+◇ Test theFixtureReportsExactlyTheOneMissingWord() started.
+◇ Test case passing 1 argument c → [5D0 5BC 5B8] -> [5D0 5B8 5BC] alef: dagesh before qamats to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument letter → kaf rafe to "presentation form becomes the stored form" started.
+◇ Test case passing 1 argument c → [5D0 323 5B7] -> [5D0 5B7 323] non-Hebrew mark in the run after a Hebrew letter to "runs that follow a Hebrew letter are sorted, others are not" started.
+◇ Test case passing 1 argument letter → sin to "stored form is unchanged" started.
+◇ Test case passing 1 argument c → [FB21] -> [FB21] compatibility form: wide alef to "these inputs are returned unchanged" started.
+◇ Test aVariantSpellingIsReportedMissing() started.
+◇ Test case passing 1 argument letter → bet rafe to "letter inside a word, stored and presentation spelling" started.
+◇ Test wordsInArgumentLabelsAreChecked() started.
+◇ Test emptyInputAndDictionaryOneAloneReportNothing() started.
+◇ Test case passing 1 argument letter → tav dagesh to "stored form is unchanged" started.
+◇ Test case passing 1 argument c → [FB2E] -> [5D0 5B7]  to "each presentation form with a canonical decomposition" started.
+◇ Test nonWordPartsOfNamesAreNotChecked() started.
+◇ Test case passing 1 argument c → [5D1 5BF 5BC 5B4] -> [5D1 5B4 5BC 5BF] bet: three marks to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument c → [FB28] -> [FB28] compatibility form: wide tav to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument letter → vav dagesh to "stored form is unchanged" started.
+◇ Test case passing 1 argument letter → dalet dagesh to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [5D0 20 5BC 5B7] -> [5D0 20 5BC 5B7] marks after a space are not after a letter to "runs that follow a Hebrew letter are sorted, others are not" started.
+◇ Test case passing 1 argument c → [FB2F] -> [5D0 5B8]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [61 5BF 5BC] -> [61 5BF 5BC] Hebrew marks after a Latin letter to "runs that follow a Hebrew letter are sorted, others are not" started.
+◇ Test case passing 1 argument c → [5D1 5BC 5BF 5B4] -> [5D1 5B4 5BC 5BF] bet: three marks, other order to "marks in any order, composed forms with marks" started.
+◇ Test differentMissingWordsAreListedInOrderOfFirstUse() started.
+◇ Test dictionariesTwoAndFiveAreChecked() started.
+◇ Test aWordOnlyInADroppedSuggestedEntryIsMissingButASurvivingOneIsNot() started.
+◇ Test missingWordsOfOneEntryAreInSignatureOrder() started.
+◇ Test case passing 1 argument c → [FB29] -> [FB29] compatibility form: alternative plus to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument letter → gimel dagesh to "letter inside a word, stored and presentation spelling" started.
+◇ Test aWordUsedByTwoEntriesIsReportedOnceWithBothEntriesInInputOrder() started.
+◇ Test case passing 1 argument letter → yud hiriq to "stored form is unchanged" started.
+◇ Test candidatesLoadWithoutCrossEntryRules() started.
+◇ Test anEntryUsingAMissingWordTwiceIsListedOnce() started.
+◇ Test case passing 1 argument c → [5F2 5BC 5B7] -> [5F2 5B7 5BC] yiddish ligature: dagesh before patah to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument letter → bet dagesh to "stored form is unchanged" started.
+◇ Test case passing 1 argument c → [65 301 323] -> [65 301 323] Latin letter with marks out of canonical order to "runs that follow a Hebrew letter are sorted, others are not" started.
+◇ Test case passing 1 argument c → [FB4F] -> [FB4F] compatibility form: alef lamed ligature to "these inputs are returned unchanged" started.
+◇ Test aNonFinalVariantIsAccepted() started.
+◇ Test case passing 1 argument c → [FB31] -> [5D1 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [FB30] -> [5D0 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument letter → tav rafe (no presentation form) to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument letter → bet rafe to "stored form is unchanged" started.
+◇ Test case passing 1 argument c → [5D3 5D0 5BC 5B8 5D8] -> [5D3 5D0 5B8 5BC 5D8] inside a word to "marks in any order, composed forms with marks" started.
+◇ Test "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [5BE 5BF 5BC] -> [5BE 5BF 5BC] marks after a maqaf to "runs that follow a Hebrew letter are sorted, others are not" started.
+◇ Test case passing 1 argument letter → dalet dagesh to "stored form is unchanged" started.
+◇ Test theWordsFixtureQueries() started.
+◇ Test case passing 1 argument c → [FB32] -> [5D2 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test "the first problem wins" started.
+◇ Test officialSpellingsMayContainAGershayimInsideAnAcronym() started.
+◇ Test "applyingFinalForms" started.
+◇ Test case passing 1 argument letter → kaf rafe to "letter inside a word, stored and presentation spelling" started.
+◇ Test case passing 1 argument c → [5D0 5BC 5B8 5D1 5BF 5BC 5B4] -> [5D0 5B8 5BC 5D1 5B4 5BC 5BF] two runs in one word to "marks in any order, composed forms with marks" started.
+◇ Test case passing 1 argument c → [FB1E] -> [FB1E] judeo-spanish varika to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [5BF 5BC] -> [5BF 5BC] marks at the start of the text to "runs that follow a Hebrew letter are sorted, others are not" started.
+◇ Test everyYiddishWordOfTheCasingListHasCorrectFinalForms() started.
+◇ Test aYiddishOnlyEntryLoads() started.
+◇ Test case passing 1 argument c → [FB33] -> [5D3 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [5E0 5E2 5E6] -> [5E0 5E2 5E6] non-final tsadi at the end stays to "these inputs are returned unchanged" started.
+◇ Test aVariantMayUsePointingOutsideTheSixteenLetters() started.
+◇ Test case passing 1 argument letter → gimel dagesh to "stored form is unchanged" started.
+◇ Test sameYiddishInDifferentNamespacesLoads() started.
+◇ Test "a malformed signature throws invalidSignature without a location" started.
+◇ Test "entry-level rules" started.
+◇ Test sameEnglishInOneTypeAcrossDictionariesFails() started.
+◇ Test case passing 1 argument letter → tav rafe (no presentation form) to "stored form is unchanged" started.
+◇ Test case passing 1 argument c → [5E0 5E2 5E5] -> [5E0 5E2 5E5] final tsadi stays to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [FB34] -> [5D4 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test "each of the five letters, in every position" started.
+◇ Test "toYiddish produces final forms" started.
+◇ Test rulesAreCheckedInTheDocumentedOrder() started.
+◇ Test case passing 1 argument letter → kaf rafe to "stored form is unchanged" started.
+◇ Test "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test "rules across the entries of one tier" started.
+◇ Test aCanonicalErrorBeatsASuggestedError() started.
+◇ Test theWordsFixtureLoadsAsSpecified() started.
+◇ Test case passing 1 argument c → [FB4E 5D5 5E0 5E7 5E6 5D9 5E2] -> [5E4 5BF 5D5 5E0 5E7 5E6 5D9 5E2] pe rafe word to "presentation forms inside words" started.
+◇ Test case passing 1 argument c → [FB35] -> [5D5 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [5DA 5D0] -> [5DA 5D0] final letter before another letter stays to "these inputs are returned unchanged" started.
+◇ Test ambiguousEnglishWordAloneIsReported() started.
+◇ Test anEmptyListBuildsAnEmptyMap() started.
+◇ Test sameYiddishSignatureInOneTypeAcrossDictionariesFails() started.
+◇ Test case passing 1 argument c → [FB36] -> [5D6 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test ambiguousYiddishWordIsReported() started.
+◇ Test aValidProjectFileLoadsWithNotesAndNamespaces() started.
+◇ Test case passing 1 argument c → [5E6 FB1F 5D8] -> [5E6 5F2 5B7 5D8] tsayt to "presentation forms inside words" started.
+◇ Test case passing 1 argument c → [5F4 22 5D3] -> [5F4 22 5D3] gershayim and ASCII quote side by side to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [FB38] -> [5D8 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test aMissingFileInTheDirectoryIsReported() started.
+◇ Test "file-level rules" started.
+◇ Test listCoversEveryRequiredCategory() started.
+◇ Test theSameEntriesInDifferentNamespacesMergeWithKeywordAndProjectEntries() started.
+◇ Test "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → [22] -> [22] ASCII quote to "these inputs are returned unchanged" started.
+◇ Test "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test "English -> Yiddish -> English is identical" started.
+◇ Test theProjectDictionaryFileNameIsExact() started.
+◇ Test theWordsFixtureCandidate() started.
+◇ Test case passing 1 argument c → [5F4] -> [5F4] gershayim to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [FB39] -> [5D9 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test aSuggestedErrorBeatsACandidatesError() started.
+◇ Test case passing 1 argument c → [FB2E 5D1 FB2F 5D2 FB44 5D3 FB4E] -> [5D0 5B7 5D1 5D0 5B8 5D2 5E4 5BC 5D3 5E4 5BF] several in one word to "presentation forms inside words" started.
+◇ Test case passing 1 argument c → [5BE] -> [5BE] maqaf to "these inputs are returned unchanged" started.
+◇ Test ambiguousEnglishWordIsReported() started.
+◇ Test keywordEntriesFollowTheEntriesOrderAndSkipDroppedEntries() started.
+◇ Test englishWithOneEntryIsNotAmbiguousEvenIfTheYiddishIs() started.
+◇ Test ambiguousYiddishWordAloneIsReported() started.
+◇ Test case passing 1 argument c → [FB3A] -> [5DA 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test identicalEntriesAreNotDeduplicated() started.
+◇ Test yamlSyntaxErrorIsReported() started.
+◇ Test "project-dictionary validation" started.
+◇ Test "pairs of entries that load" started.
+◇ Test yamlSyntaxErrorsAreReported() started.
+◇ Test everyAllowedPointedLetterIsAcceptedAsAnOfficialSpelling() started.
+◇ Test case passing 1 argument c → [5D0 5BE 5D1] -> [5D0 5BE 5D1] maqaf between letters to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [FB3B] -> [5DB 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test "a collision fails loading and names both entries" started.
+◇ Test "toYiddish: unsupported names are returned unchanged" started.
+✘ Test presentationRangeSweep() recorded an issue at W02_1_Normalizer.swift:211:9: Expectation failed: table.count == 33
+↳ table.count == 33 → false
+↳   table.count → 34
+◇ Test case passing 1 argument c → [FB3C] -> [5DC 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test "YAML 1.1 booleans and null are plain English words" started.
+◇ Test aNameWithNoTranslatedWordComesBackByteIdentical() started.
+◇ Test aMissingCandidatesTextMeansAnEmptyTier() started.
+◇ Test case passing 1 argument c → [] -> [] empty string to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [69 73 45 6D 70 74 79] -> [69 73 45 6D 70 74 79] ASCII to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [FB3E] -> [5DE 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test loadingFromADirectoryGivesTheSameLexicon() started.
+◇ Test aCandidatesErrorIsReportedWithItsOwnLabel() started.
+◇ Test case passing 1 argument c → [FB40] -> [5E0 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test "candidate rules" started.
+◇ Test case passing 1 argument c → [73 6E 61 6B 65 5F 63 61 73 65 5F 32] -> [73 6E 61 6B 65 5F 63 61 73 65 5F 32] ASCII with underscore and digit to "these inputs are returned unchanged" started.
+◇ Test "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → [200B 5D0] -> [200B 5D0] zero-width space is not removed to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [FB43] -> [5E3 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [FB41] -> [5E1 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [FB44] -> [5E4 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test tierMismatchNamesTheFileWhoseTierIsWrong() started.
+◇ Test case passing 1 argument c → [1F600 5D0 5B7] -> [1F600 5D0 5B7] supplementary-plane scalar to "these inputs are returned unchanged" started.
+◇ Test case passing 1 argument c → [FB47] -> [5E7 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument s → U+200C to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument c → [FB48] -> [5E8 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument s → U+200D to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+200E to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument c → [FB49] -> [5E9 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument s → U+200B to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+200F to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+202A to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument c → [FB4A] -> [5EA 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument s → U+202B to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument c → [FB46] -> [5E6 5BC]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [FB4B] -> [5D5 5B9]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument s → U+202C to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+202D to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+202E to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument c → [FB4D] -> [5DB 5BF]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument c → [FB4E] -> [5E4 5BF]  to "each presentation form with a canonical decomposition" started.
+◇ Test case passing 1 argument s → U+2066 to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+2065 to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+2067 to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+2068 to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+2069 to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument c → [FB4C] -> [5D1 5BF]  to "each presentation form with a canonical decomposition" started.
+✔ Test versionIsSet() passed after 0.011 seconds.
+◇ Test case passing 1 argument s → U+2060 to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+200A to "a scalar just outside the ranges is accepted" started.
+◇ Test case passing 1 argument s → U+2010 to "a scalar just outside the ranges is accepted" started.
+◇ Test case passing 1 argument s → U+2029 to "a scalar just outside the ranges is accepted" started.
+◇ Test case passing 1 argument s → U+202F to "a scalar just outside the ranges is accepted" started.
+◇ Test case passing 1 argument s → U+206F to "a forbidden scalar between two letters is rejected with its offset" started.
+◇ Test case passing 1 argument s → U+205F to "a scalar just outside the ranges is accepted" started.
+◇ Test case passing 1 argument name → [] to "names without a format character are accepted" started.
+◇ Test case passing 1 argument c → at the start to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument s → U+2070 to "a scalar just outside the ranges is accepted" started.
+◇ Test case passing 1 argument s → U+2028 to "a scalar just outside the ranges is accepted" started.
+◇ Test case passing 1 argument c → at the end to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument name → [1491, 1488, 1496, 1503] to "names without a format character are accepted" started.
+◇ Test case passing 1 argument c → after a pointed letter: offsets count scalars, not characters to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument c → presentation form is not normalized first to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument name → [1524, 1491, 1488, 1496, 1503] to "names without a format character are accepted" started.
+◇ Test case passing 1 argument c → after a maqaf to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument c → after a supplementary-plane scalar: not UTF-16 units to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument range → 8203 ... 8207 to "every scalar of every range is rejected by validateName with its offset" started.
+◇ Test case passing 1 argument name → [1504, 1506, 1509, 1470, 1494, 1497, 1510, 1493, 1504, 1490] to "names without a format character are accepted" started.
+◇ Test case passing 1 argument c → after a Latin letter with a combining mark to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument c → after an underscore and a digit to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument range → 8234 ... 8238 to "every scalar of every range is rejected by validateName with its offset" started.
+◇ Test case passing 1 argument c → two forbidden scalars: the first is reported to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test case passing 1 argument name → [95, 120] to "names without a format character are accepted" started.
+◇ Test case passing 1 argument name → [105, 115, 69, 109, 112, 116, 121] to "names without a format character are accepted" started.
+◇ Test case passing 1 argument name → [1488, 1463, 1489] to "names without a format character are accepted" started.
+◇ Test case passing 1 argument name → [64302, 1489] to "names without a format character are accepted" started.
+◇ Test "everything else is left untouched" started.
+◇ Test case passing 1 argument range → 8288 ... 8303 to "every scalar of every range is rejected by validateName with its offset" started.
+◇ Test case passing 1 argument name → [1488, 8208, 1489] to "names without a format character are accepted" started.
+✔ Test oneSuggestedEntryWithTwoConflictsIsDroppedOnceAndReportedTwice() passed after 0.012 seconds.
+◇ Test variantsOfDroppedSuggestedEntriesAreNotUsed() started.
+◇ Test case passing 1 argument c → after two pointed letters to "the first forbidden scalar is reported at its scalar offset" started.
+◇ Test "known variants are rewritten to the official spelling" started.
+◇ Test variantsOfSurvivingSuggestedEntriesAreUsed() started.
+✔ Test conflictsAreReportedInOrder() passed after 0.012 seconds.
+◇ Test aLexiconWithoutVariantsRewritesNothing() started.
+✔ Test sameYiddishForAnotherEnglishWordIsNotAConflict() passed after 0.012 seconds.
+✔ Test canonicalWinsInLookups() passed after 0.012 seconds.
+✔ Test candidatesNeverConflictAndAreNeverUsed() passed after 0.012 seconds.
+✔ Test "NameConverter.toYiddish on the tiers fixture" with 9 test cases passed after 0.012 seconds.
+✔ Test aSuggestedEntryForAnUnusedWordSurvives() passed after 0.012 seconds.
+✔ Test conflictsAreOrderedBySuggestedPositionThenCanonicalPosition() passed after 0.012 seconds.
+✔ Test theWordsFixtureHasNoConflicts() passed after 0.012 seconds.
+✔ Test spellingClashCases() passed after 0.012 seconds.
+✔ Test "presentation form becomes the stored form" with 15 test cases passed after 0.012 seconds.
+✔ Test entriesAreCanonicalThenSurvivingSuggested() passed after 0.012 seconds.
+✔ Test "NameConverter.toEnglish on the tiers fixture" with 8 test cases passed after 0.012 seconds.
+✔ Test "letter inside a word, stored and presentation spelling" with 16 test cases passed after 0.012 seconds.
+✔ Test emptyStringStaysEmpty() passed after 0.012 seconds.
+✔ Test "marks in any order, composed forms with marks" with 12 test cases passed after 0.012 seconds.
+✔ Test "these inputs are returned unchanged" with 25 test cases passed after 0.012 seconds.
+◇ Test variantsOfSurvivingEntriesAreUsedAndDroppedYiddishIsNot() started.
+✔ Test "each presentation form with a canonical decomposition" with 34 test cases passed after 0.012 seconds.
+✔ Test atMostOneConflictPerPairAndSameSenseComesFirst() passed after 0.012 seconds.
+✔ Test "stored form is unchanged" with 16 test cases passed after 0.012 seconds.
+✔ Test repeatedMarksAreKept() passed after 0.012 seconds.
+✔ Test senseKeyCases() passed after 0.012 seconds.
+◇ Test case passing 1 argument c → ״רייזע־קראם to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → (פון:) to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → שטעלן(_:פון:) to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → ור״ל־זיצונג2 to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → _שפייכלער to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → ורל־Foo to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → דאטן־דאטן to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → Foo to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → ״דאטן(פון:) to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → דאטן(_:) to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → reload() to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → x(הטטפ״ס:ורל:) to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → דאטן(פון:) to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → דאטן_נעץ3פון to "the Yiddish words of a signature, in order" started.
+◇ Test case passing 1 argument c → פֿון(פֿון:) to "the Yiddish words of a signature, in order" started.
+✔ Test "runs that follow a Hebrew letter are sorted, others are not" with 6 test cases passed after 0.012 seconds.
+✔ Test sixteenAllowedLetters() passed after 0.015 seconds.
+◇ Test case passing 1 argument c → [74 68 72 6F 75 67 68] -> [5D3 5D5 5E8 5DA] final kaf at the end to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [74 6F 74 61 6C] -> [5E1 5DB 5D5 5DD] non-final kaf inside, final mem at the end to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [64 61 74 61] -> [5D3 5D0 5D8 5DF] final nun at the end to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [65 6E 64] -> [5E1 5D5 5E3] final pe at the end to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [6E 65 74] -> [5E0 5E2 5E5] non-final nun inside, final tsadi at the end to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [74 68 72 6F 75 67 68 44 61 74 61] -> [5D3 5D5 5E8 5DA 5BE 5D3 5D0 5D8 5DF] final kaf before a maqaf to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [74 6F 74 61 6C 44 61 74 61] -> [5E1 5DB 5D5 5DD 5BE 5D3 5D0 5D8 5DF] final mem before a maqaf to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [64 61 74 61 4E 65 74] -> [5D3 5D0 5D8 5DF 5BE 5E0 5E2 5E5] final nun before a maqaf to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [65 6E 64 44 61 74 61] -> [5E1 5D5 5E3 5BE 5D3 5D0 5D8 5DF] final pe before a maqaf to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [6E 65 74 44 61 74 61] -> [5E0 5E2 5E5 5BE 5D3 5D0 5D8 5DF] final tsadi before a maqaf to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [65 6E 64 5F 74 6F 74 61 6C] -> [5E1 5D5 5E3 5F 5E1 5DB 5D5 5DD] final pe before an underscore to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → canonical: an unknown key beats a missing note to "the first problem wins" started.
+◇ Test case passing 1 argument c → [6E 65 74 5F] -> [5E0 5E2 5E5 5F] final tsadi before a trailing underscore to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → canonical: an unknown key beats an invalid value to "the first problem wins" started.
+◇ Test case passing 1 argument c → [5E0 5E2 5E6] -> [5E0 5E2 5E5] bare non-final tsadi at the end to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [74 68 72 6F 75 67 68 32] -> [5D3 5D5 5E8 5DA 32] final kaf before a digit to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → canonical: a missing key beats an invalid value to "the first problem wins" started.
+◇ Test case passing 1 argument c → canonical: yiddish is the first missing key to "the first problem wins" started.
+◇ Test case passing 1 argument c → [74 6F 74 61 6C 32 65 6E 64] -> [5E1 5DB 5D5 5DD 32 5E1 5D5 5E3] final mem before a digit, final pe at the end to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [5E0 5E2 5E6 5BE 5D6 5D9 5E6 5D5 5E0 5D2] -> [5E0 5E2 5E5 5BE 5D6 5D9 5E6 5D5 5E0 5D2] before a maqaf to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: english is the second missing key to "the first problem wins" started.
+◇ Test case passing 1 argument c → [54 68 72 6F 75 67 68] -> [5F4 5D3 5D5 5E8 5DA] final kaf after a leading gershayim to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → [5DA 5DC 5DA] -> [5DB 5DC 5DA] final kaf in first position to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: an invalid yiddish beats an invalid english to "the first problem wins" started.
+◇ Test case passing 1 argument c → [5F 65 6E 64] -> [5F 5E1 5D5 5E3] final pe after a leading underscore to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → canonical: an invalid english beats an invalid sense to "the first problem wins" started.
+◇ Test case passing 1 argument c → [5DF 5D0 5DE] -> [5E0 5D0 5DD] final nun first, bare mem last to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: an invalid sense beats an invalid note to "the first problem wins" started.
+◇ Test case passing 1 argument c → [5E6] -> [5E5] single letter word to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [6E 61 6D 65 45 6E 64] -> [5E0 5D0 5DE 5E2 5DF 5BE 5E1 5D5 5E3] non-final nun and mem inside, final nun before a maqaf to "every final letter, before every kind of word end" started.
+◇ Test case passing 1 argument c → canonical: an invalid note beats an invalid keyword to "the first problem wins" started.
+◇ Test case passing 1 argument c → [5D3 5D0 5D8 5E0 5F 5E0 5D0 5DE 5E2 5E0] -> [5D3 5D0 5D8 5DF 5F 5E0 5D0 5DE 5E2 5DF] before an underscore and at the end to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: the stored-form problem beats the allowed-character problem to "the first problem wins" started.
+◇ Test case passing 1 argument c → canonical: the allowed-character problem beats the final-form problem to "the first problem wins" started.
+◇ Test case passing 1 argument c → [5D3 5D0 5D8 5E0 32] -> [5D3 5D0 5D8 5DF 32] before a digit to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: an invalid entry 4 beats duplicates at 5 and 6 to "the first problem wins" started.
+◇ Test case passing 1 argument c → [5F4 5E0 5E2 5E6] -> [5F4 5E0 5E2 5E5] after a leading gershayim to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: an invalid late entry beats duplicates before it to "the first problem wins" started.
+◇ Test case passing 1 argument c → canonical: a variant conflict between entries 4 and 5 is found before a duplicate sense with entry 6 to "the first problem wins" started.
+◇ Test case passing 1 argument c → [5E4 5D5 5E0 20 61 62 63] -> [5E4 5D5 5DF 20 61 62 63] before a space to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5D3 5D0 5D8 5E0 61] -> [5D3 5D0 5D8 5DF 61] before a Latin letter to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5DE 5E0 5DB 5F4 5DC] -> [5DE 5E0 5DB 5F4 5DC] acronym: the letter before the gershayim is not a word end to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5E8 5DE 5D1 5F4 5DE] -> [5E8 5DE 5D1 5F4 5DD] acronym: only the last letter becomes final to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5E2 5DD 5F4 5D1] -> [5E2 5DE 5F4 5D1] acronym: a final letter before the gershayim becomes non-final to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5D4 5D8 5D8 5E4 5F4 5E1] -> [5D4 5D8 5D8 5E4 5F4 5E1] acronym ending in samekh to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5E0 5E2 5E6 5F4] -> [5E0 5E2 5E5 5F4] trailing gershayim does not continue the word to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5E7 5D0 5B8 5E4 5BC] -> [5E7 5D0 5B8 5E4 5BC] pointed last letter (pe dagesh) stays to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5D1 5E8 5E2 5E4 5BF] -> [5D1 5E8 5E2 5E4 5BF] pointed last letter (pe rafe) stays to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5D0 5DB 5BC] -> [5D0 5DB 5BC] pointed last letter (kaf dagesh) stays to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5D0 5DB 5BF] -> [5D0 5DB 5BF] pointed last letter (kaf rafe) stays to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5DA 5BC 5D0] -> [5DB 5BC 5D0] final kaf with a mark in the middle becomes non-final, mark kept to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5D0 5DF 5B7 5D1] -> [5D0 5E0 5B7 5D1] final nun with a mark in the middle becomes non-final, mark kept to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: unknown key to "entry-level rules" started.
+◇ Test case passing 1 argument c → [5D0 5DA 5BC] -> [5D0 5DA 5BC] final kaf with a mark at the end stays to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → [5D1 5E4 5BF 5E5 5D0] -> [5D1 5E4 5BF 5E6 5D0] pointed letter then a final letter in the middle to "applyingFinalForms" started.
+◇ Test case passing 1 argument text → "" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: candidate-only key in a canonical entry to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: missing yiddish to "entry-level rules" started.
+◇ Test case passing 1 argument c → [61 62 63] -> [61 62 63] Latin to "applyingFinalForms" started.
+◇ Test case passing 1 argument text → "data(from)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: missing english to "entry-level rules" started.
+◇ Test case passing 1 argument c → [] -> [] empty to "applyingFinalForms" started.
+◇ Test case passing 1 argument text → "data(from:" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: missing english and sense to "entry-level rules" started.
+◇ Test case passing 1 argument c → [5F] -> [5F] underscore to "applyingFinalForms" started.
+◇ Test case passing 1 argument text → "data from" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: missing note to "entry-level rules" started.
+◇ Test case passing 1 argument c → [31 32 33] -> [31 32 33] digits to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: yiddish is a list to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: english is a list to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: note is a mapping to "entry-level rules" started.
+◇ Test case passing 1 argument text → "data(from:)x" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → [5D3 5D0 5D8 5DF] -> [5D3 5D0 5D8 5DF] already correct, single word to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: yiddish is empty to "entry-level rules" started.
+◇ Test case passing 1 argument text → "a.b" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → [5E0 5E2 5E5 5BE 5D6 5D9 5E6 5D5 5E0 5D2] -> [5E0 5E2 5E5 5BE 5D6 5D9 5E6 5D5 5E0 5D2] already correct to "applyingFinalForms" started.
+◇ Test case passing 1 argument p → kaf to "each of the five letters, in every position" started.
+◇ Test case passing 1 argument p → mem to "each of the five letters, in every position" started.
+◇ Test case passing 1 argument c → [5E0 5E2 5E6 5BE 5D3 5D0 5D8 5E0 5BE 5E0 5E2 5E6] -> [5E0 5E2 5E5 5BE 5D3 5D0 5D8 5DF 5BE 5E0 5E2 5E5] three words to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: yiddish is only spaces to "entry-level rules" started.
+◇ Test case passing 1 argument text → "(" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument p → nun to "each of the five letters, in every position" started.
+◇ Test case passing 1 argument c → canonical: yiddish in presentation form to "entry-level rules" started.
+◇ Test case passing 1 argument p → pe to "each of the five letters, in every position" started.
+◇ Test case passing 1 argument c → [5D0 5BE 5D1] -> [5D0 5BE 5D1] single letters that have no final form to "applyingFinalForms" started.
+◇ Test case passing 1 argument text → "data(:)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument p → tsadi to "each of the five letters, in every position" started.
+◇ Test case passing 1 argument c → [6E 65 74 53 65 73 73 69 6F 6E] -> [5E0 5E2 5E5 5BE 5D6 5D9 5E6 5D5 5E0 5D2] tsadi final before a maqaf to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → canonical: yiddish shin with dagesh and sin dot as one scalar to "entry-level rules" started.
+◇ Test case passing 1 argument c → [5DE 5BE 5E0 5BE 5E4 5BE 5E6 5BE 5DB] -> [5DD 5BE 5DF 5BE 5E3 5BE 5E5 5BE 5DA] single non-final letters before maqafs to "applyingFinalForms" started.
+◇ Test case passing 1 argument text → "data(from: )" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → [6E 65 74 44 61 74 61 32] -> [5E0 5E2 5E5 5BE 5D3 5D0 5D8 5DF 32] nun final before a digit to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → [5DD 5BE 5DF 5BE 5E3 5BE 5E5 5BE 5DA] -> [5DD 5BE 5DF 5BE 5E3 5BE 5E5 5BE 5DA] single final letters stay to "applyingFinalForms" started.
+◇ Test case passing 1 argument c → canonical: yiddish with marks out of order to "entry-level rules" started.
+◇ Test case passing 1 argument text → "data(from::)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → [64 61 74 61 5F] -> [5D3 5D0 5D8 5DF 5F] nun final before an underscore to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a Latin letter to "entry-level rules" started.
+◇ Test case passing 1 argument text → "data(a,b:)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → [6E 61 6D 65] -> [5E0 5D0 5DE 5E2 5DF] non-final nun inside, final nun at the end to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a digit to "entry-level rules" started.
+◇ Test case passing 1 argument text → "data (from:)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → [4E 61 76 69 67 61 74 69 6F 6E 53 74 61 63 6B] -> [5F4 5E0 5D0 5D5 5D5 5D9 5D2 5D0 5E6 5D9 5E2 5BE 5E9 5D8 5D0 5E4 5DC] non-final nun and tsadi inside, pe non-final to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a leading underscore to "entry-level rules" started.
+◇ Test case passing 1 argument text → "data)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → [64 61 74 61 4E 65 74] -> [5D3 5D0 5D8 5DF 5BE 5E0 5E2 5E5] final nun before a maqaf, final tsadi at the end to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a maqaf to "entry-level rules" started.
+◇ Test case passing 1 argument text → ")" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → [75 73 65 72] -> [5D1 5D0 5E0 5D9 5E6 5E2 5E8] non-final nun and tsadi inside to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a leading gershayim to "entry-level rules" started.
+◇ Test case passing 1 argument c → [73 74 6F 72 61 67 65] -> [5E9 5E4 5D9 5D9 5DB 5DC 5E2 5E8] non-final pe and kaf inside to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument text → "data(from:)(of:)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a trailing gershayim to "entry-level rules" started.
+◇ Test case passing 1 argument text → "data()x" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a mark on the wrong letter to "entry-level rules" started.
+◇ Test case passing 1 argument c → [77 65 65 6B] -> [5F0 5D0 5B8 5DA] final kaf at the end of a pointed word to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → data to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: same english, different yiddish to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument c → canonical: yiddish with two marks on one letter to "entry-level rules" started.
+◇ Test case passing 1 argument text → "data(	from:)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → reload() to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: same english, same yiddish to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument c → [77 65 65 6B 44 61 74 61] -> [5F0 5D0 5B8 5DA 5BE 5D3 5D0 5D8 5DF] final kaf before a maqaf to "toYiddish produces final forms" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a zero-width joiner to "entry-level rules" started.
+◇ Test case passing 1 argument c → data(from:) to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: an entry without sense claims every sense to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument text → "data(from:
+)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → insert(_:at:) to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a left-to-right mark to "entry-level rules" started.
+◇ Test case passing 1 argument c → init(of:) to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: an entry without sense claims every sense (other order) to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument text → "da.ta(from:)" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a trailing space to "entry-level rules" started.
+◇ Test case passing 1 argument c → (פון:) to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → דאטן(פון:) to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: yiddish with an inner space to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: same sense tag on two senses of one english word to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument text → "data(fro:m:)x" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → דאטן to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → ״רייזע־קראם to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument text → " data" to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a bare tsadi at the end to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: two yiddish-only entries with the same sense to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument c → a(b:c:d:) to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: yiddish with a final kaf at the start to "entry-level rules" started.
+◇ Test case passing 1 argument text → "data " to "a malformed signature throws invalidSignature without a location" started.
+◇ Test case passing 1 argument c → canonical: a variant of the first is the yiddish of the second to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument c → _storage to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: english Capitalized to "entry-level rules" started.
+◇ Test case passing 1 argument c → (_:) to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: a variant of the second is the yiddish of the first to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument c → canonical: english single capital to "entry-level rules" started.
+◇ Test case passing 1 argument c → שטעלן(_:פון:) to "a signature parses into base name and labels, and prints back as the same text" started.
+◇ Test case passing 1 argument c → canonical: english iOS to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: the same variant claimed by two different official spellings to "rules across the entries of one tier" started.
+✔ Test "presentation forms inside words" with 3 test cases passed after 0.032 seconds.
+◇ Test case passing 1 argument c → canonical: english utf8 to "entry-level rules" started.
+◇ Test case passing 1 argument c → suggested: the same sense clash in the suggested tier to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument c → canonical: english is_empty to "entry-level rules" started.
+◇ Test case passing 1 argument c → suggested: a variant conflict in the suggested tier to "rules across the entries of one tier" started.
+◇ Test case passing 1 argument c → canonical: english empty to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: english camelCase to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: english Url to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: english with a hyphen to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: english with a space to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: sense is empty to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: sense is only spaces to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: note is empty to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: note is only spaces to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: keyword yes to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: keyword 1 to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: keyword is a list to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: keyword on an acronym to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: keyword on a Yiddish-only entry to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: variants is a scalar to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: a variant equal to the official spelling to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: empty file to "file-level rules" started.
+◇ Test case passing 1 argument c → canonical: a variant listed twice to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: a variant in presentation form to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: a list at the top to "file-level rules" started.
+◇ Test case passing 1 argument c → canonical: a scalar at the top to "file-level rules" started.
+◇ Test case passing 1 argument c → canonical: a variant in Latin to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: extra top-level key to "file-level rules" started.
+◇ Test case passing 1 argument c → canonical: a variant with a maqaf to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: an unknown key is reported before the format to "file-level rules" started.
+◇ Test case passing 1 argument c → canonical: a variant that is empty to "entry-level rules" started.
+◇ Test case passing 1 argument c → canonical: no format to "file-level rules" started.
+◇ Test case passing 1 argument c → canonical: a variant with a zero-width space to "entry-level rules" started.
+◇ Test case passing 1 argument name → "" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → canonical: format 2 to "file-level rules" started.
+◇ Test case passing 1 argument name → "־דאטן" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → canonical: format is checked before tier to "file-level rules" started.
+◇ Test case passing 1 argument c → canonical: tier suggested given as canonical to "file-level rules" started.
+◇ Test case passing 1 argument c → fooSession to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument name → "דאטן־" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → fooData to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → data  (lower case) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → canonical: no tier to "file-level rules" started.
+◇ Test case passing 1 argument c → FooBar to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → Data  (Capitalized) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument name → "דאטן־־זיצונג" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → canonical: unknown tier to "file-level rules" started.
+◇ Test case passing 1 argument c → d  (single letter) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → dataFOO to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument name → "״" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → suggested: tier canonical given as suggested to "file-level rules" started.
+◇ Test case passing 1 argument c → foo2data to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → D  (single capital) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → candidates: tier suggested given as candidates to "file-level rules" started.
+◇ Test case passing 1 argument name → "״data" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → foo2Data to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → HTTPData to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → canonical: no entries to "file-level rules" started.
+◇ Test case passing 1 argument c → dataSession  (two humps) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → FooData to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument name → "דאטן״" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → NavigationStack  (Capitalized, two humps) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → canonical: entries is a scalar to "file-level rules" started.
+◇ Test case passing 1 argument c → fooBar to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument name → "דאטן.x" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → canonical: entries is empty to "file-level rules" started.
+◇ Test case passing 1 argument c → foo to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → isEmpty  (design-doc example) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument name → "דאטן x" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → _foo to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → canonical: entries is a mapping to "file-level rules" started.
+◇ Test case passing 1 argument c → netSessionData  (three humps) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → foo_data to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument name → "״דאטן״" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → _storage  (leading underscore) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → canonical: an item is a scalar to "file-level rules" started.
+◇ Test case passing 1 argument c → HTTP to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → _Storage  (leading underscore, Capitalized) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument name → "״״דאטן" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → canonical: an item is a list, second entry to "file-level rules" started.
+◇ Test case passing 1 argument c → dataFooSession to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → __data  (two leading underscores) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument name → "דאטן־_זיצונג" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → fooBarData to "an unknown word stays English and is reported; the name still round-trips" started.
+◇ Test case passing 1 argument c → data_  (trailing underscore) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → user_name  (snake_case) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument name → "_־דאטן" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument name → "דאטן​" to "toEnglish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → User_Name  (Snake_Case) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → _  (just an underscore) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → base64Encoded  (digits, then a hump) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → base64encoded  (digits, no hump) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → point3d  (digits, lower letter) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → Point3D  (digits, capital letter) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → netData2  (trailing digits) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → URL  (acronym, upper) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → url  (acronym, lower) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → Url  (lower acronym, Capitalized) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → URLSession  (acronym first) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → urlSession  (lower acronym first) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → baseURL  (acronym last) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → baseUrl  (lower acronym last) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → isHTTPSOnly  (acronym inside) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → HTTPS  (acronym alone) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → sessionURLData  (acronym between words) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → func  (keyword word) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → Func  (Capitalized keyword word) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → timeData  (pointed word with a ligature) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → Time  (pointed word with a ligature, Capitalized) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → week  (ligature word) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → dataD  (single capital after a word) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → Data2D  (digit between a word and a capital) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → net2Data  (digit between words) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → namespace is #keyword to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → _data_  (underscores on both sides) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → namespace with an empty component to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → URL_data  (acronym, then snake_case) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → namespace component starts with a digit to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → DataURL  (word then acronym, Capitalized) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → isURLEmpty  (acronym inside, two words after) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → english signature is unterminated to "project-dictionary validation" started.
+◇ Test case passing 1 argument entries → ["{yiddish: שטעלן, english: set, sense: a, note: n}", "{yiddish: סכום, english: set, sense: b, note: n}"] to "pairs of entries that load" started.
+◇ Test case passing 1 argument c → namespace with a hyphen to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → isUrl  (Capitalized lower acronym inside) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → english is not ASCII to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → URL2  (trailing digits after an acronym) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → english label is not ASCII to "project-dictionary validation" started.
+◇ Test case passing 1 argument entries → ["{yiddish: פון, english: from, note: n}", "{yiddish: פון, english: of, note: n}"] to "pairs of entries that load" started.
+◇ Test case passing 1 argument c → data2  (trailing digits after a lower word) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument c → english base starts with a digit to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → yiddish contains a zero-width space to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → data__session  (double underscore between words) to "English -> Yiddish -> English is identical" started.
+◇ Test case passing 1 argument entries → ["{yiddish: פון, english: from, note: n, variants: [\"\\u05E4\\u05BFון\"]}", "{yiddish: פון, english: of, note: n, variants: [\"\\u05E4\\u05BFון\"]}"] to "pairs of entries that load" started.
+◇ Test case passing 1 argument c → yiddish contains a bidi isolate inside a label to "project-dictionary validation" started.
+◇ Test case passing 1 argument entries → ["{yiddish: מאדול, sense: a, note: n}", "{yiddish: פאקעט, sense: b, note: n}"] to "pairs of entries that load" started.
+◇ Test case passing 1 argument c → yiddish in presentation form to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → yiddish with marks out of order to "project-dictionary validation" started.
+◇ Test case passing 1 argument entries → ["{yiddish: מאדול, sense: a, note: n}", "{yiddish: דאטן, english: data, sense: a, note: n}"] to "pairs of entries that load" started.
+◇ Test case passing 1 argument c → yiddish signature is unterminated to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → missing yiddish to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → missing english to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → missing namespace to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → missing namespace and yiddish: namespace is reported first to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → sense is not a project key to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → unknown key is reported before a missing key to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → empty note to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → invalid namespace is reported before an invalid english signature to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → invalid english is reported before an invalid yiddish to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → tier is not a project key to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → format 2 to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → no format to "project-dictionary validation" started.
+◇ Test case passing 1 argument file → "same-yiddish-same-namespace.yaml" to "a collision fails loading and names both entries" started.
+◇ Test case passing 1 argument c → no names to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → names is not a list to "project-dictionary validation" started.
+◇ Test case passing 1 argument file → "same-signature-same-type.yaml" to "a collision fails loading and names both entries" started.
+◇ Test case passing 1 argument file → "initializer-collision.yaml" to "a collision fails loading and names both entries" started.
+◇ Test case passing 1 argument c → an item is not a mapping to "project-dictionary validation" started.
+◇ Test case passing 1 argument c → empty document to "project-dictionary validation" started.
+◇ Test case passing 1 argument name → "" to "toYiddish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument c → the first invalid entry wins over later duplicates to "project-dictionary validation" started.
+◇ Test case passing 1 argument file → "same-english.yaml" to "a collision fails loading and names both entries" started.
+◇ Test case passing 1 argument c → strict-map errors carry the location of each entry's dash to "project-dictionary validation" started.
+◇ Test case passing 1 argument name → "café" to "toYiddish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument name → "data-x" to "toYiddish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument word → "on" to "YAML 1.1 booleans and null are plain English words" started.
+◇ Test case passing 1 argument file → "identical-twice.yaml" to "a collision fails loading and names both entries" started.
+◇ Test case passing 1 argument word → "off" to "YAML 1.1 booleans and null are plain English words" started.
+◇ Test case passing 1 argument name → "data x" to "toYiddish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument file → "shape-mismatch.yaml" to "a collision fails loading and names both entries" started.
+◇ Test case passing 1 argument name → "דאטן" to "toYiddish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument file → "label-count-mismatch.yaml" to "a collision fails loading and names both entries" started.
+◇ Test case passing 1 argument word → "yes" to "YAML 1.1 booleans and null are plain English words" started.
+◇ Test case passing 1 argument word → "no" to "YAML 1.1 booleans and null are plain English words" started.
+◇ Test case passing 1 argument name → "$data" to "toYiddish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument name → "data.x" to "toYiddish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument word → "null" to "YAML 1.1 booleans and null are plain English words" started.
+◇ Test case passing 1 argument word → "true" to "YAML 1.1 booleans and null are plain English words" started.
+◇ Test case passing 1 argument name → "data​" to "toYiddish: unsupported names are returned unchanged" started.
+◇ Test case passing 1 argument word → "false" to "YAML 1.1 booleans and null are plain English words" started.
+◇ Test case passing 1 argument c → candidates: unknown origin to "candidate rules" started.
+◇ Test case passing 1 argument c → candidates: origin is case-sensitive to "candidate rules" started.
+◇ Test case passing 1 argument c → candidate only: not used for translation to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: no etymology to "candidate rules" started.
+◇ Test case passing 1 argument c → gershayim before an acronym is never produced by toYiddish to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: no register to "candidate rules" started.
+◇ Test case passing 1 argument c → entry without English to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: no origin to "candidate rules" started.
+◇ Test case passing 1 argument c → untranslated word keeps its maqaf; the next word is capitalized to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: no origin, register or etymology to "candidate rules" started.
+◇ Test case passing 1 argument c → word after a maqaf is capitalized to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: no note to "candidate rules" started.
+◇ Test case passing 1 argument c → leading gershayim capitalizes the first word to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → underscore starts a new part: lower case to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: empty register to "candidate rules" started.
+◇ Test case passing 1 argument c → gershayim in the second part to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → lower-case acronym word to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: empty etymology to "candidate rules" started.
+◇ Test case passing 1 argument c → acronym first to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: alternative with wrong final forms to "candidate rules" started.
+◇ Test case passing 1 argument c → acronym last to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → untranslated word after a translated one: maqaf kept, nothing capitalized in Hebrew to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: alternative in presentation form to "candidate rules" started.
+◇ Test case passing 1 argument c → untranslated word in the first part to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: alternative in Latin to "candidate rules" started.
+◇ Test case passing 1 argument c → two untranslated words keep their maqaf; issues in name order to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: alternatives is a scalar to "candidate rules" started.
+◇ Test case passing 1 argument c → Latin is copied and reports nothing to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: keyword is not a candidate key to "candidate rules" started.
+◇ Test case passing 1 argument c → Latin, digits, then a translated word to "Yiddish names with unknown, candidate or Yiddish-only words" started.
+◇ Test case passing 1 argument c → candidates: yiddish is checked as in the other tiers to "candidate rules" started.
+◇ Test case passing 1 argument c → candidates: english is checked as in the other tiers to "candidate rules" started.
+✔ Test "a scalar just outside the ranges is accepted" with 7 test cases passed after 0.091 seconds.
+✘ Test presentationRangeSweep() failed after 0.091 seconds with 1 issue.
+↳ /// Every scalar U+FB1D...U+FB4F is either decomposed as in the table or left alone.
+✔ Test sweepOfTheDesignRangeU2000ToU207F() passed after 0.091 seconds.
+✔ Test "the first forbidden scalar is reported at its scalar offset" with 10 test cases passed after 0.091 seconds.
+✔ Test "names without a format character are accepted" with 9 test cases passed after 0.091 seconds.
+✔ Test "every scalar of every range is rejected by validateName with its offset" with 3 test cases passed after 0.091 seconds.
+◇ Test case passing 1 argument c → unknown word to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → variant plus a suffix: whole words only to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → variant with a prefix to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → official spelling itself (func) to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → official spelling itself (time) to "everything else is left untouched" started.
+✔ Test "a forbidden scalar between two letters is rejected with its offset" with 17 test cases passed after 0.091 seconds.
+◇ Test case passing 1 argument c → official spelling itself (week) to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → a candidate's alternative to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → Latin func to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → digits to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → underscore to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → empty to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → unknown word in presentation form: the rewriter does not normalize to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → unknown word, marks out of order: the rewriter does not normalize to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → two known words fused into one word to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → unpointed word to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → a word of the lexicon that is neither official nor variant to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → two yuds, no point to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → acronym word to "everything else is left untouched" started.
+◇ Test case passing 1 argument c → two yuds with a point to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → ligature without the point to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → two vavs to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → after a leading gershayim to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → two words joined by a maqaf to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → underscore and a digit to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → the same variant twice to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → Latin text, spaces and punctuation around the word to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → a variant next to an unknown word to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → a variant after digits to "known variants are rewritten to the official spelling" started.
+◇ Test case passing 1 argument c → a variant after a pointed word (offsets count scalars) to "known variants are rewritten to the official spelling" started.
+✔ Test "the Yiddish words of a signature, in order" with 15 test cases passed after 0.095 seconds.
+✔ Test aWordOnlyInTheCandidatesTierIsMissing() passed after 0.096 seconds.
+✔ Test acronymsAndLowerCaseAcronymsAreLookedUpAsWholeWords() passed after 0.095 seconds.
+✔ Test theKeywordDictionaryComesFromTheLexicon() passed after 0.096 seconds.
+✔ Test aVariantSpellingIsReportedMissing() passed after 0.095 seconds.
+✔ Test wordsInArgumentLabelsAreChecked() passed after 0.095 seconds.
+✔ Test theFixtureReportsExactlyTheOneMissingWord() passed after 0.095 seconds.
+✔ Test differentMissingWordsAreListedInOrderOfFirstUse() passed after 0.095 seconds.
+✔ Test aWordOnlyInADroppedSuggestedEntryIsMissingButASurvivingOneIsNot() passed after 0.095 seconds.
+✔ Test dictionariesTwoAndFiveAreChecked() passed after 0.095 seconds.
+✔ Test aNonFinalVariantIsAccepted() passed after 0.095 seconds.
+✔ Test missingWordsOfOneEntryAreInSignatureOrder() passed after 0.095 seconds.
+✔ Test aWordUsedByTwoEntriesIsReportedOnceWithBothEntriesInInputOrder() passed after 0.095 seconds.
+✔ Test candidatesLoadWithoutCrossEntryRules() passed after 0.095 seconds.
+✔ Test "every final letter, before every kind of word end" with 17 test cases passed after 0.095 seconds.
+✔ Test anEntryUsingAMissingWordTwiceIsListedOnce() passed after 0.095 seconds.
+✔ Test officialSpellingsMayContainAGershayimInsideAnAcronym() passed after 0.095 seconds.
+✔ Test "the first problem wins" with 14 test cases passed after 0.095 seconds.
+✔ Test emptyInputAndDictionaryOneAloneReportNothing() passed after 0.095 seconds.
+✔ Test nonWordPartsOfNamesAreNotChecked() passed after 0.095 seconds.
+✔ Test theWordsFixtureQueries() passed after 0.095 seconds.
+✔ Test "applyingFinalForms" with 33 test cases passed after 0.095 seconds.
+✔ Test aVariantMayUsePointingOutsideTheSixteenLetters() passed after 0.094 seconds.
+✔ Test aYiddishOnlyEntryLoads() passed after 0.095 seconds.
+✔ Test "a malformed signature throws invalidSignature without a location" with 22 test cases passed after 0.094 seconds.
+✔ Test sameEnglishInOneTypeAcrossDictionariesFails() passed after 0.095 seconds.
+✔ Test sameYiddishInDifferentNamespacesLoads() passed after 0.095 seconds.
+✔ Test "entry-level rules" with 55 test cases passed after 0.095 seconds.
+✔ Test "each of the five letters, in every position" with 5 test cases passed after 0.095 seconds.
+✔ Test "toYiddish produces final forms" with 10 test cases passed after 0.095 seconds.
+✔ Test rulesAreCheckedInTheDocumentedOrder() passed after 0.095 seconds.
+✔ Test aCanonicalErrorBeatsASuggestedError() passed after 0.094 seconds.
+✔ Test "a signature parses into base name and labels, and prints back as the same text" with 13 test cases passed after 0.094 seconds.
+✔ Test everyYiddishWordOfTheCasingListHasCorrectFinalForms() passed after 0.095 seconds.
+✔ Test "rules across the entries of one tier" with 11 test cases passed after 0.094 seconds.
+✔ Test anEmptyListBuildsAnEmptyMap() passed after 0.094 seconds.
+✔ Test sameYiddishSignatureInOneTypeAcrossDictionariesFails() passed after 0.094 seconds.
+✔ Test aValidProjectFileLoadsWithNotesAndNamespaces() passed after 0.094 seconds.
+✔ Test theSameEntriesInDifferentNamespacesMergeWithKeywordAndProjectEntries() passed after 0.094 seconds.
+✔ Test "file-level rules" with 19 test cases passed after 0.094 seconds.
+✔ Test listCoversEveryRequiredCategory() passed after 0.094 seconds.
+✔ Test ambiguousEnglishWordAloneIsReported() passed after 0.094 seconds.
+✔ Test ambiguousYiddishWordIsReported() passed after 0.094 seconds.
+✔ Test aMissingFileInTheDirectoryIsReported() passed after 0.094 seconds.
+✔ Test "toEnglish: unsupported names are returned unchanged" with 14 test cases passed after 0.094 seconds.
+✔ Test "an unknown word stays English and is reported; the name still round-trips" with 15 test cases passed after 0.094 seconds.
+✔ Test theProjectDictionaryFileNameIsExact() passed after 0.094 seconds.
+✔ Test aSuggestedErrorBeatsACandidatesError() passed after 0.094 seconds.
+✔ Test "English -> Yiddish -> English is identical" with 46 test cases passed after 0.094 seconds.
+✔ Test everyOrderOfUpToThreeMarks() passed after 0.105 seconds.
+✔ Test keywordEntriesFollowTheEntriesOrderAndSkipDroppedEntries() passed after 0.094 seconds.
+✔ Test englishWithOneEntryIsNotAmbiguousEvenIfTheYiddishIs() passed after 0.094 seconds.
+✔ Test identicalEntriesAreNotDeduplicated() passed after 0.094 seconds.
+✔ Test yamlSyntaxErrorIsReported() passed after 0.094 seconds.
+✔ Test theWordsFixtureLoadsAsSpecified() passed after 0.094 seconds.
+✔ Test ambiguousEnglishWordIsReported() passed after 0.094 seconds.
+✔ Test ambiguousYiddishWordAloneIsReported() passed after 0.094 seconds.
+✔ Test "pairs of entries that load" with 5 test cases passed after 0.094 seconds.
+✔ Test yamlSyntaxErrorsAreReported() passed after 0.094 seconds.
+✔ Test "project-dictionary validation" with 31 test cases passed after 0.094 seconds.
+✔ Test "a collision fails loading and names both entries" with 7 test cases passed after 0.094 seconds.
+✔ Test "YAML 1.1 booleans and null are plain English words" with 7 test cases passed after 0.094 seconds.
+✔ Test aMissingCandidatesTextMeansAnEmptyTier() passed after 0.094 seconds.
+✔ Test "toYiddish: unsupported names are returned unchanged" with 8 test cases passed after 0.094 seconds.
+✔ Test everyAllowedPointedLetterIsAcceptedAsAnOfficialSpelling() passed after 0.094 seconds.
+✔ Test aCandidatesErrorIsReportedWithItsOwnLabel() passed after 0.094 seconds.
+✔ Test loadingFromADirectoryGivesTheSameLexicon() passed after 0.094 seconds.
+✔ Test tierMismatchNamesTheFileWhoseTierIsWrong() passed after 0.094 seconds.
+✔ Test aNameWithNoTranslatedWordComesBackByteIdentical() passed after 0.094 seconds.
+✔ Test "Yiddish names with unknown, candidate or Yiddish-only words" with 16 test cases passed after 0.094 seconds.
+✔ Test "candidate rules" with 16 test cases passed after 0.094 seconds.
+✔ Test variantsOfSurvivingSuggestedEntriesAreUsed() passed after 0.093 seconds.
+✔ Test theWordsFixtureCandidate() passed after 0.094 seconds.
+✔ Test variantsOfDroppedSuggestedEntriesAreNotUsed() passed after 0.093 seconds.
+✔ Suite W02_7_TierPrecedence passed after 0.106 seconds.
+✔ Test variantsOfSurvivingEntriesAreUsedAndDroppedYiddishIsNot() passed after 0.093 seconds.
+✔ Suite W02_8_LexiconCheck passed after 0.106 seconds.
+✔ Suite W02_3_FinalForms passed after 0.106 seconds.
+✔ Suite W02_6_StrictMaps passed after 0.106 seconds.
+✔ Test aLexiconWithoutVariantsRewritesNothing() passed after 0.093 seconds.
+✔ Suite W02_0_LexiconLoading passed after 0.106 seconds.
+✘ Suite W02_1_Normalizer failed after 0.106 seconds with 1 issue.
+✔ Suite W02_4_CasingRoundTrip passed after 0.106 seconds.
+✔ Test "everything else is left untouched" with 16 test cases passed after 0.094 seconds.
+✔ Test "known variants are rewritten to the official spelling" with 13 test cases passed after 0.094 seconds.
+✔ Suite W02_5_SpellingVariants passed after 0.107 seconds.
+✔ Test sweepOfAllUnicodeScalars() passed after 0.189 seconds.
+✔ Suite W02_2_FormatCharacters passed after 0.190 seconds.
+✘ Test run with 112 tests in 9 suites failed after 0.190 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)

@@ -35,14 +35,71 @@ public enum Orthography {
     ///
     /// Idempotent: `normalize(normalize(x))` has the same scalars as `normalize(x)`.
     public static func normalize(_ text: String) -> String {
-        fatalError("unimplemented: W02")
+        // Step 1: decompose the Hebrew presentation forms.
+        var scalars: [Unicode.Scalar] = []
+        scalars.reserveCapacity(text.unicodeScalars.count)
+        for s in text.unicodeScalars {
+            if let decomposition = presentationDecompositions[s.value] {
+                scalars.append(contentsOf: decomposition.map { Unicode.Scalar($0)! })
+            } else {
+                scalars.append(s)
+            }
+        }
+        // Step 2: stably sort each mark run that follows a Hebrew letter.
+        var i = 0
+        while i < scalars.count {
+            guard HebrewText.isLetter(scalars[i]) else {
+                i += 1
+                continue
+            }
+            let start = i + 1
+            var end = start
+            while end < scalars.count, combiningClass(scalars[end]) != 0 { end += 1 }
+            if end - start > 1 {
+                let run = scalars[start..<end].enumerated().sorted {
+                    let a = combiningClass($0.element), b = combiningClass($1.element)
+                    return a != b ? a < b : $0.offset < $1.offset
+                }
+                scalars.replaceSubrange(start..<end, with: run.map(\.element))
+            }
+            i = max(end, i + 1)
+        }
+        return HebrewText.string(scalars)
     }
+
+    private static func combiningClass(_ s: Unicode.Scalar) -> UInt8 {
+        s.properties.canonicalCombiningClass.rawValue
+    }
+
+    /// The canonical decompositions of U+FB1D–U+FB4E (docs/lexicon-format.md 2.2).
+    private static let presentationDecompositions: [UInt32: [UInt32]] = [
+        0xFB1D: [0x05D9, 0x05B4], 0xFB1F: [0x05F2, 0x05B7],
+        0xFB2A: [0x05E9, 0x05C1], 0xFB2B: [0x05E9, 0x05C2],
+        0xFB2C: [0x05E9, 0x05BC, 0x05C1], 0xFB2D: [0x05E9, 0x05BC, 0x05C2],
+        0xFB2E: [0x05D0, 0x05B7], 0xFB2F: [0x05D0, 0x05B8],
+        0xFB30: [0x05D0, 0x05BC], 0xFB31: [0x05D1, 0x05BC],
+        0xFB32: [0x05D2, 0x05BC], 0xFB33: [0x05D3, 0x05BC],
+        0xFB34: [0x05D4, 0x05BC], 0xFB35: [0x05D5, 0x05BC],
+        0xFB36: [0x05D6, 0x05BC], 0xFB38: [0x05D8, 0x05BC],
+        0xFB39: [0x05D9, 0x05BC], 0xFB3A: [0x05DA, 0x05BC],
+        0xFB3B: [0x05DB, 0x05BC], 0xFB3C: [0x05DC, 0x05BC],
+        0xFB3E: [0x05DE, 0x05BC], 0xFB40: [0x05E0, 0x05BC],
+        0xFB41: [0x05E1, 0x05BC], 0xFB43: [0x05E3, 0x05BC],
+        0xFB44: [0x05E4, 0x05BC], 0xFB46: [0x05E6, 0x05BC],
+        0xFB47: [0x05E7, 0x05BC], 0xFB48: [0x05E8, 0x05BC],
+        0xFB49: [0x05E9, 0x05BC], 0xFB4A: [0x05EA, 0x05BC],
+        0xFB4B: [0x05D5, 0x05B9], 0xFB4C: [0x05D1, 0x05BF],
+        0xFB4D: [0x05DB, 0x05BF], 0xFB4E: [0x05E4, 0x05BF],
+    ]
 
     /// True for the format characters forbidden inside names: U+200B–U+200F, U+202A–U+202E and
     /// U+2060–U+206F. (The design doc lists U+200B–U+200D; U+200E LRM and U+200F RLM are added
     /// because Gikh's bidi markers must never be inside a name.)
     public static func isForbiddenFormatCharacter(_ scalar: Unicode.Scalar) -> Bool {
-        fatalError("unimplemented: W02")
+        switch scalar.value {
+        case 0x200B...0x200F, 0x202A...0x202E, 0x2060...0x206F: return true
+        default: return false
+        }
     }
 
     /// Checks the format-character rule for one name (W02.2) and nothing else.
@@ -52,7 +109,9 @@ public enum Orthography {
     /// Returns normally for any name without one (including the empty string). Does not
     /// normalize first: offsets refer to `name` as given.
     public static func validateName(_ name: String) throws(GikhError) {
-        fatalError("unimplemented: W02")
+        for (offset, scalar) in name.unicodeScalars.enumerated() where isForbiddenFormatCharacter(scalar) {
+            throw .formatCharacterInName(name: name, scalarOffset: offset, scalar: scalar)
+        }
     }
 
     /// Returns `text` with final and non-final letter forms fixed, word by word (W02.3).
@@ -72,6 +131,37 @@ public enum Orthography {
     ///
     /// Every other scalar is copied unchanged. Idempotent.
     public static func applyingFinalForms(_ text: String) -> String {
-        fatalError("unimplemented: W02")
+        var scalars = Array(text.unicodeScalars)
+        for word in HebrewText.wordRanges(scalars) {
+            let letters = word.filter { HebrewText.isLetter(scalars[$0]) }
+            guard let last = letters.last else { continue }
+            for index in letters where index != last {
+                if let nonFinal = finalToNonFinal[scalars[index].value] {
+                    scalars[index] = Unicode.Scalar(nonFinal)!
+                }
+            }
+            let hasMarkAfter = last + 1 < word.upperBound && HebrewText.isMark(scalars[last + 1])
+            if !hasMarkAfter, let final = nonFinalToFinal[scalars[last].value] {
+                scalars[last] = Unicode.Scalar(final)!
+            }
+        }
+        return HebrewText.string(scalars)
     }
+
+    /// ך ם ן ף ץ → כ מ נ פ צ.
+    static let finalToNonFinal: [UInt32: UInt32] = [
+        0x05DA: 0x05DB, 0x05DD: 0x05DE, 0x05DF: 0x05E0, 0x05E3: 0x05E4, 0x05E5: 0x05E6,
+    ]
+    /// כ מ נ פ צ → ך ם ן ף ץ.
+    static let nonFinalToFinal: [UInt32: UInt32] = [
+        0x05DB: 0x05DA, 0x05DE: 0x05DD, 0x05E0: 0x05DF, 0x05E4: 0x05E3, 0x05E6: 0x05E5,
+    ]
+
+    /// The sixteen allowed pointed letters as (base, mark) pairs (docs/lexicon-format.md 2.1).
+    static let allowedPointedLetters: Set<[UInt32]> = [
+        [0x05D0, 0x05B7], [0x05D0, 0x05B8], [0x05E4, 0x05BC], [0x05E4, 0x05BF], [0x05F2, 0x05B7],
+        [0x05DB, 0x05BC], [0x05E9, 0x05C2], [0x05EA, 0x05BC], [0x05D5, 0x05BC], [0x05D9, 0x05B4],
+        [0x05D1, 0x05BC], [0x05D1, 0x05BF], [0x05D3, 0x05BC], [0x05D2, 0x05BC], [0x05EA, 0x05BF],
+        [0x05DB, 0x05BF],
+    ]
 }

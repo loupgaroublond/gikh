@@ -73,12 +73,12 @@ public struct LexiconEntry: Hashable, Sendable {
 
     /// `.word` or `.acronym` according to `english`; nil when `english` is nil.
     public var casing: EnglishCasing? {
-        fatalError("unimplemented: W02")
+        english.flatMap(LexiconRules.casing(ofEnglish:))
     }
 
     /// This entry as an ``EntryReference``.
     public var reference: EntryReference {
-        fatalError("unimplemented: W02")
+        EntryReference(tier: tier, location: location, yiddish: yiddish, english: english, sense: sense)
     }
 }
 
@@ -159,36 +159,52 @@ public struct Lexicon: Sendable {
     public static func load(
         canonical: SourceText, suggested: SourceText, candidates: SourceText? = nil
     ) throws(GikhError) -> Lexicon {
-        fatalError("unimplemented: W02")
+        let canonicalEntries = try LexiconRules.loadEntries(canonical, tier: .canonical)
+        let suggestedEntries = try LexiconRules.loadEntries(suggested, tier: .suggested)
+        let candidateEntries = try candidates.map { (text) throws(GikhError) in
+            try LexiconRules.loadCandidates(text)
+        } ?? []
+        let merged = LexiconRules.merge(canonical: canonicalEntries, suggested: suggestedEntries)
+        return Lexicon(entries: merged.entries, candidates: candidateEntries, conflicts: merged.conflicts)
     }
 
     /// Reads `canonical.yaml`, `suggested.yaml` and `candidates.yaml` from `directory` (all
     /// three must exist; ``GikhError/fileUnreadable(path:)`` otherwise) and calls
     /// ``load(canonical:suggested:candidates:)`` with each file's path as its label.
     public static func load(directory: URL) throws(GikhError) -> Lexicon {
-        fatalError("unimplemented: W02")
+        func read(_ name: String) throws(GikhError) -> SourceText {
+            let path = directory.appendingPathComponent(name).path
+            guard let data = FileManager.default.contents(atPath: path),
+                let text = String(data: data, encoding: .utf8)
+            else { throw .fileUnreadable(path: path) }
+            return SourceText(text: text, file: path)
+        }
+        let canonical = try read("canonical.yaml")
+        let suggested = try read("suggested.yaml")
+        let candidates = try read("candidates.yaml")
+        return try load(canonical: canonical, suggested: suggested, candidates: candidates)
     }
 
     /// Entries of ``entries`` whose `english` equals `english` exactly (case-sensitive), in
     /// ``entries`` order.
     public func entries(english: String) -> [LexiconEntry] {
-        fatalError("unimplemented: W02")
+        entries.filter { $0.english == english }
     }
 
     /// Entries of ``entries`` whose `yiddish` equals `yiddish`, in ``entries`` order.
     public func entries(yiddish: String) -> [LexiconEntry] {
-        fatalError("unimplemented: W02")
+        entries.filter { $0.yiddish == yiddish }
     }
 
     /// The official spelling recorded for `variant` by an entry in ``entries``, or nil.
     public func officialSpelling(ofVariant variant: String) -> String? {
-        fatalError("unimplemented: W02")
+        entries.first { $0.variants.contains(variant) }?.yiddish
     }
 
     /// True if `word` is the `yiddish` of some entry in ``entries`` (canonical or surviving
     /// suggested). Variants and candidates do not count.
     public func containsWord(_ word: String) -> Bool {
-        fatalError("unimplemented: W02")
+        entries.contains { $0.yiddish == word }
     }
 
     /// Dictionary 1 as data: one ``DictionaryEntry`` per entry with `keyword: true`, in
@@ -197,6 +213,12 @@ public struct Lexicon: Sendable {
     /// `yiddish: Signature(baseName: yiddish, argumentLabels: nil)` and the entry's location.
     /// W03 generates the compiled keyword table from this.
     public var keywordEntries: [DictionaryEntry] {
-        fatalError("unimplemented: W02")
+        entries.compactMap { entry in
+            guard entry.keyword, let english = entry.english else { return nil }
+            return DictionaryEntry(
+                dictionary: .keywords, namespace: .keywords,
+                english: Signature(baseName: english, argumentLabels: nil),
+                yiddish: Signature(baseName: entry.yiddish, argumentLabels: nil), location: entry.location)
+        }
     }
 }

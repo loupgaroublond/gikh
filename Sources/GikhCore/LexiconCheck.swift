@@ -21,7 +21,10 @@ public enum LexiconCheck {
     /// kept inside the word). The label `_`, digits, Latin letters, maqaf, a leading ״ and
     /// `_` are not words.
     public static func yiddishWords(of signature: Signature) -> [String] {
-        fatalError("unimplemented: W02")
+        ([signature.baseName] + (signature.argumentLabels ?? [])).flatMap { name in
+            let scalars = Array(name.unicodeScalars)
+            return HebrewText.wordRanges(scalars).map { HebrewText.string(scalars[$0]) }
+        }
     }
 
     /// Lists every word from ``yiddishWords(of:)`` of every entry's `yiddish` signature for
@@ -29,6 +32,21 @@ public enum LexiconCheck {
     /// of first use (entry order, then position in the signature). An empty result means the
     /// check passes. Callers pass the entries of dictionaries 1, 2, 3 and 5 in that order.
     public static func missingWords(in entries: [DictionaryEntry], lexicon: Lexicon) -> [MissingWord] {
-        fatalError("unimplemented: W02")
+        let known = Set(lexicon.entries.map(\.yiddish))
+        var missing: [MissingWord] = []
+        var indexOfWord: [String: Int] = [:]
+        for entry in entries {
+            var listed: Set<Int> = []
+            for word in yiddishWords(of: entry.yiddish) where !known.contains(word) {
+                if let index = indexOfWord[word] {
+                    if listed.insert(index).inserted { missing[index].usedBy.append(entry) }
+                } else {
+                    indexOfWord[word] = missing.count
+                    listed.insert(missing.count)
+                    missing.append(MissingWord(word: word, usedBy: [entry]))
+                }
+            }
+        }
+        return missing
     }
 }

@@ -1,12 +1,12 @@
 import Foundation
 import GikhCore
 
-// W01 spike CLI. Hand-parsed on purpose: no package dependencies yet, so fixtures that depend
-// on this package by path (and Xcode projects using GikhPlugin) resolve without the network.
+// The gikh CLI. Hand-parsed for now (swift-argument-parser comes in a later waypoint).
 
 let usage = """
     usage: gikh transpile-for-build <input.gikh> <output.swift>
            gikh compile <file.gikh> -o <executable>
+           gikh lexicon --check <directory>
            gikh --version
     """
 
@@ -85,6 +85,8 @@ case "transpile-for-build":
     transpileForBuild(Array(arguments.dropFirst()))
 case "compile":
     exit(compile(Array(arguments.dropFirst())))
+case "lexicon":
+    exit(lexiconCommand(Array(arguments.dropFirst())))
 case "-h", "--help", "help":
     print(usage)
 default:
