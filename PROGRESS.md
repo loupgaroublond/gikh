@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T03:25Z.
+Last updated: 2026-11-28T03:50Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -13,7 +13,7 @@ Run every check: `scripts/check.sh`.
 | Waypoint | Goal | Status |
 |---|---|---|
 | **W00** Scaffolding | Infrastructure every later waypoint relies on | **done** — tag `w00-done` (`6fdb74b`), pushed |
-| **W01** Toolchain risk spike | Prove every build path and naming assumption | starting ◀ WE ARE HERE |
+| **W01** Toolchain risk spike | Prove every build path and naming assumption | 6 of 8 criteria pass; 2 wait for an unlocked screen ◀ WE ARE HERE |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | not started |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | not started |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | not started |
@@ -59,33 +59,47 @@ used for real twice. Risks that remain are listed in D-0011 and D-0012 for you t
 
 ## Current waypoint: W01 — Toolchain risk spike
 
-In progress. The fixture contract is `Spikes/README.md`. One agent writes the checks from the
-contract while another builds the fixtures (D-0013); neither grades its own work.
+`scripts/check.sh`: 16 lines pass, 2 fail (`evidence/W01/check-screen-locked.log`). The two
+failures are the screenshots only. **W01 is not reached and not tagged.**
 
 | Check | What it proves | Result |
 |---|---|---|
-| W01.1 _(stop)_ | Target and module names with Hebrew letters, leading ״, internal ־ build and import | not started |
-| W01.2 _(stop)_ | A Yiddish-named module re-exports Foundation | not started |
-| W01.3 _(stop)_ | Type `״דאטן` and local `דאטן` coexist in one scope | not started |
-| W01.4 _(stop)_ | A `.gikh`-only package builds through the plugin; no generated files outside `.build/` | not started |
-| W01.5 | `gikh compile hello.gikh` produces a working executable | not started |
-| W01.6 _(stop)_ | xcodegen SwiftUI app from one `.gikh` builds, launches, screenshot | not started |
-| W01.7 _(stop)_ | A deliberate error is reported at `<file>.gikh:N` by `swift build` and `xcodebuild` | not started |
-| W01.8 _(stop)_ | Xcode app with Yiddish product and target names builds and launches | not started |
+| W01.1 _(stop)_ | Target with Hebrew letters, leading ״, internal ־ builds; another target imports it by name | PASS — through `-module-alias`; see D-0014, a question for you |
+| W01.2 _(stop)_ | A Yiddish-named module re-exports Foundation | PASS |
+| W01.3 _(stop)_ | Type `״דאטן` and local `דאטן` coexist in one scope | PASS |
+| W01.4 _(stop)_ | A `.gikh`-only package builds through the plugin; nothing generated outside `.build/` | PASS |
+| W01.5 | `gikh compile hello.gikh` produces a working executable | PASS |
+| W01.6 _(stop)_ | xcodegen SwiftUI app from one `.gikh` builds, launches, screenshot | **FAIL** — builds with warnings as errors, launches, alive after 10 s; screenshot impossible: screen locked |
+| W01.7 _(stop)_ | A deliberate error is reported at `<file>.gikh:N` by `swift build` and `xcodebuild` | PASS (`main.gikh:7`, `error.gikh:16`) |
+| W01.8 _(stop)_ | Xcode app with Yiddish product and target names builds and launches | **FAIL** — builds as `״העלא־אפ.app`, launches, alive after 10 s; screenshot impossible: screen locked |
 
-Tasks: 7 — 5 in progress, 2 open.
+Tasks (W01): 3 done, 1 in review, 1 blocked, 2 open.
+
+**What the spike found** (full reports: `evidence/W01/spike-report.md`, `checks-report.md`):
+
+- Every build path works: SwiftPM plugin, `gikh compile`, and Xcode through the same plugin via
+  xcodegen. Generated Swift stays under `.build/`. Errors point at the `.gikh` line in both
+  `swift build` and `xcodebuild`.
+- Yiddish type, function and variable names with ״ and ־ compile and run, and `״דאטן` (type)
+  and `דאטן` (variable) coexist as the design says.
+- **Module names are the exception:** SwiftPM turns ״ and ־ into `_` (D-0014).
+- Xcode accepts a Yiddish target and product name; only the bundle identifier must be ASCII.
+- Plugin builds print a build-system warning about `.gikh` files that warnings-as-errors does
+  not catch (task 0018).
+
+## Next waypoint: W02 — Orthography and lexicon core
+
+Preparation starts now, while W01 waits (D-0016): the lexicon file format and the locked tests.
 
 ## How far there is to go
 
-W00 took one session, most of it hardening the lock under review. That says little about later
-waypoints, which are much larger. **No estimate yet; confidence: none.** A first real estimate
-follows W01 and W02. 16 waypoints remain.
+W00 took one session, mostly lock hardening; W01's engineering took well under an hour of agent
+time. Neither says much about W02–W09, which are far larger. **No estimate yet; confidence:
+none.** 16 waypoints remain.
 
 ## Running right now
 
-- spike-w01 (opus): building the W01 fixtures, the build plugin and the `gikh` stubs (tasks 0010–0013).
-- checks-w01 (sonnet): writing checks W01.1–W01.8 and `scripts/launch-app.sh` from the contract (task 0009).
-- orchestrator: waiting to run the checks against the fixtures, then loop on failures.
+- No subagents running. Orchestrator: starting W02 preparation.
 
 ## Recent decisions
 
@@ -96,12 +110,23 @@ follows W01 and W02. 16 waypoints remain.
 - [D-0011](DECISIONS.md) checks become standalone scripts; second-review fixes
 - [D-0012](DECISIONS.md) runner guards against checks that tamper; pins the verifier
 - [D-0013](DECISIONS.md) W01 agents share the main checkout on disjoint paths
+- [D-0014](DECISIONS.md) **Yiddish module names are mangled by SwiftPM — question for you**
+- [D-0015](DECISIONS.md) smaller choices made in the W01 spike
+- [D-0016](DECISIONS.md) W02 preparation starts while W01 waits for an unlocked screen
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 
 ## Waiting for the user
 
-Nothing blocks the work. For information:
+**1. Please unlock the Mac and keep the display awake.** W01.6 and W01.8 need a window
+screenshot, which is impossible with the screen locked. Every later GUI waypoint (W04, W09, W10)
+needs the same. After unlocking, `scripts/check.sh` should pass in full.
+
+**2. Module names (D-0014).** SwiftPM cannot produce a module literally named `״יסוד`. Pick one:
+alias flags on every consumer; B→C rewrites the import to `_יסוד`; or module names without ״
+and ־. Not urgent until W04.
+
+For information:
 
 - Local `main` is one commit (`18fae58`, the v5 design docs) ahead of `origin/main`. Pushing
   `attempt-003` publishes that commit on the `attempt-003` branch only; `main` is not pushed.

@@ -1,0 +1,20 @@
+# check.sh 2026-11-28T03:41:09Z commit 17cb2559e58961c12188dcfbc9457f7a36b6b41b tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W00.1 swift build (with tests), warnings as errors
+PASS W00.2 check.sh prints PASS/FAIL per check and fails on any FAIL
+PASS W00.3 lock verifier rejects edited, unlocked, missing and symlinked files
+PASS W00.4 task files are valid
+PASS W00.5 PROGRESS.md ladder and DECISIONS.md template
+PASS W00.6 working branch pushed and w00-done tagged
+PASS W00.7 swift test runs exactly the expected number of tests and they pass
+PASS W01.1 a SwiftPM target named with Hebrew letters, leading ״ and internal ־ builds, and another target imports it
+PASS W01.2 a Yiddish-named module holding only "@_exported import Foundation" gives an importer Foundation's Date
+PASS W01.3 type ״דאטן and local דאטן coexist in one scope, and the Yiddish-named program runs with the expected output
+PASS W01.4 a package whose only source is one .gikh file builds through the plugin, runs, and leaves no new files
+PASS W01.5 gikh compile hello.gikh -o <path> produces an executable that prints the expected output, leaving nothing next to the source
+FAIL W01.6 xcodegen SwiftUI app whose only source is one .gikh builds with warnings as errors, launches, stays up 10s, screenshot saved — launch-app: screenshot failed: the screen is locked; unlock the Mac (and keep the display awake) so windows can be captured [screencapture said: could not create image from window ] (full log: .build/check-logs/W01.6.log)
+PASS W01.7 a deliberate error in a .gikh file is reported as <file>.gikh:N in both swift build and xcodebuild output
+FAIL W01.8 an Xcode app whose target and product names are Yiddish (leading ״, internal ־) builds as <name>.app and launches — launch-app: screenshot failed: the screen is locked; unlock the Mac (and keep the display awake) so windows can be captured [screencapture said: could not create image from window ] (full log: .build/check-logs/W01.8.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 16 passed, 2 failed

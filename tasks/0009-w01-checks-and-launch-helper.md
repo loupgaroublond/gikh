@@ -1,14 +1,14 @@
 +++
 id = "0009"
 title = "W01 checks W01.1–W01.8 and scripts/launch-app.sh"
-status = "in_progress"
+status = "review"
 waypoint = "W01"
 kind = "test"
 priority = 0
 owner = "checks-w01 (sonnet)"
 depends_on = []
 created = 2026-11-28T03:30:00Z
-updated = 2026-11-28T03:30:00Z
+updated = 2026-11-28T03:50:00Z
 evidence = []
 closed_reason = ""
 +++
@@ -22,3 +22,9 @@ the one building the fixtures. Model: sonnet (mechanical, contract-driven).
 - Each check fails with a clear reason when its fixture is missing or violates the contract, and
   passes only when the handover's criterion is really met.
 - No check leaves the working tree changed (the runner enforces this).
+
+## Status
+
+All eight checks written and each shown to fail on a violating fixture
+(`evidence/W01/checks-report.md`). The screenshot success path of `launch-app.sh` has not run yet
+(locked screen), so this stays in review until W01.6 and W01.8 have passed once.

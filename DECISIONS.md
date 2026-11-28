@@ -271,3 +271,82 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** The paths do not overlap, so the earlier attempts' collisions (two workers editing
   the same definitions) cannot happen here, and no workspace decision is needed yet. Waypoints
   where agents must touch the same files will need workspaces or strict sequencing.
+
+## D-0014 — Yiddish module names: SwiftPM mangles ״ and ־; spike uses `-module-alias` (question for the user)
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), from spike-w01 (claude-opus) findings
+- **Tasks:** tasks/0010-spike-yiddish-names.md, tasks/0017-decide-module-name-mechanism.md
+- **Finding:** SwiftPM accepts a *target* named `״פרוב־מאדול` or `״יסוד`, but compiles the
+  *module* as `_פרוב_מאדול` / `_יסוד`: ״ (U+05F4) and ־ (U+05BE) are not valid in a C99
+  identifier, and SwiftPM replaces them with `_`. Hebrew letters survive. `import ״יסוד` then
+  fails ("unable to resolve module dependency") unless the importing target passes
+  `-module-alias ״יסוד=_יסוד`, which in SwiftPM needs `unsafeFlags`. Tried and failed: no
+  flags; `-module-name ״…` on the library; that plus an alias; SwiftPM's own `moduleAliases:`;
+  the old native build system. Details: `evidence/W01/spike-report.md`.
+- **Decision (provisional):** W01.1 and W01.2 are met as written, through `-module-alias`: a
+  second target does import the module by its Yiddish name, and the check log prints the real
+  module name and the flags so nothing is hidden. The mechanism the real system uses is **not**
+  settled here; it is task 0017, to be decided before W04 builds real Mode B.
+- **Why this is flagged:** the design doc says `אימפּאָרט ״יסוד` "compiles as `import ״יסוד` in
+  Mode C with no translation". That is only true with the alias flag on every importing target.
+  The options, for the user:
+  1. **Alias flags.** Mode C keeps `import ״יסוד`; every consumer target carries
+     `-module-alias` flags (Xcode: `OTHER_SWIFT_FLAGS`; SwiftPM: `unsafeFlags`, which SwiftPM
+     forbids in packages used as versioned dependencies; `gikh compile` adds them itself).
+     Diagnostics may still show the real name `_יסוד`.
+  2. **B→C rewrites the import** to the mangled name (`import _יסוד`). No flags anywhere; Mode C
+     shows `_יסוד`. A mechanical spelling change, not an English fallback.
+  3. **Module names never contain ״ or ־** (the Foundation module is `יסוד`; multi-word names
+     are joined some other way), and Mode B's `״יסוד` maps to it. The design doc's own example
+     names the module `יסוד` and imports it as `״יסוד`, so this may have been the intent.
+- **Alternatives:** Treat it as a hard stop now.
+- **Why not stop:** the criterion passes, nothing in W02 or W03 depends on the answer, and the
+  handover says to stop only for what cannot be figured out. The orchestrator's recommendation
+  is option 2 or 3; it will pick one in task 0017 if the user has not said otherwise by W04.
+
+## D-0015 — Smaller choices made in the W01 spike
+
+- **Date:** 2026-11-28
+- **Decided by:** spike-w01 (claude-opus) and checks-w01 (claude-sonnet); recorded by orchestrator
+- **Tasks:** tasks/0011-spike-build-plugin.md, tasks/0013-spike-xcode-apps.md,
+  tasks/0009-w01-checks-and-launch-helper.md
+- **Decision:**
+  1. A target whose only source is `.gikh` must declare it (`sources: ["main.gikh"]`), or
+     SwiftPM sees no sources and drops the target.
+  2. The `gikh` stub parses its arguments by hand, with no swift-argument-parser, so fixtures
+     that depend on the root package resolve without the network. The design doc lists
+     ArgumentParser as a dependency; it comes in when the real CLI is built (W04/W08).
+  3. The plugin names each output `<basename>.swift`. Two `.gikh` files with the same name in
+     different folders would collide: task 0016.
+  4. The Yiddish-named app keeps an ASCII bundle identifier; `CFBundleIdentifier` cannot hold
+     Hebrew letters, ״ or ־. Target, product, bundle and executable names are Yiddish.
+  5. Command-line Xcode builds pass `-skipPackagePluginValidation`, because nothing can answer
+     Xcode's plugin trust prompt. In the Xcode app a user answers that prompt once.
+  6. `build.sh` locates its own directory, so it works from any working directory.
+  7. W01.4 builds with plain `swift build`: every plugin build prints the build system's
+     `warning: no rule to process file '….gikh'`, which `-warnings-as-errors` does not catch
+     (it is not a compiler warning). Removing it is task 0018, needed for W04's zero-warnings
+     rule.
+  8. Screenshots: checks capture the app's own window into a temporary directory and verify it
+     is a real image (size, more than a few colours); with `GIKH_SAVE_EVIDENCE=1` they also
+     copy it into `evidence/`. A locked screen or missing permission fails the check with a
+     message naming the cause; it never skips.
+  9. Check runs on the same fixtures must not overlap (they clear the fixture's DerivedData).
+- **Alternatives:** n/a (each is forced by the toolchain or is the simplest choice).
+- **Why:** recorded so none of them is silent.
+
+## D-0016 — Start W02 preparation while W01.6 and W01.8 wait for an unlocked screen
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0013-spike-xcode-apps.md, tasks/0014-review-tag-w01.md
+- **Decision:** W01.6 and W01.8 build, launch and stay running for 10 seconds, but their window
+  screenshots cannot be taken while the Mac's screen is locked, and only the user can unlock it.
+  W01 is therefore **not** reached and is not tagged. Meanwhile W02 work that cannot be affected
+  by the outcome (the lexicon file format, and the locked tests for orthography and the lexicon)
+  starts. W02 cannot be tagged before W01.
+- **Alternatives:** Wait idle for the unlock; drop the screenshot from the checks (rejected: it
+  is part of a stop criterion, and missing `.app` evidence is exactly what sank attempt 2).
+- **Why:** The handover lets the orchestrator reorder work with a recorded reason, and the only
+  thing missing in W01 is a human action, not engineering.
