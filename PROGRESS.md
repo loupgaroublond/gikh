@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T22:19Z.
+Last updated: 2026-11-28T22:22Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -170,7 +170,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | spike-0018 (opus) | 0018: can the build system's "no rule to process file .gikh" warning be removed? (decides what the W04 checks assert) | job tmp, copies of the fixtures | `evidence/W04/0018-warning-investigation.md` | 23:10Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:40Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 23:05Z |
-| translator-apps (opus) | 0057: words the example apps and their framework symbols need | `.worktrees/translate2` | `evidence/translations/example-app-words-report.md` (in the workspace) | 23:10Z |
 
 **The Mac slept from 21:37Z to 22:11Z** (lid closed, on battery; `pmset -g log`). Every agent, the
 watchers and the loop's clock froze and resumed on wake; nothing was lost. Deadlines above are
@@ -270,6 +269,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
 | C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |
 | C4 | Review 221 common API words | in use as placeholders |
+| C5 | Review 612 words for the example apps (type names, acronyms, direction words first) | in use as placeholders |
 
 Answered: module names (D-0022); jj workspaces for parallel agents (D-0024).
 

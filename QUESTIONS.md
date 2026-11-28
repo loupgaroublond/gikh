@@ -328,3 +328,25 @@ dozen coinages, and words left undrafted because their form is your call (`of`, 
 type names, `leading`/`trailing`, `top`/`bottom`).
 
 **Default in use:** the drafted suggestions. **Cost of changing later:** the same as C3.
+
+### C5. 612 words for the example apps
+
+Drafted on 2026-11-28 (`evidence/translations/example-app-words-report.md`): every English word
+in the five example apps' own names and in the framework symbols they use now has a suggested
+Yiddish word, so nothing has to stay English after conversion. The report has the full table, a
+table of real symbol names as they would read in Yiddish, and a "Look at these first" list. The
+points most worth your eye:
+
+- **Type names:** `Int` → ״גאַנץ, `Double` → ״טאָפּל, `Bool` → ״בול, `Void` → ״תּוהו; `swift` → גיך,
+  so `SwiftUI` → ״גיך־ו״י.
+- **Acronyms** (each is your separate decision): `JSON`, `ID`, `HTTP`, `UTF8`, `UI`, `RTL` and
+  the others listed in the report's acronym table.
+- **Direction words:** `leading` → אָנהײבזײַט, `trailing` → ענדזײַט (start side and end side,
+  never left and right); `top` → שפּיץ, `bottom` → דנאָ.
+- **Single letters** as letter names (`x` איקס, `y` איגרעק; `VStack`'s `v` → ווע).
+- **`library` → ביכערײַ**, because ביבליאָטעק is your canonical name for the wrapper library
+  (question A3).
+- About twenty words that sit one letter away from a keyword's word, and a list of coinages.
+
+**Default in use:** the drafted suggestions. **Cost of changing later:** low until the example
+apps are converted (W09); after that, each changed word means regenerating the examples.

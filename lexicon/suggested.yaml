@@ -1545,3 +1545,2899 @@ entries:
   - yiddish: אויף
     english: on
     note: "On (`onAppear`, `onChange`). Suggested, for the user to review."
+
+  # ---- Example app words (drafted 2026-11-28; suggestions for the user's review) ----
+  # Every English word of the five example apps' own identifiers and of the framework symbols they use
+  # that had no entry yet (evidence/translations/example-app-words-report.md). Not approved.
+
+  - yiddish: ק״ג
+    english: CG
+    note: "The prefix CG (Core Graphics) in CGFloat, CGPoint, CGRect, CGSize. Suggested, for the user to review."
+
+  - yiddish: דיבאַ״ג
+    english: DEBUG
+    note: "The compilation condition DEBUG in `#if DEBUG`. Suggested, for the user to review."
+    variants: [דיבא״ג]
+
+  - yiddish: גמ״ט
+    english: GMT
+    note: "Greenwich Mean Time (`secondsFromGMT`). Suggested, for the user to review."
+
+  - yiddish: הטטפור״ל
+    english: HTTPURL
+    note: "The run HTTPURL in `HTTPURLResponse`: the casing rule makes HTTPURL one acronym segment. Suggested, for the user to review."
+
+  - yiddish: אי״ד
+    english: ID
+    note: "The acronym ID (`persistentModelID`, `selectedBookID`). Suggested, for the user to review."
+
+  - yiddish: איס״אָ
+    english: ISO
+    note: "The ISO standards body (`ISO8601FormatStyle`). Suggested, for the user to review."
+    variants: [איס״א]
+
+  - yiddish: דזשסאָ״ן
+    english: JSON
+    note: "JSON (`JSONEncoder`, `JSONDecoder`). Suggested, for the user to review."
+    variants: [דזשסא״ן]
+
+  - yiddish: ו״י
+    english: UI
+    note: "User interface (`SwiftUI`). Suggested, for the user to review."
+
+  - yiddish: וט״ף
+    english: UTF
+    note: "Unicode Transformation Format (`UTF8`). Suggested, for the user to review."
+
+  - yiddish: וּוּי״ד
+    english: UUID
+    note: "Universally unique identifier (`UUID`). Suggested, for the user to review."
+    variants: [ווי״ד]
+
+  - yiddish: אײַדי
+    english: id
+    note: "The lower-case word id (`Identifiable.id`, `\\.id`, `id:` label). Suggested, for the user to review."
+    variants: [אײדי, אייַדי, איידי]
+
+  - yiddish: איסאָ
+    english: iso
+    note: "iso in `.iso8601`. Suggested, for the user to review."
+    variants: [איסא]
+
+  - yiddish: דזשסאָן
+    english: json
+    note: "json in names (`json` option of the CLI). Suggested, for the user to review."
+    variants: [דזשסאן]
+
+  - yiddish: וטף
+    english: utf
+    note: "utf in `.utf8`, `utf8`. Suggested, for the user to review."
+
+  - yiddish: וּוּיד
+    english: uuid
+    note: "uuid in `uuidString`. Suggested, for the user to review."
+    variants: [וויד]
+
+  - yiddish: צע
+    english: c
+    note: "The single letter C (`ObjCBool`). Suggested, for the user to review."
+
+  - yiddish: האַ
+    english: h
+    note: "The H of `HStack` (horizontal). Suggested, for the user to review."
+    variants: [הא]
+
+  - yiddish: טע
+    english: t
+    note: "The generic parameter name T. Suggested, for the user to review."
+
+  - yiddish: ווע
+    english: v
+    note: "The V of `VStack` (vertical). Suggested, for the user to review."
+    variants: [װע]
+
+  - yiddish: איקס
+    english: x
+    note: "The x axis and coordinate (`x:`, `chartXAxis`, `midX`). Suggested, for the user to review."
+
+  - yiddish: איגרעק
+    english: y
+    note: "The y axis and coordinate (`y:`, `chartYAxis`, `maxY`). Suggested, for the user to review."
+
+  - yiddish: צעט
+    english: z
+    note: "The Z of `ZStack` (depth). Suggested, for the user to review."
+
+  - yiddish: גאַנץ
+    english: int
+    note: "The type name Int (`Int` = ״גאַנץ). Suggested, for the user to review."
+    variants: [גאנץ]
+
+  - yiddish: טאָפּל
+    english: double
+    note: "The type name Double (double precision). Suggested, for the user to review."
+    variants: [טאפל]
+
+  - yiddish: בול
+    english: bool
+    note: "The type name Bool (`Bool`, `boolValue`). Suggested, for the user to review."
+
+  - yiddish: שוועבצאָל
+    english: float
+    note: "The float in `CGFloat`. Suggested, for the user to review."
+    variants: [שוועבצאל, שװעבצאָל, שװעבצאל]
+
+  - yiddish: שוועבנדיק
+    english: floating
+    note: "Floating (`FloatingPointRoundingRule`). Suggested, for the user to review."
+    variants: [שװעבנדיק]
+
+  - yiddish: תּוהו
+    english: void
+    note: "The type Void. Suggested, for the user to review."
+    variants: [תוהו]
+
+  - yiddish: גיך
+    english: swift
+    note: "The word Swift (`SwiftUI`). Suggested, for the user to review."
+
+  - yiddish: אָבדזש
+    english: obj
+    note: "Obj in `ObjCBool`. Suggested, for the user to review."
+    variants: [אבדזש]
+
+  - yiddish: קעטמאַל
+    english: catmull
+    note: "catmull in `.catmullRom` (the Catmull-Rom spline). Suggested, for the user to review."
+    variants: [קעטמאל]
+
+  - yiddish: ראָם
+    english: rom
+    note: "Rom in `.catmullRom`. Suggested, for the user to review."
+
+  - yiddish: סינוס
+    english: sin
+    note: "The function sin. Suggested, for the user to review."
+
+  - yiddish: פּי
+    english: pi
+    note: "`.pi`. Suggested, for the user to review."
+    variants: [פי]
+
+  - yiddish: קוואַדראַטיש
+    english: quad
+    note: "Quad in `addQuadCurve` (quadratic curve). Suggested, for the user to review."
+    variants: [קוואדראטיש, קװאַדראַטיש, קװאדראטיש]
+
+  - yiddish: פֿונעם
+    english: of
+    note: "The label `of:` (`ranges(of:)`, `contentsOf`, `matches(of:)`). Suggested, for the user to review."
+    variants: [פונעם]
+
+  - yiddish: און
+    english: and
+    note: "and in `shortAndLong`. Suggested, for the user to review."
+
+  - yiddish: נישט
+    english: not
+    note: "not in own names (`fileNotFound`). Suggested, for the user to review."
+
+  - yiddish: בלויז
+    english: only
+    note: "only (`isStoredInMemoryOnly`, `showsFavoritesOnly`). Suggested, for the user to review."
+
+  - yiddish: זאָל
+    english: should
+    note: "should (`shouldCapitalize`). Suggested, for the user to review."
+    variants: [זאל]
+
+  - yiddish: ניצט
+    english: uses
+    note: "uses (`usesExpression`). Suggested, for the user to review."
+
+  - yiddish: וועלן
+    english: want
+    note: "want (`wantToRead`). Suggested, for the user to review."
+    variants: [װעלן]
+
+  - yiddish: אַרײַן
+    english: into
+    note: "into (own label). Suggested, for the user to review."
+    variants: [ארײן, אַרייַן, אריין]
+
+  - yiddish: זינט
+    english: since
+    note: "since (`timeIntervalSince1970`). Suggested, for the user to review."
+
+  - yiddish: זעלביק
+    english: same
+    note: "same (`inSameDayAs`). Suggested, for the user to review."
+
+  - yiddish: אַרויס
+    english: out
+    note: "out (`easeInOut`). Suggested, for the user to review."
+    variants: [ארויס]
+
+  - yiddish: אַרויף
+    english: up
+    note: "`.up` (rounding direction). Suggested, for the user to review."
+    variants: [ארויף]
+
+  - yiddish: אַראָפּ
+    english: down
+    note: "`.down` (rounding direction). Suggested, for the user to review."
+    variants: [אראפ]
+
+  - yiddish: שפּיץ
+    english: top
+    note: "top (`AnnotationPosition.top`, the CLI's top words). Suggested, for the user to review."
+    variants: [שפיץ]
+
+  - yiddish: דנאָ
+    english: bottom
+    note: "bottom (`.bottom`). Suggested, for the user to review."
+    variants: [דנא]
+
+  - yiddish: אָנהײבזײַט
+    english: leading
+    note: "leading (alignment and edge: right in a right-to-left UI). Suggested, for the user to review."
+    variants: [אנהײבזײט, אָנהייבזייַט, אנהייבזייט]
+
+  - yiddish: ענדזײַט
+    english: trailing
+    note: "trailing (the end side of reading). Suggested, for the user to review."
+    variants: [ענדזײט, ענדזייַט, ענדזייט]
+
+  - yiddish: האָריזאָנטאַל
+    english: horizontal
+    note: "horizontal (`.horizontal`, `HorizontalAlignment`). Suggested, for the user to review."
+    variants: [האריזאנטאל]
+
+  - yiddish: ווערטיקאַל
+    english: vertical
+    note: "vertical (`.vertical`). Suggested, for the user to review."
+    variants: [ווערטיקאל, װערטיקאַל, װערטיקאל]
+
+  - yiddish: אינעווײניק
+    english: inner
+    note: "inner (`innerRadius`). Suggested, for the user to review."
+    variants: [אינעװייניק]
+
+  - yiddish: מיטל
+    english: mid
+    note: "mid (`midX`, `midY`). Suggested, for the user to review."
+
+  - yiddish: מיטלמעסיק
+    english: medium
+    note: "medium (difficulty level). Suggested, for the user to review."
+
+  - yiddish: פֿאַרלאָזט
+    english: abandoned
+    note: "abandoned (a reading status). Suggested, for the user to review."
+    variants: [פארלאזט]
+
+  - yiddish: פֿאַרקירצט
+    english: abbreviated
+    note: "abbreviated (date format `.abbreviated`). Suggested, for the user to review."
+    variants: [פארקירצט]
+
+  - yiddish: תּמצית
+    english: abstract
+    note: "abstract (`CommandConfiguration(abstract:)`, a one-line summary). Suggested, for the user to review."
+    variants: [תמצית]
+
+  - yiddish: אַקצענט
+    english: accent
+    note: "accent (`accentColor`). Suggested, for the user to review."
+    variants: [אקצענט]
+
+  - yiddish: פּעולות
+    english: actions
+    note: "actions (`.actions` of a dialog). Suggested, for the user to review."
+    variants: [פעולות]
+
+  - yiddish: צולײגנדיק
+    english: adding
+    note: "adding (`byAdding`). Suggested, for the user to review."
+    variants: [צולייגנדיק]
+
+  - yiddish: אַדרעס
+    english: address
+    note: "address. Suggested, for the user to review."
+    variants: [אדרעס]
+
+  - yiddish: כּמות
+    english: amount
+    note: "amount (an ingredient's amount). Suggested, for the user to review."
+    variants: [כמות]
+
+  - yiddish: אַנאַליזירער
+    english: analyzer
+    note: "analyzer. Suggested, for the user to review."
+    variants: [אנאליזירער]
+
+  - yiddish: אַנקער
+    english: anchor
+    note: "anchor (`Anchor`, `anchor:`). Suggested, for the user to review."
+    variants: [אנקער]
+
+  - yiddish: ווינקלמאָס
+    english: angle
+    note: "angle (`Angle`, `angle:`). Suggested, for the user to review."
+    variants: [ווינקלמאס, װינקלמאָס, װינקלמאס]
+
+  - yiddish: ווינקלדיק
+    english: angular
+    note: "angular (`AngularGradient`, `angularInset`). Suggested, for the user to review."
+    variants: [װינקלדיק]
+
+  - yiddish: אַנימירבאַר
+    english: animatable
+    note: "animatable (`animatableData`). Suggested, for the user to review."
+    variants: [אנימירבאר]
+
+  - yiddish: אַנימירער
+    english: animator
+    note: "animator (`phaseAnimator`). Suggested, for the user to review."
+    variants: [אנימירער]
+
+  - yiddish: אָנמערקונג
+    english: annotation
+    note: "annotation (`.annotation`). Suggested, for the user to review."
+    variants: [אנמערקונג]
+
+  - yiddish: תּשובֿה
+    english: answer
+    note: "answer. Suggested, for the user to review."
+    variants: [תשובה]
+
+  - yiddish: אָנהענגענדיק
+    english: appending
+    note: "appending (`appendingPathComponent`). Suggested, for the user to review."
+    variants: [אנהענגענדיק]
+
+  - yiddish: אָנווענדן
+    english: apply
+    note: "apply. Suggested, for the user to review."
+    variants: [אנווענדן, אָנװענדן, אנװענדן]
+
+  - yiddish: שטח
+    english: area
+    note: "area (`AreaMark`, `safeAreaInset`). Suggested, for the user to review."
+
+  - yiddish: אַרגומענטן
+    english: arguments
+    note: "arguments. Suggested, for the user to review."
+    variants: [ארגומענטן]
+
+  - yiddish: אַטריבוט
+    english: attribute
+    note: "attribute (`@Attribute`). Suggested, for the user to review."
+    variants: [אטריבוט]
+
+  - yiddish: מחבר
+    english: author
+    note: "author. Suggested, for the user to review."
+
+  - yiddish: מחברים
+    english: authors
+    note: "authors. Suggested, for the user to review."
+
+  - yiddish: דורכשניט
+    english: average
+    note: "average. Suggested, for the user to review."
+
+  - yiddish: דורכשניטן
+    english: averages
+    note: "averages. Suggested, for the user to review."
+
+  - yiddish: אַקס
+    english: axis
+    note: "axis (`Axis`, `AxisMarks`). Suggested, for the user to review."
+    variants: [אקס]
+
+  - yiddish: אַקסן
+    english: axes
+    note: "axes (`ChartScrollableAxes`). Suggested, for the user to review."
+    variants: [אקסן]
+
+  - yiddish: שלעכט
+    english: bad
+    note: "bad. Suggested, for the user to review."
+
+  - yiddish: אָפּצײכן
+    english: badge
+    note: "badge (`.badge`). Suggested, for the user to review."
+    variants: [אפצײכן, אָפּצייכן, אפצייכן]
+
+  - yiddish: באַזיס
+    english: base
+    note: "base. Suggested, for the user to review."
+    variants: [באזיס]
+
+  - yiddish: בײג
+    english: bend
+    note: "bend (an animation amount). Suggested, for the user to review."
+    variants: [בייג]
+
+  - yiddish: בינדבאַר
+    english: bindable
+    note: "bindable (`@Bindable`). Suggested, for the user to review."
+    variants: [בינדבאר]
+
+  - yiddish: בינדונג
+    english: binding
+    note: "binding (`Binding`, `binding`). Suggested, for the user to review."
+
+  - yiddish: געבורט
+    english: birth
+    note: "birth (`birthYear`). Suggested, for the user to review."
+
+  - yiddish: פּוסט
+    english: blank
+    note: "blank. Suggested, for the user to review."
+    variants: [פוסט]
+
+  - yiddish: בלאָקן
+    english: blocks
+    note: "blocks. Suggested, for the user to review."
+    variants: [בלאקן]
+
+  - yiddish: פֿעט
+    english: bold
+    note: "bold (`.bold`). Suggested, for the user to review."
+    variants: [פעט]
+
+  - yiddish: בוך
+    english: book
+    note: "book. Suggested, for the user to review."
+
+  - yiddish: ביכער
+    english: books
+    note: "books. Suggested, for the user to review."
+
+  - yiddish: אָפּשפּרונג
+    english: bounce
+    note: "bounce (`.bounce`). Suggested, for the user to review."
+    variants: [אפשפרונג]
+
+  - yiddish: גרענעצן
+    english: bounds
+    note: "bounds. Suggested, for the user to review."
+
+  - yiddish: העלקײט
+    english: brightness
+    note: "brightness. Suggested, for the user to review."
+    variants: [העלקייט]
+
+  - yiddish: בויער
+    english: builder
+    note: "builder (`ViewBuilder`). Suggested, for the user to review."
+
+  - yiddish: אָפּזאָג
+    english: cancellation
+    note: "cancellation (`.cancellationAction`). Suggested, for the user to review."
+    variants: [אפזאג]
+
+  - yiddish: היטל
+    english: cap
+    note: "cap (`lineCap`, `CGLineCap`): the shape of a line's end. Suggested, for the user to review."
+
+  - yiddish: קאַפּיטאַליזירן
+    english: capitalize
+    note: "capitalize (`shouldCapitalize`). Suggested, for the user to review."
+    variants: [קאפיטאליזירן]
+
+  - yiddish: קאַפּיטאַליזירט
+    english: capitalized
+    note: "capitalized (`capitalized`). Suggested, for the user to review."
+    variants: [קאפיטאליזירט]
+
+  - yiddish: קאַפּסל
+    english: capsule
+    note: "capsule (`Capsule`). Suggested, for the user to review."
+    variants: [קאפסל]
+
+  - yiddish: אונטערשריפֿט
+    english: caption
+    note: "caption (`.caption`). Suggested, for the user to review."
+    variants: [אונטערשריפט]
+
+  - yiddish: קאַרטל
+    english: card
+    note: "card. Suggested, for the user to review."
+    variants: [קארטל]
+
+  - yiddish: קאַסקאַד
+    english: cascade
+    note: "cascade (delete rule `.cascade`). Suggested, for the user to review."
+    variants: [קאסקאד]
+
+  - yiddish: געשריבן
+    english: cased
+    note: "cased (`sentenceCased`: written in sentence case). Suggested, for the user to review."
+
+  - yiddish: פֿאַלן
+    english: cases
+    note: "cases (`allCases`). Suggested, for the user to review."
+    variants: [פאלן]
+
+  - yiddish: צענטרירט
+    english: centered
+    note: "centered. Suggested, for the user to review."
+
+  - yiddish: געענדערט
+    english: changed
+    note: "changed (`onChanged`). Suggested, for the user to review."
+
+  - yiddish: אותיות
+    english: characters
+    note: "characters (`trimmingCharacters`). Suggested, for the user to review."
+
+  - yiddish: דיאַגראַמען
+    english: charts
+    note: "charts. Suggested, for the user to review."
+    variants: [דיאגראמען]
+
+  - yiddish: שטאָט
+    english: city
+    note: "city. Suggested, for the user to review."
+    variants: [שטאט]
+
+  - yiddish: שטעט
+    english: cities
+    note: "cities. Suggested, for the user to review."
+
+  - yiddish: דורכזיכטיק
+    english: clear
+    note: "clear (`Color.clear`, the transparent colour). Suggested, for the user to review."
+
+  - yiddish: אָפּשנײַדן
+    english: clip
+    note: "clip (`clipShape`). Suggested, for the user to review."
+    variants: [אפשנײדן, אָפּשנייַדן, אפשניידן]
+
+  - yiddish: אָפּגעשניטן
+    english: clipped
+    note: "clipped (`.clipped()`). Suggested, for the user to review."
+    variants: [אפגעשניטן]
+
+  - yiddish: פֿאַרמאַכט
+    english: closed
+    note: "closed (`ClosedRange`). Suggested, for the user to review."
+    variants: [פארמאכט]
+
+  - yiddish: פֿאַרוואָלקנט
+    english: cloudy
+    note: "cloudy (a weather condition). Suggested, for the user to review."
+    variants: [פארוואלקנט, פֿאַרװאָלקנט, פארװאלקנט]
+
+  - yiddish: קאָדירבאַר
+    english: codable
+    note: "codable (`Codable`). Suggested, for the user to review."
+    variants: [קאדירבאר]
+
+  - yiddish: קאָד
+    english: code
+    note: "code (`statusCode`). Suggested, for the user to review."
+    variants: [קאד]
+
+  - yiddish: צוזאַמענדריקנדיק
+    english: collapsing
+    note: "collapsing (`collapsingWhitespace`). Suggested, for the user to review."
+    variants: [צוזאמענדריקנדיק]
+
+  - yiddish: קאָלירן
+    english: colors
+    note: "colors. Suggested, for the user to review."
+    variants: [קאלירן]
+
+  - yiddish: קאָמבינירט
+    english: combined
+    note: "combined. Suggested, for the user to review."
+    variants: [קאמבינירט]
+
+  - yiddish: באַפֿעל
+    english: command
+    note: "command (`AsyncParsableCommand`). Suggested, for the user to review."
+    variants: [באפעל]
+
+  - yiddish: פֿאַרגלײַכבאַר
+    english: comparable
+    note: "comparable (`Comparable`). Suggested, for the user to review."
+    variants: [פארגלײכבאר, פֿאַרגלייַכבאַר, פארגלייכבאר]
+
+  - yiddish: פֿאַרגלײַך
+    english: comparison
+    note: "comparison. Suggested, for the user to review."
+    variants: [פארגלײך, פֿאַרגלייַך, פארגלייך]
+
+  - yiddish: באַשטאַנדטײל
+    english: component
+    note: "component (`appendingPathComponent`). Suggested, for the user to review."
+    variants: [באשטאנדטײל, באַשטאַנדטייל, באשטאנדטייל]
+
+  - yiddish: באַשטאַנדטײלן
+    english: components
+    note: "components. Suggested, for the user to review."
+    variants: [באשטאנדטײלן, באַשטאַנדטיילן, באשטאנדטיילן]
+
+  - yiddish: באַדינג
+    english: condition
+    note: "condition (a weather condition). Suggested, for the user to review."
+    variants: [באדינג]
+
+  - yiddish: באַדינגען
+    english: conditions
+    note: "conditions. Suggested, for the user to review."
+    variants: [באדינגען]
+
+  - yiddish: קאָנפֿיגוראַציע
+    english: configuration
+    note: "configuration. Suggested, for the user to review."
+    variants: [קאנפיגוראציע]
+
+  - yiddish: קאָנפֿיגוראַציעס
+    english: configurations
+    note: "configurations. Suggested, for the user to review."
+    variants: [קאנפיגוראציעס]
+
+  - yiddish: באַשטעטיקונג
+    english: confirmation
+    note: "confirmation (`confirmationDialog`). Suggested, for the user to review."
+    variants: [באשטעטיקונג]
+
+  - yiddish: באַשטעטיקנדיק
+    english: confirming
+    note: "confirming. Suggested, for the user to review."
+    variants: [באשטעטיקנדיק]
+
+  - yiddish: באַהעלטער
+    english: container
+    note: "container (`ModelContainer`). Suggested, for the user to review."
+    variants: [באהעלטער]
+
+  - yiddish: אינהאַלטן
+    english: contents
+    note: "contents (`contentsOf`). Suggested, for the user to review."
+    variants: [אינהאלטן]
+
+  - yiddish: קאָנטראָל
+    english: control
+    note: "control (`.control`). Suggested, for the user to review."
+    variants: [קאנטראל]
+
+  - yiddish: קאָנטראָלן
+    english: controls
+    note: "controls. Suggested, for the user to review."
+    variants: [קאנטראלן]
+
+  - yiddish: פֿאַרוואַנדלען
+    english: convert
+    note: "convert. Suggested, for the user to review."
+    variants: [פארוואנדלען, פֿאַרװאַנדלען, פארװאנדלען]
+
+  - yiddish: צאָלן
+    english: counts
+    note: "counts. Suggested, for the user to review."
+    variants: [צאלן]
+
+  - yiddish: קורווע
+    english: curve
+    note: "curve (`addQuadCurve`). Suggested, for the user to review."
+    variants: [קורװע]
+
+  - yiddish: צוגעפּאַסט
+    english: custom
+    note: "custom (`customLong`). Suggested, for the user to review."
+    variants: [צוגעפאסט]
+
+  - yiddish: שטריכל
+    english: dash
+    note: "dash (`dash:` of a stroke style). Suggested, for the user to review."
+
+  - yiddish: טעג
+    english: days
+    note: "days. Suggested, for the user to review."
+
+  - yiddish: דעקאָדירט
+    english: decoded
+    note: "decoded. Suggested, for the user to review."
+    variants: [דעקאדירט]
+
+  - yiddish: דעקאָדירער
+    english: decoder
+    note: "decoder (`JSONDecoder`). Suggested, for the user to review."
+    variants: [דעקאדירער]
+
+  - yiddish: דעקאָדירונג
+    english: decoding
+    note: "decoding (`String(decoding:as:)`). Suggested, for the user to review."
+    variants: [דעקאדירונג]
+
+  - yiddish: גראַדן
+    english: degrees
+    note: "degrees (`.degrees`). Suggested, for the user to review."
+    variants: [גראדן]
+
+  - yiddish: אויסמעקנדיק
+    english: deleting
+    note: "deleting (`deletingLastPathComponent`). Suggested, for the user to review."
+
+  - yiddish: באַשרײַבער
+    english: descriptor
+    note: "descriptor (`SortDescriptor`, `FetchDescriptor`). Suggested, for the user to review."
+    variants: [באשרײבער, באַשרייַבער, באשרייבער]
+
+  - yiddish: באַשרײַבערס
+    english: descriptors
+    note: "descriptors. Suggested, for the user to review."
+    variants: [באשרײבערס, באַשרייַבערס, באשרייבערס]
+
+  - yiddish: מדבר
+    english: desert
+    note: "desert. Suggested, for the user to review."
+
+  - yiddish: ציל
+    english: destination
+    note: "destination (`navigationDestination`). Suggested, for the user to review."
+
+  - yiddish: צעשטערנדיק
+    english: destructive
+    note: "destructive (`ButtonRole.destructive`). Suggested, for the user to review."
+
+  - yiddish: דיאַלאָג
+    english: dialog
+    note: "dialog. Suggested, for the user to review."
+    variants: [דיאלאג]
+
+  - yiddish: שוועריקײט
+    english: difficulty
+    note: "difficulty. Suggested, for the user to review."
+    variants: [שװעריקייט]
+
+  - yiddish: ציפֿער
+    english: digit
+    note: "digit (`monospacedDigit`). Suggested, for the user to review."
+    variants: [ציפער]
+
+  - yiddish: דימענסיע
+    english: dimension
+    note: "dimension (`MarkDimension`). Suggested, for the user to review."
+
+  - yiddish: אָרדנערס
+    english: directories
+    note: "directories. Suggested, for the user to review."
+    variants: [ארדנערס]
+
+  - yiddish: אויסגעשאַלטן
+    english: disabled
+    note: "disabled. Suggested, for the user to review."
+    variants: [אויסגעשאלטן]
+
+  - yiddish: דיסקוסיע
+    english: discussion
+    note: "discussion (`CommandConfiguration(discussion:)`). Suggested, for the user to review."
+
+  - yiddish: געוויזן
+    english: displayed
+    note: "displayed (`displayedComponents`). Suggested, for the user to review."
+    variants: [געװיזן]
+
+  - yiddish: צעטײלער
+    english: divider
+    note: "divider (`Divider`). Suggested, for the user to review."
+    variants: [צעטיילער]
+
+  - yiddish: געביט
+    english: domain
+    note: "domain (`chartXVisibleDomain`). Suggested, for the user to review."
+
+  - yiddish: בײגל
+    english: donut
+    note: "donut (a ring chart). Suggested, for the user to review."
+    variants: [בייגל]
+
+  - yiddish: אָנוואַרף
+    english: draft
+    note: "draft. Suggested, for the user to review."
+    variants: [אנווארף, אָנװאַרף, אנװארף]
+
+  - yiddish: שלעפּן
+    english: drag
+    note: "drag (`DragGesture`). Suggested, for the user to review."
+    variants: [שלעפן]
+
+  - yiddish: שלעפּנדיק
+    english: dragging
+    note: "dragging. Suggested, for the user to review."
+    variants: [שלעפנדיק]
+
+  - yiddish: גרינגקײט
+    english: ease
+    note: "ease (`easeInOut`). Suggested, for the user to review."
+    variants: [גרינגקייט]
+
+  - yiddish: גרינג
+    english: easy
+    note: "easy. Suggested, for the user to review."
+
+  - yiddish: קאַנט
+    english: edge
+    note: "edge (`Edge`). Suggested, for the user to review."
+    variants: [קאנט]
+
+  - yiddish: רעדאַקטירנדיק
+    english: editing
+    note: "editing. Suggested, for the user to review."
+    variants: [רעדאקטירנדיק]
+
+  - yiddish: רעדאַקטאָר
+    english: editor
+    note: "editor. Suggested, for the user to review."
+    variants: [רעדאקטאר]
+
+  - yiddish: עפֿעקט
+    english: effect
+    note: "effect. Suggested, for the user to review."
+    variants: [עפעקט]
+
+  - yiddish: אײַנגעשאַלטן
+    english: enabled
+    note: "enabled. Suggested, for the user to review."
+    variants: [אײנגעשאלטן, אייַנגעשאַלטן, איינגעשאלטן]
+
+  - yiddish: קאָדירער
+    english: encoder
+    note: "encoder. Suggested, for the user to review."
+    variants: [קאדירער]
+
+  - yiddish: קאָדירונג
+    english: encoding
+    note: "encoding (`String.Encoding`). Suggested, for the user to review."
+    variants: [קאדירונג]
+
+  - yiddish: געענדיקט
+    english: ended
+    note: "ended (`onEnded`). Suggested, for the user to review."
+
+  - yiddish: אײַנטראָג
+    english: entry
+    note: "entry. Suggested, for the user to review."
+    variants: [אײנטראג, אייַנטראָג, איינטראג]
+
+  - yiddish: אײַנטראָגן
+    english: entries
+    note: "entries. Suggested, for the user to review."
+    variants: [אײנטראגן, אייַנטראָגן, איינטראגן]
+
+  - yiddish: נומערירט
+    english: enumerated
+    note: "enumerated (`enumerated()`). Suggested, for the user to review."
+
+  - yiddish: אויסרעכענונג
+    english: enumeration
+    note: "enumeration. Suggested, for the user to review."
+
+  - yiddish: גלײַכבאַר
+    english: equatable
+    note: "equatable (`Equatable`). Suggested, for the user to review."
+    variants: [גלײכבאר, גלייַכבאַר, גלייכבאר]
+
+  - yiddish: עקוויוואַלענט
+    english: equivalent
+    note: "equivalent (`KeyEquivalent`). Suggested, for the user to review."
+    variants: [עקוויוואלענט, עקװיװאַלענט, עקװיװאלענט]
+
+  - yiddish: אַנטלויפֿנדיק
+    english: escaping
+    note: "escaping (`@escaping`). Suggested, for the user to review."
+    variants: [אנטלויפנדיק]
+
+  - yiddish: אויסצוג
+    english: excerpt
+    note: "excerpt. Suggested, for the user to review."
+
+  - yiddish: עקזיסטירנדיק
+    english: existing
+    note: "existing. Suggested, for the user to review."
+
+  - yiddish: עקזיסטירט
+    english: exists
+    note: "exists (`fileExists`). Suggested, for the user to review."
+
+  - yiddish: פֿאָרשער
+    english: explorer
+    note: "explorer. Suggested, for the user to review."
+    variants: [פארשער]
+
+  - yiddish: אויסדריקבאַר
+    english: expressible
+    note: "expressible. Suggested, for the user to review."
+    variants: [אויסדריקבאר]
+
+  - yiddish: אויסדרוק
+    english: expression
+    note: "expression. Suggested, for the user to review."
+
+  - yiddish: אַרויסציִען
+    english: extract
+    note: "extract. Suggested, for the user to review."
+    variants: [ארויסציען]
+
+  - yiddish: פֿאַטאַל
+    english: fatal
+    note: "fatal (`fatalError`). Suggested, for the user to review."
+    variants: [פאטאל]
+
+  - yiddish: באַליבט
+    english: favorite
+    note: "favorite. Suggested, for the user to review."
+    variants: [באליבט]
+
+  - yiddish: באַליבטע
+    english: favorites
+    note: "favorites. Suggested, for the user to review."
+    variants: [באליבטע]
+
+  - yiddish: ברענגער
+    english: fetcher
+    note: "fetcher. Suggested, for the user to review."
+
+  - yiddish: טעקעס
+    english: files
+    note: "files. Suggested, for the user to review."
+
+  - yiddish: אָנפֿילן
+    english: fill
+    note: "fill. Suggested, for the user to review."
+    variants: [אנפילן]
+
+  - yiddish: פֿאַרענדיקט
+    english: finished
+    note: "finished. Suggested, for the user to review."
+    variants: [פארענדיקט]
+
+  - yiddish: פּאַסן
+    english: fit
+    note: "fit (`.fit(to:)`). Suggested, for the user to review."
+    variants: [פאסן]
+
+  - yiddish: פֿענדל
+    english: flag
+    note: "flag (`@Flag`, a command-line switch). Suggested, for the user to review."
+    variants: [פענדל]
+
+  - yiddish: פֿלאַך
+    english: flat
+    note: "flat (`flatMap`). Suggested, for the user to review."
+    variants: [פלאך]
+
+  - yiddish: פּאַפּקע
+    english: folder
+    note: "folder. Suggested, for the user to review."
+    variants: [פאפקע]
+
+  - yiddish: וואַלד
+    english: forest
+    note: "forest. Suggested, for the user to review."
+    variants: [וואלד, װאַלד, װאלד]
+
+  - yiddish: פֿאָרמולאַר
+    english: form
+    note: "form (`Form`). Suggested, for the user to review."
+    variants: [פארמולאר]
+
+  - yiddish: פֿאָרמאַטירט
+    english: formatted
+    note: "formatted. Suggested, for the user to review."
+    variants: [פארמאטירט]
+
+  - yiddish: פֿאָרמאַטירונג
+    english: formatting
+    note: "formatting. Suggested, for the user to review."
+    variants: [פארמאטירונג]
+
+  - yiddish: געפֿונען
+    english: found
+    note: "found. Suggested, for the user to review."
+    variants: [געפונען]
+
+  - yiddish: פֿראַקציע
+    english: fraction
+    note: "fraction (`fractionLength`). Suggested, for the user to review."
+    variants: [פראקציע]
+
+  - yiddish: אָפֿטקײט
+    english: frequency
+    note: "frequency. Suggested, for the user to review."
+    variants: [אפטקײט, אָפֿטקייט, אפטקייט]
+
+  - yiddish: אָפֿטקײטן
+    english: frequencies
+    note: "frequencies. Suggested, for the user to review."
+    variants: [אפטקײטן, אָפֿטקייטן, אפטקייטן]
+
+  - yiddish: אָפֿט
+    english: frequent
+    note: "frequent. Suggested, for the user to review."
+    variants: [אפט]
+
+  - yiddish: פֿונקציאָן
+    english: function
+    note: "function (`callAsFunction`). Suggested, for the user to review."
+    variants: [פונקציאן]
+
+  - yiddish: באַפּוצונג
+    english: garnish
+    note: "garnish. Suggested, for the user to review."
+    variants: [באפוצונג]
+
+  - yiddish: געאָמעטריע
+    english: geometry
+    note: "geometry. Suggested, for the user to review."
+    variants: [געאמעטריע]
+
+  - yiddish: גראַדיענט
+    english: gradient
+    note: "gradient. Suggested, for the user to review."
+    variants: [גראדיענט]
+
+  - yiddish: גרופּירט
+    english: grouped
+    note: "grouped. Suggested, for the user to review."
+    variants: [גרופירט]
+
+  - yiddish: גרופּירונג
+    english: grouping
+    note: "grouping. Suggested, for the user to review."
+    variants: [גרופירונג]
+
+  - yiddish: גרופּעס
+    english: groups
+    note: "groups. Suggested, for the user to review."
+    variants: [גרופעס]
+
+  - yiddish: הענטל
+    english: handle
+    note: "handle (`FileHandle`). Suggested, for the user to review."
+
+  - yiddish: האַוון
+    english: harbor
+    note: "harbor. Suggested, for the user to review."
+    variants: [האוון, האַװן, האװן]
+
+  - yiddish: שווער
+    english: hard
+    note: "hard. Suggested, for the user to review."
+    variants: [שװער]
+
+  - yiddish: האַשירבאַר
+    english: hashable
+    note: "hashable. Suggested, for the user to review."
+    variants: [האשירבאר]
+
+  - yiddish: קאָפּ
+    english: header
+    note: "header. Suggested, for the user to review."
+    variants: [קאפ]
+
+  - yiddish: קעפּל
+    english: headline
+    note: "headline (`.headline`). Suggested, for the user to review."
+    variants: [קעפל]
+
+  - yiddish: היץ
+    english: heat
+    note: "heat. Suggested, for the user to review."
+
+  - yiddish: הילף
+    english: help
+    note: "help. Suggested, for the user to review."
+
+  - yiddish: העכסטער
+    english: highest
+    note: "highest. Suggested, for the user to review."
+
+  - yiddish: אויסגעהויבן
+    english: highlighted
+    note: "highlighted. Suggested, for the user to review."
+
+  - yiddish: שעהען
+    english: hours
+    note: "hours. Suggested, for the user to review."
+
+  - yiddish: שאַטירונג
+    english: hue
+    note: "hue. Suggested, for the user to review."
+    variants: [שאטירונג]
+
+  - yiddish: שאַטירונגען
+    english: hues
+    note: "hues. Suggested, for the user to review."
+    variants: [שאטירונגען]
+
+  - yiddish: אידעאַל
+    english: ideal
+    note: "ideal. Suggested, for the user to review."
+    variants: [אידעאל]
+
+  - yiddish: אידענטיפֿיצירבאַר
+    english: identifiable
+    note: "identifiable (`Identifiable`). Suggested, for the user to review."
+    variants: [אידענטיפיצירבאר]
+
+  - yiddish: אידענטיפֿיקאַטאָר
+    english: identifier
+    note: "identifier. Suggested, for the user to review."
+    variants: [אידענטיפיקאטאר]
+
+  - yiddish: איגנאָרירן
+    english: ignore
+    note: "ignore. Suggested, for the user to review."
+    variants: [איגנארירן]
+
+  - yiddish: איגנאָרירט
+    english: ignores
+    note: "ignores (`ignoresCase`). Suggested, for the user to review."
+    variants: [איגנארירט]
+
+  - yiddish: אַרײַנגערעכנט
+    english: including
+    note: "including. Suggested, for the user to review."
+    variants: [ארײנגערעכנט, אַרייַנגערעכנט, אריינגערעכנט]
+
+  - yiddish: אינדעקסן
+    english: indices
+    note: "indices. Suggested, for the user to review."
+
+  - yiddish: אינדיגאָ
+    english: indigo
+    note: "indigo. Suggested, for the user to review."
+    variants: [אינדיגא]
+
+  - yiddish: אומענדלעכקײט
+    english: infinity
+    note: "infinity. Suggested, for the user to review."
+    variants: [אומענדלעכקייט]
+
+  - yiddish: אינפֿאָ
+    english: info
+    note: "info (`ProcessInfo`). Suggested, for the user to review."
+    variants: [אינפא]
+
+  - yiddish: אינגרעדיענט
+    english: ingredient
+    note: "ingredient. Suggested, for the user to review."
+
+  - yiddish: אינגרעדיענטן
+    english: ingredients
+    note: "ingredients. Suggested, for the user to review."
+
+  - yiddish: אָנפֿאַנגיק
+    english: initial
+    note: "initial (`initialValue`). Suggested, for the user to review."
+    variants: [אנפאנגיק]
+
+  - yiddish: אומעמפּפֿינדלעך
+    english: insensitive
+    note: "insensitive (`caseInsensitive`). Suggested, for the user to review."
+    variants: [אומעמפפינדלעך]
+
+  - yiddish: אײַנרוק
+    english: inset
+    note: "inset. Suggested, for the user to review."
+    variants: [אײנרוק, אייַנרוק, איינרוק]
+
+  - yiddish: צווישנדיק
+    english: intermediate
+    note: "intermediate. Suggested, for the user to review."
+    variants: [צװישנדיק]
+
+  - yiddish: אינטערפּאָלאַציע
+    english: interpolation
+    note: "interpolation. Suggested, for the user to review."
+    variants: [אינטערפאלאציע]
+
+  - yiddish: משך
+    english: interval
+    note: "interval (`DateInterval`). Suggested, for the user to review."
+
+  - yiddish: אומגעקערט
+    english: inverse
+    note: "inverse. Suggested, for the user to review."
+
+  - yiddish: זאַכן
+    english: items
+    note: "items. Suggested, for the user to review."
+    variants: [זאכן]
+
+  - yiddish: איטערירבאַר
+    english: iterable
+    note: "iterable. Suggested, for the user to review."
+    variants: [איטערירבאר]
+
+  - yiddish: צונויפֿגעבונדן
+    english: joined
+    note: "joined. Suggested, for the user to review."
+    variants: [צונויפגעבונדן]
+
+  - yiddish: קלאַוויאַטור
+    english: keyboard
+    note: "keyboard. Suggested, for the user to review."
+    variants: [קלאוויאטור, קלאַװיאַטור, קלאװיאטור]
+
+  - yiddish: שליסלען
+    english: keys
+    note: "keys. Suggested, for the user to review."
+
+  - yiddish: סאָרט
+    english: kind
+    note: "kind (`ChartKind`, `kind`). Suggested, for the user to review."
+    variants: [סארט]
+
+  - yiddish: באַצעטלט
+    english: labeled
+    note: "labeled (`LabeledContent`). Suggested, for the user to review."
+    variants: [באצעטלט]
+
+  - yiddish: צעטלען
+    english: labels
+    note: "labels. Suggested, for the user to review."
+
+  - yiddish: גרויס
+    english: large
+    note: "large. Suggested, for the user to review."
+
+  - yiddish: אויסלײג
+    english: layout
+    note: "layout. Suggested, for the user to review."
+    variants: [אויסלייג]
+
+  - yiddish: בלעטל
+    english: leaf
+    note: "leaf. Suggested, for the user to review."
+
+  - yiddish: לעגענדע
+    english: legend
+    note: "legend. Suggested, for the user to review."
+
+  - yiddish: בוכשטאַב
+    english: letter
+    note: "letter (`isLetter`). Suggested, for the user to review."
+    variants: [בוכשטאב]
+
+  - yiddish: ביכערײַ
+    english: library
+    note: "library. Suggested, for the user to review."
+    variants: [ביכערײ, ביכערייַ, ביכעריי]
+
+  - yiddish: לימיט
+    english: limit
+    note: "limit. Suggested, for the user to review."
+
+  - yiddish: לינעאַר
+    english: linear
+    note: "linear. Suggested, for the user to review."
+    variants: [לינעאר]
+
+  - yiddish: ליניעס
+    english: lines
+    note: "lines. Suggested, for the user to review."
+
+  - yiddish: פֿאַרבינדער
+    english: link
+    note: "link (`NavigationLink`). Suggested, for the user to review."
+    variants: [פארבינדער]
+
+  - yiddish: לאָדער
+    english: loader
+    note: "loader. Suggested, for the user to review."
+    variants: [לאדער]
+
+  - yiddish: לאָקאַל
+    english: locale
+    note: "locale. Suggested, for the user to review."
+    variants: [לאקאל]
+
+  - yiddish: לאָקאַליזירט
+    english: localized
+    note: "localized. Suggested, for the user to review."
+    variants: [לאקאליזירט]
+
+  - yiddish: ערטער
+    english: locations
+    note: "locations. Suggested, for the user to review."
+
+  - yiddish: לאַנג
+    english: long
+    note: "long. Suggested, for the user to review."
+    variants: [לאנג]
+
+  - yiddish: לענגסטער
+    english: longest
+    note: "longest. Suggested, for the user to review."
+
+  - yiddish: קלײנגעשריבן
+    english: lowercased
+    note: "lowercased. Suggested, for the user to review."
+    variants: [קליינגעשריבן]
+
+  - yiddish: נידעריקסטער
+    english: lowest
+    note: "lowest. Suggested, for the user to review."
+
+  - yiddish: פֿאַרגרעסערונג
+    english: magnification
+    note: "magnification. Suggested, for the user to review."
+    variants: [פארגרעסערונג]
+
+  - yiddish: פֿאַרגרעסערן
+    english: magnify
+    note: "magnify. Suggested, for the user to review."
+    variants: [פארגרעסערן]
+
+  - yiddish: צײכנס
+    english: marks
+    note: "marks. Suggested, for the user to review."
+    variants: [צייכנס]
+
+  - yiddish: מאַרקירונג
+    english: markup
+    note: "markup. Suggested, for the user to review."
+    variants: [מארקירונג]
+
+  - yiddish: טרעף
+    english: match
+    note: "match. Suggested, for the user to review."
+
+  - yiddish: געטראָפֿן
+    english: matched
+    note: "matched. Suggested, for the user to review."
+    variants: [געטראפן]
+
+  - yiddish: טרעפֿער
+    english: matcher
+    note: "matcher. Suggested, for the user to review."
+    variants: [טרעפער]
+
+  - yiddish: טרעפֿן
+    english: matches
+    note: "matches. Suggested, for the user to review."
+    variants: [טרעפן]
+
+  - yiddish: טרעפֿנדיק
+    english: matching
+    note: "matching. Suggested, for the user to review."
+    variants: [טרעפנדיק]
+
+  - yiddish: מאַטעריאַל
+    english: material
+    note: "material. Suggested, for the user to review."
+    variants: [מאטעריאל]
+
+  - yiddish: מעסטן
+    english: measure
+    note: "measure. Suggested, for the user to review."
+
+  - yiddish: געמאָסטן
+    english: measured
+    note: "measured. Suggested, for the user to review."
+    variants: [געמאסטן]
+
+  - yiddish: מעסטנדיק
+    english: measuring
+    note: "measuring. Suggested, for the user to review."
+
+  - yiddish: מעטריק
+    english: metric
+    note: "metric. Suggested, for the user to review."
+
+  - yiddish: מינדסטער
+    english: minimum
+    note: "minimum. Suggested, for the user to review."
+
+  - yiddish: מינוטן
+    english: minutes
+    note: "minutes. Suggested, for the user to review."
+
+  - yiddish: מאָדוס
+    english: mode
+    note: "mode. Suggested, for the user to review."
+    variants: [מאדוס]
+
+  - yiddish: מאָדיפֿיקאַטאָר
+    english: modifier
+    note: "modifier. Suggested, for the user to review."
+    variants: [מאדיפיקאטאר]
+
+  - yiddish: גלײַכברײט
+    english: monospaced
+    note: "monospaced. Suggested, for the user to review."
+    variants: [גלײכברײט, גלייַכברייט, גלייכברייט]
+
+  - yiddish: מאָנאָטאָן
+    english: monotone
+    note: "monotone. Suggested, for the user to review."
+    variants: [מאנאטאן]
+
+  - yiddish: חודשלעך
+    english: monthly
+    note: "monthly. Suggested, for the user to review."
+
+  - yiddish: באַרג
+    english: mountain
+    note: "mountain. Suggested, for the user to review."
+    variants: [בארג]
+
+  - yiddish: רוקן
+    english: move
+    note: "move. Suggested, for the user to review."
+
+  - yiddish: נאָמענגעביט
+    english: namespace
+    note: "namespace. Suggested, for the user to review."
+    variants: [נאמענגעביט]
+
+  - yiddish: נײטיק
+    english: needed
+    note: "needed. Suggested, for the user to review."
+    variants: [נייטיק]
+
+  - yiddish: שורהבראָך
+    english: newline
+    note: "newline. Suggested, for the user to review."
+    variants: [שורהבראך]
+
+  - yiddish: שורהבראָכן
+    english: newlines
+    note: "newlines. Suggested, for the user to review."
+    variants: [שורהבראכן]
+
+  - yiddish: אַנולירן
+    english: nullify
+    note: "nullify. Suggested, for the user to review."
+    variants: [אנולירן]
+
+  - yiddish: באַאָבאַכטבאַר
+    english: observable
+    note: "observable. Suggested, for the user to review."
+    variants: [באאבאכטבאר]
+
+  - yiddish: באַאָבאַכטונג
+    english: observation
+    note: "observation. Suggested, for the user to review."
+    variants: [באאבאכטונג]
+
+  - yiddish: פֿאָרקומענישן
+    english: occurrences
+    note: "occurrences. Suggested, for the user to review."
+    variants: [פארקומענישן]
+
+  - yiddish: פֿאַררוקונג
+    english: offset
+    note: "offset. Suggested, for the user to review."
+    variants: [פאררוקונג]
+
+  - yiddish: פֿאַררוקונגען
+    english: offsets
+    note: "offsets. Suggested, for the user to review."
+    variants: [פאררוקונגען]
+
+  - yiddish: אויסגעלאָזט
+    english: omitted
+    note: "omitted. Suggested, for the user to review."
+    variants: [אויסגעלאזט]
+
+  - yiddish: אומדורכזיכטיקײט
+    english: opacity
+    note: "opacity. Suggested, for the user to review."
+    variants: [אומדורכזיכטיקייט]
+
+  - yiddish: אָפּציע
+    english: option
+    note: "option. Suggested, for the user to review."
+    variants: [אפציע]
+
+  - yiddish: אָפּציעס
+    english: options
+    note: "options. Suggested, for the user to review."
+    variants: [אפציעס]
+
+  - yiddish: אָראַנזש
+    english: orange
+    note: "orange. Suggested, for the user to review."
+    variants: [אראנזש]
+
+  - yiddish: געאָרדנט
+    english: ordered
+    note: "ordered. Suggested, for the user to review."
+    variants: [געארדנט]
+
+  - yiddish: אורשפּרונג
+    english: origin
+    note: "origin. Suggested, for the user to review."
+    variants: [אורשפרונג]
+
+  - yiddish: אויסגאַנג
+    english: outcome
+    note: "outcome. Suggested, for the user to review."
+    variants: [אויסגאנג]
+
+  - yiddish: אינגאַנצן
+    english: overall
+    note: "overall. Suggested, for the user to review."
+    variants: [אינגאנצן]
+
+  - yiddish: איבערפֿלוס
+    english: overflow
+    note: "overflow. Suggested, for the user to review."
+    variants: [איבערפלוס]
+
+  - yiddish: איבערלײג
+    english: overlay
+    note: "overlay. Suggested, for the user to review."
+    variants: [איבערלייג]
+
+  - yiddish: זײַט
+    english: page
+    note: "page. Suggested, for the user to review."
+    variants: [זײט, זייַט, זייט]
+
+  - yiddish: צעגלידערבאַר
+    english: parsable
+    note: "parsable. Suggested, for the user to review."
+    variants: [צעגלידערבאר]
+
+  - yiddish: צעגלידערן
+    english: parse
+    note: "parse. Suggested, for the user to review."
+
+  - yiddish: מוסטער
+    english: pattern
+    note: "pattern. Suggested, for the user to review."
+
+  - yiddish: בלײַביק
+    english: persistent
+    note: "persistent. Suggested, for the user to review."
+    variants: [בלײביק, בלייַביק, בלייביק]
+
+  - yiddish: פֿאַזע
+    english: phase
+    note: "phase. Suggested, for the user to review."
+    variants: [פאזע]
+
+  - yiddish: שטיקער
+    english: pieces
+    note: "pieces. Suggested, for the user to review."
+
+  - yiddish: קניפּ
+    english: pinch
+    note: "pinch. Suggested, for the user to review."
+    variants: [קניפ]
+
+  - yiddish: פּלאַצירונג
+    english: placement
+    note: "placement. Suggested, for the user to review."
+    variants: [פלאצירונג]
+
+  - yiddish: פּשוט
+    english: plain
+    note: "plain. Suggested, for the user to review."
+    variants: [פשוט]
+
+  - yiddish: טעלער
+    english: plate
+    note: "plate. Suggested, for the user to review."
+
+  - yiddish: צײכענונג
+    english: plot
+    note: "plot. Suggested, for the user to review."
+    variants: [צייכענונג]
+
+  - yiddish: צײכענבאַר
+    english: plottable
+    note: "plottable. Suggested, for the user to review."
+    variants: [צײכענבאר, צייכענבאַר, צייכענבאר]
+
+  - yiddish: פּונקטן
+    english: points
+    note: "points. Suggested, for the user to review."
+    variants: [פונקטן]
+
+  - yiddish: פּאָזיציע
+    english: position
+    note: "position. Suggested, for the user to review."
+    variants: [פאזיציע]
+
+  - yiddish: פּינקטלעכקײט
+    english: precision
+    note: "precision. Suggested, for the user to review."
+    variants: [פינקטלעכקײט, פּינקטלעכקייט, פינקטלעכקייט]
+
+  - yiddish: פֿאָרבאַדינג
+    english: precondition
+    note: "precondition. Suggested, for the user to review."
+    variants: [פארבאדינג]
+
+  - yiddish: פּרעדיקאַט
+    english: predicate
+    note: "predicate. Suggested, for the user to review."
+    variants: [פרעדיקאט]
+
+  - yiddish: פֿאָרגעשטעלט
+    english: presented
+    note: "presented. Suggested, for the user to review."
+    variants: [פארגעשטעלט]
+
+  - yiddish: דריק
+    english: press
+    note: "press. Suggested, for the user to review."
+
+  - yiddish: שײן
+    english: pretty
+    note: "pretty. Suggested, for the user to review."
+    variants: [שיין]
+
+  - yiddish: ערשטראַנגיק
+    english: primary
+    note: "primary. Suggested, for the user to review."
+    variants: [ערשטראנגיק]
+
+  - yiddish: געדרוקט
+    english: printed
+    note: "printed. Suggested, for the user to review."
+
+  - yiddish: פּראָצעס
+    english: process
+    note: "process. Suggested, for the user to review."
+    variants: [פראצעס]
+
+  - yiddish: אָנווײַז
+    english: prompt
+    note: "prompt. Suggested, for the user to review."
+    variants: [אנווײז, אָנװייַז, אנװייז]
+
+  - yiddish: אײגנשאַפֿטן
+    english: properties
+    note: "properties. Suggested, for the user to review."
+    variants: [אײגנשאפטן, אייגנשאַפֿטן, אייגנשאפטן]
+
+  - yiddish: פֿאַרטרעטער
+    english: proxy
+    note: "proxy. Suggested, for the user to review."
+    variants: [פארטרעטער]
+
+  - yiddish: פּובליקאַציע
+    english: publication
+    note: "publication. Suggested, for the user to review."
+    variants: [פובליקאציע]
+
+  - yiddish: לילאַ
+    english: purple
+    note: "purple. Suggested, for the user to review."
+    variants: [לילא]
+
+  - yiddish: קוואַנטיטעט
+    english: quantity
+    note: "quantity. Suggested, for the user to review."
+    variants: [קוואנטיטעט, קװאַנטיטעט, קװאנטיטעט]
+
+  - yiddish: ראַדיאַל
+    english: radial
+    note: "radial. Suggested, for the user to review."
+    variants: [ראדיאל]
+
+  - yiddish: רעגנפֿאַל
+    english: rainfall
+    note: "rainfall. Suggested, for the user to review."
+    variants: [רעגנפאל]
+
+  - yiddish: רעגנדיק
+    english: rainy
+    note: "rainy. Suggested, for the user to review."
+
+  - yiddish: אינטערוואַלן
+    english: ranges
+    note: "ranges. Suggested, for the user to review."
+    variants: [אינטערוואלן, אינטערװאַלן, אינטערװאלן]
+
+  - yiddish: ראַנגירט
+    english: ranked
+    note: "ranked. Suggested, for the user to review."
+    variants: [ראנגירט]
+
+  - yiddish: אָפּגעשאַצט
+    english: rated
+    note: "rated. Suggested, for the user to review."
+    variants: [אפגעשאצט]
+
+  - yiddish: אָפּשאַצונג
+    english: rating
+    note: "rating. Suggested, for the user to review."
+    variants: [אפשאצונג]
+
+  - yiddish: פֿאַרהעלטעניש
+    english: ratio
+    note: "ratio. Suggested, for the user to review."
+    variants: [פארהעלטעניש]
+
+  - yiddish: רוי
+    english: raw
+    note: "raw. Suggested, for the user to review."
+
+  - yiddish: לײענער
+    english: reader
+    note: "reader. Suggested, for the user to review."
+    variants: [לייענער]
+
+  - yiddish: לײענונג
+    english: reading
+    sense: activity
+    note: "reading (the act of reading). Suggested, for the user to review."
+    variants: [לייענונג]
+
+  - yiddish: אָפּלײענונג
+    english: reading
+    sense: measurement
+    note: "reading (a measurement). Suggested, for the user to review."
+    variants: [אפלײענונג, אָפּלייענונג, אפלייענונג]
+
+  - yiddish: אָפּלײענונגען
+    english: readings
+    note: "readings. Suggested, for the user to review."
+    variants: [אפלײענונגען, אָפּלייענונגען, אפלייענונגען]
+
+  - yiddish: רעצעפּט
+    english: recipe
+    note: "recipe. Suggested, for the user to review."
+    variants: [רעצעפט]
+
+  - yiddish: רעצעפּטן
+    english: recipes
+    note: "recipes. Suggested, for the user to review."
+    variants: [רעצעפטן]
+
+  - yiddish: רעקט
+    english: rect
+    note: "rect. Suggested, for the user to review."
+
+  - yiddish: רעכטעק
+    english: rectangle
+    note: "rectangle. Suggested, for the user to review."
+
+  - yiddish: רעגעקס
+    english: regex
+    note: "regex. Suggested, for the user to review."
+
+  - yiddish: רעגולער
+    english: regular
+    note: "regular. Suggested, for the user to review."
+
+  - yiddish: באַציִונג
+    english: relationship
+    note: "relationship. Suggested, for the user to review."
+    variants: [באציונג]
+
+  - yiddish: פֿאַרבײַטן
+    english: replace
+    note: "replace. Suggested, for the user to review."
+    variants: [פארבײטן, פֿאַרבייַטן, פארבייטן]
+
+  - yiddish: פֿאַרבײַטונג
+    english: replacement
+    note: "replacement. Suggested, for the user to review."
+    variants: [פארבײטונג, פֿאַרבייַטונג, פארבייטונג]
+
+  - yiddish: פֿאַרבײַטער
+    english: replacer
+    note: "replacer. Suggested, for the user to review."
+    variants: [פארבײטער, פֿאַרבייַטער, פארבייטער]
+
+  - yiddish: פֿאַרבײַטנדיק
+    english: replacing
+    note: "replacing. Suggested, for the user to review."
+    variants: [פארבײטנדיק, פֿאַרבייַטנדיק, פארבייטנדיק]
+
+  - yiddish: באַריכט
+    english: report
+    note: "report. Suggested, for the user to review."
+    variants: [באריכט]
+
+  - yiddish: באַריכטן
+    english: reports
+    note: "reports. Suggested, for the user to review."
+    variants: [באריכטן]
+
+  - yiddish: פֿאָרשטעלבאַר
+    english: representable
+    note: "representable. Suggested, for the user to review."
+    variants: [פארשטעלבאר]
+
+  - yiddish: לײזונג
+    english: resolution
+    note: "resolution. Suggested, for the user to review."
+    variants: [לייזונג]
+
+  - yiddish: איבערקערן
+    english: reverse
+    note: "reverse. Suggested, for the user to review."
+
+  - yiddish: רינג
+    english: ring
+    note: "ring. Suggested, for the user to review."
+
+  - yiddish: ראָלע
+    english: role
+    note: "role. Suggested, for the user to review."
+    variants: [ראלע]
+
+  - yiddish: צוריקקערן
+    english: rollback
+    note: "rollback. Suggested, for the user to review."
+
+  - yiddish: וואָרצל
+    english: root
+    note: "root. Suggested, for the user to review."
+    variants: [ווארצל, װאָרצל, װארצל]
+
+  - yiddish: דרײונג
+    english: rotation
+    note: "rotation. Suggested, for the user to review."
+    variants: [דרייונג]
+
+  - yiddish: קײַלעכדיק
+    english: round
+    note: "round. Suggested, for the user to review."
+    variants: [קײלעכדיק, קייַלעכדיק, קיילעכדיק]
+
+  - yiddish: אָפּגעקײַלעכט
+    english: rounded
+    note: "rounded. Suggested, for the user to review."
+    variants: [אפגעקײלעכט, אָפּגעקייַלעכט, אפגעקיילעכט]
+
+  - yiddish: אָפּקײַלעכונג
+    english: rounding
+    note: "rounding. Suggested, for the user to review."
+    variants: [אפקײלעכונג, אָפּקייַלעכונג, אפקיילעכונג]
+
+  - yiddish: כּלל
+    english: rule
+    note: "rule. Suggested, for the user to review."
+    variants: [כלל]
+
+  - yiddish: לויפֿנדיק
+    english: running
+    note: "running. Suggested, for the user to review."
+    variants: [לויפנדיק]
+
+  - yiddish: פּראָבשטיק
+    english: sample
+    note: "sample. Suggested, for the user to review."
+    variants: [פראבשטיק]
+
+  - yiddish: זעטיקונג
+    english: saturation
+    note: "saturation. Suggested, for the user to review."
+
+  - yiddish: אויפֿגעהיט
+    english: saved
+    note: "saved. Suggested, for the user to review."
+    variants: [אויפגעהיט]
+
+  - yiddish: מאַסשטאַב
+    english: scale
+    note: "scale. Suggested, for the user to review."
+    variants: [מאסשטאב]
+
+  - yiddish: סכעמע
+    english: schema
+    note: "schema. Suggested, for the user to review."
+
+  - yiddish: שיטה
+    english: scheme
+    note: "scheme. Suggested, for the user to review."
+
+  - yiddish: עקראַן
+    english: screen
+    note: "screen. Suggested, for the user to review."
+    variants: [עקראן]
+
+  - yiddish: בלעטערן
+    english: scroll
+    note: "scroll. Suggested, for the user to review."
+
+  - yiddish: בלעטערבאַר
+    english: scrollable
+    note: "scrollable. Suggested, for the user to review."
+    variants: [בלעטערבאר]
+
+  - yiddish: זוכבאַר
+    english: searchable
+    note: "searchable. Suggested, for the user to review."
+    variants: [זוכבאר]
+
+  - yiddish: סעזאָנעל
+    english: seasonal
+    note: "seasonal. Suggested, for the user to review."
+    variants: [סעזאנעל]
+
+  - yiddish: צווײטראַנגיק
+    english: secondary
+    note: "secondary. Suggested, for the user to review."
+    variants: [צווײטראנגיק, צװייטראַנגיק, צװייטראנגיק]
+
+  - yiddish: סעקונדעס
+    english: seconds
+    note: "seconds. Suggested, for the user to review."
+
+  - yiddish: סעקטאָר
+    english: sector
+    note: "sector. Suggested, for the user to review."
+    variants: [סעקטאר]
+
+  - yiddish: זאָמען
+    english: seed
+    note: "seed. Suggested, for the user to review."
+    variants: [זאמען]
+
+  - yiddish: סעגמענטירט
+    english: segmented
+    note: "segmented. Suggested, for the user to review."
+
+  - yiddish: אויסגעקליבן
+    english: selected
+    note: "selected. Suggested, for the user to review."
+
+  - yiddish: האַלבפֿעט
+    english: semibold
+    note: "semibold. Suggested, for the user to review."
+    variants: [האלבפעט]
+
+  - yiddish: זאַץ
+    english: sentence
+    note: "sentence. Suggested, for the user to review."
+    variants: [זאץ]
+
+  - yiddish: אָפּגעטײלט
+    english: separated
+    note: "separated. Suggested, for the user to review."
+    variants: [אפגעטײלט, אָפּגעטיילט, אפגעטיילט]
+
+  - yiddish: אָפּטײלער
+    english: separator
+    note: "separator. Suggested, for the user to review."
+    variants: [אפטײלער, אָפּטיילער, אפטיילער]
+
+  - yiddish: באַרויִקט
+    english: settled
+    note: "settled. Suggested, for the user to review."
+    variants: [בארויקט]
+
+  - yiddish: קורץ
+    english: short
+    note: "short. Suggested, for the user to review."
+
+  - yiddish: קיצורדרך
+    english: shortcut
+    note: "shortcut. Suggested, for the user to review."
+
+  - yiddish: ווײַזנדיק
+    english: showing
+    note: "showing. Suggested, for the user to review."
+    variants: [ווײזנדיק, װייַזנדיק, װייזנדיק]
+
+  - yiddish: ווײַזט
+    english: shows
+    note: "shows. Suggested, for the user to review."
+    variants: [ווײזט, װייַזט, װייזט]
+
+  - yiddish: מישן
+    english: shuffle
+    note: "shuffle. Suggested, for the user to review."
+
+  - yiddish: זײַטפּאַס
+    english: sidebar
+    note: "sidebar. Suggested, for the user to review."
+    variants: [זײטפאס, זייַטפּאַס, זייטפאס]
+
+  - yiddish: איבערשפּרינגט
+    english: skips
+    note: "skips. Suggested, for the user to review."
+    variants: [איבערשפרינגט]
+
+  - yiddish: פֿלינק
+    english: snappy
+    note: "snappy. Suggested, for the user to review."
+    variants: [פלינק]
+
+  - yiddish: מקורות
+    english: sources
+    note: "sources. Suggested, for the user to review."
+
+  - yiddish: רוים
+    english: space
+    note: "space. Suggested, for the user to review."
+
+  - yiddish: צווישנרוים
+    english: spacer
+    note: "spacer. Suggested, for the user to review."
+    variants: [צװישנרוים]
+
+  - yiddish: רוימלעך
+    english: spatial
+    note: "spatial. Suggested, for the user to review."
+
+  - yiddish: ספּעציפֿיקאַציע
+    english: specification
+    note: "specification. Suggested, for the user to review."
+    variants: [ספעציפיקאציע]
+
+  - yiddish: דרײענדיק
+    english: spinning
+    note: "spinning. Suggested, for the user to review."
+    variants: [דרייענדיק]
+
+  - yiddish: צעשפּאַלטן
+    english: split
+    note: "split. Suggested, for the user to review."
+    variants: [צעשפאלטן]
+
+  - yiddish: פֿעדער
+    english: spring
+    note: "spring. Suggested, for the user to review."
+    variants: [פעדער]
+
+  - yiddish: אָנגעהויפֿט
+    english: stacked
+    note: "stacked. Suggested, for the user to review."
+    variants: [אנגעהויפט]
+
+  - yiddish: אָנהויפֿונג
+    english: stacking
+    note: "stacking. Suggested, for the user to review."
+    variants: [אנהויפונג]
+
+  - yiddish: בינע
+    english: stage
+    note: "stage. Suggested, for the user to review."
+
+  - yiddish: סטאַנדאַרט
+    english: standard
+    note: "standard. Suggested, for the user to review."
+    variants: [סטאנדארט]
+
+  - yiddish: אָנהײבנדיק
+    english: starting
+    note: "starting. Suggested, for the user to review."
+    variants: [אנהײבנדיק, אָנהייבנדיק, אנהייבנדיק]
+
+  - yiddish: צושטאַנד
+    english: state
+    note: "state. Suggested, for the user to review."
+    variants: [צושטאנד]
+
+  - yiddish: סטאַטיסטיק
+    english: statistics
+    note: "statistics. Suggested, for the user to review."
+    variants: [סטאטיסטיק]
+
+  - yiddish: טראָט
+    english: step
+    note: "step. Suggested, for the user to review."
+    variants: [טראט]
+
+  - yiddish: טריט
+    english: steps
+    note: "steps. Suggested, for the user to review."
+
+  - yiddish: שריטער
+    english: stepper
+    note: "stepper. Suggested, for the user to review."
+
+  - yiddish: געשפּײַכלערט
+    english: stored
+    note: "stored. Suggested, for the user to review."
+    variants: [געשפײכלערט, געשפּייַכלערט, געשפייכלערט]
+
+  - yiddish: שטורעמדיק
+    english: stormy
+    note: "stormy. Suggested, for the user to review."
+
+  - yiddish: סטראַטעגיע
+    english: strategy
+    note: "strategy. Suggested, for the user to review."
+    variants: [סטראטעגיע]
+
+  - yiddish: שפּאַן
+    english: stride
+    note: "stride. Suggested, for the user to review."
+    variants: [שפאן]
+
+  - yiddish: שטריך
+    english: stroke
+    note: "stroke. Suggested, for the user to review."
+
+  - yiddish: סטודיע
+    english: studio
+    note: "studio. Suggested, for the user to review."
+
+  - yiddish: אונטערבאַפֿעלן
+    english: subcommands
+    note: "subcommands. Suggested, for the user to review."
+    variants: [אונטערבאפעלן]
+
+  - yiddish: אונטערקעפּל
+    english: subheadline
+    note: "subheadline. Suggested, for the user to review."
+    variants: [אונטערקעפל]
+
+  - yiddish: אונטערוועג
+    english: subpath
+    note: "subpath. Suggested, for the user to review."
+    variants: [אונטערװעג]
+
+  - yiddish: אונטערשטריקל
+    english: substring
+    note: "substring. Suggested, for the user to review."
+
+  - yiddish: רעזומירן
+    english: summarize
+    note: "summarize. Suggested, for the user to review."
+
+  - yiddish: רעזומע
+    english: summary
+    note: "summary. Suggested, for the user to review."
+
+  - yiddish: זוניק
+    english: sunny
+    note: "sunny. Suggested, for the user to review."
+
+  - yiddish: זונשײַן
+    english: sunshine
+    note: "sunshine. Suggested, for the user to review."
+    variants: [זונשײן, זונשייַן, זונשיין]
+
+  - yiddish: מוסטערל
+    english: swatch
+    note: "swatch. Suggested, for the user to review."
+
+  - yiddish: שאָקלען
+    english: sway
+    note: "sway. Suggested, for the user to review."
+    variants: [שאקלען]
+
+  - yiddish: שוואַנק
+    english: swing
+    note: "swing. Suggested, for the user to review."
+    variants: [שוואנק, שװאַנק, שװאנק]
+
+  - yiddish: סימבאָל
+    english: symbol
+    note: "symbol. Suggested, for the user to review."
+    variants: [סימבאל]
+
+  - yiddish: סיסטעם
+    english: system
+    note: "system. Suggested, for the user to review."
+
+  - yiddish: עטיקעט
+    english: tag
+    note: "tag. Suggested, for the user to review."
+
+  - yiddish: עטיקעטירט
+    english: tagged
+    note: "tagged. Suggested, for the user to review."
+
+  - yiddish: עטיקעטן
+    english: tags
+    note: "tags. Suggested, for the user to review."
+
+  - yiddish: טעמפּעראַטור
+    english: temperature
+    note: "temperature. Suggested, for the user to review."
+    variants: [טעמפעראטור]
+
+  - yiddish: צײַטווײַליק
+    english: temporary
+    note: "temporary. Suggested, for the user to review."
+    variants: [צײטווײליק, צייַטװייַליק, צייטװייליק]
+
+  - yiddish: ענדצײכן
+    english: terminator
+    note: "terminator. Suggested, for the user to review."
+    variants: [ענדצייכן]
+
+  - yiddish: קרעסל
+    english: tick
+    note: "tick. Suggested, for the user to review."
+
+  - yiddish: באַפֿאַרבונג
+    english: tint
+    note: "tint. Suggested, for the user to review."
+    variants: [באפארבונג]
+
+  - yiddish: געצײַגפּאַס
+    english: toolbar
+    note: "toolbar. Suggested, for the user to review."
+    variants: [געצײגפאס, געצייַגפּאַס, געצייגפאס]
+
+  - yiddish: טאָטאַל
+    english: total
+    note: "total. Suggested, for the user to review."
+    variants: [טאטאל]
+
+  - yiddish: דורכגײענדיק
+    english: transient
+    note: "transient. Suggested, for the user to review."
+    variants: [דורכגייענדיק]
+
+  - yiddish: איבערגאַנג
+    english: transition
+    note: "transition. Suggested, for the user to review."
+    variants: [איבערגאנג]
+
+  - yiddish: פֿאַרשיבונג
+    english: translation
+    sense: geometry
+    note: "translation (displacement). Suggested, for the user to review."
+    variants: [פארשיבונג]
+
+  - yiddish: טענדענצן
+    english: trends
+    note: "trends. Suggested, for the user to review."
+
+  - yiddish: אָפּשערן
+    english: trim
+    note: "trim. Suggested, for the user to review."
+    variants: [אפשערן]
+
+  - yiddish: אָפּשערנדיק
+    english: trimming
+    note: "trimming. Suggested, for the user to review."
+    variants: [אפשערנדיק]
+
+  - yiddish: צוריקדרײען
+    english: undo
+    note: "undo. Suggested, for the user to review."
+    variants: [צוריקדרייען]
+
+  - yiddish: אײנציקאַרטיק
+    english: unique
+    note: "unique. Suggested, for the user to review."
+    variants: [אײנציקארטיק, איינציקאַרטיק, איינציקארטיק]
+
+  - yiddish: אײנהײט
+    english: unit
+    note: "unit. Suggested, for the user to review."
+    variants: [איינהייט]
+
+  - yiddish: אומלײענבאַר
+    english: unreadable
+    note: "unreadable. Suggested, for the user to review."
+    variants: [אומלײענבאר, אומלייענבאַר, אומלייענבאר]
+
+  - yiddish: אומאָנגעהויפֿט
+    english: unstacked
+    note: "unstacked. Suggested, for the user to review."
+    variants: [אומאנגעהויפט]
+
+  - yiddish: דערהײַנטיקנדיק
+    english: updating
+    note: "updating. Suggested, for the user to review."
+    variants: [דערהײנטיקנדיק, דערהייַנטיקנדיק, דערהיינטיקנדיק]
+
+  - yiddish: אויבערשט
+    english: upper
+    note: "upper. Suggested, for the user to review."
+
+  - yiddish: גרויסגעשריבן
+    english: uppercased
+    note: "uppercased. Suggested, for the user to review."
+
+  - yiddish: ווערטן
+    english: values
+    note: "values. Suggested, for the user to review."
+    variants: [װערטן]
+
+  - yiddish: זעבאַרקײט
+    english: visibility
+    note: "visibility. Suggested, for the user to review."
+    variants: [זעבארקײט, זעבאַרקייט, זעבארקייט]
+
+  - yiddish: זעבאַר
+    english: visible
+    note: "visible. Suggested, for the user to review."
+    variants: [זעבאר]
+
+  - yiddish: וועטער
+    english: weather
+    note: "weather. Suggested, for the user to review."
+    variants: [װעטער]
+
+  - yiddish: געוויכט
+    english: weight
+    note: "weight. Suggested, for the user to review."
+    variants: [געװיכט]
+
+  - yiddish: נאַסקײט
+    english: wetness
+    note: "wetness. Suggested, for the user to review."
+    variants: [נאסקײט, נאַסקייט, נאסקייט]
+
+  - yiddish: פּוסטרוים
+    english: whitespace
+    note: "whitespace. Suggested, for the user to review."
+    variants: [פוסטרוים]
+
+  - yiddish: פּוסטרוימען
+    english: whitespaces
+    note: "whitespaces. Suggested, for the user to review."
+    variants: [פוסטרוימען]
+
+  - yiddish: אויסגעשפּרײט
+    english: wide
+    note: "wide. Suggested, for the user to review."
+    variants: [אויסגעשפרײט, אויסגעשפּרייט, אויסגעשפרייט]
+
+  - yiddish: וואַקלען
+    english: wobble
+    note: "wobble. Suggested, for the user to review."
+    variants: [וואקלען, װאַקלען, װאקלען]
+
+  - yiddish: וואָרט
+    english: word
+    note: "word. Suggested, for the user to review."
+    variants: [ווארט, װאָרט, װארט]
+
+  - yiddish: ווערטער
+    english: words
+    note: "words. Suggested, for the user to review."
+    variants: [װערטער]
+
+  - yiddish: אײַנגעוויקלט
+    english: wrapped
+    note: "wrapped. Suggested, for the user to review."
+    variants: [אײנגעוויקלט, אייַנגעװיקלט, איינגעװיקלט]
+
+  - yiddish: נול
+    english: zero
+    note: "zero. Suggested, for the user to review."
+
+  - yiddish: זאָנע
+    english: zone
+    note: "zone. Suggested, for the user to review."
+    variants: [זאנע]
+
+  - yiddish: אַסקי״י
+    english: ASCII
+    note: "ASCII (`isASCII`). Suggested, for the user to review."
+    variants: [אסקי״י]
+
+  - yiddish: נ״ס
+    english: NS
+    note: "The NeXTSTEP prefix NS (`NSTextView`, `NSRange`). Suggested, for the user to review."
+
+  - yiddish: ו״ט
+    english: UT
+    note: "UT in `UTType` (uniform type); the casing rule splits UTType as UT + Type. Suggested, for the user to review."
+
+  - yiddish: אוּ
+    english: u
+    note: "The U of `UInt32` (unsigned). Suggested, for the user to review."
+    variants: [או]
+
+  - yiddish: אָבדזשסי
+    english: objc
+    note: "objc (`@objc`). Suggested, for the user to review."
+    variants: [אבדזשסי]
+
+  - yiddish: קאַקאַאָ
+    english: cocoa
+    note: "cocoa (`CocoaError`). Suggested, for the user to review."
+    variants: [קאקאא]
+
+  - yiddish: לאַטײַניש
+    english: latin
+    note: "latin (Latin letters in names). Suggested, for the user to review."
+    variants: [לאטײניש, לאַטייַניש, לאטייניש]
+
+  - yiddish: ייִדיש
+    english: yiddish
+    note: "yiddish. Suggested, for the user to review."
+    variants: [יידיש]
+
+  - yiddish: יוניקאָד
+    english: unicode
+    note: "unicode. Suggested, for the user to review."
+    variants: [יוניקאד]
+
+  - yiddish: בידי
+    english: bidi
+    note: "bidi. Suggested, for the user to review."
+
+  - yiddish: צוגעלאָזט
+    english: allowed
+    note: "allowed. Suggested, for the user to review."
+    variants: [צוגעלאזט]
+
+  - yiddish: דערלויבט
+    english: allows
+    note: "allows (`allowsHitTesting`). Suggested, for the user to review."
+
+  - yiddish: אַרויפֿגײענדיק
+    english: ascending
+    note: "ascending (`orderedAscending`). Suggested, for the user to review."
+    variants: [ארויפגײענדיק, אַרויפֿגייענדיק, ארויפגייענדיק]
+
+  - yiddish: אַטריבוטירט
+    english: attributed
+    note: "attributed (`NSAttributedString`). Suggested, for the user to review."
+    variants: [אטריבוטירט]
+
+  - yiddish: אַטריבוטן
+    english: attributes
+    note: "attributes. Suggested, for the user to review."
+    variants: [אטריבוטן]
+
+  - yiddish: אויטאָבאַהאַלט
+    english: autohides
+    note: "autohides (`autohidesScrollers`). Suggested, for the user to review."
+    variants: [אויטאבאהאלט]
+
+  - yiddish: אויטאָמאַטיש
+    english: automatic
+    note: "automatic. Suggested, for the user to review."
+    variants: [אויטאמאטיש]
+
+  - yiddish: בלאָק
+    english: block
+    note: "block. Suggested, for the user to review."
+    variants: [בלאק]
+
+  - yiddish: ראַנדלאָז
+    english: borderless
+    note: "borderless. Suggested, for the user to review."
+    variants: [ראנדלאז]
+
+  - yiddish: אײַנגעבינטלט
+    english: bundled
+    note: "bundled. Suggested, for the user to review."
+    variants: [אײנגעבינטלט, אייַנגעבינטלט, איינגעבינטלט]
+
+  - yiddish: קען
+    english: can
+    note: "can. Suggested, for the user to review."
+
+  - yiddish: קינדער
+    english: children
+    note: "children. Suggested, for the user to review."
+
+  - yiddish: קלײַבנדיק
+    english: choosing
+    note: "choosing. Suggested, for the user to review."
+    variants: [קלײבנדיק, קלייַבנדיק, קלייבנדיק]
+
+  - yiddish: באַמערקונג
+    english: comment
+    note: "comment. Suggested, for the user to review."
+    variants: [באמערקונג]
+
+  - yiddish: שטימענדיק
+    english: conforming
+    note: "conforming. Suggested, for the user to review."
+
+  - yiddish: קאָאָרדינאַטאָר
+    english: coordinator
+    note: "coordinator. Suggested, for the user to review."
+    variants: [קאארדינאטאר]
+
+  - yiddish: צעקאַליעט
+    english: corrupt
+    note: "corrupt. Suggested, for the user to review."
+    variants: [צעקאליעט]
+
+  - yiddish: טיפֿסטער
+    english: deepest
+    note: "deepest. Suggested, for the user to review."
+    variants: [טיפסטער]
+
+  - yiddish: טיפֿקײט
+    english: depth
+    note: "depth. Suggested, for the user to review."
+    variants: [טיפקײט, טיפֿקייט, טיפקייט]
+
+  - yiddish: דערקענונג
+    english: detection
+    note: "detection. Suggested, for the user to review."
+
+  - yiddish: ריכטונג
+    english: direction
+    note: "direction (`NSWritingDirection`). Suggested, for the user to review."
+
+  - yiddish: דאָקומענט
+    english: document
+    note: "document. Suggested, for the user to review."
+    variants: [דאקומענט]
+
+  - yiddish: רעדאַקטירבאַר
+    english: editable
+    note: "editable. Suggested, for the user to review."
+    variants: [רעדאקטירבאר]
+
+  - yiddish: אַרויסגעבן
+    english: emit
+    note: "emit. Suggested, for the user to review."
+    variants: [ארויסגעבן]
+
+  - yiddish: אויסרעכענער
+    english: enumerator
+    note: "enumerator. Suggested, for the user to review."
+
+  - yiddish: אַנטלאָפֿן
+    english: escaped
+    note: "escaped. Suggested, for the user to review."
+    variants: [אנטלאפן]
+
+  - yiddish: יציאה
+    english: exit
+    note: "exit. Suggested, for the user to review."
+
+  - yiddish: דערוואַרט
+    english: expected
+    note: "expected. Suggested, for the user to review."
+    variants: [דערווארט, דערװאַרט, דערװארט]
+
+  - yiddish: עקספּאָנענט
+    english: exponent
+    note: "exponent. Suggested, for the user to review."
+    variants: [עקספאנענט]
+
+  - yiddish: עקספּאָרטירט
+    english: exported
+    note: "exported. Suggested, for the user to review."
+    variants: [עקספארטירט]
+
+  - yiddish: פֿאָקוס
+    english: focus
+    note: "focus. Suggested, for the user to review."
+    variants: [פאקוס]
+
+  - yiddish: פֿאָקוסירט
+    english: focused
+    note: "focused. Suggested, for the user to review."
+    variants: [פאקוסירט]
+
+  - yiddish: פּאַפּקעס
+    english: folders
+    note: "folders. Suggested, for the user to review."
+    variants: [פאפקעס]
+
+  - yiddish: געשפּאַן
+    english: harness
+    note: "harness (the test harness). Suggested, for the user to review."
+    variants: [געשפאן]
+
+  - yiddish: האָט
+    english: has
+    note: "has (`hasVerticalScroller`). Suggested, for the user to review."
+    variants: [האט]
+
+  - yiddish: האַש
+    english: hash
+    note: "hash. Suggested, for the user to review."
+    variants: [האש]
+
+  - yiddish: האַשן
+    english: hashes
+    note: "hashes. Suggested, for the user to review."
+    variants: [האשן]
+
+  - yiddish: העקסאַדעצימאַל
+    english: hexadecimal
+    note: "hexadecimal. Suggested, for the user to review."
+    variants: [העקסאדעצימאל]
+
+  - yiddish: אויסהײבן
+    english: highlight
+    note: "highlight. Suggested, for the user to review."
+    variants: [אויסהייבן]
+
+  - yiddish: אויסהײבער
+    english: highlighter
+    note: "highlighter. Suggested, for the user to review."
+    variants: [אויסהייבער]
+
+  - yiddish: אָנריר
+    english: hit
+    note: "hit (`allowsHitTesting`). Suggested, for the user to review."
+    variants: [אנריר]
+
+  - yiddish: בילדל
+    english: icon
+    note: "icon. Suggested, for the user to review."
+
+  - yiddish: איגנאָרירבאַר
+    english: ignorable
+    note: "ignorable. Suggested, for the user to review."
+    variants: [איגנארירבאר]
+
+  - yiddish: איבערגעזען
+    english: ignored
+    note: "ignored. Suggested, for the user to review."
+
+  - yiddish: אימפּאָרטירער
+    english: importer
+    note: "importer (`fileImporter`). Suggested, for the user to review."
+    variants: [אימפארטירער]
+
+  - yiddish: דרינען
+    english: inside
+    note: "inside. Suggested, for the user to review."
+
+  - yiddish: אומזעבאַר
+    english: invisible
+    note: "invisible. Suggested, for the user to review."
+    variants: [אומזעבאר]
+
+  - yiddish: שליסלוואָרט
+    english: keyword
+    note: "keyword. Suggested, for the user to review."
+    variants: [שליסלווארט, שליסלװאָרט, שליסלװארט]
+
+  - yiddish: שליסלווערטער
+    english: keywords
+    note: "keywords. Suggested, for the user to review."
+    variants: [שליסלװערטער]
+
+  - yiddish: מדרגה
+    english: level
+    note: "level. Suggested, for the user to review."
+
+  - yiddish: מאַרקער
+    english: marker
+    note: "marker. Suggested, for the user to review."
+    variants: [מארקער]
+
+  - yiddish: מיטן
+    english: middle
+    note: "middle. Suggested, for the user to review."
+
+  - yiddish: מערסט
+    english: most
+    note: "most. Suggested, for the user to review."
+
+  - yiddish: ענדערבאַר
+    english: mutable
+    note: "mutable (`NSMutableAttributedString`). Suggested, for the user to review."
+    variants: [ענדערבאר]
+
+  - yiddish: קנופּ
+    english: node
+    note: "node. Suggested, for the user to review."
+    variants: [קנופ]
+
+  - yiddish: קנופּן
+    english: nodes
+    note: "nodes. Suggested, for the user to review."
+    variants: [קנופן]
+
+  - yiddish: אָביעקטן
+    english: objects
+    note: "objects. Suggested, for the user to review."
+    variants: [אביעקטן]
+
+  - yiddish: עפֿענענדיק
+    english: opening
+    note: "opening. Suggested, for the user to review."
+    variants: [עפענענדיק]
+
+  - yiddish: שויב
+    english: pane
+    note: "pane. Suggested, for the user to review."
+
+  - yiddish: שויבן
+    english: panes
+    note: "panes. Suggested, for the user to review."
+
+  - yiddish: פּאַראַגראַף
+    english: paragraph
+    note: "paragraph. Suggested, for the user to review."
+    variants: [פאראגראף]
+
+  - yiddish: ראָזעווע
+    english: pink
+    note: "pink (`systemPink`). Suggested, for the user to review."
+    variants: [ראזעווע, ראָזעװע, ראזעװע]
+
+  - yiddish: פּאָזיציעס
+    english: positions
+    note: "positions. Suggested, for the user to review."
+    variants: [פאזיציעס]
+
+  - yiddish: פֿונט
+    english: pound
+    note: "pound (the # sign). Suggested, for the user to review."
+    variants: [פונט]
+
+  - yiddish: פּרימיטיוו
+    english: primitive
+    note: "primitive. Suggested, for the user to review."
+    variants: [פרימיטיוו, פּרימיטיװ, פרימיטיװ]
+
+  - yiddish: אינטערפּונקציע
+    english: punctuation
+    note: "punctuation. Suggested, for the user to review."
+    variants: [אינטערפונקציע]
+
+  - yiddish: ציטאַטן
+    english: quotes
+    note: "quotes (quotation marks). Suggested, for the user to review."
+    variants: [ציטאטן]
+
+  - yiddish: לײענבאַר
+    english: readable
+    note: "readable (`readableContentTypes`). Suggested, for the user to review."
+    variants: [לײענבאר, לייענבאַר, לייענבאר]
+
+  - yiddish: רעגיסטראַטאָר
+    english: registrar
+    note: "registrar (`ObservationRegistrar`). Suggested, for the user to review."
+    variants: [רעגיסטראטאר]
+
+  - yiddish: איבערחזרנדיק
+    english: repeating
+    note: "repeating. Suggested, for the user to review."
+
+  - yiddish: רעסורס
+    english: resource
+    note: "resource. Suggested, for the user to review."
+
+  - yiddish: באַפֿרידיקן
+    english: satisfy
+    note: "satisfy (`allSatisfy`). Suggested, for the user to review."
+    variants: [באפרידיקן]
+
+  - yiddish: סקאַלאַר
+    english: scalar
+    note: "scalar. Suggested, for the user to review."
+    variants: [סקאלאר]
+
+  - yiddish: סקאַלאַרן
+    english: scalars
+    note: "scalars. Suggested, for the user to review."
+    variants: [סקאלארן]
+
+  - yiddish: דורכקוקן
+    english: scan
+    note: "scan. Suggested, for the user to review."
+
+  - yiddish: דורכקוקער
+    english: scanner
+    note: "scanner. Suggested, for the user to review."
+
+  - yiddish: בלעטערער
+    english: scroller
+    note: "scroller. Suggested, for the user to review."
+
+  - yiddish: בלעטערערס
+    english: scrollers
+    note: "scrollers. Suggested, for the user to review."
+
+  - yiddish: אויסקלײַבבאַר
+    english: selectable
+    note: "selectable. Suggested, for the user to review."
+    variants: [אויסקלײבבאר, אויסקלייַבבאַר, אויסקלייבבאר]
+
+  - yiddish: שיקבאַר
+    english: sendable
+    note: "sendable (`Sendable`). Suggested, for the user to review."
+    variants: [שיקבאר]
+
+  - yiddish: באַוויזן
+    english: shown
+    note: "shown. Suggested, for the user to review."
+    variants: [באוויזן, באַװיזן, באװיזן]
+
+  - yiddish: סימן
+    english: sign
+    note: "sign. Suggested, for the user to review."
+
+  - yiddish: איבערשפּרינגען
+    english: skip
+    note: "skip. Suggested, for the user to review."
+    variants: [איבערשפרינגען]
+
+  - yiddish: שניט
+    english: slice
+    note: "slice. Suggested, for the user to review."
+
+  - yiddish: שפּאַנען
+    english: spans
+    note: "spans. Suggested, for the user to review."
+    variants: [שפאנען]
+
+  - yiddish: אָנהײבט
+    english: starts
+    note: "starts. Suggested, for the user to review."
+    variants: [אנהײבט, אָנהייבט, אנהייבט]
+
+  - yiddish: אויפֿבאַוואַרונג
+    english: storage
+    note: "storage (`NSTextStorage`). Suggested, for the user to review."
+    variants: [אויפבאווארונג, אויפֿבאַװאַרונג, אויפבאװארונג]
+
+  - yiddish: סינטאַקס
+    english: syntax
+    note: "syntax. Suggested, for the user to review."
+    variants: [סינטאקס]
+
+  - yiddish: ימגרין
+    english: teal
+    note: "teal (`systemTeal`). Suggested, for the user to review."
+
+  - yiddish: טעסטירנדיק
+    english: testing
+    note: "testing. Suggested, for the user to review."
+
+  - yiddish: טאָקען
+    english: token
+    note: "token. Suggested, for the user to review."
+    variants: [טאקען]
+
+  - yiddish: טאָקענס
+    english: tokens
+    note: "tokens. Suggested, for the user to review."
+    variants: [טאקענס]
+
+  - yiddish: נאָכגעשפּירט
+    english: tracked
+    note: "tracked. Suggested, for the user to review."
+    variants: [נאכגעשפירט]
+
+  - yiddish: בוים
+    english: tree
+    note: "tree. Suggested, for the user to review."
+
+  - yiddish: אָפּהאַקונג
+    english: truncation
+    note: "truncation. Suggested, for the user to review."
+    variants: [אפהאקונג]
+
+  - yiddish: טופּל
+    english: tuple
+    note: "tuple. Suggested, for the user to review."
+    variants: [טופל]
+
+  - yiddish: טיפּן
+    english: types
+    note: "types. Suggested, for the user to review."
+    variants: [טיפן]
+
+  - yiddish: קוקער
+    english: viewer
+    note: "viewer. Suggested, for the user to review."
+
+  - yiddish: קוקנדיק
+    english: viewing
+    note: "viewing. Suggested, for the user to review."
+
+  - yiddish: אַרבעטפּלאַץ
+    english: workspace
+    note: "workspace. Suggested, for the user to review."
+    variants: [ארבעטפלאץ]
+
+  - yiddish: אײַנוויקל
+    english: wrapper
+    note: "wrapper (`fileWrapper`). Suggested, for the user to review."
+    variants: [אײנוויקל, אייַנװיקל, איינװיקל]
+
+  - yiddish: שרײַבנדיק
+    english: writing
+    note: "writing. Suggested, for the user to review."
+    variants: [שרײבנדיק, שרייַבנדיק, שרייבנדיק]
+
+  - yiddish: צונויפֿפּאָרן
+    english: zip
+    note: "zip. Suggested, for the user to review."
+    variants: [צונויפפארן]
