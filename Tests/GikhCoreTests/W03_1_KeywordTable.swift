@@ -12,7 +12,7 @@ extension W03ExpectedTable {
         .noRow(keyword: keyword, reasons: (words.isEmpty ? [keyword] : words).map { .untranslated(word: $0) })
     }
 
-    /// The 65 issues of the fixture lexicon, in order.
+    /// The 66 issues of the fixture lexicon, in order.
     static let issues: [KeywordIssue] = [
         missing("borrowing"),
         missing("consuming"),
@@ -87,6 +87,7 @@ extension W03ExpectedTable {
         missing("isolated"),
         missing("lowerThan", "lower", "Than"),
         missing("macro"),
+        missing("nonsending"),
         missing("safe"),
         missing("sending"),
         missing("unsafe"),
@@ -146,8 +147,8 @@ extension W03ExpectedTable {
 
     @Test func generatedIssuesAreExactlyTheSixtyFiveOfThePlanInOrder() throws {
         let build = try W03.build()
-        #expect(W03ExpectedTable.issues.count == 65)
-        #expect(build.issues.count == 65)
+        #expect(W03ExpectedTable.issues.count == 66)
+        #expect(build.issues.count == 66)
         #expect(build.issues.map { fp($0) } == W03ExpectedTable.issues.map { fp($0) })
     }
 
@@ -155,15 +156,15 @@ extension W03ExpectedTable {
         let build = try W03.build()
         var seen: [String] = build.table.rows.map(\.english)
         seen += build.issues.map { W03ExpectedTable.keyword(of: $0) }
-        #expect(seen.count == 115)  // 50 rows + 65 issues: `for` has both a row and an issue
-        #expect(Set(seen).count == 114)
+        #expect(seen.count == 116)  // 50 rows + 66 issues: `for` has both a row and an issue
+        #expect(Set(seen).count == 115)
         #expect(Set(seen) == Set(SwiftKeywords.all))
     }
 
     @Test func theListOfSwiftKeywordsIsPinned() {
         let all = SwiftKeywords.all
-        #expect(all.count == 114)
-        #expect(Set(all).count == 114)
+        #expect(all.count == 115)
+        #expect(Set(all).count == 115)
         #expect(all.first == "associatedtype")
         #expect(all.last == "unsafe")
     }
@@ -283,7 +284,7 @@ extension W03ExpectedTable {
             inserting: KeywordRow(english: "while", yiddish: "בשעת", tier: .canonical), after: "where")
         let issues = W03ExpectedTable.issues(without: "while")
         #expect(rows.count == 51)
-        #expect(issues.count == 64)
+        #expect(issues.count == 65)
         #expect(build.table.rows.map { fp($0) } == rows.map { fp($0) })
         #expect(build.issues.map { fp($0) } == issues.map { fp($0) })
     }
@@ -296,7 +297,7 @@ extension W03ExpectedTable {
             inserting: KeywordRow(english: "#elseif", yiddish: "#אדער", tier: .canonical), after: "#else")
         let issues = W03ExpectedTable.issues(without: "#elseif")
         #expect(rows.count == 51)
-        #expect(issues.count == 64)
+        #expect(issues.count == 65)
         #expect(build.table.rows.map { fp($0) } == rows.map { fp($0) })
         #expect(build.issues.map { fp($0) } == issues.map { fp($0) })
     }
@@ -310,7 +311,7 @@ extension W03ExpectedTable {
         let issues = try W03ExpectedTable.issues(
             inserting: .noRow(keyword: "get", reasons: [.untranslated(word: "get")]), after: "final")
         #expect(rows.count == 49)
-        #expect(issues.count == 66)
+        #expect(issues.count == 67)
         #expect(build.table.rows.map { fp($0) } == rows.map { fp($0) })
         #expect(build.issues.map { fp($0) } == issues.map { fp($0) })
         // Directly before `indirect`'s issue, as the plan says.
@@ -342,7 +343,7 @@ extension W03ExpectedTable {
         let rows = W03ExpectedTable.rows.filter { $0.english != "willSet" }
         let issues = try W03ExpectedTable.issues(inserting: ambiguous, after: "weak")
         #expect(rows.count == 49)
-        #expect(issues.count == 66)
+        #expect(issues.count == 67)
         #expect(build.table.rows.map { fp($0) } == rows.map { fp($0) })
         #expect(build.issues.map { fp($0) } == issues.map { fp($0) })
     }
