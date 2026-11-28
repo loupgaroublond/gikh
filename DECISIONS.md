@@ -871,3 +871,23 @@ Newest entries are at the bottom. IDs are never reused.
   warnings; for bare SwiftPM packages the toolchain leaves no way that keeps the source rule.
   Eleven other variants were tried and are recorded with their results.
 
+## D-0032 — W04's check scripts are locked after their first run against a real implementation
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0047-w04-checks.md, tasks/0046-w04-implementation.md
+- **Decision:** the tests and fixtures of W04 were locked before any implementation existed,
+  as always. The seven check scripts (`W04.1`–`W04.6`, `W04.4b`) were also written before the
+  implementation, by a different agent, but they stay in their author's workspace until the
+  implementation has run them once. During that time only their author may edit them; the
+  implementer reads and runs them and may not copy or change them. Their SHA-256 at the moment
+  the implementer started is in `evidence/W04/check-scripts-before-implementation.sha256`, and
+  every later change to them is listed with its reason when they are locked. They are locked
+  before the implementation is merged.
+- **Alternatives:** lock them at once, as in W02 and W03 (every script bug then costs a
+  reviewed lock change; none of these scripts' logic past the precondition tests has run
+  against real output yet, and W04's scripts are far longer than the earlier ones).
+- **Why:** the lock exists so that the implementer cannot bend a check. That still holds: the
+  implementer has no write access to them by rule, and the recorded hashes show what changed
+  and who changed it.
+

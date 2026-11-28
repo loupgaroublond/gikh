@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T22:26Z.
+Last updated: 2026-11-28T22:27Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,7 +167,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | impl-w04 (opus) | 0046: W04 implementation against 37 locked tests | `.worktrees/w04-impl` | `evidence/W04/implementation-report.md` (in the workspace) | 00:25Z |
-| checks-w04 (sonnet) | 0047: adjust the warning assertion in W04.4 after D-0031, then the scripts are locked | `.worktrees/w04-checks` | job tmp `w04-checks-0018.md` | 22:55Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:40Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 23:05Z |
 
@@ -177,8 +176,8 @@ shifted by that half hour. The unattended run only moves while the Mac is awake;
 orchestrator does not run `caffeinate` (the user keeps the machine awake).
 
 The W04 check scripts W04.1–W04.6 and W04.4b are written (`evidence/W04/checks-report.md`) and
-wait in `.worktrees/w04-checks`; they are locked together with the fixtures, once task 0018's
-investigation says whether "no `warning:` line" can be asserted.
+wait in `.worktrees/w04-checks`. They are locked after the implementation has run them once and
+before it is merged (D-0032); the implementer may not change them.
 
 **Next, in order:**
 
@@ -230,6 +229,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0032](DECISIONS.md) W04's check scripts are locked after their first real run, before the merge
 - [D-0031](DECISIONS.md) the `.gikh` build warning: removed for Xcode targets, stays for SwiftPM packages (**tentative**)
 - [D-0030](DECISIONS.md) W04 design: B→C line for line, source map, fallbacks, build paths (part **tentative**)
 - [D-0028](DECISIONS.md) lock change: `Spikes/` is locked; shallow or grafted repositories fail (refused once, then signed off)
