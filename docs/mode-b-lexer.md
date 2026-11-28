@@ -408,12 +408,12 @@ names. See §10 for what W04 must do with them.
 
 ### 7.1 Which spellings are keywords
 
-`SwiftKeywords.all` (in `KeywordTable.swift`) is the closed list of the 114 spellings the table can
+`SwiftKeywords.all` (in `KeywordTable.swift`) is the closed list of the 115 spellings the table can
 hold, in table order: the Swift reference's keywords used in declarations, in statements, in
-expressions and types, the `#` keywords, the reference's contextual keywords, and fifteen keywords
+expressions and types, the `#` keywords, the reference's contextual keywords, and sixteen keywords
 from Swift 5.5–6.2 that the reference's list omits (`actor`, `any`, `assignment`, `consume`,
-`copy`, `discard`, `distributed`, `each`, `higherThan`, `isolated`, `lowerThan`, `macro`, `safe`,
-`sending`, `unsafe`).
+`copy`, `discard`, `distributed`, `each`, `higherThan`, `isolated`, `lowerThan`, `macro`, `nonsending`,
+`safe`, `sending`, `unsafe`).
 
 Deliberately **not** in the list (each is a decision for the user to confirm, §13):
 
@@ -700,7 +700,7 @@ Each: what, alternatives, why.
    the design doc flips slashes "in code".
 9. **Compiled table = checked-in generated Swift file + check W03.7.** Alt: build-tool plugin;
    resource. Why: §7.3.
-10. **The table's domain is a fixed list of 114 spellings in code; the Yiddish comes from the
+10. **The table's domain is a fixed list of 115 spellings in code; the Yiddish comes from the
     lexicon; compounds are built from words with the casing round trip; `keyword: true` selects
     the sense.** Alt: new lexicon fields for compounds; any `keyword: true` entry defines a row.
     Why: §7.2; no new format; compounds stay consistent with A→B's name conversion.
@@ -730,7 +730,7 @@ Each: what, alternatives, why.
    effect until you answer.
 2. **Literal `/(` in strings** (§5.3): S0 (write `\u{2F}(`; nothing in string text ever changes)
    or S1 (Mode B `\(` means literal `/(`)? S0 is in effect.
-3. **Which spellings are "all Swift keywords"** (§7.1): the 114 listed, with `_`, the `#file`
+3. **Which spellings are "all Swift keywords"** (§7.1): the 115 listed, with `_`, the `#file`
    family and attribute names left to dictionary 5? In particular: are attributes (`@escaping`,
    `@MainActor`) translated through dictionary 5?
 4. **Compound keywords from words** (§7.2): `willSet` = (will)־(set), `Self` = ״(self),

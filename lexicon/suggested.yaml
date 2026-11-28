@@ -391,7 +391,8 @@ entries:
 
   - yiddish: אומשיקנדיק
     english: nonsending
-    note: "Swift 6.2 contextual keyword `nonsending` (in `nonisolated(nonsending)`). Suggested, for the user to review. Not flagged as a keyword yet: it is missing from the keyword list of 114 spellings (task 0038)."
+    note: "Swift 6.2 contextual keyword `nonsending` (in `nonisolated(nonsending)`). Suggested, for the user to review."
+    keyword: true
 
   - yiddish: זיכער
     english: safe

@@ -209,7 +209,7 @@ After loading: `conflicts == []`, 45 canonical + 4 suggested entries.
 | 49 | `willSet` | וועט־שטעל | s |
 | 50 | `any` | וועלכער | c |
 
-and exactly these 65 issues, in this order: one `noRow` for every other spelling of
+and exactly these 66 issues, in this order: one `noRow` for every other spelling of
 `SwiftKeywords.all` and one `sharedYiddish`. Reasons are `ConversionIssue.untranslated(word:)`
 with the word shown, except `didSet`:
 
@@ -275,9 +275,10 @@ with the word shown, except `didSet`:
 60. `isolated`: `isolated`
 61. `lowerThan`: `lower`, `Than`
 62. `macro`: `macro`
-63. `safe`: `safe`
-64. `sending`: `sending`
-65. `unsafe`: `unsafe`
+63. `nonsending`: `nonsending`
+64. `safe`: `safe`
+65. `sending`: `sending`
+66. `unsafe`: `unsafe`
 
 - `didSet`: `.noRow(keyword: "didSet", reasons: [.ambiguous(word: "did", candidates: [EntryReference(tier: .suggested, location: SourceLocation(file: "suggested.yaml", line: 5), yiddish: "האט", english: "did", sense: "past"), EntryReference(tier: .suggested, location: SourceLocation(file: "suggested.yaml", line: 6), yiddish: "געטאן", english: "did", sense: "performed")])])`.
 - `for`: `.sharedYiddish(keyword: "for", yiddish: "פאר", entries: [EntryReference(tier: .suggested, location: SourceLocation(file: "suggested.yaml", line: 7), yiddish: "פאר", english: "before", sense: nil)])`.
@@ -1303,8 +1304,8 @@ One string literal per fixture, with no keywords, so that the lexer's output and
 ### 2.1 The generated table (`W03_1_KeywordTable`)
 
 1. `generate(from:)` on §1.1: `rows` equal the 50 rows of §1.2 (english equal, yiddish scalars
-   equal, tier equal, order equal); `issues` equal the 65 issues of §1.2 in order.
-2. `SwiftKeywords.all.count == 114`, no duplicates, and its first and last elements are
+   equal, tier equal, order equal); `issues` equal the 66 issues of §1.2 in order.
+2. `SwiftKeywords.all.count == 115`, no duplicates, and its first and last elements are
    `"associatedtype"` and `"unsafe"`. (The list's content is the specification; the test pins it
    so that a change is a visible lock change.)
 3. Candidates do not count: `while` (only a candidate, `בשעת`) has a `noRow`.
@@ -1331,7 +1332,7 @@ entry is on **line 50**.
 
 | Change | Expected |
 |---|---|
-| append `  - {yiddish: בשעת, english: while, keyword: true, note: placeholder}` | rows = T's rows with `KeywordRow(english: "while", yiddish: "בשעת", tier: .canonical)` inserted directly after the `where` row (51 rows); the `noRow` for `while` is gone (64 issues) |
+| append `  - {yiddish: בשעת, english: while, keyword: true, note: placeholder}` | rows = T's rows with `KeywordRow(english: "while", yiddish: "בשעת", tier: .canonical)` inserted directly after the `where` row (51 rows); the `noRow` for `while` is gone (65 issues) |
 | append `  - {yiddish: אדער, english: elseif, note: placeholder}` | `#elseif` ↔ `#אדער` (`.canonical`) inserted directly after `#else`; its `noRow` gone |
 | delete line 28 (`get`) | the `get` row is gone; issues gain `.noRow(keyword: "get", reasons: [.untranslated(word: "get")])` at `get`'s position (after `final`'s issue, before `indirect`'s) |
 | change line 4 of `suggested.yaml` to `  - {yiddish: וועט, english: will, sense: future, note: placeholder}` and append to the end of `suggested.yaml` (line 9) `  - {yiddish: ווילן, english: will, sense: want, note: placeholder}` | `willSet` has no row: `.noRow(keyword: "willSet", reasons: [.ambiguous(word: "will", candidates: [<suggested.yaml:4 וועט will future>, <suggested.yaml:9 ווילן will want>])])` (the word is `will`, lower case, as it appears in `willSet`) |

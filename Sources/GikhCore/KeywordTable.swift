@@ -33,7 +33,7 @@ public enum SwiftKeywords {
         "some", "Type", "unowned", "weak", "willSet",
         // Keywords from Swift 5.5–6.2 missing from the reference's list
         "actor", "any", "assignment", "consume", "copy", "discard", "distributed", "each",
-        "higherThan", "isolated", "lowerThan", "macro", "safe", "sending", "unsafe",
+        "higherThan", "isolated", "lowerThan", "macro", "nonsending", "safe", "sending", "unsafe",
     ]
 }
 

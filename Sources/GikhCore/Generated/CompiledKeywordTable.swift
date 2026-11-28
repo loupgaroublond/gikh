@@ -114,6 +114,7 @@ extension KeywordTable {
         KeywordRow(english: "isolated", yiddish: "\u{05D0}\u{05D9}\u{05D6}\u{05D0}\u{05B8}\u{05DC}\u{05D9}\u{05E8}\u{05D8}", tier: .suggested),
         KeywordRow(english: "lowerThan", yiddish: "\u{05E0}\u{05D9}\u{05D3}\u{05E2}\u{05E8}\u{05D9}\u{05E7}\u{05E2}\u{05E8}\u{05BE}\u{05D5}\u{05D5}\u{05D9}", tier: .suggested),
         KeywordRow(english: "macro", yiddish: "\u{05DE}\u{05D0}\u{05B7}\u{05E7}\u{05E8}\u{05D0}\u{05B8}", tier: .suggested),
+        KeywordRow(english: "nonsending", yiddish: "\u{05D0}\u{05D5}\u{05DE}\u{05E9}\u{05D9}\u{05E7}\u{05E0}\u{05D3}\u{05D9}\u{05E7}", tier: .suggested),
         KeywordRow(english: "safe", yiddish: "\u{05D6}\u{05D9}\u{05DB}\u{05E2}\u{05E8}", tier: .suggested),
         KeywordRow(english: "sending", yiddish: "\u{05E9}\u{05D9}\u{05E7}\u{05E0}\u{05D3}\u{05D9}\u{05E7}", tier: .suggested),
         KeywordRow(english: "unsafe", yiddish: "\u{05D0}\u{05D5}\u{05DE}\u{05D6}\u{05D9}\u{05DB}\u{05E2}\u{05E8}", tier: .suggested),
