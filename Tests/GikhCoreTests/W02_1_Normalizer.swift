@@ -208,7 +208,7 @@ func expectNormalizes(
     @Test func presentationRangeSweep() {
         var table: [UInt32: [UInt32]] = [:]
         for c in Self.decompositions { table[c.input[0]] = c.output }
-        #expect(table.count == 33)
+        #expect(table.count == 34)
         let untouched: Set<UInt32> = [
             0xFB1E, 0xFB20, 0xFB21, 0xFB22, 0xFB23, 0xFB24, 0xFB25, 0xFB26, 0xFB27, 0xFB28, 0xFB29,
             0xFB37, 0xFB3D, 0xFB3F, 0xFB42, 0xFB45, 0xFB4F,
