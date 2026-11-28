@@ -1,0 +1,22 @@
+# Gikh lexicon — SUGGESTED tier.
+#
+# Placeholders written by agents, used wherever no canonical word exists yet. None of these is
+# approved. A suggestion is used consistently everywhere until the user replaces it; when the
+# user approves a word, it moves to canonical.yaml and conflicting suggestions are removed.
+#
+# The two entries below are the acronym suggestions given in gikh-design_5.md ("Casing round
+# trip"): the suggestion pattern for acronyms, upper case with a gershayim before the last
+# letter and lower case without it. Each acronym is still the user's own decision.
+#
+# Format: docs/lexicon-format.md.
+
+format: 1
+tier: suggested
+entries:
+  - yiddish: ור״ל
+    english: URL
+    note: The acronym URL in upper case, following the design doc's acronym suggestion pattern.
+
+  - yiddish: ורל
+    english: url
+    note: url in lower case, an ordinary word (the design doc's pattern drops the gershayim).

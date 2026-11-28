@@ -350,3 +350,43 @@ Newest entries are at the bottom. IDs are never reused.
   is part of a stop criterion, and missing `.app` evidence is exactly what sank attempt 2).
 - **Why:** The handover lets the orchestrator reorder work with a recorded reason, and the only
   thing missing in W01 is a human action, not engineering.
+
+## D-0017 — W02 design: lexicon format, orthography rules and GikhCore API
+
+- **Date:** 2026-11-28
+- **Decided by:** design-w02 (claude-opus); reviewed and accepted by orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0019-w02-design.md
+- **Decision:** The lexicon format is `docs/lexicon-format.md`; the API is the skeleton in
+  `Sources/GikhCore/`; the test plan is `docs/w02-test-plan.md`. The designer's report,
+  `evidence/W02/design-report.md`, lists all 27 choices with alternatives and reasons; they are
+  adopted as written. The ones that shape later waypoints:
+  1. **Three files, one per tier** (`lexicon/canonical.yaml`, `suggested.yaml`,
+     `candidates.yaml`). Canonical holds only what the design doc states: the 29 v4.1 keywords,
+     transcribed byte for byte and marked "pending the user's spelling review", plus ביבליאָטעק
+     and יסוד. Transcribing the user's document is not approving words.
+  2. **English casing is recorded by how the English word is spelled** in the entry: all lower
+     case is an ordinary word; two or more capitals is an acronym; lower-case acronyms (`url`)
+     are separate entries.
+  3. **A sense is the pair (English word, optional sense tag).** A word with several entries is
+     never guessed: it stays as written and is reported as ambiguous.
+  4. **Normalization touches Hebrew only** (presentation forms decomposed, marks in canonical
+     order); everything else stays byte-identical. **Ligature vs two letters is a spelling
+     variant recorded in the lexicon**, never derived automatically.
+  5. **Forbidden inside names:** the design's format-character ranges plus LRM and RLM
+     (U+200B–U+200F, U+202A–U+202E, U+2060–U+206F). Positions are 0-based Unicode-scalar offsets.
+  6. **Final forms apply mechanically to bare letters only**; a pointed last letter is left
+     alone (see the gap below).
+  7. **Word splitting** of English names is defined exactly (underscores, digit runs, acronym
+     runs, humps); a maqaf marks a case hump only.
+  8. **W02.6 is read as applying to the dictionary name maps** (namespace + declaration
+     signature), not to lexicon words, because the design explicitly lets several English words
+     share one Yiddish word.
+  9. **`לעקסיקאן.yaml` holds names only**; its words must be in the global canonical or
+     suggested tier.
+  10. **Tier conflicts:** canonical wins; every conflicting suggested entry is dropped and
+      reported, never silently.
+- **Gaps found in the design doc** (questions for the user, listed in `PROGRESS.md`):
+  final forms vs words ending in פּ; the library name spelled both ביבליאָטעק and ביבליאטעק;
+  W02.6's wording; how `init` declarations are written (a W03/W06 matter).
+- **Alternatives:** given per choice in the report.
+- **Why:** each choice is the simplest that satisfies W02.1–W02.8 and the design doc's rules.

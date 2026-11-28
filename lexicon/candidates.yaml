@@ -1,0 +1,12 @@
+# Gikh lexicon — CANDIDATES tier.
+#
+# Open options for words that are not settled yet, written by agents for the user to review at
+# their own pace. Nothing here is used for translation, and nothing here is approved.
+# Each entry is one option for one English sense and records its origin (germanic, hebrew,
+# aramaic, slavic, loanword), register, etymology, and the alternatives considered.
+#
+# Format: docs/lexicon-format.md, section 3 and the "Candidates" rules.
+
+format: 1
+tier: candidates
+entries: []
