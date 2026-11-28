@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T22:22Z.
+Last updated: 2026-11-28T22:24Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -16,7 +16,7 @@ Run every check: `scripts/check.sh`.
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | **done** — tag `w01-done` (`abd5e30`), pushed |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
-| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | design accepted (D-0030); tests and checks being written ◀ WE ARE HERE |
+| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | design accepted (D-0030); 37 tests locked; being implemented ◀ WE ARE HERE |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | not started |
@@ -166,7 +166,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| tests-w04 (opus) | 0045: W04 tests and fixtures from the test plan | `.worktrees/w04-tests` | job tmp `w04-tests-report.md` | 23:20Z |
+| impl-w04 (opus) | 0046: W04 implementation against 37 locked tests | `.worktrees/w04-impl` | `evidence/W04/implementation-report.md` (in the workspace) | 00:25Z |
 | spike-0018 (opus) | 0018: can the build system's "no rule to process file .gikh" warning be removed? (decides what the W04 checks assert) | job tmp, copies of the fixtures | `evidence/W04/0018-warning-investigation.md` | 23:10Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:40Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 23:05Z |
