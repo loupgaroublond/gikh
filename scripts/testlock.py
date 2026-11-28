@@ -72,10 +72,15 @@ def git(root: Path, *args: str) -> str:
 def verify_history(root: Path) -> list[str]:
     problems = []
     decisions = (root / "DECISIONS.md").read_text(encoding="utf-8") if (root / "DECISIONS.md").exists() else ""
-    try:
-        commits = git(root, "rev-list", "--no-merges", f"{BASE}..HEAD").split()
-    except subprocess.CalledProcessError:
-        return [f"cannot list commits since {BASE}"]
+    commits = None
+    for base in (BASE, f"origin/{BASE}"):  # a fresh clone has only origin/main
+        try:
+            commits = git(root, "rev-list", "--no-merges", f"{base}..HEAD").split()
+            break
+        except subprocess.CalledProcessError:
+            continue
+    if commits is None:
+        return [f"cannot list commits since {BASE}: neither {BASE} nor origin/{BASE} exists"]
     for commit in commits:
         short = commit[:9]
         files = [f for f in git(root, "show", "--name-only", "--format=", commit).splitlines() if f]
