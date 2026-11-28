@@ -1,16 +1,16 @@
 +++
 id = "0038"
 title = "Add `nonsending` to the keyword list (lock change)"
-status = "in_progress"
+status = "done"
 waypoint = "W04"
 kind = "bug"
 priority = 2
-owner = "prep-lockchg (opus) prepares; an independent reviewer signs off"
+owner = "prep-lockchg (opus) prepared; reviewer-lockchg (opus) signed off"
 depends_on = []
 created = 2026-11-28T06:18:54Z
-updated = 2026-11-28T20:48:18Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T21:10:25Z
+evidence = ["evidence/W00/review-7-d0028-d0029.md"]
+closed_reason = "nonsending is the 115th keyword spelling; reviewed lock change D-0029; 238 tests pass and W03.1, W03.7 pass on the merged tree at 0b1d36e (orchestrator ran them)"
 +++
 
 `nonsending` (in `nonisolated(nonsending)`, Swift 6.2) is a contextual keyword, but it is not in

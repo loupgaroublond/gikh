@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T21:06Z.
+Last updated: 2026-11-28T21:10Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -129,8 +129,8 @@ Design accepted (D-0021): `docs/mode-b-lexer.md`, `docs/w03-test-plan.md`, API s
 test functions and 66 fixtures were locked first (`evidence/W03/tests-report.md`); the
 implementation then passed all of them without any lock change. `scripts/check.sh` passes in
 full on the committed tree: 37 lines, 0 failures, GUI checks included
-(`evidence/W03/check.log`). The compiled keyword table now has all 114 keywords (32 canonical,
-82 suggested); the last 14 were drafted on 2026-11-28 (task 0039, `QUESTIONS.md` C3).
+(`evidence/W03/check.log`). The compiled keyword table now has all 115 keywords (32 canonical,
+83 suggested; `nonsending` joined the list by D-0029); the last 14 were drafted on 2026-11-28 (task 0039, `QUESTIONS.md` C3).
 
 An independent reviewer agreed on W03.1–W03.6 after about 80 probes of its own
 (`evidence/W03/review.md`). It found one real defect by probing, a `$` inside an identifier
@@ -152,7 +152,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
-| reviewer-lockchg (opus) | 0008, 0032, 0038: independent review of the prepared lock changes (to become D-0028, D-0029) | scratch copy; reads `.worktrees/lockchg` | `evidence/W00/review-7-d0028-d0029.md` | 22:01Z |
+| prep-lockchg (opus) | 0008, 0032: rework of the verifier change after review 7 refused it (a hole in the build-output exclusion) | `.worktrees/lockchg` | job tmp `lockchg-report-2.md` | 21:57Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 22:31Z |
 | app-e-viewer (opus) | 0055: English original of the code viewer (built, not launched) | `.mode-a/viewer/` | `evidence/W09/mode-a-viewer-report.md` | 22:28Z |
 | translator-apps (opus) | 0057: words the example apps and their framework symbols need | `.worktrees/translate2` | `evidence/translations/example-app-words-report.md` (in the workspace) | 22:36Z |
@@ -207,6 +207,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0029](DECISIONS.md) lock change: `nonsending` is the 115th keyword spelling (reviewed)
 - [D-0027](DECISIONS.md) W01, W02, W03 tagged; where `w03-done` points; tag checks
 - [D-0026](DECISIONS.md) **tentative** answers to four W02 review findings; real-lexicon check
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
