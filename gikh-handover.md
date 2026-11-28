@@ -417,6 +417,7 @@ Some checks take window screenshots and need an unlocked screen. The user leaves
 - Build everything that does not need the screen first, and queue the GUI checks.
 - Test whether the screen is locked before running them, and run the queue whenever it is found unlocked.
 - Never work around a lock, and do not run `caffeinate`.
+- The user also uses this machine. When they say to hold GUI testing, launch nothing and take no screenshots until they say otherwise, and tell every running agent. The current state of that hold is in `PROGRESS.md`.
 - A waypoint whose only missing evidence is a queued GUI check is not tagged yet, but work on later waypoints continues.
 
 ## When to stop
