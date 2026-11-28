@@ -10,7 +10,8 @@ verify fails when:
    2. a file under Tests/ or scripts/ is not in the manifest
    3. a symlink exists under Tests/ or scripts/
   and, unless --tree-only (used by the self-test on a plain directory):
-   4. locked files or the manifest have uncommitted changes
+   4. locked files or the manifest differ from what HEAD holds (compared by
+      blob hash), or refs/replace/ is not empty
    5. a commit since the pinned base changes the manifest together with other files
    6. a commit since the base changes or removes a manifest entry without a
       "Lock-Change: D-NNNN" trailer; the cited DECISIONS.md entry must name every
@@ -19,8 +20,9 @@ verify fails when:
       outside Tests/ (tests are committed on their own)
    8. a merge commit holds a locked file or manifest entry that matches none of
       its parents, or drops a parent's manifest entry
-   9. a .swift file under Tests/ (outside a Fixtures directory) is not compiled
-      by a test target, per `swift package describe`
+   9. a .swift file inside a test target's directory is not compiled by that
+      target (per `swift package describe`), or a .swift file under Tests/ is
+      outside every test target and not under Tests/Fixtures/
 
 In a jj colocated checkout git's HEAD is the parent of the working-copy change,
 so "committed" means made with `jj commit` (or described and followed by `jj new`).
@@ -95,8 +97,35 @@ def scan(root: Path) -> tuple[list[str], list[str]]:
 
 def git(root: Path, *args: str) -> str:
     return subprocess.run(
-        ["git", "-C", str(root), *args], check=True, capture_output=True, text=True
+        ["git", "--no-replace-objects", "-C", str(root), *args],
+        check=True, capture_output=True, text=True,
     ).stdout
+
+
+def verify_committed(root: Path, files: list[str]) -> list[str]:
+    """The locked files and the manifest on disk are exactly what HEAD holds.
+
+    Compares blob hashes, so index flags such as assume-unchanged hide nothing.
+    """
+    problems = []
+    if git(root, "for-each-ref", "refs/replace").strip():
+        problems.append("refs/replace/ is not empty: replaced objects can hide history")
+    head = locked_blobs(root, "HEAD")
+    try:
+        head[MANIFEST] = git(root, "rev-parse", f"HEAD:{MANIFEST}").strip()
+    except subprocess.CalledProcessError:
+        pass
+    on_disk = list(files) + ([MANIFEST] if (root / MANIFEST).is_file() else [])
+    hashes = git(root, "hash-object", "--no-filters", "--", *on_disk).split() if on_disk else []
+    working = dict(zip(on_disk, hashes))
+    for name in sorted(set(head) | set(working)):
+        if name not in working:
+            problems.append(f"uncommitted deletion of a locked path: {name}")
+        elif name not in head:
+            problems.append(f"uncommitted new file under a locked directory: {name}")
+        elif head[name] != working[name]:
+            problems.append(f"uncommitted change to a locked path: {name}")
+    return problems
 
 
 def manifest_at(root: Path, commit: str) -> dict[str, str]:
@@ -173,7 +202,7 @@ def verify_history(root: Path) -> list[str]:
         if section is None:
             problems.append(f"commit {short} cites {decision}, which is not in DECISIONS.md")
             continue
-        if not re.search(r"\*\*Reviewed by:\*\* *\S", section):
+        if not re.search(r"\*\*Reviewed by:\*\* *(?!pending)\S", section):
             problems.append(f"commit {short} cites {decision}, which has no 'Reviewed by:' sign-off")
         for name in changed:
             if name not in section:
@@ -182,7 +211,7 @@ def verify_history(root: Path) -> list[str]:
 
 
 def verify_targets(root: Path) -> list[str]:
-    """Every .swift file under Tests/ outside a Fixtures directory is compiled by a test target."""
+    """Rule 9: no .swift file in a test target can be switched off by Package.swift."""
     if not (root / "Package.swift").exists():
         return []
     try:
@@ -193,18 +222,24 @@ def verify_targets(root: Path) -> list[str]:
     except (subprocess.CalledProcessError, ValueError, KeyError) as error:
         return [f"cannot describe the package: {error}"]
     compiled = set()
+    target_dirs = []
     for target in targets:
         if target["type"] == "test":
-            if not target["path"].startswith("Tests/"):
-                return [f"test target {target['name']} lives outside Tests/ ({target['path']})"]
+            if not target["path"].startswith("Tests/") or target["path"].startswith("Tests/Fixtures"):
+                return [f"test target {target['name']} must live under Tests/, outside Tests/Fixtures ({target['path']})"]
+            target_dirs.append(target["path"] + "/")
             compiled.update(f"{target['path']}/{source}" for source in target["sources"])
     files, _ = scan(root)
-    return [
-        f"test source is not compiled by any test target: {name}"
-        for name in files
-        if name.startswith("Tests/") and name.endswith(".swift")
-        and "Fixtures" not in name.split("/") and name not in compiled
-    ]
+    problems = []
+    for name in files:
+        if not (name.startswith("Tests/") and name.endswith(".swift")):
+            continue
+        if any(name.startswith(directory) for directory in target_dirs):
+            if name not in compiled:
+                problems.append(f"test source is not compiled by its test target: {name}")
+        elif not name.startswith("Tests/Fixtures/"):
+            problems.append(f".swift file under Tests/ is neither in a test target nor under Tests/Fixtures/: {name}")
+    return problems
 
 
 def verify(root: Path, tree_only: bool) -> int:
@@ -223,8 +258,7 @@ def verify(root: Path, tree_only: bool) -> int:
         if name not in entries:
             problems.append(f"file is not locked: {name}")
     if not tree_only:
-        for line in git(root, "status", "--porcelain", "--", *ROOTS).splitlines():
-            problems.append(f"uncommitted change to a locked path: {line[3:]}")
+        problems += verify_committed(root, files)
         problems += verify_history(root)
         problems += verify_targets(root)
     for problem in problems:

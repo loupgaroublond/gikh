@@ -180,3 +180,44 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** The handover requires the lock to be airtight, and rewritten tests sank the earlier
   attempts. Not fixed: file-mode changes on locked files are not detected (a mode change cannot
   alter what a test asserts), and the progress marker is not cross-checked against tags.
+
+## D-0011 — Lock change: checks become standalone scripts; second-review fixes
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00b (claude-sonnet) findings
+- **Tasks:** tasks/0007-harden-lock-after-review.md
+- **Reviewed by:** pending
+- **Locked paths changed:** `scripts/check.sh`, `scripts/testlock.py`,
+  `scripts/validate_tasks.py`; removed: `scripts/checks/W00.sh`, `scripts/checks/W00.ids`,
+  `scripts/checks/expected-test-count`. No file under `Tests/` changes.
+- **Decision:** The second W00 review confirmed the D-0010 fixes but showed the lock on
+  `scripts/` could be switched off from inside `scripts/`, because check files were sourced into
+  the runner (a new file could redefine a check) and Python put `scripts/` on its module path
+  (a new `subprocess.py` could fake git). Changes:
+  1. **A check is one standalone file**, `scripts/checks/<ID>.sh`, with `# name:` on line 2, run
+     by the runner as its own `bash` process. A new file can add a check; it cannot alter the
+     runner or another check. `W00.sh` is split into `W00.1.sh` … `W00.7.sh`.
+  2. **The runner runs the lock verifier itself**, first, as the `LOCK` line, not through a
+     check that could be edited away.
+  3. **Python runs in isolated mode** (`python3 -I`), so nothing in `scripts/` shadows the
+     standard library.
+  4. **Required-ID lists (`*.ids`) are dropped**: with each check a locked file, deleting one is
+     already a lock failure.
+  5. **The test count is exact** and is the sum of the files in `scripts/test-counts/` (one new
+     file per batch of locked tests; existing files never change).
+  6. **Compile rule tightened:** a `.swift` file inside a test target's directory must be
+     compiled by it; any other `.swift` under `Tests/` must be under `Tests/Fixtures/`. This
+     replaces D-0010 point 7's "directories named `Fixtures`".
+  7. **Uncommitted changes are detected by comparing blob hashes with `HEAD`** (git index flags
+     hide nothing); git runs with `--no-replace-objects` and a non-empty `refs/replace/` fails.
+  8. **`check.sh --log` refuses a partial run (`--only`) or a substitute checks directory.**
+  9. **Evidence paths must resolve inside `evidence/`** (no symlinked directories).
+- **Alternatives:** Keep sourced check files and add an allow-list of file names in `scripts/`
+  (every new waypoint would then need a lock change).
+- **Why:** The handover requires an airtight lock. **Residual risks, accepted and visible:**
+  (a) nothing can prove a `Reviewed by:` line is true — it is in history for the user to audit;
+  (b) rewriting history before a waypoint tag is pushed is not detectable from inside the
+  repository — after the push, the remote tag and the saved `git ls-remote` output are the
+  anchor, and nothing is ever force-pushed; (c) an agent that rewrites `check.sh` itself is
+  caught by the lock only if the lock is run from a trusted copy, so **at every waypoint the
+  reviewer runs the previous waypoint tag's copy of `testlock.py verify`** against the tree.

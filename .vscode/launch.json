@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:gikh}",
+            "name": "Debug gikh",
+            "target": "gikh",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug gikh"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:gikh}",
+            "name": "Release gikh",
+            "target": "gikh",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release gikh"
+        }
+    ]
+}

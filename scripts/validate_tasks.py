@@ -79,6 +79,8 @@ def check_file(path: Path, root: Path, is_template: bool) -> tuple[dict | None, 
         target = root / evidence
         if not evidence.startswith("evidence/") or ".." in evidence.split("/"):
             errors.append(f"evidence must be a path under evidence/: '{evidence}'")
+        elif not target.resolve().is_relative_to((root / "evidence").resolve()):
+            errors.append(f"evidence resolves outside evidence/: {evidence}")
         elif not target.is_file() or target.is_symlink():
             errors.append(f"evidence path is not an existing file: {evidence}")
         elif target.stat().st_size == 0:
