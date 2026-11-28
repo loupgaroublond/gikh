@@ -20,3 +20,396 @@ entries:
   - yiddish: ורל
     english: url
     note: url in lower case, an ordinary word (the design doc's pattern drops the gershayim).
+
+  # ---- Swift keywords (drafted 2026-11-27; suggestions for the user's review) ----
+  # Every Swift 6.x keyword that the user's design list (canonical.yaml) does not cover and that
+  # fits one lower-case English word. Keywords made of several words or capitalized (willSet,
+  # didSet, Self, Any, Type, Protocol, #if, …) are left to W03; Self, Any, Type and Protocol are
+  # ״ + the entries for self, any, type and protocol. Alternatives with origin, register and
+  # etymology are in candidates.yaml. Variants are the unpointed spelling and the other
+  # ligature/two-letter spelling, mechanically derived.
+
+  - yiddish: מיטטיפּ
+    english: associatedtype
+    note: "Swift keyword `associatedtype`: a placeholder type that a protocol declares. Suggested, for the user to review."
+    keyword: true
+    variants: [מיטטיפ]
+
+  - yiddish: באָרגנדיק
+    english: borrowing
+    note: "Swift keyword `borrowing`: a parameter passed without transferring ownership. Suggested, for the user to review."
+    keyword: true
+    variants: [בארגנדיק]
+
+  - yiddish: פֿאַרצערנדיק
+    english: consuming
+    note: "Swift keyword `consuming`: a parameter or method that takes ownership and ends the value's lifetime. Suggested, for the user to review."
+    keyword: true
+    variants: [פארצערנדיק]
+
+  - yiddish: אָפּשאַפֿן
+    english: deinit
+    note: "Swift keyword `deinit`: the deinitializer of a class or noncopyable type. Suggested, for the user to review."
+    keyword: true
+    variants: [אפשאפן]
+
+  - yiddish: ענומעראַציע
+    english: enum
+    note: "Swift keyword `enum`: an enumeration type. Suggested, for the user to review."
+    keyword: true
+    variants: [ענומעראציע]
+
+  - yiddish: טעקעפּריוואַט
+    english: fileprivate
+    note: "Swift keyword `fileprivate`: visible only inside the source file. Suggested, for the user to review."
+    keyword: true
+    variants: [טעקעפריוואט, טעקעפּריװאַט, טעקעפריװאט]
+
+  - yiddish: שאַפֿן
+    english: init
+    note: "Swift keyword `init`: an initializer declaration (and the member `.init`). Suggested, for the user to review."
+    keyword: true
+    variants: [שאפן]
+
+  - yiddish: אַרײַנאַרויס
+    english: inout
+    note: "Swift keyword `inout`: a parameter passed in and written back out. Suggested, for the user to review."
+    keyword: true
+    variants: [ארײנארויס, אַרייַנאַרויס, אריינארויס]
+
+  - yiddish: אומאיזאָלירט
+    english: nonisolated
+    note: "Swift keyword `nonisolated`: a declaration not isolated to an actor. Suggested, for the user to review."
+    keyword: true
+    variants: [אומאיזאלירט]
+
+  - yiddish: אָפֿן
+    english: open
+    sense: access
+    note: "Swift keyword `open`: the access level that allows subclassing and overriding outside the module. Suggested, for the user to review."
+    keyword: true
+    variants: [אפן]
+
+  - yiddish: אָפּעראַטאָר
+    english: operator
+    note: "Swift keyword `operator`: an operator declaration. Suggested, for the user to review."
+    keyword: true
+    variants: [אפעראטאר]
+
+  - yiddish: פּריאָריטעטגרופּע
+    english: precedencegroup
+    note: "Swift keyword `precedencegroup`: declares an operator precedence group. Suggested, for the user to review."
+    keyword: true
+    variants: [פריאריטעטגרופע]
+
+  - yiddish: ווײַטערוואַרפֿט
+    english: rethrows
+    note: "Swift keyword `rethrows`: a function that throws only if its closure argument throws. Suggested, for the user to review."
+    keyword: true
+    variants: [ווײטערווארפט, װייַטערװאַרפֿט, װייטערװארפט]
+
+  - yiddish: אינדעקסירונג
+    english: subscript
+    note: "Swift keyword `subscript`: a subscript declaration (indexed access). Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: טיפּנאָמען
+    english: typealias
+    note: "Swift keyword `typealias`: a type alias declaration. Suggested, for the user to review."
+    keyword: true
+    variants: [טיפנאמען]
+
+  - yiddish: געוויינטלעך
+    english: default
+    note: "Swift keyword `default` (switch default case) and the member name `default`. Suggested, for the user to review."
+    keyword: true
+    variants: [געװיינטלעך]
+
+  - yiddish: אָפּלײגן
+    english: defer
+    note: "Swift keyword `defer`: run a block when the scope exits. Suggested, for the user to review."
+    keyword: true
+    variants: [אפלײגן, אָפּלייגן, אפלייגן]
+
+  - yiddish: דורכפֿאַלן
+    english: fallthrough
+    note: "Swift keyword `fallthrough`: continue into the next switch case. Suggested, for the user to review."
+    keyword: true
+    variants: [דורכפאלן]
+
+  - yiddish: איבערחזרן
+    english: repeat
+    note: "Swift keyword `repeat`: repeat-while loops and parameter-pack expansion. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: וווּ
+    english: where
+    note: "Swift keyword `where`: a condition clause on generics, patterns and loops. Suggested, for the user to review."
+    keyword: true
+    variants: [ווו, װוּ, װו]
+
+  - yiddish: אַלס
+    english: as
+    note: "Swift keyword `as`: type cast and coercion. Suggested, for the user to review."
+    keyword: true
+    variants: [אלס]
+
+  - yiddish: פֿאַלש
+    english: false
+    note: "Swift literal `false`. Suggested, for the user to review."
+    keyword: true
+    variants: [פאלש]
+
+  - yiddish: איז
+    english: is
+    note: "Swift keyword `is`: type check. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: גאָרנישט
+    english: nil
+    note: "Swift literal `nil`: the absence of a value. Suggested, for the user to review."
+    keyword: true
+    variants: [גארנישט]
+
+  - yiddish: זיך
+    english: self
+    note: "Swift keyword `self` (the current instance); `Self` is ״ + this word. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: סופּער
+    english: super
+    note: "Swift keyword `super`: the superclass. Suggested, for the user to review."
+    keyword: true
+    variants: [סופער]
+
+  - yiddish: אמת
+    english: true
+    note: "Swift literal `true`. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: פּרובירן
+    english: try
+    note: "Swift keyword `try`: call something that can throw. Suggested, for the user to review."
+    keyword: true
+    variants: [פרובירן]
+
+  - yiddish: אַסאָציִאַטיוויטעט
+    english: associativity
+    note: "Swift contextual keyword `associativity` in a precedence group. Suggested, for the user to review."
+    keyword: true
+    variants: [אסאציאטיוויטעט, אַסאָציִאַטיװיטעט, אסאציאטיװיטעט]
+
+  - yiddish: באַקוועם
+    english: convenience
+    note: "Swift contextual keyword `convenience` (convenience initializer). Suggested, for the user to review."
+    keyword: true
+    variants: [באקוועם, באַקװעם, באקװעם]
+
+  - yiddish: דינאַמיש
+    english: dynamic
+    note: "Swift contextual keyword `dynamic`: dynamically dispatched. Suggested, for the user to review."
+    keyword: true
+    variants: [דינאמיש]
+
+  - yiddish: ענדגילטיק
+    english: final
+    note: "Swift contextual keyword `final`: cannot be subclassed or overridden. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: קריגן
+    english: get
+    note: "Swift contextual keyword `get` (getter) and the word get. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: אומדירעקט
+    english: indirect
+    note: "Swift contextual keyword `indirect` (indirect enum case). Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: אינפֿיקס
+    english: infix
+    note: "Swift contextual keyword `infix` (operator position). Suggested, for the user to review."
+    keyword: true
+    variants: [אינפיקס]
+
+  - yiddish: פֿויל
+    english: lazy
+    note: "Swift contextual keyword `lazy`: computed on first use. Suggested, for the user to review."
+    keyword: true
+    variants: [פויל]
+
+  - yiddish: לינקס
+    english: left
+    note: "Swift contextual keyword `left` (associativity) and the word left. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: ענדערנדיק
+    english: mutating
+    note: "Swift contextual keyword `mutating`: a method that changes `self`. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: קײנס
+    english: none
+    note: "Swift contextual keyword `none` (associativity) and `Optional.none`. Suggested, for the user to review."
+    keyword: true
+    variants: [קיינס]
+
+  - yiddish: אומענדערנדיק
+    english: nonmutating
+    note: "Swift contextual keyword `nonmutating`. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: אָפּציאָנעל
+    english: optional
+    note: "Swift contextual keyword `optional` (protocol requirement) and the word optional (as in `Optional`). Suggested, for the user to review."
+    keyword: true
+    variants: [אפציאנעל]
+
+  - yiddish: איבערשרײַבן
+    english: override
+    note: "Swift contextual keyword `override`. Suggested, for the user to review."
+    keyword: true
+    variants: [איבערשרײבן, איבערשרייַבן, איבערשרייבן]
+
+  - yiddish: פּעקל
+    english: package
+    note: "Swift contextual keyword `package` (access level) and the word package. Suggested, for the user to review."
+    keyword: true
+    variants: [פעקל]
+
+  - yiddish: פּאָסטפֿיקס
+    english: postfix
+    note: "Swift contextual keyword `postfix` (operator position). Suggested, for the user to review."
+    keyword: true
+    variants: [פאסטפיקס]
+
+  - yiddish: פּריאָריטעט
+    english: precedence
+    note: "Swift contextual keyword `precedence` and the word precedence. Suggested, for the user to review."
+    keyword: true
+    variants: [פריאריטעט]
+
+  - yiddish: פּרעפֿיקס
+    english: prefix
+    note: "Swift contextual keyword `prefix` (operator position) and the word prefix. Suggested, for the user to review."
+    keyword: true
+    variants: [פרעפיקס]
+
+  - yiddish: פֿאַרלאַנגט
+    english: required
+    note: "Swift contextual keyword `required` (required initializer). Suggested, for the user to review."
+    keyword: true
+    variants: [פארלאנגט]
+
+  - yiddish: רעכטס
+    english: right
+    note: "Swift contextual keyword `right` (associativity) and the word right (direction). Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: שטעלן
+    english: set
+    sense: assign
+    note: "Swift contextual keyword `set` (setter) and the verb set. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: עפּעס
+    english: some
+    note: "Swift contextual keyword `some` (opaque type). Suggested, for the user to review."
+    keyword: true
+    variants: [עפעס]
+
+  - yiddish: הפֿקר
+    english: unowned
+    note: "Swift contextual keyword `unowned` (non-owning reference). Suggested, for the user to review."
+    keyword: true
+    variants: [הפקר]
+
+  - yiddish: שוואַך
+    english: weak
+    note: "Swift contextual keyword `weak` (weak reference). Suggested, for the user to review."
+    keyword: true
+    variants: [שוואך, שװאַך, שװאך]
+
+  - yiddish: אַקטיאָר
+    english: actor
+    note: "Swift contextual keyword `actor`. Suggested, for the user to review."
+    keyword: true
+    variants: [אקטיאר]
+
+  - yiddish: אַבי
+    english: any
+    note: "Swift contextual keyword `any` (existential type); `Any` is ״ + this word. Suggested, for the user to review."
+    keyword: true
+    variants: [אבי]
+
+  - yiddish: באַשטימונג
+    english: assignment
+    note: "Swift contextual keyword `assignment` in a precedence group. Suggested, for the user to review."
+    keyword: true
+    variants: [באשטימונג]
+
+  - yiddish: פֿאַרצערן
+    english: consume
+    note: "Swift contextual keyword `consume` (ends a binding's lifetime). Suggested, for the user to review."
+    keyword: true
+    variants: [פארצערן]
+
+  - yiddish: קאָפּירן
+    english: copy
+    note: "Swift contextual keyword `copy` and the verb copy. Suggested, for the user to review."
+    keyword: true
+    variants: [קאפירן]
+
+  - yiddish: אַוועקוואַרפֿן
+    english: discard
+    note: "Swift contextual keyword `discard` (discard self). Suggested, for the user to review."
+    keyword: true
+    variants: [אוועקווארפן, אַװעקװאַרפֿן, אװעקװארפן]
+
+  - yiddish: פֿאַרשפּרײט
+    english: distributed
+    note: "Swift contextual keyword `distributed` (distributed actors). Suggested, for the user to review."
+    keyword: true
+    variants: [פארשפרײט, פֿאַרשפּרייט, פארשפרייט]
+
+  - yiddish: יעדער
+    english: each
+    note: "Swift contextual keyword `each` (parameter packs). Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: איזאָלירט
+    english: isolated
+    note: "Swift contextual keyword `isolated` (isolated parameter). Suggested, for the user to review."
+    keyword: true
+    variants: [איזאלירט]
+
+  - yiddish: מאַקראָ
+    english: macro
+    note: "Swift contextual keyword `macro`. Suggested, for the user to review."
+    keyword: true
+    variants: [מאקרא]
+
+  - yiddish: אומשיקנדיק
+    english: nonsending
+    note: "Swift 6.2 contextual keyword `nonsending` (in `nonisolated(nonsending)`). Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: זיכער
+    english: safe
+    note: "Swift contextual keyword `safe` (in `unowned(safe)`) and the word safe. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: שיקנדיק
+    english: sending
+    note: "Swift contextual keyword `sending` (value sent across isolation). Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: אומזיכער
+    english: unsafe
+    note: "Swift contextual keyword `unsafe` (unsafe expressions, `nonisolated(unsafe)`) and the word unsafe. Suggested, for the user to review."
+    keyword: true
+
+  - yiddish: טיפּ
+    english: type
+    note: "The word type; the metatype keyword `Type` is ״ + this word (״טיפּ). Suggested, for the user to review."
+    variants: [טיפ]

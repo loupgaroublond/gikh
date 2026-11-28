@@ -125,8 +125,6 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- translator (opus): drafting suggestions and candidates for Swift's remaining keywords (task
-  0024). Writes only `lexicon/suggested.yaml` and `lexicon/candidates.yaml`.
 - design-w03 (opus): designing the Mode B lexer, keyword table, parsing roles and W03 test plan
   (task 0033). No tests, no implementation.
 
@@ -177,6 +175,13 @@ has a working default, shown in brackets; details in `evidence/W02/design-report
    canonical file says `english: foundation`, which an agent inferred: task 0031]
 8. **Other invisible characters in names** (U+061C, U+00AD, U+FEFF): forbid them too?
    [yes, planned as task 0026]
+
+**4. Keyword suggestions are ready for your review** (no action needed for the build): 66 Swift
+keywords drafted in `lexicon/suggested.yaml`, with alternatives, origin and reasoning for each in
+`lexicon/candidates.yaml`; a table to skim is in `evidence/translations/keywords-report.md`. The
+translator is least sure of any→אַבי, super→סופּער, unowned→הפֿקר, default→געוויינטלעך,
+init→שאַפֿן, and notes that canonical guard→היטער is a noun where the other statement keywords
+are infinitives. Nothing is approved until you move it to canonical.
 
 For information:
 

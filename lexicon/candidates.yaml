@@ -6,7 +6,1029 @@
 # aramaic, slavic, loanword), register, etymology, and the alternatives considered.
 #
 # Format: docs/lexicon-format.md, section 3 and the "Candidates" rules.
+#
+# Swift keywords (drafted 2026-11-27): for each keyword, the first entry is the option placed in
+# suggested.yaml; the entries after it are the other options considered, each with the reason it
+# was not placed there.
 
 format: 1
 tier: candidates
-entries: []
+entries:
+  - yiddish: מיטטיפּ
+    english: associatedtype
+    note: "Candidate placed in suggested.yaml. Short, built like מיטגליד, reads as 'the type that comes along with the protocol'."
+    origin: loanword
+    register: "technical, common morphology"
+    etymology: "מיט- (co-, as in מיטגליד, מיטאַרבעטער) + טיפּ (type, loanword from German Typ)."
+    alternatives: [אַסאָציִירטטיפּ, פֿאַרבונדנטיפּ]
+
+  - yiddish: אַסאָציִירטטיפּ
+    english: associatedtype
+    note: Candidate not placed in suggested.yaml. Transparent to programmers but long and un-Yiddish in shape.
+    origin: loanword
+    register: technical
+    etymology: Calque of English associated + טיפּ; אַסאָציִירן is an international loan verb.
+    alternatives: [מיטטיפּ, פֿאַרבונדנטיפּ]
+
+  - yiddish: פֿאַרבונדנטיפּ
+    english: associatedtype
+    note: "Candidate not placed in suggested.yaml. Native participle, but participle-noun compounds are unusual in Yiddish."
+    origin: germanic
+    register: neutral
+    etymology: "פֿאַרבונדן (bound up, connected) + טיפּ."
+    alternatives: [מיטטיפּ, אַסאָציִירטטיפּ]
+
+  - yiddish: באָרגנדיק
+    english: borrowing
+    note: "Candidate placed in suggested.yaml. Everyday verb; -נדיק matches the other ownership modifiers (consuming, sending, mutating)."
+    origin: germanic
+    register: common
+    etymology: Present participle of באָרגן (to borrow/lend; MHG borgen) + -דיק.
+    alternatives: [לײַענדיק]
+
+  - yiddish: לײַענדיק
+    english: borrowing
+    note: "Candidate not placed in suggested.yaml. Equally common, but לײַען leans toward 'lend'."
+    origin: germanic
+    register: common
+    etymology: Present participle of לײַען (to lend/borrow; MHG lîhen).
+    alternatives: [באָרגנדיק]
+
+  - yiddish: פֿאַרצערנדיק
+    english: consuming
+    note: "Candidate placed in suggested.yaml. Pairs with פֿאַרצערן for `consume`; -נדיק like the other ownership modifiers."
+    origin: germanic
+    register: common
+    etymology: "Present participle of פֿאַרצערן (to consume, use up; German verzehren)."
+    alternatives: [פֿאַרברויכנדיק]
+
+  - yiddish: פֿאַרברויכנדיק
+    english: consuming
+    note: "Candidate not placed in suggested.yaml. 'consume' in the economic sense; slightly longer."
+    origin: germanic
+    register: common
+    etymology: "Present participle of פֿאַרברויכן (to use up, consume; German verbrauchen)."
+    alternatives: [פֿאַרצערנדיק]
+
+  - yiddish: אָפּשאַפֿן
+    english: deinit
+    note: "Candidate placed in suggested.yaml. Mirrors the suggestion for `init` (שאַפֿן) the way deinit mirrors init."
+    origin: germanic
+    register: common
+    etymology: "אָפּשאַפֿן (to abolish, do away with), the prefixed counterpart of שאַפֿן (to create)."
+    alternatives: [צעשטערן]
+
+  - yiddish: צעשטערן
+    english: deinit
+    note: "Candidate not placed in suggested.yaml. Clear, but loses the visible pairing with `init`."
+    origin: germanic
+    register: common
+    etymology: צעשטערן (to destroy; German zerstören).
+    alternatives: [אָפּשאַפֿן]
+
+  - yiddish: ענומעראַציע
+    english: enum
+    note: "Candidate placed in suggested.yaml. Same loanword style as סטרוקטור, קלאַס, פּראָטאָקאָל in the user's keyword list."
+    origin: loanword
+    register: technical
+    etymology: "International loan (Latin enumeratio), formed like פֿונקציע."
+    alternatives: [אויסרעכענונג, רשימה]
+
+  - yiddish: אויסרעכענונג
+    english: enum
+    note: "Candidate not placed in suggested.yaml. Native and clear, but also reads as 'calculation'."
+    origin: germanic
+    register: neutral
+    etymology: "Noun from אויסרעכענען (to enumerate, list out)."
+    alternatives: [ענומעראַציע, רשימה]
+
+  - yiddish: רשימה
+    english: enum
+    note: "Candidate not placed in suggested.yaml. Very common, but `list`-like API names will likely need this word."
+    origin: hebrew
+    register: common
+    etymology: "רשימה (list), from Hebrew."
+    alternatives: [ענומעראַציע, אויסרעכענונג]
+
+  - yiddish: טעקעפּריוואַט
+    english: fileprivate
+    note: "Candidate placed in suggested.yaml. One solid compound built on the `private` word, as fileprivate is built on private."
+    origin: slavic
+    register: technical
+    etymology: "טעקע (file, folder; from Polish teka) + פּריוואַט (the word the user's list uses for `private`)."
+    alternatives: [פֿײַלפּריוואַט]
+
+  - yiddish: פֿײַלפּריוואַט
+    english: fileprivate
+    note: "Candidate not placed in suggested.yaml. Closer to English, but טעקע is the common Yiddish word for a file."
+    origin: loanword
+    register: technical
+    etymology: English file + פּריוואַט.
+    alternatives: [טעקעפּריוואַט]
+
+  - yiddish: שאַפֿן
+    english: init
+    note: Candidate placed in suggested.yaml. Short verb in the infinitive like the other verb keywords; an initializer creates a value.
+    origin: germanic
+    register: common
+    etymology: שאַפֿן (to create; German schaffen).
+    alternatives: [איניציִאַליזירן, אײַנשטעלן]
+
+  - yiddish: איניציִאַליזירן
+    english: init
+    note: "Candidate not placed in suggested.yaml. Exact meaning, but very long for a frequent keyword."
+    origin: loanword
+    register: technical
+    etymology: International loan verb (initialize).
+    alternatives: [שאַפֿן, אײַנשטעלן]
+
+  - yiddish: אײַנשטעלן
+    english: init
+    note: "Candidate not placed in suggested.yaml. 'set up' is close, but the word is common in other senses."
+    origin: germanic
+    register: common
+    etymology: "אײַנשטעלן (to set up, install)."
+    alternatives: [שאַפֿן, איניציִאַליזירן]
+
+  - yiddish: אַרײַנאַרויס
+    english: inout
+    note: "Candidate placed in suggested.yaml. Literal 'in-out', immediately recognisable."
+    origin: germanic
+    register: common
+    etymology: "אַרײַן (in, inward) + אַרויס (out, outward), the directional adverbs."
+    alternatives: [אַהינצוריק]
+
+  - yiddish: אַהינצוריק
+    english: inout
+    note: "Candidate not placed in suggested.yaml. Idiomatic, but contains צוריק (the user's word for `return`)."
+    origin: germanic
+    register: common
+    etymology: From the idiom אַהין און צוריק (there and back).
+    alternatives: [אַרײַנאַרויס]
+
+  - yiddish: אומאיזאָלירט
+    english: nonisolated
+    note: "Candidate placed in suggested.yaml. Same `non-` → אומ- pattern as nonmutating and nonsending."
+    origin: loanword
+    register: technical
+    etymology: "Negative prefix אומ- + איזאָלירט (isolated, from the loan verb איזאָלירן)."
+    alternatives: [נישטאיזאָלירט]
+
+  - yiddish: נישטאיזאָלירט
+    english: nonisolated
+    note: "Candidate not placed in suggested.yaml. Colloquial; Yiddish normally writes נישט apart, which a name cannot."
+    origin: loanword
+    register: colloquial
+    etymology: "נישט (not) + איזאָלירט, written solid."
+    alternatives: [אומאיזאָלירט]
+
+  - yiddish: אָפֿן
+    english: open
+    sense: access
+    note: "Candidate placed in suggested.yaml. The plain adjective; distinct from עפֿנטלעך (`public`)."
+    origin: germanic
+    register: common
+    etymology: אָפֿן (open; adjective).
+    alternatives: [פֿרײַ]
+
+  - yiddish: פֿרײַ
+    english: open
+    sense: access
+    note: "Candidate not placed in suggested.yaml. Conveys 'unrestricted', but `free` will want this word."
+    origin: germanic
+    register: common
+    etymology: פֿרײַ (free).
+    alternatives: [אָפֿן]
+
+  - yiddish: אָפּעראַטאָר
+    english: operator
+    note: Candidate placed in suggested.yaml. The standard term.
+    origin: loanword
+    register: technical
+    etymology: International loan (operator).
+    alternatives: [צייכן]
+
+  - yiddish: צייכן
+    english: operator
+    note: "Candidate not placed in suggested.yaml. Native, but too general."
+    origin: germanic
+    register: common
+    etymology: "צייכן (sign, symbol)."
+    alternatives: [אָפּעראַטאָר]
+
+  - yiddish: פּריאָריטעטגרופּע
+    english: precedencegroup
+    note: "Candidate placed in suggested.yaml. Built on the suggestion for `precedence`, as in English."
+    origin: loanword
+    register: technical
+    etymology: "פּריאָריטעט (priority, precedence) + גרופּע (group), both common loans, written solid."
+    alternatives: [פֿאָררעכטגרופּע]
+
+  - yiddish: פֿאָררעכטגרופּע
+    english: precedencegroup
+    note: "Candidate not placed in suggested.yaml. Native first part, but פֿאָררעכט suggests a privilege rather than an order."
+    origin: germanic
+    register: neutral
+    etymology: "פֿאָררעכט (privilege, priority) + גרופּע."
+    alternatives: [פּריאָריטעטגרופּע]
+
+  - yiddish: ווײַטערוואַרפֿט
+    english: rethrows
+    note: "Candidate placed in suggested.yaml. 'throws onward' describes passing the closure's error on; same verb form as וואַרפֿט."
+    origin: germanic
+    register: common
+    etymology: "ווײַטער (further, onward) + וואַרפֿט (the user's word for `throws`)."
+    alternatives: [איבערוואַרפֿט]
+
+  - yiddish: איבערוואַרפֿט
+    english: rethrows
+    note: "Candidate not placed in suggested.yaml. Closer to English re-, but איבערוואַרפֿן means 'throw over, overturn'."
+    origin: germanic
+    register: common
+    etymology: "איבער- (re-, over) + וואַרפֿט."
+    alternatives: [ווײַטערוואַרפֿט]
+
+  - yiddish: אינדעקסירונג
+    english: subscript
+    note: "Candidate placed in suggested.yaml. Names the operation; leaves אינדעקס free for the very common `index`."
+    origin: loanword
+    register: technical
+    etymology: Noun from the loan verb אינדעקסירן (to index).
+    alternatives: [אינדעקס, צוטריט]
+
+  - yiddish: אינדעקס
+    english: subscript
+    note: "Candidate not placed in suggested.yaml. Shorter, but would collide with `index` in the standard library."
+    origin: loanword
+    register: common
+    etymology: אינדעקס (index).
+    alternatives: [אינדעקסירונג, צוטריט]
+
+  - yiddish: צוטריט
+    english: subscript
+    note: "Candidate not placed in suggested.yaml. Describes access in general, not indexed access."
+    origin: germanic
+    register: common
+    etymology: "צוטריט (access, entry)."
+    alternatives: [אינדעקסירונג, אינדעקס]
+
+  - yiddish: טיפּנאָמען
+    english: typealias
+    note: "Candidate placed in suggested.yaml. Short and clear: 'type name X = Y'."
+    origin: loanword
+    register: common
+    etymology: "טיפּ (type) + נאָמען (name), written solid."
+    alternatives: [טיפּצונאָמען, טיפּאַליאַס]
+
+  - yiddish: טיפּצונאָמען
+    english: typealias
+    note: "Candidate not placed in suggested.yaml. Closer to 'alias', but long."
+    origin: loanword
+    register: common
+    etymology: "טיפּ + צונאָמען (nickname, alias)."
+    alternatives: [טיפּנאָמען, טיפּאַליאַס]
+
+  - yiddish: טיפּאַליאַס
+    english: typealias
+    note: "Candidate not placed in suggested.yaml. Transparent to programmers, less Yiddish."
+    origin: loanword
+    register: technical
+    etymology: טיפּ + loan אַליאַס.
+    alternatives: [טיפּנאָמען, טיפּצונאָמען]
+
+  - yiddish: געוויינטלעך
+    english: default
+    note: "Candidate placed in suggested.yaml. Works both as `default:` ('usually:') and as `.default` ('the usual one')."
+    origin: germanic
+    register: common
+    etymology: "געוויינטלעך (usual, ordinary; German gewöhnlich)."
+    alternatives: [סטאַנדאַרט, דעפֿאָלט]
+
+  - yiddish: סטאַנדאַרט
+    english: default
+    note: "Candidate not placed in suggested.yaml. Common, but `standard` exists as a separate API word."
+    origin: loanword
+    register: common
+    etymology: סטאַנדאַרט (standard).
+    alternatives: [געוויינטלעך, דעפֿאָלט]
+
+  - yiddish: דעפֿאָלט
+    english: default
+    note: "Candidate not placed in suggested.yaml. What programmers say, but it is English in Hebrew letters."
+    origin: loanword
+    register: technical
+    etymology: Transliteration of English default.
+    alternatives: [געוויינטלעך, סטאַנדאַרט]
+
+  - yiddish: אָפּלײגן
+    english: defer
+    note: "Candidate placed in suggested.yaml. Exact meaning, infinitive like the other statement verbs."
+    origin: germanic
+    register: common
+    etymology: "אָפּלייגן (to postpone, put off)."
+    alternatives: [שפּעטער]
+
+  - yiddish: שפּעטער
+    english: defer
+    note: "Candidate not placed in suggested.yaml. Reads naturally ('later { … }') but is an adverb and a common word."
+    origin: germanic
+    register: common
+    etymology: שפּעטער (later).
+    alternatives: [אָפּלײגן]
+
+  - yiddish: דורכפֿאַלן
+    english: fallthrough
+    note: "Candidate placed in suggested.yaml. Literal and echoes פֿאַל (`case`); colloquially also 'to fail', as English fall through."
+    origin: germanic
+    register: common
+    etymology: דורך (through) + פֿאַלן (to fall).
+    alternatives: [אַריבערפֿאַלן]
+
+  - yiddish: אַריבערפֿאַלן
+    english: fallthrough
+    note: "Candidate not placed in suggested.yaml. 'fall over into (the next case)'; less familiar."
+    origin: germanic
+    register: neutral
+    etymology: "אַריבער (across, over) + פֿאַלן."
+    alternatives: [דורכפֿאַלן]
+
+  - yiddish: איבערחזרן
+    english: repeat
+    note: "Candidate placed in suggested.yaml. The everyday word for 'repeat'; Hebrew-origin like ממשיכן."
+    origin: hebrew
+    register: common
+    etymology: "איבער- + חזרן (to repeat, review; from Hebrew חזר)."
+    alternatives: [חזרן, איבערהאָלן]
+
+  - yiddish: חזרן
+    english: repeat
+    note: "Candidate not placed in suggested.yaml. Shorter, but leans toward 'review, rehearse (a lesson)'."
+    origin: hebrew
+    register: common
+    etymology: חזרן alone.
+    alternatives: [איבערחזרן, איבערהאָלן]
+
+  - yiddish: איבערהאָלן
+    english: repeat
+    note: Candidate not placed in suggested.yaml. Germanic equivalent.
+    origin: germanic
+    register: common
+    etymology: איבערהאָלן (to repeat; German wiederholen).
+    alternatives: [איבערחזרן, חזרן]
+
+  - yiddish: וווּ
+    english: where
+    note: "Candidate placed in suggested.yaml. Literal, and reads like the English clause."
+    origin: germanic
+    register: common
+    etymology: וווּ (where).
+    alternatives: [ווען]
+
+  - yiddish: ווען
+    english: where
+    note: "Candidate not placed in suggested.yaml. Reads well on loops, worse on generic constraints."
+    origin: germanic
+    register: common
+    etymology: "ווען (when, if)."
+    alternatives: [וווּ]
+
+  - yiddish: אַלס
+    english: as
+    note: "Candidate placed in suggested.yaml. Exactly the cast meaning ('x as Int'); leaves ווי free for 'than' and 'like'."
+    origin: germanic
+    register: common
+    etymology: "אַלס (as, in the capacity of; German als)."
+    alternatives: [ווי]
+
+  - yiddish: ווי
+    english: as
+    note: "Candidate not placed in suggested.yaml. Most common word for 'as', but would clash with 'than' in `higherThan`/`lowerThan`."
+    origin: germanic
+    register: common
+    etymology: "ווי (as, like, than, how)."
+    alternatives: [אַלס]
+
+  - yiddish: פֿאַלש
+    english: false
+    note: Candidate placed in suggested.yaml. The everyday opposite of אמת.
+    origin: germanic
+    register: common
+    etymology: "פֿאַלש (false, wrong)."
+    alternatives: [שקר]
+
+  - yiddish: שקר
+    english: false
+    note: "Candidate not placed in suggested.yaml. The opposite of אמת in Hebrew, but means 'a lie', not 'false'."
+    origin: hebrew
+    register: common
+    etymology: שקר (a lie).
+    alternatives: [פֿאַלש]
+
+  - yiddish: איז
+    english: is
+    note: Candidate placed in suggested.yaml. The only natural choice; also matches the placeholder איז־ליידיק for isEmpty.
+    origin: germanic
+    register: common
+    etymology: איז (is).
+
+  - yiddish: גאָרנישט
+    english: nil
+    note: "Candidate placed in suggested.yaml. 'nothing' is how nil is explained in plain language."
+    origin: germanic
+    register: common
+    etymology: "גאָר (entirely) + נישט (not): nothing."
+    alternatives: [נישטאָ, גאָרניט]
+
+  - yiddish: נישטאָ
+    english: nil
+    note: "Candidate not placed in suggested.yaml. 'absent' fits optionals well; proposed instead for `#unavailable`."
+    origin: germanic
+    register: common
+    etymology: "נישטאָ (not there, absent)."
+    alternatives: [גאָרנישט, גאָרניט]
+
+  - yiddish: גאָרניט
+    english: nil
+    note: Candidate not placed in suggested.yaml. YIVO literary form; גאָרנישט is more common in speech.
+    origin: germanic
+    register: literary
+    etymology: Standard-literary form of גאָרנישט.
+    alternatives: [גאָרנישט, נישטאָ]
+
+  - yiddish: זיך
+    english: self
+    note: "Candidate placed in suggested.yaml. Short and frequent; `self.name` reads as 'self.name'."
+    origin: germanic
+    register: common
+    etymology: זיך (oneself; the reflexive pronoun).
+    alternatives: [אַליין, זעלבסט]
+
+  - yiddish: אַליין
+    english: self
+    note: "Candidate not placed in suggested.yaml. Also 'alone', which `Self` would make odd."
+    origin: germanic
+    register: common
+    etymology: "אַליין (oneself, alone; emphatic)."
+    alternatives: [זיך, זעלבסט]
+
+  - yiddish: זעלבסט
+    english: self
+    note: "Candidate not placed in suggested.yaml. Closest to English, but rare standing alone."
+    origin: germanic
+    register: literary
+    etymology: "זעלבסט (self; German selbst), mostly in compounds."
+    alternatives: [זיך, אַליין]
+
+  - yiddish: סופּער
+    english: super
+    note: "Candidate placed in suggested.yaml. Recognisable; native options clash with `higher`, `upper` or mean something else."
+    origin: loanword
+    register: technical
+    etymology: סופּער (the international prefix super-).
+    alternatives: [אויבן, עלטערן]
+
+  - yiddish: אויבן
+    english: super
+    note: "Candidate not placed in suggested.yaml. 'the one above'; an adverb, and `above` will want it."
+    origin: germanic
+    register: common
+    etymology: "אויבן (above, on top)."
+    alternatives: [סופּער, עלטערן]
+
+  - yiddish: עלטערן
+    english: super
+    note: "Candidate not placed in suggested.yaml. The parent-class image, but plural 'parents'."
+    origin: germanic
+    register: common
+    etymology: עלטערן (parents).
+    alternatives: [סופּער, אויבן]
+
+  - yiddish: אמת
+    english: true
+    note: "Candidate placed in suggested.yaml. The everyday Yiddish word for 'true'."
+    origin: hebrew
+    register: common
+    etymology: "אמת (truth, true), from Hebrew."
+    alternatives: [ריכטיק]
+
+  - yiddish: ריכטיק
+    english: true
+    note: "Candidate not placed in suggested.yaml. Germanic pair with פֿאַלש, but means 'correct' more than 'true'."
+    origin: germanic
+    register: common
+    etymology: "ריכטיק (correct, right)."
+    alternatives: [אמת]
+
+  - yiddish: פּרובירן
+    english: try
+    note: "Candidate placed in suggested.yaml. The everyday verb, infinitive like the other statement verbs."
+    origin: germanic
+    register: common
+    etymology: פּרובירן (to try; German probieren).
+    alternatives: [פֿאַרזוכן]
+
+  - yiddish: פֿאַרזוכן
+    english: try
+    note: "Candidate not placed in suggested.yaml. More 'taste, experience'."
+    origin: germanic
+    register: common
+    etymology: "פֿאַרזוכן (to taste, to try out)."
+    alternatives: [פּרובירן]
+
+  - yiddish: אַסאָציִאַטיוויטעט
+    english: associativity
+    note: Candidate placed in suggested.yaml. The term used in mathematics.
+    origin: loanword
+    register: technical
+    etymology: International mathematical term.
+    alternatives: [גרופּירונג]
+
+  - yiddish: גרופּירונג
+    english: associativity
+    note: "Candidate not placed in suggested.yaml. Describes the effect, not the term."
+    origin: loanword
+    register: neutral
+    etymology: גרופּירונג (grouping).
+    alternatives: [אַסאָציִאַטיוויטעט]
+
+  - yiddish: באַקוועם
+    english: convenience
+    note: "Candidate placed in suggested.yaml. The adjective, like the other modifiers."
+    origin: germanic
+    register: common
+    etymology: "באַקוועם (comfortable, convenient; German bequem)."
+    alternatives: [באַקוועמלעכקייט]
+
+  - yiddish: באַקוועמלעכקייט
+    english: convenience
+    note: "Candidate not placed in suggested.yaml. The noun, as in English, but long."
+    origin: germanic
+    register: neutral
+    etymology: "באַקוועמלעכקייט (convenience, noun)."
+    alternatives: [באַקוועם]
+
+  - yiddish: דינאַמיש
+    english: dynamic
+    note: "Candidate placed in suggested.yaml. Pairs with סטאַטיש (`static`) in the user's list."
+    origin: loanword
+    register: common
+    etymology: דינאַמיש (dynamic).
+    alternatives: [באַוועגלעך]
+
+  - yiddish: באַוועגלעך
+    english: dynamic
+    note: "Candidate not placed in suggested.yaml. Native, but not the technical sense."
+    origin: germanic
+    register: neutral
+    etymology: באַוועגלעך (movable).
+    alternatives: [דינאַמיש]
+
+  - yiddish: ענדגילטיק
+    english: final
+    note: "Candidate placed in suggested.yaml. 'definitive, not to be changed'; leaves לעצט for `last`."
+    origin: germanic
+    register: common
+    etymology: ענדגילטיק (definitive; German endgültig).
+    alternatives: [לעצט]
+
+  - yiddish: לעצט
+    english: final
+    note: "Candidate not placed in suggested.yaml. Would collide with the very common `last`."
+    origin: germanic
+    register: common
+    etymology: לעצט (last).
+    alternatives: [ענדגילטיק]
+
+  - yiddish: קריגן
+    english: get
+    note: "Candidate placed in suggested.yaml. The everyday verb; infinitive, pairs with שטעלן (`set`)."
+    origin: germanic
+    register: common
+    etymology: קריגן (to get; German kriegen).
+    alternatives: [באַקומען]
+
+  - yiddish: באַקומען
+    english: get
+    note: "Candidate not placed in suggested.yaml. More formal 'receive'."
+    origin: germanic
+    register: common
+    etymology: "באַקומען (to receive, get; German bekommen)."
+    alternatives: [קריגן]
+
+  - yiddish: אומדירעקט
+    english: indirect
+    note: Candidate placed in suggested.yaml. The standard word.
+    origin: loanword
+    register: common
+    etymology: אומ- + דירעקט (indirect).
+
+  - yiddish: אינפֿיקס
+    english: infix
+    note: "Candidate placed in suggested.yaml. Same family as פּרעפֿיקס and פּאָסטפֿיקס, used in Yiddish grammar."
+    origin: loanword
+    register: technical
+    etymology: Grammatical term infix.
+
+  - yiddish: פֿויל
+    english: lazy
+    note: "Candidate placed in suggested.yaml. Literal, as English."
+    origin: germanic
+    register: common
+    etymology: פֿויל (lazy; German faul).
+    alternatives: [פּאַמעלעך]
+
+  - yiddish: פּאַמעלעך
+    english: lazy
+    note: "Candidate not placed in suggested.yaml. 'slow', not 'deferred'."
+    origin: slavic
+    register: common
+    etymology: פּאַמעלעך (slowly).
+    alternatives: [פֿויל]
+
+  - yiddish: לינקס
+    english: left
+    note: Candidate placed in suggested.yaml. The adverb used for direction; pairs with רעכטס.
+    origin: germanic
+    register: common
+    etymology: לינקס (on the left).
+    alternatives: [לינק]
+
+  - yiddish: לינק
+    english: left
+    note: Candidate not placed in suggested.yaml. The bare adjective stem.
+    origin: germanic
+    register: common
+    etymology: "לינק (left, adjective stem)."
+    alternatives: [לינקס]
+
+  - yiddish: ענדערנדיק
+    english: mutating
+    note: Candidate placed in suggested.yaml. -נדיק like the other ownership/effect modifiers.
+    origin: germanic
+    register: common
+    etymology: Present participle of ענדערן (to change).
+    alternatives: [בײַטנדיק]
+
+  - yiddish: בײַטנדיק
+    english: mutating
+    note: "Candidate not placed in suggested.yaml. בײַטן leans toward 'exchange, replace'."
+    origin: germanic
+    register: common
+    etymology: "Present participle of בײַטן (to change, exchange)."
+    alternatives: [ענדערנדיק]
+
+  - yiddish: קײנס
+    english: none
+    note: "Candidate placed in suggested.yaml. The pronoun 'none'; distinct from גאָרנישט (`nil`)."
+    origin: germanic
+    register: common
+    etymology: "קיינס (none, not one)."
+    alternatives: [קיינער]
+
+  - yiddish: קיינער
+    english: none
+    note: "Candidate not placed in suggested.yaml. Leans toward 'nobody'."
+    origin: germanic
+    register: common
+    etymology: "קיינער (nobody, none)."
+    alternatives: [קײנס]
+
+  - yiddish: אומענדערנדיק
+    english: nonmutating
+    note: "Candidate placed in suggested.yaml. The negation of the `mutating` suggestion with native אומ-."
+    origin: germanic
+    register: common
+    etymology: Negative prefix אומ- + ענדערנדיק.
+    alternatives: [נישטענדערנדיק]
+
+  - yiddish: נישטענדערנדיק
+    english: nonmutating
+    note: "Candidate not placed in suggested.yaml. Colloquial negation, normally written as two words."
+    origin: germanic
+    register: colloquial
+    etymology: "נישט + ענדערנדיק, written solid."
+    alternatives: [אומענדערנדיק]
+
+  - yiddish: אָפּציאָנעל
+    english: optional
+    note: "Candidate placed in suggested.yaml. Neutral enough for both `optional func` and the type `Optional`."
+    origin: loanword
+    register: technical
+    etymology: International loan (optional).
+    alternatives: [פֿרײַוויליק, אפֿשרדיק]
+
+  - yiddish: פֿרײַוויליק
+    english: optional
+    note: "Candidate not placed in suggested.yaml. Perfect for `optional func`, odd as the name of the Optional type."
+    origin: germanic
+    register: common
+    etymology: "פֿרײַוויליק (voluntary, optional)."
+    alternatives: [אָפּציאָנעל, אפֿשרדיק]
+
+  - yiddish: אפֿשרדיק
+    english: optional
+    note: "Candidate not placed in suggested.yaml. 'maybe-ish', charming for Optional, not a standard word."
+    origin: hebrew
+    register: colloquial
+    etymology: אפֿשר (maybe; Hebrew-origin) + -דיק.
+    alternatives: [אָפּציאָנעל, פֿרײַוויליק]
+
+  - yiddish: איבערשרײַבן
+    english: override
+    note: Candidate placed in suggested.yaml. The calque German programmers use; infinitive like the other verb keywords.
+    origin: germanic
+    register: common
+    etymology: איבערשרײַבן (to rewrite); German überschreiben is the standard German term for override.
+    alternatives: [פֿאַרבײַטן]
+
+  - yiddish: פֿאַרבײַטן
+    english: override
+    note: "Candidate not placed in suggested.yaml. Describes the effect; `replace` will want this word."
+    origin: germanic
+    register: common
+    etymology: פֿאַרבײַטן (to replace).
+    alternatives: [איבערשרײַבן]
+
+  - yiddish: פּעקל
+    english: package
+    note: Candidate placed in suggested.yaml. The everyday Yiddish word.
+    origin: germanic
+    register: common
+    etymology: "פּעקל (package, bundle)."
+    alternatives: [פּאַקעט]
+
+  - yiddish: פּאַקעט
+    english: package
+    note: Candidate not placed in suggested.yaml. Closer to the international word.
+    origin: loanword
+    register: neutral
+    etymology: פּאַקעט (parcel).
+    alternatives: [פּעקל]
+
+  - yiddish: פּאָסטפֿיקס
+    english: postfix
+    note: Candidate placed in suggested.yaml. Same family as פּרעפֿיקס and אינפֿיקס.
+    origin: loanword
+    register: technical
+    etymology: Grammatical term postfix.
+
+  - yiddish: פּריאָריטעט
+    english: precedence
+    note: Candidate placed in suggested.yaml. The common word for priority/precedence.
+    origin: loanword
+    register: common
+    etymology: פּריאָריטעט (priority).
+    alternatives: [פֿאָררעכט]
+
+  - yiddish: פֿאָררעכט
+    english: precedence
+    note: "Candidate not placed in suggested.yaml. Native, but means a privilege."
+    origin: germanic
+    register: neutral
+    etymology: "פֿאָררעכט (privilege, priority)."
+    alternatives: [פּריאָריטעט]
+
+  - yiddish: פּרעפֿיקס
+    english: prefix
+    note: "Candidate placed in suggested.yaml. Covers both the operator modifier and `prefix(_:)`."
+    origin: loanword
+    register: technical
+    etymology: "Grammatical term prefix, used in Yiddish grammar."
+
+  - yiddish: פֿאַרלאַנגט
+    english: required
+    note: "Candidate placed in suggested.yaml. 'demanded', the closest participle."
+    origin: germanic
+    register: common
+    etymology: "פֿאַרלאַנגט (required, demanded; participle of פֿאַרלאַנגען)."
+    alternatives: [נייטיק]
+
+  - yiddish: נייטיק
+    english: required
+    note: "Candidate not placed in suggested.yaml. 'necessary'; `necessary` may want it."
+    origin: germanic
+    register: common
+    etymology: נייטיק (necessary).
+    alternatives: [פֿאַרלאַנגט]
+
+  - yiddish: רעכטס
+    english: right
+    note: "Candidate placed in suggested.yaml. Pairs with לינקס; avoids רעכט (right, correct, law)."
+    origin: germanic
+    register: common
+    etymology: רעכטס (on the right).
+
+  - yiddish: שטעלן
+    english: set
+    sense: assign
+    note: "Candidate placed in suggested.yaml. The everyday verb; pairs with קריגן (`get`)."
+    origin: germanic
+    register: common
+    etymology: "שטעלן (to put, set)."
+    alternatives: [זעצן]
+
+  - yiddish: זעצן
+    english: set
+    sense: assign
+    note: "Candidate not placed in suggested.yaml. More 'seat, put down'."
+    origin: germanic
+    register: common
+    etymology: "זעצן (to seat, set)."
+    alternatives: [שטעלן]
+
+  - yiddish: עפּעס
+    english: some
+    note: "Candidate placed in suggested.yaml. `some View` reads as 'some View'."
+    origin: germanic
+    register: common
+    etymology: "עפּעס (some, something)."
+    alternatives: [עטלעכע]
+
+  - yiddish: עטלעכע
+    english: some
+    note: "Candidate not placed in suggested.yaml. Plural 'several'."
+    origin: germanic
+    register: common
+    etymology: "עטלעכע (several, some)."
+    alternatives: [עפּעס]
+
+  - yiddish: הפֿקר
+    english: unowned
+    note: "Candidate placed in suggested.yaml. Literally 'ownerless'; everyday word, though it also suggests 'lawless'."
+    origin: hebrew
+    register: common
+    etymology: "הפֿקר (ownerless, abandoned property), from Hebrew."
+    alternatives: [אומפֿאַרמאָגט]
+
+  - yiddish: אומפֿאַרמאָגט
+    english: unowned
+    note: "Candidate not placed in suggested.yaml. Transparent, but not an established word."
+    origin: germanic
+    register: neutral
+    etymology: אומ- + פֿאַרמאָגט (owned).
+    alternatives: [הפֿקר]
+
+  - yiddish: שוואַך
+    english: weak
+    note: Candidate placed in suggested.yaml. Literal.
+    origin: germanic
+    register: common
+    etymology: שוואַך (weak).
+
+  - yiddish: אַקטיאָר
+    english: actor
+    note: Candidate placed in suggested.yaml. Same image as English.
+    origin: loanword
+    register: common
+    etymology: "אַקטיאָר (actor, stage performer)."
+
+  - yiddish: אַבי
+    english: any
+    note: "Candidate placed in suggested.yaml. Short; 'any View' as 'whatever View'. Least certain of this round."
+    origin: germanic
+    register: colloquial
+    etymology: "אַבי (any…at all, as in אַבי וואָס 'anything at all')."
+    alternatives: [יעדווידער, וועלכער]
+
+  - yiddish: יעדווידער
+    english: any
+    note: "Candidate not placed in suggested.yaml. Closer to 'every'."
+    origin: germanic
+    register: literary
+    etymology: "יעדווידער (each and every, any)."
+    alternatives: [אַבי, וועלכער]
+
+  - yiddish: וועלכער
+    english: any
+    note: "Candidate not placed in suggested.yaml. Also the interrogative 'which'."
+    origin: germanic
+    register: common
+    etymology: "וועלכער (which, any)."
+    alternatives: [אַבי, יעדווידער]
+
+  - yiddish: באַשטימונג
+    english: assignment
+    note: "Candidate placed in suggested.yaml. Ties assignment to the `var` word."
+    origin: germanic
+    register: common
+    etymology: "Noun of באַשטימען (the user's word for `var`)."
+
+  - yiddish: פֿאַרצערן
+    english: consume
+    note: "Candidate placed in suggested.yaml. Pairs with פֿאַרצערנדיק (`consuming`)."
+    origin: germanic
+    register: common
+    etymology: "פֿאַרצערן (to consume, use up)."
+
+  - yiddish: קאָפּירן
+    english: copy
+    note: Candidate placed in suggested.yaml. The everyday verb.
+    origin: loanword
+    register: common
+    etymology: קאָפּירן (to copy).
+
+  - yiddish: אַוועקוואַרפֿן
+    english: discard
+    note: "Candidate placed in suggested.yaml. 'throw away'; plain meaning."
+    origin: germanic
+    register: common
+    etymology: אַוועק (away) + וואַרפֿן (to throw).
+    alternatives: [אָפּוואַרפֿן]
+
+  - yiddish: אָפּוואַרפֿן
+    english: discard
+    note: "Candidate not placed in suggested.yaml. Leans toward 'reject'."
+    origin: germanic
+    register: neutral
+    etymology: "אָפּוואַרפֿן (to reject, cast off)."
+    alternatives: [אַוועקוואַרפֿן]
+
+  - yiddish: פֿאַרשפּרײט
+    english: distributed
+    note: Candidate placed in suggested.yaml. The common participle.
+    origin: germanic
+    register: common
+    etymology: "פֿאַרשפּרייט (spread, distributed)."
+
+  - yiddish: יעדער
+    english: each
+    note: Candidate placed in suggested.yaml. Literal.
+    origin: germanic
+    register: common
+    etymology: "יעדער (each, every)."
+
+  - yiddish: איזאָלירט
+    english: isolated
+    note: Candidate placed in suggested.yaml. Common loan; pairs with אומאיזאָלירט.
+    origin: loanword
+    register: common
+    etymology: איזאָלירט (isolated).
+    alternatives: [אָפּגעזונדערט]
+
+  - yiddish: אָפּגעזונדערט
+    english: isolated
+    note: "Candidate not placed in suggested.yaml. Native, but longer and less technical."
+    origin: germanic
+    register: neutral
+    etymology: "אָפּגעזונדערט (separated, set apart)."
+    alternatives: [איזאָלירט]
+
+  - yiddish: מאַקראָ
+    english: macro
+    note: Candidate placed in suggested.yaml. No native equivalent.
+    origin: loanword
+    register: technical
+    etymology: International term macro.
+
+  - yiddish: אומשיקנדיק
+    english: nonsending
+    note: "Candidate placed in suggested.yaml. The negation of the `sending` suggestion."
+    origin: germanic
+    register: common
+    etymology: אומ- + שיקנדיק.
+
+  - yiddish: זיכער
+    english: safe
+    note: Candidate placed in suggested.yaml. Pairs with אומזיכער.
+    origin: germanic
+    register: common
+    etymology: "זיכער (safe, sure)."
+
+  - yiddish: שיקנדיק
+    english: sending
+    note: Candidate placed in suggested.yaml. -נדיק like the other ownership modifiers.
+    origin: germanic
+    register: common
+    etymology: Present participle of שיקן (to send).
+    alternatives: [איבערגעבנדיק]
+
+  - yiddish: איבערגעבנדיק
+    english: sending
+    note: "Candidate not placed in suggested.yaml. 'handing over' is the meaning, but long."
+    origin: germanic
+    register: common
+    etymology: Present participle of איבערגעבן (to hand over).
+    alternatives: [שיקנדיק]
+
+  - yiddish: אומזיכער
+    english: unsafe
+    note: Candidate placed in suggested.yaml. The standard word.
+    origin: germanic
+    register: common
+    etymology: "אומ- + זיכער (unsafe, uncertain)."
+
+  - yiddish: טיפּ
+    english: type
+    note: "Candidate placed in suggested.yaml. The common word, used in טיפּנאָמען and מיטטיפּ."
+    origin: loanword
+    register: common
+    etymology: טיפּ (type; German Typ).
+    alternatives: [סאָרט]
+
+  - yiddish: סאָרט
+    english: type
+    note: "Candidate not placed in suggested.yaml. 'kind'; `kind` may want it."
+    origin: loanword
+    register: common
+    etymology: "סאָרט (sort, kind)."
+    alternatives: [טיפּ]
