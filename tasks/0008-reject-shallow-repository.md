@@ -1,14 +1,14 @@
 +++
 id = "0008"
 title = "Lock verifier: fail on a shallow repository"
-status = "open"
+status = "in_progress"
 waypoint = "W01"
 kind = "chore"
 priority = 3
-owner = ""
+owner = "prep-lockchg (opus) prepares; an independent reviewer signs off"
 depends_on = []
 created = 2026-11-28T03:20:00Z
-updated = 2026-11-28T03:20:00Z
+updated = 2026-11-28T20:48:18Z
 evidence = []
 closed_reason = ""
 +++

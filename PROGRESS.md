@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:47Z.
+Last updated: 2026-11-28T20:48Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -153,6 +153,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 |---|---|---|---|---|
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
 | impl-hardening (opus) | 0026–0029, 0040: implementation against 33 locked tests (D-0026) | `.worktrees/hardening` | `evidence/W02/followups-implementation-report.md` (in the workspace) | 21:37Z |
+| prep-lockchg (opus) | 0008, 0032, 0038: three lock changes prepared for review | `.worktrees/lockchg` | job tmp `lockchg-report.md` | 21:48Z |
 | (shell) | every non-GUI check at the head | `.worktrees/checks` | job tmp `nongui-check.log` | 21:10Z |
 
 **Next, in order:**

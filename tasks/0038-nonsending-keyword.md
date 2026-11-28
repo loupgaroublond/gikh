@@ -1,14 +1,14 @@
 +++
 id = "0038"
 title = "Add `nonsending` to the keyword list (lock change)"
-status = "open"
+status = "in_progress"
 waypoint = "W04"
 kind = "bug"
 priority = 2
-owner = ""
+owner = "prep-lockchg (opus) prepares; an independent reviewer signs off"
 depends_on = []
 created = 2026-11-28T06:18:54Z
-updated = 2026-11-28T06:18:54Z
+updated = 2026-11-28T20:48:18Z
 evidence = []
 closed_reason = ""
 +++
