@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T21:14Z.
+Last updated: 2026-11-28T21:37Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -139,9 +139,24 @@ is now D-0025. Follow-up tasks: 0038–0043.
 
 ## How far there is to go
 
-W00 took one session, mostly lock hardening; W01's engineering took well under an hour of agent
-time. Neither says much about W02–W09, which are far larger. **No estimate yet; confidence:
-none.** 16 waypoints remain.
+Observed pace under the unattended loop (from 20:30Z on 2026-11-28): a design takes an agent
+about 40 minutes; a batch of tests, 10 to 20 minutes; an implementation against locked tests, 10
+to 15 minutes for small work; a review, 10 to 30 minutes. With the designs of W05 and W07 and
+the English originals of all five example apps prepared ahead, the remaining critical path is
+roughly:
+
+| Stretch | Rough guess |
+|---|---|
+| W04: tests and checks, implementation, review, tag | 2 to 3 hours |
+| W05 and W07 (designed ahead), then W06 and W08 | 5 to 8 hours |
+| W09: converting five apps, fixing what conversion finds | 4 to 8 hours |
+| W10, W11, W12 | 3 to 5 hours |
+
+**About 14 to 24 hours of wall-clock time; confidence: low.** The largest unknowns are how much
+of the real framework surface W07 can wrap by renames alone, and how many transpiler and lexicon
+fixes the example apps force in W09. This excludes anything that needs the screen: every GUI
+check waits for the hold to lift (task 0056), and no waypoint from W04 on can be tagged before
+its GUI check has run.
 
 ## Running right now
 
