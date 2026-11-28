@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T04:45Z.
+Last updated: 2026-11-28T06:00Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -14,7 +14,7 @@ Run every check: `scripts/check.sh`.
 |---|---|---|
 | **W00** Scaffolding | Infrastructure every later waypoint relies on | **done** — tag `w00-done` (`6fdb74b`), pushed |
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | 6 of 8 criteria pass; 2 wait for an unlocked screen ◀ WE ARE HERE |
-| **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | not started |
+| **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | all checks pass and reviewed; tag waits for W01 |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | not started |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | not started |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
@@ -59,14 +59,15 @@ used for real twice. Risks that remain are listed in D-0011 and D-0012 for you t
 
 ## Current waypoint: W01 — Toolchain risk spike
 
-`scripts/check.sh`: 16 lines pass, 2 fail (`evidence/W01/check-screen-locked.log`). The two
-failures are the screenshots only. **W01 is not reached and not tagged.**
+`scripts/check.sh`: 27 lines pass, 2 fail (`evidence/W02/check.log`). The two failures are the
+W01 screenshots. **W01 is not reached and not tagged.** It waits for two things from you: an
+unlocked screen, and an answer on module names (W01.1 is a stop criterion; see D-0020).
 
 | Check | What it proves | Result |
 |---|---|---|
-| W01.1 _(stop)_ | Target with Hebrew letters, leading ״, internal ־ builds; another target imports it by name | PASS — through `-module-alias`; see D-0014, a question for you |
+| W01.1 _(stop)_ | Target with Hebrew letters, leading ״, internal ־ builds; another target imports it by name | check passes, but **only through `-module-alias`**; the reviewer does not accept it as met as worded. Needs your answer (D-0014, D-0020) |
 | W01.2 _(stop)_ | A Yiddish-named module re-exports Foundation | PASS |
-| W01.3 _(stop)_ | Type `״דאטן` and local `דאטן` coexist in one scope | PASS |
+| W01.3 _(stop)_ | Type `״דאטן` and local `דאטן` coexist; declared names with ״ and ־ compile (W01.3b) | PASS |
 | W01.4 _(stop)_ | A `.gikh`-only package builds through the plugin; nothing generated outside `.build/` | PASS |
 | W01.5 | `gikh compile hello.gikh` produces a working executable | PASS |
 | W01.6 _(stop)_ | xcodegen SwiftUI app from one `.gikh` builds, launches, screenshot | **FAIL** — builds with warnings as errors, launches, alive after 10 s; screenshot impossible: screen locked |
@@ -87,17 +88,34 @@ Tasks (W01): 3 done, 1 in review, 1 blocked, 2 open.
 - Plugin builds print a build-system warning about `.gikh` files that warnings-as-errors does
   not catch (task 0018).
 
-## Next waypoint: W02 — Orthography and lexicon core (preparation under way, D-0016)
+## W02 — Orthography and lexicon core: every check passes; not tagged until W01 is
 
-| Step | Who | Status |
+| Check | What it proves | Result |
 |---|---|---|
-| Design: lexicon format, API skeleton, test plan (task 0019) | design-w02 (opus) | done, accepted in D-0017 |
-| Locked tests for W02.1–W02.8 (task 0020) | tests-w02 (sonnet) | written and locked: 111 tests in 9 suites (`evidence/W02/tests-report.md`) |
-| Checks W02.0–W02.9 (task 0022) | orchestrator | written and locked; they fail until the implementation exists |
-| Implementation (task 0021) | impl-w02 (opus) | in progress; may not touch tests or checks |
-| Translation drafting in the background (task 0024) | a dedicated agent | starts when the loader can validate entries |
+| W02.0 | Lexicon files load; every validation rule rejects what it should | PASS (25 tests) |
+| W02.1 | Every allowed pointed letter normalizes to the stored form; idempotent | PASS (13) |
+| W02.2 | A name with a format character is rejected, with its position | PASS (7) |
+| W02.3 | Final forms at the end of every word, including before a maqaf | PASS (5) |
+| W02.4 | English → Yiddish → English identical for the fixture names | PASS (12) |
+| W02.5 | Known spelling variants rewritten; unknown words untouched | PASS (6) |
+| W02.6 | Colliding Yiddish form or signature in one namespace fails loading | PASS (14) |
+| W02.7 | Canonical wins over suggested; the conflict is reported | PASS (14) |
+| W02.8 | The lexicon check reports exactly the missing words | PASS (15) |
+| W02.9 | The real `lexicon/` loads cleanly | PASS |
 
-Tasks (W02): 1 done, 2 in review, 1 in progress, 2 open.
+How it was done: a designer wrote the format, API skeleton and test plan (D-0017); a second
+agent wrote 111 tests from the plan and they were locked; a third implemented against them and
+could not touch them. The implementer found one test that contradicted itself (a row count of
+33 for a 34-row table) and left it failing; it was fixed through the lock-change process with an
+independent sign-off (D-0018). An independent reviewer then agreed on W02.1–W02.8, probed the
+implementation with its own inputs and found it honest (`evidence/W02/review.md`). Its other
+findings are tasks 0026–0032 (D-0020).
+
+Tasks (W02): 5 done, 2 open (review-and-tag; translation drafting). Follow-ups: 7 open.
+
+## Next: W03 — Mode B lexer and parsing
+
+Preparation can start (design and locked tests), on the same footing as D-0016.
 
 ## How far there is to go
 
@@ -107,7 +125,8 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- impl-w02 (opus): implementing W02 against the locked tests (task 0021).
+- No subagents running. Next: translation drafting for Swift's keywords (task 0024) and the W03
+  design.
 
 ## Recent decisions
 
@@ -122,6 +141,9 @@ none.** 16 waypoints remain.
 - [D-0015](DECISIONS.md) smaller choices made in the W01 spike
 - [D-0016](DECISIONS.md) W02 preparation starts while W01 waits for an unlocked screen
 - [D-0017](DECISIONS.md) W02 design: lexicon format, orthography rules, GikhCore API
+- [D-0018](DECISIONS.md) lock change: a self-contradictory count in a W02.1 test
+- [D-0019](DECISIONS.md) choices made while implementing W02
+- [D-0020](DECISIONS.md) W02 review follow-ups; **W01.1 is not "met as written"**
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 
@@ -133,7 +155,7 @@ needs the same. After unlocking, `scripts/check.sh` should pass in full.
 
 **2. Module names (D-0014).** SwiftPM cannot produce a module literally named `״יסוד`. Pick one:
 alias flags on every consumer; B→C rewrites the import to `_יסוד`; or module names without ״
-and ־. Not urgent until W04.
+and ־. **W01 cannot be tagged without your answer** (W01.1 is a stop criterion, D-0020).
 
 **3. Orthography and translation questions from the W02 design** (none blocks the work; each
 has a working default, shown in brackets; details in `evidence/W02/design-report.md`):
@@ -149,7 +171,10 @@ has a working default, shown in brackets; details in `evidence/W02/design-report
    is left as it is; only bare letters get final forms]
 5. **Acronyms ending after ״:** final form (רמב״ם) or not (ק״מ)? [final form]
 6. **One English word as a Yiddish compound:** must it be one word with no maqaf? [yes]
-7. **יסוד = English `Foundation`**, so `import Foundation` ↔ `אימפּאָרט ״יסוד`? [yes]
+7. **יסוד = English `Foundation`**, so `import Foundation` ↔ `אימפּאָרט ״יסוד`? [yes; the
+   canonical file says `english: foundation`, which an agent inferred: task 0031]
+8. **Other invisible characters in names** (U+061C, U+00AD, U+FEFF): forbid them too?
+   [yes, planned as task 0026]
 
 For information:
 
