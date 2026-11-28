@@ -1,0 +1,126 @@
+$ texttool count <project>/Samples/fox.txt <project>/Samples/swift.txt --top 2
+Debug: reading fox.txt
+Debug: reading swift.txt
+fox.txt: 2 lines, 16 words, 80 characters
+Longest word: sleeps
+  the appears 4 times
+  dog appears 2 times
+swift.txt: 2 lines, 10 words, 48 characters
+Longest word: Swift
+  is appears 3 times
+  swift appears 3 times
+[exit 0]
+$ texttool count <project>/Samples/fox.txt <project>/Samples/swift.txt --json
+Debug: reading fox.txt
+Debug: reading swift.txt
+[
+  {
+    "name" : "fox.txt",
+    "statistics" : {
+      "characterCount" : 80,
+      "frequentWords" : [
+        {
+          "count" : 4,
+          "word" : "the"
+        },
+        {
+          "count" : 2,
+          "word" : "dog"
+        },
+        {
+          "count" : 2,
+          "word" : "fox"
+        }
+      ],
+      "lineCount" : 2,
+      "longestWord" : "sleeps",
+      "wordCount" : 16
+    }
+  },
+  {
+    "name" : "swift.txt",
+    "statistics" : {
+      "characterCount" : 48,
+      "frequentWords" : [
+        {
+          "count" : 3,
+          "word" : "is"
+        },
+        {
+          "count" : 3,
+          "word" : "swift"
+        },
+        {
+          "count" : 1,
+          "word" : "and"
+        }
+      ],
+      "lineCount" : 2,
+      "longestWord" : "Swift",
+      "wordCount" : 10
+    }
+  }
+]
+[exit 0]
+$ texttool total reports.json
+Debug: reading reports.json
+Total: 4 lines, 26 words, 128 characters
+The biggest file has 16 words.
+[exit 0]
+$ texttool replace fox cat edit.txt
+Debug: reading edit.txt
+The quick brown cat jumps over the lazy dog.
+The dog sleeps. The cat runs away!
+Found 2 occurrences.
+[exit 0]
+$ texttool replace T(he) Our edit.txt --expression
+Debug: reading edit.txt
+Our quick brown fox jumps over the lazy dog.
+Our dog sleeps. Our fox runs away!
+Found 3 occurrences.
+[exit 0]
+$ texttool replace the a edit.txt --ignore-case --write
+Debug: reading edit.txt
+Replaced 1 occurrences in edit.txt.
+[exit 0]
+$ texttool convert sentence edit.txt
+Debug: reading edit.txt
+A quick brown fox jumps over a lazy dog.
+A dog sleeps. A fox runs away!
+[exit 0]
+$ texttool convert title <project>/Samples/swift.txt
+Debug: reading swift.txt
+Swift Is Quick.
+Swift Is Safe And Swift Is Fun.
+[exit 0]
+$ texttool fetch file://<project>/Samples/page.html
+Title: A Small Page
+Words: 11
+Excerpt: A Small Page Hello & welcome This page has very few words.
+[exit 0]
+$ texttool fetch file://<project>/Samples/page.html --excerpt-length 20
+Title: A Small Page
+Words: 11
+Excerpt: A Small Page Hello &
+[exit 0]
+$ texttool fetch not an address
+Error: The address not an address is not valid.
+[exit 1]
+$ texttool report folder --date 2026-03-14T09:30:00Z
+Debug: reading fox.txt
+Debug: reading swift.txt
+Report for 2 files
+Written on Saturday, 14 March 2026 (2026-03-14)
+- fox.txt: 16 words
+- swift.txt: 10 words
+[exit 0]
+$ texttool count missing.txt
+Error: The file missing.txt does not exist.
+[exit 1]
+$ texttool replace ( x edit.txt --expression
+Debug: reading edit.txt
+Error: The expression ( is not valid.
+[exit 1]
+$ texttool report folder --date yesterday
+Error: The date yesterday is not valid.
+[exit 1]
