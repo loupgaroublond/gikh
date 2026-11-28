@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:36Z.
+Last updated: 2026-11-28T20:34Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -145,7 +145,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-tags (opus) | 0014, 0023: may W01 and W02 be tagged at `abd5e30`? | throwaway clone | `evidence/W01/tag-review.md` | 21:24Z |
+| reviewer-tags (opus) | 0014, 0023: may W01 and W02 be tagged at `abd5e30`? | scratch clone | `evidence/W01/tag-review.md` | 21:24Z |
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
 | tests-0041 (sonnet) | 0041: tests for `$` inside identifiers | `.worktrees/t0041` | job tmp `t0041-tests-report.md` | 21:14Z |
 | translator-0039 (opus) | 0039: words for the 14 missing keywords; then common API vocabulary | `.worktrees/translate` | `evidence/translations/compound-keywords-report.md` (in the workspace) | 22:14Z |
