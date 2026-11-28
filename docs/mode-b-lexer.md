@@ -134,6 +134,8 @@ comments and regex literals are part of those tokens' text, not `marker` tokens.
   U+xFFFE–U+xFFFF of each plane.
 - **Word scalars:** word-start scalars, `0`–`9`, and U+0300–U+036F, U+1DC0–U+1DFF,
   U+20D0–U+20FF, U+FE20–U+FE2F (minus default-ignorables, as above).
+- **`$`** continues a word, as in Swift's lexer: `א$ב`, `א$` and `זיך$ב` are each one word (and
+  `זיך$ב` is not a keyword). `$` starts a word only before a word scalar (rule 13: `$0`, `$צאל`).
 - **Operator scalars (Mode B):** `= - + ! * % < > & | ^ ~ ?` and **`\`** (not `/`), U+00A1–U+00A7,
   U+00A9, U+00AB, U+00AC, U+00AE, U+00B0–U+00B1, U+00B6, U+00BB, U+00BF, U+00D7, U+00F7,
   U+2016–U+2017, U+2020–U+2027, U+2030–U+203E, U+2041–U+2053, U+2055–U+205E, U+2190–U+23FF,
@@ -212,7 +214,7 @@ At each position, the first rule that applies:
 | 10 | `#` + word-start | if `#` + the word is a keyword table key: `poundKeyword`; else `punctuation` `#` (the word is lexed next) |
 | 11 | `#` otherwise | `punctuation` |
 | 12 | `` ` `` | backticked `word`: up to the next `` ` `` on the same line, backticks included; a line end or end of text first → `unterminatedBacktick` at the opening backtick; a marker inside → `markerInsideToken`; a forbidden character inside → `forbiddenCharacter` |
-| 13 | word-start, or `$` followed by a word scalar | `word` (maximal run of word scalars) |
+| 13 | word-start, or `$` followed by a word scalar | `word` (maximal run of word scalars and `$`) |
 | 14 | `0`–`9` | `number` (§4.5) |
 | 15 | `.` followed by `.` or an operator scalar | `operator` (dot operator: `.` then a maximal run of `.` and operator scalars) |
 | 16 | operator scalar | `operator` (maximal run of operator scalars; `.` is not one) |

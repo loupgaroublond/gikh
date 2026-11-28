@@ -241,10 +241,11 @@ struct ModeBLexerCore {
         return false
     }
 
-    /// The end of a word whose scalars so far end just before `k`.
+    /// The end of a word whose scalars so far end just before `k`. `$` continues a word, as in
+    /// Swift (`a$b`); it starts one only before a word scalar (rule 13).
     private func wordEnd(from k: Int) throws(ModeBError) -> Int {
         var j = k
-        while try follows(j, C.isWordScalar) { j += 1 }
+        while try follows(j, { C.isWordScalar($0) || $0 == "$" }) { j += 1 }
         return j
     }
 
