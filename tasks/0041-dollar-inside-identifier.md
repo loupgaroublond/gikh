@@ -1,14 +1,14 @@
 +++
 id = "0041"
 title = "Lexer splits a name at `$`; a keyword word inside it is converted"
-status = "open"
+status = "in_progress"
 waypoint = "W04"
 kind = "bug"
 priority = 0
-owner = ""
+owner = "tests-0041 (sonnet), then an implementer"
 depends_on = []
 created = 2026-11-28T06:35:07Z
-updated = 2026-11-28T06:35:07Z
+updated = 2026-11-28T20:34:03Z
 evidence = []
 closed_reason = ""
 +++

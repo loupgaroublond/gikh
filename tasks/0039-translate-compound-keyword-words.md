@@ -1,14 +1,14 @@
 +++
 id = "0039"
 title = "Draft suggestions for the 18 words the remaining 14 keywords are built from"
-status = "open"
+status = "in_progress"
 waypoint = "W04"
 kind = "translation"
 priority = 1
-owner = ""
+owner = "translator-0039 (opus)"
 depends_on = []
 created = 2026-11-28T06:18:54Z
-updated = 2026-11-28T06:18:54Z
+updated = 2026-11-28T20:34:03Z
 evidence = []
 closed_reason = ""
 +++

@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:26Z.
+Last updated: 2026-11-28T20:36Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -139,26 +139,29 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-**Nothing is running** (as of 2026-11-28T20:26Z).
+The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
+unattended"). Started 2026-11-28T20:30Z. Every lane below has a report file and a background
+watcher that wakes the orchestrator when the file gets its verdict line or the deadline passes.
 
-- The reviewer asked to decide whether W01 and W02 may be tagged (`reviewer-w01`) stopped
-  without delivering a report on 2026-11-28 at about 06:14Z. The orchestrator did not notice and
-  the build sat idle for about 13 hours. No tags were made and nothing was lost.
-- The user will run the build under a fixed-interval `/loop` from here, so an idle orchestrator
-  is woken on a clock.
+| Agent (model) | Task | Works in | Report file | Overdue after |
+|---|---|---|---|---|
+| reviewer-tags (opus) | 0014, 0023: may W01 and W02 be tagged at `abd5e30`? | throwaway clone | `evidence/W01/tag-review.md` | 21:24Z |
+| design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
+| tests-0041 (sonnet) | 0041: tests for `$` inside identifiers | `.worktrees/t0041` | job tmp `t0041-tests-report.md` | 21:14Z |
+| translator-0039 (opus) | 0039: words for the 14 missing keywords; then common API vocabulary | `.worktrees/translate` | `evidence/translations/compound-keywords-report.md` (in the workspace) | 22:14Z |
 
 **Next, in order:**
 
-1. Write the unattended-run rules into `gikh-handover.md`: every wait has a watcher and a
-   deadline; reports are files at named paths; an agent that goes idle without its report has
-   failed; agents never end a turn waiting; keep more than one lane of work going; two kinds of
-   halt only (all done, or a show-stopper with no tentative answer); otherwise decide
-   tentatively, record it, move on; parallel agents in jj workspaces; `DECISIONS.md` is for Gikh
-   itself, process and tooling included, not the orchestrator's personal procedure.
-2. List in-flight work here with each agent's report path and overdue time.
-3. Re-run the W01/W02 tagging review (D-0023), then tag `w01-done`, `w02-done`, `w03-done` and
-   push.
-4. W04, with task 0041 (`$` inside identifiers) first.
+1. When the tagging review agrees: tag `w01-done` and `w02-done` at `abd5e30` (D-0023), then
+   `w03-done`, push the branch and tags, close tasks 0014, 0023, 0037.
+2. Task 0041: lock the new tests, then an implementer fixes the lexer.
+3. W04: record the design decisions, then test writer → lock → implementer → checks → review
+   (tasks 0044–0048).
+4. Bring the translator's words in; regenerate the keyword table.
+
+Earlier: on 2026-11-28 at about 06:14Z a reviewer went idle without a report, the orchestrator
+did not notice, and the build sat idle for about 13 hours. Nothing was lost. The handover's
+"Running unattended" section is the fix.
 
 **GUI checks and the locked screen** (the user's instruction, 2026-11-28): the user will leave
 the screen unlocked at some point and keeps the Mac awake with Amphetamine. So: build everything
