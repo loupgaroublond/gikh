@@ -103,3 +103,80 @@ Newest entries are at the bottom. IDs are never reused.
 - **Decision:** W00.1 runs `swift build --build-tests -Xswiftc -warnings-as-errors`.
 - **Alternatives:** Build only the products, as the criterion literally says.
 - **Why:** The design doc requires zero warnings in tests too; this is strictly stronger.
+
+## D-0007 — jj-native workflow in the main checkout (supersedes D-0001's worktree)
+
+- **Date:** 2026-11-28
+- **Decided by:** the user, in session; recorded by orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0001-package-skeleton.md
+- **Decision:** The repository is a colocated jj repository. The orchestrator works directly in
+  the main checkout, on top of the `attempt-003` bookmark, with jj commands (`jj commit`,
+  `jj bookmark set`, `jj git push`). The git worktree from D-0001 was removed after its commits
+  were confirmed in jj. `.claude/settings.json` sets `worktree.bgIsolation: "none"` so a
+  background session may edit this checkout. Where the handover says "git worktrees under
+  `.worktrees/`" for parallel subagents, jj workspaces are the likely replacement; the user left
+  that open ("tbd") and it will be decided when the first parallel coding task needs it.
+- **Alternatives:** Keep a git worktree (rejected by the user); a jj workspace for the
+  orchestrator (rejected by the user: "you can just work here because you're the only one").
+- **Why:** The user's instruction. Git's `HEAD` in a colocated checkout is the parent of jj's
+  working-copy change, so the git-based checks keep working unchanged.
+
+## D-0008 — Swift Testing for tests
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0001-package-skeleton.md
+- **Decision:** Tests use Swift Testing (`import Testing`, `@Test`, `#expect`), not XCTest.
+- **Alternatives:** XCTest.
+- **Why:** It is the current framework for the latest toolchain the design doc requires, and its
+  parameterized tests suit fixture-driven checks. Found unrecorded by the W00 reviewer.
+
+## D-0009 — Task validator rules beyond the handover's minimum
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0004-task-validator.md
+- **Decision:** Besides the handover's rules, `scripts/validate_tasks.py` rejects: unknown
+  fields; a priority outside 0–9; a waypoint that is not W00–W08, W09a–W09e or W10–W12; an id that
+  is not four digits; a file name that is not `<id>-<slug>.md`; duplicate ids; `depends_on` naming
+  a missing task; `updated` before `created`; `in_progress` or `review` with no owner; `wontfix`
+  with no evidence or no `closed_reason`; evidence that is not a non-empty regular file under
+  `evidence/`.
+- **Alternatives:** Only the three rules in W00.4.
+- **Why:** Each rule closes a way for a task file to claim more than it shows. The evidence rule
+  came from the W00 review (an empty file, a directory or `/etc/hosts` used to count).
+
+## D-0010 — Lock and check runner hardened after the W00 review
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00 (claude-sonnet) findings
+- **Tasks:** tasks/0007-harden-lock-after-review.md
+- **Decision:** The independent W00 review (`evidence/W00/review.md`) agreed on W00.1–W00.5 but
+  found ways to change or neutralise a locked test with `check.sh` still green. Changes, which
+  extend D-0003:
+  1. **`scripts/` is locked too**, in the same manifest. A change to a check, the runner, the
+     lock verifier or the task validator needs a reviewed decision, like a change to a test.
+     Adding a new script (a new waypoint's checks) needs no decision.
+  2. **Merge commits are examined.** Every locked file and manifest entry in a merge must match
+     one of its parents, and no parent's manifest entry may be dropped.
+  3. **The history base is a pinned commit** (`18fae58`), not the branch name `main`.
+  4. **A `Lock-Change:` trailer must cite a decision that names every changed path and has a
+     `Reviewed by:` line**, and a decision can back only one lock change.
+  5. **Uncommitted changes to locked paths fail verification**, and `check.sh --log` refuses to
+     write an evidence log from a tree with uncommitted changes (`--allow-dirty` exists for the
+     logged failure demonstrations; the log header then says `tree DIRTY`).
+  6. **Symlinks under `Tests/` or `scripts/` are rejected.**
+  7. **Every `.swift` file under `Tests/` must be compiled by a test target** (checked against
+     `swift package describe`), so `exclude:` in `Package.swift` cannot switch a test off.
+     Fixtures and golden files, including `.swift` ones, live in directories named `Fixtures`
+     under `Tests/`, where they are locked but not compiled.
+  8. **New check W00.7** runs `swift test` and requires at least the number of tests in
+     `scripts/checks/expected-test-count` (locked; raised whenever tests are locked).
+  9. **Required check IDs.** Each waypoint lists its IDs in `scripts/checks/<waypoint>.ids`.
+     `check.sh` fails if an ID listed now, or at any `w*-done` tag, is no longer registered.
+  10. **W00.6** also requires the pushed branch to contain the tag's commit; the output of
+      `git ls-remote --tags origin` is saved as evidence when a waypoint is tagged.
+- **Alternatives:** Tag W00 as reviewed and record the gaps as accepted risks.
+- **Why:** The handover requires the lock to be airtight, and rewritten tests sank the earlier
+  attempts. Not fixed: file-mode changes on locked files are not detected (a mode change cannot
+  alter what a test asserts), and the progress marker is not cross-checked against tags.

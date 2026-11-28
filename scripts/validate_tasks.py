@@ -5,8 +5,8 @@
 
 Each tasks/NNNN-slug.md must start with TOML frontmatter between +++ lines,
 with every required field and valid values. A done task needs evidence; a
-wontfix task needs evidence and a closed_reason; every evidence path must
-exist. tasks/TEMPLATE.md is checked for shape only.
+wontfix task needs evidence and a closed_reason; every evidence path must be
+a non-empty file under evidence/. tasks/TEMPLATE.md is checked for shape only.
 """
 import datetime
 import re
@@ -76,8 +76,13 @@ def check_file(path: Path, root: Path, is_template: bool) -> tuple[dict | None, 
     if data["status"] in ("in_progress", "review") and not data["owner"].strip():
         errors.append(f"status is {data['status']} but owner is empty")
     for evidence in data["evidence"]:
-        if not (root / evidence).exists():
-            errors.append(f"evidence path does not exist: {evidence}")
+        target = root / evidence
+        if not evidence.startswith("evidence/") or ".." in evidence.split("/"):
+            errors.append(f"evidence must be a path under evidence/: '{evidence}'")
+        elif not target.is_file() or target.is_symlink():
+            errors.append(f"evidence path is not an existing file: {evidence}")
+        elif target.stat().st_size == 0:
+            errors.append(f"evidence file is empty: {evidence}")
     return data, errors
 
 

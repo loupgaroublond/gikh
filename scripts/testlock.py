@@ -1,66 +1,96 @@
 #!/usr/bin/env python3
-"""Test lock: every file under Tests/ is checksummed in Tests/tests.lock.
+"""Lock: every file under Tests/ and scripts/ is checksummed in Tests/tests.lock.
 
-  testlock.py verify [--root DIR] [--no-git]
+  testlock.py verify [--root DIR] [--tree-only]
   testlock.py add PATH...            lock new files (never changes an entry)
-  testlock.py relock D-NNNN PATH...  replace entries; needs a DECISIONS.md entry
+  testlock.py relock D-NNNN PATH...  replace entries; needs a reviewed DECISIONS.md entry
 
 verify fails when:
-  - a locked file is missing or its SHA-256 differs from the manifest
-  - a file exists under Tests/ that is not in the manifest
-  - (git) a commit since main changes the manifest together with other files
-  - (git) a commit since main changes or removes an existing manifest entry
-    without a "Lock-Change: D-NNNN" trailer naming an entry in DECISIONS.md
-  - (git) a commit since main changes files under Tests/ together with files
-    outside Tests/ (tests are committed on their own)
+   1. a locked file is missing or its SHA-256 differs from the manifest
+   2. a file under Tests/ or scripts/ is not in the manifest
+   3. a symlink exists under Tests/ or scripts/
+  and, unless --tree-only (used by the self-test on a plain directory):
+   4. locked files or the manifest have uncommitted changes
+   5. a commit since the pinned base changes the manifest together with other files
+   6. a commit since the base changes or removes a manifest entry without a
+      "Lock-Change: D-NNNN" trailer; the cited DECISIONS.md entry must name every
+      changed path, carry a "Reviewed by:" line, and be cited by one commit only
+   7. a commit since the base changes files under Tests/ together with files
+      outside Tests/ (tests are committed on their own)
+   8. a merge commit holds a locked file or manifest entry that matches none of
+      its parents, or drops a parent's manifest entry
+   9. a .swift file under Tests/ (outside a Fixtures directory) is not compiled
+      by a test target, per `swift package describe`
+
+In a jj colocated checkout git's HEAD is the parent of the working-copy change,
+so "committed" means made with `jj commit` (or described and followed by `jj new`).
 """
 import hashlib
+import json
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 MANIFEST = "Tests/tests.lock"
-BASE = "main"
+ROOTS = ("Tests", "scripts")
+# The commit attempt-003 started from. A fixed hash, so moving `main` hides nothing.
+BASE = "18fae58c33c079cc5172a0215757820e81b88a09"
+SKIP_NAMES = {".DS_Store"}
+SKIP_PARTS = {"__pycache__"}
 
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def read_manifest(root: Path) -> dict[str, str]:
+def parse_manifest(text: str, where: str) -> dict[str, str]:
     entries: dict[str, str] = {}
-    path = root / MANIFEST
-    if not path.exists():
-        return entries
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for number, line in enumerate(text.splitlines(), 1):
         if not line.strip() or line.startswith("#"):
             continue
         match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
         if not match:
-            sys.exit(f"{MANIFEST}:{number}: malformed line")
+            sys.exit(f"{where}:{number}: malformed line")
         if match.group(2) in entries:
-            sys.exit(f"{MANIFEST}:{number}: duplicate entry {match.group(2)}")
+            sys.exit(f"{where}:{number}: duplicate entry {match.group(2)}")
         entries[match.group(2)] = match.group(1)
     return entries
 
 
+def read_manifest(root: Path) -> dict[str, str]:
+    path = root / MANIFEST
+    return parse_manifest(path.read_text(encoding="utf-8"), MANIFEST) if path.exists() else {}
+
+
 def write_manifest(root: Path, entries: dict[str, str]) -> None:
-    lines = ["# Locked test files: sha256, two spaces, path. See scripts/testlock.py."]
+    lines = ["# Locked files: sha256, two spaces, path. See scripts/testlock.py and DECISIONS.md D-0003."]
     lines += [f"{digest}  {name}" for name, digest in sorted(entries.items())]
     (root / MANIFEST).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def test_files(root: Path) -> list[str]:
-    tests = root / "Tests"
-    if not tests.is_dir():
-        return []
-    found = []
-    for path in sorted(tests.rglob("*")):
-        relative = path.relative_to(root).as_posix()
-        if path.is_file() and relative != MANIFEST and path.name != ".DS_Store":
-            found.append(relative)
-    return found
+def lockable(name: str) -> bool:
+    parts = name.split("/")
+    return (parts[0] in ROOTS and name != MANIFEST
+            and parts[-1] not in SKIP_NAMES and not SKIP_PARTS.intersection(parts))
+
+
+def scan(root: Path) -> tuple[list[str], list[str]]:
+    """Returns (regular files, symlinks) under the locked roots."""
+    files, links = [], []
+    for top in ROOTS:
+        stack = [root / top] if (root / top).exists() or (root / top).is_symlink() else []
+        while stack:
+            path = stack.pop()
+            name = path.relative_to(root).as_posix()
+            if path.is_symlink():
+                links.append(name)
+            elif path.is_dir():
+                if path.name not in SKIP_PARTS:
+                    stack.extend(path.iterdir())
+            elif lockable(name):
+                files.append(name)
+    return sorted(files), sorted(links)
 
 
 def git(root: Path, *args: str) -> str:
@@ -69,60 +99,140 @@ def git(root: Path, *args: str) -> str:
     ).stdout
 
 
+def manifest_at(root: Path, commit: str) -> dict[str, str]:
+    try:
+        return parse_manifest(git(root, "show", f"{commit}:{MANIFEST}"), f"{commit[:9]}:{MANIFEST}")
+    except subprocess.CalledProcessError:
+        return {}
+
+
+def locked_blobs(root: Path, commit: str) -> dict[str, str]:
+    blobs = {}
+    for line in git(root, "ls-tree", "-r", commit, "--", *ROOTS).splitlines():
+        meta, name = line.split("\t", 1)
+        if lockable(name):
+            blobs[name] = meta.split()[2]
+    return blobs
+
+
+def decision_section(decisions: str, decision: str) -> str | None:
+    match = re.search(rf"^## {decision}\b.*?(?=^## |\Z)", decisions, re.MULTILINE | re.DOTALL)
+    return match.group(0) if match else None
+
+
 def verify_history(root: Path) -> list[str]:
     problems = []
-    decisions = (root / "DECISIONS.md").read_text(encoding="utf-8") if (root / "DECISIONS.md").exists() else ""
-    commits = None
-    for base in (BASE, f"origin/{BASE}"):  # a fresh clone has only origin/main
-        try:
-            commits = git(root, "rev-list", "--no-merges", f"{base}..HEAD").split()
-            break
-        except subprocess.CalledProcessError:
-            continue
-    if commits is None:
-        return [f"cannot list commits since {BASE}: neither {BASE} nor origin/{BASE} exists"]
-    for commit in commits:
+    decisions_path = root / "DECISIONS.md"
+    decisions = decisions_path.read_text(encoding="utf-8") if decisions_path.exists() else ""
+    try:
+        lines = git(root, "rev-list", "--parents", f"{BASE}..HEAD").splitlines()
+    except subprocess.CalledProcessError:
+        return [f"cannot list commits since the pinned base {BASE[:9]}"]
+    cited: dict[str, str] = {}
+    for line in lines:
+        commit, *parents = line.split()
         short = commit[:9]
-        files = [f for f in git(root, "show", "--name-only", "--format=", commit).splitlines() if f]
-        touches_tests = [f for f in files if f.startswith("Tests/") and f != MANIFEST]
+        after = manifest_at(root, commit)
+        if len(parents) > 1:
+            parent_manifests = [manifest_at(root, p) for p in parents]
+            for name, digest in after.items():
+                if not any(m.get(name) == digest for m in parent_manifests):
+                    problems.append(f"merge {short} has a manifest entry from neither parent: {name}")
+            for manifest in parent_manifests:
+                for name in manifest:
+                    if name not in after:
+                        problems.append(f"merge {short} drops the manifest entry for {name}")
+            parent_blobs = [locked_blobs(root, p) for p in parents]
+            for name, blob in locked_blobs(root, commit).items():
+                if not any(b.get(name) == blob for b in parent_blobs):
+                    problems.append(f"merge {short} holds a version of {name} that is in neither parent")
+            continue
+        if not parents:
+            continue
+        files = [f for f in git(root, "diff", "--name-only", parents[0], commit).splitlines() if f]
+        in_tests = [f for f in files if f.startswith("Tests/") and f != MANIFEST]
         outside = [f for f in files if not f.startswith("Tests/")]
         if MANIFEST in files and len(files) > 1:
             problems.append(f"commit {short} changes {MANIFEST} together with other files")
-        if touches_tests and outside:
+        if in_tests and outside:
             problems.append(f"commit {short} changes test files together with non-test files ({outside[0]})")
-        if MANIFEST in files:
-            diff = git(root, "show", "--format=", "--unified=0", commit, "--", MANIFEST)
-            removed = [l for l in diff.splitlines() if re.match(r"-[0-9a-f]{64}  ", l)]
-            if removed:
-                message = git(root, "show", "-s", "--format=%B", commit)
-                trailer = re.search(r"^Lock-Change: (D-\d{4})$", message, re.MULTILINE)
-                if not trailer:
-                    problems.append(f"commit {short} changes a locked entry without a Lock-Change: D-NNNN trailer")
-                elif f"## {trailer.group(1)}" not in decisions:
-                    problems.append(f"commit {short} cites {trailer.group(1)}, which is not in DECISIONS.md")
+        before = manifest_at(root, parents[0])
+        changed = sorted(n for n, d in before.items() if after.get(n) != d)
+        if not changed:
+            continue
+        message = git(root, "show", "-s", "--format=%B", commit)
+        trailer = re.search(r"^Lock-Change: (D-\d{4})$", message, re.MULTILINE)
+        if not trailer:
+            problems.append(f"commit {short} changes the locked entry {changed[0]} without a Lock-Change: D-NNNN trailer")
+            continue
+        decision = trailer.group(1)
+        section = decision_section(decisions, decision)
+        if decision in cited:
+            problems.append(f"{decision} is cited by two lock changes ({cited[decision]} and {short})")
+        cited[decision] = short
+        if section is None:
+            problems.append(f"commit {short} cites {decision}, which is not in DECISIONS.md")
+            continue
+        if not re.search(r"\*\*Reviewed by:\*\* *\S", section):
+            problems.append(f"commit {short} cites {decision}, which has no 'Reviewed by:' sign-off")
+        for name in changed:
+            if name not in section:
+                problems.append(f"commit {short} changes {name}, which {decision} does not name")
     return problems
 
 
-def verify(root: Path, use_git: bool) -> int:
+def verify_targets(root: Path) -> list[str]:
+    """Every .swift file under Tests/ outside a Fixtures directory is compiled by a test target."""
+    if not (root / "Package.swift").exists():
+        return []
+    try:
+        described = subprocess.run(
+            ["swift", "package", "--package-path", str(root), "describe", "--type", "json"],
+            check=True, capture_output=True, text=True).stdout
+        targets = json.loads(described[described.index("{"):])["targets"]
+    except (subprocess.CalledProcessError, ValueError, KeyError) as error:
+        return [f"cannot describe the package: {error}"]
+    compiled = set()
+    for target in targets:
+        if target["type"] == "test":
+            if not target["path"].startswith("Tests/"):
+                return [f"test target {target['name']} lives outside Tests/ ({target['path']})"]
+            compiled.update(f"{target['path']}/{source}" for source in target["sources"])
+    files, _ = scan(root)
+    return [
+        f"test source is not compiled by any test target: {name}"
+        for name in files
+        if name.startswith("Tests/") and name.endswith(".swift")
+        and "Fixtures" not in name.split("/") and name not in compiled
+    ]
+
+
+def verify(root: Path, tree_only: bool) -> int:
     entries = read_manifest(root)
     problems = []
+    files, links = scan(root)
+    for name in links:
+        problems.append(f"symlink under a locked directory: {name}")
     for name, digest in sorted(entries.items()):
         path = root / name
-        if not path.is_file():
+        if not path.is_file() or path.is_symlink():
             problems.append(f"locked file missing: {name}")
         elif sha(path) != digest:
             problems.append(f"locked file changed without a manifest update: {name}")
-    for name in test_files(root):
+    for name in files:
         if name not in entries:
-            problems.append(f"file under Tests/ is not locked: {name}")
-    if use_git:
+            problems.append(f"file is not locked: {name}")
+    if not tree_only:
+        for line in git(root, "status", "--porcelain", "--", *ROOTS).splitlines():
+            problems.append(f"uncommitted change to a locked path: {line[3:]}")
         problems += verify_history(root)
+        problems += verify_targets(root)
     for problem in problems:
         print(problem)
     if problems:
-        print(f"test lock: {len(problems)} problem(s); first: {problems[0]}")
+        print(f"lock: {len(problems)} problem(s); first: {problems[0]}")
         return 1
-    print(f"test lock: {len(entries)} locked file(s) verified")
+    print(f"lock: {len(entries)} locked file(s) verified")
     return 0
 
 
@@ -133,28 +243,29 @@ def main() -> int:
         index = args.index("--root")
         root = Path(args[index + 1]).resolve()
         del args[index:index + 2]
-    use_git = "--no-git" not in args
-    args = [a for a in args if a != "--no-git"]
+    tree_only = "--tree-only" in args
+    args = [a for a in args if a != "--tree-only"]
     if not args:
         sys.exit(__doc__)
     command, rest = args[0], args[1:]
     if command == "verify":
-        return verify(root, use_git)
+        return verify(root, tree_only)
     if command in ("add", "relock"):
+        decision = ""
         if command == "relock":
             if not rest or not re.fullmatch(r"D-\d{4}", rest[0]):
                 sys.exit("relock needs a decision ID: testlock.py relock D-NNNN PATH...")
             decision, rest = rest[0], rest[1:]
             decisions = (root / "DECISIONS.md").read_text(encoding="utf-8")
-            if f"## {decision}" not in decisions:
+            if decision_section(decisions, decision) is None:
                 sys.exit(f"{decision} is not in DECISIONS.md")
         entries = read_manifest(root)
         for argument in rest:
             target = Path(argument).resolve()
-            files = [p for p in sorted(target.rglob("*")) if p.is_file()] if target.is_dir() else [target]
-            for path in files:
+            found = [p for p in sorted(target.rglob("*")) if p.is_file()] if target.is_dir() else [target]
+            for path in found:
                 name = path.relative_to(root).as_posix()
-                if not name.startswith("Tests/") or name == MANIFEST or path.name == ".DS_Store":
+                if not lockable(name) or path.is_symlink():
                     continue
                 digest = sha(path)
                 if command == "add" and name in entries and entries[name] != digest:

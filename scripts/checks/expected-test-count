@@ -1,0 +1,2 @@
+# Minimum number of tests `swift test` must run (check W00.7). Raise it when tests are locked; never lower it.
+1

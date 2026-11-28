@@ -1,0 +1,8 @@
+# Check IDs W00 registers. Listed IDs must stay registered (see scripts/check.sh).
+W00.1
+W00.2
+W00.3
+W00.4
+W00.5
+W00.6
+W00.7

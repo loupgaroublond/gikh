@@ -44,14 +44,18 @@ check_w00_3() {
     mkdir -p "$tmp/Tests/T"
     echo "original" > "$tmp/Tests/T/a.swift"
     printf '%s  %s\n' "$(shasum -a 256 "$tmp/Tests/T/a.swift" | cut -d' ' -f1)" "Tests/T/a.swift" > "$tmp/Tests/tests.lock"
-    python3 scripts/testlock.py verify --no-git --root "$tmp" >/dev/null || { rm -rf "$tmp"; echo "verifier rejected an untouched tree"; return 1; }
+    python3 scripts/testlock.py verify --tree-only --root "$tmp" >/dev/null || { rm -rf "$tmp"; echo "verifier rejected an untouched tree"; return 1; }
     echo "edited" > "$tmp/Tests/T/a.swift"
-    if python3 scripts/testlock.py verify --no-git --root "$tmp" >/dev/null; then rm -rf "$tmp"; echo "verifier accepted an edited locked file"; return 1; fi
+    if python3 scripts/testlock.py verify --tree-only --root "$tmp" >/dev/null; then rm -rf "$tmp"; echo "verifier accepted an edited locked file"; return 1; fi
     echo "original" > "$tmp/Tests/T/a.swift"
     echo "new" > "$tmp/Tests/T/b.swift"
-    if python3 scripts/testlock.py verify --no-git --root "$tmp" >/dev/null; then rm -rf "$tmp"; echo "verifier accepted an unlocked test file"; return 1; fi
-    rm "$tmp/Tests/T/b.swift" "$tmp/Tests/T/a.swift"
-    if python3 scripts/testlock.py verify --no-git --root "$tmp" >/dev/null; then rm -rf "$tmp"; echo "verifier accepted a missing locked file"; return 1; fi
+    if python3 scripts/testlock.py verify --tree-only --root "$tmp" >/dev/null; then rm -rf "$tmp"; echo "verifier accepted an unlocked test file"; return 1; fi
+    rm "$tmp/Tests/T/b.swift"
+    mkdir "$tmp/Elsewhere"
+    ln -s ../../Elsewhere "$tmp/Tests/T/link"
+    if python3 scripts/testlock.py verify --tree-only --root "$tmp" >/dev/null; then rm -rf "$tmp"; echo "verifier accepted a symlink under Tests/"; return 1; fi
+    rm "$tmp/Tests/T/link" "$tmp/Tests/T/a.swift"
+    if python3 scripts/testlock.py verify --tree-only --root "$tmp" >/dev/null; then rm -rf "$tmp"; echo "verifier accepted a missing locked file"; return 1; fi
     rm -rf "$tmp"
     echo "test lock verified; verifier self-test passed"
 }
@@ -104,9 +108,24 @@ check_w00_6() {
     git rev-parse -q --verify refs/tags/w00-done >/dev/null || { echo "tag w00-done does not exist"; return 1; }
     git merge-base --is-ancestor refs/tags/w00-done HEAD || { echo "tag w00-done is not an ancestor of HEAD"; return 1; }
     git rev-parse -q --verify refs/remotes/origin/attempt-003 >/dev/null || { echo "branch attempt-003 has not been pushed to origin"; return 1; }
+    git merge-base --is-ancestor refs/tags/w00-done refs/remotes/origin/attempt-003 || { echo "the pushed attempt-003 does not contain w00-done"; return 1; }
     echo "w00-done tagged; attempt-003 pushed"
 }
 
+# Not a handover criterion: the locked tests must actually run and pass, and
+# at least as many as the lock expects (a test cannot quietly stop running).
+check_w00_7() {
+    local output count expected
+    output="$(swift test -Xswiftc -warnings-as-errors 2>&1)" || { echo "$output"; echo "swift test failed"; return 1; }
+    echo "$output"
+    count="$(echo "$output" | sed -n 's/.*Test run with \([0-9][0-9]*\) tests\{0,1\}.*passed.*/\1/p' | tail -n 1)"
+    expected="$(grep -v '^#' scripts/checks/expected-test-count)"
+    [ -n "$count" ] || { echo "could not read the test count from swift test output"; return 1; }
+    [ "$count" -ge "$expected" ] || { echo "only $count tests ran; scripts/checks/expected-test-count requires at least $expected"; return 1; }
+    echo "$count tests ran and passed (at least $expected required)"
+}
+
+register W00.7 "swift test: locked tests run and pass" check_w00_7
 register W00.1 "swift build (with tests), warnings as errors" check_w00_1
 register W00.2 "check.sh prints PASS/FAIL per check and fails on any FAIL" check_w00_2
 register W00.3 "locked test files match Tests/tests.lock" check_w00_3
