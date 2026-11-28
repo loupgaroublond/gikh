@@ -691,3 +691,39 @@ Newest entries are at the bottom. IDs are never reused.
   design's three ranges, so rule 1 is a second predicate, `isForbiddenInName`; no locked test
   changed.
 
+## D-0029 — Lock change: `nonsending` joins the keyword list (115 spellings)
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), prepared by prep-lockchg (claude-opus)
+- **Tasks:** tasks/0038-nonsending-keyword.md
+- **Reviewed by:** reviewer-lockchg (claude-opus), independent; sign-off for the exact content hashed in
+  `evidence/W00/review-7-d0028-d0029.md`
+- **Locked paths changed:** `Tests/GikhCoreTests/W03_1_KeywordTable.swift` (the count and
+  expected-issue lines only).
+- **Decision:** `SwiftKeywords.all` gains `nonsending`, between `macro` and `safe` in the group
+  "Keywords from Swift 5.5–6.2 missing from the reference's list" (115 spellings; first and last
+  stay `associatedtype` and `unsafe`). swift-syntax 604.0.0 (`050f1a3`, the pinned version, as
+  used by the Swift 6.4.2 toolchain) has `case nonsending` in `Keyword` (`Keyword.swift`:159,
+  spelling `"nonsending"`), used in `nonisolated(nonsending)`. In the locked W03.1 test:
+  - `theListOfSwiftKeywordsIsPinned`: 114 → 115 (twice);
+  - the fixture lexicon has no word `nonsending`, so `W03ExpectedTable.issues` gains
+    `missing("nonsending")` after `missing("macro")` (`SwiftKeywords.all` order), and its doc
+    comment says 66;
+  - the counts derived from that list: 65 → 66 (generated issues, twice), 115 → 116 and
+    114 → 115 (`everySwiftKeywordHasExactlyOneRowOrOneIssue`), 64 → 65 and 66 → 67 (the four
+    §2.3 "adding/deleting changes the table" tests).
+  The suggestion אומשיקנדיק gets `keyword: true` back; the compiled table (W03.7) has 115 rows.
+  `docs/mode-b-lexer.md` and `docs/w03-test-plan.md` are updated to match (not locked).
+- **What does not change:** every row, every other expected issue and its order, every
+  assertion's meaning. The test function name `generatedIssuesAreExactlyTheSixtyFiveOfThePlanInOrder`
+  is left as it is (renaming it is not needed to fix the count).
+- **Alternatives:** keep `nonsending` an ordinary word (rejected: it is a keyword in Swift 6.2+,
+  and Mode B would then leave a keyword spelled by a dictionary-5 word); add it at the end of
+  the list (rejected: the test pins `last == "unsafe"`, which would be a second change).
+- **Why:** a locked test may change only to fix a genuine bug in it (handover, "Tests"): the
+  pinned list was incomplete against the toolchain's own keyword set, and the counts follow
+  from the list.
+- **Follow-up from the review (N5):** swift-syntax 604 also has `accesses` and `initializes`
+  (init-accessor effects, SE-0400), which the list lacks; and the list's exclusion of
+  experimental spellings is not written down. Task 0058.
+
