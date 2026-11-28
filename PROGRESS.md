@@ -154,12 +154,13 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
 | impl-hardening (opus) | 0026–0029, 0040: implementation against 33 locked tests (D-0026) | `.worktrees/hardening` | `evidence/W02/followups-implementation-report.md` (in the workspace) | 21:37Z |
 | prep-lockchg (opus) | 0008, 0032, 0038: three lock changes prepared for review | `.worktrees/lockchg` | job tmp `lockchg-report.md` | 21:48Z |
-| (shell) | every non-GUI check at the head | `.worktrees/checks` | job tmp `nongui-check.log` | 21:10Z |
 
 **Next, in order:**
 
 1. W01, W02, W03 are tagged and pushed (D-0027). Queued for when the GUI hold lifts: one full
-   `check.sh` run at the head, with its log. Meanwhile every non-GUI check runs at the head.
+   `check.sh` run at the head, with its log. Every non-GUI check passes at `b437644`, the commit
+   where the tag checks were locked (`evidence/W03/check-after-tags-non-gui.log`; W01.6 and W01.8
+   skipped).
 2. Task 0041 is done: `$` inside identifiers (12 locked tests, check W04.0, 205 tests pass).
    Next there: lock the follow-up tests, then an implementer (tasks 0026–0030).
 3. W04: record the design decisions, then test writer → lock → implementer → checks → review
