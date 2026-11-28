@@ -691,6 +691,73 @@ Newest entries are at the bottom. IDs are never reused.
   design's three ranges, so rule 1 is a second predicate, `isForbiddenInName`; no locked test
   changed.
 
+## D-0028 — Lock change: the verifier locks `Spikes/` and rejects a shallow or grafted repository
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), prepared by prep-lockchg (claude-opus)
+- **Tasks:** tasks/0008-reject-shallow-repository.md, tasks/0032-lock-spike-fixtures.md
+- **Reviewed by:** reviewer-lockchg (claude-opus), independent. Refused once
+  (`evidence/W00/review-7-d0028-d0029.md`, a hole in the build-output exclusion); sign-off after
+  the rework in `evidence/W00/review-8-d0028.md`, for `scripts/testlock.py` with SHA-256
+  `c90a498af202feb2bb503a49b430848499437bfee76ffa709c2ce0de07c7615b`
+- **Locked paths changed:** `scripts/testlock.py`. No file under `Tests/` changes. The manifest
+  gains one entry per tracked file under `Spikes/` (24 files; additions, not changes).
+- **Decision:**
+  1. **`Spikes/` is a lock root** next to `Tests/` and `scripts/` (task 0032; W01 tag review
+     finding M1). Every file under `Spikes/` must be in `Tests/tests.lock` with its checksum; an
+     edited, added, deleted or symlinked file fails, and HEAD must hold exactly the locked
+     content (rule 4), as for the other roots. The manifest stays the single file
+     `Tests/tests.lock`.
+  2. **Build output directly inside a fixture directory is not locked.** The spike packages and
+     Xcode projects build in place. A path `Spikes/<fixture>/X/…` where X is `.build` or
+     `.swiftpm` or ends in `.xcodeproj` or `.xcworkspace` is neither scanned nor lockable
+     (`DerivedData` lives inside `.build`, `xcuserdata` inside the `.xcodeproj`). The exclusion is
+     anchored at that one level: deeper, such a name is scanned like any file, because SwiftPM
+     compiles sources in a target subdirectory named, for example, `DerivedData` (review 7, B1).
+     In exchange, HEAD tracking any excluded path is a failure, so the exclusion cannot hide a
+     committed fixture. Only `Spikes/` gets this exclusion; `Tests/` and `scripts/` are scanned as
+     before. The tracked `Package.resolved` files are sources and are locked.
+  3. **Rules that stay as they are:** "tests are committed alone" (rule 7) and the test-target
+     compile rule (rule 9) still apply to `Tests/` only; `Spikes/` is treated like `scripts/`.
+     Rule 9 already ignores every `.swift` file outside `Tests/`, so the spike sources cannot
+     trip it.
+  4. **A shallow or grafted repository fails** (task 0008; review 7, S1): rule 4 fails when
+     `git rev-parse --is-shallow-repository` does not print `false`, and when the file
+     `git rev-parse --git-path info/grafts` names exists (git still honours grafts, and
+     `--no-replace-objects` does not turn them off). `--tree-only` is unaffected.
+  5. **Paths are read exactly.** `ls-tree` and `diff` use `-z`: without it git quotes non-ASCII
+     names (`Spikes/names/Sources/פרוב/main.swift`), and those would never match the disk. The
+     history diff uses `--no-renames`, so a moved file shows both its old and new path and rules
+     5 and 7 see both (review 7, N1); this only adds paths to what the rules judge.
+- **The pinned verifier:** the `w03-done` copy of `testlock.py` checks every manifest entry's
+  checksum whatever its root and scans only `Tests/` and `scripts/`, so the added `Spikes/`
+  entries pass under it and are guarded by it against edits and deletions. Adding entries is not
+  a "changed entry" for rule 6 in either copy.
+- **Accepted residuals:**
+  - (review 7, N2) In-place builds leave inputs outside the lock that a check run reads:
+    `Spikes/<fixture>/.swiftpm/` (for example `configuration/mirrors.json`), stale `.build/`
+    products (W01.1 and W01.3 do not clear `.build`; W01.4 and W01.7 do), 
+    `xcode-*/.build/DerivedData`, and files inside the generated `.xcodeproj` other than
+    `project.pbxproj` (`build.sh` runs xcodegen, which rewrites `project.pbxproj` but leaves for
+    example `xcuserdata/` and `project.xcworkspace/xcshareddata/swiftpm/configuration/` in
+    place). Same class as
+    the repository root's own `.build/` and `.swiftpm/`, which were never locked.
+  - (N3) Until a later `w*-done` tag carries this verifier, LOCK-PINNED (the `w03-done` copy)
+    protects `Spikes/` only against edits and deletions of locked entries; added files,
+    symlinks, tracked build output, shallow clones and grafts are caught by the LOCK line only.
+  - (N4) `scripts/check.sh`'s LOCK and LOCK-AFTER descriptions still say "Tests/ and scripts/"
+    (cosmetic; `check.sh` is not changed by this decision).
+- **Alternatives:** a second manifest for `Spikes/` (not needed: the old verifier accepts the
+  entries in the one manifest); excluding build-output names at any depth (refused in review 7,
+  B1); excluding all gitignored paths via `git check-ignore` (rejected: `.gitignore` is not
+  locked, so an added ignore rule could hide a fixture, and `--tree-only` has no git);
+  committing `Spikes/` alone like tests (rejected: spike changes go with the check or source
+  change that needs them, like `scripts/`); leaving `Spikes/` unlocked and relying on the W01
+  checks' structure assertions (rejected by the tag reviewer, M1).
+- **Why:** the W01 checks judge the `Spikes/` fixtures, so a fixture that can be weakened
+  silently weakens the checks; the shallow-repository hole was the residual found in the D-0012
+  sign-off review, and grafts are the same hole by another file.
+
 ## D-0029 — Lock change: `nonsending` joins the keyword list (115 spellings)
 
 - **Date:** 2026-11-28
