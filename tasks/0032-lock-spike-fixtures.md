@@ -8,7 +8,7 @@ priority = 3
 owner = ""
 depends_on = []
 created = 2026-11-28T05:50:00Z
-updated = 2026-11-28T05:50:00Z
+updated = 2026-11-28T20:42:10Z
 evidence = []
 closed_reason = ""
 +++
@@ -23,3 +23,6 @@ that.
 
 - Either `Spikes/` is added to the lock's roots (a reviewed change to `testlock.py`), or a
   decision records why not.
+
+The tag reviewer (`evidence/W01/tag-review.md`, M1) asks for this before the next waypoint is tagged:
+do it before `w04-done` (D-0027).

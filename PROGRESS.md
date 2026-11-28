@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:40Z.
+Last updated: 2026-11-28T20:42Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -13,10 +13,10 @@ Run every check: `scripts/check.sh`.
 | Waypoint | Goal | Status |
 |---|---|---|
 | **W00** Scaffolding | Infrastructure every later waypoint relies on | **done** — tag `w00-done` (`6fdb74b`), pushed |
-| **W01** Toolchain risk spike | Prove every build path and naming assumption | every check passes, screenshots taken; final review, then tag `w01-done` |
-| **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | every check passes and reviewed; tag `w02-done` follows W01's |
-| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | every check passes (37 of 37) and reviewed; tag follows W01's and W02's ◀ WE ARE HERE |
-| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | not started |
+| **W01** Toolchain risk spike | Prove every build path and naming assumption | **done** — tag `w01-done` (`abd5e30`), pushed |
+| **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
+| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
+| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | design in progress ◀ WE ARE HERE |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | not started |
@@ -30,7 +30,16 @@ Run every check: `scripts/check.sh`.
 | **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
 
-## Last waypoint reached: W00 — Scaffolding
+## Last waypoint reached: W03 — Mode B lexer and parsing
+
+W01, W02 and W03 were tagged and pushed on 2026-11-28 at 20:44Z (D-0027;
+`evidence/W03/ls-remote-after-tags.txt`). An independent reviewer reproduced the full run at
+`abd5e30` (29 of 29) and agreed on every W01 and W02 criterion, W01.1 under your module-name
+ruling (`evidence/W01/tag-review.md`). Its findings: `Spikes/` is not locked (task 0032, now due
+before `w04-done`); no scripted check yet covers the module-name mechanism you chose (task 0017,
+W04); the build system's "no rule to process file" warning (task 0018, W04).
+
+## W00 — Scaffolding (reached first)
 
 `scripts/check.sh` passes in full: 10 lines, 0 failures (`evidence/W00/check-full-pass.log`).
 Tag `w00-done` and branch `attempt-003` are on the remote at `6fdb74b`
@@ -57,7 +66,7 @@ locked like the tests, each check is a standalone script, the runner verifies th
 fails. The lock-change process (decision entry → reviewer sign-off → `Lock-Change:` trailer) was
 used for real twice. Risks that remain are listed in D-0011 and D-0012 for you to judge.
 
-## W01 — Toolchain risk spike: every check passes; being reviewed for its tag
+## W01 — Toolchain risk spike: reached
 
 `scripts/check.sh` passes in full at `abd5e30`: 29 lines, 0 failures, with the screen unlocked
 (`evidence/W02/check-full-pass.log`). Screenshots: `evidence/W01/xcode-hello.png`,
@@ -75,7 +84,7 @@ used for real twice. Risks that remain are listed in D-0011 and D-0012 for you t
 | W01.7 _(stop)_ | A deliberate error is reported at `<file>.gikh:N` by `swift build` and `xcodebuild` | PASS (`main.gikh:7`, `error.gikh:16`) |
 | W01.8 _(stop)_ | Xcode app with Yiddish product and target names builds and launches | PASS as `״העלא־אפ.app`, screenshot saved |
 
-Tasks (W01): 5 done, 1 in progress (review and tag), 1 open (0008).
+Tasks (W01): 6 done, 1 open (0008).
 
 **What the spike found** (full reports: `evidence/W01/spike-report.md`, `checks-report.md`):
 
@@ -89,7 +98,7 @@ Tasks (W01): 5 done, 1 in progress (review and tag), 1 open (0008).
 - Plugin builds print a build-system warning about `.gikh` files that warnings-as-errors does
   not catch (task 0018).
 
-## W02 — Orthography and lexicon core: every check passes; tag follows W01's
+## W02 — Orthography and lexicon core: reached
 
 | Check | What it proves | Result |
 |---|---|---|
@@ -112,9 +121,9 @@ independent sign-off (D-0018). An independent reviewer then agreed on W02.1–W0
 implementation with its own inputs and found it honest (`evidence/W02/review.md`). Its other
 findings are tasks 0026–0032 (D-0020).
 
-Tasks (W02): 5 done, 2 open (review-and-tag; translation drafting). Follow-ups: 7 open.
+Tasks (W02): 6 done; translation drafting continues. Follow-ups: 0026–0030 in progress (D-0026), 0031 and 0032 open.
 
-## Next: W03 — Mode B lexer and parsing
+## W03 — Mode B lexer and parsing: reached
 
 Design accepted (D-0021): `docs/mode-b-lexer.md`, `docs/w03-test-plan.md`, API skeleton. 81
 test functions and 66 fixtures were locked first (`evidence/W03/tests-report.md`); the
@@ -129,7 +138,6 @@ An independent reviewer agreed on W03.1–W03.6 after about 80 probes of its own
 (`evidence/W03/review.md`). It found one real defect by probing, a `$` inside an identifier
 splitting the name (task 0041), and asked for the implementer's readings to be recorded, which
 is now D-0025. Follow-up tasks: 0038–0043.
-Same footing as D-0016: W03 cannot be tagged before W01 and W02.
 
 ## How far there is to go
 
@@ -145,15 +153,14 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-tags (opus) | 0014, 0023: may W01 and W02 be tagged at `abd5e30`? | scratch copy (should have been a workspace) | `evidence/W01/tag-review.md` | 21:24Z |
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
 | tests-hardening (sonnet) | 0026–0030: tests for the W02 review follow-ups (D-0026) | `.worktrees/hardening` | job tmp `hardening-tests-report.md` | 21:30Z |
 | translator-0039 (opus) | 0039: words for the 14 missing keywords; then common API vocabulary | `.worktrees/translate` | `evidence/translations/compound-keywords-report.md` (in the workspace) | 22:14Z |
 
 **Next, in order:**
 
-1. When the tagging review agrees: tag `w01-done` and `w02-done` at `abd5e30` (D-0023), then
-   `w03-done`, push the branch and tags, close tasks 0014, 0023, 0037.
+1. W01, W02, W03 are tagged and pushed (D-0027). Queued for when the GUI hold lifts: one full
+   `check.sh` run at the head, with its log. Meanwhile every non-GUI check runs at the head.
 2. Task 0041 is done: `$` inside identifiers (12 locked tests, check W04.0, 205 tests pass).
    Next there: lock the follow-up tests, then an implementer (tasks 0026–0030).
 3. W04: record the design decisions, then test writer → lock → implementer → checks → review
@@ -195,6 +202,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0027](DECISIONS.md) W01, W02, W03 tagged; where `w03-done` points; tag checks
 - [D-0026](DECISIONS.md) **tentative** answers to four W02 review findings; real-lexicon check
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.

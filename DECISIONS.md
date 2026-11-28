@@ -655,3 +655,31 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** each closes a way for text that looks right to be a different name to the compiler,
   or for English to pass as Yiddish, which the design forbids. Failing early is the cheapest
   behaviour to relax later.
+
+## D-0027 — W01, W02 and W03 are tagged; where `w03-done` points; tag checks
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0014-review-tag-w01.md, tasks/0023-review-tag-w02.md,
+  tasks/0037-review-tag-w03.md, tasks/0032-lock-spike-fixtures.md
+- **Decision:**
+  1. `w01-done` and `w02-done` are on `abd5e30` (D-0023), after an independent reviewer agreed
+     and reproduced the full run there, 29 of 29 (`evidence/W01/tag-review.md`).
+  2. `w03-done` is on `d07dceb`, the commit of the full run that passed 37 of 37 on a clean tree
+     (`evidence/W03/check.log`); the W03 review (`evidence/W03/review.md`) was committed after it,
+     as D-0005 describes.
+  3. Each waypoint's tag has a check like W00.6, named `W01.tag`, `W02.tag`, `W03.tag`: the tag
+     exists, is an ancestor of `HEAD`, and the pushed branch contains it.
+  4. The tag reviewer asked for `Spikes/` to be locked before the next waypoint is tagged
+     (finding M1, task 0032). W03 was tagged without that because the only difference in
+     `Spikes/` between `abd5e30` (which the reviewer read) and `d07dceb` is two `Package.resolved`
+     files, so nothing the W01 checks judge could have been weakened. Task 0032 is done before
+     `w04-done`.
+  5. The full `check.sh` run after tagging (D-0005) includes two GUI checks. The user put GUI
+     testing on hold on 2026-11-28, so that run is queued; until then every non-GUI check is run
+     at the head and its output saved.
+- **Alternatives:** tag W03 at the head (it carries later, unrelated work); lock `Spikes/` first
+  and delay all three tags; number the tag checks (`W01.9`), which would collide with later
+  numbered checks.
+- **Why:** a tag belongs on the tree that was proven; the tags had been waiting 14 hours on a
+  review that stalled.
