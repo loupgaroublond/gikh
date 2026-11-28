@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:59Z.
+Last updated: 2026-11-28T21:00Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -152,7 +152,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
-| prep-lockchg (opus) | 0008, 0032, 0038: three lock changes prepared for review | `.worktrees/lockchg` | job tmp `lockchg-report.md` | 21:48Z |
+| reviewer-lockchg (opus) | 0008, 0032, 0038: independent review of the prepared lock changes (to become D-0028, D-0029) | scratch copy; reads `.worktrees/lockchg` | `evidence/W00/review-7-d0028-d0029.md` | 22:01Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 22:31Z |
 | app-c-charts (sonnet) | 0053: English original of the Charts example (built, not launched) | `.mode-a/charts/` | `evidence/W09/mode-a-charts-report.md` | 21:58Z |
 | app-d-swiftdata (sonnet) | 0054: English original of the SwiftData example (built, not launched) | `.mode-a/swiftdata/` | `evidence/W09/mode-a-swiftdata-report.md` | 21:58Z |
