@@ -145,7 +145,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-tags (opus) | 0014, 0023: may W01 and W02 be tagged at `abd5e30`? | scratch clone | `evidence/W01/tag-review.md` | 21:24Z |
+| reviewer-tags (opus) | 0014, 0023: may W01 and W02 be tagged at `abd5e30`? | scratch copy (should have been a workspace) | `evidence/W01/tag-review.md` | 21:24Z |
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
 | tests-0041 (sonnet) | 0041: tests for `$` inside identifiers | `.worktrees/t0041` | job tmp `t0041-tests-report.md` | 21:14Z |
 | translator-0039 (opus) | 0039: words for the 14 missing keywords; then common API vocabulary | `.worktrees/translate` | `evidence/translations/compound-keywords-report.md` (in the workspace) | 22:14Z |

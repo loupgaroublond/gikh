@@ -24,7 +24,7 @@ This is a colocated **jj** repository. Work is jj-native (`jj commit`, `jj bookm
 - **Merge to `main` only when the user says so.**
 - **The orchestrator works in the main checkout.** It does not make a workspace or worktree for itself.
 - **Parallel coding means separate jj workspaces**, one per subagent, under `.worktrees/` (gitignored), made with `jj workspace add`. Do not use `git worktree`. Agents that build must not share a checkout: concurrent builds on the same files collide.
-- **A jj workspace has no `.git`, so `scripts/check.sh` and the lock verifier cannot run in one.** An agent that must run the checks on its own copy (a reviewer, a fresh-clone audit) gets a scratch colocated clone instead: `jj git clone --colocate <repo> <dir>`, then `jj new <commit>`. Delete it afterwards.
+- **A workspace is also the scratch copy for anything that must run on its own tree** (a reviewer running `scripts/check.sh` at an older commit, a fresh-tree audit): `jj workspace add <dir> -r <commit>`. In a colocated repo each workspace has its own `.git`, so git, `check.sh` and the lock verifier work there. Do not make separate clones.
 - **Bring each workspace's changes onto the working line yourself** (rebase or squash), after verification. Then `jj workspace forget` it and delete its directory.
 - **Commit often, and tag every waypoint you reach** (`w03-done`). Push the working branch and tags at each waypoint.
 - **Never force-push.** Never rewrite `main`.
