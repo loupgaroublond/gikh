@@ -121,6 +121,6 @@ public enum ModeBParser {
     /// swift-syntax's `Parser.parse(source:)`, and classifies every identifier token by the rules
     /// in docs/mode-b-lexer.md ("Roles").
     public static func parse(_ text: String, keywords: KeywordTable) throws(ModeBError) -> ParsedModeB {
-        fatalError("unimplemented: W03")
+        ModeBRoles.parse(try ModeBLexer(keywords: keywords).lex(text))
     }
 }

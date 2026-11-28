@@ -7,6 +7,7 @@ let usage = """
     usage: gikh transpile-for-build <input.gikh> <output.swift>
            gikh compile <file.gikh> -o <executable>
            gikh lexicon --check <directory>
+           gikh lexicon --keyword-table <directory>
            gikh --version
     """
 

@@ -1,0 +1,53 @@
+# W03 implementation: checks run directly, one at a time (GIKH_ROOT=$PWD bash scripts/checks/<ID>.sh), 2026-11-27
+# <ID> exit=<status> time=<wall> last: <last line of the check's output>
+W03.0 exit=0 time=3s last: 12 W03_0_ tests ran and passed
+W03.1 exit=0 time=2s last: 25 W03_1_ tests ran and passed
+W03.2 exit=0 time=3s last: 13 W03_2_ tests ran and passed
+W03.3 exit=0 time=2s last: 12 W03_3_ tests ran and passed
+W03.4 exit=0 time=3s last: 7 W03_4_ tests ran and passed
+W03.5 exit=0 time=2s last: 4 W03_5_ tests ran and passed
+W03.6 exit=0 time=3s last: 8 W03_6_ tests ran and passed
+W03.7 exit=1 time=3s last: gikh lexicon --keyword-table lexicon failed
+W02.0 exit=0 time=2s last: 25 W02_0_ tests ran and passed
+W02.1 exit=0 time=3s last: 13 W02_1_ tests ran and passed
+W02.2 exit=0 time=3s last: 7 W02_2_ tests ran and passed
+W02.3 exit=0 time=2s last: 5 W02_3_ tests ran and passed
+W02.4 exit=0 time=2s last: 12 W02_4_ tests ran and passed
+W02.5 exit=0 time=3s last: 6 W02_5_ tests ran and passed
+W02.6 exit=0 time=2s last: 14 W02_6_ tests ran and passed
+W02.7 exit=0 time=3s last: 14 W02_7_ tests ran and passed
+W02.8 exit=0 time=2s last: 15 W02_8_ tests ran and passed
+W02.9 exit=0 time=3s last: lexicon/ loads cleanly
+W00.1 exit=0 time=2s last: Build complete! (0.81 sec)
+W00.7 exit=0 time=3s last: 193 tests ran and passed, as expected
+W01.1 exit=0 time=2s last: Spikes/names builds with warnings as errors; target ״פרוב־מאדול exists and is imported by name
+W01.2 exit=0 time=2s last: Spikes/names builds: Date is available to פרוב through ״יסוד alone
+W01.3 exit=0 time=2s last: פרוב ran and printed exactly expected-output.txt
+W01.3b exit=0 time=2s last: names with ״ and ־ are declared, used, compiled and run
+W01.4 exit=0 time=25s last: plugin-hello built from one .gikh, printed exactly expected-output.txt, and left the tree unchanged
+W01.5 exit=0 time=5s last: gikh compile produced an executable that printed exactly expected-output.txt; nothing left beside the source
+W01.7 exit=0 time=52s last: both builds failed and named the .gikh file and line of the deliberate error
+W01.6 exit=0 time=44s last: xcode-hello built with warnings as errors, stayed running 10s, screenshot taken
+W01.8 exit=0 time=48s last: xcode-yiddish built as ״העלא־אפ.app, stayed running 10s, screenshot taken
+
+# W03.7 full output
+/Users/yankee/Documents/Projects/gikh/lexicon/suggested.yaml:392: error: keyword: true on an entry whose english is not a Swift keyword: /Users/yankee/Documents/Projects/gikh/lexicon/suggested.yaml:392 [suggested] אומשיקנדיק = nonsending
+gikh lexicon --keyword-table lexicon failed
+
+# W03.7 with lexicon/ copied to a scratch directory and only the 'keyword: true' line of suggested.yaml:392 (nonsending) removed:
+# gikh lexicon --keyword-table <copy> exits 0 and its stdout is byte-identical (cmp) to Sources/GikhCore/Generated/CompiledKeywordTable.swift
+issue: no row for keyword #available: no word for 'available'
+issue: no row for keyword #colorLiteral: no word for 'color', no word for 'Literal'
+issue: no row for keyword #elseif: no word for 'elseif'
+issue: no row for keyword #endif: no word for 'endif'
+issue: no row for keyword #fileLiteral: no word for 'file', no word for 'Literal'
+issue: no row for keyword #imageLiteral: no word for 'image', no word for 'Literal'
+issue: no row for keyword #keyPath: no word for 'key', no word for 'Path'
+issue: no row for keyword #selector: no word for 'selector'
+issue: no row for keyword #sourceLocation: no word for 'source', no word for 'Location'
+issue: no row for keyword #unavailable: no word for 'unavailable'
+issue: no row for keyword didSet: no word for 'did'
+issue: no row for keyword willSet: no word for 'will'
+issue: no row for keyword higherThan: no word for 'higher', no word for 'Than'
+issue: no row for keyword lowerThan: no word for 'lower', no word for 'Than'
+keyword table: 100 rows (32 canonical, 68 suggested) of 114 keywords, 14 issues

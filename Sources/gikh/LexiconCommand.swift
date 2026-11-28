@@ -5,9 +5,10 @@ import GikhCore
 /// load error or tier conflict on its own line (`<file>:<line>: ...` where the location is
 /// known), and returns 0 only if the lexicon loads with no error and no conflict.
 func lexiconCommand(_ arguments: [String]) -> Int32 {
-    guard arguments.count == 2, arguments[0] == "--check" else {
-        fail("lexicon takes --check <directory>\n\(usage)", status: 64)
+    guard arguments.count == 2, arguments[0] == "--check" || arguments[0] == "--keyword-table" else {
+        fail("lexicon takes --check <directory> or --keyword-table <directory>\n\(usage)", status: 64)
     }
+    if arguments[0] == "--keyword-table" { return keywordTableCommand(absoluteURL(arguments[1])) }
     let directory = absoluteURL(arguments[1])
     let lexicon: Lexicon
     do {
@@ -23,6 +24,83 @@ func lexiconCommand(_ arguments: [String]) -> Int32 {
     print(
         "\(directory.path): \(lexicon.entries.count) entries, \(lexicon.candidates.count) candidates, no conflicts")
     return 0
+}
+
+/// `gikh lexicon --keyword-table <directory>`: generates the keyword table (dictionary 1) from
+/// the lexicon in `directory` and prints the Swift source of the compiled table to standard
+/// output (docs/mode-b-lexer.md, "The compiled table"). Every issue goes to standard error. Returns
+/// non-zero, printing nothing to standard output, if the lexicon does not load, the table cannot be
+/// built, or a word the table uses is missing from the lexicon.
+func keywordTableCommand(_ directory: URL) -> Int32 {
+    func report(_ line: String) {
+        FileHandle.standardError.write(Data((line + "\n").utf8))
+    }
+    let lexicon: Lexicon
+    do {
+        lexicon = try Lexicon.load(directory: directory)
+    } catch {
+        report(describe(error))
+        return 1
+    }
+    let build: KeywordTableBuild
+    do {
+        build = try KeywordTable.generate(from: lexicon)
+    } catch {
+        report(describe(error))
+        return 1
+    }
+    for issue in build.issues {
+        report(describe(issue))
+    }
+    let missing = LexiconCheck.missingWords(in: build.table.dictionaryEntries, lexicon: lexicon)
+    for word in missing {
+        report(
+            "error: keyword table word \(word.word) is not in the lexicon (used by "
+                + word.usedBy.map(\.english.text).joined(separator: ", ") + ")")
+    }
+    if !missing.isEmpty { return 1 }
+    let canonical = build.table.rows.filter { $0.tier == .canonical }.count
+    report(
+        "keyword table: \(build.table.rows.count) rows (\(canonical) canonical, "
+            + "\(build.table.rows.count - canonical) suggested) of \(SwiftKeywords.all.count) keywords, "
+            + "\(build.issues.count) issues")
+    FileHandle.standardOutput.write(Data(build.table.swiftSource().utf8))
+    return 0
+}
+
+private func describe(_ issue: KeywordIssue) -> String {
+    switch issue {
+    case .noRow(let keyword, let reasons):
+        let why = reasons.map { reason -> String in
+            switch reason {
+            case .untranslated(let word): return "no word for '\(word)'"
+            case .ambiguous(let word, let candidates):
+                return "'\(word)' is ambiguous: " + candidates.map(describe).joined(separator: "; ")
+            case .unsupportedName: return "unsupported name"
+            }
+        }
+        return "issue: no row for keyword \(keyword): " + why.joined(separator: ", ")
+    case .sharedYiddish(let keyword, let yiddish, let entries):
+        return "issue: keyword \(keyword) is \(yiddish), which is also the word of "
+            + entries.map(describe).joined(separator: "; ")
+    }
+}
+
+private func describe(_ row: KeywordRow) -> String {
+    "\(row.english) = \(row.yiddish) [\(row.tier.rawValue)]"
+}
+
+private func describe(_ error: KeywordTableError) -> String {
+    switch error {
+    case .notASwiftKeyword(let entry):
+        return "\(entry.location): error: keyword: true on an entry whose english is not a Swift keyword: "
+            + describe(entry)
+    case .conflictingKeywordEntries(let first, let second):
+        return "\(second.location): error: a second keyword: true entry for the same English word: "
+            + "\(describe(second)); earlier: \(describe(first))"
+    case .duplicateYiddish(let first, let second):
+        return "error: two keywords have the same Yiddish: \(describe(first)) and \(describe(second))"
+    }
 }
 
 private func describe(_ reference: EntryReference) -> String {

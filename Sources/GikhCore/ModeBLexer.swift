@@ -170,7 +170,9 @@ public struct ModeBLexer: Sendable {
     /// variants and does not check orthography: a name in a non-stored form is lexed as written
     /// and does not match a keyword. Throws the first ``ModeBError`` in text order.
     public func lex(_ text: String) throws(ModeBError) -> LexedModeB {
-        fatalError("unimplemented: W03")
+        var core = ModeBLexerCore(text: text, mode: .lex(keywords))
+        try core.run()
+        return LexedModeB(source: text, tokens: core.tokens, output: String(core.output))
     }
 }
 
@@ -183,7 +185,9 @@ public enum SlashFlip {
     /// literals otherwise unchanged. Throws ``ModeBError/backslashInterpolation(position:)``,
     /// ``ModeBError/slashFormsComment(position:)`` and the `unterminated…` errors.
     public static func toModeC(_ modeB: String) throws(ModeBError) -> String {
-        fatalError("unimplemented: W03")
+        var core = ModeBLexerCore(text: modeB, mode: .flip)
+        try core.run()
+        return String(core.output)
     }
 
     /// The inverse: for every `b` that ``toModeC(_:)`` accepts, `toModeB(toModeC(b))` has exactly
@@ -192,6 +196,8 @@ public enum SlashFlip {
     /// ``ModeBError/unrepresentableSlashParen(position:)``,
     /// ``ModeBError/slashFormsComment(position:)`` and the `unterminated…` errors.
     public static func toModeB(_ modeC: String) throws(ModeBError) -> String {
-        fatalError("unimplemented: W03")
+        var flip = ModeCSlashFlip(text: modeC)
+        try flip.run()
+        return String(flip.output)
     }
 }
