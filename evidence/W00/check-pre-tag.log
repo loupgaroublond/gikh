@@ -1,4 +1,4 @@
-# check.sh 2026-11-28T02:23:52Z commit 17bec53
+# check.sh 2026-11-28T02:24:00Z commit c5726fc
 PASS W00.1 swift build (with tests), warnings as errors
 PASS W00.2 check.sh prints PASS/FAIL per check and fails on any FAIL
 PASS W00.3 locked test files match Tests/tests.lock
