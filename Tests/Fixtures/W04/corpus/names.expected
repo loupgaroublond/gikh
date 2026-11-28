@@ -1,0 +1,30 @@
+#sourceLocation(file: "/fixtures/names.gikh", line: 1)
+import _פרוב
+
+enum ״מצב {
+    case `שטאנדארט`, אנדער
+}
+protocol ״געשטאלט {}
+
+let מ = ״מצב.שטאנדארט
+let קריג = 1
+let עפעס = קריג + 1
+func מאך(אין צאל: ״צאל) -> ״צאל { צאל }
+let ז = מאך(אין: עפעס)
+let מעטא = ״מצב.Type.self
+let פראטא = ״געשטאלט.Protocol.self
+func נאמען(פון ט: ״מצב.Type) -> ״שורה { "\(ט)" }
+
+struct ״קאסטן {
+    var ווערט = 0
+    var טאפל: ״צאל {
+        get { ווערט * 2 }
+        set(נייע) { ווערט = נייע / 2 }
+    }
+}
+
+#if טעסט
+let מאדע = 1
+#else
+let מאדע = 2
+#endif

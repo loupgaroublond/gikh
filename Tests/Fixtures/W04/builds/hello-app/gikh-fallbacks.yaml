@@ -1,0 +1,5 @@
+format: 1
+fallbacks:
+  - {kind: requirement, protocol: ״בליק, english-protocol: SwiftUI.View, member: גוף, english-member: body, task: "0059"}
+  - {kind: requirement, protocol: ״אפ, english-protocol: SwiftUI.App, member: גוף, english-member: body, task: "0060"}
+# The Yiddish words are fixture placeholders. Each entry is a real bug: tasks 0059 and 0060.

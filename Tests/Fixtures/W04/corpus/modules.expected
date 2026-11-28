@@ -1,0 +1,10 @@
+#sourceLocation(file: "/fixtures/modules.gikh", line: 1)
+import _פרוב
+import _פרוב_צוגאב
+import struct _פרוב_צוגאב.״קעסטל
+import פראסט
+
+let א: _פרוב.״צאל = פראסט.פראסט־ווערט
+_פרוב.דרוקן("שלום \(א)")
+let ק = _פרוב_צוגאב.״קעסטל()
+let ב = ק.״פרוב

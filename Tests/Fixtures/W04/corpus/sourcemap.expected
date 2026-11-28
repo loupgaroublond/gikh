@@ -1,0 +1,5 @@
+#sourceLocation(file: "/fixtures/sourcemap.gikh", line: 1)
+import _פרוב
+struct ״ב: ״בליק {
+    var body: ״שורה { "\(1 / 1)" }
+}

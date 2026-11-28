@@ -1,0 +1,43 @@
+#sourceLocation(file: "/fixtures/fallback.gikh", line: 1)
+import _פרוב
+
+struct ״באגריסונג: ״בליק {
+    var body: ״שורה { "שלום" }
+    struct ״אינעווייניק {
+        var גוף = 1
+    }
+}
+
+struct ״סצענע־ביישפיל: _פרוב.״סצענע, ״לויפער {
+    var body: ״צאל { 7 }
+    func run() -> ״צאל { 0 }
+}
+
+class ״לויפער־קלאס: ״לויפער {
+    func run() -> ״צאל { 1 }
+}
+
+struct ״באדינגט: ״בליק {
+#if טעסט
+    var body: ״שורה { "א" }
+#else
+    var body: ״שורה { "ב" }
+#endif
+}
+
+struct ״שפעטער {}
+extension ״שפעטער: ״בליק {
+    var body: ״שורה { "שפעטער" }
+}
+
+struct ״פשוט {
+    var גוף = "נישט"
+    func לויפן() {}
+}
+
+func מאכן(גוף: ״צאל) -> ״צאל {
+    let לויפן = גוף + 1
+    return לויפן
+}
+let גוף = מאכן(גוף: 1)
+let אנדער = ״פשוט().גוף

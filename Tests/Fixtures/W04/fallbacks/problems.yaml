@@ -1,0 +1,9 @@
+format: 1
+fallbacks:
+  - {kind: requirement, protocol: ״א, english-protocol: Probe.A, member: ב, english-member: b, task: "9001"}
+  - {kind: requirement, protocol: ״א, english-protocol: Probe.A, member: ג, english-member: c, task: "9004"}
+  - {kind: requirement, protocol: ״א, english-protocol: Probe.A, member: ד, english-member: d, task: "9005"}
+  - {kind: requirement, protocol: ״א, english-protocol: Probe.A, member: ה, english-member: e, task: "9006"}
+  - {kind: requirement, protocol: ״א, english-protocol: Probe.A, member: ו, english-member: f, task: "9007"}
+  - {kind: requirement, protocol: ״א, english-protocol: Probe.A, member: ז, english-member: g, task: "9008"}
+# Placeholder words for the W04 tests only. None of them is a translation.

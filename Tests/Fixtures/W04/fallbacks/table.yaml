@@ -1,0 +1,6 @@
+format: 1
+fallbacks:
+  - {kind: requirement, protocol: ״בליק, english-protocol: Probe.View, member: גוף, english-member: body, task: "9001"}
+  - {kind: requirement, protocol: ״סצענע, english-protocol: Probe.Scene, member: גוף, english-member: body, task: "9002"}
+  - {kind: requirement, protocol: ״לויפער, english-protocol: Probe.Runner, member: לויפן, english-member: run, task: "9003"}
+# Placeholder words for the W04 tests only. None of them is a translation.
