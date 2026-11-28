@@ -1,9 +1,13 @@
-# check.sh 2026-11-28T02:23:16Z commit 17bec53
+# check.sh 2026-11-28T03:19:00Z commit 2a41fd880043a48a89f8fc3c8057d9d9d61a08a8 tree DIRTY
+FAIL LOCK Tests/ and scripts/ match Tests/tests.lock — lock: 2 problem(s); first: locked file changed without a manifest update: Tests/GikhCoreTests/ScaffoldTests.swift (full log: .build/check-logs/LOCK.log)
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
 PASS W00.1 swift build (with tests), warnings as errors
 PASS W00.2 check.sh prints PASS/FAIL per check and fails on any FAIL
-FAIL W00.3 locked test files match Tests/tests.lock — test lock: 1 problem(s); first: locked file changed without a manifest update: Tests/GikhCoreTests/ScaffoldTests.swift (full log: .build/check-logs/W00.3.log)
+FAIL W00.3 lock verifier rejects edited, unlocked, missing and symlinked files — lock: 2 problem(s); first: locked file changed without a manifest update: Tests/GikhCoreTests/ScaffoldTests.swift (full log: .build/check-logs/W00.3.log)
 PASS W00.4 task files are valid
 PASS W00.5 PROGRESS.md ladder and DECISIONS.md template
 FAIL W00.6 working branch pushed and w00-done tagged — tag w00-done does not exist (full log: .build/check-logs/W00.6.log)
-# 4 passed, 2 failed
+PASS W00.7 swift test runs exactly the expected number of tests and they pass
+FAIL LOCK-AFTER Tests/ and scripts/ still match after every check ran — lock: 2 problem(s); first: locked file changed without a manifest update: Tests/GikhCoreTests/ScaffoldTests.swift (full log: .build/check-logs/LOCK-AFTER.log)
+# 6 passed, 4 failed
 exit status: 1
