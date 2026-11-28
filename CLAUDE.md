@@ -1,43 +1,20 @@
 # Gikh (גיך) — Yiddish Swift Transpiler
 
-## What is this?
+Gikh is a bidirectional transpiler for writing, reading and distributing Swift code in Yiddish. The name גיך means "quick", a direct parallel to Swift.
 
-Gikh is a bidirectional transpiler that enables writing, reading, and distributing Swift code in Yiddish. The name גיך means "quick/fast" — a direct parallel to Swift.
+## Read these first
+
+- **[`gikh-design_5.md`](gikh-design_5.md)**: what Gikh is. It covers the modes, orthography, bidi marking, the lexicon, the dictionaries, the transpiler, ביבליאטעק, tooling, the example apps and the toolchain. It ends with a decision record.
+- **[`gikh-handover.md`](gikh-handover.md)**: how it gets built. It covers the orchestrator's role, branches and worktrees, task files, the progress map, the decision log, the waypoints and their exit checks, test locking, translations, when to stop, and what went wrong in earlier attempts.
 
 ## Current state
 
-**Design phase.** No implementation exists yet. The design document (`gikh-design_4.md`) is a starting point for discussion, not a finalized spec.
+Design complete; implementation not started. `main` holds only the documents. Earlier abandoned attempts are on branches `attempt-001` and `attempt-002`; read them for reference only. The superseded v4.1 design doc is in git history (commit `b9622a0`).
 
-## Design document
+## Rules that are never negotiable
 
-`gikh-design_4.md` contains the full design proposal. Key concepts:
-
-- **Three modes**: Mode A (full English `.swift`), Mode B (full Yiddish `.gikh` — source of truth), Mode C (hybrid for compilation). All modes are lossless and round-trippable. The same transpiler mechanism converts between any two modes.
-
-- **Two workflows, same mechanism**: B→C is the compiler workflow (keywords + ביבליאָטעק only, runs at build time). A↔B is the developer workflow (all dictionaries, runs at interaction time for importing/rendering code).
-
-- **ביבליאָטעק**: The framework wrapper library providing Yiddish names for Apple SDK symbols via `typealias` and `@_transparent` wrappers. Zero runtime overhead. The source files *are* dictionary 2 — the transpiler derives mappings directly from them. The submodule יסוד (Yesod) specifically wraps Foundation. The transpiler links ביבליאָטעק so `swift compile main.gikh` just works.
-
-- **Keywords compiled in**: The keyword dictionary is compiled directly into the transpiler binary. It's a closed, finite set that only changes when Swift adds new keywords.
-
-- **Translation approval workflow**: Every English-to-Yiddish translation must be reviewed and approved by the user before being committed to any dictionary.
-
-## Development approach
-
-- **Build plugin first** (Phase 1): The SwiftPM build plugin is a stub from day one, so `.gikh` files compile directly throughout development. If the plugin API allows it, pipe generated Swift to the compiler without writing intermediate files.
-
-- **ביבליאָטעק coverage is scoped to examples**: Only translate enough framework surface for the example apps to be 100% Yiddish. Comprehensive coverage is a future goal.
-
-- **No unit tests for ביבליאָטעק**: The wrappers are mechanical 1:1 translations. 100% test coverage applies to the transpiler itself.
-
-- **Five example apps**: CLI tool, SwiftUI app, Charts app, SwiftData app, and a Gikh code viewer (macOS app with file tree, syntax highlighting, multi-file tiling).
-
-## Intended tech stack
-
-- Swift, SwiftPM
-- SwiftPM build plugin for transparent `.gikh` compilation
-- YAML for project dictionaries and common-words reference only (keywords compiled in, ביבליאָטעק mappings derived from source)
-
-## Key constraint
-
-The translation approval workflow is non-negotiable. No dictionary entry ships without explicit user approval. This applies to all four dictionary tiers.
+- **Only the user puts words into the canonical lexicon.** Agents may add suggestions and candidates; translation work never blocks implementation.
+- **Mode B (`.gikh` files) is 100% Yiddish.** English that appears in Mode B after transpiling means symbols are missing.
+- **"Done" requires evidence:** passing scripted checks, built `.app`s, screenshots. A claim is not evidence.
+- **Locked tests are not modified to make code pass.**
+- **Decisions the design doc doesn't settle are recorded in `DECISIONS.md`** with their reasoning, never made silently.
