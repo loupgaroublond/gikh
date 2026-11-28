@@ -1,0 +1,9 @@
+# check.sh 2026-11-28T02:23:16Z commit 17bec53
+PASS W00.1 swift build (with tests), warnings as errors
+PASS W00.2 check.sh prints PASS/FAIL per check and fails on any FAIL
+FAIL W00.3 locked test files match Tests/tests.lock — test lock: 1 problem(s); first: locked file changed without a manifest update: Tests/GikhCoreTests/ScaffoldTests.swift (full log: .build/check-logs/W00.3.log)
+PASS W00.4 task files are valid
+PASS W00.5 PROGRESS.md ladder and DECISIONS.md template
+FAIL W00.6 working branch pushed and w00-done tagged — tag w00-done does not exist (full log: .build/check-logs/W00.6.log)
+# 4 passed, 2 failed
+exit status: 1

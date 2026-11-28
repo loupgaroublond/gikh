@@ -1,0 +1,11 @@
+.build/
+.worktrees/
+.claude/worktrees/
+.mode-a/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+xcuserdata/
+.swiftpm/
+.DS_Store
+__pycache__/
