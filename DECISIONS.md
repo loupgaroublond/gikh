@@ -222,3 +222,33 @@ Newest entries are at the bottom. IDs are never reused.
   anchor, and nothing is ever force-pushed; (c) an agent that rewrites `check.sh` itself is
   caught by the lock only if the lock is run from a trusted copy, so **at every waypoint the
   reviewer runs the previous waypoint tag's copy of `testlock.py verify`** against the tree.
+
+## D-0012 — Lock change: runner guards against checks that tamper, and pins the verifier
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00b (claude-sonnet) findings
+- **Tasks:** tasks/0007-harden-lock-after-review.md
+- **Reviewed by:** pending
+- **Locked paths changed:** `scripts/check.sh`. No file under `Tests/` changes.
+- **Decision:** Two follow-ups the D-0011 review required before W01 locks real tests
+  (`evidence/W00/review-3-d0011.md`, findings N11 and R1):
+  1. **A check must leave the working tree as it found it.** The runner fingerprints the tree
+     (the `HEAD` commit plus a hash of the content of every non-ignored file, read from disk so
+     git index flags hide nothing; the evidence log being written is left out)
+     before and after each check; a difference fails that check. After the last check the lock
+     verifier runs again (`LOCK-AFTER`). A newly added check file can therefore not rewrite a
+     test for the duration of the run and restore it afterwards. If the fingerprint cannot be
+     taken, the check fails. `--log` only accepts a file that resolves inside `evidence/`.
+  2. **`LOCK-PINNED`:** once a `w*-done` tag exists, the runner also runs the lock verifier
+     taken from the newest tag (`git show <tag>:scripts/testlock.py`), so a commit that edits
+     `testlock.py` to approve itself is judged by the copy it could not edit. This automates
+     the reviewer step D-0011 residual (c) described.
+- **Alternatives:** Leave both as reviewer procedure.
+- **Why:** Cheap, and it removes two ways to get a green run from a tampered tree. Residual:
+  a check that starts a background process timed to change and restore files while a later
+  check runs is not caught; neither is deleting or moving waypoint tags locally, or adding a
+  fake later `w*-done` tag (the pushed tags remain the anchor). The fingerprint does not cover
+  git-ignored paths such as `.build/`. **Reviewer step at every waypoint:** run the previous
+  waypoint tag's own `scripts/` against the current tree (in a throwaway clone:
+  `git checkout <previous tag> -- scripts`, then `scripts/check.sh`), which also catches a
+  rewritten `check.sh`.

@@ -20,7 +20,9 @@
 #
 # Before any check runs, the runner itself runs scripts/testlock.py verify:
 # every file under Tests/ and scripts/ (the checks included) must match
-# Tests/tests.lock. That result is the LOCK line.
+# Tests/tests.lock. That result is the LOCK line. LOCK-PINNED repeats it with
+# the verifier taken from the newest w*-done tag, and LOCK-AFTER repeats it
+# once every check has run. A check that changes the working tree fails.
 #
 # An evidence log (--log) is only written for a full run of the real checks
 # from a tree with no uncommitted changes.
@@ -63,6 +65,13 @@ if [ -n "$LOG_FILE" ]; then
         echo "check.sh: refusing to write an evidence log from a tree with uncommitted changes (use --allow-dirty for demonstrations)" >&2
         exit 2
     fi
+    # Evidence logs live under evidence/. LOG_FILE becomes repository-relative.
+    real_root="$(python3 -I -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$ROOT")"
+    real_log="$(python3 -I -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$LOG_FILE")"
+    case "$real_log" in
+        "$real_root"/evidence/*) LOG_FILE="${real_log#"$real_root"/}" ;;
+        *) echo "check.sh: --log must name a file under evidence/" >&2; exit 2 ;;
+    esac
     mkdir -p "$(dirname "$LOG_FILE")"
     : > "$LOG_FILE"
 fi
@@ -94,8 +103,52 @@ run_check() {
 
 emit "# check.sh $(date -u +%Y-%m-%dT%H:%M:%SZ) commit $(git rev-parse HEAD 2>/dev/null || echo none) tree $TREE_STATE"
 
+# The verifier from the newest waypoint tag: a copy no later commit can have
+# edited. It judges the current tree by the rules that held at that tag.
+pinned_lock() {
+    local tag copy status
+    tag="$(git tag --list 'w*-done' | sort | tail -n 1)"
+    [ -n "$tag" ] || { echo "no waypoint tag yet; nothing to pin to"; return 0; }
+    copy="$(mktemp -d)/testlock.py"
+    git show "$tag:scripts/testlock.py" > "$copy" || { echo "cannot read scripts/testlock.py at $tag"; return 1; }
+    echo "running the lock verifier as of $tag"
+    python3 -I "$copy" verify --root "$ROOT"
+    status=$?
+    rm -rf "$(dirname "$copy")"
+    return "$status"
+}
+
+# What the working tree looks like: the HEAD commit plus the content of every
+# file git does not ignore, read straight from disk (so git index flags such as
+# assume-unchanged hide nothing). A check must leave this exactly as it found
+# it. The evidence log being written by this run is left out. If it cannot be
+# computed, the result is a value that never matches, so the check fails.
+fingerprint() {
+    python3 -I - "$ROOT" "$LOG_FILE" <<'PYTHON' || echo "fingerprint-failed-$RANDOM-$RANDOM-$SECONDS"
+import hashlib, os, subprocess, sys
+root, log = sys.argv[1], sys.argv[2]
+def git(*args):
+    return subprocess.run(["git", "--no-replace-objects", "-C", root, *args],
+                          check=True, capture_output=True).stdout
+digest = hashlib.sha256(git("rev-parse", "HEAD"))
+names = set(git("ls-files", "-z", "--cached", "--others", "--exclude-standard").split(b"\0"))
+for name in sorted(names - {b"", os.fsencode(log)}):
+    path = os.path.join(os.fsencode(root), name)
+    digest.update(name + b"\0")
+    if os.path.islink(path):
+        digest.update(b"link:" + os.readlink(path))
+    elif os.path.isfile(path):
+        with open(path, "rb") as handle:
+            digest.update(hashlib.sha256(handle.read()).digest())
+    else:
+        digest.update(b"missing")
+print(digest.hexdigest())
+PYTHON
+}
+
 if [ -z "$SELFTEST_DIR" ]; then
     run_check LOCK "Tests/ and scripts/ match Tests/tests.lock" python3 -I "$ROOT/scripts/testlock.py" verify
+    run_check LOCK-PINNED "the same, judged by the newest waypoint tag's verifier" pinned_lock
 fi
 
 shopt -s nullglob
@@ -111,9 +164,18 @@ for file in "${files[@]}"; do
         failed=$((failed + 1))
         continue
     fi
+    before="$(fingerprint)"
     run_check "$id" "$name" bash "$file"
     ran=$((ran + 1))
+    if [ "$(fingerprint)" != "$before" ]; then
+        emit "FAIL $id — this check changed files in the working tree; checks must leave the tree as they found it"
+        failed=$((failed + 1))
+    fi
 done
+
+if [ -z "$SELFTEST_DIR" ]; then
+    run_check LOCK-AFTER "Tests/ and scripts/ still match after every check ran" python3 -I "$ROOT/scripts/testlock.py" verify
+fi
 
 if [ "$ran" -eq 0 ]; then
     emit "FAIL check.sh — no checks ran from ${CHECKS_DIR#"$ROOT"/}"
