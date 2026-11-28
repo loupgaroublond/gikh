@@ -160,9 +160,11 @@ none.** 16 waypoints remain.
    push.
 4. W04, with task 0041 (`$` inside identifiers) first.
 
-**GUI checks and the locked screen** (the user has not chosen otherwise): build everything that
-does not need the screen, queue the GUI checks, and run them whenever the screen is found
-unlocked. If it never is, the run ends needing about 15 minutes of unlocked screen.
+**GUI checks and the locked screen** (the user's instruction, 2026-11-28): the user will leave
+the screen unlocked at some point and keeps the Mac awake with Amphetamine. So: build everything
+that does not need the screen, queue the GUI checks, test whether the screen is locked before
+running them, and run the queue whenever it is found unlocked. The orchestrator does not run
+`caffeinate` and never works around a lock.
 
 ## Recent decisions
 
