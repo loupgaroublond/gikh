@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:37Z.
+Last updated: 2026-11-28T20:40Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -147,14 +147,15 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 |---|---|---|---|---|
 | reviewer-tags (opus) | 0014, 0023: may W01 and W02 be tagged at `abd5e30`? | scratch copy (should have been a workspace) | `evidence/W01/tag-review.md` | 21:24Z |
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
-| impl-0041 (opus) | 0041: lexer fix against the 12 locked tests (delivered and locked at `b0bb19a8`) | `.worktrees/t0041` | `evidence/W04/0041-implementation-report.md` (in the workspace) | 21:25Z |
+| tests-hardening (sonnet) | 0026–0030: tests for the W02 review follow-ups (D-0026) | `.worktrees/hardening` | job tmp `hardening-tests-report.md` | 21:30Z |
 | translator-0039 (opus) | 0039: words for the 14 missing keywords; then common API vocabulary | `.worktrees/translate` | `evidence/translations/compound-keywords-report.md` (in the workspace) | 22:14Z |
 
 **Next, in order:**
 
 1. When the tagging review agrees: tag `w01-done` and `w02-done` at `abd5e30` (D-0023), then
    `w03-done`, push the branch and tags, close tasks 0014, 0023, 0037.
-2. Task 0041: lock the new tests, then an implementer fixes the lexer.
+2. Task 0041 is done: `$` inside identifiers (12 locked tests, check W04.0, 205 tests pass).
+   Next there: lock the follow-up tests, then an implementer (tasks 0026–0030).
 3. W04: record the design decisions, then test writer → lock → implementer → checks → review
    (tasks 0044–0048).
 4. Bring the translator's words in; regenerate the keyword table.
@@ -194,6 +195,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0026](DECISIONS.md) **tentative** answers to four W02 review findings; real-lexicon check
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 

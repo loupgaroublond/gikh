@@ -629,3 +629,29 @@ Newest entries are at the bottom. IDs are never reused.
 - **Alternatives:** n/a; recorded so none is silent.
 - **Why:** the handover requires every such choice in this log, and the reviewer made the W03
   tag conditional on it.
+
+## D-0026 — Tentative answers to four W02 review findings (tasks 0026–0029); a real-lexicon check (0030)
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2). **Tentative**: the user was away; to be reviewed
+  after the attempt.
+- **Tasks:** tasks/0026-other-invisible-characters-in-names.md,
+  tasks/0027-latin-yiddish-in-project-dictionary.md, tasks/0028-gershayim-in-lowercase-word.md,
+  tasks/0029-word-lookup-canonical-equivalence.md, tasks/0030-check-real-lexicon-words.md
+- **Decision:**
+  1. Names reject every bidi control and default-ignorable character, not only the design's
+     ranges: U+061C, U+00AD, U+FEFF, U+180E, U+034F, the Hangul fillers, variation selectors and
+     the tag block among them (question A8 in `QUESTIONS.md`).
+  2. A project dictionary entry whose Yiddish contains a Latin letter fails loading.
+  3. A lower-case (word) lexicon entry may not contain ״; only acronym entries may.
+  4. Word lookup compares Unicode scalars. Callers normalize first.
+  5. A new check, W02.10, runs the lexicon check and the keyword table on the real `lexicon/`.
+  Each is added as new locked tests in new files, written before the code; no existing locked
+  test is changed. If an existing locked test contradicts one of these, that item waits for a
+  reviewed lock change.
+- **Alternatives:** leave each as found (the reviewer's findings stay open); for 1, reject only
+  the three characters the reviewer named; for 2, report as untranslated instead of failing; for
+  4, normalize inside the lookup.
+- **Why:** each closes a way for text that looks right to be a different name to the compiler,
+  or for English to pass as Yiddish, which the design forbids. Failing early is the cheapest
+  behaviour to relax later.
