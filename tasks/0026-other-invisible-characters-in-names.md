@@ -1,16 +1,16 @@
 +++
 id = "0026"
 title = "Names accept invisible characters outside the design's ranges (U+061C, U+00AD, U+FEFF)"
-status = "in_progress"
+status = "done"
 waypoint = "W03"
 kind = "decision"
 priority = 1
-owner = "tests-hardening (sonnet), then an implementer"
+owner = "tests-hardening (sonnet) wrote the tests; impl-hardening (opus) implemented"
 depends_on = []
 created = 2026-11-28T05:50:00Z
-updated = 2026-11-28T20:40:24Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T20:53:08Z
+evidence = ["evidence/W02/followups-tests-report.md", "evidence/W02/followups-implementation-report.md", "evidence/W02/followups-swift-test.log"]
+closed_reason = "Names reject every bidi control and default-ignorable character (D-0026); locked suite W02_11, check W02.11; 238 tests pass on the merged tree (orchestrator re-ran)"
 +++
 
 From the W02 review (`evidence/W02/review.md`, finding S1).

@@ -683,3 +683,11 @@ Newest entries are at the bottom. IDs are never reused.
   numbered checks.
 - **Why:** a tag belongs on the tree that was proven; the tags had been waiting 14 hours on a
   review that stalled.
+- **Added when implemented (2026-11-28):** the implementer's readings, accepted: rule 3 applies in
+  every tier, candidates included; "Latin letter" in rule 2 means ASCII letters and letters in
+  the Latin Unicode blocks (Swift's standard library has no script property); the lexicon check
+  now keys words by scalars as well. The name maps and the variant rewriter still use `String`
+  equality (task 0052). One existing locked test pins `isForbiddenFormatCharacter` to the
+  design's three ranges, so rule 1 is a second predicate, `isForbiddenInName`; no locked test
+  changed.
+

@@ -1,16 +1,16 @@
 +++
 id = "0028"
 title = "A lower-case English entry may have ״ in its Yiddish"
-status = "in_progress"
+status = "done"
 waypoint = "W03"
 kind = "bug"
 priority = 2
-owner = "tests-hardening (sonnet), then an implementer"
+owner = "tests-hardening (sonnet) wrote the tests; impl-hardening (opus) implemented"
 depends_on = []
 created = 2026-11-28T05:50:00Z
-updated = 2026-11-28T20:40:24Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T20:53:08Z
+evidence = ["evidence/W02/followups-tests-report.md", "evidence/W02/followups-implementation-report.md", "evidence/W02/followups-swift-test.log"]
+closed_reason = "A lower-case word entry may not contain a gershayim (D-0026); locked suite W02_13, check W02.13; 238 tests pass on the merged tree (orchestrator re-ran)"
 +++
 
 From the W02 review (`evidence/W02/review.md`, finding S5).

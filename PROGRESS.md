@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:51Z.
+Last updated: 2026-11-28T20:53Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -121,7 +121,7 @@ independent sign-off (D-0018). An independent reviewer then agreed on W02.1–W0
 implementation with its own inputs and found it honest (`evidence/W02/review.md`). Its other
 findings are tasks 0026–0032 (D-0020).
 
-Tasks (W02): 6 done; translation drafting continues. Follow-ups: 0026–0030 in progress (D-0026), 0031 and 0032 open.
+Tasks (W02): 6 done; translation drafting continues. Follow-ups: 0026–0030 done (D-0026); 0031 waits for you; 0032 in progress.
 
 ## W03 — Mode B lexer and parsing: reached
 
@@ -152,7 +152,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | design-w04 (opus) | 0044: W04 design, skeleton, test plan | `.worktrees/w04-design` | `evidence/W04/design-report.md` (in the workspace) | 21:54Z |
-| impl-hardening (opus) | 0026–0029, 0040: implementation against 33 locked tests (D-0026) | `.worktrees/hardening` | `evidence/W02/followups-implementation-report.md` (in the workspace) | 21:37Z |
 | prep-lockchg (opus) | 0008, 0032, 0038: three lock changes prepared for review | `.worktrees/lockchg` | job tmp `lockchg-report.md` | 21:48Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 22:31Z |
 | app-a-cli (sonnet) | 0050: English original of the CLI example | `.mode-a/cli/` | `evidence/W09/mode-a-cli-report.md` | 21:51Z |
@@ -165,7 +164,8 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
    where the tag checks were locked (`evidence/W03/check-after-tags-non-gui.log`; W01.6 and W01.8
    skipped).
 2. Task 0041 is done: `$` inside identifiers (12 locked tests, check W04.0, 205 tests pass).
-   Next there: lock the follow-up tests, then an implementer (tasks 0026–0030).
+   Tasks 0026–0030 and 0040 are done too (33 more locked tests, checks W02.10–W02.14; 238
+   tests pass).
 3. W04: record the design decisions, then test writer → lock → implementer → checks → review
    (tasks 0044–0048).
 4. Done: 18 words for the compound keywords (the keyword table now has 114 of 114 rows) and
