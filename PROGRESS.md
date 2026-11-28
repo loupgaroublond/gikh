@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T20:57Z.
+Last updated: 2026-11-28T20:59Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -157,7 +157,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | app-c-charts (sonnet) | 0053: English original of the Charts example (built, not launched) | `.mode-a/charts/` | `evidence/W09/mode-a-charts-report.md` | 21:58Z |
 | app-d-swiftdata (sonnet) | 0054: English original of the SwiftData example (built, not launched) | `.mode-a/swiftdata/` | `evidence/W09/mode-a-swiftdata-report.md` | 21:58Z |
 | app-e-viewer (opus) | 0055: English original of the code viewer (built, not launched) | `.mode-a/viewer/` | `evidence/W09/mode-a-viewer-report.md` | 22:28Z |
-| app-b-swiftui (sonnet) | 0051: English original of the SwiftUI example (built, not launched) | `.mode-a/swiftui/` | `evidence/W09/mode-a-swiftui-report.md` | 21:51Z |
 
 **Next, in order:**
 
@@ -179,7 +178,8 @@ did not notice, and the build sat idle for about 13 hours. Nothing was lost. The
 
 **GUI checks are on hold** (the user's instruction, 2026-11-28T20:37Z: "hold off on the gui testing for now, so i can
 use the machine too"). Nothing launches an app or takes a screenshot until the user says so.
-GUI checks are queued; everything else continues.
+The queue is task 0056: the full post-tag `check.sh` run, then launching and screenshotting the
+English originals of the GUI examples. Everything else continues.
 
 **GUI checks and the locked screen** (the user's instruction, 2026-11-28): the user will leave
 the screen unlocked at some point and keeps the Mac awake with Amphetamine. So: build everything
