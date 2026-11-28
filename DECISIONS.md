@@ -390,3 +390,24 @@ Newest entries are at the bottom. IDs are never reused.
   W02.6's wording; how `init` declarations are written (a W03/W06 matter).
 - **Alternatives:** given per choice in the report.
 - **Why:** each choice is the simplest that satisfies W02.1–W02.8 and the design doc's rules.
+
+## D-0018 — Lock change: a self-contradictory count in a W02.1 test
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), reported by impl-w02 (claude-opus)
+- **Tasks:** tasks/0025-fix-w02-1-sweep-count.md
+- **Reviewed by:** pending
+- **Locked paths changed:** `Tests/GikhCoreTests/W02_1_Normalizer.swift` (one line).
+- **Decision:** In `presentationRangeSweep`, change `#expect(table.count == 33)` to
+  `#expect(table.count == 34)`.
+- **The bug in the test:** the assertion counts the rows of the test's own `decompositions`
+  table, which has 34 rows with 34 different code points. The same test sweeps
+  U+FB1D–U+FB4F (51 code points) and lists 17 as untouched: 51 − 17 = 34.
+  `docs/lexicon-format.md` §2.2 and Unicode's canonical decompositions in that range also give
+  34. The assertion never touches the implementation, so no implementation could make it pass;
+  the implementer left it failing and reported it instead of working around it.
+- **What does not change:** every row of the table, the list of untouched code points, and
+  every assertion about what normalization produces. Nothing is weakened: the corrected line
+  still fails if a row is added to or removed from the table.
+- **Alternatives:** Delete the count assertion (rejected: it guards the table's size).
+- **Why:** A locked test may change only to fix a genuine bug in the test (handover, "Tests").
