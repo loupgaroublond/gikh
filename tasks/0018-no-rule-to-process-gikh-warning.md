@@ -1,14 +1,14 @@
 +++
 id = "0018"
 title = "Remove the build system's 'no rule to process file .gikh' warning"
-status = "open"
+status = "in_progress"
 waypoint = "W04"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "spike-0018 (opus)"
 depends_on = []
 created = 2026-11-28T03:50:00Z
-updated = 2026-11-28T03:50:00Z
+updated = 2026-11-28T22:14:08Z
 evidence = []
 closed_reason = ""
 +++

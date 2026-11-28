@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T22:13Z.
+Last updated: 2026-11-28T22:14Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,7 +167,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | tests-w04 (opus) | 0045: W04 tests and fixtures from the test plan | `.worktrees/w04-tests` | job tmp `w04-tests-report.md` | 23:20Z |
-| checks-w04 (sonnet) | 0047: check scripts W04.1–W04.6 and W04.4b | `.worktrees/w04-checks` | job tmp `w04-checks-report.md` | 22:50Z |
+| spike-0018 (opus) | 0018: can the build system's "no rule to process file .gikh" warning be removed? (decides what the W04 checks assert) | job tmp, copies of the fixtures | `evidence/W04/0018-warning-investigation.md` | 23:10Z |
 | reviewer-lockchg (opus) | 0008, 0032: re-review of the reworked verifier change (D-0028) | scratch copy; reads `.worktrees/lockchg` | `evidence/W00/review-8-d0028.md` | 23:05Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:40Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 23:05Z |
@@ -177,6 +177,10 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 watchers and the loop's clock froze and resumed on wake; nothing was lost. Deadlines above are
 shifted by that half hour. The unattended run only moves while the Mac is awake; the
 orchestrator does not run `caffeinate` (the user keeps the machine awake).
+
+The W04 check scripts W04.1–W04.6 and W04.4b are written (`evidence/W04/checks-report.md`) and
+wait in `.worktrees/w04-checks`; they are locked together with the fixtures, once task 0018's
+investigation says whether "no `warning:` line" can be asserted.
 
 **Next, in order:**
 
