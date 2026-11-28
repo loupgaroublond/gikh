@@ -7,8 +7,8 @@ kind = "feature"
 priority = 0
 owner = "design-w03 (opus)"
 depends_on = []
-created = 2026-11-28T06:10:00Z
-updated = 2026-11-28T05:45:04Z
+created = 2026-11-28T05:45:04Z
+updated = 2026-11-28T06:10:00Z
 evidence = ["evidence/W03/design-report.md"]
 closed_reason = "Design, skeleton and test plan delivered; reviewed and accepted in D-0021"
 +++
