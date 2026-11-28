@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T03:50Z.
+Last updated: 2026-11-28T04:25Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -87,9 +87,17 @@ Tasks (W01): 3 done, 1 in review, 1 blocked, 2 open.
 - Plugin builds print a build-system warning about `.gikh` files that warnings-as-errors does
   not catch (task 0018).
 
-## Next waypoint: W02 — Orthography and lexicon core
+## Next waypoint: W02 — Orthography and lexicon core (preparation under way, D-0016)
 
-Preparation starts now, while W01 waits (D-0016): the lexicon file format and the locked tests.
+| Step | Who | Status |
+|---|---|---|
+| Design: lexicon format, API skeleton, test plan (task 0019) | design-w02 (opus) | done, accepted in D-0017 |
+| Locked tests for W02.1–W02.8 (task 0020) | tests-w02 (sonnet) | in progress |
+| Checks W02.1–W02.8 (task 0022) | orchestrator | after the tests are locked |
+| Implementation (task 0021) | a third agent | after the tests are locked |
+| Translation drafting in the background (task 0024) | a dedicated agent | starts when the loader can validate entries |
+
+Tasks (W02): 1 done, 1 in progress, 4 open.
 
 ## How far there is to go
 
@@ -99,7 +107,7 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- No subagents running. Orchestrator: starting W02 preparation.
+- tests-w02 (sonnet): writing the W02 tests and fixtures from the test plan (task 0020).
 
 ## Recent decisions
 
@@ -113,6 +121,7 @@ none.** 16 waypoints remain.
 - [D-0014](DECISIONS.md) **Yiddish module names are mangled by SwiftPM — question for you**
 - [D-0015](DECISIONS.md) smaller choices made in the W01 spike
 - [D-0016](DECISIONS.md) W02 preparation starts while W01 waits for an unlocked screen
+- [D-0017](DECISIONS.md) W02 design: lexicon format, orthography rules, GikhCore API
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 
@@ -125,6 +134,22 @@ needs the same. After unlocking, `scripts/check.sh` should pass in full.
 **2. Module names (D-0014).** SwiftPM cannot produce a module literally named `״יסוד`. Pick one:
 alias flags on every consumer; B→C rewrites the import to `_יסוד`; or module names without ״
 and ־. Not urgent until W04.
+
+**3. Orthography and translation questions from the W02 design** (none blocks the work; each
+has a working default, shown in brackets; details in `evidence/W02/design-report.md`):
+
+1. **װ or וו?** The keyword list spells every double vav as two letters (וועקסל, וואַרטן); the
+   ligature װ is a single key on the layout. Which is official? [as the list spells them]
+2. **Pointing "only where needed":** keep the pointing in פֿונקציע, פֿאַר, אַנדערש, לאָז, טאָן
+   and the rest, or drop some? [kept exactly as listed]
+3. **ביבליאָטעק or ביבליאטעק?** Approved pointed; written unpointed everywhere else in the
+   design doc. Does the library have an English (Mode A) name at all? [pointed; no English name]
+4. **Word-final p and f.** Rule 3 says the last letter takes its final form, but a final p-sound
+   is written with non-final פּ (קאָפּ), and ףּ is not an allowed letter. [a pointed last letter
+   is left as it is; only bare letters get final forms]
+5. **Acronyms ending after ״:** final form (רמב״ם) or not (ק״מ)? [final form]
+6. **One English word as a Yiddish compound:** must it be one word with no maqaf? [yes]
+7. **יסוד = English `Foundation`**, so `import Foundation` ↔ `אימפּאָרט ״יסוד`? [yes]
 
 For information:
 
