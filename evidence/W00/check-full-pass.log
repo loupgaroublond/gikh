@@ -1,0 +1,12 @@
+# check.sh 2026-11-28T03:20:04Z commit 4253d429e8d156a3455514595d1c832383761f4e tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W00.1 swift build (with tests), warnings as errors
+PASS W00.2 check.sh prints PASS/FAIL per check and fails on any FAIL
+PASS W00.3 lock verifier rejects edited, unlocked, missing and symlinked files
+PASS W00.4 task files are valid
+PASS W00.5 PROGRESS.md ladder and DECISIONS.md template
+PASS W00.6 working branch pushed and w00-done tagged
+PASS W00.7 swift test runs exactly the expected number of tests and they pass
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 10 passed, 0 failed

@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T02:50Z.
+Last updated: 2026-11-28T03:25Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -12,8 +12,8 @@ Run every check: `scripts/check.sh`.
 
 | Waypoint | Goal | Status |
 |---|---|---|
-| **W00** Scaffolding | Infrastructure every later waypoint relies on | in progress ◀ WE ARE HERE |
-| **W01** Toolchain risk spike | Prove every build path and naming assumption | not started |
+| **W00** Scaffolding | Infrastructure every later waypoint relies on | **done** — tag `w00-done` (`6fdb74b`), pushed |
+| **W01** Toolchain risk spike | Prove every build path and naming assumption | starting ◀ WE ARE HERE |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | not started |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | not started |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | not started |
@@ -30,40 +30,60 @@ Run every check: `scripts/check.sh`.
 | **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
 
-## Current waypoint: W00 — Scaffolding
+## Last waypoint reached: W00 — Scaffolding
+
+`scripts/check.sh` passes in full: 10 lines, 0 failures (`evidence/W00/check-full-pass.log`).
+Tag `w00-done` and branch `attempt-003` are on the remote at `6fdb74b`
+(`evidence/W00/ls-remote-after-tag.txt`). Tasks: 7 done, 0 open.
 
 | Check | What it proves | Result |
 |---|---|---|
-| LOCK | Every file under `Tests/` and `scripts/` matches `Tests/tests.lock` | failing until the D-0011 relock (waiting for reviewer sign-off) |
+| LOCK | Every file under `Tests/` and `scripts/` matches `Tests/tests.lock` | PASS |
+| LOCK-PINNED | The same, judged by the newest waypoint tag's copy of the verifier | PASS |
 | W00.1 | `swift build` (with tests), warnings as errors | PASS |
 | W00.2 | `check.sh` prints PASS/FAIL per check, fails on any FAIL | PASS |
-| W00.3 | Lock verifier rejects edited, unlocked, missing, symlinked files | failing until the relock, like LOCK |
+| W00.3 | Lock verifier rejects edited, unlocked, missing, symlinked files | PASS |
 | W00.4 | Task files are valid | PASS |
 | W00.5 | This ladder and the decision-log template exist | PASS |
-| W00.6 | Branch pushed, `w00-done` tagged | not yet: tag comes after the review |
+| W00.6 | Branch pushed, `w00-done` tagged | PASS |
 | W00.7 | `swift test` runs exactly the expected tests (added by D-0010) | PASS |
+| LOCK-AFTER | The lock still holds after every check ran | PASS |
 
-Tasks: 7 total — 0 done, 6 in review, 1 in progress, 0 open.
+**What happened in W00.** The scaffolding was built in one pass. An independent reviewer then
+attacked the test lock and the check runner over six rounds (`evidence/W00/review*.md`),
+refusing sign-off twice. Each round's holes were fixed (D-0010, D-0011, D-0012): `scripts/` is
+locked like the tests, each check is a standalone script, the runner verifies the lock itself
+(before, after, and with the last tag's verifier), and a check that changes the working tree
+fails. The lock-change process (decision entry → reviewer sign-off → `Lock-Change:` trailer) was
+used for real twice. Risks that remain are listed in D-0011 and D-0012 for you to judge.
 
-**What happened in W00.** The scaffolding was built in one pass. Two independent reviews then
-attacked the test lock and the check runner:
+## Current waypoint: W01 — Toolchain risk spike
 
-1. Review 1 (`evidence/W00/review.md`) agreed W00.1–W00.5 were met, and found ten ways to change
-   or switch off a locked test with the checks still green. Fixed in D-0010.
-2. Review 2 (`evidence/W00/review-2.md`) confirmed those fixes and found the lock on `scripts/`
-   could be undone from inside `scripts/`. Fixed in D-0011 by making each check a standalone
-   script. That change is itself going through the lock-change process.
+Not started. Next: commit the fixture contract (`Spikes/README.md`), write the W01 task files,
+have one agent write the checks `W01.1`–`W01.8` and another build the fixtures.
+
+| Check | What it proves | Result |
+|---|---|---|
+| W01.1 _(stop)_ | Target and module names with Hebrew letters, leading ״, internal ־ build and import | not started |
+| W01.2 _(stop)_ | A Yiddish-named module re-exports Foundation | not started |
+| W01.3 _(stop)_ | Type `״דאטן` and local `דאטן` coexist in one scope | not started |
+| W01.4 _(stop)_ | A `.gikh`-only package builds through the plugin; no generated files outside `.build/` | not started |
+| W01.5 | `gikh compile hello.gikh` produces a working executable | not started |
+| W01.6 _(stop)_ | xcodegen SwiftUI app from one `.gikh` builds, launches, screenshot | not started |
+| W01.7 _(stop)_ | A deliberate error is reported at `<file>.gikh:N` by `swift build` and `xcodebuild` | not started |
+| W01.8 _(stop)_ | Xcode app with Yiddish product and target names builds and launches | not started |
+
+Tasks: 1 open (0008, a small lock hardening carried over from the W00 review).
 
 ## How far there is to go
 
-W00 took about one working session, most of it on hardening the lock after review. That is not a
-useful pace for later waypoints, which are much larger, so no estimate yet. **Confidence: none.**
-A first real estimate will follow W01 and W02. 16 waypoints remain after W00.
+W00 took one session, most of it hardening the lock under review. That says little about later
+waypoints, which are much larger. **No estimate yet; confidence: none.** A first real estimate
+follows W01 and W02. 16 waypoints remain.
 
 ## Running right now
 
-- orchestrator: W00 lock change D-0011 (task 0007), then tag and push (task 0006).
-- reviewer-w00b (sonnet): reviewing the D-0011 lock change before the relock.
+- orchestrator: starting W01. No subagents running.
 
 ## Recent decisions
 
@@ -72,6 +92,7 @@ A first real estimate will follow W01 and W02. 16 waypoints remain after W00.
 - [D-0009](DECISIONS.md) task validator rules beyond the handover's minimum
 - [D-0010](DECISIONS.md) lock and check runner hardened after the first W00 review
 - [D-0011](DECISIONS.md) checks become standalone scripts; second-review fixes
+- [D-0012](DECISIONS.md) runner guards against checks that tamper; pins the verifier
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 
@@ -85,4 +106,4 @@ Nothing blocks the work. For information:
 - **Open question (D-0007):** how parallel coding subagents should be isolated in this jj
   repository (jj workspaces are the likely answer). Until it is settled, coding subagents run one
   at a time in the main checkout.
-- **Accepted risks in the lock (D-0011)** are listed there for your review.
+- **Accepted risks in the lock (D-0011, D-0012)** are listed there for your review.

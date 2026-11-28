@@ -1,16 +1,16 @@
 +++
 id = "0006"
 title = "Review W00, tag w00-done, push branch and tag"
-status = "in_progress"
+status = "done"
 waypoint = "W00"
 kind = "chore"
 priority = 0
 owner = "orchestrator (claude-fable-5-2)"
 depends_on = ["0001", "0002", "0003", "0004", "0005"]
 created = 2026-11-28T02:20:00Z
-updated = 2026-11-28T02:35:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T03:25:00Z
+evidence = ["evidence/W00/review-6-d0012-signoff.md", "evidence/W00/check-full-pass.log", "evidence/W00/ls-remote-after-tag.txt"]
+closed_reason = "w00-done tagged at 6fdb74b and pushed; check.sh passes in full"
 +++
 
 An independent reviewer subagent checks the W00 evidence against each criterion. Then tag
