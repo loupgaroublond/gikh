@@ -1,0 +1,10 @@
+format: 1
+tier: canonical
+entries:
+  - {yiddish: זיצונג, english: session, note: placeholder}
+  - {yiddish: דאטן, english: data, note: placeholder}
+  - {yiddish: "צ\u05F2\u05B7ט", english: time, note: placeholder, variants: [צייט]}
+  - {yiddish: שטעלן, english: set, sense: assign, note: placeholder}
+
+# Test fixture for W02 (locked tests). Every Yiddish word in this file is a PLACEHOLDER
+# for testing only; none is a translation approved or suggested for the real lexicon.

@@ -1,0 +1,6 @@
+format: 1
+names:
+  - {namespace: App.Store, english: items, yiddish: זאכן}
+  - {namespace: App.Store, english: items, yiddish: זאכן}
+
+# Test fixture for W02 (locked tests). Placeholder words only.

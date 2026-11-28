@@ -1,0 +1,9 @@
+format: 1
+names:
+  - {namespace: ReiseApp, english: TripStore, yiddish: ״רייזע־קראם}
+  - {namespace: ReiseApp.TripStore, english: "data(from:)", yiddish: "דאטן(פון:)"}
+  - {namespace: ReiseApp.TripStore, english: "init(of:)", yiddish: "(פון:)"}
+  - {namespace: ReiseApp, english: urlSession, yiddish: ורל־זיצונג}
+  - {namespace: ReiseApp, english: point3d, yiddish: פונקט3ד}
+
+# Test fixture for W02 (locked tests). Placeholder words only.

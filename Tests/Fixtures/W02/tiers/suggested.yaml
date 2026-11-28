@@ -1,0 +1,12 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: סעסיע, english: session, note: placeholder}
+  - {yiddish: דאטן, english: data, note: placeholder}
+  - {yiddish: צייט, english: hour, note: placeholder}
+  - {yiddish: סכום, english: set, sense: collection, note: placeholder}
+  - {yiddish: שטאפל, english: stack, note: placeholder}
+  - {yiddish: זאך, english: thing, note: placeholder, variants: [זיצונג]}
+
+# Test fixture for W02 (locked tests). Every Yiddish word in this file is a PLACEHOLDER
+# for testing only; none is a translation approved or suggested for the real lexicon.

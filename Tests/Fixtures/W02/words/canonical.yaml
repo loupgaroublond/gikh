@@ -1,0 +1,29 @@
+format: 1
+tier: canonical
+entries:
+  - {yiddish: דאטן, english: data, note: placeholder}
+  - {yiddish: זיצונג, english: session, note: placeholder}
+  - {yiddish: נעץ, english: net, note: placeholder}
+  - {yiddish: איז, english: is, note: placeholder}
+  - {yiddish: ליידיק, english: empty, note: placeholder}
+  - {yiddish: באזע, english: base, note: placeholder}
+  - {yiddish: בלויז, english: only, note: placeholder}
+  - {yiddish: נאוויגאציע, english: navigation, note: placeholder}
+  - {yiddish: שטאפל, english: stack, note: placeholder}
+  - {yiddish: שפייכלער, english: storage, note: placeholder}
+  - {yiddish: באניצער, english: user, note: placeholder}
+  - {yiddish: נאמען, english: name, note: placeholder}
+  - {yiddish: קאדירט, english: encoded, note: placeholder}
+  - {yiddish: פונקט, english: point, note: placeholder}
+  - {yiddish: ד, english: d, note: placeholder}
+  - {yiddish: "פ\u05BFונקציע", english: func, keyword: true, note: placeholder, variants: [פונקציע]}
+  - {yiddish: "צ\u05F2\u05B7ט", english: time, note: placeholder, variants: [צייט, "ציי\u05B7ט", "צ\u05F2ט"]}
+  - {yiddish: "\u05F0א\u05B8ך", english: week, note: placeholder, variants: ["ווא\u05B8ך"]}
+  - {yiddish: פון, english: from, note: placeholder}
+  - {yiddish: פון, english: of, note: placeholder}
+  - {yiddish: שטעלן, english: set, sense: assign, note: placeholder}
+  - {yiddish: סכום, english: set, sense: collection, note: placeholder}
+  - {yiddish: מאדול, sense: placeholder-module, note: placeholder Yiddish-only entry}
+
+# Test fixture for W02 (locked tests). Every Yiddish word in this file is a PLACEHOLDER
+# for testing only; none is a translation approved or suggested for the real lexicon.

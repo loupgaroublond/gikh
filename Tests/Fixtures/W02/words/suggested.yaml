@@ -1,0 +1,10 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: ור״ל, english: URL, note: placeholder}
+  - {yiddish: ורל, english: url, note: placeholder}
+  - {yiddish: הטטפ״ס, english: HTTPS, note: placeholder}
+  - {yiddish: רייזע, english: trip, note: placeholder}
+
+# Test fixture for W02 (locked tests). Every Yiddish word in this file is a PLACEHOLDER
+# for testing only; none is a translation approved or suggested for the real lexicon.

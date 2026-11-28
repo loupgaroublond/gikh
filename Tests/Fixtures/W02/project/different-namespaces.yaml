@@ -1,0 +1,10 @@
+format: 1
+names:
+  - {namespace: App.Store, english: items, yiddish: זאכן}
+  - {namespace: App.Cart, english: items, yiddish: זאכן}
+  - {namespace: App.Loader, english: "data(from:)", yiddish: "דאטן(פון:)"}
+  - {namespace: App.Loader, english: "init(of:)", yiddish: "(פון:)"}
+  - {namespace: App.Loader, english: data, yiddish: דאטן}
+  - {namespace: App.Cache, english: "data(from:)", yiddish: "דאטן(פון:)"}
+
+# Test fixture for W02 (locked tests). Placeholder words only.

@@ -1,0 +1,7 @@
+format: 1
+tier: candidates
+entries:
+  - {yiddish: קראם, english: store, note: placeholder, origin: germanic, register: common, etymology: placeholder, alternatives: ["געשעפ\u05BFט"]}
+
+# Test fixture for W02 (locked tests). Every Yiddish word in this file is a PLACEHOLDER
+# for testing only; none is a translation approved or suggested for the real lexicon.

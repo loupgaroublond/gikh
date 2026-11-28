@@ -1,0 +1,5 @@
+format: 1
+names:
+  - {namespace: App.List, english: "insert(_:at:)", yiddish: "אריינלייגן(_:)"}
+
+# Test fixture for W02 (locked tests). Placeholder words only.

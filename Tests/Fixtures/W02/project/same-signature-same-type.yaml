@@ -1,0 +1,6 @@
+format: 1
+names:
+  - {namespace: App.Loader, english: "data(from:)", yiddish: "דאטן(פון:)"}
+  - {namespace: App.Loader, english: "data(of:)", yiddish: "דאטן(פון:)"}
+
+# Test fixture for W02 (locked tests). Placeholder words only.
