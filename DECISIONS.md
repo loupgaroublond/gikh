@@ -186,7 +186,8 @@ Newest entries are at the bottom. IDs are never reused.
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00b (claude-sonnet) findings
 - **Tasks:** tasks/0007-harden-lock-after-review.md
-- **Reviewed by:** pending
+- **Reviewed by:** reviewer-w00b (claude-sonnet), at commit `2a15e24`; report and sign-off in
+  `evidence/W00/review-3-d0011.md`
 - **Locked paths changed:** `scripts/check.sh`, `scripts/testlock.py`,
   `scripts/validate_tasks.py`; removed: `scripts/checks/W00.sh`, `scripts/checks/W00.ids`,
   `scripts/checks/expected-test-count`. No file under `Tests/` changes.

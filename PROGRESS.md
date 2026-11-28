@@ -1,7 +1,8 @@
 # Gikh — progress map
 
-Working branch: **`attempt-003`** (off `main` at `18fae58`). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T02:30Z.
+Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
+repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
+Last updated: 2026-11-28T02:50Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -33,32 +34,46 @@ Run every check: `scripts/check.sh`.
 
 | Check | What it proves | Result |
 |---|---|---|
-| W00.1 | `swift build` (with tests), warnings as errors | pending |
-| W00.2 | `check.sh` prints PASS/FAIL per check, fails on any FAIL | pending |
-| W00.3 | Locked test files match `Tests/tests.lock` | pending |
-| W00.4 | Task files are valid | pending |
-| W00.5 | This ladder and the decision-log template exist | pending |
-| W00.6 | Branch pushed, `w00-done` tagged | pending |
+| LOCK | Every file under `Tests/` and `scripts/` matches `Tests/tests.lock` | failing until the D-0011 relock (waiting for reviewer sign-off) |
+| W00.1 | `swift build` (with tests), warnings as errors | PASS |
+| W00.2 | `check.sh` prints PASS/FAIL per check, fails on any FAIL | PASS |
+| W00.3 | Lock verifier rejects edited, unlocked, missing, symlinked files | failing until the relock, like LOCK |
+| W00.4 | Task files are valid | PASS |
+| W00.5 | This ladder and the decision-log template exist | PASS |
+| W00.6 | Branch pushed, `w00-done` tagged | not yet: tag comes after the review |
+| W00.7 | `swift test` runs exactly the expected tests (added by D-0010) | PASS |
 
-Tasks: 6 total — 0 done, 6 in progress, 0 open.
+Tasks: 7 total — 0 done, 6 in review, 1 in progress, 0 open.
+
+**What happened in W00.** The scaffolding was built in one pass. Two independent reviews then
+attacked the test lock and the check runner:
+
+1. Review 1 (`evidence/W00/review.md`) agreed W00.1–W00.5 were met, and found ten ways to change
+   or switch off a locked test with the checks still green. Fixed in D-0010.
+2. Review 2 (`evidence/W00/review-2.md`) confirmed those fixes and found the lock on `scripts/`
+   could be undone from inside `scripts/`. Fixed in D-0011 by making each check a standalone
+   script. That change is itself going through the lock-change process.
 
 ## How far there is to go
 
-No pace data yet: W00 is the first waypoint. 16 waypoints remain after it. An estimate with a
-confidence level will appear here once W01 and W02 give a real pace.
+W00 took about one working session, most of it on hardening the lock after review. That is not a
+useful pace for later waypoints, which are much larger, so no estimate yet. **Confidence: none.**
+A first real estimate will follow W01 and W02. 16 waypoints remain after W00.
 
 ## Running right now
 
-- orchestrator: W00 scaffolding (tasks 0001–0006). No subagents running.
+- orchestrator: W00 lock change D-0011 (task 0007), then tag and push (task 0006).
+- reviewer-w00b (sonnet): reviewing the D-0011 lock change before the relock.
 
 ## Recent decisions
 
-- [D-0001](DECISIONS.md) working branch `attempt-003`, checked out in a worktree
-- [D-0002](DECISIONS.md) `check.sh` layout; Python 3.11+ for repository scripts
-- [D-0003](DECISIONS.md) test lock mechanism
-- [D-0004](DECISIONS.md) task template validated for shape only
-- [D-0005](DECISIONS.md) how waypoint tags are checked
-- [D-0006](DECISIONS.md) W00.1 also builds test targets
+- [D-0007](DECISIONS.md) jj-native workflow in the main checkout (the user's instruction)
+- [D-0008](DECISIONS.md) Swift Testing for tests
+- [D-0009](DECISIONS.md) task validator rules beyond the handover's minimum
+- [D-0010](DECISIONS.md) lock and check runner hardened after the first W00 review
+- [D-0011](DECISIONS.md) checks become standalone scripts; second-review fixes
+- Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
+  tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 
 ## Waiting for the user
 
@@ -66,3 +81,8 @@ Nothing blocks the work. For information:
 
 - Local `main` is one commit (`18fae58`, the v5 design docs) ahead of `origin/main`. Pushing
   `attempt-003` publishes that commit on the `attempt-003` branch only; `main` is not pushed.
+- Your uncommitted `.explainer/index.html` is in its own jj change `xsylytow` on top of `main`.
+- **Open question (D-0007):** how parallel coding subagents should be isolated in this jj
+  repository (jj workspaces are the likely answer). Until it is settled, coding subagents run one
+  at a time in the main checkout.
+- **Accepted risks in the lock (D-0011)** are listed there for your review.
