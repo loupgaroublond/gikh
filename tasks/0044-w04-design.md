@@ -1,16 +1,16 @@
 +++
 id = "0044"
 title = "W04 design: B→C, source map, diagnostics, plugin and compile contract; test plan"
-status = "in_progress"
+status = "done"
 waypoint = "W04"
 kind = "feature"
 priority = 0
 owner = "design-w04 (opus)"
 depends_on = []
 created = 2026-11-28T20:34:03Z
-updated = 2026-11-28T20:34:03Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T21:11:40Z
+evidence = ["evidence/W04/design-report.md"]
+closed_reason = "Design, test plan and skeleton delivered and accepted (D-0030); the skeleton builds warning-free on the merged tree"
 +++
 
 Deliver `docs/b-to-c.md`, `docs/w04-test-plan.md`, the API skeleton, and `evidence/W04/design-report.md`.

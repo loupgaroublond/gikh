@@ -727,3 +727,50 @@ Newest entries are at the bottom. IDs are never reused.
   (init-accessor effects, SE-0400), which the list lacks; and the list's exclusion of
   experimental spellings is not written down. Task 0058.
 
+## D-0030 — W04 design: B→C, the source map, diagnostics, fallbacks, the build paths
+
+- **Date:** 2026-11-28
+- **Decided by:** design-w04 (claude-opus), accepted by orchestrator (claude-fable-5-2).
+  **Tentative** where it answers a question that is the user's (marked below).
+- **Tasks:** tasks/0044-w04-design.md, tasks/0017-decide-module-name-mechanism.md,
+  tasks/0018-no-rule-to-process-gikh-warning.md, tasks/0059-fallback-view-body.md,
+  tasks/0060-fallback-app-body.md
+- **Decision:** the design in `docs/b-to-c.md` and the test plan in `docs/w04-test-plan.md`. All
+  31 choices, each with its alternatives and reason, are numbered in
+  `evidence/W04/design-report.md` section 2 and are accepted as written. The ones that shape
+  everything after:
+  1. **Line for line.** Mode B line L is Mode C line L + 1; one `#sourceLocation` at the top
+     maps every line. B→C is token for token: keyword uses become English, every other word
+     stays exactly as written (report items 1, 3).
+  2. **Module names.** `ModuleName.compiled` replaces ״, ־ and ׳ with `_`, in `import` and in
+     qualifications by an imported module (D-0022; items 6, 7).
+  3. **Fallbacks.** One kind, `requirement`: a member declared directly in a type or extension
+     that lists the protocol is written with its English name. Only the declaration is renamed.
+     The table is a built-in part (empty until W07) merged with a project's
+     `gikh-fallbacks.yaml`; every entry names a task of kind `fallback` (items 9–15).
+  4. **Source map.** One entry per token, in a tab-separated `<stem>.gikhmap` next to the Mode
+     C file in `.build/`. Mode C columns are UTF-8 bytes, `.gikh` columns are Unicode scalars
+     (items 16–19).
+  5. **Diagnostics** are rewritten only on `<file>.gikh:N:K: severity:` lines; names inside
+     quotes are put back into Yiddish from the fallback, module and keyword tables (item 20).
+  6. **Until ביבליאטעק exists (W07),** the W04 build fixtures use a small fixture wrapper
+     package with Yiddish-named modules, which also proves the module-name mechanism in all
+     three build paths (item 24; task 0017).
+  7. **W04.4 is split** into W04.4 (`swift build`, `gikh compile`) and W04.4b (`xcodebuild`,
+     launch, screenshot), so the GUI part can wait (item 27). Xcode fixtures generate their
+     project and DerivedData under `<fixture>/.build/` (item 25).
+  8. **The W01 spike fixtures `plugin-hello` and `compile-hello` change `\(` to `/(`** when B→C
+     replaces the W01 stub, because their `.gikh` files hold Mode C today and the real
+     transpiler reads Mode B (item 30). If `Spikes/` is locked by then, that is a reviewed lock
+     change.
+- **Tentative answers to questions for the user** (report section 3; `QUESTIONS.md` B7–B12):
+  references to a fallback member are not renamed yet (B7); the column in `<file>.gikh:N:M`
+  counts Unicode scalars, invisible markers included (B8); a project may have a
+  `gikh-fallbacks.yaml` (B9); markers typed inside string text are kept in Mode C (B10);
+  `gikh compile` takes module flags after `--` until W07 (B11); `@main` and other attributes
+  wait for dictionary 5 in W07 (B12).
+- **Alternatives:** listed per item in the report.
+- **Why:** the designer built a reference implementation and ran every fixture of the plan
+  through it, type-checked every golden, and built the fixtures through SwiftPM, `swiftc` and
+  Xcode before delivering. The fallback tasks it created as 0049 and 0050 were renumbered 0059
+  and 0060 (the numbers had been used meanwhile).

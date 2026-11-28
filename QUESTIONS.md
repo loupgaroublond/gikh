@@ -235,6 +235,43 @@ records which tier it came from, so a report can list what is still only suggest
 
 ---
 
+### B7. Code that refers to a fallback member by its Yiddish name
+
+B→C writes `body` only where a type that conforms to `View` *declares* it (`var גוף` → `var body`).
+Code elsewhere that says `x.גוף` stays Yiddish and does not compile, because B→C cannot know
+`x`'s type. **Default in use:** accepted for now; to be fixed with the compiler index (W06) or
+in W11 (tasks 0059, 0060). **Cost of changing later:** none; it only gets better.
+
+### B8. What the column in `<file>.gikh:N:M` counts
+
+**Default in use:** Unicode scalars, counting the invisible markers at the start of each line,
+so the first visible character of a line is column 3. Every Gikh position already counts this
+way. **Options:** visible characters only; UTF-16 units (what some editors count).
+**Cost of changing later:** low (one function and its tests).
+
+### B9. A project file `gikh-fallbacks.yaml`
+
+The design doc does not mention it. A project can list its own fallbacks there (for its own
+ביבליאטעק extensions); the test fixtures need it before W07 exists. It has an English name, like
+`Package.swift`. **Default in use:** keep it. **Cost of changing later:** low.
+
+### B10. Bidi markers typed inside string text
+
+The design says Mode C has no markers and also that string text is never touched. **Default in
+use:** a marker inside a string, comment or regex is part of the text and stays in Mode C.
+**Cost of changing later:** low.
+
+### B11. `gikh compile` and library modules before W07
+
+**Default in use:** the caller passes module flags after `--`; from W07 ביבליאטעק is linked
+automatically. **Cost of changing later:** none.
+
+### B12. `@main` and other attributes
+
+The design lists `@main` both as a fallback and under dictionary 5. **Default in use:** W04 does
+not translate attributes; W07's dictionary 5 owns them. The W04 SwiftUI fixture starts through a
+forwarder for `App.main()`. **Cost of changing later:** low.
+
 ## C. For your review, when you have time
 
 ### C1. Keyword suggestions
