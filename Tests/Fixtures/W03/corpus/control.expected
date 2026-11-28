@@ -1,0 +1,25 @@
+enum ״מצב {
+    case `default`
+    case אנדער
+}
+
+func פרי(_ מ: ״מצב?, _ צאלן: [״גאנץ]) -> Bool {
+    guard let מ = מ else { return false }
+    switch מ {
+    case .default:
+        break
+    default:
+        break
+    }
+    for צ in צאלן where צ > 0 {
+        if צ == 1 { return true } else { continue }
+    }
+    let ב = מ == .default ? nil : מ
+    return ב != nil
+}
+
+#if טעסט
+let פראבע = true
+#else
+let פראבע = false
+#endif

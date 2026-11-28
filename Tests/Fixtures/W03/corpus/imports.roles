@@ -1,0 +1,19 @@
+# line role occurrence keyword name
+# Placeholder words for the W03 tests only. None of them is a translation.
+1 module ref - ״באזיס
+2 module ref - ״באזיס
+2 module ref - ״טייל־מאדול
+4 value decl - באגריסן
+4 value decl - נאמען
+4 type ref - String
+4 argumentLabel decl - צאל
+4 type ref - ״גאנץ
+4 type ref - ״טעקסט
+5 value decl - באגריסונג
+5 value ref - נאמען
+5 value ref - צאל
+5 value ref - צאל
+5 value ref - צאל
+6 value decl - ליסטע
+6 type ref - ״טעקסט
+7 value ref - באגריסונג

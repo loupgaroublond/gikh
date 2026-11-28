@@ -1,0 +1,28 @@
+⟨RLM⟩⟨RLI⟩פראטאקאל ״פארעם {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩צוגעטיילט ״מאס⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩סטאטיש בייטל נאמען: ⟨LRI⟩String⟨PDI⟩ { קריג }⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פונקציע שטח() -> ״מאס⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+
+⟨RLM⟩⟨RLI⟩סטרוקטור ״פונקט<״ט>: ״פארעם וואו ״ט: ״צאל {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩טיפנאמען ״מאס = ״ט⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩סטאטיש בייטל נאמען: ⟨LRI⟩String⟨PDI⟩ { ⟨FSI⟩"פונקט"⟨PDI⟩ }⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל איקס: ״ט⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩אנהייב(איקס: ״ט) {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩זיך.איקס = איקס⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פונקציע שטח() -> ״ט { איקס }⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+
+⟨RLM⟩⟨RLI⟩קלאס ״מענטש {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פריוואט בייטל נאמען: ⟨LRI⟩String⟨PDI⟩ = ⟨FSI⟩""⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+
+⟨RLM⟩⟨RLI⟩רשימה ״קאליר {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פאל רויט, גרין⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פאל מישונג(ערשט: ״קאליר, ״קאליר)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+
+⟨RLM⟩⟨RLI⟩פארלענגערונג ״מענטש: ״פארעם {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פונקציע שטח() -> ״זיך { זיך }⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩

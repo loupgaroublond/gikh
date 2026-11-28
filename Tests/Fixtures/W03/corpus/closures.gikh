@@ -1,0 +1,13 @@
+⟨RLM⟩⟨RLI⟩סטרוקטור ״בליק {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩@״צושטאנד בייטל צאל = 0⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩לאז העלפער: (״גאנץ) -> ״גאנץ⟨PDI⟩
+
+⟨RLM⟩    ⟨RLI⟩פונקציע לויפן(_ ארבעט: ⟨LRI⟩@escaping⟨PDI⟩ () -> ⟨LRI⟩Void⟨PDI⟩) {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩לאז ווערטן = [1, 2, 3].⟨LRI⟩map⟨PDI⟩ { ⟨LRI⟩$0⟨PDI⟩ * 2 }⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩לאז פילטער = ווערטן.⟨LRI⟩filter⟨PDI⟩ { א אין א > 1 }⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩לאז שליסל = /״בליק.צאל⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩לאז קורץ = /.צאל⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩לאז לענג = מענטש?.נאמען?.⟨LRI⟩count⟨PDI⟩ ?? 0⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩ארבעט()⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩

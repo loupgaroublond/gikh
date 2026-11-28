@@ -1,0 +1,25 @@
+⟨RLM⟩⟨RLI⟩רשימה ״מצב {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פאל `שטאנדארט`⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פאל אנדער⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+
+⟨RLM⟩⟨RLI⟩פונקציע פרי(_ מ: ״מצב?, _ צאלן: [״גאנץ]) -> ⟨LRI⟩Bool⟨PDI⟩ {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩היטער לאז מ = מ אנדערש { צוריק פאלש }⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩וועקסל מ {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פאל .שטאנדארט:⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩ברעכן⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩שטאנדארט:⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩ברעכן⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פאר צ אין צאלן וואו צ > 0 {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩אויב צ == 1 { צוריק אמת } אנדערש { ווייטער }⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩לאז ב = מ == .שטאנדארט ? גארנישט : מ⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩צוריק ב != גארנישט⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+
+⟨RLM⟩⟨RLI⟩#אויב טעסט⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז פראבע = אמת⟨PDI⟩
+⟨RLM⟩⟨RLI⟩#אנדערש⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז פראבע = פאלש⟨PDI⟩
+⟨RLM⟩⟨RLI⟩#סוף⟨PDI⟩

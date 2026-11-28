@@ -1,0 +1,31 @@
+# line role occurrence keyword name
+# Placeholder words for the W03 tests only. None of them is a translation.
+1 value decl get קריג
+2 value decl set שטעל
+2 value ref get קריג
+3 value decl async אסינכראן
+4 value decl some עפעס
+4 argumentLabel decl in אין
+4 value decl any וועלכער
+4 type ref - ״גאנץ
+4 argumentLabel decl default שטאנדארט
+4 type ref - ״גאנץ
+4 type ref - ״גאנץ
+4 value ref any וועלכער
+5 value decl - ווערט
+5 value ref some עפעס
+5 argumentLabel ref in אין
+5 argumentLabel ref default שטאנדארט
+6 type decl - ״ה
+7 value decl willSet וועט־שטעל
+7 type ref - ״גאנץ
+11 value decl - צאל
+15 value decl - ב
+15 value ref - ״ה
+15 member ref willSet וועט־שטעל
+16 value decl class `קלאס`
+17 value decl - מעטא
+17 type ref - ״ה
+17 value ref - ״ה
+17 member ref Type ״סארט
+18 value decl - מאכן

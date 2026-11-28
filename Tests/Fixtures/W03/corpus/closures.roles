@@ -1,0 +1,30 @@
+# line role occurrence keyword name
+# Placeholder words for the W03 tests only. None of them is a translation.
+1 type decl - ״בליק
+2 attribute ref - ״צושטאנד
+2 value decl - צאל
+3 value decl - העלפער
+3 type ref - ״גאנץ
+3 type ref - ״גאנץ
+5 value decl - לויפן
+5 value decl - ארבעט
+5 attribute ref - escaping
+5 type ref - Void
+6 value decl - ווערטן
+6 member ref - map
+6 value ref - $0
+7 value decl - פילטער
+7 value ref - ווערטן
+7 member ref - filter
+7 value decl - א
+7 value ref - א
+8 value decl - שליסל
+8 type ref - ״בליק
+8 member ref - צאל
+9 value decl - קורץ
+9 member ref - צאל
+10 value decl - לענג
+10 value ref - מענטש
+10 member ref - נאמען
+10 member ref - count
+11 value ref - ארבעט

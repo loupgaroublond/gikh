@@ -1,0 +1,23 @@
+# line role occurrence keyword name
+# Placeholder words for the W03 tests only. None of them is a translation.
+1 value decl - לאדן
+1 argumentLabel decl - פון
+1 value decl - אדרעס
+1 type ref - String
+1 type ref - String
+2 value decl - טעקסט
+2 value ref - ברענגען
+2 value ref - אדרעס
+3 value ref - טעקסט
+3 member ref - isEmpty
+4 value ref - ״פעלער
+4 member ref - ליידיק
+6 value ref - טעקסט
+9 value decl - פרובירן
+11 value decl - ט
+11 value ref - לאדן
+11 argumentLabel ref - פון
+12 value ref - דרוקן
+12 value ref - ט
+14 value ref - דרוקן
+14 value ref - error

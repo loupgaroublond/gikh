@@ -1,0 +1,8 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: וועט, english: will, note: placeholder}
+  - {yiddish: האט, english: did, sense: past, note: placeholder}
+  - {yiddish: געטאן, english: did, sense: performed, note: placeholder}
+  - {yiddish: פאר, english: before, note: placeholder}
+# Placeholder words for the W03 tests only. None of them is a translation.

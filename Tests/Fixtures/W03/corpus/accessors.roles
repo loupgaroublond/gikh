@@ -1,0 +1,20 @@
+# line role occurrence keyword name
+# Placeholder words for the W03 tests only. None of them is a translation.
+1 type decl - ״זאפאס
+2 value decl - צאל
+2 type ref - ״גאנץ
+3 value decl - נייע
+4 value ref - דרוקן
+4 value ref - נייע
+7 value decl - טאפל
+7 type ref - ״גאנץ
+8 value ref - צאל
+9 value ref - צאל
+9 value ref - newValue
+11 argumentLabel decl - אינדעקס
+11 type ref - ״גאנץ
+11 type ref - ״גאנץ
+12 value ref - צאל
+12 value ref - אינדעקס
+14 value decl - לייגן
+15 value ref - צאל

@@ -1,0 +1,28 @@
+protocol ״פארעם {
+    associatedtype ״מאס
+    static var נאמען: String { get }
+    func שטח() -> ״מאס
+}
+
+struct ״פונקט<״ט>: ״פארעם where ״ט: ״צאל {
+    typealias ״מאס = ״ט
+    static var נאמען: String { "פונקט" }
+    var איקס: ״ט
+    init(איקס: ״ט) {
+        self.איקס = איקס
+    }
+    func שטח() -> ״ט { איקס }
+}
+
+class ״מענטש {
+    private var נאמען: String = ""
+}
+
+enum ״קאליר {
+    case רויט, גרין
+    case מישונג(ערשט: ״קאליר, ״קאליר)
+}
+
+extension ״מענטש: ״פארעם {
+    func שטח() -> Self { self }
+}

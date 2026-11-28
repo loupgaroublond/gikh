@@ -1,0 +1,16 @@
+⟨RLM⟩⟨RLI⟩פונקציע לאדן(פון אדרעס: ⟨LRI⟩String⟨PDI⟩) אסינכראן ווארפט -> ⟨LRI⟩String⟨PDI⟩ {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩לאז טעקסט = פרוביר ווארט ברענגען(אדרעס)⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩אויב טעקסט.⟨LRI⟩isEmpty⟨PDI⟩ {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩ווא⟨U+05B7⟩רף ״פעלער.ליידיק⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩צוריק טעקסט⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+
+⟨RLM⟩⟨RLI⟩פונקציע פרובירן() אסינכראן {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩טאן {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩לאז ט = פרוביר ווארט לאדן(פון: ⟨FSI⟩"א"⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩דרוקן(ט)⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩} פאנג {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩דרוקן(⟨LRI⟩error⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩

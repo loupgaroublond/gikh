@@ -1,0 +1,37 @@
+# line role occurrence keyword name
+# Placeholder words for the W03 tests only. None of them is a translation.
+1 value decl - צונויפלייגן
+1 value decl - א
+1 type ref - ״גאנץ
+1 argumentLabel decl - צו
+1 value decl - ב
+1 type ref - ״גאנץ
+1 type ref - ״גאנץ
+2 value ref - א
+2 value ref - ב
+5 value decl - טיילן
+5 argumentLabel decl - א
+5 type ref - Double
+5 argumentLabel decl - דורך
+5 value decl - ב
+5 type ref - Double
+5 type ref - Double
+6 value decl - רעזולטאט
+6 value ref - א
+6 value ref - ב
+7 value ref - רעזולטאט
+10 value decl - סומע
+10 value ref - צונויפלייגן
+10 argumentLabel ref - צו
+11 value decl - העלפט
+11 value ref - טיילן
+11 argumentLabel ref - א
+11 argumentLabel ref - דורך
+12 value ref - העלפט
+13 value decl - גלייך
+13 value ref - סומע
+13 value ref - העלפט
+14 value decl - פונקציע־רעף
+14 value ref - טיילן
+14 argumentLabel ref - א
+14 argumentLabel ref - דורך

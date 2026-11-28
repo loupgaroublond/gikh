@@ -1,0 +1,16 @@
+func לאדן(פון אדרעס: String) async throws -> String {
+    let טעקסט = try await ברענגען(אדרעס)
+    if טעקסט.isEmpty {
+        throw ״פעלער.ליידיק
+    }
+    return טעקסט
+}
+
+func פרובירן() async {
+    do {
+        let ט = try await לאדן(פון: "א")
+        דרוקן(ט)
+    } catch {
+        דרוקן(error)
+    }
+}

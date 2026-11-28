@@ -1,0 +1,27 @@
+# line role occurrence keyword name
+# Placeholder words for the W03 tests only. None of them is a translation.
+1 type decl - ״מצב
+2 value decl default `שטאנדארט`
+3 value decl - אנדער
+6 value decl - פרי
+6 value decl - מ
+6 type ref - ״מצב
+6 value decl - צאלן
+6 type ref - ״גאנץ
+6 type ref - Bool
+7 value decl - מ
+7 value ref - מ
+8 value ref - מ
+9 member ref default שטאנדארט
+14 value decl - צ
+14 value ref - צאלן
+14 value ref - צ
+15 value ref - צ
+17 value decl - ב
+17 value ref - מ
+17 member ref default שטאנדארט
+17 value ref - מ
+18 value ref - ב
+21 compilationCondition ref - טעסט
+22 value decl - פראבע
+24 value decl - פראבע
