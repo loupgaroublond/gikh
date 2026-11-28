@@ -7,7 +7,8 @@ from the default becomes a task to change what was built on it.
 The short list is in [`PROGRESS.md`](PROGRESS.md). This file explains each one: what the question
 is, an example, the options and what each costs, and what the default is.
 
-Answered so far: **module names** (2026-11-28) — see [D-0022](DECISIONS.md).
+Answered so far (2026-11-28): **module names** — [D-0022](DECISIONS.md); **jj workspaces for
+parallel agents** — [D-0024](DECISIONS.md).
 
 ---
 
@@ -264,10 +265,3 @@ a "Reviewed by" line is true (it is in history for you to audit); history rewrit
 waypoint tag is pushed cannot be seen from inside the repository; a check could start a
 background process timed to change and restore files; local tags can be deleted or faked (the
 pushed tags are the anchor).
-
-### C3. How parallel coding agents are isolated
-
-You left jj workspaces for subagents "tbd". So far agents have shared the main checkout on
-disjoint paths, one build at a time (D-0013), which worked but makes concurrent builds collide.
-From W04 on, more work could run in parallel if each agent had its own jj workspace. Say if you
-want that, or want to keep everything in one checkout.

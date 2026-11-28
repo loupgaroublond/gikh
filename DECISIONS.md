@@ -567,3 +567,19 @@ Newest entries are at the bottom. IDs are never reused.
   each reached).
 - **Why:** preparing W03 ahead (D-0016) put its failing tests in the tree before W01 could be
   tagged. A tag belongs on a tree where every check of the waypoints reached passes.
+
+## D-0024 — Parallel agents work in jj workspaces (the user's instruction)
+
+- **Date:** 2026-11-28
+- **Decided by:** the user, in session ("use jj workspaces for parallelism"); recorded by
+  orchestrator (claude-fable-5-2)
+- **Tasks:** none
+- **Decision:** From now on, agents that work at the same time each get their own jj workspace
+  (`jj workspace add`), with its own working copy and build directory. The orchestrator stays
+  in the main checkout, brings each agent's change onto the working line with jj, and removes
+  the workspace afterwards. This settles the question D-0007 left open and replaces D-0013's
+  "disjoint paths in one checkout", under which concurrent builds collided. Workspaces live
+  under `.worktrees/` (gitignored), the place the handover names for worktrees.
+- **Alternatives:** one checkout with disjoint paths (D-0013); git worktrees (rejected by the
+  user in D-0007).
+- **Why:** the user's instruction.

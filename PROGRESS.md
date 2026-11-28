@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T08:20Z.
+Last updated: 2026-11-28T08:55Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -15,7 +15,7 @@ Run every check: `scripts/check.sh`.
 | **W00** Scaffolding | Infrastructure every later waypoint relies on | **done** — tag `w00-done` (`6fdb74b`), pushed |
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | every check passes, screenshots taken; final review, then tag `w01-done` |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | every check passes and reviewed; tag `w02-done` follows W01's |
-| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | tests and checks locked; implementation in progress ◀ WE ARE HERE |
+| **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | implemented; every check passes (37 of 37); in review ◀ WE ARE HERE |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | not started |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | not started |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
@@ -117,8 +117,12 @@ Tasks (W02): 5 done, 2 open (review-and-tag; translation drafting). Follow-ups: 
 ## Next: W03 — Mode B lexer and parsing
 
 Design accepted (D-0021): `docs/mode-b-lexer.md`, `docs/w03-test-plan.md`, API skeleton. 81
-test functions and 66 fixtures are locked (`evidence/W03/tests-report.md`), with checks
-W03.0–W03.7; the implementation is in progress (task 0035).
+test functions and 66 fixtures were locked first (`evidence/W03/tests-report.md`); the
+implementation then passed all of them without any lock change. `scripts/check.sh` passes in
+full on the committed tree: 37 lines, 0 failures, GUI checks included
+(`evidence/W03/check.log`). The compiled keyword table has 100 of 114 keywords (32 canonical,
+68 suggested); the other 14 need words not drafted yet (task 0039). Independent review is
+under way.
 Same footing as D-0016: W03 cannot be tagged before W01 and W02.
 
 ## How far there is to go
@@ -129,7 +133,8 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- impl-w03 (opus): implementing W03 against the locked tests; adds swift-syntax (task 0035).
+- reviewer-w01 (sonnet): deciding whether W01 and W02 may be tagged at `abd5e30`.
+- reviewer-w03 (opus): independent review of W03.
 
 ## Recent decisions
 
@@ -150,6 +155,7 @@ none.** 16 waypoints remain.
 - [D-0021](DECISIONS.md) W03 design: Mode B lexer, keyword table, parsing roles
 - [D-0022](DECISIONS.md) **module names: B→C writes the mangled name (your ruling)**
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
+- [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 
@@ -176,9 +182,8 @@ with examples, options, the default in use and the cost of changing it later. In
 | B6 | Suggested words in the compiled keyword table | canonical first, then suggested |
 | C1 | Review the 66 keyword suggestions | in use as placeholders |
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
-| C3 | jj workspaces for parallel agents | one checkout, disjoint paths |
 
-Answered: module names (D-0022).
+Answered: module names (D-0022); jj workspaces for parallel agents (D-0024).
 
 **GUI checks need an unlocked screen.** W01.6 and W01.8 (and later W04, W09, W10) take window
 screenshots. They passed while the screen was unlocked on 2026-11-28; a full `check.sh` run with
