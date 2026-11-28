@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T22:29Z.
+Last updated: 2026-11-28T22:31Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -178,6 +178,12 @@ orchestrator does not run `caffeinate` (the user keeps the machine awake).
 The W04 check scripts W04.1–W04.6 and W04.4b are written (`evidence/W04/checks-report.md`) and
 wait in `.worktrees/w04-checks`. They are locked after the implementation has run them once and
 before it is merged (D-0032); the implementer may not change them.
+
+**Usage limit reached at 2026-11-28T22:31Z.** The orchestrator stopped starting new work. The three agents
+above may be cut off mid-task; their work so far is in their workspaces under `.worktrees/` and
+their report files show how far they got (a last line still saying "in progress" means not
+finished). On resuming: check each report file, nudge or restart any agent that did not finish,
+then continue with the W04 merge sequence below.
 
 **Next, in order:**
 
