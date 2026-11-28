@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lock: every file under Tests/ and scripts/ is checksummed in Tests/tests.lock.
+"""Lock: every file under Tests/, scripts/ and Spikes/ is checksummed in Tests/tests.lock.
 
   testlock.py verify [--root DIR] [--tree-only]
   testlock.py add PATH...            lock new files (never changes an entry)
@@ -7,11 +7,17 @@
 
 verify fails when:
    1. a locked file is missing or its SHA-256 differs from the manifest
-   2. a file under Tests/ or scripts/ is not in the manifest
-   3. a symlink exists under Tests/ or scripts/
+   2. a file under Tests/, scripts/ or Spikes/ is not in the manifest
+   3. a symlink exists under Tests/, scripts/ or Spikes/
+  (build output directly inside a fixture directory is not locked: Spikes/<fixture>/X
+  where X is .build or .swiftpm or ends in .xcodeproj or .xcworkspace, with everything
+  below it; anywhere deeper such names are scanned like any file; tracking such a
+  path is a failure, rule 4)
   and, unless --tree-only (used by the self-test on a plain directory):
    4. locked files or the manifest differ from what HEAD holds (compared by
-      blob hash), or refs/replace/ is not empty
+      blob hash), refs/replace/ is not empty, HEAD tracks build output under
+      Spikes/, or the repository is shallow or has a grafts file (either hides
+      history from rules 5-8)
    5. a commit since the pinned base changes the manifest together with other files
    6. a commit since the base changes or removes a manifest entry without a
       "Lock-Change: D-NNNN" trailer; the cited DECISIONS.md entry must name every
@@ -35,11 +41,17 @@ import sys
 from pathlib import Path
 
 MANIFEST = "Tests/tests.lock"
-ROOTS = ("Tests", "scripts")
+ROOTS = ("Tests", "scripts", "Spikes")
 # The commit attempt-003 started from. A fixed hash, so moving `main` hides nothing.
 BASE = "18fae58c33c079cc5172a0215757820e81b88a09"
 SKIP_NAMES = {".DS_Store"}
 SKIP_PARTS = {"__pycache__"}
+# Build products directly inside a Spikes/ fixture (the spike packages and Xcode projects build
+# in place; DerivedData lives in .build, xcuserdata in the .xcodeproj). Never locked, never
+# scanned; HEAD must not track them. Only at Spikes/<fixture>/<name>: deeper, a source directory
+# could hold such a name and SwiftPM would compile what is in it.
+BUILD_PARTS = {".build", ".swiftpm"}
+BUILD_SUFFIXES = (".xcodeproj", ".xcworkspace")
 
 
 def sha(path: Path) -> str:
@@ -71,9 +83,15 @@ def write_manifest(root: Path, entries: dict[str, str]) -> None:
     (root / MANIFEST).write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+def build_output(name: str) -> bool:
+    parts = name.split("/")
+    return (len(parts) >= 3 and parts[0] == "Spikes"
+            and (parts[2] in BUILD_PARTS or parts[2].endswith(BUILD_SUFFIXES)))
+
+
 def lockable(name: str) -> bool:
     parts = name.split("/")
-    return (parts[0] in ROOTS and name != MANIFEST
+    return (parts[0] in ROOTS and name != MANIFEST and not build_output(name)
             and parts[-1] not in SKIP_NAMES and not SKIP_PARTS.intersection(parts))
 
 
@@ -85,6 +103,8 @@ def scan(root: Path) -> tuple[list[str], list[str]]:
         while stack:
             path = stack.pop()
             name = path.relative_to(root).as_posix()
+            if build_output(name):
+                continue
             if path.is_symlink():
                 links.append(name)
             elif path.is_dir():
@@ -110,6 +130,16 @@ def verify_committed(root: Path, files: list[str]) -> list[str]:
     problems = []
     if git(root, "for-each-ref", "refs/replace").strip():
         problems.append("refs/replace/ is not empty: replaced objects can hide history")
+    if git(root, "rev-parse", "--is-shallow-repository").strip() != "false":
+        problems.append("the repository is shallow: commits before its shallow boundary escape the history rules")
+    grafts = Path(git(root, "rev-parse", "--git-path", "info/grafts").strip())
+    if not grafts.is_absolute():
+        grafts = root / grafts
+    if grafts.exists() or grafts.is_symlink():
+        problems.append(f"a grafts file exists ({grafts}): grafted parents can hide history")
+    for name in git(root, "ls-tree", "-r", "-z", "--name-only", "HEAD", "--", "Spikes").split("\0"):
+        if name and build_output(name):
+            problems.append(f"HEAD tracks build output under Spikes/: {name}")
     head = locked_blobs(root, "HEAD")
     try:
         head[MANIFEST] = git(root, "rev-parse", f"HEAD:{MANIFEST}").strip()
@@ -137,7 +167,10 @@ def manifest_at(root: Path, commit: str) -> dict[str, str]:
 
 def locked_blobs(root: Path, commit: str) -> dict[str, str]:
     blobs = {}
-    for line in git(root, "ls-tree", "-r", commit, "--", *ROOTS).splitlines():
+    # -z: names are not quoted, so non-ASCII paths (Spikes/names/Sources/...) match the disk.
+    for line in git(root, "ls-tree", "-r", "-z", commit, "--", *ROOTS).split("\0"):
+        if not line:
+            continue
         meta, name = line.split("\t", 1)
         if lockable(name):
             blobs[name] = meta.split()[2]
@@ -178,7 +211,7 @@ def verify_history(root: Path) -> list[str]:
             continue
         if not parents:
             continue
-        files = [f for f in git(root, "diff", "--name-only", parents[0], commit).splitlines() if f]
+        files = [f for f in git(root, "diff", "-z", "--no-renames", "--name-only", parents[0], commit).split("\0") if f]
         in_tests = [f for f in files if f.startswith("Tests/") and f != MANIFEST]
         outside = [f for f in files if not f.startswith("Tests/")]
         if MANIFEST in files and len(files) > 1:
