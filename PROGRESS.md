@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T22:14Z.
+Last updated: 2026-11-28T22:19Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -84,7 +84,7 @@ used for real twice. Risks that remain are listed in D-0011 and D-0012 for you t
 | W01.7 _(stop)_ | A deliberate error is reported at `<file>.gikh:N` by `swift build` and `xcodebuild` | PASS (`main.gikh:7`, `error.gikh:16`) |
 | W01.8 _(stop)_ | Xcode app with Yiddish product and target names builds and launches | PASS as `״העלא־אפ.app`, screenshot saved |
 
-Tasks (W01): 6 done, 1 open (0008).
+Tasks (W01): 7 done.
 
 **What the spike found** (full reports: `evidence/W01/spike-report.md`, `checks-report.md`):
 
@@ -121,7 +121,7 @@ independent sign-off (D-0018). An independent reviewer then agreed on W02.1–W0
 implementation with its own inputs and found it honest (`evidence/W02/review.md`). Its other
 findings are tasks 0026–0032 (D-0020).
 
-Tasks (W02): 6 done; translation drafting continues. Follow-ups: 0026–0030 done (D-0026); 0031 waits for you; 0032 in progress.
+Tasks (W02): 6 done; translation drafting continues. Follow-ups: 0026–0030 done (D-0026); 0031 waits for you; 0032 done (D-0028).
 
 ## W03 — Mode B lexer and parsing: reached
 
@@ -168,7 +168,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 |---|---|---|---|---|
 | tests-w04 (opus) | 0045: W04 tests and fixtures from the test plan | `.worktrees/w04-tests` | job tmp `w04-tests-report.md` | 23:20Z |
 | spike-0018 (opus) | 0018: can the build system's "no rule to process file .gikh" warning be removed? (decides what the W04 checks assert) | job tmp, copies of the fixtures | `evidence/W04/0018-warning-investigation.md` | 23:10Z |
-| reviewer-lockchg (opus) | 0008, 0032: re-review of the reworked verifier change (D-0028) | scratch copy; reads `.worktrees/lockchg` | `evidence/W00/review-8-d0028.md` | 23:05Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:40Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 23:05Z |
 | translator-apps (opus) | 0057: words the example apps and their framework symbols need | `.worktrees/translate2` | `evidence/translations/example-app-words-report.md` (in the workspace) | 23:10Z |
@@ -233,6 +232,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
 - [D-0030](DECISIONS.md) W04 design: B→C line for line, source map, fallbacks, build paths (part **tentative**)
+- [D-0028](DECISIONS.md) lock change: `Spikes/` is locked; shallow or grafted repositories fail (refused once, then signed off)
 - [D-0029](DECISIONS.md) lock change: `nonsending` is the 115th keyword spelling (reviewed)
 - [D-0027](DECISIONS.md) W01, W02, W03 tagged; where `w03-done` points; tag checks
 - [D-0026](DECISIONS.md) **tentative** answers to four W02 review findings; real-lexicon check

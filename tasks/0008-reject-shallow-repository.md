@@ -1,16 +1,16 @@
 +++
 id = "0008"
 title = "Lock verifier: fail on a shallow repository"
-status = "in_progress"
+status = "done"
 waypoint = "W01"
 kind = "chore"
 priority = 3
-owner = "prep-lockchg (opus) prepares; an independent reviewer signs off"
+owner = "prep-lockchg (opus) prepared; reviewer-lockchg (opus) refused once, then signed off"
 depends_on = []
 created = 2026-11-28T03:20:00Z
-updated = 2026-11-28T20:48:18Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-28T22:19:20Z
+evidence = ["evidence/W00/review-7-d0028-d0029.md", "evidence/W00/review-8-d0028.md"]
+closed_reason = "The verifier fails on a shallow or grafted repository (reviewed lock change D-0028); the new and the w03-done verifiers both verify 182 entries; W00.3 passes"
 +++
 
 From the D-0012 sign-off review (`evidence/W00/review-6-d0012-signoff.md`): writing the HEAD
