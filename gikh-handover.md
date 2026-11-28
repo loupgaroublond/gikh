@@ -16,12 +16,15 @@ You run the build from start to finish. You do not write most of the code yourse
 
 ---
 
-## Branches and worktrees
+## Branches and workspaces
 
-- **All work happens on a working branch off `main`.** Name it `attempt-003`, or another name you record in the progress map.
+This is a colocated **jj** repository. Work is jj-native (`jj commit`, `jj bookmark set`, `jj git push`), not raw git branch commands.
+
+- **All work happens on a working branch off `main`.** Name it `attempt-003`, or another name you record in the progress map. It is a jj bookmark.
 - **Merge to `main` only when the user says so.**
-- **Parallel coding means separate git worktrees**, one per subagent, under `.worktrees/` (gitignored), each on its own sub-branch.
-- **Merge sub-branches into the working branch yourself**, after verification.
+- **The orchestrator works in the main checkout.** It does not make a workspace or worktree for itself.
+- **Parallel coding means separate jj workspaces**, one per subagent, under `.worktrees/` (gitignored), made with `jj workspace add`. Do not use `git worktree`. Agents that build must not share a checkout: concurrent builds on the same files collide.
+- **Bring each workspace's changes onto the working line yourself** (rebase or squash), after verification. Then `jj workspace forget` it and delete its directory.
 - **Commit often, and tag every waypoint you reach** (`w03-done`). Push the working branch and tags at each waypoint.
 - **Never force-push.** Never rewrite `main`.
 
@@ -65,6 +68,10 @@ Keep `PROGRESS.md` at the repository root. Update it at least at every task stat
 ## Decision log
 
 Keep `DECISIONS.md`. Any decision an agent makes that the design doc doesn't settle gets an entry: what was decided, the alternatives, why, who decided (agent and model), and links to tasks. The user reviews this log. Making a decision is allowed. Making one silently is not.
+
+- **What belongs in the log:** decisions about Gikh itself. That includes the language, the transpiler, the lexicon format, the tools, and the project's process, CI and tooling (the test lock, `check.sh`, how waypoints are tagged).
+- **What does not:** how the orchestrator personally runs its session (how it waits, how it watches its subagents, how it paces itself). Those rules live in this document, under "Running unattended".
+- **Tentative decisions.** When a question is the user's to answer and the user is not there, give it the best tentative answer, mark the entry **tentative**, add the question to `QUESTIONS.md` with the default in use and what it would cost to change, and keep working. The user reviews every tentative decision after the attempt is complete.
 
 ---
 
@@ -367,15 +374,63 @@ You may split a waypoint into smaller ones, or reorder W07 and W08, if that serv
 - **Acronyms:** each one is the user's separate decision. Until then, suggest using the pattern in the design doc (Hebrew letters, a gershayim before the last letter, no leading ״; in lower case, drop the gershayim).
 - **Never invent a claim of approval.** Nothing may say "approved" unless it is in canonical.
 
+## Running unattended
+
+The user starts the orchestrator under a fixed-interval `/loop` and walks away. The loop wakes an idle orchestrator on a clock. The user does not want notifications or check-ins. They want the attempt finished.
+
+### The goal of an attempt
+
+**An attempt is complete when every waypoint through W12 is reached with no corners cut, and every open question has at least a tentative answer.** The point of a complete attempt is to show that Gikh can be realized with this approach. After it, the user reviews all the decisions. If changing them would make a messy retrofit, there will be a new attempt, with updated decisions and this same process, possibly run by a fresh orchestrator. So prefer a clean, recorded, tentative answer over waiting for a perfect one.
+
+### The only two ways the run halts
+
+1. **Everything is done:** W12 is reached.
+2. **A show-stopper with no possible tentative answer:** you have done all the work that does not depend on it, and you cannot give even a provisional answer that lets work continue. Examples are under "When to stop".
+
+Anything else is not a halt. If you can give *an* answer and keep working, record it as a tentative decision and move on. On either halt, cancel the loop yourself and say which kind of halt it is.
+
+### Each time you wake
+
+1. Read "Running right now" in `PROGRESS.md`.
+2. Deal with everything delivered and everything overdue.
+3. Start the next work. If nothing is in flight and the attempt is not complete, that is a fault: find the next task and start it.
+
+The loop only wakes you. It cannot make you work, and nothing checks your honesty but the evidence. Ending a tick with "still waiting" is acceptable only when the in-flight list shows work that is not overdue.
+
+### Waiting
+
+An earlier run of this attempt sat idle for 13 hours because the orchestrator ended its turn waiting for a reviewer that had gone idle without reporting. These rules exist to prevent that.
+
+- **Never end a turn waiting on something that cannot wake you.** Every wait has a background shell watcher that exits, and so wakes you, when the report file appears or when the deadline passes, whichever is first.
+- **Every delegated job has a report file at a path you name in the brief,** and the file ends with a verdict line. The file is the delivery. A chat message is not, and long chat reports get cut off.
+- **An agent that goes idle without its report file has failed,** whatever its message says. Nudge it once. If the file still does not arrive by the new deadline, replace the agent or do the work yourself.
+- **Agents never end their turn waiting.** They run long commands in the foreground and finish their job in one go. Say so in every brief.
+- **Keep more than one lane of work in flight** whenever the work allows it (implementation, the next waypoint's design and tests, translation drafting, follow-up tasks), so one stalled agent never stops the build.
+- **Keep the in-flight list in `PROGRESS.md` true:** each agent, its task, its report path, and the time after which it is overdue.
+- **Take timestamps from the clock** (`date -u`), never from an estimate.
+
+### GUI checks
+
+Some checks take window screenshots and need an unlocked screen. The user leaves the screen unlocked at some point and keeps the Mac awake themselves.
+
+- Build everything that does not need the screen first, and queue the GUI checks.
+- Test whether the screen is locked before running them, and run the queue whenever it is found unlocked.
+- Never work around a lock, and do not run `caffeinate`.
+- A waypoint whose only missing evidence is a queued GUI check is not tagged yet, but work on later waypoints continues.
+
 ## When to stop
 
-Stop and ask the user **only** when there's a design issue that genuinely cannot be figured out. An example is how to distinguish `Data` from `data`: that kind of problem was settled with the user (the ״ marker). Other examples:
+Stop and ask the user **only** when there's a design issue that genuinely cannot be figured out and has no workable tentative answer. An example of the kind is how to distinguish `Data` from `data`: that problem was settled with the user (the ״ marker). Other examples:
 
 - A W01 build path that turns out to be impossible.
 - Two English declarations in the same namespace that collapse to the same Yiddish signature.
 - A requirement in the design doc that contradicts another one, or that the toolchain makes impossible.
 
+Even for these, first ask whether a tentative answer lets the attempt continue (the module-name mangling found in W01 did have one). If it does, record it as a tentative decision and continue.
+
 Everything else you decide yourself, or through a subagent, and record it in `DECISIONS.md`. A failing check isn't a reason to stop: loop on it. If you have tried several genuinely different approaches and are stuck, record what you tried and escalate as a design issue.
+
+A criterion marked _(stop)_ follows the same rule: stop only if no tentative answer lets the work continue.
 
 Never do anything destructive outside the repository. Never force-push, and never rewrite `main`.
 
