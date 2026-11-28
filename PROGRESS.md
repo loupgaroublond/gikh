@@ -156,6 +156,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 22:31Z |
 | app-d-swiftdata (sonnet) | 0054: English original of the SwiftData example (built, not launched) | `.mode-a/swiftdata/` | `evidence/W09/mode-a-swiftdata-report.md` | 21:58Z |
 | app-e-viewer (opus) | 0055: English original of the code viewer (built, not launched) | `.mode-a/viewer/` | `evidence/W09/mode-a-viewer-report.md` | 22:28Z |
+| translator-apps (opus) | 0057: words the example apps and their framework symbols need | `.worktrees/translate2` | `evidence/translations/example-app-words-report.md` (in the workspace) | 22:36Z |
 
 **Next, in order:**
 
