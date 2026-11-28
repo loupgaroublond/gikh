@@ -9,7 +9,8 @@ struct ״דאטן {
     }
 }
 
-func ״לויף() {
+// A declared name with a leading ״ and an internal ־ (W01.3), and a plain one with ־.
+func ״הויפט־לויף() {
     let דאטן = ״דאטן()
     let ב = ״דאטן()
     print(״באגריס("וועלט"))
@@ -18,4 +19,5 @@ func ״לויף() {
     print("צייט: \(צייט.timeIntervalSince1970)")
 }
 
-״לויף()
+let לויף־פונקציע = ״הויפט־לויף
+לויף־פונקציע()

@@ -412,3 +412,59 @@ Newest entries are at the bottom. IDs are never reused.
   still fails if a row is added to or removed from the table.
 - **Alternatives:** Delete the count assertion (rejected: it guards the table's size).
 - **Why:** A locked test may change only to fix a genuine bug in the test (handover, "Tests").
+
+## D-0019 — Choices made while implementing W02
+
+- **Date:** 2026-11-28
+- **Decided by:** impl-w02 (claude-opus); recorded by orchestrator after the W02 review found
+  them unrecorded
+- **Tasks:** tasks/0021-w02-implementation.md
+- **Decision:**
+  1. **Yams 6.2.2, pinned exactly**, with `Package.resolved` committed for the root package and
+     for the SwiftPM fixtures that depend on it (`Spikes/plugin-hello`, `Spikes/plugin-error`),
+     so a fixture build creates no new file. When the root's dependencies change, those two
+     files are regenerated.
+  2. **Xcode builds set warnings-as-errors in `project.yml`, never on the `xcodebuild` command
+     line.** A command-line build setting also reaches package targets, and Yams' own target
+     then fails ("Conflicting options '-warnings-as-errors' and '-suppress-warnings'"). The
+     three `Spikes/xcode-*/build.sh` files were changed accordingly. The reviewer confirmed the
+     app targets still fail on a warning. Every later Xcode project follows this rule.
+  3. **Readings where `docs/lexicon-format.md` was silent** (each pinned by a locked test or
+     chosen as the stricter option; full list in `evidence/W02/implementation-report.md`):
+     pair rules are checked with each entry as the second of a pair, in file order;
+     `Lexicon.load(directory:)` reads all three tier files before validating any; a non-Hebrew
+     combining mark in the run after a Hebrew letter is ordered with that run; quoted scalars
+     such as `"1"` and `"true"` are accepted where the unquoted value is.
+  4. **`gikh lexicon --check <directory>`** exists now as the loader's command-line face; the
+     rest of `gikh lexicon` comes in W08.
+- **Alternatives:** n/a; recorded so none is silent.
+- **Why:** the handover requires every such choice in this log.
+
+## D-0020 — W02 review follow-ups; W01.1 is not "met as written"
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w02 (claude-opus) findings
+- **Tasks:** tasks/0017-decide-module-name-mechanism.md and tasks 0026–0032
+- **Decision:**
+  1. **Correction to D-0014.** D-0014 said W01.1 and W01.2 are "met as written". The reviewer
+     disagrees for W01.1, and is right: the criterion asks for a *module* whose name contains ״
+     and ־, and the compiled module is `_פרוב_מאדול`, reached only through `-module-alias`. The
+     check passes because a target with that name builds and is imported by that name, and the
+     log prints the real module name. **W01.1 is a stop criterion. W01 will not be tagged until
+     the user has answered the module-name question** (task 0017), in addition to the
+     screenshots. D-0014's "if the user has not said otherwise the orchestrator picks" is
+     withdrawn.
+  2. **W01.3 gap closed:** the names fixture had no *declared* name containing ־ (only the
+     module name did). It now declares and uses `״הויפט־לויף` and `לויף־פונקציע`, and the new
+     check `W01.3b` proves they compile and run.
+  3. **Review findings turned into tasks**, none blocking W02's criteria: other invisible
+     characters in names (0026, includes a question for the user); Latin text accepted as the
+     "Yiddish" of a project name (0027); a lower-case English entry whose Yiddish contains ״
+     (0028); word lookup by canonical equivalence (0029); a check that runs the lexicon check
+     and the keyword map on the real lexicon (0030); `english: foundation` in the canonical
+     file is an agent's inference and needs the user's confirmation (0031); `Spikes/` is not
+     under the lock (0032).
+- **Alternatives:** Fix all seven before tagging W02 (not required by W02.1–W02.8; several need
+  the user's answer first).
+- **Why:** the reviewer's findings must not be lost, and an overstated claim must be corrected
+  where it was made.
