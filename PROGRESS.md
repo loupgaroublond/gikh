@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T22:24Z.
+Last updated: 2026-11-28T22:26Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,7 +167,7 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | impl-w04 (opus) | 0046: W04 implementation against 37 locked tests | `.worktrees/w04-impl` | `evidence/W04/implementation-report.md` (in the workspace) | 00:25Z |
-| spike-0018 (opus) | 0018: can the build system's "no rule to process file .gikh" warning be removed? (decides what the W04 checks assert) | job tmp, copies of the fixtures | `evidence/W04/0018-warning-investigation.md` | 23:10Z |
+| checks-w04 (sonnet) | 0047: adjust the warning assertion in W04.4 after D-0031, then the scripts are locked | `.worktrees/w04-checks` | job tmp `w04-checks-0018.md` | 22:55Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:40Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 23:05Z |
 
@@ -230,6 +230,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0031](DECISIONS.md) the `.gikh` build warning: removed for Xcode targets, stays for SwiftPM packages (**tentative**)
 - [D-0030](DECISIONS.md) W04 design: B→C line for line, source map, fallbacks, build paths (part **tentative**)
 - [D-0028](DECISIONS.md) lock change: `Spikes/` is locked; shallow or grafted repositories fail (refused once, then signed off)
 - [D-0029](DECISIONS.md) lock change: `nonsending` is the 115th keyword spelling (reviewed)
@@ -265,6 +266,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | B10 | Markers typed inside string text | kept in Mode C |
 | B11 | `gikh compile` and modules before W07 | flags after `--` |
 | B12 | `@main` and other attributes | wait for dictionary 5 (W07) |
+| B13 | A placeholder Swift file in SwiftPM packages to silence one build warning | no placeholder; the warning stays there |
 | C1 | Review the 66 keyword suggestions | in use as placeholders |
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
 | C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |

@@ -272,6 +272,16 @@ The design lists `@main` both as a fallback and under dictionary 5. **Default in
 not translate attributes; W07's dictionary 5 owns them. The W04 SwiftUI fixture starts through a
 forwarder for `App.main()`. **Cost of changing later:** low.
 
+### B13. A placeholder Swift file in SwiftPM packages, to silence one build warning
+
+`swift build` prints `warning: no rule to process file '…/main.gikh'` for every `.gikh` package.
+With this toolchain the only way to remove it is to commit a comment-only `.swift` file beside
+the `.gikh` file (`evidence/W04/0018-warning-investigation.md`). Xcode projects do not have the
+problem: one target setting removes the warning, and all five example apps are Xcode projects.
+**Default in use:** no placeholder; SwiftPM packages keep this one warning, and the check allows
+exactly it (D-0031). **Cost of changing later:** low (one file per package, and the W01 spike
+contract that says a package holds no `.swift` file).
+
 ## C. For your review, when you have time
 
 ### C1. Keyword suggestions

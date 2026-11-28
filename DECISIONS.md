@@ -841,3 +841,33 @@ Newest entries are at the bottom. IDs are never reused.
   through it, type-checked every golden, and built the fixtures through SwiftPM, `swiftc` and
   Xcode before delivering. The fallback tasks it created as 0049 and 0050 were renumbered 0059
   and 0060 (the numbers had been used meanwhile).
+
+## D-0031 — The build system's "no rule to process file .gikh" warning (task 0018)
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2), from spike-0018's investigation
+  (`evidence/W04/0018-warning-investigation.md`). **Tentative**: the SwiftPM half is a question
+  for the user (`QUESTIONS.md` B13).
+- **Tasks:** tasks/0018-no-rule-to-process-gikh-warning.md, tasks/0062-swiftpm-gikh-warning.md
+- **Decision:**
+  1. **Xcode targets:** every xcodegen target whose sources include `.gikh` files sets
+     `EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"`. The plugin still receives the file; the warning is
+     gone; errors still point at the `.gikh` line; the `.gikh` is not copied into the product
+     (all verified in the investigation). This is part of the project layout of every example
+     app. Check W04.4b asserts that an Xcode build prints no `warning:` line except Xcode's own
+     unrelated `appintentsmetadataprocessor … Metadata extraction skipped` line. The two W04 app
+     fixtures get the setting through a reviewed lock change.
+  2. **SwiftPM packages:** the warning stays. A `.gikh` file named in `sources:` always gets it
+     (swift-build warns for every file in the Sources phase with no rule, and SwiftPM never sets
+     the flag that exempts plugin inputs); a `.gikh` file not named there makes SwiftPM drop the
+     target as having no sources before any plugin runs. The only zero-warning layout is a
+     committed placeholder `.swift` file beside the `.gikh`, which breaks "a target's only
+     source is the `.gikh` file" (W01.4) and puts a non-Yiddish file in a Mode B package. It is
+     not adopted. Check W04.4 therefore allows exactly this one warning in `swift build` output
+     and fails on any other.
+- **Alternatives:** the placeholder file (the user may choose it: B13); dropping the Xcode
+  assertion too; waiting for an upstream SwiftPM change.
+- **Why:** the five example apps are all Xcode projects, so the deliverables build with no
+  warnings; for bare SwiftPM packages the toolchain leaves no way that keeps the source rule.
+  Eleven other variants were tried and are recorded with their results.
+
