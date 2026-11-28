@@ -156,7 +156,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | prep-lockchg (opus) | 0008, 0032: rework of the verifier change after review 7 refused it (a hole in the build-output exclusion) | `.worktrees/lockchg` | job tmp `lockchg-report-2.md` | 21:57Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 23:05Z |
 | design-w07 (opus) | 0049: W07 design, prepared ahead | `.worktrees/w07-design` | `evidence/W07/design-report.md` (in the workspace) | 22:31Z |
-| app-e-viewer (opus) | 0055: English original of the code viewer (built, not launched) | `.mode-a/viewer/` | `evidence/W09/mode-a-viewer-report.md` | 22:28Z |
 | translator-apps (opus) | 0057: words the example apps and their framework symbols need | `.worktrees/translate2` | `evidence/translations/example-app-words-report.md` (in the workspace) | 22:36Z |
 
 **Next, in order:**
