@@ -396,7 +396,8 @@ Newest entries are at the bottom. IDs are never reused.
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), reported by impl-w02 (claude-opus)
 - **Tasks:** tasks/0025-fix-w02-1-sweep-count.md
-- **Reviewed by:** pending
+- **Reviewed by:** reviewer-w02 (claude-opus), at commit `4d623a3`; counted the table, compared
+  it with Unicode's decompositions and §2.2; sign-off in `evidence/W02/review.md`
 - **Locked paths changed:** `Tests/GikhCoreTests/W02_1_Normalizer.swift` (one line).
 - **Decision:** In `presentationRangeSweep`, change `#expect(table.count == 33)` to
   `#expect(table.count == 34)`.
