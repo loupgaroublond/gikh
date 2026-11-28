@@ -1,15 +1,15 @@
 +++
 id = "0020"
 title = "W02 locked tests for W02.1–W02.8"
-status = "in_progress"
+status = "review"
 waypoint = "W02"
 kind = "test"
 priority = 0
 owner = "tests-w02 (sonnet)"
 depends_on = ["0019"]
 created = 2026-11-28T04:20:00Z
-updated = 2026-11-28T04:20:00Z
-evidence = []
+updated = 2026-11-28T04:45:00Z
+evidence = ["evidence/W02/tests-report.md"]
 closed_reason = ""
 +++
 

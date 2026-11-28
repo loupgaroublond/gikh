@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-28T04:25Z.
+Last updated: 2026-11-28T04:45Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -92,12 +92,12 @@ Tasks (W01): 3 done, 1 in review, 1 blocked, 2 open.
 | Step | Who | Status |
 |---|---|---|
 | Design: lexicon format, API skeleton, test plan (task 0019) | design-w02 (opus) | done, accepted in D-0017 |
-| Locked tests for W02.1–W02.8 (task 0020) | tests-w02 (sonnet) | in progress |
-| Checks W02.1–W02.8 (task 0022) | orchestrator | after the tests are locked |
-| Implementation (task 0021) | a third agent | after the tests are locked |
+| Locked tests for W02.1–W02.8 (task 0020) | tests-w02 (sonnet) | written and locked: 111 tests in 9 suites (`evidence/W02/tests-report.md`) |
+| Checks W02.0–W02.9 (task 0022) | orchestrator | written and locked; they fail until the implementation exists |
+| Implementation (task 0021) | impl-w02 (opus) | in progress; may not touch tests or checks |
 | Translation drafting in the background (task 0024) | a dedicated agent | starts when the loader can validate entries |
 
-Tasks (W02): 1 done, 1 in progress, 4 open.
+Tasks (W02): 1 done, 2 in review, 1 in progress, 2 open.
 
 ## How far there is to go
 
@@ -107,7 +107,7 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- tests-w02 (sonnet): writing the W02 tests and fixtures from the test plan (task 0020).
+- impl-w02 (opus): implementing W02 against the locked tests (task 0021).
 
 ## Recent decisions
 
