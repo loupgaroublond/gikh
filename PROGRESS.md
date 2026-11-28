@@ -125,8 +125,10 @@ none.** 16 waypoints remain.
 
 ## Running right now
 
-- No subagents running. Next: translation drafting for Swift's keywords (task 0024) and the W03
-  design.
+- translator (opus): drafting suggestions and candidates for Swift's remaining keywords (task
+  0024). Writes only `lexicon/suggested.yaml` and `lexicon/candidates.yaml`.
+- design-w03 (opus): designing the Mode B lexer, keyword table, parsing roles and W03 test plan
+  (task 0033). No tests, no implementation.
 
 ## Recent decisions
 
