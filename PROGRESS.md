@@ -59,8 +59,8 @@ used for real twice. Risks that remain are listed in D-0011 and D-0012 for you t
 
 ## Current waypoint: W01 — Toolchain risk spike
 
-Not started. Next: commit the fixture contract (`Spikes/README.md`), write the W01 task files,
-have one agent write the checks `W01.1`–`W01.8` and another build the fixtures.
+In progress. The fixture contract is `Spikes/README.md`. One agent writes the checks from the
+contract while another builds the fixtures (D-0013); neither grades its own work.
 
 | Check | What it proves | Result |
 |---|---|---|
@@ -73,7 +73,7 @@ have one agent write the checks `W01.1`–`W01.8` and another build the fixtures
 | W01.7 _(stop)_ | A deliberate error is reported at `<file>.gikh:N` by `swift build` and `xcodebuild` | not started |
 | W01.8 _(stop)_ | Xcode app with Yiddish product and target names builds and launches | not started |
 
-Tasks: 1 open (0008, a small lock hardening carried over from the W00 review).
+Tasks: 7 — 5 in progress, 2 open.
 
 ## How far there is to go
 
@@ -83,7 +83,9 @@ follows W01 and W02. 16 waypoints remain.
 
 ## Running right now
 
-- orchestrator: starting W01. No subagents running.
+- spike-w01 (opus): building the W01 fixtures, the build plugin and the `gikh` stubs (tasks 0010–0013).
+- checks-w01 (sonnet): writing checks W01.1–W01.8 and `scripts/launch-app.sh` from the contract (task 0009).
+- orchestrator: waiting to run the checks against the fixtures, then loop on failures.
 
 ## Recent decisions
 
@@ -93,6 +95,7 @@ follows W01 and W02. 16 waypoints remain.
 - [D-0010](DECISIONS.md) lock and check runner hardened after the first W00 review
 - [D-0011](DECISIONS.md) checks become standalone scripts; second-review fixes
 - [D-0012](DECISIONS.md) runner guards against checks that tamper; pins the verifier
+- [D-0013](DECISIONS.md) W01 agents share the main checkout on disjoint paths
 - Earlier: D-0002 `check.sh` layout, D-0003 test lock, D-0004 task template, D-0005 waypoint
   tags, D-0006 W00.1 builds tests. D-0001 (git worktree) is superseded by D-0007.
 

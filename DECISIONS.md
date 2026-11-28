@@ -254,3 +254,20 @@ Newest entries are at the bottom. IDs are never reused.
   waypoint tag's own `scripts/` against the current tree (in a throwaway clone:
   `git checkout <previous tag> -- scripts`, then `scripts/check.sh`), which also catches a
   rewritten `check.sh`.
+
+## D-0013 — W01 agents share the main checkout on disjoint paths
+
+- **Date:** 2026-11-28
+- **Decided by:** orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0009-w01-checks-and-launch-helper.md, tasks/0010-spike-yiddish-names.md
+- **Decision:** For W01, two subagents work at the same time in the main checkout: `spike-w01`
+  (opus) owns `Spikes/`, `Sources/`, `Plugins/` and `Package.swift`; `checks-w01` (sonnet) owns
+  only new files `scripts/checks/W01.*.sh` and `scripts/launch-app.sh`. Neither runs a
+  state-changing jj or git command; the orchestrator commits each agent's paths separately
+  (`jj commit <paths>`). The checks agent writes from the contract (`Spikes/README.md`) and may
+  not edit fixtures; the fixtures agent may not edit checks.
+- **Alternatives:** A jj workspace per agent (the user left workspaces "tbd", D-0007); running
+  the two one after the other.
+- **Why:** The paths do not overlap, so the earlier attempts' collisions (two workers editing
+  the same definitions) cannot happen here, and no workspace decision is needed yet. Waypoints
+  where agents must touch the same files will need workspaces or strict sequencing.
