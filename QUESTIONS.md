@@ -361,6 +361,27 @@ points most worth your eye:
 **Default in use:** the drafted suggestions. **Cost of changing later:** low until the example
 apps are converted (W09); after that, each changed word means regenerating the examples.
 
+### C6. The names of the wrapper modules
+
+Drafted on 2026-11-29 (`evidence/translations/module-name-words-report.md`): 11 words, so every
+framework name converts. These names are what every `import` line in a Yiddish program says:
+
+| Framework | Yiddish module name |
+|---|---|
+| `Foundation` | ״יסוד (yours) |
+| `SwiftUI` | ״גיך־ו״י |
+| `Charts` | ״דיאַגראַמען |
+| `SwiftData` | ״גיך־דאַטן |
+| `Observation` | ״באַאָבאַכטונג |
+| `AppKit` | ״אַפּ־כּלים |
+| `CoreGraphics` | ״קערן־גראַפֿיק |
+| `UniformTypeIdentifiers` | ״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן |
+| `ArgumentParser` | ״אַרגומענט־צעגלידערער |
+
+`Swift` itself becomes ״גיך, the project's own name. **Default in use:** the drafted suggestions.
+**Cost of changing later:** each changed word renames a module, so the wrapper library is
+regenerated and every `import` line in the examples changes with it.
+
 ## D. The framework wrapper library (ביבליאטעק), from the W07 design
 
 Each is explained, with its experiment, in `evidence/W07/design-report.md` (sections 3 to 6).

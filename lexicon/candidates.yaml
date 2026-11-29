@@ -7367,3 +7367,94 @@ entries:
     origin: germanic
     register: coined
     etymology: צונויפֿ + פּאָרן (pair).
+
+  # ---- Module name words (drafted 2026-11-28): the option placed in suggested.yaml, with the
+  # alternatives considered listed in `alternatives`.
+
+  - yiddish: קערן
+    english: core
+    note: "Candidate placed in suggested.yaml. The plain Germanic word; יאָדער is the scientific 'nucleus'."
+    origin: germanic
+    register: common
+    etymology: "קערן (kernel, core), as German Kern."
+    alternatives: [יאָדער, קערנדל]
+
+  - yiddish: כּלים
+    english: kit
+    note: Candidate placed in suggested.yaml. A collective noun like kit itself; געצײַג is tool.
+    origin: hebrew
+    register: common
+    etymology: "Hebrew כּלים, plural of כּלי (vessel, implement): a set of tools."
+    alternatives: [געצײַגקאַסטן, זאַץ, קיט]
+
+  - yiddish: גראַפֿיק
+    english: graphics
+    note: "Candidate placed in suggested.yaml. A mass noun in both languages, so no Yiddish plural."
+    origin: loanword
+    register: technical
+    etymology: "International, as German Grafik."
+    alternatives: [גראַפֿיקן]
+
+  - yiddish: אײנהײטלעך
+    english: uniform
+    note: Candidate placed in suggested.yaml. The adjective; אוניפֿאָרם is the garment.
+    origin: germanic
+    register: common
+    etymology: "אײנהײט (unit, unity) + -לעך."
+    alternatives: [גלײַכפֿאָרמיק, אוניפֿאָרם]
+
+  - yiddish: אידענטיפֿיקאַטאָרן
+    english: identifiers
+    note: Candidate placed in suggested.yaml. Plural of the existing suggestion for identifier.
+    origin: loanword
+    register: technical
+    etymology: "Plural of אידענטיפֿיקאַטאָר (-אָר → -אָרן, as מאָטאָרן)."
+    alternatives: [קענצײכנס]
+
+  - yiddish: צעגלידערער
+    english: parser
+    note: Candidate placed in suggested.yaml. Agent noun of the existing suggestion for parse.
+    origin: germanic
+    register: coined
+    etymology: צעגלידערן (parse) + -ער.
+    alternatives: [פּאַרסער, אַנאַליזירער]
+
+  - yiddish: אָביעקטיוו
+    english: objective
+    note: Candidate placed in suggested.yaml. The ordinary Yiddish adjective; the transliteration would match objc אָבדזשסי.
+    origin: loanword
+    register: common
+    etymology: "International, as German objektiv."
+    alternatives: [אָבדזשעקטיוו]
+
+  - yiddish: סימבאָלן
+    english: symbols
+    note: Candidate placed in suggested.yaml. Plural of the existing suggestion for symbol.
+    origin: loanword
+    register: common
+    etymology: Plural of סימבאָל.
+    alternatives: [צײכנס]
+
+  - yiddish: קאָמבינירן
+    english: combine
+    note: Candidate placed in suggested.yaml. Same stem as the existing suggestion for combined.
+    origin: loanword
+    register: common
+    etymology: "International, as German kombinieren."
+    alternatives: [פֿאַראײניקן, צונויפֿשטעלן]
+
+  - yiddish: גלײַכצײַטיקײט
+    english: concurrency
+    note: Candidate placed in suggested.yaml. קאָנקורענץ means competition in Yiddish.
+    origin: germanic
+    register: common
+    etymology: "גלײַכצײַטיק (simultaneous) + -קײט, as German Gleichzeitigkeit."
+    alternatives: [מיטלויפֿיקײט, פּאַראַלעליזם]
+
+  - yiddish: פֿאַראַרבעטונג
+    english: processing
+    note: "Candidate placed in suggested.yaml. The -ונג noun, as encoding קאָדירונג; פּראָצעס is process."
+    origin: germanic
+    register: common
+    etymology: "פֿאַראַרבעטן (process, work up) + -ונג, as German Verarbeitung."
+    alternatives: [באַאַרבעטונג, פּראָצעסירונג]

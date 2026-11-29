@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:05Z.
+Last updated: 2026-11-29T02:06Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -168,7 +168,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 |---|---|---|---|---|
 | impl-w05 (opus) | 0071: W05 implementation against the 46 held tests (not on the branch until the W04 review is in) | `.worktrees/w05-impl` | `evidence/W05/implementation-report.md` (in the workspace) | 03:45Z |
 | impl-w04-followups (opus) | 0072, 0073: the two W04 review fixes against 12 locked tests and two new checks | `.worktrees/w04-followups` | `evidence/W04/followups-implementation-report.md` (in the workspace) | 02:50Z |
-| translator-modules (opus) | 0077: words the framework module names still lack | `.worktrees/translate3` | `evidence/translations/module-name-words-report.md` (in the workspace) | 02:50Z |
 | tests-w06 (opus) | 0080: W06 tests and fixtures, written ahead | `.worktrees/w06-tests` | job tmp `w06-tests-report.md` | 03:35Z |
 | prep-apps (opus) | 0078: the five English originals prepared for conversion (Yiddish visible text, sense choices, the `#if` block); built, never launched | `.mode-a/` | `evidence/W09/string-translations-report.md` | 04:05Z |
 | checks-w07 (sonnet) | 0065: check scripts W07.1–W07.7 and the client fixture, validated against a mock | `.worktrees/w07-checks` | job tmp `w07-checks-report.md` | 03:20Z |
@@ -299,6 +298,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |
 | C4 | Review 221 common API words | in use as placeholders |
 | C5 | Review 612 words for the example apps (type names, acronyms, direction words first) | in use as placeholders |
+| C6 | Review the wrapper modules' names (what every `import` line says) | in use as placeholders |
 
 Answered: module names (D-0022); jj workspaces for parallel agents (D-0024).
 

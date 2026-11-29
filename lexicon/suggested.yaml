@@ -4441,3 +4441,62 @@ entries:
     english: zip
     note: "zip. Suggested, for the user to review."
     variants: [צונויפפארן]
+
+  # ---- Module name words (drafted 2026-11-28; suggestions for the user's review) ----
+  # The words of framework and module names (Swift, SwiftUI, AppKit, CoreGraphics,
+  # UniformTypeIdentifiers, ArgumentParser, ObjectiveC, _Concurrency, ...) that had no entry yet
+  # (evidence/translations/module-name-words-report.md). Wrapper module names are converted word
+  # by word, so every word needs an entry. Not approved.
+
+  - yiddish: קערן
+    english: core
+    note: "core, the innermost part (`CoreGraphics`, `CoreFoundation`, `SwiftUICore`). Suggested, for the user to review."
+
+  - yiddish: כּלים
+    english: kit
+    note: "kit, a set of tools (`AppKit`). Suggested, for the user to review."
+    variants: [כלים]
+
+  - yiddish: גראַפֿיק
+    english: graphics
+    note: "graphics, the field of drawing by computer (`CoreGraphics`). Suggested, for the user to review."
+    variants: [גראפיק]
+
+  - yiddish: אײנהײטלעך
+    english: uniform
+    note: "uniform, the same throughout (`UniformTypeIdentifiers`). Suggested, for the user to review."
+    variants: [איינהייטלעך]
+
+  - yiddish: אידענטיפֿיקאַטאָרן
+    english: identifiers
+    note: "identifiers, plural (`UniformTypeIdentifiers`). Suggested, for the user to review."
+    variants: [אידענטיפיקאטארן]
+
+  - yiddish: צעגלידערער
+    english: parser
+    note: "parser, a program that parses input (`ArgumentParser`). Suggested, for the user to review."
+
+  - yiddish: אָביעקטיוו
+    english: objective
+    note: "objective, as in the language name Objective-C (`ObjectiveC`). Suggested, for the user to review."
+    variants: [אביעקטיוו, אָביעקטיװ, אביעקטיװ]
+
+  - yiddish: סימבאָלן
+    english: symbols
+    note: "symbols, plural (the `Symbols` framework). Suggested, for the user to review."
+    variants: [סימבאלן]
+
+  - yiddish: קאָמבינירן
+    english: combine
+    note: "combine, to join into one (the `Combine` framework). Suggested, for the user to review."
+    variants: [קאמבינירן]
+
+  - yiddish: גלײַכצײַטיקײט
+    english: concurrency
+    note: "concurrency, running at the same time (`_Concurrency`). Suggested, for the user to review."
+    variants: [גלײכצײטיקײט, גלייַכצייַטיקייט, גלייכצייטיקייט]
+
+  - yiddish: פֿאַראַרבעטונג
+    english: processing
+    note: "processing, working data into another form (`_StringProcessing`). Suggested, for the user to review."
+    variants: [פארארבעטונג]

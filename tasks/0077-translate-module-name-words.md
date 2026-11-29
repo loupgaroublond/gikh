@@ -1,16 +1,16 @@
 +++
 id = "0077"
 title = "Draft suggestions for the words module names still lack"
-status = "in_progress"
+status = "done"
 waypoint = "W07"
 kind = "translation"
 priority = 0
 owner = "translator-modules (opus)"
 depends_on = []
 created = 2026-11-29T01:58:36Z
-updated = 2026-11-29T02:00:47Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-29T02:06:33Z
+evidence = ["evidence/translations/module-name-words-report.md"]
+closed_reason = "11 suggestions; all 18 framework and module names convert to Yiddish and back exactly; the lexicon loads with no conflicts and W02.9, W02.10, W03.7 pass on the merged tree (orchestrator ran them). Suggestions awaiting the user (QUESTIONS.md C6)"
 +++
 
 From the W06 and W07 designs. The five apps convert completely except for three module names:
