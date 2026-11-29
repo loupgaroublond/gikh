@@ -936,3 +936,25 @@ Newest entries are at the bottom. IDs are never reused.
   first. The fixture of the test plan was built end to end, and the client's binary has no
   reference to the wrapper module: the renames cost nothing at run time.
 
+## D-0034 — Tests prepared ahead join the main line only when their waypoint is next
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0063-w07-locked-tests.md, tasks/0048-review-tag-w04.md, tasks/0056-gui-queue.md
+- **Decision:** waypoints are designed, and their tests written, ahead of time in jj
+  workspaces. A waypoint's tests are committed and locked on the working branch only when the
+  waypoint before it is complete there, so that for every waypoint the branch has a commit at
+  which every check of the waypoints reached so far passes. That commit is where the waypoint's
+  tag goes. Until then the prepared tests wait in their workspace: nobody but their author
+  writes there, the implementer of that waypoint does not exist yet, and the SHA-256 of every
+  prepared file is recorded when the author delivers (`evidence/W07/tests-before-lock.sha256`),
+  so that what is locked later can be shown to be what was written first.
+  Waypoints are implemented in order (W04, W05, W06, W07, …).
+- **Alternatives:** lock prepared tests at once, as was done for W03 before W01 and W02 were
+  tagged (D-0016); that put failing tests in the tree and forced the tags onto older commits
+  (D-0023). With GUI checks on hold, tags will lag the work by several waypoints, so the same
+  problem would repeat at every one of them.
+- **Why:** a tag belongs on a tree where every check passes. The GUI check of a waypoint can
+  then be run later, in a workspace at that waypoint's complete commit, without later
+  waypoints' unimplemented tests failing there.
+

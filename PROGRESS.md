@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:05Z.
+Last updated: 2026-11-29T01:08Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,7 +167,6 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | impl-w04 (opus) | 0046: W04 implementation against 37 locked tests | `.worktrees/w04-impl` | `evidence/W04/implementation-report.md` (in the workspace) | 02:45Z |
-| tests-w07 (opus) | 0063: W07 tests and fixtures, written ahead | `.worktrees/w07-tests` | job tmp `w07-tests-report.md` | 02:25Z |
 | design-w05 (opus) | 0061: W05 design, prepared ahead | `.worktrees/w05-design` | `evidence/W05/design-report.md` (in the workspace) | 02:35Z |
 
 **The Mac slept from 21:37Z to 22:11Z** (lid closed, on battery; `pmset -g log`). Every agent, the
@@ -182,6 +181,9 @@ before it is merged (D-0032); the implementer may not change them.
 **Stopped by a usage limit from 22:34Z on 2026-11-28 to 01:04Z on 2026-11-29.** All three agents
 were cut off mid-task with their partial work intact, and were resumed from where they stopped at
 2026-11-29T01:05Z. Overdue times above are counted from the resume.
+
+**Prepared and waiting** (D-0034: tests join the branch when their waypoint is next): W07's 52
+tests and 14 fixtures, in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`; hashes recorded).
 
 **Next, in order:**
 
@@ -233,6 +235,7 @@ running them, and run the queue whenever it is found unlocked. The orchestrator 
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0034](DECISIONS.md) tests prepared ahead join the branch only when their waypoint is next
 - [D-0033](DECISIONS.md) W07 design: a selection list; what renames can and cannot do; macros through dictionary 5 (**tentative**)
 - [D-0032](DECISIONS.md) W04's check scripts are locked after their first real run, before the merge
 - [D-0031](DECISIONS.md) the `.gikh` build warning: removed for Xcode targets, stays for SwiftPM packages (**tentative**)
