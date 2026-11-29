@@ -1,0 +1,52 @@
+// The calls of English.swift written with the Yiddish names and labels of ביבליאָטעק. Written by
+// scripts/checks/W07.8.sh from templates/Yiddish.swift.in: each token "T namespace Type" in double braces
+// is the Yiddish name of that type entry, "N namespace signature" the Yiddish base name and
+// "L namespace signature index" the Yiddish label at that index of the entry in bibliotek/manifest.yaml
+// (exact scalars). A token without its entry fails the check.
+import ביבליאָטעק
+import englishcalls
+
+@MainActor func yiddishViews() {
+    _ = {{T SwiftUI Text}}("a")
+    _ = {{T SwiftUI Text}}("a", {{L SwiftUI.Text init(_:tableName:bundle:comment:) 1}}: nil)
+    _ = {{T SwiftUI Spacer}}()
+    _ = {{T SwiftUI Spacer}}({{L SwiftUI.Spacer init(minLength:) 0}}: 3)
+    _ = {{T SwiftUI Capsule}}()
+    _ = {{T SwiftUI Capsule}}({{L SwiftUI.Capsule init(style:) 0}}: .circular)
+    _ = {{T SwiftUI HStack}} { {{T SwiftUI Text}}("a") }
+    _ = {{T SwiftUI HStack}}({{L SwiftUI.HStack init(alignment:spacing:content:) 1}}: 2) { {{T SwiftUI Text}}("a") }
+    _ = {{T SwiftUI VStack}} { {{T SwiftUI Text}}("a"); {{T SwiftUI Text}}("b") }
+    _ = {{T SwiftUI VStack}}({{L SwiftUI.VStack init(alignment:spacing:content:) 1}}: 2) { {{T SwiftUI Text}}("a") }
+    _ = {{T SwiftUI List}} { {{T SwiftUI Text}}("a") }
+    _ = {{T SwiftUI Button}}("a") { }
+    _ = {{T SwiftUI Button}}("a", {{L SwiftUI.Button init(_:action:) 1}}: { })
+}
+
+func yiddishValues(_ file: URL) throws -> [String] {
+    var values: [String] = []
+    // The six Foundation initializers the review found generated twice (F3).
+    values.append({{T Foundation URL}}({{L Foundation.URL init(fileURLWithPath:) 0}}: "/tmp/a b").path)
+    values.append({{T Foundation URL}}({{L Foundation.URL init(fileURLWithPath:isDirectory:) 0}}: "/tmp", {{L Foundation.URL init(fileURLWithPath:isDirectory:) 1}}: true).absoluteString)
+    values.append({{T Foundation URL}}({{L Foundation.URL init(string:) 0}}: "https://example.com/x")?.absoluteString ?? "nil")
+    let data = try {{T Foundation Data}}({{L Foundation.Data init(contentsOf:options:) 0}}: file)
+    values.append(String(data.count))
+    values.append(try {{T Swift String}}({{L Swift.String init(contentsOf:encoding:) 0}}: file, {{L Swift.String init(contentsOf:encoding:) 1}}: .utf8))
+    values.append({{T Swift String}}({{L Swift.String init(data:encoding:) 0}}: data, {{L Swift.String init(data:encoding:) 1}}: .utf8) ?? "nil")
+    // The mutable subscript (F4).
+    var counts: [String: Int] = [:]
+    for word in ["a", "b", "a"] { counts[word, {{L Swift.Dictionary subscript(_:default:) 1}}: 0] += 1 }
+    values.append(counts.sorted { $0.key < $1.key }.map { "\($0.key)=\($0.value)" }.joined(separator: ","))
+    // One call per wrapper module.
+    values.append([1, 2, 3].{{N Swift.Array filter(_:)}} { $0 > 1 }.map(String.init).joined(separator: ","))
+    values.append(String(describing: {{T Foundation SortDescriptor}}(\Row.name).order))
+    values.append(String({{N Swift max(_:_:)}}(1, 2)))
+    values.append(String({{T ObjectiveC ObjCBool}}(true).{{N ObjectiveC.ObjCBool boolValue}}))
+    values.append(String(describing: {{N CoreGraphics sin(_:)}}(CGFloat(0))))
+    values.append({{T UniformTypeIdentifiers UTType}}.{{N UniformTypeIdentifiers.UTType folder}}.identifier)
+    _ = {{T Symbols BounceSymbolEffect}}.{{N Symbols.SymbolEffect bounce}}
+    _ = {{T Observation ObservationRegistrar}}()
+    _ = {{T Charts AnnotationPosition}}.{{N Charts.AnnotationPosition bottom}}
+    values.append(String(describing: {{T SwiftData Schema}}.{{T SwiftData.Schema Relationship}}.{{T SwiftData.Schema.Relationship DeleteRule}}.{{N SwiftData.Schema.Relationship.DeleteRule cascade}}))
+    _ = {{T ArgumentParser NameSpecification}}.{{N ArgumentParser.NameSpecification shortAndLong}}
+    return values
+}

@@ -1,0 +1,17 @@
+// Static members of classes called through their Yiddish names (D-0058). Written by scripts/checks/W07.8.sh
+// into Sources/classstatics/ClassStatics.swift, tokens resolved as in Yiddish.swift.in. A target of its own:
+// with wrappers that forward through `Self.<member>`, swift-frontend 6.4.2 crashes compiling these calls,
+// and the check reports the crash by itself.
+import ביבליאָטעק
+
+public func yiddishClassStatics() -> [String] {
+    [
+        String(describing: {{T AppKit NSColor}}.{{N AppKit.NSColor clear}}),
+        String(describing: {{T AppKit NSColor}}.{{N AppKit.NSColor labelColor}}),
+        String({{T Foundation Bundle}}.{{N Foundation.Bundle main}} === Bundle.main),
+        String({{T Foundation FileManager}}.{{N Foundation.FileManager default}} === FileManager.default),
+        String({{T Foundation ProcessInfo}}.{{N Foundation.ProcessInfo processInfo}} === ProcessInfo.processInfo),
+        String({{T Foundation URLSession}}.{{N Foundation.URLSession shared}} === URLSession.shared),
+        {{T AppKit NSFont}}.{{N AppKit.NSFont monospacedSystemFont(ofSize:weight:)}}({{L AppKit.NSFont monospacedSystemFont(ofSize:weight:) 0}}: 12, {{L AppKit.NSFont monospacedSystemFont(ofSize:weight:) 1}}: .regular).fontName,
+    ]
+}
