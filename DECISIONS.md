@@ -1000,3 +1000,70 @@ Newest entries are at the bottom. IDs are never reused.
   byte on 27 texts; the marker placements were rendered with CoreText in a fixed left-to-right
   paragraph and a first-strong paragraph before they were chosen.
 
+## D-0036 — Lock change: two W04 app fixtures and two W01 spike fixtures, found by the first real build
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from impl-w04's findings (claude-opus)
+- **Tasks:** tasks/0046-w04-implementation.md, tasks/0018-no-rule-to-process-gikh-warning.md
+- **Reviewed by:** reviewer-lockchg (claude-opus), independent; sign-off in
+  `evidence/W00/review-9-d0036.md` for the seven files with the SHA-256 values listed there
+- **Locked paths changed:** `Tests/Fixtures/W04/builds/hello-app/project.yml`,
+  `Tests/Fixtures/W04/builds/hello-app/build.sh`,
+  `Tests/Fixtures/W04/builds/error-app/project.yml`,
+  `Tests/Fixtures/W04/builds/error-app/build.sh`, `Spikes/plugin-hello/Sources/hello/main.gikh`,
+  `Spikes/compile-hello/hello.gikh`, `Spikes/README.md`.
+- **Decision:**
+  1. **The two W04 app fixtures could not build.** They generate their Xcode project into
+     `<fixture>/.build/xcode`. xcodegen 2.49.0 rebases file references to that directory but
+     copies a local package's path into the project verbatim, so Xcode looked for the packages
+     two levels too deep (under `Tests/Fixtures`): `xcodebuild: error: Could not resolve package dependencies: the
+     package manifest at '…/Tests/Fixtures/Package.swift' cannot be accessed`. Fix, in both
+     `project.yml` files: the three paths are written relative to `.build/xcode`
+     (`../../../../../../..`, `../../../wrapper`, `../../Sources`), and both `build.sh` files
+     pass `--project-root "$FIXTURE/.build/xcode"` to xcodegen so that it resolves and
+     validates the spec's paths from there. The design had been verified with a different
+     layout than the one written into the plan.
+  2. **The same two `project.yml` files set `EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"`** on the app
+     target (D-0031), so the Xcode build prints no "no rule to process file" warning.
+  3. **Two W01 spike `.gikh` files write string interpolation Mode B's way**, `/(` instead of
+     `\(`. Since W04 the plugin and `gikh compile` run the real B→C on every `.gikh` file, and
+     the Mode B lexer rejects `\(` in string text; B→C writes `\(` back, so the compiled
+     program is unchanged (D-0030 item 8). `Spikes/README.md` says so, and two sentences about
+     the W01 stub that the real transpiler made false are corrected.
+  Nothing else in the seven files changes. No assertion of any test or check is changed.
+- **Alternatives:** for 1, generate the project beside the sources (then generated files
+  appear outside `.build/`, against W04.6); for 3, keep the W01 stub for the spikes (two
+  transpilers in one tool).
+- **Why:** a locked file changes only to fix a genuine bug in it. The path fix and the spike
+  fix each stopped an acceptance check from being able to pass at all (W04.5, W04.6, W01.4,
+  W01.5), for reasons that have nothing to do with the code under test. The
+  `EXCLUDED_SOURCE_FILE_NAMES` setting is what D-0031 requires of every Xcode target, and
+  check W04.4b asserts its effect.
+- **From the review:** no locked W03 test pins the rejection of `\\(` (W03.4 leaves it out on
+  purpose); the spike change is required by the design (`docs/b-to-c.md` §9.5, D-0030 item 8).
+  The reviewer confirmed that the built app contains the code of its `.gikh` file, that the
+  error fixture fails with exactly its one deliberate error, and that the spikes' generated
+  Swift is byte-identical to before apart from the directive.
+
+## D-0037 — The lock verifier's pin moves to the commit of its last reviewed change
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from a note in review 9
+- **Tasks:** tasks/0046-w04-implementation.md, tasks/0048-review-tag-w04.md
+- **Decision:** `scripts/check.sh` runs LOCK-PINNED with the copy of `scripts/testlock.py` at
+  the newest tag matching `w*-done`. A new tag, `w03-lock-done`, is placed on `b25682b`, the
+  commit "Lock: Spikes/ and the D-0028 verifier": the commit at which the verifier that review
+  8 signed off (SHA-256 `c90a498a…`) and its manifest were both in the tree, and before any
+  W04 test existed. It sorts after `w03-done` and before `w04-done`, so it is the pin from now
+  until W04 is tagged. It is not a waypoint tag and no waypoint check refers to it.
+- **Alternatives:** leave the pin at `w03-done` (LOCK-PINNED then fails on every tree that holds
+  the W04 fixtures: that copy reads git's quoted form of non-ASCII file names, the defect
+  D-0028 fixed, and reports six false problems, so `check.sh` could never pass in full and W04
+  could never be tagged); change `check.sh` to pass `core.quotepath=false` to the old copy
+  (a change to a locked file to work around a defect that is already fixed).
+- **Why:** the pin exists so that a commit cannot edit the verifier to approve itself. The copy
+  at `b25682b` is one the independent reviewer signed off, and no later commit has touched
+  `scripts/testlock.py`. With it, LOCK-PINNED also covers what D-0028 added (`Spikes/`, shallow
+  and grafted repositories), which closes the residual review 7 recorded as N3. A tag added by
+  the orchestrator is the weakness D-0012 already records as accepted; here the tag's target
+  can be checked against review 8's hash, and the W04 waypoint reviewer is asked to do so.
