@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:27Z.
+Last updated: 2026-11-29T01:33Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -16,7 +16,7 @@ Run every check: `scripts/check.sh`.
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | **done** — tag `w01-done` (`abd5e30`), pushed |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
-| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented in its workspace (275 tests pass, W04.1–W04.6 pass there); a lock change and the scripts under review before the merge ◀ WE ARE HERE |
+| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented and merged (275 tests pass); non-GUI checks running; review and the GUI check W04.4b remain ◀ WE ARE HERE |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | designed ahead (D-0035); waits for W04 |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
@@ -166,22 +166,22 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-lockchg (opus) | 0046: review of the seven locked files the first real build showed to be wrong (to become D-0036) | scratch copy; reads `.worktrees/w04-impl` | `evidence/W00/review-9-d0036.md` | 02:30Z |
+| (shell) | every check except the three GUI ones, on the merged W04 tree `e232bbe` | `.worktrees/checks` | job tmp `w04-merged-nongui.log` | 02:10Z |
 | checks-w05 (sonnet) | 0070: check scripts W05.1–W05.6 and W05.8, validated against a mock | `.worktrees/w05-checks` | job tmp `w05-checks-report.md` | 02:40Z |
 | design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
 | design-w08 (opus) | 0069: W08 design | `.worktrees/w08-design` | `evidence/W08/design-report.md` (in the workspace) | 03:07Z |
 
-**W04 is implemented but not merged.** The implementation is in `.worktrees/w04-impl` (report
-`evidence/W04/implementation-report.md` there): 275 tests pass (the orchestrator re-ran them), no
-unimplemented W04 code is left, and the six non-GUI W04 scripts reach their pass lines. The
-seven check scripts are locked (D-0032). What remains before the merge is the review above: the
-first real build showed two app fixtures could not find their packages, and two spike files
-still wrote `\(`.
+**W04 is implemented and merged** (`e232bbe`): B→C, the source map, fallbacks, diagnostics, the
+build plugin and `gikh compile`; 275 tests pass. Before the merge an independent reviewer
+signed off the lock change the first real build made necessary (D-0036: two app fixtures that
+could not find their packages, two spike files that still wrote `\(`), and the seven check
+scripts were locked (D-0032). The lock verifier's pin moved to the commit of its last reviewed
+change (D-0037, tag `w03-lock-done`), because the copy at `w03-done` cannot read the Yiddish
+file names the W04 fixtures have. W04 is not reached yet: its review and its GUI check remain.
 
 **Next, in order:**
 
-1. On the reviewer's sign-off: land the lock change (D-0036), merge the W04 implementation, run
-   every non-GUI check on the merged tree, record the implementer's ten choices as a decision.
+1. Every non-GUI check on the merged tree (running now).
 2. Independent review of W04 against W04.1–W04.6 (task 0048). Its tag waits for W04.4b, the one
    GUI check, which is in the GUI queue (task 0056).
 3. W05: commit and lock its prepared tests, lock its checks after their first real run,
@@ -239,6 +239,9 @@ run**, so tags will lag the work until then.
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0038](DECISIONS.md) choices made while implementing W04 (one worth your eye: where the plugin looks for `gikh-fallbacks.yaml`)
+- [D-0037](DECISIONS.md) the lock verifier's pin moves to the commit of its last reviewed change (tag `w03-lock-done`)
+- [D-0036](DECISIONS.md) lock change: two W04 app fixtures and two W01 spike fixtures (reviewed)
 - [D-0035](DECISIONS.md) W05 design: the official form, `fmt`, `verify`, C→B, build form (part **tentative**)
 - [D-0034](DECISIONS.md) tests prepared ahead join the branch only when their waypoint is next
 - [D-0033](DECISIONS.md) W07 design: a selection list; what renames can and cannot do; macros through dictionary 5 (**tentative**)

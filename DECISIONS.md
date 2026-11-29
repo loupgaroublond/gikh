@@ -1067,3 +1067,36 @@ Newest entries are at the bottom. IDs are never reused.
   and grafted repositories), which closes the residual review 7 recorded as N3. A tag added by
   the orchestrator is the weakness D-0012 already records as accepted; here the tag's target
   can be checked against review 8's hash, and the W04 waypoint reviewer is asked to do so.
+
+## D-0038 — Choices made while implementing W04
+
+- **Date:** 2026-11-29
+- **Decided by:** impl-w04 (claude-opus), accepted by orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0046-w04-implementation.md, tasks/0016-plugin-output-name-collisions.md
+- **Decision:** the ten readings in `evidence/W04/implementation-report.md` section 5, where the
+  design and the locked tests left room; `docs/b-to-c.md` now states each:
+  1. In a rewritten diagnostic, an English name that the source map shows standing for two
+     different Yiddish names is left alone. It is not replaced from the keyword table either,
+     which would print a wrong word.
+  2. When a type lists two protocols that both have a fallback entry for the same member, the
+     first protocol in the inheritance clause wins, then table order.
+  3. A duplicate entry between two fallback files is reported at the second entry.
+  4. `transpile-for-build` writes the source map before the `.swift` file, so a `.swift` never
+     exists without its map.
+  5. `gikh compile` reads the compiler's two output streams through one pipe and runs it in the
+     temporary directory.
+  6. `gikh fallbacks --check` prints to standard output, like `gikh lexicon --check`; a missing
+     tasks directory is a failure.
+  7. B→C parses the converted text once and shares the tree with the role analysis.
+  8. `BuildOutput.modeC`, the W01 API, is kept and now uses the same directive writer.
+  9. Errors in a fallback file are worded by W02's existing error descriptions.
+  10. The plugin looks for `gikh-fallbacks.yaml` in every directory from the `.gikh` file up to
+      `/`, as the design says. **Worth the user's eye:** a stray `gikh-fallbacks.yaml` in a home
+      directory would then apply to every project below it. Stopping at the package or
+      repository root is the alternative.
+  Task 0016 (two `.gikh` files with the same base name in one target) is not changed by W04,
+  as the design says; it stays open.
+- **Alternatives:** given per item in the report.
+- **Why:** each is the smallest reading that passes the locked tests and keeps output
+  deterministic.
+
