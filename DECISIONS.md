@@ -1424,3 +1424,30 @@ Newest entries are at the bottom. IDs are never reused.
   (also sound, more files change; may still be done at review).
 - **Why:** Mode B has one spelling (design §2); a tool that writes a file `gikh fmt` would
   change is wrong by D-0035. The fixture, not the tool, was at odds with that.
+
+## D-0048 — Lock change: one expected message in the W05 `verify` test, which D-0045 made wrong
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from impl-0085's finding (claude-opus)
+- **Tasks:** tasks/0085-fmt-must-not-create-keywords.md
+- **Reviewed by:** reviewer-d0048 (claude-opus), independent; sign-off in
+  `evidence/W00/review-11-d0048.md` for the file with SHA-256
+  `cb03f58439fafdde90d3e7fd9dd7ae4a5dc95d2f19cac9f6074f7f57afa7d1f3`
+- **Locked paths changed:** `Tests/GikhCoreTests/W05_4_Verify.swift`.
+- **Decision:** the fixture `Tests/Fixtures/W05/verify/variant.gikh` has on its second line
+  `װעקסל`, a variant of `וועקסל`, which is the word of the keyword `switch` in the W05 test
+  lexicon. The locked W05.4 test expected `verify` to report it with the ordinary message
+  (`non-official spelling …`). D-0045 and its locked tests (W05.9) require the keyword-variant
+  message for exactly this case, so no implementation could pass both without treating one
+  fixture specially. Two lines of the test change: the expected message of that one problem,
+  in the table and in the assertion that compares the table with the plan's words. Its line,
+  column, kind, the number of problems and every other assertion are unchanged; the test still
+  fails if the word is not reported, is reported elsewhere, or gets the ordinary message. The
+  matching row of `docs/w05-test-plan.md` is corrected with it.
+- **Alternatives:** change the fixture to a word that is no keyword's variant (also a locked
+  file, and the test would lose its only keyword variant); keep the ordinary message whenever
+  the test lexicon is in use (special-casing, forbidden).
+- **Why:** a locked file changes only to fix a genuine defect in it. The expectation was
+  correct when written and became wrong by a later recorded decision, as D-0045 foresaw ("if
+  an existing locked test expects a keyword variant to be rewritten, that test is reported,
+  not worked around"). The implementer reported it and did not touch the test.
