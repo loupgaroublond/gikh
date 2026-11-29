@@ -1,25 +1,496 @@
 import Foundation
 import GikhCore
 
-// W06 skeleton: `gikh to-yiddish` for Mode A input, `gikh to-english`, `gikh to-hybrid`.
-// Specification: docs/a-to-b.md §8 (cited as AB). main.swift dispatches `to-english` and
-// `to-hybrid` here, and W05's `toYiddishCommand` (FormatCommands.swift) calls
-// `toYiddishFromModeA` for every input that is not Mode C (changes the implementer makes there).
+// W06: `gikh to-yiddish` (every input that is not a lone Mode C file; FormatCommands.swift keeps
+// W05's path for that), `gikh to-english`, `gikh to-hybrid`. Specification: docs/a-to-b.md §8
+// (cited as AB). Hand-parsed arguments (D-0015).
+
+// MARK: Options and inputs
+
+private struct TranspileOptions {
+    var paths: [String] = []
+    var output: String?
+    var project: String?
+    var module: String?
+    var lexicon: String?
+    var indexStore: String?
+    var fallbacks: [String] = []
+}
+
+/// Parses the options a command accepts; nil after printing a usage error.
+private func parseOptions(_ arguments: [String], command: String, accepts: Set<String>) -> TranspileOptions? {
+    var options = TranspileOptions()
+    var i = 0
+    while i < arguments.count {
+        let argument = arguments[i]
+        if argument.hasPrefix("-"), argument != "-" {
+            guard accepts.contains(argument) else {
+                printError("gikh: \(command): unknown option '\(argument)'\n\(usage)")
+                return nil
+            }
+            guard i + 1 < arguments.count else {
+                printError("gikh: \(command): \(argument) needs a value\n\(usage)")
+                return nil
+            }
+            let value = arguments[i + 1]
+            switch argument {
+            case "-o": options.output = value
+            case "--project": options.project = value
+            case "--module": options.module = value
+            case "--lexicon": options.lexicon = value
+            case "--index-store": options.indexStore = value
+            case "--fallbacks": options.fallbacks.append(value)
+            default: break
+            }
+            i += 2
+        } else {
+            options.paths.append(argument)
+            i += 1
+        }
+    }
+    guard !options.paths.isEmpty else {
+        printError("gikh: \(command) takes <path>...\n\(usage)")
+        return nil
+    }
+    if options.project != nil, options.module == nil {
+        printError("gikh: \(command): --project needs --module <English module name>\n\(usage)")
+        return nil
+    }
+    return options
+}
+
+/// One input file: the path as printed, where it is, the directory part to keep under `-o`.
+private struct InputFile {
+    var display: String
+    var url: URL
+    /// The path relative to the directory given (`Sub/a.swift`), or the file name for a file
+    /// given directly.
+    var relative: String
+}
+
+/// The `*.swift` and `*.gikh` files named by `paths` (AB §8.1): a directory is searched
+/// recursively, skipping `.build` and directories whose name starts with `.`; files in Unicode
+/// scalar order of the printed path, each once. Missing paths are returned separately.
+private func inputFiles(_ paths: [String]) -> (files: [InputFile], missing: [String]) {
+    var files: [InputFile] = []
+    var missing: [String] = []
+    for path in paths {
+        let url = absoluteURL(path)
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) else {
+            missing.append(path)
+            continue
+        }
+        if isDirectory.boolValue {
+            let prefix = path.hasSuffix("/") ? String(path.dropLast()) : path
+            collectSources(directory: url, display: prefix, relative: "", into: &files)
+        } else {
+            files.append(InputFile(display: path, url: url, relative: url.lastPathComponent))
+        }
+    }
+    files.sort { $0.display.unicodeScalars.lexicographicallyPrecedes($1.display.unicodeScalars) }
+    var seen = Set<[Unicode.Scalar]>()
+    files = files.filter { seen.insert(Array($0.url.path.unicodeScalars)).inserted }
+    return (files, missing)
+}
+
+private func collectSources(directory: URL, display: String, relative: String, into files: inout [InputFile]) {
+    let names = (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? []
+    for name in names {
+        let url = directory.appendingPathComponent(name)
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) else { continue }
+        let path = relative.isEmpty ? name : relative + "/" + name
+        if isDirectory.boolValue {
+            if name == ".build" || name.hasPrefix(".") { continue }
+            collectSources(directory: url, display: display + "/" + name, relative: path, into: &files)
+        } else if url.pathExtension == "swift" || url.pathExtension == "gikh" {
+            files.append(InputFile(display: display + "/" + name, url: url, relative: path))
+        }
+    }
+}
+
+private func mode(of file: InputFile, text: String) -> SourceMode? {
+    let map = file.url.deletingLastPathComponent().appendingPathComponent(
+        SourceMap.fileName(forSwiftFile: file.url.lastPathComponent))
+    return SourceMode.detect(path: file.url.path, text: text, mapExists: FileManager.default.fileExists(atPath: map.path))
+}
+
+/// `<output>/<relative directory>/<stem>.<ext>`.
+private func outputURL(for file: InputFile, in directory: String, extension ext: String) -> URL {
+    let relative = absoluteURL(directory).appendingPathComponent(file.relative).standardizedFileURL
+    return relative.deletingPathExtension().appendingPathExtension(ext)
+}
+
+// MARK: The dictionaries (AB §3.2)
+
+/// What a command needs besides the files: the dictionaries and the project dictionary's text.
+private struct Setup {
+    var dictionaries: ABDictionaries
+    var module: String
+    /// `<project>/לעקסיקאן.yaml`, and its text if it exists.
+    var projectFile: URL?
+    var projectText: String?
+}
+
+private func setup(_ options: TranspileOptions) -> Setup? {
+    let lexicon: Lexicon
+    if let directory = options.lexicon {
+        do {
+            lexicon = try Lexicon.load(directory: absoluteURL(directory))
+        } catch {
+            printError(describe(error))
+            return nil
+        }
+    } else {
+        lexicon = CompiledLexicon.lexicon
+    }
+    // Spellings are always the compiled table, the one `gikh fmt`, `gikh verify` and the build use
+    // (AB §3.2), so A→B's output is in their fmt form. B→A compares names in that spelling (the
+    // lexicon's words are respelled the same way), so a `--lexicon` whose words are variants of
+    // official spellings still round-trips.
+    let spellings = SpellingTable.compiled
+    var project: [DictionaryEntry] = []
+    var projectFile: URL?
+    var projectText: String?
+    if let directory = options.project {
+        let file = absoluteURL(directory).appendingPathComponent(ProjectDictionary.fileName)
+        projectFile = file
+        if FileManager.default.fileExists(atPath: file.path) {
+            guard let text = readText(file) else {
+                printError("\(file.path):1:1: error: cannot read the file as UTF-8")
+                return nil
+            }
+            do {
+                project = try ProjectDictionary.load(SourceText(text: text, file: file.path)).entries
+            } catch {
+                printError(describe(error))
+                return nil
+            }
+            let missing = LexiconCheck.missingWords(in: project, lexicon: lexicon)
+            for word in missing {
+                let line = word.usedBy.first?.location?.line ?? 1
+                printError("\(file.path):\(line):1: error: the word \(word.word) is not in the lexicon")
+            }
+            if !missing.isEmpty { return nil }
+            projectText = text
+        }
+    }
+    // Dictionaries 2 and 5 come from the compiled manifest once W07 is implemented (AB §3.2).
+    let dictionaries = ABDictionaries(
+        keywords: KeywordTable.compiled, lexicon: lexicon, bibliotek: [], project: project, macrosAndSelectors: [],
+        spellings: spellings)
+    return Setup(dictionaries: dictionaries, module: options.module ?? "Main", projectFile: projectFile, projectText: projectText)
+}
+
+private func describe(_ error: ABError, file: String) -> String {
+    switch error {
+    case .modeB(let lexerError), .slashes(let lexerError):
+        return "\(file):\(lexerError.position.line):\(lexerError.position.column): error: \(lexerError.message)"
+    case .modeASyntax(let message, let position):
+        return "\(file):\(position.line):\(position.column): error: syntax error in Mode A: \(message)"
+    }
+}
+
+/// Writes or prints one result. Returns false after printing an error.
+private func emit(_ text: String, to url: URL?) -> Bool {
+    guard let url else {
+        FileHandle.standardOutput.write(Data(text.utf8))
+        return true
+    }
+    do {
+        try writeFile(text, to: url)
+        return true
+    } catch {
+        printError("gikh: cannot write \(url.path): \(error.localizedDescription)")
+        return false
+    }
+}
+
+// MARK: gikh to-yiddish
 
 /// `gikh to-yiddish <path>... [-o <dir>] [--project <dir>] [--module <name>] [--lexicon <dir>]`
 /// for Mode A inputs (AB §8.2). Returns the exit status (0; 1 on any error; 64 for usage).
 func toYiddishFromModeA(_ arguments: [String]) -> Int32 {
-    fatalError("unimplemented: W06")
+    guard let options = parseOptions(arguments, command: "to-yiddish", accepts: ["-o", "--project", "--module", "--lexicon"])
+    else { return 64 }
+    let (files, missing) = inputFiles(options.paths)
+    let toStandardOutput = options.output == nil
+    if toStandardOutput, files.count + missing.count != 1 || options.paths.count != 1 || absoluteURL(options.paths[0]).hasDirectoryPath(onDisk: true) {
+        printError("gikh: to-yiddish: several files or a directory need -o <dir>\n\(usage)")
+        return 64
+    }
+    guard let setup = setup(options) else { return 1 }
+    var failed = false
+    for path in missing {
+        printError("\(path):1:1: error: no such file or directory")
+        failed = true
+    }
+    var additions: [DictionaryEntry] = []
+    var namesLeftEnglish = 0
+    var untranslated: [String] = []
+    var converted = 0
+    for file in files {
+        guard let text = readText(file.url) else {
+            printError("\(file.display):1:1: error: not valid UTF-8")
+            failed = true
+            continue
+        }
+        let modeB: String
+        switch mode(of: file, text: text) {
+        case .modeA:
+            do {
+                let result = try AToB.transpile(text, module: setup.module, dictionaries: setup.dictionaries)
+                for warning in result.warnings { printError(warning.line(file: file.display)) }
+                namesLeftEnglish += Set(
+                    result.warnings.filter { warning in
+                        switch warning.kind {
+                        case .untranslatedWord, .ambiguousWord, .keywordCollision, .compilationCondition: return true
+                        default: return false
+                        }
+                    }.map(\.position.offset)
+                ).count
+                for word in result.untranslatedWords where !untranslated.contains(word) { untranslated.append(word) }
+                for entry in result.projectAdditions where !additions.contains(where: {
+                    $0.namespace == entry.namespace && $0.english.text == entry.english.text
+                }) {
+                    additions.append(entry)
+                }
+                modeB = result.text
+            } catch {
+                printError(describe(error, file: file.display))
+                failed = true
+                continue
+            }
+        case .modeC:
+            switch modeCToModeB(text, input: file.url) {
+            case .success(let text): modeB = text
+            case .failure(let failure):
+                printError(failure.line)
+                failed = true
+                continue
+            }
+        case .modeB:
+            do {
+                modeB = try ModeBFormatter.format(text, spellings: setup.dictionaries.spellings).text
+            } catch {
+                printError("\(file.display):\(error.position.line):\(error.position.column): error: \(error.message)")
+                failed = true
+                continue
+            }
+        case nil:
+            printError("\(file.display):1:1: error: not a .swift or .gikh file")
+            failed = true
+            continue
+        }
+        let url = options.output.map { outputURL(for: file, in: $0, extension: "gikh") }
+        if emit(modeB, to: url) { converted += 1 } else { failed = true }
+    }
+
+    // Dictionary 3 (AB §5.3).
+    if !additions.isEmpty {
+        if let projectFile = setup.projectFile {
+            do {
+                let text = try ProjectDictionary.appending(additions, to: setup.projectText)
+                try writeFile(text, to: projectFile)
+            } catch let error as ProjectDictionaryWriteError {
+                switch error {
+                case .cannotAppend:
+                    printError(
+                        "\(projectFile.path):1:1: error: cannot add entries: 'names' must be the last top-level key and not 'names: []'")
+                case .invalidResult(let loadError):
+                    printError("\(projectFile.path):1:1: error: the entries to add do not load: \(describe(loadError))")
+                }
+                failed = true
+            } catch {
+                printError("gikh: cannot write \(projectFile.path): \(error.localizedDescription)")
+                failed = true
+            }
+        } else {
+            for entry in additions {
+                printError(
+                    "gikh: to-yiddish: warning: needs a project dictionary entry (use --project): namespace \(entry.namespace.path), "
+                        + "english \(entry.english.text), yiddish \(entry.yiddish.text)")
+            }
+            failed = true
+        }
+    }
+    printError(
+        "to-yiddish: \(converted) files, \(namesLeftEnglish) names stay English; untranslated words: "
+            + (untranslated.isEmpty ? "none" : untranslated.joined(separator: ", ")))
+    return failed ? 1 : 0
 }
+
+// MARK: gikh to-english
 
 /// `gikh to-english <path>... [-o <dir>] [--project <dir>] [--module <name>] [--lexicon <dir>]
 /// [--index-store <dir>]` (AB §8.3). Returns the exit status.
 func toEnglishCommand(_ arguments: [String]) -> Int32 {
-    fatalError("unimplemented: W06")
+    guard
+        let options = parseOptions(
+            arguments, command: "to-english", accepts: ["-o", "--project", "--module", "--lexicon", "--index-store"])
+    else { return 64 }
+    let (files, missing) = inputFiles(options.paths)
+    if options.output == nil, files.count + missing.count != 1 || options.paths.count != 1 || absoluteURL(options.paths[0]).hasDirectoryPath(onDisk: true) {
+        printError("gikh: to-english: several files or a directory need -o <dir>\n\(usage)")
+        return 64
+    }
+    guard let setup = setup(options) else { return 1 }
+    var index: CompilerIndex?
+    if let store = options.indexStore {
+        do {
+            index = try CompilerIndex.load(storePath: absoluteURL(store).path)
+        } catch {
+            switch error {
+            case .libraryNotFound(let detail): printError("gikh: to-english: cannot load libIndexStore: \(detail)")
+            case .storeUnreadable(let path, let message): printError("gikh: to-english: cannot read the index store \(path): \(message)")
+            }
+            return 1
+        }
+    }
+    var failed = false
+    for path in missing {
+        printError("\(path):1:1: error: no such file or directory")
+        failed = true
+    }
+    var ambiguous = 0
+    var converted = 0
+    for file in files {
+        guard let text = readText(file.url) else {
+            printError("\(file.display):1:1: error: not valid UTF-8")
+            failed = true
+            continue
+        }
+        var modeB = text
+        var gikhPath = file.url.path
+        switch mode(of: file, text: text) {
+        case .modeA:
+            if emit(text, to: options.output.map { outputURL(for: file, in: $0, extension: "swift") }) {
+                converted += 1
+            } else {
+                failed = true
+            }
+            continue
+        case .modeC:
+            switch modeCToModeB(text, input: file.url) {
+            case .success(let text): modeB = text
+            case .failure(let failure):
+                printError(failure.line)
+                failed = true
+                continue
+            }
+            let mapURL = file.url.deletingLastPathComponent().appendingPathComponent(
+                SourceMap.fileName(forSwiftFile: file.url.lastPathComponent))
+            if let mapText = readText(mapURL), let map = try? SourceMap.parse(mapText) { gikhPath = map.gikhPath }
+        case .modeB:
+            break
+        case nil:
+            printError("\(file.display):1:1: error: not a .swift or .gikh file")
+            failed = true
+            continue
+        }
+        do {
+            let result = try BToA.transpile(
+                modeB, gikhPath: gikhPath, module: setup.module, dictionaries: setup.dictionaries, index: index)
+            for warning in result.warnings {
+                printError(warning.line(file: file.display))
+                if case .ambiguousYiddish = warning.kind { ambiguous += 1 }
+            }
+            if emit(result.text, to: options.output.map { outputURL(for: file, in: $0, extension: "swift") }) {
+                converted += 1
+            } else {
+                failed = true
+            }
+        } catch {
+            printError(describe(error, file: file.display))
+            failed = true
+        }
+    }
+    printError("to-english: \(converted) files, \(ambiguous) ambiguous places")
+    return failed ? 1 : 0
 }
+
+// MARK: gikh to-hybrid
 
 /// `gikh to-hybrid <path>... [-o <dir>] [--fallbacks <file.yaml>]... [--project <dir>] [--module <name>]
 /// [--lexicon <dir>]` (AB §8.4). Returns the exit status.
 func toHybridCommand(_ arguments: [String]) -> Int32 {
-    fatalError("unimplemented: W06")
+    guard
+        let options = parseOptions(
+            arguments, command: "to-hybrid", accepts: ["-o", "--project", "--module", "--lexicon", "--fallbacks"])
+    else { return 64 }
+    let (files, missing) = inputFiles(options.paths)
+    guard let output = options.output else {
+        printError("gikh: to-hybrid writes a .swift and a .gikhmap file per input and needs -o <dir>\n\(usage)")
+        return 64
+    }
+    guard let setup = setup(options) else { return 1 }
+    let fallbacks: FallbackTable
+    switch loadFallbacks(options.fallbacks.map(absoluteURL)) {
+    case .success(let table): fallbacks = table
+    case .failure(let failure):
+        printError(failure.line)
+        return 1
+    }
+    var failed = false
+    for path in missing {
+        printError("\(path):1:1: error: no such file or directory")
+        failed = true
+    }
+    for file in files {
+        guard let text = readText(file.url) else {
+            printError("\(file.display):1:1: error: not valid UTF-8")
+            failed = true
+            continue
+        }
+        let swiftURL = outputURL(for: file, in: output, extension: "swift")
+        let mapURL = swiftURL.deletingLastPathComponent().appendingPathComponent(
+            SourceMap.fileName(forSwiftFile: swiftURL.lastPathComponent))
+        var modeB = text
+        var gikhPath = file.url.path
+        switch mode(of: file, text: text) {
+        case .modeC:
+            let sourceMap = file.url.deletingLastPathComponent().appendingPathComponent(
+                SourceMap.fileName(forSwiftFile: file.url.lastPathComponent))
+            guard let mapText = readText(sourceMap), emit(text, to: swiftURL), emit(mapText, to: mapURL) else {
+                failed = true
+                continue
+            }
+            continue
+        case .modeA:
+            do {
+                let result = try AToB.transpile(text, module: setup.module, dictionaries: setup.dictionaries)
+                for warning in result.warnings { printError(warning.line(file: file.display)) }
+                modeB = result.text
+                gikhPath = outputURL(for: file, in: output, extension: "gikh").path
+            } catch {
+                printError(describe(error, file: file.display))
+                failed = true
+                continue
+            }
+        case .modeB:
+            break
+        case nil:
+            printError("\(file.display):1:1: error: not a .swift or .gikh file")
+            failed = true
+            continue
+        }
+        do {
+            let modeC = try BToC.transpile(
+                modeB, gikhPath: gikhPath, dictionaries: ModeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks))
+            if !emit(modeC.text, to: swiftURL) || !emit(modeC.sourceMap.serialized(), to: mapURL) { failed = true }
+        } catch {
+            printError("\(file.display):\(error.position.line):\(error.position.column): error: \(error.message)")
+            failed = true
+        }
+    }
+    return failed ? 1 : 0
+}
+
+extension URL {
+    /// True if the file at this URL exists and is a directory.
+    fileprivate func hasDirectoryPath(onDisk: Bool) -> Bool {
+        var isDirectory: ObjCBool = false
+        return FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) && isDirectory.boolValue
+    }
 }

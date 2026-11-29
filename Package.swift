@@ -14,9 +14,12 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-syntax.git", exact: "604.0.0"),
     ],
     targets: [
+        // libIndexStore through dlopen (docs/a-to-b.md §6.3, docs/tooling.md §3.2.1; task 0079).
+        .target(name: "CIndexStore"),
         .target(
             name: "GikhCore",
             dependencies: [
+                "CIndexStore",
                 .product(name: "Yams", package: "Yams"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax"),

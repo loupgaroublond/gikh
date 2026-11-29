@@ -6,14 +6,15 @@ import GikhCore
 /// known), and returns 0 only if the lexicon loads with no error and no conflict.
 func lexiconCommand(_ arguments: [String]) -> Int32 {
     guard arguments.count == 2,
-        ["--check", "--keyword-table", "--spelling-table"].contains(arguments[0])
+        ["--check", "--keyword-table", "--spelling-table", "--compiled-lexicon"].contains(arguments[0])
     else {
         fail(
-            "lexicon takes --check <directory>, --keyword-table <directory> or --spelling-table <directory>\n\(usage)",
+            "lexicon takes --check, --keyword-table, --spelling-table or --compiled-lexicon <directory>\n\(usage)",
             status: 64)
     }
     if arguments[0] == "--keyword-table" { return keywordTableCommand(absoluteURL(arguments[1])) }
     if arguments[0] == "--spelling-table" { return spellingTableCommand(absoluteURL(arguments[1])) }
+    if arguments[0] == "--compiled-lexicon" { return compiledLexiconCommand(absoluteURL(arguments[1])) }
     let directory = absoluteURL(arguments[1])
     let lexicon: Lexicon
     do {
@@ -206,4 +207,27 @@ func describe(_ error: GikhError) -> String {
         return "\(second.location.map { "\($0)" } ?? "?"): error: English name \(second.english) "
             + "already mapped in \(namespace) to \(first.yiddish)"
     }
+}
+
+/// `gikh lexicon --compiled-lexicon <directory>`: prints the Swift source of
+/// `Sources/GikhCore/Generated/CompiledLexiconText.swift` (docs/a-to-b.md §3.2): the canonical and
+/// suggested tiers of `directory`, as they are. The lexicon must load (all three tiers, as for
+/// `--check`); errors go to standard error and nothing is printed to standard output then.
+func compiledLexiconCommand(_ directory: URL) -> Int32 {
+    do {
+        _ = try Lexicon.load(directory: directory)
+    } catch {
+        FileHandle.standardError.write(Data((describe(error) + "\n").utf8))
+        return 1
+    }
+    func read(_ name: String) -> String? {
+        FileManager.default.contents(atPath: directory.appendingPathComponent(name).path)
+            .flatMap { String(validating: $0, as: UTF8.self) }
+    }
+    guard let canonical = read("canonical.yaml"), let suggested = read("suggested.yaml") else {
+        FileHandle.standardError.write(Data("\(directory.path): error: cannot read the tier files as UTF-8\n".utf8))
+        return 1
+    }
+    FileHandle.standardOutput.write(Data(CompiledLexicon.swiftSource(canonical: canonical, suggested: suggested).utf8))
+    return 0
 }

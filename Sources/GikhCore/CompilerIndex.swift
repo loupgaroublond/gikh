@@ -1,11 +1,12 @@
-// W06 skeleton: reading the compiler's index store (design doc, "A↔B": "Gikh resolves it with the
+// W06: reading the compiler's index store (design doc, "A↔B": "Gikh resolves it with the
 // compiler's index, which records which declaration each occurrence refers to").
 // Specification: docs/a-to-b.md §6.3 (cited as AB). Tests: docs/w06-test-plan.md.
 //
-// The implementation calls libIndexStore's C API through `dlopen`/`dlsym` (no link-time
-// dependency, no unsafe flags; a package with unsafe flags cannot be a dependency of the example
-// apps). The C declarations live in a new header-only C target `CIndexStore` (AB §6.3.1, a change
-// to Package.swift the implementer makes).
+// libIndexStore's C API is called through `dlopen`/`dlsym` (no link-time dependency, no unsafe
+// flags; a package with unsafe flags cannot be a dependency of the example apps): the C target
+// `CIndexStore` and the shared reader in IndexStoreLibrary.swift (task 0079), which W08 reuses.
+
+import Foundation
 
 /// Why an index store could not be read.
 public enum CompilerIndexError: Error, Hashable, Sendable {
@@ -60,8 +61,39 @@ public struct CompilerIndex: Sendable {
     /// Every occurrence of every record of every unit, in store order.
     public let occurrences: [CompilerIndexOccurrence]
 
+    /// Indices into `occurrences`: non-implicit ones by (file, line, column), and the first
+    /// definition or declaration of each USR.
+    private let byPosition: [PositionKey: [Int]]
+    private let definitionByUSR: [String: Int]
+
+    private struct PositionKey: Hashable {
+        var file: [Unicode.Scalar]
+        var line: Int
+        var column: Int
+    }
+
+    private static let implicitRole: UInt64 = 1 << 8
+    private static let definitionRoles: UInt64 = 0b11
+    private static let callRole: UInt64 = 1 << 5
+    private static let childOfRole: UInt64 = 1 << 9
+
     public init(occurrences: [CompilerIndexOccurrence]) {
         self.occurrences = occurrences
+        var byPosition: [PositionKey: [Int]] = [:]
+        var definitionByUSR: [String: Int] = [:]
+        for (index, occurrence) in occurrences.enumerated() {
+            if occurrence.roles & Self.implicitRole == 0 {
+                byPosition[
+                    PositionKey(file: Array(occurrence.file.unicodeScalars), line: occurrence.line, column: occurrence.column),
+                    default: []
+                ].append(index)
+            }
+            if occurrence.roles & Self.definitionRoles != 0, definitionByUSR[occurrence.usr] == nil {
+                definitionByUSR[occurrence.usr] = index
+            }
+        }
+        self.byPosition = byPosition
+        self.definitionByUSR = definitionByUSR
     }
 
     /// Reads the store at `storePath` (the directory that contains `v5`: SwiftPM 6.4's
@@ -69,29 +101,79 @@ public struct CompilerIndex: Sendable {
     /// Records of units whose module is `Swift`, `_Concurrency` or another SDK module are read
     /// too (definitions of framework symbols live there).
     public static func load(storePath: String) throws(CompilerIndexError) -> CompilerIndex {
-        fatalError("unimplemented: W06")
+        let raw: [RawIndexOccurrence]
+        do {
+            raw = try IndexStoreLibrary.occurrences(storePath: storePath, includeSystemUnits: true, deduplicateRecords: true)
+        } catch {
+            switch error {
+            case .libraryUnavailable(let path, let detail):
+                throw .libraryNotFound(detail: path.map { "\($0): \(detail)" } ?? detail)
+            case .storeUnreadable(let path, let message):
+                throw .storeUnreadable(path: path, message: message)
+            }
+        }
+        return CompilerIndex(
+            occurrences: raw.map { occurrence in
+                CompilerIndexOccurrence(
+                    file: occurrence.file, module: occurrence.module, line: occurrence.line, column: occurrence.column,
+                    roles: occurrence.roles, usr: occurrence.usr, name: occurrence.name, kind: Int(occurrence.kind),
+                    childOf: occurrence.relations.filter { $0.roles & childOfRole != 0 }.map(\.usr))
+            })
     }
 
     /// `libIndexStore.dylib` of the active toolchain: `$(xcrun --find swift)/../../lib/libIndexStore.dylib`.
     public static func libraryPath() -> String? {
-        fatalError("unimplemented: W06")
+        IndexStoreLibrary.defaultLibraryPath()
     }
 
     /// The Mode C files in the store whose `.gikhmap` (next to the file,
     /// `SourceMap.fileName(forSwiftFile:)`) names `gikhPath`, with their parsed maps.
     /// Empty when there is none or a map cannot be read.
+    ///
+    /// The map's `gikh` path matches when it has exactly the scalars of `gikhPath`, or when both
+    /// name the same existing file once symbolic links are resolved (`/var` and `/private/var`).
     public func modeCFiles(forGikhPath gikhPath: String) -> [(swiftPath: String, map: SourceMap)] {
-        fatalError("unimplemented: W06")
+        var files: [String] = []
+        var seen = Set<[Unicode.Scalar]>()
+        for occurrence in occurrences where seen.insert(Array(occurrence.file.unicodeScalars)).inserted {
+            files.append(occurrence.file)
+        }
+        let resolvedGikhPath = Self.resolved(gikhPath)
+        var result: [(swiftPath: String, map: SourceMap)] = []
+        for file in files where file.hasSuffix(".swift") {
+            let url = URL(fileURLWithPath: file)
+            let mapURL = url.deletingLastPathComponent().appendingPathComponent(SourceMap.fileName(forSwiftFile: url.lastPathComponent))
+            guard let data = FileManager.default.contents(atPath: mapURL.path),
+                let text = String(validating: data, as: UTF8.self),
+                let map = try? SourceMap.parse(text)
+            else { continue }
+            if HebrewText.sameScalars(map.gikhPath, gikhPath)
+                || (resolvedGikhPath != nil && HebrewText.sameScalars(Self.resolved(map.gikhPath) ?? "", resolvedGikhPath!))
+            {
+                result.append((file, map))
+            }
+        }
+        return result
+    }
+
+    /// The path with symbolic links resolved, if the file exists.
+    private static func resolved(_ path: String) -> String? {
+        guard FileManager.default.fileExists(atPath: path) else { return nil }
+        return URL(fileURLWithPath: path).resolvingSymlinksInPath().standardizedFileURL.path
     }
 
     /// The non-implicit occurrence that starts at (`line`, `column`) of `file`, preferring one
     /// with the call role; nil if there is none.
     public func occurrence(file: String, line: Int, column: Int) -> CompilerIndexOccurrence? {
-        fatalError("unimplemented: W06")
+        guard let indices = byPosition[PositionKey(file: Array(file.unicodeScalars), line: line, column: column)] else {
+            return nil
+        }
+        let found = indices.map { occurrences[$0] }
+        return found.first { $0.roles & Self.callRole != 0 } ?? found.first
     }
 
     /// The first occurrence of `usr` with the definition or declaration role, or nil.
     public func definition(usr: String) -> CompilerIndexOccurrence? {
-        fatalError("unimplemented: W06")
+        definitionByUSR[usr].map { occurrences[$0] }
     }
 }

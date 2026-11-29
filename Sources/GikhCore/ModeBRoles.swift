@@ -80,7 +80,7 @@ enum ModeBRoles {
 
     // MARK: Roles (§8.5)
 
-    private static func role(of token: TokenSyntax) -> (NameRole, NameOccurrence) {
+    static func role(of token: TokenSyntax) -> (NameRole, NameOccurrence) {
         // 1. Inside an `#if` / `#elseif` condition.
         var child = Syntax(token)
         while let parent = child.parent {

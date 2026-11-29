@@ -1,4 +1,4 @@
-// W06 skeleton: what A→B and B→A look names up in, and the warnings they report.
+// W06: what A→B and B→A look names up in, and the warnings they report.
 // Specification: docs/a-to-b.md (cited as AB §N). Tests: docs/w06-test-plan.md.
 
 /// Every table the developer workflow uses (design doc, "Two workflows": A↔B uses every
@@ -79,12 +79,35 @@ public struct ABWarning: Hashable, Sendable {
 
     /// The message, exactly as AB §7 gives it (no file, no position, no line end).
     public var message: String {
-        fatalError("unimplemented: W06")
+        switch kind {
+        case .untranslatedWord(let word, let name):
+            return "no lexicon word for \"\(word)\"; it stays English in \"\(name)\""
+        case .ambiguousWord(let word, let name, let senses):
+            return "\"\(word)\" has several senses (\(senses.joined(separator: ", "))) and no dictionary entry "
+                + "chooses one; it stays English in \"\(name)\""
+        case .keywordCollision(let name, let yiddish, let keyword):
+            return "\"\(name)\" would be written \"\(yiddish)\", the word of the keyword \"\(keyword)\"; the name stays English"
+        case .compilationCondition(let name):
+            return "\"\(name)\" is a compilation condition; it stays English"
+        case .dictionaryDisagreement(let name, let candidates, let wrote):
+            return "dictionary entries give \"\(name)\" several Yiddish names (\(candidates.joined(separator: ", "))); "
+                + "wrote \"\(wrote)\""
+        case .bareRegexRewritten:
+            return "bare regex literal written as #/…/# (Mode B has no bare regex literal)"
+        case .slashParenRewritten:
+            return #""/(" in string text written with \u{2F} (Mode B reads "/(" as interpolation)"#
+        case .ambiguousYiddish(let word, let name, let candidates, let wrote):
+            return "\"\(word)\" in \"\(name)\" could be \(candidates.joined(separator: ", ")); wrote \"\(wrote)\""
+        case .untranslatedYiddish(let word, let name):
+            return "no English for \"\(word)\"; it stays as written in \"\(name)\""
+        case .indexNotUsable:
+            return "the index has no up-to-date Mode C for this file; names are resolved by the dictionaries only"
+        }
     }
 
     /// `<file>:<line>:<column>: warning: <message>`.
     public func line(file: String) -> String {
-        fatalError("unimplemented: W06")
+        "\(file):\(position.line):\(position.column): warning: \(message)"
     }
 }
 
@@ -108,6 +131,11 @@ public enum SourceMode: String, Hashable, Sendable {
     /// and that has a `SourceMap.fileName(forSwiftFile:)` file next to it → Mode C. Any other
     /// `.swift` file → Mode A. Anything else → nil.
     public static func detect(path: String, text: String, mapExists: Bool) -> SourceMode? {
-        fatalError("unimplemented: W06")
+        if path.hasSuffix(".gikh") { return .modeB }
+        guard path.hasSuffix(".swift") else { return nil }
+        return mapExists && text.hasPrefix(modeCHeaderPrefix) ? .modeC : .modeA
     }
+
+    /// How B→C's first line starts (`BToC.sourceLocationDirective`).
+    static let modeCHeaderPrefix = "#sourceLocation(file: \""
 }

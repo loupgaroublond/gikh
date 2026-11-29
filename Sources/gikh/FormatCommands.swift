@@ -1,7 +1,7 @@
 import Foundation
 import GikhCore
 
-// The commands `gikh fmt`, `gikh verify`, `gikh to-yiddish` (Mode C input), and the build-form
+// The commands `gikh fmt`, `gikh verify`, `gikh to-yiddish` (Mode C input; W06 routes the rest), and the build-form
 // check of `transpile-for-build` and `compile`. Specification: docs/fmt-and-verify.md
 // ("The command line", "The build tools", "gikh verify").
 
@@ -64,7 +64,7 @@ private func collect(directory: URL, display: String, into files: inout [GikhFil
 }
 
 /// The file's text, or nil if it cannot be read or is not valid UTF-8.
-private func readText(_ url: URL) -> String? {
+func readText(_ url: URL) -> String? {
     guard let data = FileManager.default.contents(atPath: url.path) else { return nil }
     return String(validating: data, as: UTF8.self)
 }
@@ -232,39 +232,42 @@ struct FallbackTables {
 
 // MARK: gikh to-yiddish
 
-/// `gikh to-yiddish <file.swift>`: Mode C with its `.gikhmap` → Mode B on standard output.
+/// `gikh to-yiddish <path>...`: Mode C (with its `.gikhmap`) by C→B, and every other input by
+/// `toYiddishFromModeA` (W06, TranspileCommands.swift), which routes by mode (docs/a-to-b.md §8.2).
+/// A single Mode C file with no options keeps W05's behaviour exactly: Mode B on standard output.
 func toYiddishCommand(_ arguments: [String]) -> Int32 {
-    guard arguments.count == 1, !arguments[0].hasPrefix("-") else {
-        printError("gikh: to-yiddish takes <file.swift>\n\(usage)")
-        return 64
-    }
+    guard arguments.count == 1, !arguments[0].hasPrefix("-") else { return toYiddishFromModeA(arguments) }
     let input = absoluteURL(arguments[0])
-    guard let text = readText(input) else {
-        printError("gikh: cannot read \(input.path) as UTF-8")
-        return 1
-    }
     let map = input.deletingLastPathComponent().appendingPathComponent(SourceMap.fileName(forSwiftFile: input.lastPathComponent))
-    guard text.hasPrefix("#sourceLocation(file: \""), FileManager.default.fileExists(atPath: map.path) else {
-        printError("gikh: not Mode C (Mode A input arrives with W06)")
+    guard let text = readText(input),
+        SourceMode.detect(path: input.path, text: text, mapExists: FileManager.default.fileExists(atPath: map.path)) == .modeC
+    else { return toYiddishFromModeA(arguments) }
+    switch modeCToModeB(text, input: input) {
+    case .success(let modeB):
+        FileHandle.standardOutput.write(Data(modeB.utf8))
+        return 0
+    case .failure(let failure):
+        printError(failure.line)
         return 1
     }
+}
+
+/// C→B of the Mode C file `input` (text `text`) with the `.gikhmap` next to it.
+func modeCToModeB(_ text: String, input: URL) -> Result<String, CommandFailure> {
+    let map = input.deletingLastPathComponent().appendingPathComponent(SourceMap.fileName(forSwiftFile: input.lastPathComponent))
     guard let mapText = readText(map) else {
-        printError("gikh: cannot read \(map.path) as UTF-8")
-        return 1
+        return .failure(CommandFailure(line: "gikh: cannot read \(map.path) as UTF-8"))
     }
     let sourceMap: SourceMap
     do {
         sourceMap = try SourceMap.parse(mapText)
     } catch {
         switch error {
-        case .malformed(let line): printError("gikh: \(map.path):\(line): malformed source map")
+        case .malformed(let line): return .failure(CommandFailure(line: "gikh: \(map.path):\(line): malformed source map"))
         }
-        return 1
     }
     do {
-        let modeB = try CToB.transpile(text, sourceMap: sourceMap, keywords: KeywordTable.compiled)
-        FileHandle.standardOutput.write(Data(modeB.utf8))
-        return 0
+        return .success(try CToB.transpile(text, sourceMap: sourceMap, keywords: KeywordTable.compiled))
     } catch {
         let reason: String
         switch error {
@@ -273,8 +276,7 @@ func toYiddishCommand(_ arguments: [String]) -> Int32 {
         case .sourceMapMismatch(let entry):
             reason = "the source map does not match the Mode C text at \(entry.swiftLine):\(entry.swiftColumn)"
         }
-        printError("gikh: \(input.path): \(reason)")
-        return 1
+        return .failure(CommandFailure(line: "gikh: \(input.path): \(reason)"))
     }
 }
 

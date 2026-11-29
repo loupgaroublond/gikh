@@ -343,13 +343,20 @@ knows the type (verified, R§2.4).
 
 **How the library is reached.** libIndexStore is a C library in the toolchain
 (`…/XcodeDefault.xctoolchain/usr/lib/libIndexStore.dylib`, 81 exported functions, no header
-shipped). Gikh loads it with `dlopen` at the path from `xcrun --find swift` (`../lib/`) and calls it
-through function pointers declared in a new **header-only C target `CIndexStore`**
-(`Sources/CIndexStore/include/CIndexStore.h`: the opaque handle types, `indexstore_string_ref_t`,
-and one function-pointer typedef per function used; an empty `shim.c`). Linking the library
-instead would need `unsafeFlags`, which SwiftPM forbids in a package used as a dependency, and
-every example app depends on Gikh for the build plugin. Verified: the reader builds with no flags
-and reads SwiftPM, `swiftc` and Xcode stores (R§2.3).
+shipped). Gikh loads it with `dlopen` at the path from `xcrun --find swift` (`../lib/`) through the
+**C target `CIndexStore`** (`Sources/CIndexStore/include/CIndexStore.h` declares the `gis_*`
+functions with Gikh's own types; `CIndexStore.c` does the `dlopen`/`dlsym` and calls through the
+pointers — the W08 design's form, task 0079). The one Swift reader on top of it is internal
+(`IndexStoreLibrary.occurrences(storePath:includeSystemUnits:deduplicateRecords:)` in
+`Sources/GikhCore/IndexStoreLibrary.swift`); `CompilerIndex.load` uses it with system units included
+and each record read once, and W08's `IndexStoreReader` is to use it without system units.
+Linking the library instead would need `unsafeFlags`, which SwiftPM forbids in a package used as a
+dependency, and every example app depends on Gikh for the build plugin. Verified: the reader builds
+with no flags and reads SwiftPM, `swiftc` and Xcode stores (R§2.3).
+
+A `.gikhmap`'s `gikh` path matches `gikhPath` when the scalars are equal, or when both name the
+same existing file once symbolic links are resolved (a build may record `/private/var/…` for a
+`/var/…` path).
 
 ### 6.4 When the project does not build
 
@@ -418,7 +425,8 @@ order of the path (the `gikh verify` rule, FV §6.5). Each file's mode is `Sourc
 → Mode B; a `.swift` file whose first line starts with `#sourceLocation(file: "` and whose
 `.gikhmap` exists → Mode C; any other `.swift` → Mode A.
 
-Outputs: one file per input. With a single file and no `-o`, the result goes to standard output.
+Outputs: one file per input. With a single file and no `-o`, the result goes to standard output
+(`to-hybrid` always needs `-o`: it writes a `.swift` and a `.gikhmap` per input).
 Otherwise `-o <dir>` is required (exit 64 without it) and each result is written to
 `<dir>/<path relative to the directory given>/<stem>.<ext>` (for a file given directly,
 `<dir>/<stem>.<ext>`), creating directories. File **stems are kept** (`ContentView.swift` ↔
@@ -456,8 +464,8 @@ who want to read what the compiler reads; the build never uses it.
   input that is not Mode C, instead of exiting with "Mode A input arrives with W06".
 - `Sources/gikh/LexiconCommand.swift`: `--compiled-lexicon <dir>` prints
   `CompiledLexicon.swiftSource(canonical:suggested:)` of the two files.
-- `Package.swift`: a target `CIndexStore` (C, no sources besides `shim.c`, public header in
-  `include/`), and `GikhCore` depends on it.
+- `Package.swift`: a target `CIndexStore` (C: `CIndexStore.c` with the `dlopen` loading, public
+  header in `include/`), and `GikhCore` depends on it.
 - `Sources/GikhCore/Generated/CompiledLexiconText.swift`: generated, committed.
 
 ---
@@ -532,3 +540,50 @@ reference with no index (an `ambiguousYiddish` warning at that spot); a hand edi
   --module <Target>`, then `gikh fmt` (a no-op, §4.6); W09x.3 is `gikh to-english <app>/Sources -o
   <tmp> --project <app> --module <Target>` (optionally `--index-store <DerivedData>/Index.noindex/DataStore`)
   and a byte comparison with the originals.
+
+---
+
+## 11. What the implementation settled (W06)
+
+Points this document left open or stated slightly differently, as the code does them:
+
+1. **Spelling in B→A.** A→B ends with `fmt` using the compiled spelling table (also with
+   `--lexicon`), so its output is what `gikh verify` and the build accept. B→A reads a formatted
+   file, so it looks words up in that spelling: every lexicon word and the Yiddish of every
+   dictionary entry is put through `fmt`'s word spelling (normalization and recorded variants,
+   `ModeBFormatter.spellWord`) before it is compared. This is also how task 0052 is settled for
+   A↔B: every lookup compares exact scalars of normalized text on both sides.
+2. **Keyword readings of a word.** In B→A's word conversion (and in A→B's check for dictionary-3
+   entries, which uses the same readings), a reading from a `keyword: true` entry is used only when
+   the word has no other reading: a Swift keyword spelling is never a plain Mode A name, and with
+   the table built from the same lexicon the lexer has already turned that keyword's word into the
+   keyword. (Only a lexicon whose keyword words differ from the table's can meet this.)
+3. **Which declarations get a dictionary-3 entry** (§5.2): functions and initializers (labels are
+   the parameters' first names, `_` for none; an initializer's Yiddish base is empty), types
+   (struct, class, enum, actor, protocol, typealias), properties (variables that are not inside a
+   function, accessor or closure body) and enum cases (with their associated values' labels). The
+   test "gives back its English" is B→A's: the Yiddish in `fmt` spelling, converted with the
+   readings of item 2. A namespace that is not valid namespace text (an extended type that is not a
+   plain or dotted name) gets no entry. Entries with the same namespace and English signature are
+   added once.
+4. **`ProjectDictionary.appending([], to: nil)`** returns `format: 1\nnames:\n` without loading
+   it (the loader does not accept an empty `names` value as a list); with entries the result is
+   always loaded and checked.
+5. **Keyword tokens outside the table's spellings** (`@available` arguments such as `deprecated`,
+   `message`, …) are copied as English with no warning; a token whose spelling is one of
+   `SwiftKeywords.all` but has no row is copied with an `untranslatedWord` warning.
+6. **A name outside the converter's grammar** (non-ASCII in Mode A) stays as written with an
+   `untranslatedWord(word: name, name: name)` warning and is not listed in `untranslatedWords`;
+   in B→A it gets `untranslatedYiddish(word: name, name: name)`.
+7. **Groups in B→A.** An unlabeled trailing closure matches any label of an entry; a call
+   `T(…)` also has as candidates the initializer entries (Yiddish base empty) whose namespace ends
+   in the English of `T`; the index's answer is the candidate whose namespace is this module, or
+   the definition's unit module, followed by the English of the definition's enclosing types
+   (child-of relations), so a dictionary-2 symbol of an SDK module is found the same way as a
+   project declaration.
+8. **The summary of `to-yiddish`** counts names that keep an English word (one per name token with
+   an `untranslatedWord`, `ambiguousWord`, `keywordCollision` or `compilationCondition` warning).
+   Additions with no `--project` are printed one per line (`gikh: to-yiddish: warning: needs a
+   project dictionary entry …`) and the command exits 1.
+9. **`gikh to-yiddish` with one Mode C file and no option** keeps W05's behaviour byte for byte;
+   every other call goes through the W06 command, which routes each file by `SourceMode.detect`.

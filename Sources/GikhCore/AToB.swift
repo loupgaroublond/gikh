@@ -1,8 +1,8 @@
-// W06 skeleton: A→B, English Swift (Mode A) to Yiddish (Mode B, fmt form), and B→A back.
+// W06: A→B, English Swift (Mode A) to Yiddish (Mode B, fmt form), and B→A back.
 // Specification: docs/a-to-b.md (cited as AB §N). Tests: docs/w06-test-plan.md.
 //
-// The implementation parses Mode A with swift-syntax internally (as ModeBRoles and CToB do);
-// swift-syntax never appears in the public API.
+// The implementation is in AToBConverter.swift and BToAConverter.swift (swift-syntax internally,
+// as ModeBRoles and CToB do); swift-syntax never appears in the public API.
 
 /// The result of converting one Mode A file.
 public struct AToBResult: Sendable {
@@ -42,7 +42,7 @@ public enum AToB {
     public static func transpile(
         _ modeA: String, module: String, dictionaries: ABDictionaries
     ) throws(ABError) -> AToBResult {
-        fatalError("unimplemented: W06")
+        try AToBConverter.transpile(modeA, module: module, dictionaries: dictionaries)
     }
 }
 
@@ -80,6 +80,6 @@ public enum BToA {
     public static func transpile(
         _ modeB: String, gikhPath: String, module: String, dictionaries: ABDictionaries, index: CompilerIndex?
     ) throws(ABError) -> BToAResult {
-        fatalError("unimplemented: W06")
+        try BToAConverter.transpile(modeB, gikhPath: gikhPath, module: module, dictionaries: dictionaries, index: index)
     }
 }
