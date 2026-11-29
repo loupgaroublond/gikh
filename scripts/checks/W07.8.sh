@@ -16,6 +16,15 @@
 #     label-free English call where every unlabelled argument can be synthesised as a literal, compiles all of them
 #     with `import ביבליאָטעק` (target sweep) and with the English frameworks only (target sweepcontrol, the control),
 #     and fails on any call that errs with the library and not without it ("ambiguous use" or any other error).
+#     The wrappers are found with and without D-0057 item 1's leading `@_disfavoredOverload `; the sweep fails when it
+#     considers fewer than SWEEP_MIN_CONSIDERED wrappers or synthesises fewer than SWEEP_MIN_SYNTHESISED calls, so
+#     that it can never pass by testing nothing (lock change D-0059 review §6);
+#  4. D-0057 item 1 in the real library, by its own scanner (not gikh bridge --forms): every forwarding declaration
+#     line in Sources/<umbrella>/** (every non-alias member of an extension and every top-level function: func,
+#     init, subscript, var) starts, after its indentation, with `@_disfavoredOverload ` and has it exactly once; no
+#     other line has the attribute; and no wrapper forwards to an original that the configured interfaces declare
+#     `@_disfavoredOverload` (same type, name, labels, parameter types, requirements and result), for such a
+#     wrapper must not exist.
 # Every step runs; the check fails at the end with the first failure. GIKH_SPIKES_DIR (default $ROOT/Spikes) names the
 # directory holding bibliotek-calls, as in W07.2.sh.
 set -u
@@ -150,7 +159,7 @@ def literal(ptype, generics):
         if "BinaryFloatingPoint" in c: return "1.0"
     return None
 calls, unsynth, considered = [], {}, 0
-decl = re.compile(r"^\s*@_transparent public (?:(?:convenience|nonisolated(?:\([^)]*\))?)\s+)*init([?!]?)(<[^()]*?>)?\(")
+decl = re.compile(r"^\s*(?:@_disfavoredOverload\s+)?@_transparent public (?:(?:convenience|nonisolated(?:\([^)]*\))?)\s+)*init([?!]?)(<[^()]*?>)?\(")
 for path in sorted(glob.glob(os.path.join(root, "Sources", umb, "**", "*.swift"), recursive=True)):
     ext_type = None
     for n, line in enumerate(open(path, encoding="utf-8"), 1):
@@ -238,6 +247,8 @@ with open(os.path.join(work, "sweep-index.tsv"), "w", encoding="utf-8") as f:
 reasons = ", ".join("%d %s" % (len(v), k) for k, v in sorted(unsynth.items()))
 print("sweep: %d initializer wrappers can be called without a Yiddish label; %d calls synthesised; %d could not be (%s)"
       % (considered, len(calls), considered - len(calls), reasons or "none"))
+with open(os.path.join(work, "sweep-counts.txt"), "w", encoding="utf-8") as f:
+    f.write("%d %d\n" % (considered, len(calls)))
 PYTHON
 
 FAILURES=()
@@ -347,8 +358,187 @@ fi
 if [ -s "$WORK/sweep-result.txt" ] && [ "$(head -n 1 "$WORK/sweep-result.txt")" != "0" ]; then
     note_failure "$(head -n 1 "$WORK/sweep-result.txt") label-free initializer calls fail only with import $UMB; first: $(sed -n 2p "$WORK/sweep-result.txt")"
 fi
+# The sweep's floors. Recorded at the W07.8 lock change (task 0105): today 87 wrappers considered and 11 calls
+# synthesised; with D-0057 implemented (no wrapper of a disfavored original, no doubled declaration) 65 and 9.
+# The floors leave room for selection and lexicon changes (about a fifth fewer wrappers, a third fewer calls)
+# and fail a sweep that finds nothing.
+SWEEP_MIN_CONSIDERED=50
+SWEEP_MIN_SYNTHESISED=6
+read -r SWEPT SYNTHESISED < "$WORK/sweep-counts.txt" 2>/dev/null || { SWEPT=0; SYNTHESISED=0; }
+echo "sweep: floors: $SWEPT wrappers considered (at least $SWEEP_MIN_CONSIDERED), $SYNTHESISED calls synthesised (at least $SWEEP_MIN_SYNTHESISED)"
+if [ "${SWEPT:-0}" -lt "$SWEEP_MIN_CONSIDERED" ]; then
+    note_failure "the sweep considered $SWEPT initializer wrappers, fewer than its floor $SWEEP_MIN_CONSIDERED"
+fi
+if [ "${SYNTHESISED:-0}" -lt "$SWEEP_MIN_SYNTHESISED" ]; then
+    note_failure "the sweep synthesised $SYNTHESISED calls, fewer than its floor $SWEEP_MIN_SYNTHESISED"
+fi
+
+# 4. D-0057 item 1 in the real library: every forwarding declaration line carries one leading @_disfavoredOverload,
+# and no wrapper of a disfavored original exists.
+SDK="$(xcrun --sdk macosx --show-sdk-path 2>/dev/null)" || SDK=""
+[ -n "$SDK" ] || note_failure "cannot find the macOS SDK (xcrun --sdk macosx --show-sdk-path) to read the configured interfaces"
+python3 -I - "$ROOT" "$UMB" "$SDK" "$WORK" <<'PYTHON'
+import os, re, sys, glob
+root, umb, sdk, work = sys.argv[1:5]
+def rel(p): return os.path.relpath(p, root)
+# Module names of the configuration, for normalising qualified types.
+modules, interfaces = set(), []
+for line in open(os.path.join(root, "bibliotek/config.yaml"), encoding="utf-8"):
+    m = re.match(r"^\s*- \{english: (\w+), modules: \[([^\]]*)\]", line)
+    if m:
+        modules.add(m.group(1)); modules.update(x.strip() for x in m.group(2).split(",") if x.strip())
+    m = re.match(r"^\s*- \{module: (\w+), (sdk|file): ([^}]+)\}", line)
+    if m:
+        interfaces.append(os.path.join(sdk, m.group(3).strip()) if m.group(2) == "sdk" else os.path.join(root, m.group(3).strip()))
+modules.update(["Swift", "_Concurrency", "Foundation", "CoreFoundation", "ObjectiveC"])
+def split_top(s):
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch in "([<{": depth += 1
+        if ch in ")]>}": depth -= 1
+        if ch == "," and depth == 0:
+            out.append(cur.strip()); cur = ""
+        else:
+            cur += ch
+    if cur.strip(): out.append(cur.strip())
+    return out
+def paren(s, i):
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] == "(": depth += 1
+        elif s[j] == ")":
+            depth -= 1
+            if depth == 0: return s[i + 1:j], j
+    return None, None
+def norm(t):
+    t = re.sub(r"\b\w+::", "", t)
+    t = re.sub(r"\b(?:%s)\." % "|".join(sorted(map(re.escape, modules))), "", t)
+    t = re.sub(r"\b(?:__shared|__owned|borrowing|consuming|sending)\s+", "", t)
+    return re.sub(r"\s+", "", t)
+def param_types(params, drop_first_two_names):
+    types = []
+    for p in split_top(params):
+        p2 = re.sub(r"^(@[\w.:]+(<[^>]*>)?(\([^)]*\))?\s+)*", "", p)
+        if ":" not in p2: return None
+        t = p2.split(":", 1)[1].split(" = ")[0]
+        types.append(norm(t))
+    return types
+def requirements(text):
+    """The set of normalised requirements of a `where` clause (empty for none)."""
+    if not text: return frozenset()
+    text = text.strip()
+    if text.endswith("{"): text = text[:-1]
+    return frozenset(norm(r) for r in split_top(text) if r.strip())
+def where_of(line, after):
+    """The member's own `where` clause after position `after` (the closing parenthesis of its parameters)."""
+    rest = line[after + 1:]
+    m = re.search(r"\bwhere\b(.*)$", rest)
+    return m.group(1) if m else ""
+def result_of(line, after):
+    """The normalised result type after the parameters' closing parenthesis (empty for none)."""
+    rest = line[after + 1:]
+    m = re.search(r"->\s*(.*?)\s*(?:\bwhere\b.*)?(?:\{\s*)?$", rest)
+    return norm(m.group(1)) if m else ""
+def last_component(name):
+    name = re.sub(r"<.*$", "", name)
+    name = re.sub(r"\b\w+::", "", name)
+    return name.split(".")[-1]
+
+# 4a. Every forwarding declaration line of the generated library: exactly one leading @_disfavoredOverload.
+decl_re = re.compile(r"^( {0}| {4})((?:@[^\s(]+(?:\([^)]*\))? )*)(?:public|open)\s+((?:[\w()]+\s+)*?)(func |init[?!]?[<(]|subscript[<(]|var )")
+offenders, declarations, stray, wrappers = [], 0, [], []
+for path in sorted(glob.glob(os.path.join(root, "Sources", umb, "**", "*.swift"), recursive=True)):
+    lines = open(path, encoding="utf-8").read().split("\n")
+    ext_type, ext_where = None, ""
+    for n, line in enumerate(lines, 1):
+        em = re.match(r"^extension (\S+)(?: where (.*) \{)?", line)
+        if em: ext_type = em.group(1); ext_where = em.group(2) or ""; continue
+        if line == "}": ext_type, ext_where = None, ""; continue
+        if "_disfavoredOverload" in line and not decl_re.match(line):
+            stray.append("%s:%d" % (rel(path), n))
+        m = decl_re.match(line)
+        if not m or "typealias" in line: continue
+        if m.group(1) == "" and ext_type is not None: continue
+        declarations += 1
+        count = line.count("@_disfavoredOverload")
+        if count != 1 or not line.lstrip(" ").startswith("@_disfavoredOverload "):
+            offenders.append("%s:%d (%d)" % (rel(path), n, count))
+        # For 4b: the English member it forwards to, its labels and parameter types.
+        kind = m.group(4).strip()
+        if kind.startswith("var"): continue
+        body = next((l.strip() for l in lines[n:n + 3] if l.strip() and not l.strip().startswith("@_transparent get")), "")
+        if kind.startswith("subscript"):
+            body = next((l.strip() for l in lines[n:n + 4] if l.strip().startswith(("self[", "Self[", "try self[", "try await self["))), body)
+        i = line.index("(", m.end(4) - 1 if kind.startswith(("init", "subscript")) else line.index(kind) + len(kind))
+        params, close = paren(line, i)
+        if params is None: continue
+        types = param_types(params, True)
+        reqs = requirements(ext_where) | requirements(where_of(line, close))
+        result = result_of(line, close)
+        if kind.startswith("subscript"):
+            cm = re.search(r"\[(.*)\]$", body); name = "subscript"; args = cm.group(1) if cm else None
+        else:
+            cm = re.search(r"(?:\.|::)(\w+)\((.*)\)$", body); name = cm.group(1) if cm else None; args = cm.group(2) if cm else None
+        if args is None or name is None or types is None: continue
+        labels = [a.split(":", 1)[0].strip() if re.match(r"^\w+\s*:", a) else "_" for a in split_top(args)]
+        wrappers.append(((last_component(ext_type) if ext_type else ""), name, tuple(labels), tuple(types), reqs, result, "%s:%d" % (rel(path), n)))
+# 4b. Disfavored originals in the configured interfaces (the Clang parts are synthesised by gikh, not read here).
+disfavored, read = set(), 0
+for path in interfaces:
+    if not os.path.isfile(path): continue
+    read += 1
+    pending, context, context_where = [], "", ""
+    for line in open(path, encoding="utf-8", errors="replace"):
+        s = line.rstrip("\n")
+        cm = re.match(r"^(?:@\S+\s+)*(?:public |open |final |indirect )*(struct|class|enum|protocol|actor|extension) ([\w.:]+)(.*)$", s)
+        if cm:
+            context = last_component(cm.group(2))
+            wm = re.search(r"\bwhere\b(.*)$", cm.group(3)) if cm.group(1) == "extension" else None
+            context_where = wm.group(1) if wm else ""
+            pending = []; continue
+        if s == "}": context, context_where = "", ""
+        t = s.strip()
+        if re.fullmatch(r"(@[^\s(]+(\([^)]*\))?\s*)+", t):
+            pending.append(t); continue
+        dm = re.search(r"\b(func\s+(\w+)\s*(?:<[^()]*>)?\(|init[?!]?\s*(?:<[^()]*>)?\(|subscript\s*(?:<[^()]*>)?\()", t)
+        if dm:
+            attrs = " ".join(pending) + " " + t[:dm.start()]
+            if "@_disfavoredOverload" in attrs:
+                params, close = paren(t, dm.end() - 1)
+                if params is not None:
+                    names = []
+                    for p in split_top(params):
+                        p2 = re.sub(r"^(@[\w.:]+(<[^>]*>)?(\([^)]*\))?\s+)*", "", p)
+                        names.append(p2.split()[0].rstrip(":") if p2 else "_")
+                    name = dm.group(2) if dm.group(2) else ("init" if t[dm.start():].startswith("init") else "subscript")
+                    labels = tuple(names) if name != "subscript" else tuple(x if len(re.sub(r"^(@\S+\s+)*", "", p).split(":")[0].split()) > 1 else "_" for x, p in zip(names, split_top(params)))
+                    types = param_types(params, False)
+                    if types is not None:
+                        disfavored.add((context, name, labels, tuple(types),
+                                        requirements(context_where) | requirements(where_of(t, close)), result_of(t, close)))
+        pending = []
+wrapped_disfavored = [w[6] for w in wrappers if w[:6] in disfavored]
+with open(os.path.join(work, "attribute-result.txt"), "w", encoding="utf-8") as f:
+    f.write("%d\n%d\n%d\n" % (len(offenders), len(stray), len(wrapped_disfavored)))
+    f.write("; ".join(offenders[:5]) + "\n" + "; ".join(stray[:5]) + "\n" + "; ".join(wrapped_disfavored[:5]) + "\n")
+print("attribute: %d forwarding declarations in Sources/%s; %d without exactly one leading @_disfavoredOverload; %d stray attribute lines"
+      % (declarations, umb, len(offenders), len(stray)))
+print("attribute: %d disfavored originals in %d interface files read; %d wrappers forward to one of them (D-0057 item 1: none may exist)"
+      % (len(disfavored), read, len(wrapped_disfavored)))
+for o in offenders[:10]: print("  no leading @_disfavoredOverload: %s" % o)
+for o in stray[:10]: print("  @_disfavoredOverload not on a declaration line: %s" % o)
+for o in wrapped_disfavored[:10]: print("  wrapper of a disfavored original: %s" % o)
+PYTHON
+if [ -s "$WORK/attribute-result.txt" ]; then
+    { read -r NOATTR; read -r STRAY; read -r WRAPDIS; read -r NOATTR1; read -r STRAY1; read -r WRAPDIS1; } < "$WORK/attribute-result.txt"
+    [ "$NOATTR" = "0" ] || note_failure "$NOATTR forwarding declarations in Sources/$UMB lack exactly one leading @_disfavoredOverload (D-0057 item 1); first: $NOATTR1"
+    [ "$STRAY" = "0" ] || note_failure "$STRAY lines in Sources/$UMB carry @_disfavoredOverload elsewhere than at the start of a declaration line; first: $STRAY1"
+    [ "$WRAPDIS" = "0" ] || note_failure "$WRAPDIS wrappers in Sources/$UMB forward to an original that is itself @_disfavoredOverload (D-0057 item 1: no such wrapper); first: $WRAPDIS1"
+else
+    note_failure "the D-0057 item 1 scan of Sources/$UMB did not run"
+fi
 
 if [ "${#FAILURES[@]}" -gt 0 ]; then
     fail "W07.8 failed (${#FAILURES[@]} failures); first failure: ${FAILURES[0]}"
 fi
-echo "W07.8: English calls compile and resolve to the originals with $UMB imported, the Yiddish calls compile and give the same values, and no label-free initializer call becomes ambiguous"
+echo "W07.8: English calls compile and resolve to the originals with $UMB imported, the Yiddish calls compile and give the same values, no label-free initializer call becomes ambiguous ($SWEPT wrappers, $SYNTHESISED calls), and every forwarding declaration is @_disfavoredOverload"
