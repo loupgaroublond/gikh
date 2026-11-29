@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:25Z.
+Last updated: 2026-11-29T01:27Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -161,61 +161,62 @@ its GUI check has run.
 ## Running right now
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
-unattended"). Started 2026-11-28T20:30Z. Every lane below has a report file and a background
-watcher that wakes the orchestrator when the file gets its verdict line or the deadline passes.
+unattended"). Every lane below has a report file and a background watcher that wakes the
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T01:27Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | reviewer-lockchg (opus) | 0046: review of the seven locked files the first real build showed to be wrong (to become D-0036) | scratch copy; reads `.worktrees/w04-impl` | `evidence/W00/review-9-d0036.md` | 02:30Z |
+| checks-w05 (sonnet) | 0070: check scripts W05.1–W05.6 and W05.8, validated against a mock | `.worktrees/w05-checks` | job tmp `w05-checks-report.md` | 02:40Z |
+| design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
+| design-w08 (opus) | 0069: W08 design | `.worktrees/w08-design` | `evidence/W08/design-report.md` (in the workspace) | 03:07Z |
 
-**The Mac slept from 21:37Z to 22:11Z** (lid closed, on battery; `pmset -g log`). Every agent, the
-watchers and the loop's clock froze and resumed on wake; nothing was lost. Deadlines above are
-shifted by that half hour. The unattended run only moves while the Mac is awake; the
-orchestrator does not run `caffeinate` (the user keeps the machine awake).
-
-The W04 check scripts W04.1–W04.6 and W04.4b are locked (D-0032): written before the
-implementation, run for real against it, then locked before the merge. What changed in between
-(build-output cleanup in five of them, by their author) is shown by the two hash lists in
-`evidence/W04/`.
-
-**W04 implementation delivered** (`.worktrees/w04-impl`, report `evidence/W04/implementation-report.md`
-there): 275 tests pass (the orchestrator re-ran them), no unimplemented W04 code is left, and the
-six non-GUI W04 scripts reach their pass lines. It is not merged yet. Before the merge: an
-independent review of seven locked files the first real build showed to be wrong (two app
-fixtures whose Xcode project could not find its packages; two spike files that still wrote
-`\(`).
-
-**Prepared and waiting** (D-0034: tests join the branch when their waypoint is next): W07's 52
-tests and 14 fixtures, in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`; hashes recorded).
+**W04 is implemented but not merged.** The implementation is in `.worktrees/w04-impl` (report
+`evidence/W04/implementation-report.md` there): 275 tests pass (the orchestrator re-ran them), no
+unimplemented W04 code is left, and the six non-GUI W04 scripts reach their pass lines. The
+seven check scripts are locked (D-0032). What remains before the merge is the review above: the
+first real build showed two app fixtures could not find their packages, and two spike files
+still wrote `\(`.
 
 **Next, in order:**
 
-1. W01, W02, W03 are tagged and pushed (D-0027). Queued for when the GUI hold lifts: one full
-   `check.sh` run at the head, with its log. Every non-GUI check passes at `b437644`, the commit
-   where the tag checks were locked (`evidence/W03/check-after-tags-non-gui.log`; W01.6 and W01.8
-   skipped).
-2. Task 0041 is done: `$` inside identifiers (12 locked tests, check W04.0, 205 tests pass).
-   Tasks 0026–0030 and 0040 are done too (33 more locked tests, checks W02.10–W02.14; 238
-   tests pass).
-3. W04: the design is accepted (D-0030; `docs/b-to-c.md`, `docs/w04-test-plan.md`). Now: tests
-   and checks → lock → implementer → review (tasks 0045–0048).
-4. Done: 18 words for the compound keywords (the keyword table now has 114 of 114 rows) and
-   221 common API words, all as suggestions (`QUESTIONS.md` C3, C4).
+1. On the reviewer's sign-off: land the lock change (D-0036), merge the W04 implementation, run
+   every non-GUI check on the merged tree, record the implementer's ten choices as a decision.
+2. Independent review of W04 against W04.1–W04.6 (task 0048). Its tag waits for W04.4b, the one
+   GUI check, which is in the GUI queue (task 0056).
+3. W05: commit and lock its prepared tests, lock its checks after their first real run,
+   implement, review. Then W06, W07, W08 the same way, each from its accepted design.
+4. W09: convert the five example apps (their English originals are built), then W10 to W12.
 
-Earlier: on 2026-11-28 at about 06:14Z a reviewer went idle without a report, the orchestrator
-did not notice, and the build sat idle for about 13 hours. Nothing was lost. The handover's
-"Running unattended" section is the fix.
+**Prepared and waiting** (D-0034: tests join the branch only when their waypoint is next; their
+hashes are recorded on delivery):
 
-**GUI checks are on hold** (the user's instruction, 2026-11-28T20:37Z: "hold off on the gui testing for now, so i can
-use the machine too"). Nothing launches an app or takes a screenshot until the user says so.
-The queue is task 0056: the full post-tag `check.sh` run, then launching and screenshotting the
-English originals of the GUI examples. Everything else continues.
+- W05: 46 tests and 58 fixtures in `.worktrees/w05-tests` (`evidence/W05/tests-report.md`).
+- W07: 52 tests and 14 fixtures in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`); one
+  test deferred until the W07 implementation adds the API it needs.
+- Designs accepted: W04 (D-0030), W05 (D-0035), W07 (D-0033). In progress: W06, W08.
+- The English originals of all five example apps, built with zero warnings (`.mode-a/`,
+  `evidence/W09/`); every word they use has a suggested Yiddish word.
 
-**GUI checks and the locked screen** (the user's instruction, 2026-11-28): the user will leave
-the screen unlocked at some point and keeps the Mac awake with Amphetamine. So: build everything
-that does not need the screen, queue the GUI checks, test whether the screen is locked before
-running them, and run the queue whenever it is found unlocked. The orchestrator does not run
-`caffeinate` and never works around a lock.
+**GUI checks are on hold** (the user's instruction, 2026-11-28T20:37Z: "hold off on the gui testing
+for now, so i can use the machine too"). Nothing launches an app or takes a screenshot until the
+user says so. The queue is task 0056: the full post-tag `check.sh` run, W04.4b, then launching
+and screenshotting the English originals of the GUI examples. When the hold lifts, the screen
+must also be unlocked; the orchestrator tests for that first, never works around a lock, and
+does not run `caffeinate`. **No waypoint from W04 on can be tagged before its GUI check has
+run**, so tags will lag the work until then.
+
+**Interruptions so far**, none of which lost work:
+
+- 2026-11-28, about 06:14Z to 20:26Z: a reviewer went idle without a report and the orchestrator
+  did not notice. The handover's "Running unattended" section is the fix.
+- 2026-11-28, 21:37Z to 22:11Z: the Mac slept (lid closed, on battery). Everything froze and
+  resumed on wake. The run only moves while the Mac is awake.
+- 2026-11-28 22:34Z to 2026-11-29 01:04Z: a usage limit. Three agents were cut off mid-task and
+  were resumed from where they stopped.
+- One breach of the GUI hold: the W04 designer launched a SwiftUI app while verifying its
+  fixtures, having been briefed before the hold; the orchestrator had relayed the hold only to
+  the one agent it knew was running GUI checks. Every brief since carries the rule.
 
 ## Recent decisions
 
