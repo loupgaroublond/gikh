@@ -1234,3 +1234,73 @@ Newest entries are at the bottom. IDs are never reused.
   after its first real run (its expected listing had left out three files that its own library
   build writes); the two hash lists in `evidence/W04/` show the change.
 
+## D-0042 — Lock change: the six spike `.gikh` files are written by `gikh fmt`
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from the W05 design (D-0035 item 8) and
+  impl-w05's work (claude-opus)
+- **Tasks:** tasks/0071-w05-implementation.md
+- **Reviewed by:** reviewer-lockchg (claude-opus), independent; sign-off with no findings in
+  `evidence/W00/review-10-d0042.md`, for the seven files with the SHA-256 values listed there. The
+  reviewer ran `gikh fmt` on the originals itself and got the proposed files byte for byte
+- **Locked paths changed:** `Spikes/plugin-hello/Sources/hello/main.gikh`,
+  `Spikes/compile-hello/hello.gikh`, `Spikes/plugin-error/Sources/hello/main.gikh`,
+  `Spikes/xcode-hello/Sources/hello.gikh`, `Spikes/xcode-error/Sources/error.gikh`,
+  `Spikes/xcode-yiddish/Sources/אפליקאציע.gikh`, `Spikes/README.md`.
+- **Decision:** from W05 the build plugin and `gikh compile` refuse a `.gikh` file that is not
+  in build form (W05.6). The six spike files had no bidi markers, so every W01 check that
+  builds one would fail with "this file is not in gikh fmt form". Each file is replaced by the
+  output of `gikh fmt` on it, produced by the tool and not by hand. What changes in them:
+  1. every code line gets its markers (RLM, RLI…PDI, LRI…PDI around Latin words, FSI…PDI
+     around strings), as `docs/fmt-and-verify.md` specifies; line count and line order are
+     unchanged, so the deliberate-error lines of W01.7 are the same lines;
+  2. four identifiers that are spelling variants in today's lexicon are written in their
+     official spelling (`נאמען` → `נאָמען`, `צאל` → `צאָל`, `״העלא־אפ` → `״העלא־אַפּ`,
+     `״פעלער־אפ` → `״פעלער־אַפּ`), consistently within each file; string text and comments are
+     untouched. No expected output and no check names any of them; the Xcode product name
+     `״העלא־אפ` comes from `project.yml`, which does not change.
+  `Spikes/README.md` gains one sentence saying the files are in fmt form.
+- **Alternatives:** exempt `Spikes/` from the build-form check (two rules in one tool, and the
+  spikes would stop exercising the real build path); format them without the spelling step
+  (the files would then not be what `gikh fmt` writes).
+- **Why:** a locked file changes only to fix a genuine bug in it; here the files stopped being
+  valid input for the tool the checks run. The compiled programs differ only by the four
+  renamed local names.
+- **From the review (notes):** the three Xcode spikes print the "no rule to process file"
+  warning, as they did before this change; they do not carry D-0031's target setting, and the
+  W01 checks do not assert a warning-free build. `Spikes/README.md` still calls the words
+  "throwaway placeholders", which stays true.
+
+## D-0043 — Choices made while implementing W05
+
+- **Date:** 2026-11-29
+- **Decided by:** impl-w05 (claude-opus), accepted by orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0071-w05-implementation.md, tasks/0070-w05-checks.md,
+  tasks/0043-tolerant-lex-for-fmt.md
+- **Decision:** the ten readings in `evidence/W05/implementation-report.md` section 5;
+  `docs/fmt-and-verify.md` now states each. Three matter beyond W05:
+  1. **C→B restores `#` + word keywords** (`#selector`, `#keyPath`, `#colorLiteral`,
+     `#fileLiteral`, `#imageLiteral`). The parser reads each as a `#` token followed by a
+     name, not as one keyword token, so the design's list of keyword token kinds (D-0035
+     item 6) missed them: a correct Yiddish `#סעלעקטאָר(…)` failed its own round trip. The rule
+     added: a `#` directly followed by a name, where `#` plus that name is a keyword row's
+     English. Consequence: one of these keywords typed in Latin in Mode B is reported by
+     `verify`, like any keyword typed in English.
+  2. A lexing failure in C→B's final formatting step is reported through the existing
+     `CToBError.slashes` case (the error enum is fixed by the tests; the case cannot be reached
+     for Mode C that B→C wrote).
+  3. The build-form check runs inside the shared path of `transpile-for-build` and `compile`,
+     after the file is read and before the fallback tables are loaded.
+  The other seven concern message positions, the handling of missing paths and duplicate
+  arguments in `fmt` and `verify`, and an unloadable fallback file.
+- **The W05 check scripts:** written before the implementation and validated against a mock;
+  run for real against it; one (`W05.4`) corrected by its author, because a fixture that
+  writes `#selector` in Latin cannot pass `verify` under the real keyword table (item 1); the
+  corrected script asserts that `verify` rejects that file. The other six are byte-identical to
+  what the implementer was given (`evidence/W05/check-scripts-before-implementation.sha256`,
+  `check-scripts-after-real-run.sha256`). They were locked before the implementation was merged,
+  as D-0032 did for W04.
+- **Alternatives:** for 1, the design's literal list (breaks valid Yiddish code), or lexing Mode
+  C again with the Mode B lexer (a larger change).
+- **Why:** each is the smallest reading that passes the locked tests; item 1 was found by
+  running the real keyword table, which the design's reference implementation had not used.
