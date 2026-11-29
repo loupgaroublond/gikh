@@ -168,7 +168,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 |---|---|---|---|---|
 | tests-w06 (sonnet) | 0089 and 0090: tests before the fix for the W06 review's findings (A↔B and keywords; operators), then impl-w06 implements | `.worktrees/t0089` | `evidence/W06/0089-tests-report.md` (in the workspace) | 20:25Z |
 | impl-w07 (opus) | 0064 (with 0076): W07 implementation against the 67 held tests; real SDK generation; the five apps again with dictionaries 2 and 5 | `.worktrees/w07-impl` (on the held tests, change `rrvzmullxpky`) | `evidence/W07/implementation-report.md` (in the workspace) | 23:50Z |
-| orchestrator | every non-GUI check on the W06 merge | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w06-merged.log` | 18:30Z |
 
 **Task 0085 is closed.** `gikh fmt` leaves a variant of a keyword's word as written and warns;
 `verify` reports it (D-0045). 369 tests and all 58 non-GUI checks pass at `334e6ae`
@@ -186,7 +185,8 @@ Three check scripts expected unpointed words and were corrected by their author 
 apps (42 of 42, no parse error in the Mode C) and found nothing bent. Must-fix F1: A↔B does not
 know D-0045, so `to-english` and `to-yiddish` can turn a name into a keyword (task 0089,
 D-0051). Should-fix F2: an operator declaration makes `to-yiddish` exit 1 (task 0090). Smaller
-points: task 0091. W06 counts as done when 0089 has landed and the checks pass.
+points: task 0091. Every non-GUI check passes on the merged tree at `0a221f3`: 64 of 64 and the lock lines
+(`evidence/W06/check-non-gui-0a221f3.log`). W06 counts as done when 0089 has landed.
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
