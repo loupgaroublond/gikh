@@ -1412,8 +1412,11 @@ Newest entries are at the bottom. IDs are never reused.
 - **Decision:** `gikh to-yiddish` and `gikh to-english` always use the compiled spelling table,
   as `docs/a-to-b.md` §3.2 says. When a project lexicon given with `--lexicon` holds a word in
   a spelling the table lists as a variant (צאל for צאָל, פון for פֿון), the tool writes the
-  official spelling in the Yiddish file, in its warnings and in the dictionaries, and reads it
-  back the same way, so round trips stay byte-exact and `gikh verify` finds nothing.
+  official spelling in the Yiddish file and in its warnings, so `gikh verify` finds nothing.
+  The project dictionary keeps the words as the lexicon spells them; B→A puts both sides
+  through the same spelling before it compares, so round trips stay byte-exact. (Corrected
+  after the W06 review, F6: this entry first said the dictionaries too are written in
+  official spelling.)
   `--lexicon` does not bring its own spellings, and `verify` gets no `--lexicon` option.
   The W06 fixture lexicon is written without pointing; the two check scripts that expected the
   unpointed words in the output (W06.3's `prelude.swift`, W06.4's warning pattern) are
@@ -1497,3 +1500,58 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** a locked file changes only to fix a genuine defect in it: the row choice depended on
   an accident of the table's order, which a later decision turned into a failure. If task 0088
   widens the keyword rule, this filter widens with it; otherwise the step fails loudly.
+
+## D-0051 — A↔B never makes or reads a keyword through a spelling change; no dictionary entry for an operator
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w06's findings F1, F2 and F4
+  (`evidence/W06/review.md`); items 1–5 follow D-0045 and are tentative with it
+  (`QUESTIONS.md` E8)
+- **Tasks:** tasks/0089-a-b-must-not-create-keywords.md, tasks/0090-to-yiddish-fails-on-operators.md
+- **Decision:** W06 was written beside task 0085 and does not know D-0045: `gikh to-english`
+  writes `func init()` for a Mode B function named `שאפן`, `gikh to-yiddish` of a Mode B file
+  rewrites that name into the keyword, and with a project lexicon of unpointed words A→B
+  writes `init`, `false` and `nil` while `verify` passes. From now on:
+  1. A→B's keyword-collision test compares the Yiddish name as `fmt` will write it with the
+     keyword table; a name whose written form would be a keyword's word, or a variant of one,
+     stays English with the `keywordCollision` warning.
+  2. A→B's last step, and `to-yiddish` given a Mode B file, format with the keyword-aware
+     formatter and print its keyword-variant warnings as `gikh fmt` does.
+  3. B→A's first step uses the keyword-aware formatter: a keyword's variant stays as written,
+     is read as the name the build compiles, and is warned about as `verify` does.
+  4. A lexicon word or dictionary entry is never respelled onto a keyword's word when B→A
+     compares names.
+  5. Locked tests cover this with a spelling table that holds a keyword's variant; until now
+     no locked test ran the respelling path at all.
+  6. A→B asks for no project dictionary entry for an operator (`==`, `+`), nor for a name it
+     left exactly as written (a non-ASCII Mode A name): neither can be written as an entry, and
+     neither needs one. Today either makes `gikh to-yiddish` exit 1 on every run.
+- **Alternatives:** for 1–4, make B→C read every variant of a keyword's word as the keyword
+  (the alternative D-0045 already lists for the user, E8); for 6, extend the dictionary's
+  signature syntax to operators (nothing would use it).
+- **Why:** one rule for the whole tool: a spelling change never changes what a program means.
+  W06 counts as done only with items 1–5 (the reviewer's must-fix). Tests first, as for 0085.
+
+## D-0052 — W06 implementation choices accepted
+
+- **Date:** 2026-11-29
+- **Decided by:** impl-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2) after the
+  independent review (`evidence/W06/review.md`, F3)
+- **Tasks:** tasks/0087-w06-implementation.md
+- **Decision:** the thirteen choices of `evidence/W06/implementation-report.md` §5, also
+  `docs/a-to-b.md` §11, stand, with two changes from the review. In short: (1) the command
+  line always uses the compiled spelling table (D-0047; changed by D-0051 items 1–4);
+  (2) a keyword reading of a word is used only when the word has no other reading; (3)
+  dictionary-3 entries are made for functions, initializers, types, properties and enum
+  cases (changed by D-0051 item 6); (4) appending nothing to no file gives the header;
+  (5) a keyword token the table does not spell is copied, with a warning when the table has
+  the spelling but no row; (6) a non-ASCII Mode A name is kept and warned about; (7) how B→A
+  groups a use with its declaration, and how the index's answer is matched to a dictionary
+  namespace; (8) the `.gikh` path in a map matches exactly or after resolving symbolic links;
+  (9) the summary line and how additions are printed without `--project`; (10) `to-hybrid`
+  always needs `-o`; (11) `to-yiddish` of one Mode C file without options behaves as in W05;
+  (12) the index store library is loaded from C (`dlopen`), one loader for W06 and W08;
+  (13) the position of a slash error is in the rewritten text, a warning's in the input.
+- **Alternatives:** given per item in the report.
+- **Why:** none contradicts the design; the reviewer found nothing hard-coded for a fixture and
+  asked only that they be recorded. Items 1 and 6 are the ones for the user to look at.

@@ -1,0 +1,26 @@
++++
+id = "0091"
+title = "W06 review: small points (index store missing, empty project dictionary, platform names, hex literals)"
+status = "open"
+waypoint = "W09"
+kind = "bug"
+priority = 2
+owner = ""
+depends_on = []
+created = 2026-11-29T17:54:13Z
+updated = 2026-11-29T17:54:13Z
+evidence = ["evidence/W06/review.md"]
+closed_reason = ""
++++
+
+From the W06 review (F5, N1, N2, N4).
+
+## Acceptance criteria
+
+- F5: `to-english --index-store <path>` with no usable store or no `libIndexStore.dylib` warns once and goes
+  on without the index (docs/a-to-b.md §6.4), instead of exiting 1.
+- N4: a project dictionary that is only `format: 1` and an empty `names:` loads, or the writer never
+  produces one; one line in docs/a-to-b.md §5.3.
+- N2: platform names in `#available(…)` are not translated word by word (as for `@available`).
+- N1: decide whether hexadecimal literals count as English in the W09 scan of Mode B (`0x00A1` has Latin
+  letters); record it in DECISIONS.md.
