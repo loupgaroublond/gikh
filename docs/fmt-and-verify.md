@@ -298,8 +298,22 @@ program's behaviour changes. Names are different: the design requires the stored
 
 ### 3.2 Spelling variants
 
-Rewritten inside names word by word (`ווייט־װערט` → `ווייט־ווערט`), in keyword words (`װעקסל` →
-`וועקסל`, which then is the keyword) and inside backticks. Never inside string text or comments.
+Rewritten inside names word by word (`ווייט־װערט` → `ווייט־ווערט`) and inside backticks.
+
+**A keyword's word is never created (D-0045, task 0085).** `gikh fmt` runs
+`ModeBFormatter.format(text, spellings:, keywords:)` with the compiled keyword table: a Yiddish
+word whose official spelling equals (exact scalars) a keyword row's Yiddish word
+(`KeywordRow.yiddish`) is left as written, because rewriting it could turn a name into a keyword
+(`פֿונקציע שאפן()` would become `init`) or a reference into `false` or `nil`. Unless its token is
+backticked, each such word is listed in `FormattedModeB.keywordVariants` (position of its first
+scalar, the keyword's English word, the message of §6.2) and `verify` reports it; in backticks it
+is a name: neither rewritten nor reported. Every other variant is rewritten as above (inside
+backticks too). So a keyword typed without its points (`װעקסל` for `וועקסל`) is no longer fixed
+silently: the programmer is told and writes the exact spelling. The table-only overload
+`format(text, spellings:)` keeps rewriting every variant (the build-form check and C→B use it
+with the empty table `SpellingTable.none`, where the two overloads agree). Not covered by the
+rule: the word after `#` of a `#` keyword (`#פאראן` is rewritten to `#פֿאַראַן`, `#available`), since
+no row's Yiddish word equals the word alone (implementation report of task 0085). Never inside string text or comments.
 The table comes from the lexicon, compiled into the binary (§9), first spelling wins in
 `Lexicon.entries` order (the rule `VariantRewriter` already follows). Comparison is by exact
 scalars, after normalization (task 0052's concern does not arise: the new code never uses
@@ -538,7 +552,9 @@ file, in order of position and then of the kind order below:
 3. Each word token of the repaired text: each presentation form normalization changes
    (`presentationForm`, at that scalar), each letter whose marks are not in canonical order
    (`markOrder`, at the letter), then each recorded variant after normalization
-   (`spellingVariant`, at the variant's first scalar).
+   (`spellingVariant`, at the variant's first scalar). A variant of a keyword's word (§3.2,
+   D-0045) is a `spellingVariant` with `VerifyProblem.keyword` set to the keyword's English word
+   (its own message, §6.2), outside backticks only; a backticked one is not reported.
 4. Markers: let `f = ModeBFormatter.format(repaired text, spellings:)`. If the repaired text has
    no marker token and `f` has at least one: one problem `noMarkers` at 1:1. Otherwise compare
    the **marker gaps**: the bare tokens of the repaired text and of `f` correspond one to one
@@ -577,6 +593,7 @@ Printed as `<file>:<line>:<column>: <message>`, exactly:
 | `presentationForm(s, stored)` | `presentation-form letter U+FB2E in a name; the stored form is U+05D0 U+05B7` (uppercase hex, at least four digits, scalars separated by one space) |
 | `markOrder` | `marks on a letter not in canonical order` |
 | `spellingVariant(v, o)` | `non-official spelling "<v>"; the official spelling is "<o>"` |
+| `spellingVariant(v, o)` with `keyword` = `<k>` (D-0045: `o` is the Yiddish word of the keyword `<k>`, outside backticks) | `"<v>" is a spelling variant of the keyword "<o>" (<k>); write it as "<o>" if the keyword is meant, or in backticks if it is a name` |
 | `noMarkers` | `not formatted: the file has no bidi markers` |
 | `misplacedMarkers(found, expected)` | `bidi markers here are <found>; gikh fmt writes <expected>` — each list written as its markers' names in ⟨ ⟩ (U+27E8, U+27E9), `⟨RLM⟩⟨RLI⟩`, or the word `none` |
 | `roundTripChanges(from, to)` | `B→C→B changes "<from>" to "<to>"` |
@@ -779,11 +796,15 @@ gikh compile …                     unchanged arguments; build-form check first
 - **`gikh fmt <path>...`**: paths as for `verify`. A file is rewritten only if its bytes change
   (atomic write; others are not touched). A file that cannot be formatted is left alone and gets
   `<file>:<line>:<column>: error: <message>` on standard error (§6.3; `not valid UTF-8` at 1:1);
-  the others are still formatted. Nothing is printed on success. Exit 0, or 1 if any file
+  the others are still formatted. Each keyword variant left as written (§3.2, D-0045) gets
+  `<file>:<line>:<column>: warning: <message>` on standard error (the message of §6.2; position in
+  the input), in input order; the rest of the file is still formatted and warnings do not change
+  the exit status. Nothing else is printed on success. Exit 0, or 1 if any file
   failed, 64 for usage. No `--check`: `gikh verify` is the check. (Implementation: a path that
   does not exist gets `<path>:1:1: error: no such file or directory` on standard error and makes
   the exit status 1; the other files are still formatted.)
-- **`gikh fmt -`**: reads standard input, writes the result to standard output; on an error
+- **`gikh fmt -`**: reads standard input, writes the result to standard output (keyword-variant
+  warnings as above on standard error, with `<stdin>` as the file); on an error
   writes nothing to standard output, the error line (with `<stdin>` as the file) to standard
   error, exit 1. For editors' format-on-save.
 - **`gikh to-yiddish <file.swift>`**: the design doc's "any mode → Mode B". W05 implements the

@@ -91,7 +91,10 @@ func fmtCommand(_ arguments: [String]) -> Int32 {
         }
         let formatted: String
         do {
-            formatted = try ModeBFormatter.format(text, spellings: SpellingTable.compiled).text
+            let result = try ModeBFormatter.format(
+                text, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled)
+            printKeywordVariants(result, path: file.display)
+            formatted = result.text
         } catch {
             printError("\(file.display):\(error.position.line):\(error.position.column): error: \(error.message)")
             failed = true
@@ -117,12 +120,22 @@ private func fmtStandardInput() -> Int32 {
         return 1
     }
     do {
-        let formatted = try ModeBFormatter.format(text, spellings: SpellingTable.compiled).text
-        FileHandle.standardOutput.write(Data(formatted.utf8))
+        let result = try ModeBFormatter.format(
+            text, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled)
+        printKeywordVariants(result, path: "<stdin>")
+        FileHandle.standardOutput.write(Data(result.text.utf8))
         return 0
     } catch {
         printError("<stdin>:\(error.position.line):\(error.position.column): error: \(error.message)")
         return 1
+    }
+}
+
+/// One warning line on standard error per keyword variant fmt left as written (D-0045,
+/// docs/fmt-and-verify.md §10). They do not change the exit status.
+private func printKeywordVariants(_ result: FormattedModeB, path: String) {
+    for found in result.keywordVariants {
+        printError("\(path):\(found.position.line):\(found.position.column): warning: \(found.message)")
     }
 }
 

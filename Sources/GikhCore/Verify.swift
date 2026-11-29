@@ -67,6 +67,9 @@ public struct VerifyProblem: Hashable, Sendable {
         case .markOrder:
             return "marks on a letter not in canonical order"
         case .spellingVariant(let variant, let official):
+            if let keyword {
+                return KeywordVariant.message(variant: variant, official: official, keyword: keyword)
+            }
             return "non-official spelling \"\(variant)\"; the official spelling is \"\(official)\""
         case .noMarkers:
             return "not formatted: the file has no bidi markers"
@@ -128,7 +131,7 @@ public struct Verifier: Sendable {
         }
 
         // 3. Code words.
-        let spelled = ModeBFormatter.spell(repaired.lexed.tokens, spellings: spellings)
+        let spelled = ModeBFormatter.spell(repaired.lexed.tokens, spellings: spellings, keywords: keywords)
         for change in spelled.changes {
             let kind: VerifyProblem.Kind
             switch change.kind {
@@ -137,6 +140,13 @@ public struct Verifier: Sendable {
             case .spellingVariant(let variant, let official): kind = .spellingVariant(variant: variant, official: official)
             }
             problems.append(VerifyProblem(kind: kind, position: repaired.inputPosition(of: change.position)))
+        }
+        // A keyword's variant, left as written by fmt (D-0045).
+        for found in spelled.keywordVariants {
+            problems.append(
+                VerifyProblem(
+                    kind: .spellingVariant(variant: found.variant, official: found.official),
+                    position: repaired.inputPosition(of: found.position), keyword: found.keyword))
         }
 
         // 4. Markers between code tokens.

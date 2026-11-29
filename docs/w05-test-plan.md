@@ -957,7 +957,7 @@ at least one `fallback` line (so the map really carried them).
    | `misplaced.gikh` | 5 | 17 | `bidi markers here are ⟨LRI⟩; gikh fmt writes none` |
    | `inside-token.gikh` | 3 | 16 | `bidi marker LRI inside a token` |
    | `variant.gikh` | 1 | 15 | `non-official spelling "װערט"; the official spelling is "ווערט"` |
-   | `variant.gikh` | 2 | 3 | `non-official spelling "װעקסל"; the official spelling is "וועקסל"` |
+   | `variant.gikh` | 2 | 3 | `"װעקסל" is a spelling variant of the keyword "וועקסל" (switch); write it as "וועקסל" if the keyword is meant, or in backticks if it is a name` (D-0045, D-0048) |
    | `presentation-form.gikh` | 1 | 7 | `presentation-form letter U+FB2E in a name; the stored form is U+05D0 U+05B7` |
    | `presentation-form.gikh` | 2 | 7 | `marks on a letter not in canonical order` |
    | `latin-keyword.gikh` | 1 | 4 | `B→C→B changes "func" to "פונקציע"` |
