@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:32Z.
+Last updated: 2026-11-29T02:35Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -169,6 +169,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | reviewer-w05 (opus) | 0081: independent review of W05 at `a753727`, with tampering experiments and its own probes; no GUI | `.worktrees/w05-review` | `evidence/W05/review.md` | 04:15Z |
 | tests-0075 (sonnet) | 0075: tests for `private(set)` and the other modifier details, before the fix | `.worktrees/t0075` | job tmp `t0075-tests-report.md` | 03:30Z |
 | checks-w06 (sonnet) | 0083: W06 check scripts, validated against the prototype | `.worktrees/w06-checks` | job tmp `w06-checks-report.md` | 03:50Z |
+| checks-w08 (sonnet) | 0084: W08 check scripts, validated against the reference implementation | `.worktrees/w08-checks` | job tmp `w08-checks-report.md` | 03:55Z |
 | design-w07 (opus) | 0076: amendment to the W07 design (a sense per selected symbol; two missing module groups; recording W07's rewrites in the source map) | `.worktrees/w07-amend` | `evidence/W07/design-amendment-1.md` (in the workspace) | 04:00Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
