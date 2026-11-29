@@ -1,0 +1,6 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: מאַכן, english: make, variants: [מאכן], note: placeholder}
+  - {yiddish: צאָל, english: count, variants: [צאל], note: placeholder}
+# Placeholder words for the W06_9/W06_10 tests (tasks 0101, 0102) only. None of them is a translation.

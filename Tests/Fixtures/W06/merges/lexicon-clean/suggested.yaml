@@ -1,0 +1,10 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: שטעל, english: set, sense: assign, note: placeholder}
+  - {yiddish: שטעל, english: set, sense: collection, note: placeholder}
+  - {yiddish: פון, english: from, note: placeholder (shares its word with of)}
+  - {yiddish: פון, english: of, note: placeholder (shares its word with from)}
+  - {yiddish: מאכן, english: make, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}
+# Placeholder words for the W06_9/W06_10 tests (tasks 0101, 0102) only. None of them is a translation.

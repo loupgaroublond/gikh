@@ -1,0 +1,9 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: טיר, english: door, note: placeholder}
+  - {yiddish: איז, english: is, note: placeholder}
+  - {yiddish: אפן, english: open, note: placeholder (a variant of the word of the keyword open)}
+  - {yiddish: צאל, english: count, note: placeholder}
+  - {yiddish: האלב, english: half, note: placeholder}
+# Placeholder words for the W06_9/W06_10 tests (tasks 0101, 0102) only. None of them is a translation.

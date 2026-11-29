@@ -1,0 +1,9 @@
+format: 1
+tier: canonical
+entries:
+  - {yiddish: סטרוקטור, english: struct, keyword: true, note: placeholder}
+  - {yiddish: בייטל, english: var, keyword: true, note: placeholder}
+  - {yiddish: לאז, english: let, keyword: true, note: placeholder}
+  - {yiddish: אמת, english: "true", keyword: true, note: placeholder}
+  - {yiddish: פאלש, english: "false", keyword: true, note: placeholder}
+# Placeholder words for the W06_9/W06_10 tests (tasks 0101, 0102) only. None of them is a translation.
