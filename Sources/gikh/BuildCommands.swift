@@ -1,0 +1,324 @@
+import Foundation
+import GikhCore
+
+// The build commands (docs/b-to-c.md §8): `transpile-for-build` (what GikhPlugin runs),
+// `compile` (standalone, one file) and `fallbacks --check`.
+
+/// A failure already written as the one line to print (docs/b-to-c.md §8.1).
+struct CommandFailure: Error {
+    var line: String
+}
+
+func printError(_ line: String) {
+    FileHandle.standardError.write(Data((line + "\n").utf8))
+}
+
+// MARK: Shared: B→C of one file
+
+/// The options common to `transpile-for-build` and `compile`.
+struct BToCOptions {
+    var input: URL
+    var fallbackFiles: [URL] = []
+}
+
+/// Built-in table merged with each fallback file in order (docs/b-to-c.md §4.4).
+func loadFallbacks(_ files: [URL]) -> Result<FallbackTable, CommandFailure> {
+    var table = FallbackTable.builtIn
+    for file in files {
+        do {
+            table = try table.merged(with: try loadFallbackFile(file).get())
+        } catch let failure as CommandFailure {
+            return .failure(failure)
+        } catch let error as FallbackTableError {
+            return .failure(CommandFailure(line: describe(error, file: file.path)))
+        } catch {
+            return .failure(CommandFailure(line: "\(file.path):1: error: \(error)"))
+        }
+    }
+    return .success(table)
+}
+
+func loadFallbackFile(_ file: URL) -> Result<FallbackTable, CommandFailure> {
+    guard let data = FileManager.default.contents(atPath: file.path),
+        let text = String(data: data, encoding: .utf8)
+    else {
+        return .failure(CommandFailure(line: "\(file.path):1: error: cannot read the file as UTF-8"))
+    }
+    do {
+        return .success(try FallbackTable.load(SourceText(text: text, file: file.path)))
+    } catch {
+        return .failure(CommandFailure(line: describe(error, file: file.path)))
+    }
+}
+
+/// Reads `input` and runs B→C with its absolute standardized path as `gikhPath`.
+func modeC(_ options: BToCOptions) -> Result<ModeCFile, CommandFailure> {
+    let input = options.input
+    guard input.pathExtension == "gikh" else {
+        return .failure(CommandFailure(line: "gikh: not a .gikh file: \(input.path)"))
+    }
+    guard let data = FileManager.default.contents(atPath: input.path) else {
+        return .failure(CommandFailure(line: "gikh: cannot read \(input.path)"))
+    }
+    guard let source = String(validating: data, as: UTF8.self) else {
+        return .failure(CommandFailure(line: "gikh: \(input.path) is not valid UTF-8"))
+    }
+    let fallbacks: FallbackTable
+    switch loadFallbacks(options.fallbackFiles) {
+    case .success(let table): fallbacks = table
+    case .failure(let failure): return .failure(failure)
+    }
+    do {
+        return .success(
+            try BToC.transpile(
+                source, gikhPath: input.path,
+                dictionaries: ModeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)))
+    } catch {
+        let position = error.position
+        return .failure(
+            CommandFailure(line: "\(input.path):\(position.line):\(position.column): error: \(error.message)"))
+    }
+}
+
+/// Writes `text` to `url`, creating the directory.
+func writeFile(_ text: String, to url: URL) throws {
+    try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+    try Data(text.utf8).write(to: url, options: .atomic)
+}
+
+// MARK: transpile-for-build
+
+/// `gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]...`
+func transpileForBuild(_ arguments: [String]) -> Int32 {
+    var positional: [String] = []
+    var fallbackFiles: [URL] = []
+    var i = 0
+    while i < arguments.count {
+        if arguments[i] == "--fallbacks" {
+            guard i + 1 < arguments.count else { fail("--fallbacks needs a file\n\(usage)", status: 64) }
+            fallbackFiles.append(absoluteURL(arguments[i + 1]))
+            i += 2
+        } else {
+            positional.append(arguments[i])
+            i += 1
+        }
+    }
+    guard positional.count == 2 else {
+        fail("transpile-for-build takes <input.gikh> <output.swift> [--fallbacks <file.yaml>]...\n\(usage)", status: 64)
+    }
+    let output = absoluteURL(positional[1])
+    switch modeC(BToCOptions(input: absoluteURL(positional[0]), fallbackFiles: fallbackFiles)) {
+    case .failure(let failure):
+        printError(failure.line)
+        return 1
+    case .success(let file):
+        let map = output.deletingLastPathComponent()
+            .appendingPathComponent(SourceMap.fileName(forSwiftFile: output.lastPathComponent))
+        do {
+            try writeFile(file.sourceMap.serialized(), to: map)
+            try writeFile(file.text, to: output)
+        } catch {
+            printError("gikh: cannot write \(output.path): \(error.localizedDescription)")
+            return 1
+        }
+        return 0
+    }
+}
+
+// MARK: compile
+
+/// `gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [-- <swiftc argument>...]`
+func compile(_ arguments: [String]) -> Int32 {
+    var input: String?
+    var executable: String?
+    var fallbackFiles: [URL] = []
+    var swiftcArguments: [String] = []
+    var i = 0
+    while i < arguments.count {
+        let argument = arguments[i]
+        switch argument {
+        case "--":
+            swiftcArguments = Array(arguments[(i + 1)...])
+            i = arguments.count
+        case "-o", "--fallbacks":
+            guard i + 1 < arguments.count else { fail("\(argument) needs a value\n\(usage)", status: 64) }
+            if argument == "-o" {
+                guard executable == nil else { fail("compile takes one -o\n\(usage)", status: 64) }
+                executable = arguments[i + 1]
+            } else {
+                fallbackFiles.append(absoluteURL(arguments[i + 1]))
+            }
+            i += 2
+        default:
+            guard input == nil else { fail("compile takes one .gikh file\n\(usage)", status: 64) }
+            input = argument
+            i += 1
+        }
+    }
+    guard let input, let executable else {
+        fail("compile takes <file.gikh> -o <executable>\n\(usage)", status: 64)
+    }
+
+    let file: ModeCFile
+    switch modeC(BToCOptions(input: absoluteURL(input), fallbackFiles: fallbackFiles)) {
+    case .failure(let failure):
+        printError(failure.line)
+        return 1
+    case .success(let result): file = result
+    }
+
+    // Intermediate files go to a private temporary directory, removed on every exit path.
+    let temporary = FileManager.default.temporaryDirectory
+        .appendingPathComponent("gikh-compile-\(UUID().uuidString)", isDirectory: true)
+    defer { try? FileManager.default.removeItem(at: temporary) }
+    let swiftFile = temporary.appendingPathComponent("main.swift")
+    do {
+        try writeFile(file.text, to: swiftFile)
+    } catch {
+        printError("gikh: cannot write \(swiftFile.path): \(error.localizedDescription)")
+        return 1
+    }
+
+    let swiftc = Process()
+    swiftc.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+    swiftc.arguments =
+        ["swiftc", "-swift-version", "6", "-diagnostic-style=llvm", swiftFile.path, "-o", absoluteURL(executable).path]
+        + swiftcArguments
+    swiftc.currentDirectoryURL = temporary
+    let pipe = Pipe()
+    swiftc.standardOutput = pipe
+    swiftc.standardError = pipe
+    do {
+        try swiftc.run()
+    } catch {
+        printError("gikh: cannot run swiftc: \(error.localizedDescription)")
+        return 1
+    }
+    let output = pipe.fileHandleForReading.readDataToEndOfFile()
+    swiftc.waitUntilExit()
+
+    let rewriter = DiagnosticRewriter(sourceMaps: [file.sourceMap], keywords: KeywordTable.compiled)
+    let text = String(decoding: output, as: UTF8.self)
+    FileHandle.standardError.write(Data(rewriter.rewrite(output: text).utf8))
+    return swiftc.terminationStatus
+}
+
+// MARK: fallbacks --check
+
+/// `gikh fallbacks --check <tasks-directory> [<file.yaml>...]` (docs/b-to-c.md §8.3).
+func fallbacksCommand(_ arguments: [String]) -> Int32 {
+    guard arguments.count >= 2, arguments[0] == "--check" else {
+        fail("fallbacks takes --check <tasks-directory> [<file.yaml>...]\n\(usage)", status: 64)
+    }
+    let tasks = absoluteURL(arguments[1])
+    var isDirectory: ObjCBool = false
+    guard FileManager.default.fileExists(atPath: tasks.path, isDirectory: &isDirectory), isDirectory.boolValue else {
+        print("gikh: \(tasks.path) is not a directory")
+        return 1
+    }
+    var problems = 0
+    var checked = 0
+    func check(_ table: FallbackTable, label: String) {
+        checked += table.entries.count
+        for problem in table.taskProblems(tasksDirectory: tasks) {
+            problems += 1
+            print(describe(problem, label: label))
+        }
+    }
+    check(FallbackTable.builtIn, label: "built-in")
+    for path in arguments.dropFirst(2) {
+        let file = absoluteURL(path)
+        switch loadFallbackFile(file) {
+        case .success(let table): check(table, label: file.path)
+        case .failure(let failure):
+            problems += 1
+            print(failure.line)
+        }
+    }
+    if problems > 0 { return 1 }
+    print("\(checked) fallback entries checked, no problems")
+    return 0
+}
+
+// MARK: Descriptions
+
+private func describe(_ problem: FallbackTaskProblem, label: String) -> String {
+    let entry: FallbackEntry
+    let what: String
+    switch problem {
+    case .noTaskFile(let e):
+        entry = e
+        what = "no task file \(e.task)-*.md"
+    case .severalTaskFiles(let e, let fileNames):
+        entry = e
+        what = "several task files: " + fileNames.joined(separator: ", ")
+    case .notAFallbackTask(let e, let fileName, let kind):
+        entry = e
+        what = "\(fileName) is not a task of kind fallback (kind: \(kind.map { "\"\($0)\"" } ?? "none"))"
+    }
+    let place = entry.location.map { "\($0.file):\($0.line)" } ?? label
+    return "\(place): error: fallback \(entry.protocolName).\(entry.member) → "
+        + "\(entry.englishProtocol).\(entry.englishMember): \(what)"
+}
+
+func describe(_ error: FallbackTableError, file: String) -> String {
+    switch error {
+    case .file(.yamlSyntax(let label, let line, let message)):
+        return "\(label):\(line ?? 1): error: YAML syntax: \(message.replacingOccurrences(of: "\n", with: " "))"
+    case .file(let error):
+        // Every other W02 case this loader throws names a location (unsupportedFormat names line 1).
+        return describe(error)
+    case .invalidValue(let location, let key):
+        return "\(location): error: '\(key)' has an invalid value (docs/b-to-c.md §4.5)"
+    case .duplicate(let first, let second):
+        let place = second.location.map { "\($0)" } ?? "\(file):1"
+        return "\(place): error: a second \(second.kind.rawValue) fallback for \(second.protocolName).\(second.member)"
+            + (first.location.map { "; the first is at \($0)" } ?? "; the first is built in")
+    }
+}
+
+extension BToCError {
+    /// Where the error is in the `.gikh` file.
+    var position: TextPosition {
+        switch self {
+        case .sourceLocationDirective(let position): return position
+        case .modeB(let error):
+            switch error {
+            case .markerInsideToken(_, let position), .forbiddenCharacter(_, let position),
+                .unexpectedCharacter(_, let position), .backslashInterpolation(let position),
+                .unrepresentableSlashParen(let position), .slashFormsComment(let position):
+                return position
+            case .unterminatedString(let start), .unterminatedBlockComment(let start), .unterminatedRegex(let start),
+                .unterminatedBacktick(let start):
+                return start
+            }
+        }
+    }
+
+    var message: String {
+        func name(_ scalar: Unicode.Scalar) -> String { "U+" + String(format: "%04X", scalar.value) }
+        switch self {
+        case .sourceLocationDirective:
+            return "#sourceLocation cannot be used in a .gikh file (B→C writes its own; docs/b-to-c.md §1.1)"
+        case .modeB(let error):
+            switch error {
+            case .markerInsideToken(let marker, _):
+                return "bidi marker \(name(marker)) inside a token"
+            case .forbiddenCharacter(let scalar, _):
+                return "invisible character \(name(scalar)) is not allowed in code"
+            case .unexpectedCharacter(let scalar, _):
+                return "unexpected character \(name(scalar))"
+            case .unterminatedString: return "unterminated string literal"
+            case .unterminatedBlockComment: return "unterminated block comment"
+            case .unterminatedRegex: return "unterminated regex literal"
+            case .unterminatedBacktick: return "unterminated backtick"
+            case .backslashInterpolation:
+                return "Mode B writes an interpolation as /( , not \\("
+            case .unrepresentableSlashParen:
+                return "/( in string text cannot be written in Mode B"
+            case .slashFormsComment:
+                return "flipping the slashes of this operator would form a comment delimiter"
+            }
+        }
+    }
+}

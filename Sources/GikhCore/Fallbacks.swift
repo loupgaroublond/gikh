@@ -79,13 +79,22 @@ public struct FallbackTable: Sendable {
     /// Throws ``FallbackTableError/duplicate(first:second:)`` for the first entry that repeats an
     /// earlier one's kind, protocol and member.
     public init(entries: [FallbackEntry]) throws(FallbackTableError) {
-        fatalError("unimplemented: W04")
+        for (index, second) in entries.enumerated() {
+            if let first = entries[..<index].first(where: { FallbackRules.sameKey($0, second) }) {
+                throw .duplicate(first: first, second: second)
+            }
+        }
+        self.entries = entries
+    }
+
+    private init(validated entries: [FallbackEntry]) {
+        self.entries = entries
     }
 
     /// The table compiled into Gikh. Empty in W04, because ביבליאטעק does not exist yet; W07 fills
     /// it from the generator.
     public static var builtIn: FallbackTable {
-        fatalError("unimplemented: W04")
+        FallbackTable(validated: [])
     }
 
     /// The conventional name of a project's fallback file, at the project root.
@@ -94,19 +103,146 @@ public struct FallbackTable: Sendable {
     /// Loads a fallback file (docs/b-to-c.md, "The fallback file"). Every entry gets the location
     /// of its `-` line in `source.file`.
     public static func load(_ source: SourceText) throws(FallbackTableError) -> FallbackTable {
-        fatalError("unimplemented: W04")
+        try FallbackTable(entries: FallbackRules.load(source))
     }
 
     /// This table's entries followed by `other`'s. Throws
     /// ``FallbackTableError/duplicate(first:second:)`` as ``init(entries:)`` does.
     public func merged(with other: FallbackTable) throws(FallbackTableError) -> FallbackTable {
-        fatalError("unimplemented: W04")
+        try FallbackTable(entries: entries + other.entries)
     }
 
     /// For each entry, in order, at most one problem with the task file it names in
     /// `tasksDirectory`. Empty when every entry names exactly one task file whose frontmatter says
     /// `kind = "fallback"`.
     public func taskProblems(tasksDirectory: URL) -> [FallbackTaskProblem] {
-        fatalError("unimplemented: W04")
+        let fileNames = (try? FileManager.default.contentsOfDirectory(atPath: tasksDirectory.path)) ?? []
+        var problems: [FallbackTaskProblem] = []
+        for entry in entries {
+            let prefix = entry.task + "-"
+            let matching = fileNames.filter { $0.hasPrefix(prefix) && $0.hasSuffix(".md") }.sorted()
+            guard let fileName = matching.first else {
+                problems.append(.noTaskFile(entry))
+                continue
+            }
+            guard matching.count == 1 else {
+                problems.append(.severalTaskFiles(entry, fileNames: matching))
+                continue
+            }
+            let text = (try? String(contentsOf: tasksDirectory.appending(path: fileName), encoding: .utf8)) ?? ""
+            let kind = FallbackRules.frontmatterKind(text)
+            if kind != "fallback" {
+                problems.append(.notAFallbackTask(entry, fileName: fileName, kind: kind))
+            }
+        }
+        return problems
+    }
+}
+
+/// Internal: the fallback file's rules (docs/b-to-c.md §4.5) and the task-file reading (§4.6).
+enum FallbackRules {
+
+    /// Same kind, protocol and member, by exact scalars.
+    static func sameKey(_ a: FallbackEntry, _ b: FallbackEntry) -> Bool {
+        a.kind == b.kind && HebrewText.sameScalars(a.protocolName, b.protocolName)
+            && HebrewText.sameScalars(a.member, b.member)
+    }
+
+    /// The entry keys in the order of the rules table.
+    static let keys = ["kind", "protocol", "english-protocol", "member", "english-member", "task"]
+
+    static func load(_ source: SourceText) throws(FallbackTableError) -> [FallbackEntry] {
+        let items: [YAMLEntry]
+        do {
+            let yaml = try YAMLFile(source)
+            items = try YAMLTopLevel.read(yaml, knownKeys: ["format", "fallbacks"], tier: nil, listKey: "fallbacks")
+        } catch {
+            throw .file(error)
+        }
+        var entries: [FallbackEntry] = []
+        for item in items {
+            entries.append(try entry(item).get())
+        }
+        return entries
+    }
+
+    private static func entry(_ item: YAMLEntry) -> Result<FallbackEntry, FallbackTableError> {
+        var values: [String: String] = [:]
+        do throws(GikhError) {
+            try item.checkKeys(Set(keys))
+            for key in keys where !item.has(key) { throw GikhError.missingKey(item.location, key: key) }
+            for key in keys {
+                let value = try item.string(key) ?? ""
+                // A value of the right kind that breaks its rule ends the entry here.
+                guard isValid(value, key: key) else { return .failure(.invalidValue(item.location, key: key)) }
+                values[key] = value
+            }
+        } catch {
+            return .failure(.file(error))
+        }
+        return .success(FallbackEntry(
+            kind: FallbackKind(rawValue: values["kind"]!)!, protocolName: values["protocol"]!,
+            englishProtocol: values["english-protocol"]!, member: values["member"]!,
+            englishMember: values["english-member"]!, task: values["task"]!, location: item.location))
+    }
+
+    private static func isValid(_ value: String, key: String) -> Bool {
+        switch key {
+        case "kind":
+            return FallbackKind.allCases.contains { HebrewText.sameScalars($0.rawValue, value) }
+        case "protocol", "member":
+            return !value.isEmpty
+                && value.unicodeScalars.allSatisfy { scalar in
+                    !scalar.properties.isWhitespace && !".():,".unicodeScalars.contains(scalar)
+                        && !Orthography.isForbiddenFormatCharacter(scalar)
+                }
+        case "english-protocol":
+            return SignatureGrammar.isValidNamespace(value)
+        case "english-member":
+            return SignatureGrammar.isASCIIIdentifier(value)
+        case "task":
+            return value.unicodeScalars.count == 4 && value.unicodeScalars.allSatisfy(HebrewText.isASCIIDigit)
+        default:
+            return false
+        }
+    }
+
+    /// The `kind` value in a task file's TOML frontmatter (between the first two lines that are
+    /// exactly `+++`): the first line `kind = "<value>"`, spaces around `=` allowed, optionally
+    /// followed by a `#` comment. Nil when there is none.
+    static func frontmatterKind(_ text: String) -> String? {
+        var inside = false
+        for line in text.unicodeScalars.split(separator: "\n", omittingEmptySubsequences: false) {
+            var scalars = Array(line)
+            if scalars.last == "\r" { scalars.removeLast() }
+            if scalars == Array("+++".unicodeScalars) {
+                if inside { return nil }
+                inside = true
+                continue
+            }
+            if inside, let kind = kindValue(scalars) { return kind }
+        }
+        return nil
+    }
+
+    private static func kindValue(_ line: [Unicode.Scalar]) -> String? {
+        let key = Array("kind".unicodeScalars)
+        guard line.starts(with: key) else { return nil }
+        var i = key.count
+        func skipSpaces() { while i < line.count, line[i] == " " || line[i] == "\t" { i += 1 } }
+        skipSpaces()
+        guard i < line.count, line[i] == "=" else { return nil }
+        i += 1
+        skipSpaces()
+        guard i < line.count, line[i] == "\"" else { return nil }
+        i += 1
+        let start = i
+        while i < line.count, line[i] != "\"" { i += 1 }
+        guard i < line.count else { return nil }
+        let value = HebrewText.string(line[start..<i])
+        i += 1
+        skipSpaces()
+        guard i == line.count || line[i] == "#" else { return nil }
+        return value
     }
 }

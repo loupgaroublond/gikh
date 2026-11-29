@@ -143,7 +143,7 @@ private func describe(_ problem: ValueProblem) -> String {
     }
 }
 
-private func describe(_ error: GikhError) -> String {
+func describe(_ error: GikhError) -> String {
     switch error {
     case .formatCharacterInName(let name, let offset, let scalar):
         return "error: name '\(name)' contains format character \(scalarName(scalar)) at scalar offset \(offset)"

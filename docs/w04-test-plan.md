@@ -713,9 +713,9 @@ options:
     macOS: "27.0"
 packages:
   gikh:
-    path: ../../../../..
+    path: ../../../../../../..
   wrapper:
-    path: ../wrapper
+    path: ../../../wrapper
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -731,8 +731,11 @@ targets:
     type: application
     platform: macOS
     sources:
-      - path: Sources
+      - path: ../../Sources
         buildPhase: sources
+    settings:
+      base:
+        EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
     dependencies:
       - package: wrapper
         product: ״פרוב־בליקן
@@ -740,6 +743,13 @@ targets:
       - plugin: GikhPlugin
         package: gikh
 ```
+
+Paths in this file are relative to `.build/xcode`, the directory the project is generated into
+(`build.sh` passes it as `--project-root`): xcodegen 2.49.0 rebases file references to the project
+location but writes a local package's `relativePath` as written, so paths relative to the spec's own
+directory break package resolution. `EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"` keeps the `.gikh` file
+in the Sources phase (so GikhPlugin receives it) while swift-build no longer warns that it has no
+rule for it (D-0031, task 0018).
 
 `error-app/project.yml` is the same with `HelloW04` replaced by `ErrorW04` (both places) and the
 first comment line saying `W04.5, W04.6: … with one deliberate error`.
@@ -761,7 +771,7 @@ FIXTURE="$(pwd -P)"
 PROJECT="HelloW04"
 
 mkdir -p "$FIXTURE/.build/xcode" || exit 1
-xcodegen generate --spec "$FIXTURE/project.yml" --project "$FIXTURE/.build/xcode" || exit $?
+xcodegen generate --spec "$FIXTURE/project.yml" --project "$FIXTURE/.build/xcode" --project-root "$FIXTURE/.build/xcode" || exit $?
 
 # -skipPackagePluginValidation: a command-line build cannot answer Xcode's plugin trust prompt.
 xcodebuild build \

@@ -220,7 +220,8 @@ For every struct, class, enum, actor or extension declaration with an inheritanc
 inherited type that is an identifier type, or a member type (its last component, so
 `״פרוב.״סצענע` counts as `״סצענע`), whose Mode B text equals an entry's `protocolName`: every
 member **declared directly in that declaration's member block** whose name equals the entry's
-`member` is written as `englishMember`, kind `fallback`. "Declared directly" means a `var`/`let`
+`member` is written as `englishMember`, kind `fallback`. When several listed protocols have an entry
+for the same member, the first protocol in the inheritance clause wins (then table order). "Declared directly" means a `var`/`let`
 binding whose pattern is a plain identifier, or a `func` name, that is an item of the member block
 itself or of an `#if`/`#else` clause in it (at any depth of `#if` nesting). Comparison is by exact
 scalars.
@@ -430,7 +431,9 @@ the string) and `#sourceLocation` lines exactly.
    immediately before such a sequence belongs to it. Keys and values:
    1. the `swiftText` → `gikhText` of that map's `fallback` and `module` entries, leaving out any
       `swiftText` that has two different `gikhText`s in the map;
-   2. then every keyword table row's `english` → `yiddish`, for keys not already taken by (1).
+   2. then every keyword table row's `english` → `yiddish`, for keys that are not a `swiftText` of
+      a `fallback` or `module` entry of the map (so an ambiguous name left out by (1) is not
+      replaced by a keyword's Yiddish either: it is left as it is).
 4. Output: `<gikhPath>:<line>:<column>: <S>: <message>`.
 
 `rewrite(output:)` applies this to every line and keeps line ends exactly.
@@ -482,11 +485,12 @@ KeywordTable.compiled, fallbacks: builtIn merged with each --fallbacks file in o
 `<output.swift>` and, in the same directory, `SourceMap.fileName(forSwiftFile:)` of its name
 (`main.gikhmap`). Exit 0.
 
-On failure it writes neither file and exits 1, printing one line to standard error so that SwiftPM
+The map is written first, then the `.swift` file. On failure it writes neither file and exits 1, printing one line to standard error so that SwiftPM
 and Xcode show it against the `.gikh` file:
 
 - a B→C error: `<input>:<line>:<column>: error: <description>` (the `TextPosition` of the error);
-- a fallback file error: `<file>:<line>: error: <description>` (line 1 when there is none);
+- a fallback file error: `<file>:<line>: error: <description>` (line 1 when there is none; a
+  duplicate between two files is reported at the second entry's line);
 - an unreadable or non-UTF-8 input, or an input not ending in `.gikh`: `gikh: <description>`.
 
 Usage errors exit 64 as now. Descriptions are not asserted by tests; positions are.
@@ -499,7 +503,7 @@ Standalone, for single files (design doc). In W04 it takes one `.gikh` file.
 2. Runs `xcrun swiftc -swift-version 6 -diagnostic-style=llvm <tmp>/main.swift -o <executable>`
    followed by every argument after `--`, verbatim. `-swift-version 6` is the language mode the
    other two paths use (SwiftPM tools 6.4, the examples' `SWIFT_VERSION`).
-3. Reads the compiler's standard output and standard error, rewrites them with
+3. Reads the compiler's standard output and standard error (one stream, in the order written), rewrites them with
    `DiagnosticRewriter([that map], keywords: KeywordTable.compiled)`, writes the result to standard
    error.
 4. Removes the temporary directory on every exit path, and exits with swiftc's status (1 for a B→C
@@ -518,9 +522,10 @@ Nothing is written next to the source or in the working directory; the executabl
 ### 8.3 `gikh fallbacks --check`
 
 Loads `FallbackTable.builtIn` and each file (each on its own, so an error names its file), and
-prints one line per problem: load errors as `<file>:<line>: error: …`, task problems as
-`<file>:<line>: error: fallback <protocol>.<member> → <english>: <problem>` (the built-in table's
-entries as `built-in`). With no problem its last line is exactly
+prints one line per problem, to standard output: load errors as `<file>:<line>: error: …`, task
+problems as `<file>:<line>: error: fallback <protocol>.<member> → <english-protocol>.<english-member>:
+<problem>` (the built-in table's entries, which have no location, as `built-in`). A tasks directory
+that does not exist is an error (exit 1). With no problem its last line is exactly
 `<n> fallback entries checked, no problems` (n summed over the built-in table and the files) and it
 exits 0; otherwise it exits 1. Usage errors exit 64. W04.2's script runs it on every tracked
 `gikh-fallbacks.yaml`.
@@ -555,7 +560,9 @@ files with the same stem) is unchanged by W04.
 
 Everything generated goes to the plugin work directory: `.build/plugins/outputs/…` for SwiftPM,
 DerivedData for Xcode. The W04 Xcode fixtures pass `-derivedDataPath <fixture>/.build/DerivedData`
-**and generate their `.xcodeproj` into `<fixture>/.build/xcode/`** (`xcodegen --project`), so
+**and generate their `.xcodeproj` into `<fixture>/.build/xcode/`** (`xcodegen --project` and
+`--project-root` set to that directory, with the spec's paths written relative to it, because
+xcodegen 2.49.0 does not rebase a local package's `relativePath`), so
 after any build nothing new exists outside a `.build/` directory (W04.6; verified with xcodegen and
 Xcode 27.2). `gikh compile` writes only a temporary directory it removes, and the `-o` file.
 
@@ -565,7 +572,11 @@ file; W04.6 counts files.
 ### 9.3 Not changed in W04
 
 - Unformatted `.gikh` files are accepted; rejecting them is W05.6.
-- `warning: no rule to process file '….gikh'` (task 0018) still appears. Tried while designing:
+- Xcode targets set `EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"` (D-0031): the plugin still receives
+  the `.gikh` file, and Xcode no longer prints `no rule to process file`; the W04 app fixtures do
+  (verified: hello-app's build prints only the `appintentsmetadataprocessor` warning, error-app's
+  error is still at `main.gikh:13:18`, no `.gikh` in the `.app`).
+- In SwiftPM, `warning: no rule to process file '….gikh'` (task 0018) still appears. Tried while designing:
   excluding the `.gikh` file from the target and finding it from the plugin makes SwiftPM drop the
   target as having no sources. Xcode also prints
   `appintentsmetadataprocessor … warning: Metadata extraction skipped`, which task 0018's

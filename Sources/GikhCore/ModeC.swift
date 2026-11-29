@@ -49,7 +49,12 @@ public enum BToC {
     /// `#sourceLocation(file: "<gikhPath>", line: 1)` followed by `\n`. In `gikhPath`, `\` is
     /// written `\\` and `"` is written `\"`; every other scalar as is.
     public static func sourceLocationDirective(gikhPath: String) -> String {
-        fatalError("unimplemented: W04")
+        var escaped = String.UnicodeScalarView()
+        for scalar in gikhPath.unicodeScalars {
+            if scalar == "\\" || scalar == "\"" { escaped.append("\\") }
+            escaped.append(scalar)
+        }
+        return "#sourceLocation(file: \"" + String(escaped) + "\", line: 1)\n"
     }
 
     /// Converts a Mode B text to Mode C (docs/b-to-c.md, "Mode C, token by token").
@@ -61,7 +66,18 @@ public enum BToC {
     public static func transpile(
         _ modeB: String, gikhPath: String, dictionaries: ModeCDictionaries
     ) throws(BToCError) -> ModeCFile {
-        fatalError("unimplemented: W04")
+        let lexed: LexedModeB
+        do {
+            lexed = try ModeBLexer(keywords: dictionaries.keywords).lex(modeB)
+        } catch {
+            throw .modeB(error)
+        }
+        if let directive = lexed.tokens.first(where: {
+            $0.kind == .poundKeyword && $0.keywordSpelling == "#sourceLocation"
+        }) {
+            throw .sourceLocationDirective(position: directive.range.start)
+        }
+        return ModeCWriter.write(lexed, gikhPath: gikhPath, fallbacks: dictionaries.fallbacks)
     }
 }
 
@@ -72,6 +88,13 @@ public enum ModuleName {
     /// ־ (U+05BE) and the geresh ׳ (U+05F3). This function replaces exactly those three with `_`
     /// and leaves every other scalar unchanged: `״פרוב־מאדול` → `_פרוב_מאדול`.
     public static func compiled(_ name: String) -> String {
-        fatalError("unimplemented: W04")
+        var result = String.UnicodeScalarView()
+        for scalar in name.unicodeScalars {
+            switch scalar.value {
+            case 0x05F4, 0x05BE, 0x05F3: result.append("_")
+            default: result.append(scalar)
+            }
+        }
+        return String(result)
     }
 }

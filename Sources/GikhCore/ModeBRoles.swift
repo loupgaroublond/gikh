@@ -8,7 +8,12 @@ import SwiftSyntax
 enum ModeBRoles {
 
     static func parse(_ lexed: LexedModeB) -> ParsedModeB {
-        let tree = Parser.parse(source: lexed.output)
+        parse(lexed, tree: Parser.parse(source: lexed.output))
+    }
+
+    /// The same, for a tree already parsed from `lexed.output` (B→C reads the tree again for its
+    /// own rules and parses only once).
+    static func parse(_ lexed: LexedModeB, tree: SourceFileSyntax) -> ParsedModeB {
         let tokens = lexed.tokens
         let outputLength = lexed.output.utf8.count
         let sourceEnd = tokens.last?.range.end ?? TextPosition(offset: 0, utf8Offset: 0, line: 1, column: 1)
