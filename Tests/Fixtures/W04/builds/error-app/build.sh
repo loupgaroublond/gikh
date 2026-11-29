@@ -8,7 +8,7 @@ FIXTURE="$(pwd -P)"
 PROJECT="ErrorW04"
 
 mkdir -p "$FIXTURE/.build/xcode" || exit 1
-xcodegen generate --spec "$FIXTURE/project.yml" --project "$FIXTURE/.build/xcode" || exit $?
+xcodegen generate --spec "$FIXTURE/project.yml" --project "$FIXTURE/.build/xcode" --project-root "$FIXTURE/.build/xcode" || exit $?
 
 # -skipPackagePluginValidation: a command-line build cannot answer Xcode's plugin trust prompt.
 xcodebuild build \

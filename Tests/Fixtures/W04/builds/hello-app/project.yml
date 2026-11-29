@@ -8,9 +8,9 @@ options:
     macOS: "27.0"
 packages:
   gikh:
-    path: ../../../../..
+    path: ../../../../../../..
   wrapper:
-    path: ../wrapper
+    path: ../../../wrapper
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -26,8 +26,11 @@ targets:
     type: application
     platform: macOS
     sources:
-      - path: Sources
+      - path: ../../Sources
         buildPhase: sources
+    settings:
+      base:
+        EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
     dependencies:
       - package: wrapper
         product: ״פרוב־בליקן
