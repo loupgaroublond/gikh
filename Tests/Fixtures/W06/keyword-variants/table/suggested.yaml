@@ -1,0 +1,6 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: צאָל, english: count, variants: [צאל], note: placeholder}
+  - {yiddish: ווערט, english: value, variants: [װערט], note: placeholder}
+# Placeholder words for the W06_7/W06_8 tests (tasks 0089, 0090) only. None of them is a translation.

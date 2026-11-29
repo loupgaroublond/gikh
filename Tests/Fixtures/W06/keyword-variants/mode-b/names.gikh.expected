@@ -1,0 +1,7 @@
+⟨RLM⟩⟨RLI⟩פונקציע ⟨LRI⟩create⟨PDI⟩() {⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩לאז ⟨LRI⟩wrong⟨PDI⟩ = ⟨LRI⟩create⟨PDI⟩()⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ⟨LRI⟩nothing⟨PDI⟩ = ⟨LRI⟩wrong⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ⟨LRI⟩none⟨PDI⟩ = ⟨LRI⟩nothing⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז צאָל = 1⟨PDI⟩

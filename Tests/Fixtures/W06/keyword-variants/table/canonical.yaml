@@ -1,0 +1,14 @@
+format: 1
+tier: canonical
+entries:
+  - {yiddish: פונקציע, english: func, keyword: true, note: placeholder}
+  - {yiddish: לאז, english: let, keyword: true, note: placeholder}
+  - {yiddish: בייטל, english: var, keyword: true, note: placeholder}
+  - {yiddish: סטרוקטור, english: struct, keyword: true, note: placeholder}
+  - {yiddish: סטאטיש, english: static, keyword: true, note: placeholder}
+  - {yiddish: פרעפיקס, english: prefix, keyword: true, note: placeholder}
+  - {yiddish: אמת, english: "true", keyword: true, note: placeholder}
+  - {yiddish: שאַפֿן, english: init, keyword: true, variants: [שאפן], note: placeholder}
+  - {yiddish: פֿאַלש, english: "false", keyword: true, variants: [פאלש], note: placeholder}
+  - {yiddish: גאָרנישט, english: nil, keyword: true, variants: [גארנישט], note: placeholder}
+# Placeholder words for the W06_7/W06_8 tests (tasks 0089, 0090) only. None of them is a translation.

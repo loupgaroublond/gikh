@@ -1,0 +1,20 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: שאפן, english: create, note: placeholder (variant of the word of init)}
+  - {yiddish: פאלש, english: wrong, note: placeholder (variant of the word of false)}
+  - {yiddish: גארנישט, english: nothing, note: placeholder (variant of the word of nil)}
+  - {yiddish: גאָרנישט, english: none, note: placeholder (exactly the word of nil)}
+  - {yiddish: צאל, english: count, note: placeholder (variant of an ordinary word)}
+  - {yiddish: פונקט, english: point, note: placeholder}
+  - {yiddish: איקס, english: x, note: placeholder}
+  - {yiddish: לינקס, english: left, note: placeholder}
+  - {yiddish: רעכטס, english: right, note: placeholder}
+  - {yiddish: גלייכיק, english: equatable, note: placeholder}
+  - {yiddish: גאנץ, english: int, note: placeholder}
+  - {yiddish: בול, english: bool, note: placeholder}
+  - {yiddish: לאדן, english: load, note: placeholder}
+  - {yiddish: פון, english: from, note: placeholder (shares its word with of)}
+  - {yiddish: פון, english: of, note: placeholder (shares its word with from)}
+  - {yiddish: אנפאנג, english: start, note: placeholder}
+# Placeholder words for the W06_7/W06_8 tests (tasks 0089, 0090) only. None of them is a translation.
