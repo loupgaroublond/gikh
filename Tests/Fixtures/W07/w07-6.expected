@@ -1,0 +1,7 @@
+import _קיט
+@Model class ״זאך {
+    @Query(sort: \״זאך.נאמען) var זאכן: [״זאך] = []
+    var נאמען: ״קעסטל<Int> = ״קעסטל(ווערט: 0)
+}
+let פ = #Predicate<״זאך> { $0.נאמען.value > 0 }
+let ק = #selector(״קראם.load)

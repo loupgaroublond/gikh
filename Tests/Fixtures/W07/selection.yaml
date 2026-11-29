@@ -1,0 +1,25 @@
+format: 1
+symbols:
+  - {namespace: Kit.Store, english: "load()"}
+  - {namespace: Kit.Box, english: "map(_:)"}
+  - {namespace: Kit, english: Box}
+  - {namespace: Kit, english: "frobnicate()"}
+  - {namespace: Kit.Box, english: value}
+  - {namespace: Kit.Side, english: leading}
+  - {namespace: Kit, english: "makeBox(value:)"}
+  - {namespace: Kit.Box, english: "init(value:)"}
+  - {namespace: Kit.Box, english: "reset(to:)", senses: {reset: restore}}
+  - {namespace: Kit.Box, english: "count(of:)"}
+  - {namespace: Kit.Box, english: "subscript(slot:)"}
+  - {namespace: Kit.Box, english: old}
+  - {namespace: Kit.Box, english: Label}
+  - {namespace: Kit, english: Side}
+  - {namespace: Kit.Side, english: trailing}
+  - {namespace: Kit.Side, english: "custom(_:)"}
+  - {namespace: Kit, english: Shape}
+  - {namespace: Kit.Shape, english: area}
+  - {namespace: Kit.Shape, english: "describe()"}
+  - {namespace: Kit, english: Store}
+  - {namespace: Kit.Store, english: "init()"}
+  - {namespace: Kit, english: "log(_:)"}
+# W07 fixture selection: every declaration of Kit except Box.Label's init(), in shuffled order.

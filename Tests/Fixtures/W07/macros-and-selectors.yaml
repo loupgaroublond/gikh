@@ -1,0 +1,8 @@
+format: 1
+macros:
+  - {english: Model, yiddish: ״מאדעל, module: Kit, task: "0907"}
+  - {english: Predicate, yiddish: ״פרעדיקאט, module: Kit, arguments: english, task: "0908"}
+  - {english: "Query(sort:)", yiddish: "״פראגע(סארטיר:)", module: Kit, task: "0907"}
+selectors:
+  - {type: Kit.Store, english: load, yiddish: לאד, task: "0909"}
+# W07 fixture dictionary 5. Placeholder words and task ids.

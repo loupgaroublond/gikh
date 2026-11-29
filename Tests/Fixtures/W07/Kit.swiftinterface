@@ -1,0 +1,44 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macos27.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct Box<Value> {
+  public var value: Value
+  public init(value: Value)
+  public func map<T>(_ transform: (Value) throws -> T) rethrows -> Kit::Box<T>
+  public mutating func reset(to value: Value)
+  @discardableResult
+  public func count(of item: Swift::Int) -> Swift::Int
+  public subscript(slot index: Swift::Int) -> Value {
+    get
+    set
+  }
+  @available(*, deprecated, message: "use value")
+  public var old: Value {
+    get
+  }
+  public struct Label {
+    public init()
+  }
+}
+public enum Side {
+  case leading, trailing, custom(Swift::Int)
+}
+public protocol Shape {
+  var area: Swift::Double { get }
+}
+extension Kit::Shape {
+  public func describe() -> Swift::String
+}
+open class Store {
+  public init()
+  open func load() async throws -> Swift::Int
+  @objc deinit
+}
+public func makeBox(value: Swift::Int) -> Kit::Box<Swift::Int>
+public func log(_ items: Any...)
+public func frobnicate()

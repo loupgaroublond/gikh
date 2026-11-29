@@ -1,0 +1,36 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: קעסטל, english: box, note: placeholder}
+  - {yiddish: ווערט, english: value, note: placeholder}
+  - {yiddish: מאפע, english: map, note: placeholder}
+  - {yiddish: אפשטעל, english: reset, sense: restore, note: placeholder}
+  - {yiddish: נייסטארט, english: reset, sense: restart, note: placeholder}
+  - {yiddish: צו, english: to, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}
+  - {yiddish: פון, english: of, note: placeholder}
+  - {yiddish: זאך, english: item, note: placeholder}
+  - {yiddish: שפאלט, english: slot, note: placeholder}
+  - {yiddish: צעטל, english: label, note: placeholder}
+  - {yiddish: זייט, english: side, note: placeholder}
+  - {yiddish: פארנט, english: leading, note: placeholder}
+  - {yiddish: הינטן, english: trailing, note: placeholder}
+  - {yiddish: אייגן, english: custom, note: placeholder}
+  - {yiddish: פארעם, english: shape, note: placeholder}
+  - {yiddish: שטח, english: area, note: placeholder}
+  - {yiddish: באשרייב, english: describe, note: placeholder}
+  - {yiddish: קראם, english: store, note: placeholder}
+  - {yiddish: לאד, english: load, note: placeholder}
+  - {yiddish: מאך, english: make, note: placeholder}
+  - {yiddish: לאג, english: log, note: placeholder}
+  - {yiddish: אלט, english: old, note: placeholder}
+  - {yiddish: מאדעל, english: model, note: placeholder}
+  - {yiddish: פרעדיקאט, english: predicate, note: placeholder}
+  - {yiddish: פראגע, english: query, note: placeholder}
+  - {yiddish: סארטיר, english: sort, note: placeholder}
+  - {yiddish: הויפן, english: pile, note: placeholder}
+  - {yiddish: שטאפל, english: stack, note: placeholder}
+  - {yiddish: שלאנג, english: queue, note: placeholder}
+  - {yiddish: שפיץ, english: top, note: placeholder}
+# W07 fixture lexicon. Every word is a placeholder for testing only.

@@ -1,0 +1,15 @@
+format: 1
+deploymentTarget: "27.0"
+umbrella: ביבליאטעק
+groups:
+  - {english: Pile, modules: [Pile], reexports: []}
+interfaces:
+  - {module: Pile, file: Pile.swiftinterface}
+fallbackTasks:
+  - {class: requirement, task: "0901"}
+  - {class: override, task: "0902"}
+  - {class: enum-case-pattern, task: "0903"}
+  - {class: variadic, task: "0904"}
+  - {class: untranslated, task: "0905"}
+  - {class: unsupported, task: "0906"}
+# W07 fixture configuration for members of an underscored protocol. Placeholder words and task ids.

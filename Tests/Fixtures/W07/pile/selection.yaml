@@ -1,0 +1,7 @@
+format: 1
+symbols:
+  - {namespace: Pile.Stack, english: "top()"}
+  - {namespace: Pile, english: Stack}
+  - {namespace: Pile.Queue, english: "top()"}
+  - {namespace: Pile, english: Queue}
+# W07 fixture selection: _PileProtocol.top() selected on each conformer.
