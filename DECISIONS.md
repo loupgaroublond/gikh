@@ -1627,3 +1627,51 @@ Newest entries are at the bottom. IDs are never reused.
   `Package.resolved` could instead be treated as derived (generated and checked for freshness
   like the compiled tables, or not tracked); that changes the lock verifier or the "tree
   unchanged" checks and needs its own decision.
+
+## D-0056 — W07 implementation choices accepted
+
+- **Date:** 2026-11-29
+- **Decided by:** impl-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2); the
+  independent review of W07 is still to come and may reopen any of them
+- **Tasks:** tasks/0064-w07-implementation.md
+- **Decision:** the eighteen choices of `evidence/W07/implementation-report.md` §7, written out in
+  `docs/bibliotek-generator.md` §18, stand. In short:
+  1. A declaration the interface parser cannot read makes that one member unsupported; a
+     parse problem anywhere else stops generation.
+  2. Of an `#if` in an interface, the generator reads the clause the building compiler takes.
+  3. A symbol that several interfaces of a module declare (the Clang interface and its Swift
+     overlay) is wrapped once, recognised by its shape.
+  4. Attributes on types are not checked against the member lists; a type alias copies
+     `@available`.
+  5. `weak`, `unowned`, `lazy`, `indirect` and `nonisolated(unsafe)` are dropped on a wrapper;
+     a restricted setter makes the wrapper read-only; an unknown modifier makes the member
+     unsupported.
+  6. `@available(swift, deprecated:)` at or below Swift 6 becomes plain `deprecated`.
+  7. `SwiftUICore` is never imported (the compiler forbids it); a wrapper imports another
+     group through that group's first module.
+  8. SwiftUI's overloads that need a constant range are unsupported.
+  9. A parameter named like a reserved word is written in backticks.
+  10. A new reason for leaving a symbol unwrapped, `keyword-word`: a wrapper is never given a
+      name that is a keyword's Yiddish word or a variant of one (D-0045). None occurs today.
+      Fallback task 0103.
+  11. Result builders and property wrappers on a declaration are dropped on its wrapper;
+      `@warn_unqualified_access` is copied.
+  12. The built-in fallback table stays empty, as a locked W04 test requires; the library's
+      requirement fallbacks are compiled in beside it and merged in front of a project's own
+      file, which may repeat them. The design said the built-in table would hold them.
+  13. The line format of `gikh bridge --missing-words`.
+  14. The order of `--verify-dictionary`, and which module `--diff` reads without `--module`.
+  15. With `--lexicon`, A↔B uses no ביבליאָטעק dictionaries (2 and 5): a project lexicon
+      stands for a different vocabulary. Found by checks W06.2 to W06.4.
+  16. A new command, `gikh implicit-imports <file>`, which the build plugin runs to write
+      `_GikhImplicitImports.swift` (D-0044).
+  17. In dictionary 5, the arguments of `Attribute(_:)`, `Query(sort:)` and
+      `Relationship(deleteRule:inverse:)` stay English (the macros read them as syntax), and
+      `@main` is an entry.
+  18. `Symbols.BounceSymbolEffect` joins the selection.
+  Also from the report: the ArgumentParser dependency is a URL pin (D-0055), and the nine
+  fallback classes each have a task (0092 to 0100).
+- **Alternatives:** given per item in the report.
+- **Why:** each was forced by the real SDK or by a locked test, and none adds behaviour to the
+  library, which stays renames only. Items 12 and 15 change what the design said and are the
+  ones for the user to look at.
