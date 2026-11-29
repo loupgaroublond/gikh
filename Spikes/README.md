@@ -1,8 +1,10 @@
 # Spikes — W01 toolchain risk spike
 
 Fixtures that prove every build path and naming assumption before the transpiler is written.
-Nothing here translates anything: the `.gikh` files contain **Mode C** code (valid Swift with
-Yiddish names). The Yiddish words are throwaway placeholders, not lexicon entries.
+Nothing here translates anything: the `.gikh` files hold Swift with English keywords and Yiddish
+names. Since W04 the plugin and `gikh compile` read them as Mode B (docs/b-to-c.md §9.5): English
+keywords and names pass through unchanged, and string interpolation is written Mode B's way, `/(`,
+which B→C turns back into `\(`. The Yiddish words are throwaway placeholders, not lexicon entries.
 
 This file is the **contract** between the fixtures and the checks `scripts/checks/W01.1.sh` … `W01.8.sh`. The checks are
 written against this layout by a different agent from the one building the fixtures. If the
@@ -14,9 +16,9 @@ toolchain forces a change to the layout, change this file in the same commit and
 - **`GikhPlugin`**: a SwiftPM build-tool plugin product of the root package. For every `.gikh`
   file in the target it emits one `.swift` file into the plugin work directory by running the
   `gikh` executable. The generated file starts with a `#sourceLocation(file:line:)` directive that
-  points at the absolute path of the `.gikh` file, line 1, and is otherwise the file's contents.
+  points at the absolute path of the `.gikh` file, line 1, followed by the file's B→C output.
 - **`gikh transpile-for-build <input.gikh> <output.swift>`**: what the plugin runs.
-- **`gikh compile <file.gikh> -o <executable>`**: stub for W01.5. Same conversion, then `swiftc`.
+- **`gikh compile <file.gikh> -o <executable>`**: for W01.5. Same conversion, then `swiftc`.
   Intermediate files go to a temporary directory, never next to the source.
 
 ## Fixtures
