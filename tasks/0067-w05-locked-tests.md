@@ -1,14 +1,14 @@
 +++
 id = "0067"
 title = "W05 tests and fixtures, written from the test plan"
-status = "in_progress"
+status = "review"
 waypoint = "W05"
 kind = "test"
 priority = 1
 owner = "tests-w05 (opus)"
 depends_on = ["0061"]
 created = 2026-11-29T01:17:25Z
-updated = 2026-11-29T01:17:25Z
+updated = 2026-11-29T01:26:38Z
 evidence = []
 closed_reason = ""
 +++
@@ -19,3 +19,8 @@ From `docs/w05-test-plan.md`, written ahead while W04 is implemented; held in jj
 ## Acceptance criteria
 
 - Tests compile against the skeleton; hashes recorded on delivery; committed alone and locked when W05 starts.
+
+Written (`evidence/W05/tests-report.md`): 46 test functions in 7 suites, 58 fixtures, byte-identical to the
+plan and to the designer's reference copies; nothing deferred. They wait in jj workspace
+`.worktrees/w05-tests` (change `qlznyzkskzww`) and are committed and locked when W05 is next (D-0034);
+their hashes are in `evidence/W05/tests-before-lock.sha256`. The count to lock is 46.
