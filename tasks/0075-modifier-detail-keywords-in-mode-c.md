@@ -1,14 +1,14 @@
 +++
 id = "0075"
 title = "private(set) does not compile: the detail of a declaration modifier is written in Yiddish in Mode C"
-status = "open"
+status = "in_progress"
 waypoint = "W06"
 kind = "bug"
 priority = 0
-owner = ""
+owner = "tests-0075 (sonnet), then an implementer"
 depends_on = []
 created = 2026-11-29T01:58:36Z
-updated = 2026-11-29T01:58:36Z
+updated = 2026-11-29T02:29:35Z
 evidence = []
 closed_reason = ""
 +++

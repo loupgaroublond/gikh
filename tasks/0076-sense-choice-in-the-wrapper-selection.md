@@ -1,14 +1,14 @@
 +++
 id = "0076"
 title = "The wrapper generator cannot choose a word's sense for a selected symbol"
-status = "open"
+status = "in_progress"
 waypoint = "W07"
 kind = "feature"
 priority = 0
-owner = ""
+owner = "design-w07 (opus) amends the design; the tests' author then amends the held tests"
 depends_on = ["0049"]
 created = 2026-11-29T01:58:36Z
-updated = 2026-11-29T01:58:36Z
+updated = 2026-11-29T02:29:35Z
 evidence = []
 closed_reason = ""
 +++

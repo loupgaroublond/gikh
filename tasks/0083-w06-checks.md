@@ -1,0 +1,23 @@
++++
+id = "0083"
+title = "W06 checks in scripts/checks"
+status = "in_progress"
+waypoint = "W06"
+kind = "test"
+priority = 1
+owner = "checks-w06 (sonnet)"
+depends_on = ["0068"]
+created = 2026-11-29T02:29:35Z
+updated = 2026-11-29T02:29:35Z
+evidence = []
+closed_reason = ""
++++
+
+One script per criterion, as `docs/w06-test-plan.md` specifies, written ahead and validated against a mock
+built on the design's prototype. Held in `.worktrees/w06-checks`; locked after their first real run and
+before the W06 implementation is merged.
+
+## Acceptance criteria
+
+- Byte-exact comparisons; W06.3 builds a real fixture project and reads its index; each script is shown
+  to fail on its forbidden case; nothing left under the lock roots.
