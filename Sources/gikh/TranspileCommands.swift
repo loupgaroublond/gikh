@@ -191,10 +191,14 @@ private func setup(_ options: TranspileOptions) -> Setup? {
             projectText = text
         }
     }
-    // Dictionaries 2 and 5 come from the compiled manifest once W07 is implemented (AB §3.2).
+    // Dictionaries 2 and 5 from the compiled manifest and dictionary 5 (AB §3.2, BG §8.4). They
+    // were generated with the compiled lexicon; with `--lexicon` (another vocabulary) they are
+    // left out, so names are not written in two vocabularies (implementation choice, W07).
+    let compiled = options.lexicon == nil
     let dictionaries = ABDictionaries(
-        keywords: KeywordTable.compiled, lexicon: lexicon, bibliotek: [], project: project, macrosAndSelectors: [],
-        spellings: spellings)
+        keywords: KeywordTable.compiled, lexicon: lexicon,
+        bibliotek: compiled ? CompiledBibliotek.manifest.dictionaryEntries : [], project: project,
+        macrosAndSelectors: compiled ? CompiledBibliotek.macrosAndSelectors.map(\.entry) : [], spellings: spellings)
     return Setup(dictionaries: dictionaries, module: options.module ?? "Main", projectFile: projectFile, projectText: projectText)
 }
 
@@ -503,7 +507,8 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
         }
         do {
             let modeC = try BToC.transpile(
-                modeB, gikhPath: gikhPath, dictionaries: ModeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks))
+                modeB, gikhPath: gikhPath,
+                dictionaries: CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks))
             if !emit(modeC.text, to: swiftURL) || !emit(modeC.sourceMap.serialized(), to: mapURL) { failed = true }
         } catch {
             printError("\(file.display):\(error.position.line):\(error.position.column): error: \(error.message)")

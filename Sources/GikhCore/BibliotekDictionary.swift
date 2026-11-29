@@ -23,7 +23,7 @@ public enum BibliotekDictionary {
     public static func derive(from sources: [SourceText], config: BibliotekConfig) throws(BibliotekError)
         -> [DictionaryEntry]
     {
-        fatalError("unimplemented: W07")
+        try BibliotekForms.derive(from: sources, config: config)
     }
 }
 
@@ -60,6 +60,6 @@ public enum BibliotekFormCheck {
     /// `public typealias` declarations and forwarding members (top level or in extensions).
     /// A file that does not parse gives one `.other` violation at the first error's line.
     public static func violations(in source: SourceText) -> [FormViolation] {
-        fatalError("unimplemented: W07")
+        BibliotekForms.violations(in: source)
     }
 }

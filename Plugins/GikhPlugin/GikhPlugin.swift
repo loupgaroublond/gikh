@@ -12,9 +12,56 @@ struct GikhPlugin: BuildToolPlugin {
     func createBuildCommands(context: PluginContext, target: Target) throws -> [Command] {
         guard let target = target as? SourceModuleTarget else { return [] }
         let gikh = try context.tool(named: "gikh").url
-        return target.sourceFiles(withSuffix: "gikh").map {
-            Self.command(gikh: gikh, input: $0.url, workDirectory: context.pluginWorkDirectoryURL)
+        let inputs = target.sourceFiles(withSuffix: "gikh").map(\.url)
+        try Self.rejectReservedName(inputs)
+        var commands = inputs.map {
+            Self.command(gikh: gikh, input: $0, workDirectory: context.pluginWorkDirectoryURL)
         }
+        if !inputs.isEmpty, Self.dependsOnBibliotek(target.dependencies) {
+            commands.append(Self.implicitImportsCommand(gikh: gikh, workDirectory: context.pluginWorkDirectoryURL))
+        }
+        return commands
+    }
+
+    /// The product of the generated wrapper library (docs/bibliotek-generator.md §8.3).
+    static let bibliotekProduct = "\u{05D1}\u{05D9}\u{05D1}\u{05DC}\u{05D9}\u{05D0}\u{05B8}\u{05D8}\u{05E2}\u{05E7}"
+
+    /// The reserved name of the implicit-imports file (docs/bibliotek-generator.md §16.1 item 3).
+    static let implicitImportsName = "_GikhImplicitImports"
+
+    struct ReservedName: Error, CustomStringConvertible {
+        var path: String
+        var description: String { "\(path): the name _GikhImplicitImports is reserved for the file gikh generates" }
+    }
+
+    static func rejectReservedName(_ inputs: [URL]) throws {
+        if let bad = inputs.first(where: { $0.deletingPathExtension().lastPathComponent == implicitImportsName }) {
+            throw ReservedName(path: bad.path)
+        }
+    }
+
+    /// True when the target depends on the ביבליאָטעק product, directly or through targets.
+    static func dependsOnBibliotek(_ dependencies: [TargetDependency]) -> Bool {
+        dependencies.contains { dependency in
+            switch dependency {
+            case .product(let product): return product.name.unicodeScalars.elementsEqual(bibliotekProduct.unicodeScalars)
+            case .target(let target): return dependsOnBibliotek(target.dependencies)
+            @unknown default: return false
+            }
+        }
+    }
+
+    /// `gikh implicit-imports <workdir>/_GikhImplicitImports.swift`: `@_exported import` of the
+    /// Swift group's wrapper, so every file of the target sees the Yiddish standard-library names.
+    static func implicitImportsCommand(gikh: URL, workDirectory: URL) -> Command {
+        let output = workDirectory.appendingPathComponent(implicitImportsName + ".swift")
+        return .buildCommand(
+            displayName: "gikh implicit-imports",
+            executable: gikh,
+            arguments: ["implicit-imports", output.path],
+            inputFiles: [],
+            outputFiles: [output]
+        )
     }
 
     /// The project's fallback file name (`FallbackTable.projectFileName`; the plugin cannot import
@@ -58,8 +105,24 @@ import XcodeProjectPlugin
 extension GikhPlugin: XcodeBuildToolPlugin {
     func createBuildCommands(context: XcodePluginContext, target: XcodeTarget) throws -> [Command] {
         let gikh = try context.tool(named: "gikh").url
-        return target.inputFiles.filter { $0.url.pathExtension == "gikh" }.map {
-            Self.command(gikh: gikh, input: $0.url, workDirectory: context.pluginWorkDirectoryURL)
+        let inputs = target.inputFiles.filter { $0.url.pathExtension == "gikh" }.map(\.url)
+        try Self.rejectReservedName(inputs)
+        var commands = inputs.map {
+            Self.command(gikh: gikh, input: $0, workDirectory: context.pluginWorkDirectoryURL)
+        }
+        if !inputs.isEmpty, Self.xcodeDependsOnBibliotek(target.dependencies) {
+            commands.append(Self.implicitImportsCommand(gikh: gikh, workDirectory: context.pluginWorkDirectoryURL))
+        }
+        return commands
+    }
+
+    static func xcodeDependsOnBibliotek(_ dependencies: [XcodeTargetDependency]) -> Bool {
+        dependencies.contains { dependency in
+            switch dependency {
+            case .product(let product): return product.name.unicodeScalars.elementsEqual(bibliotekProduct.unicodeScalars)
+            case .target(let target): return xcodeDependsOnBibliotek(target.dependencies)
+            @unknown default: return false
+            }
         }
     }
 }

@@ -23,6 +23,8 @@ struct BToCOptions {
 
 /// Built-in table merged with each fallback file in order (docs/b-to-c.md §4.4).
 func loadFallbacks(_ files: [URL]) -> Result<FallbackTable, CommandFailure> {
+    // The compiled requirement fallbacks of ביבליאטעק first (docs/bibliotek-generator.md §16.1 item
+    // 6), then each file; a file may restate a compiled entry.
     var table = FallbackTable.builtIn
     for file in files {
         do {
@@ -35,7 +37,11 @@ func loadFallbacks(_ files: [URL]) -> Result<FallbackTable, CommandFailure> {
             return .failure(CommandFailure(line: "\(file.path):1: error: \(error)"))
         }
     }
-    return .success(table)
+    do {
+        return .success(try FallbackTable.mergedWithBibliotek(table))
+    } catch {
+        return .failure(CommandFailure(line: "gikh: the compiled fallbacks and the fallback files repeat an entry: \(error)"))
+    }
 }
 
 func loadFallbackFile(_ file: URL) -> Result<FallbackTable, CommandFailure> {
@@ -74,7 +80,7 @@ func modeC(_ options: BToCOptions) -> Result<ModeCFile, CommandFailure> {
         return .success(
             try BToC.transpile(
                 source, gikhPath: input.path,
-                dictionaries: ModeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)))
+                dictionaries: CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)))
     } catch {
         let position = error.position
         return .failure(
@@ -159,6 +165,11 @@ func compile(_ arguments: [String]) -> Int32 {
     }
     guard let input, let executable else {
         fail("compile takes <file.gikh> -o <executable>\n\(usage)", status: 64)
+    }
+    // The name of the file the build plugin generates (docs/bibliotek-generator.md §16.1 item 3).
+    if absoluteURL(input).deletingPathExtension().lastPathComponent == "_GikhImplicitImports" {
+        printError("gikh: \(input): the name _GikhImplicitImports is reserved for the file gikh generates")
+        return 1
     }
 
     let file: ModeCFile
@@ -246,6 +257,7 @@ func fallbacksCommand(_ arguments: [String]) -> Int32 {
         }
     }
     check(FallbackTable.builtIn, label: "built-in")
+    check(CompiledBibliotek.fallbacks, label: "ביבליאטעק")
     for path in arguments.dropFirst(2) {
         let file = absoluteURL(path)
         switch loadFallbackFile(file) {

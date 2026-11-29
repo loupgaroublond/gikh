@@ -1,0 +1,48 @@
+format: 1
+deploymentTarget: "27.0"
+umbrella: ביבליאָטעק
+groups:
+  - {english: Swift, modules: [Swift, _Concurrency, _StringProcessing], reexports: []}
+  - {english: ObjectiveC, modules: [ObjectiveC], reexports: [Swift]}
+  - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
+  - {english: Observation, modules: [Observation], reexports: [Swift]}
+  - {english: CoreGraphics, modules: [CoreGraphics], reexports: [Foundation]}
+  - {english: UniformTypeIdentifiers, modules: [UniformTypeIdentifiers], reexports: [Foundation]}
+  - {english: Symbols, modules: [Symbols], reexports: [Foundation]}
+  - {english: SwiftUI, modules: [SwiftUI, SwiftUICore], reexports: [Foundation, CoreGraphics, Observation, UniformTypeIdentifiers, Symbols]}
+  - {english: Charts, modules: [Charts], reexports: [SwiftUI]}
+  - {english: SwiftData, modules: [SwiftData, _SwiftData_SwiftUI], reexports: [Foundation, Observation]}
+  - {english: AppKit, modules: [AppKit], reexports: [Foundation, CoreGraphics, UniformTypeIdentifiers]}
+  - {english: ArgumentParser, modules: [ArgumentParser], reexports: [Swift]}
+interfaces:
+  - {module: Swift, sdk: usr/lib/swift/Swift.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: _Concurrency, sdk: usr/lib/swift/_Concurrency.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: _StringProcessing, sdk: usr/lib/swift/_StringProcessing.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: ObjectiveC, sdk: usr/lib/swift/ObjectiveC.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: ObjectiveC, clang: true}
+  - {module: Foundation, sdk: System/Library/Frameworks/Foundation.framework/Versions/C/Modules/Foundation.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: Foundation, clang: true}
+  - {module: CoreFoundation, sdk: usr/lib/swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: CoreFoundation, clang: true}
+  - {module: Observation, sdk: usr/lib/swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: CoreGraphics, sdk: System/Library/Frameworks/CoreGraphics.framework/Versions/A/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: CoreGraphics, clang: true}
+  - {module: UniformTypeIdentifiers, sdk: usr/lib/swift/UniformTypeIdentifiers.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: UniformTypeIdentifiers, clang: true}
+  - {module: Symbols, sdk: System/Library/Frameworks/Symbols.framework/Versions/A/Modules/Symbols.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: Symbols, clang: true}
+  - {module: SwiftUI, sdk: System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: SwiftUICore, sdk: System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: Charts, sdk: System/Library/Frameworks/Charts.framework/Versions/A/Modules/Charts.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: SwiftData, sdk: System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: _SwiftData_SwiftUI, sdk: System/Library/Frameworks/_SwiftData_SwiftUI.framework/Versions/A/Modules/_SwiftData_SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: AppKit, sdk: System/Library/Frameworks/AppKit.framework/Versions/C/Modules/AppKit.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: AppKit, clang: true}
+  - {module: ArgumentParser, file: bibliotek/interfaces/ArgumentParser.swiftinterface}
+fallbackTasks:
+  - {class: requirement, task: "0092"}
+  - {class: override, task: "0093"}
+  - {class: enum-case-pattern, task: "0094"}
+  - {class: variadic, task: "0095"}
+  - {class: untranslated, task: "0096"}
+  - {class: unsupported, task: "0097"}

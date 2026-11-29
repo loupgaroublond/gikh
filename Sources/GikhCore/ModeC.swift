@@ -9,10 +9,20 @@ public struct ModeCDictionaries: Sendable {
     public var keywords: KeywordTable
     /// The places where Mode C must use an English name (docs/b-to-c.md, "Fallbacks").
     public var fallbacks: FallbackTable
+    /// Dictionary 2, the ביבליאטעק manifest (docs/bibliotek-generator.md §16.1): which Yiddish names
+    /// are framework types and members (for `#selector` and `arguments: english`). Nil: none.
+    public var bibliotek: BibliotekManifest?
+    /// Dictionary 5, macros and selectors (docs/bibliotek-generator.md §12.3). Empty: none.
+    public var macros: [MacroSelectorDictionary.Entry]
 
-    public init(keywords: KeywordTable, fallbacks: FallbackTable) {
+    public init(
+        keywords: KeywordTable, fallbacks: FallbackTable, bibliotek: BibliotekManifest? = nil,
+        macros: [MacroSelectorDictionary.Entry] = []
+    ) {
         self.keywords = keywords
         self.fallbacks = fallbacks
+        self.bibliotek = bibliotek
+        self.macros = macros
     }
 }
 
@@ -77,7 +87,7 @@ public enum BToC {
         }) {
             throw .sourceLocationDirective(position: directive.range.start)
         }
-        return ModeCWriter.write(lexed, gikhPath: gikhPath, fallbacks: dictionaries.fallbacks)
+        return ModeCWriter.write(lexed, gikhPath: gikhPath, dictionaries: dictionaries)
     }
 }
 

@@ -70,7 +70,7 @@ public struct BibliotekConfig: Hashable, Sendable {
 
     /// The group whose `modules` contain `module`, or nil.
     public func group(ofModule module: String) -> WrapperGroup? {
-        fatalError("unimplemented: W07")
+        groups.first { group in group.modules.contains { BibliotekRules.sameScalars($0, module) } }
     }
 
     /// Loads and validates `bibliotek/config.yaml` (BG §4). Throws the first problem: file-level
@@ -78,7 +78,7 @@ public struct BibliotekConfig: Hashable, Sendable {
     /// ``BibliotekError/moduleInTwoGroups(module:first:second:)`` and
     /// ``BibliotekError/unknownReexport(group:reexport:)``.
     public static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekConfig {
-        fatalError("unimplemented: W07")
+        try BibliotekConfigLoader.load(source)
     }
 }
 
@@ -108,7 +108,7 @@ public enum BibliotekSelection {
     /// in document order, then ``BibliotekError/selectedTwice(namespace:english:first:second:)``.
     /// Whether a chosen sense exists is checked by the generator, which has the lexicon.
     public static func load(_ source: SourceText) throws(BibliotekError) -> [SelectedSymbol] {
-        fatalError("unimplemented: W07")
+        try BibliotekConfigLoader.loadSelection(source)
     }
 }
 

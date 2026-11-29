@@ -53,6 +53,10 @@ public enum UnwrappedReason: String, Hashable, Sendable, CaseIterable {
     case variadic
     /// Fallback class ``FallbackClass/unsupported``.
     case unsupportedFeature = "unsupported-feature"
+    /// A Yiddish name of the symbol (its base or a label) would be the word of a keyword whose
+    /// English is not that name's (Mode B would read it as the keyword). Fallback class
+    /// ``FallbackClass/untranslated``: a lexicon decision. Added by the W07 implementation.
+    case keywordWord = "keyword-word"
 }
 
 /// One public declaration read from an interface, before selection (BG §6).
@@ -96,7 +100,7 @@ public enum InterfaceReader {
     public static func declarations(
         in interface: InterfaceText, config: BibliotekConfig
     ) throws(BibliotekError) -> [InterfaceDeclaration] {
-        fatalError("unimplemented: W07")
+        try InterfaceReading.read(interface, config: config).declarations.map(\.declaration)
     }
 }
 
@@ -160,7 +164,8 @@ public enum BibliotekGenerator {
         interfaces: [InterfaceText], config: BibliotekConfig, selection: [SelectedSymbol], lexicon: Lexicon,
         sdkVersion: String
     ) throws(BibliotekError) -> BibliotekGeneration {
-        fatalError("unimplemented: W07")
+        try BibliotekGenerating.generate(
+            interfaces: interfaces, config: config, selection: selection, lexicon: lexicon, sdkVersion: sdkVersion)
     }
 
     /// Every lexicon word the generator would need and does not have: for each group name and
@@ -171,7 +176,7 @@ public enum BibliotekGenerator {
     public static func missingWords(
         interfaces: [InterfaceText], config: BibliotekConfig, selection: [SelectedSymbol], lexicon: Lexicon
     ) throws(BibliotekError) -> [BibliotekMissingWord] {
-        fatalError("unimplemented: W07")
+        try BibliotekGenerating.missingWords(interfaces: interfaces, config: config, selection: selection, lexicon: lexicon)
     }
 
     /// The name SwiftPM and Xcode give the module of a target named `target` (D-0022). Equal to
@@ -181,6 +186,16 @@ public enum BibliotekGenerator {
     /// U+05BB–U+05BD, U+05BF, U+05C1–U+05C2, ASCII letters, digits and `_` are kept; a leading
     /// digit gets a `_` in front (BG §8.2). `״יסוד` → `_יסוד`.
     public static func compiledModuleName(ofTarget target: String) -> String {
-        fatalError("unimplemented: W07")
+        var result = String.UnicodeScalarView()
+        for scalar in target.unicodeScalars {
+            let v = scalar.value
+            let kept =
+                HebrewText.isASCIILetter(scalar) || HebrewText.isASCIIDigit(scalar) || scalar == "_"
+                || (0x05D0...0x05EA).contains(v) || (0x05F0...0x05F2).contains(v) || (0x05B0...0x05B9).contains(v)
+                || (0x05BB...0x05BD).contains(v) || v == 0x05BF || (0x05C1...0x05C2).contains(v)
+            result.append(kept ? scalar : "_")
+        }
+        if let first = result.first, HebrewText.isASCIIDigit(first) { result.insert("_", at: result.startIndex) }
+        return String(result)
     }
 }

@@ -7,11 +7,14 @@ import SwiftSyntax
 
 enum ModeCWriter {
 
-    static func write(_ lexed: LexedModeB, gikhPath: String, fallbacks: FallbackTable) -> ModeCFile {
+    static func write(_ lexed: LexedModeB, gikhPath: String, dictionaries: ModeCDictionaries) -> ModeCFile {
         let tree = Parser.parse(source: lexed.output)
         let parsed = ModeBRoles.parse(lexed, tree: tree)
         let tokens = lexed.tokens
-        let rewrites = TreeRules.rewrites(tree: tree, tokens: tokens, fallbacks: fallbacks)
+        let rewrites = TreeRules.rewrites(tree: tree, tokens: tokens, fallbacks: dictionaries.fallbacks)
+            .merging(
+                Dictionary5Rules.rewrites(tree: tree, tokens: tokens, names: parsed.names, dictionaries: dictionaries)
+            ) { _, dictionary5 in dictionary5 }
 
         var namesByOffset: [Int: NameUse] = [:]
         for name in parsed.names { namesByOffset[name.range.start.offset] = name }

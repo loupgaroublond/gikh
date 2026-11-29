@@ -193,12 +193,16 @@ struct FallbackTables {
     private var loaded: [String: Result<FallbackTable, CommandFailure>] = [:]
 
     mutating func table(for file: URL) -> Result<FallbackTable, CommandFailure> {
-        guard let yaml = nearestFallbackFile(for: file) else { return .success(FallbackTable.builtIn) }
+        guard let yaml = nearestFallbackFile(for: file) else {
+            return .success((try? FallbackTable.mergedWithBibliotek(FallbackTable.builtIn)) ?? FallbackTable.builtIn)
+        }
         if let result = loaded[yaml.path] { return result }
         let result: Result<FallbackTable, CommandFailure>
         if let text = readText(yaml) {
             do {
-                result = .success(try FallbackTable.builtIn.merged(with: try FallbackTable.load(SourceText(text: text, file: yaml.path))))
+                result = .success(
+                    try FallbackTable.mergedWithBibliotek(
+                        try FallbackTable.builtIn.merged(with: try FallbackTable.load(SourceText(text: text, file: yaml.path)))))
             } catch {
                 result = .failure(CommandFailure(line: "\(yaml.path):\(Self.line(of: error)):1: cannot load fallback table"))
             }

@@ -990,3 +990,79 @@ attribute): its tokens' texts in order; between two tokens nothing if the interf
 trivia between them, otherwise exactly one space. So comments, doc comments and line breaks
 inside a signature never reach the output, and `Swift::Int`, `(Value) throws -> T` and
 `Edge.SwiftUICore::Set` come out as written.
+
+---
+
+## 18. What the implementation settled (W07)
+
+Points this document left open, or that the real SDK showed to need a rule, as the code does them
+(`evidence/W07/implementation-report.md` has the measurements):
+
+1. **`#if` in interfaces.** Apple's interfaces hold `#if compiler(>=5.3) && $Feature … #else …
+   #endif` blocks (742 `$TildeSendable`, 344 `$Lifetimes`, …) with the same declaration in both
+   branches. The reader takes the clause the current compiler takes: `compiler(>=v)` and
+   `swift(>=v)` true for v ≤ 6.4, every `$Feature` true except `$Embedded`, `hasFeature`,
+   `hasAttribute`, `canImport` true, `os(macOS|OSX|anyAppleOS|Darwin)`, `arch(arm64)`,
+   `_pointerBitWidth(_64)`, `_endian(little)`, `_runtime(_ObjC)` true, anything else false.
+2. **The Clang synthesis of a module with a Swift overlay contains the overlay too** (Foundation:
+   `struct URL`, `Data`). Declarations are therefore deduplicated by *shape* across all
+   interfaces: kind, namespace, signature, `static`, generic and `where` clauses, the enclosing
+   extension's `where`, and the parameter and result types with every module qualification
+   (`M::`, and `M.` for a configured or imported module) removed. The first one read is kept.
+3. **Parse diagnostics** (§6.3): a diagnostic inside a member declaration makes that member
+   `unsupported-feature` (Foundation's `@abi`); any other diagnostic fails the interface
+   (`interfaceDoesNotParse`).
+4. **Attributes on types** are not checked against §7.2's lists (a type is only ever a
+   `typealias`); their `@available` attributes are copied onto the type alias, as onto members.
+5. **Modifiers** outside §7.2's lists make a member `unsupported-feature`; `weak`, `unowned`,
+   `lazy`, `indirect` and `nonisolated(unsafe)` are dropped; `internal(set)` (and `private`,
+   `fileprivate`, `package`) make a property read-only and are dropped.
+6. **`@available(swift, deprecated: V)`** with V ≤ 6 is `deprecated`, like `obsoleted` is
+   `unavailable`.
+7. **Modules that can only be imported under another name.** SwiftUICore's interface says
+   `-public-module-name SwiftUI`; `import SwiftUICore` is an error ("an implementation detail of
+   'SwiftUI'"). A group module whose interface names another module of the same group as its
+   public name is not `@_exported import`ed (the group's first module re-exports it), and an
+   "other module" (§7.4) that belongs to some group is imported as that group's first module
+   (`SwiftUICore` → `SwiftUI`, `CoreFoundation` → `Foundation`).
+8. **Two kinds of overloads cannot be forwarded and are `unsupported-feature`:** an attribute
+   `@_semantics("…requires_constant…")`, and a SwiftUI initializer whose first parameter is
+   `Range<Int>` (`ForEach(0..<n)`, `List(0..<n)`): the compiler requires a literal range at the
+   call ("non-constant range: not an integer range"), which a forwarded parameter is not.
+9. **A keyword as a parameter's only name** (`as: P.Type`) is a label; as the wrapper's internal
+   name it is written in backticks (`` אַלס `as`: P.Type ``).
+10. **Wrapper names are never another keyword's word.** If the Yiddish of a symbol's base name or
+    of a label is the word (or a variant) of a keyword whose English is not that name, the symbol
+    is unwrapped with the new reason `keyword-word` (fallback `untranslated`, `words` the English
+    names): Mode B would read the name as the keyword. The label `get:` → קריגן and `set:` →
+    שטעלן (the words of `get` and `set`) are allowed, because their keywords are those names.
+11. **`requirementFallbacks` reach B→C through `CompiledBibliotek.fallbacks`, not
+    `FallbackTable.builtIn`**, which W04's locked test (`W04_2_Fallbacks`,
+    `emptyTablesAndTheProjectFileName`) fixes as empty. The commands merge the compiled table in
+    front of a project's `gikh-fallbacks.yaml`; an entry the project file restates is taken from
+    the file.
+12. **B→C's dictionaries** are `ModeCDictionaries(keywords:fallbacks:bibliotek:macros:)`; the
+    commands use `CompiledBibliotek.modeCDictionaries`. `gikh verify`'s B→C→B round trip keeps
+    W05's dictionaries (dictionary-5 rewrites are `fallback` entries that C→B restores anyway).
+13. **The implicit import** (§16.1 item 3) is written by `gikh implicit-imports <file>`, which the
+    build plugin runs for every target with `.gikh` files that depends (directly or through
+    targets) on the `ביבליאָטעק` product. `gikh compile` does not link ביבליאטעק yet, so it does not
+    add the file; it only rejects `_GikhImplicitImports.gikh`.
+14. **`gikh bridge --diff a b --module M`** uses `bibliotek/config.yaml` when M is in one of its
+    groups, and otherwise a one-group configuration named M.
+15. **Re-export imports** are written in the order of the group's `reexports` list.
+16. **Attributes found on the real SDK:** `@warn_unqualified_access` is copied (`Sequence.max()`);
+    a result-builder attribute (`@ViewBuilder var body`, any custom attribute whose name ends in
+    `Builder`) is dropped, as it shapes only the original's body; on a property, a property-wrapper
+    attribute (`@Binding var document`, any other upper-case custom attribute except a global
+    actor) and `@_projectedValueProperty` are dropped: the forwarding property reads and writes
+    the wrapped value.
+17. **`--verify-dictionary` compares in the manifest's order:** module entries in configuration
+    order (files are read in the generator's file order), then the declaration entries sorted
+    by namespace and English signature, because one namespace's wrappers can sit in several files
+    (`Swift.String` members read from Foundation's interface go to Foundation's file).
+18. **`@main`** is written in English by B→C through dictionary 5 (`{english: main, yiddish:
+    הויפּט, module: Swift}`), like an attribute macro: A→B writes the attribute's name in Yiddish.
+19. **`--lexicon <dir>` in `to-yiddish`/`to-english`** leaves dictionaries 2 and 5 out: they were
+    generated with the compiled lexicon, and mixing them with another vocabulary writes names in
+    two vocabularies (W06's fixtures use their own lexicon).

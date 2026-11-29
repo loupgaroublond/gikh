@@ -17,12 +17,18 @@ public struct InterfaceSymbol: Hashable, Sendable, Comparable, CustomStringConve
     /// Ordered by namespace path, then signature text, then kind raw value, each compared by
     /// Unicode scalar values.
     public static func < (lhs: InterfaceSymbol, rhs: InterfaceSymbol) -> Bool {
-        fatalError("unimplemented: W07")
+        if !BibliotekRules.sameScalars(lhs.namespace.path, rhs.namespace.path) {
+            return BibliotekRules.scalarLess(lhs.namespace.path, rhs.namespace.path)
+        }
+        if !BibliotekRules.sameScalars(lhs.english.text, rhs.english.text) {
+            return BibliotekRules.scalarLess(lhs.english.text, rhs.english.text)
+        }
+        return BibliotekRules.scalarLess(lhs.kind.rawValue, rhs.kind.rawValue)
     }
 
     /// `<namespace> <kind> <signature>`, for example `Kit.Box func map(_:)`.
     public var description: String {
-        fatalError("unimplemented: W07")
+        "\(namespace.path) \(kind.rawValue) \(english.text)"
     }
 }
 
@@ -41,7 +47,7 @@ public struct InterfaceDiffResult: Hashable, Sendable {
     /// One line per symbol, `+ <symbol>` for every added one then `- <symbol>` for every
     /// removed one, each line ending in `\n`; the empty string when both lists are empty.
     public var text: String {
-        fatalError("unimplemented: W07")
+        added.map { "+ \($0)\n" }.joined() + removed.map { "- \($0)\n" }.joined()
     }
 }
 
@@ -52,13 +58,22 @@ public enum InterfaceDiff {
     public static func symbols(in interfaces: [InterfaceText], config: BibliotekConfig) throws(BibliotekError)
         -> Set<InterfaceSymbol>
     {
-        fatalError("unimplemented: W07")
+        var result: Set<InterfaceSymbol> = []
+        for interface in interfaces {
+            for d in try InterfaceReader.declarations(in: interface, config: config)
+            where d.skip != .deprecated && d.skip != .unavailable {
+                result.insert(InterfaceSymbol(namespace: d.namespace, kind: d.kind, english: d.english))
+            }
+        }
+        return result
     }
 
     /// Compares `old` with `new` (each one or more interfaces of the same modules).
     public static func diff(old: [InterfaceText], new: [InterfaceText], config: BibliotekConfig)
         throws(BibliotekError) -> InterfaceDiffResult
     {
-        fatalError("unimplemented: W07")
+        let before = try symbols(in: old, config: config)
+        let after = try symbols(in: new, config: config)
+        return InterfaceDiffResult(added: after.subtracting(before).sorted(), removed: before.subtracting(after).sorted())
     }
 }

@@ -17,6 +17,10 @@ let usage = """
            gikh lexicon --keyword-table <directory>
            gikh lexicon --spelling-table <directory>
            gikh lexicon --compiled-lexicon <directory>
+           gikh bridge --generate [--check] | --missing-words | --forms [<dir>] | --verify-dictionary
+                       | --lexicon-check | --coverage | --diff <old> <new> [--module <name>]
+                       | --package-interface ArgumentParser   [--sdk <path>]
+           gikh implicit-imports <output.swift>
            gikh --version
     """
 
@@ -52,6 +56,10 @@ case "fallbacks":
     exit(fallbacksCommand(Array(arguments.dropFirst())))
 case "lexicon":
     exit(lexiconCommand(Array(arguments.dropFirst())))
+case "implicit-imports":
+    exit(implicitImportsCommand(Array(arguments.dropFirst())))
+case "bridge":
+    exit(bridgeCommand(Array(arguments.dropFirst())))
 case "-h", "--help", "help":
     print(usage)
 default:

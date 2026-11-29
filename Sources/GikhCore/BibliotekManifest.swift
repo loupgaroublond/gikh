@@ -93,26 +93,27 @@ public struct BibliotekManifest: Hashable, Sendable {
     }
 
     /// The canonical YAML text (BG §9.1): what `bibliotek/manifest.yaml` contains, byte for byte.
-    public var text: String {
-        fatalError("unimplemented: W07")
-    }
+    public var text: String { BibliotekManifestText.render(self) }
 
     /// The Swift source of `Sources/GikhCore/Generated/CompiledBibliotek.swift` (BG §8.4): the
     /// manifest text and the dictionary-5 text embedded as two raw string constants, so the
     /// `gikh` binary needs no file at run time.
     public static func compiledSource(manifestText: String, macrosAndSelectorsText: String) -> String {
-        fatalError("unimplemented: W07")
+        BibliotekManifestText.compiledSource(manifestText: manifestText, macrosAndSelectorsText: macrosAndSelectorsText)
     }
 
     /// Parses a manifest written by ``text``. `load(SourceText(text: m.text, file: f)) == m`.
     public static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekManifest {
-        fatalError("unimplemented: W07")
+        try BibliotekManifestText.load(source)
     }
 
     /// The fallback contexts of the wrapped entry whose Yiddish signature is `yiddish` in
     /// `namespace` (B→C, BG §16.1), or `[]` when there is none.
     public func fallbackContexts(of yiddish: Signature, in namespace: Namespace) -> [FallbackClass] {
-        fatalError("unimplemented: W07")
+        entries.first {
+            BibliotekRules.sameScalars($0.namespace.path, namespace.path)
+                && BibliotekRules.sameScalars($0.yiddish.text, yiddish.text)
+        }?.fallback ?? []
     }
 
     /// The built-in part of W04's fallback table (docs/b-to-c.md §4.4, BG §16.1): one
@@ -123,7 +124,21 @@ public struct BibliotekManifest: Hashable, Sendable {
     /// namespace path, `member` / `englishMember` = the Yiddish / English base names, `task` =
     /// ``fallbackTasks``[.requirement], `location` nil.
     public var requirementFallbacks: [FallbackEntry] {
-        fatalError("unimplemented: W07")
+        entries.compactMap { entry in
+            guard entry.fallback.contains(.requirement), entry.english.baseName != "init" else { return nil }
+            let path = entry.namespace.path
+            let parts = path.split(separator: ".", omittingEmptySubsequences: false).map(String.init)
+            let parent = parts.dropLast().joined(separator: ".")
+            let last = parts.last ?? path
+            let protocolEntry = entries.first {
+                $0.kind == .type && BibliotekRules.sameScalars($0.namespace.path, parent)
+                    && BibliotekRules.sameScalars($0.english.text, last)
+            }
+            return FallbackEntry(
+                kind: .requirement, protocolName: protocolEntry?.yiddish.text ?? last, englishProtocol: path,
+                member: entry.yiddish.baseName, englishMember: entry.english.baseName,
+                task: fallbackTasks[.requirement] ?? "", location: nil)
+        }
     }
 
     /// Dictionary 2 as data (BG §9.3): first one entry per module in namespace
@@ -131,6 +146,16 @@ public struct BibliotekManifest: Hashable, Sendable {
     /// name, both plain), then one per ``entries`` item, all with `dictionary: .bibliotek` and
     /// `location: nil`, in that order.
     public var dictionaryEntries: [DictionaryEntry] {
-        fatalError("unimplemented: W07")
+        modules.map {
+            DictionaryEntry(
+                dictionary: .bibliotek, namespace: BibliotekDictionary.moduleNamespace,
+                english: Signature(baseName: $0.english, argumentLabels: nil),
+                yiddish: Signature(baseName: $0.yiddish, argumentLabels: nil), location: nil)
+        }
+            + entries.map {
+                DictionaryEntry(
+                    dictionary: .bibliotek, namespace: $0.namespace, english: $0.english, yiddish: $0.yiddish,
+                    location: nil)
+            }
     }
 }

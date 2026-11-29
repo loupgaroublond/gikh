@@ -15,7 +15,7 @@ public enum MacroSelectorDictionary {
     /// namespace: `selectorNamespace(of: Namespace("AppKit.NSApplication"))` is
     /// `#selector.AppKit.NSApplication`.
     public static func selectorNamespace(of type: Namespace) -> Namespace {
-        fatalError("unimplemented: W07")
+        Namespace("#selector." + type.path)
     }
 
     /// One loaded entry: the dictionary entry and the task that tracks it.
@@ -39,6 +39,6 @@ public enum MacroSelectorDictionary {
     /// Then the entries go through ``NameMap/init(entries:)`` (a failure is
     /// ``BibliotekError/nameMap(_:)``); callers merge them with dictionaries 1–3 in one ``NameMap``.
     public static func load(_ source: SourceText) throws(BibliotekError) -> [Entry] {
-        fatalError("unimplemented: W07")
+        try MacroSelectorLoader.load(source)
     }
 }
