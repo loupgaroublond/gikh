@@ -9,13 +9,13 @@ public typealias ״שלאנג = Pile::Queue
 public typealias ״שטאפל = Pile::Stack
 
 extension Pile::Queue {
-    @_transparent public func שפיץ() -> Swift::Int? {
+    @_disfavoredOverload @_transparent public func שפיץ() -> Swift::Int? {
         self.top()
     }
 }
 
 extension Pile::Stack {
-    @_transparent public func שפיץ() -> Swift::Int? {
+    @_disfavoredOverload @_transparent public func שפיץ() -> Swift::Int? {
         self.top()
     }
 }
