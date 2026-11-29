@@ -117,6 +117,19 @@ public struct Verifier: Sendable {
     /// ``VerifyProblem/Kind``'s cases (docs/fmt-and-verify.md §6.1). Empty for fmt output.
     /// `gikhPath` is passed to B→C as is.
     public func verify(_ text: String, gikhPath: String) -> [VerifyProblem] {
+        verify(text, gikhPath: gikhPath) { (modeC, keywords) throws(CToBError) -> String in
+            try CToB.transpile(modeC.text, sourceMap: modeC.sourceMap, keywords: keywords)
+        }
+    }
+
+    /// ``verify(_:gikhPath:)`` with the C→B step of the round trip (§6.1 item 5) given by the
+    /// caller: `restore` gets B→C's output and the keyword table and returns the Mode B text to
+    /// compare byte for byte. A test seam (task 0086); the command line uses
+    /// ``verify(_:gikhPath:)``, which passes `CToB.transpile`.
+    public func verify(
+        _ text: String, gikhPath: String,
+        restoring restore: (ModeCFile, KeywordTable) throws(CToBError) -> String
+    ) -> [VerifyProblem] {
         // 1. Lex, removing markers inside tokens.
         let repaired: RepairedLexing
         do {
@@ -153,7 +166,7 @@ public struct Verifier: Sendable {
         problems += markerProblems(repaired, formatted: ModeBFormatter.annotate(spelled.bareTokens))
 
         // 5. B→C→B, only for a file that is otherwise in fmt form.
-        if problems.isEmpty, let problem = roundTripProblem(text, gikhPath: gikhPath) {
+        if problems.isEmpty, let problem = roundTripProblem(text, gikhPath: gikhPath, restore: restore) {
             problems.append(problem)
         }
 
@@ -213,7 +226,10 @@ public struct Verifier: Sendable {
 
     // MARK: B→C→B (§6.1 item 5)
 
-    private func roundTripProblem(_ text: String, gikhPath: String) -> VerifyProblem? {
+    private func roundTripProblem(
+        _ text: String, gikhPath: String,
+        restore: (ModeCFile, KeywordTable) throws(CToBError) -> String
+    ) -> VerifyProblem? {
         let start = TextPosition(offset: 0, utf8Offset: 0, line: 1, column: 1)
         let modeC: ModeCFile
         do {
@@ -229,7 +245,7 @@ public struct Verifier: Sendable {
         }
         let back: String
         do {
-            back = try CToB.transpile(modeC.text, sourceMap: modeC.sourceMap, keywords: keywords)
+            back = try restore(modeC, keywords)
         } catch {
             var position = start
             if case .sourceMapMismatch(let entry) = error {
