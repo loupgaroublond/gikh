@@ -51,3 +51,48 @@ public enum LexiconCheck {
         return missing
     }
 }
+
+// MARK: Task 0102 (D-0054): entries that respelling would merge
+
+/// Two lexicon entries whose words differ as written but are the same word once respelled
+/// (`Orthography.normalize`, then every recorded variant in official spelling): A→B would write
+/// both names alike, and B→A could not tell them apart (D-0054).
+public struct RespellingMerge: Hashable, Sendable {
+    /// The word both entries end as, in official spelling.
+    public var official: String
+    /// The earlier entry, in ``Lexicon/entries`` order.
+    public var first: EntryReference
+    /// The later entry.
+    public var second: EntryReference
+
+    public init(official: String, first: EntryReference, second: EntryReference) {
+        self.official = official
+        self.first = first
+        self.second = second
+    }
+
+    /// `two entries are both written '<official>' after respelling: <second>; earlier: <first>`,
+    /// each entry written `<file>:<line> [<tier>] <yiddish> = <english>`, followed by
+    /// ` (sense: <sense>)` when it has one (as `gikh lexicon` writes an entry).
+    public var message: String {
+        "two entries are both written '\(official)' after respelling: \(Self.describe(second)); earlier: \(Self.describe(first))"
+    }
+
+    private static func describe(_ reference: EntryReference) -> String {
+        var text = "\(reference.location) [\(reference.tier.rawValue)] \(reference.yiddish)"
+        if let english = reference.english { text += " = \(english)" }
+        if let sense = reference.sense { text += " (sense: \(sense))" }
+        return text
+    }
+}
+
+extension LexiconCheck {
+
+    /// Every pair of entries of `lexicon.entries` whose words are equal after respelling with
+    /// `spellings` but differ as written (exact scalars); each later entry paired with the first
+    /// such earlier entry (D-0054, task 0102).
+    public static func respellingMerges(in lexicon: Lexicon, spellings: SpellingTable) -> [RespellingMerge] {
+        // Phase 1 of task 0102: the declaration only; the rule comes in phase 2.
+        []
+    }
+}
