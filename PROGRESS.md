@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T17:47Z.
+Last updated: 2026-11-29T17:55Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,11 +162,11 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T17:47Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T17:55Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-w06 (opus) | Independent review of W06 at `2935b58`: every exit check, own probes, the five-app round trip reproduced | `.worktrees/w06-review` | `evidence/W06/review.md` (in the workspace) | 21:45Z |
+| tests-w06 (sonnet) | 0089 and 0090: tests before the fix for the W06 review's findings (A↔B and keywords; operators), then impl-w06 implements | `.worktrees/t0089` | `evidence/W06/0089-tests-report.md` (in the workspace) | 20:25Z |
 | impl-w07 (opus) | 0064 (with 0076): W07 implementation against the 67 held tests; real SDK generation; the five apps again with dictionaries 2 and 5 | `.worktrees/w07-impl` (on the held tests, change `rrvzmullxpky`) | `evidence/W07/implementation-report.md` (in the workspace) | 23:50Z |
 | orchestrator | every non-GUI check on the W06 merge | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w06-merged.log` | 18:30Z |
 
@@ -176,14 +176,17 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 were changed by reviewed lock changes (D-0048, D-0050). Left open: the `#` keywords (task 0088,
 D-0049).
 
-**W06 is implemented and merged at `2935b58`; its checks and review are running.** A→B and B→A,
+**W06 is implemented and merged at `2935b58`; reviewed with one must-fix; not done yet.** A→B and B→A,
 the compiler index reader, the project dictionary writer, the compiled lexicon, `gikh
 to-yiddish`, `to-english`, `to-hybrid`. 396 tests pass (27 are W06's, locked before the merge,
 byte-equal to what their author delivered). All 42 files of the five example apps go to Yiddish
 and back byte for byte; 10 names stay English, all the two-sense word `set` (W07's `senses:`).
 Three check scripts expected unpointed words and were corrected by their author before the lock
-(D-0047). Known gap, to be a task after the review: A→B and B→A still format with the
-keyword-unaware formatter.
+(D-0047). The independent reviewer (`evidence/W06/review.md`) agrees on W06.1–W06.5, reproduced the five
+apps (42 of 42, no parse error in the Mode C) and found nothing bent. Must-fix F1: A↔B does not
+know D-0045, so `to-english` and `to-yiddish` can turn a name into a keyword (task 0089,
+D-0051). Should-fix F2: an operator declaration makes `to-yiddish` exit 1 (task 0090). Smaller
+points: task 0091. W06 counts as done when 0089 has landed and the checks pass.
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
