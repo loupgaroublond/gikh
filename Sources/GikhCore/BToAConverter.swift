@@ -10,12 +10,13 @@ enum BToAConverter {
     static func transpile(
         _ modeB: String, gikhPath: String, module: String, dictionaries: ABDictionaries, index: CompilerIndex?
     ) throws(ABError) -> BToAResult {
-        // 1. fmt.
-        let formatted: String
+        // 1. Keyword-aware fmt (D-0051 item 3): a keyword's variant stays as written, so the lexer
+        // reads it as the name the build compiles; it is reported, at its place in the input.
+        let formatted: FormattedModeB
         let lexed: LexedModeB
         do {
-            formatted = try ModeBFormatter.format(modeB, spellings: dictionaries.spellings).text
-            lexed = try ModeBLexer(keywords: dictionaries.keywords).lex(formatted)
+            formatted = try ModeBFormatter.format(modeB, spellings: dictionaries.spellings, keywords: dictionaries.keywords)
+            lexed = try ModeBLexer(keywords: dictionaries.keywords).lex(formatted.text)
         } catch {
             throw .modeB(error)
         }
@@ -37,7 +38,8 @@ enum BToAConverter {
         }
         // 3. Output.
         let text = converter.run()
-        return BToAResult(text: text, warnings: warnings + converter.warnings)
+        return BToAResult(
+            text: text, warnings: warnings + converter.warnings, keywordVariants: formatted.keywordVariants)
     }
 
     /// A signature group (§6.2 step 3).
@@ -82,9 +84,10 @@ enum BToAConverter {
             self.parsed = parsed
             self.module = module
             self.dictionaries = dictionaries
-            let spellings = dictionaries.spellings
-            self.entries = ABEntryIndex(dictionaries) { ABEntryIndex.formatted($0, spellings: spellings) }
-            self.words = ABWords(lexicon: dictionaries.lexicon, spellings: spellings)
+            // Entries and words in keyword-aware fmt spelling, as the file was formatted (D-0051 item 4).
+            let spelling = ABSpelling(spellings: dictionaries.spellings, keywords: dictionaries.keywords)
+            self.entries = ABEntryIndex(dictionaries, respellings: [spelling.formatted, spelling.official])
+            self.words = ABWords(lexicon: dictionaries.lexicon, spelling: spelling)
             for (i, token) in lexed.tokens.enumerated() where token.kind == .word {
                 wordAtOutputStart[token.outputUTF8Range.lowerBound] = i
             }

@@ -45,27 +45,27 @@ struct ABEntryIndex {
     /// Every entry of dictionaries 2, 3 and 5 in namespace `#macro`, `#module` or `#selector…`.
     private let special: [DictionaryEntry]
 
-    /// `respell` is applied to every Yiddish name and label of every entry (B→A passes the
-    /// spelling of `fmt`, so entries compare with the names of a formatted file; AB §6.1).
-    init(_ dictionaries: ABDictionaries, respell: ((String) -> String)? = nil) {
-        var all = dictionaries.bibliotek + dictionaries.project + dictionaries.macrosAndSelectors
-        if let respell {
-            all = all.map { entry in
+    /// Each of `respellings` is applied to every Yiddish name and label of every entry, and every
+    /// distinct result is an entry of the index, the first respelling's first (B→A passes the
+    /// spellings a formatted file can hold, so entries compare with its names; AB §6.1, D-0051).
+    /// No respelling: the entries as given.
+    init(_ dictionaries: ABDictionaries, respellings: [(String) -> String] = []) {
+        let given = dictionaries.bibliotek + dictionaries.project + dictionaries.macrosAndSelectors
+        var all: [DictionaryEntry] = respellings.isEmpty ? given : []
+        var seen = Set<DictionaryEntry>()
+        for respell in respellings {
+            for entry in given {
                 var entry = entry
                 entry.yiddish = Signature(
                     baseName: respell(entry.yiddish.baseName),
                     argumentLabels: entry.yiddish.argumentLabels?.map { $0 == "_" ? $0 : respell($0) })
-                return entry
+                if seen.insert(entry).inserted { all.append(entry) }
             }
         }
         declarations = all.filter { $0.dictionary != .macrosAndSelectors && !$0.namespace.path.hasPrefix("#") }
         special = all.filter { $0.namespace.path.hasPrefix("#") }
     }
 
-    /// What `fmt` makes of the code words of `text` (normalization, recorded variants).
-    static func formatted(_ text: String, spellings: SpellingTable) -> String {
-        HebrewText.string(ModeBFormatter.spellWord(Array(text.unicodeScalars), spellings: spellings).scalars)
-    }
 
     enum Direction { case toYiddish, toEnglish }
 
@@ -249,11 +249,54 @@ enum ABSyntax {
     }
 }
 
+/// How the command line's `fmt` writes a Yiddish name (D-0045, D-0051): normalized, recorded
+/// variants rewritten, except a variant of a keyword's word, which stays as written.
+struct ABSpelling: Sendable {
+    let spellings: SpellingTable
+    let keywords: KeywordTable
+    /// A keyword's Yiddish word (exact scalars) → its English word.
+    private let keywordWords: [[Unicode.Scalar]: String]
+
+    init(spellings: SpellingTable, keywords: KeywordTable) {
+        self.spellings = spellings
+        self.keywords = keywords
+        var keywordWords: [[Unicode.Scalar]: String] = [:]
+        for row in keywords.rows { keywordWords[Array(row.yiddish.unicodeScalars)] = row.english }
+        self.keywordWords = keywordWords
+    }
+
+    /// What keyword-aware `fmt` (`ModeBFormatter.format(_:spellings:keywords:)`) makes of the
+    /// code words of `text`. Lexicon words and dictionary entries are compared in this spelling
+    /// (D-0051 item 4): a keyword's variant is never folded onto the keyword's word.
+    func formatted(_ text: String) -> String {
+        HebrewText.string(
+            ModeBFormatter.spellWord(Array(text.unicodeScalars), spellings: spellings, keywordWords: keywordWords).scalars)
+    }
+
+    /// What `fmt` without the keyword exception makes of the code words of `text`: every recorded
+    /// variant in official spelling. A→B writes a translated name this way once the name as a whole
+    /// is known not to be a keyword's word (D-0051 items 1–2), so its output holds no variant
+    /// `verify` would report, not even inside a compound name.
+    func official(_ text: String) -> String {
+        HebrewText.string(ModeBFormatter.spellWord(Array(text.unicodeScalars), spellings: spellings).scalars)
+    }
+
+    /// The keyword a whole name would be read as once its words are in official spelling (D-0051
+    /// item 1): the name itself is a keyword's word, or every recorded variant rewritten makes it
+    /// one. Returns the keyword's English and its own Yiddish word.
+    func keyword(readingName name: String) -> (english: String, yiddish: String)? {
+        let official = official(name)
+        guard let english = keywords.english(forYiddish: official) else { return nil }
+        return (english, official)
+    }
+}
+
 /// The English readings of Yiddish words, as B→A reads names (AB §6.2 step 2), shared with A→B's
 /// check of which declarations need a dictionary-3 entry (AB §5.2), so both agree.
 ///
-/// - Words are keyed in the spelling `fmt` gives them (normalized, recorded variants rewritten),
-///   because B→A reads a formatted file (task 0052).
+/// - Words are keyed in the spelling keyword-aware `fmt` gives them (normalized, recorded variants
+///   rewritten, a keyword's variant left as written), because B→A reads a formatted file (task
+///   0052, D-0051 item 4).
 /// - A reading from a `keyword: true` entry is used only when the word has no other reading: a
 ///   Swift keyword spelling is never a plain name in Mode A, so where a word is both a name word
 ///   and a keyword's word, a name means the name word. (With the table built from the same
@@ -261,11 +304,16 @@ enum ABSyntax {
 struct ABWords {
     private let readings: [[Unicode.Scalar]: [LexiconEntry]]
 
-    init(lexicon: Lexicon, spellings: SpellingTable) {
+    init(lexicon: Lexicon, spelling: ABSpelling) {
         var readings: [[Unicode.Scalar]: [LexiconEntry]] = [:]
+        // Each word under its keyword-aware spelling (a whole name: a keyword's variant stays as
+        // written) and, if different, its official spelling (the same word inside a compound name,
+        // which A→B writes in official spelling and which can never be read as a keyword).
         for entry in lexicon.entries where entry.english != nil {
-            readings[Array(ABEntryIndex.formatted(entry.yiddish, spellings: spellings).unicodeScalars), default: []]
-                .append(entry)
+            let keys = [spelling.formatted(entry.yiddish), spelling.official(entry.yiddish)]
+            for (i, key) in keys.enumerated() where i == 0 || !HebrewText.sameScalars(key, keys[0]) {
+                readings[Array(key.unicodeScalars), default: []].append(entry)
+            }
         }
         for (word, entries) in readings where entries.contains(where: \.keyword) && entries.contains(where: { !$0.keyword }) {
             readings[word] = entries.filter { !$0.keyword }

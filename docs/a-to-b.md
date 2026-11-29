@@ -155,11 +155,21 @@ For each name, in this order:
 3. **Word by word**: `NameConverter.toYiddish` (LF §5.1). A word with no entry stays English inside
    the name and gets an `untranslatedWord` warning (W06.5); a word with several senses stays
    English and gets an `ambiguousWord` warning listing the senses' Yiddish.
-4. **Keyword collision.** If the whole Yiddish name equals the Yiddish of a dictionary-1 row whose
-   English is not the name itself, the Mode B lexer would read it as that keyword (ML §1): the name
-   stays English, with a `keywordCollision` warning (QUESTIONS B5). (A contextual keyword used as
-   a name, `var get`, is not a collision: its Yiddish is its own keyword's word, the lexer converts
-   it back to `get`, and swift-syntax reads a name, exactly as in English.)
+4. **Keyword collision** (D-0051 item 1). The whole Yiddish name is compared with the keyword
+   table **as `fmt` will write it**: every recorded variant in official spelling. If that is the
+   Yiddish of a dictionary-1 row whose English is not the name itself, the Mode B lexer would read
+   it as that keyword (ML §1), or `fmt` would have to leave a variant of the keyword's word in the
+   file: the name stays English, with a `keywordCollision` warning whose `<y>` is the keyword's own
+   word (QUESTIONS B5). This covers a name whose Yiddish is the keyword's word and one whose Yiddish
+   is a recorded variant of it (`שאפן` for `שאַפֿן`, init), from the lexicon or from a dictionary
+   entry. (A contextual keyword used as a name, `var get`, is not a collision: its Yiddish is its
+   own keyword's word, the lexer converts it back to `get`, and swift-syntax reads a name, exactly
+   as in English.) A name A→B leaves exactly as written (a non-ASCII Mode A name) is not tested:
+   it gets its `untranslatedWord` warning, and if it is a keyword's variant, the formatting step
+   reports it (§4.6).
+5. **Written form.** A translated name is written in official spelling (every recorded variant
+   rewritten, also inside a compound name such as `איז־אָפֿן`, where it cannot be read as a
+   keyword), so the output holds no variant that `gikh verify` would report.
 
 Step 2 is "resolution by name": it does not know which declaration an occurrence refers to, only
 its spelling. That is enough for the example apps (R§3) and for every case W06's criteria name.
@@ -205,11 +215,14 @@ lexicon has them; none occurs in the apps (they would need dictionary-5 treatmen
 
 ### 4.6 Formatting
 
-The result of §4.2–§4.4 is formatted with `ModeBFormatter.format(_, spellings:)` (W05): code words
-are normalized and recorded variants rewritten (a no-op for names that came from the lexicon,
-which are official spellings in stored form), and the markers of the rule are placed. So A→B's
-output is in fmt form by construction (W06.1), `gikh verify` passes on it when B→C→B does, and
-`gikh fmt` leaves it unchanged.
+The result of §4.2–§4.4 is formatted with the keyword-aware
+`ModeBFormatter.format(_, spellings:, keywords:)` (D-0045, D-0051 item 2): code words are
+normalized and recorded variants rewritten, except a variant of a keyword's word, which stays as
+written, and the markers of the rule are placed. So A→B's output is in fmt form by construction
+(W06.1), and `gikh fmt` leaves it unchanged. After §4.2 steps 4–5 the only variant of a keyword's
+word that can be left is in a name A→B kept as written; it is returned in
+`AToBResult.keywordVariants` with its position in the output (what `gikh verify` of the output
+reports), and `gikh to-yiddish` prints it as `gikh fmt` does (§8.2).
 
 ---
 
@@ -236,7 +249,11 @@ Two kinds of entries, and nothing else:
    case) whose Yiddish signature does not give back its English signature word by word
    (`NameConverter.toEnglish` of the base name or a label is ambiguous or differs), A→B returns an
    entry in `AToBResult.projectAdditions`, which `gikh to-yiddish` appends to the file (§5.3). The
-   only cause today is a Yiddish word shared by several English words. The design doc's example:
+   only cause today is a Yiddish word shared by several English words. **No entry** is asked for
+   an operator (`==`, `+`, `prefix -`) or for a declaration whose base A→B left exactly as written
+   (a non-ASCII Mode A name, a name kept English): neither can be written as an entry, and B→A
+   gives either back as written (D-0051 item 6). The test is done as B→A reads the name: its
+   Yiddish in keyword-aware `fmt` spelling, converted with the readings of §11 item 2. The design doc's example:
    `load(from:)` in `Box` and `load(of:)` in `Crate` both become `לאדן(פון:)`; B→A needs the two
    entries to give each declaration back its English, and with the index, every reference too.
    An entry already in the file (same namespace and English signature) is not added again.
@@ -268,9 +285,19 @@ tables cannot derive, so a lexicon change regenerates everything else.
 
 ### 6.1 The pipeline
 
-1. `ModeBFormatter.format(text, spellings:)` (normalization and recorded variants; markers placed).
-   A lexer error throws `ABError.modeB`. This makes B→A accept a `.gikh` file that is not in fmt
-   form, with variant spellings or presentation forms, as `fmt` would read it.
+1. The keyword-aware `ModeBFormatter.format(text, spellings:, keywords:)` (normalization and
+   recorded variants; markers placed; D-0051 item 3). A lexer error throws `ABError.modeB`. This
+   makes B→A accept a `.gikh` file that is not in fmt form, with variant spellings or presentation
+   forms, as `fmt` would read it. A variant of a keyword's word stays as written, so the lexer
+   reads it as the name the build compiles, never as the keyword; it is returned in
+   `BToAResult.keywordVariants` (positions in the input), and `gikh to-english` prints it as
+   `gikh verify` reports it. The name is then read as any other (§6.2): a lexicon word or a
+   dictionary entry with that exact spelling gives its English; otherwise it is written as it
+   stands, with `untranslatedYiddish`.
+   Lexicon words and dictionary entries are compared in the spellings a formatted file can hold
+   (D-0051 item 4): their keyword-aware `fmt` spelling (a keyword's variant is never folded onto
+   the keyword's word) and, where different, their official spelling (how A→B writes a word inside a
+   compound name, §4.2 step 5).
 2. `ModeBParser.parse(_, keywords:)` (W03): tokens, the parse text, roles, keyword uses. Syntax
    errors do not stop B→A (it converts a project that does not build, W06.4).
 3. Output, token by token: a marker writes nothing; a name writes its English (§6.2); every other
@@ -405,7 +432,15 @@ For a group, `<n>` is the group's Yiddish signature (`לאדן(פון:)`) and ea
 `<namespace>.<English signature>` (`Store.Box.load(from:)`); for a word in no group, `<n>` is the
 name and the candidates are English words.
 
-### 7.3 Summary lines
+### 7.3 Keyword variants
+
+A variant of a keyword's word left in a name (A→B: in a name kept as written, in the output; B→A:
+in the input) is not an `ABWarning`; it is a `KeywordVariant` (D-0045) in
+`AToBResult.keywordVariants` / `BToAResult.keywordVariants`, and the commands print it as `gikh fmt`
+does: `<file>:<line>:<column>: warning: "<variant>" is a spelling variant of the keyword "<word>"
+(<keyword>); write it as "<word>" if the keyword is meant, or in backticks if it is a name`.
+
+### 7.4 Summary lines
 
 After all files, `gikh to-yiddish` prints `to-yiddish: <f> files, <k> names stay English;
 untranslated words: <w₁>, <w₂>, …` (or `none`), and `gikh to-english` prints `to-english: <f>
@@ -437,14 +472,18 @@ Common options: `--project <dir>` (dictionary 3, §5.3), `--module <English name
 
 ### 8.2 `gikh to-yiddish`
 
-Mode A → A→B (W06); Mode C → C→B (W05, unchanged); Mode B → `fmt` of it. Writes `<stem>.gikh`.
+Mode A → A→B (W06); Mode C → C→B (W05, unchanged); Mode B → keyword-aware `fmt` of it, exactly
+what `gikh fmt` writes. Writes `<stem>.gikh`. Keyword variants (§7.3) are printed with the file
+they are in: for Mode B input the input path; for Mode A input the output path
+(`<dir>/<relative path>/<stem>.gikh`, or `<stdout>` when the result goes to standard output).
 Then appends the additions to `לעקסיקאן.yaml` (§5.3). Exit 0 when every file converted (warnings
 do not fail it: W06.5 asks that missing words be reported, not refused); 1 on any error (each as
 `<file>:<line>:<column>: error: <message>`; files that converted are still written); 64 for usage.
 
 ### 8.3 `gikh to-english`
 
-Mode B → B→A; Mode C → C→B then B→A; Mode A → copied. Writes `<stem>.swift`.
+Mode B → B→A; Mode C → C→B then B→A; Mode A → copied. Writes `<stem>.swift`. Keyword variants
+(§7.3) are printed with the input path, before the file's `ABWarning` lines.
 `--index-store <dir>`: the store (§6.3), read once with `CompilerIndex.load`. `gikhPath` for each
 `.gikh` file is its absolute standardized path, the path the plugin passes to B→C (BC §8.1). Exit
 codes as `to-yiddish`.
@@ -587,3 +626,10 @@ Points this document left open or stated slightly differently, as the code does 
    project dictionary entry …`) and the command exits 1.
 9. **`gikh to-yiddish` with one Mode C file and no option** keeps W05's behaviour byte for byte;
    every other call goes through the W06 command, which routes each file by `SourceMode.detect`.
+10. **D-0051 (tasks 0089, 0090).** A↔B never makes or reads a keyword through a spelling change:
+    the collision test on the name as `fmt` writes it (§4.2 step 4), translated names written in
+    official spelling (step 5), keyword-aware `fmt` in A→B (§4.6), B→A (§6.1) and `to-yiddish` of
+    Mode B (§8.2), keyword variants reported (§7.3), lexicon words and entries compared in
+    keyword-aware and official spelling (§6.1). No dictionary-3 entry for an operator or a name
+    left as written (§5.2). Item 1 changes item 1 above: lookups use keyword-aware spelling, plus
+    official spelling for words inside compound names.

@@ -64,15 +64,26 @@ enum AToBConverter {
         }
         result.append(contentsOf: flipped[copied...])
 
-        // 6. fmt.
-        let formatted: String
+        // 6. Keyword-aware fmt (D-0051 item 2): a keyword's variant left in a name stays as written
+        // and is reported. The report is fmt's of the output itself (fmt is idempotent), so its
+        // positions are where `verify` of the output puts them, markers counted.
+        let formatted: FormattedModeB
+        let variants: [KeywordVariant]
         do {
-            formatted = try ModeBFormatter.format(String(result), spellings: dictionaries.spellings).text
+            formatted = try ModeBFormatter.format(
+                String(result), spellings: dictionaries.spellings, keywords: dictionaries.keywords)
+            variants =
+                formatted.keywordVariants.isEmpty
+                ? []
+                : try ModeBFormatter.format(
+                    formatted.text, spellings: dictionaries.spellings, keywords: dictionaries.keywords
+                ).keywordVariants
         } catch {
             throw .slashes(error)
         }
         return AToBResult(
-            text: formatted, warnings: ordered, untranslatedWords: pass.untranslatedWords, projectAdditions: additions)
+            text: formatted.text, warnings: ordered, untranslatedWords: pass.untranslatedWords,
+            projectAdditions: additions, keywordVariants: variants)
     }
 
     static func scalarIndexByUTF8(_ positions: [TextPosition]) -> [Int: Int] {
@@ -185,6 +196,7 @@ enum AToBConverter {
         let converter: NameConverter
         let entries: ABEntryIndex
         let words: ABWords
+        let spelling: ABSpelling
 
         var replacements: [Replacement] = []
         /// (scalar offset in the rewritten text, kind), in token order.
@@ -199,7 +211,8 @@ enum AToBConverter {
             self.scalarAt = AToBConverter.scalarIndexByUTF8(positions)
             self.converter = NameConverter(lexicon: dictionaries.lexicon)
             self.entries = ABEntryIndex(dictionaries)
-            self.words = ABWords(lexicon: dictionaries.lexicon, spellings: dictionaries.spellings)
+            self.spelling = ABSpelling(spellings: dictionaries.spellings, keywords: dictionaries.keywords)
+            self.words = ABWords(lexicon: dictionaries.lexicon, spelling: spelling)
         }
 
         func start(_ token: TokenSyntax) -> Int? { scalarAt[token.positionAfterSkippingLeadingTrivia.utf8Offset] }
@@ -315,16 +328,19 @@ enum AToBConverter {
                 }
             }
 
-            // 4. Keyword collision.
-            if !HebrewText.sameScalars(yiddish, bare), let keyword = dictionaries.keywords.english(forYiddish: yiddish),
-                keyword != bare
+            // 4. Keyword collision (D-0051 item 1): the name as fmt writes it in official spelling must
+            // not be a keyword's word, whether the Yiddish is that word or a variant of it.
+            if !HebrewText.sameScalars(yiddish, bare), let keyword = spelling.keyword(readingName: yiddish),
+                keyword.english != bare
             {
-                warnings.append((at, .keywordCollision(name: bare, yiddish: yiddish, keyword: keyword)))
+                warnings.append((at, .keywordCollision(name: bare, yiddish: keyword.yiddish, keyword: keyword.english)))
                 yiddish = bare
             }
+            // `writtenAt` keeps the lexicon's spelling (dictionary-3 entries are checked against the
+            // lexicon); the text is written in official spelling, which fmt keeps (D-0051 item 2).
             writtenAt[at] = yiddish
             if !HebrewText.sameScalars(yiddish, bare) {
-                replacements.append(Replacement(range: range, text: decorated.written(yiddish)))
+                replacements.append(Replacement(range: range, text: decorated.written(spelling.official(yiddish))))
             }
         }
 
@@ -350,8 +366,12 @@ enum AToBConverter {
                 let englishBase: String
                 let yiddishBase: String
                 if let base = declaration.base {
+                    // No entry for an operator, nor for a base A→B left exactly as written (D-0051
+                    // item 6): neither can be written as an entry, and B→A gives it back as written.
+                    guard case .identifier = base.tokenKind else { continue }
                     englishBase = bareEnglish(base)
                     yiddishBase = bareYiddish(base)
+                    if HebrewText.sameScalars(yiddishBase, englishBase) { continue }
                 } else if let keyword = declaration.keywordBase {
                     englishBase = keyword
                     // The design doc writes an initializer's Yiddish signature with an empty base.
@@ -370,7 +390,7 @@ enum AToBConverter {
 
                 // Does the Yiddish give the English back word by word, as B→A reads it (after fmt)?
                 func back(_ yiddish: String) -> NameConversion {
-                    words.toEnglish(ABEntryIndex.formatted(yiddish, spellings: dictionaries.spellings))
+                    words.toEnglish(spelling.formatted(yiddish))
                 }
                 var exact = true
                 if declaration.base != nil {

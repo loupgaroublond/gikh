@@ -122,6 +122,21 @@ private func outputURL(for file: InputFile, in directory: String, extension ext:
     return relative.deletingPathExtension().appendingPathExtension(ext)
 }
 
+/// The output path as the user wrote it: `<output>/<relative directory>/<stem>.<ext>`.
+private func outputDisplay(for file: InputFile, in directory: String, extension ext: String) -> String {
+    let base = directory.hasSuffix("/") ? String(directory.dropLast()) : directory
+    let relative = (file.relative as NSString).deletingPathExtension + "." + ext
+    return base + "/" + relative
+}
+
+/// One `<file>:<line>:<column>: warning: <message>` line per keyword variant, as `gikh fmt` prints
+/// them (D-0045, D-0051). They do not change the exit status.
+private func printKeywordVariants(_ variants: [KeywordVariant], file: String) {
+    for found in variants {
+        printError("\(file):\(found.position.line):\(found.position.column): warning: \(found.message)")
+    }
+}
+
 // MARK: The dictionaries (AB §3.2)
 
 /// What a command needs besides the files: the dictionaries and the project dictionary's text.
@@ -242,6 +257,11 @@ func toYiddishFromModeA(_ arguments: [String]) -> Int32 {
             do {
                 let result = try AToB.transpile(text, module: setup.module, dictionaries: setup.dictionaries)
                 for warning in result.warnings { printError(warning.line(file: file.display)) }
+                // A keyword's variant left in the output (a name kept as written), at its place in
+                // the output file, as `gikh fmt` would report it there (D-0051 item 2).
+                printKeywordVariants(
+                    result.keywordVariants,
+                    file: options.output.map { outputDisplay(for: file, in: $0, extension: "gikh") } ?? "<stdout>")
                 namesLeftEnglish += Set(
                     result.warnings.filter { warning in
                         switch warning.kind {
@@ -272,7 +292,11 @@ func toYiddishFromModeA(_ arguments: [String]) -> Int32 {
             }
         case .modeB:
             do {
-                modeB = try ModeBFormatter.format(text, spellings: setup.dictionaries.spellings).text
+                // What `gikh fmt` writes and prints (D-0051 item 2).
+                let formatted = try ModeBFormatter.format(
+                    text, spellings: setup.dictionaries.spellings, keywords: setup.dictionaries.keywords)
+                printKeywordVariants(formatted.keywordVariants, file: file.display)
+                modeB = formatted.text
             } catch {
                 printError("\(file.display):\(error.position.line):\(error.position.column): error: \(error.message)")
                 failed = true
@@ -392,6 +416,8 @@ func toEnglishCommand(_ arguments: [String]) -> Int32 {
         do {
             let result = try BToA.transpile(
                 modeB, gikhPath: gikhPath, module: setup.module, dictionaries: setup.dictionaries, index: index)
+            // The keyword variants B→A read as names (D-0051 item 3), as `gikh verify` reports them.
+            printKeywordVariants(result.keywordVariants, file: file.display)
             for warning in result.warnings {
                 printError(warning.line(file: file.display))
                 if case .ambiguousYiddish = warning.kind { ambiguous += 1 }
