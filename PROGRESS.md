@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T20:40Z.
+Last updated: 2026-11-29T21:28Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,7 +162,7 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T20:22Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T21:28Z:
 
 **Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
 limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
@@ -175,7 +175,7 @@ when W07 has delivered.
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| (nothing is running: the usage limit was reached at 2026-11-29T20:40Z) | | | | |
+| impl-w06 (opus) | 0101 and 0102: phase 2, the check of a project lexicon after respelling (D-0054), against 17 locked tests and check W06.8 (the head fails 3 of those tests until it lands) | `.worktrees/t0089` | `evidence/W06/0101-implementation-report.md` (in the workspace) | 00:00Z |
 
 **W07 is merged; not yet checked or reviewed.** Its 67 tests, seven checks and two fixtures are
 locked (476 files); `W07.2.sh` was corrected by its author before the lock; three
