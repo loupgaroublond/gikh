@@ -1707,3 +1707,25 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** the design's rule for the library is that it adds names and nothing else. The
   reviewer measured 158 compile errors in the five example apps' Mode C, 26 of them caused by
   these defects, and showed that any SwiftUI view stops compiling once the library is imported.
+
+## D-0058 — A static wrapper in a class extension forwards through the type's name, not `Self`
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from tests-w07's finding while writing the
+  tests of task 0105 (`evidence/W07/0105-tests-report.md`)
+- **Tasks:** tasks/0105-w07-review-must-fix.md
+- **Decision:** the design says a static member's wrapper forwards with `Self.<member>`
+  (`docs/bibliotek-generator.md` §7.3). For a static member of a class, a `@_transparent`
+  wrapper whose body reads `Self.<member>` crashes the Swift 6.4.2 compiler as soon as it is
+  called (`NSColor.דורכזיכטיק`, `FileManager.default`; 16 wrappers today), also in a module of
+  two lines outside this project. The generator therefore writes the receiver as the
+  module-qualified type (`AppKit.NSColor.clear`) for static members of classes. Structs, enums
+  and protocols keep `Self`. The form check accepts both receivers. Check W07.8 calls such
+  wrappers.
+- **Alternatives:** drop `@_transparent` on these wrappers (then a call is a real call, no
+  longer a pure rename at run time); leave the 16 unwrapped.
+- **Why:** a wrapper that cannot be called is worse than none. For a final use the type's name
+  and `Self` mean the same; for a subclass, `Self.clear` and `NSColor.clear` could differ only
+  if a subclass overrode the class member, which a forwarding rename need not follow: the
+  wrapper is declared on the base class and names the base class's member. Recorded as a known
+  limit for the user.
