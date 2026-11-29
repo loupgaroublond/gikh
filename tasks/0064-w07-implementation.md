@@ -1,14 +1,14 @@
 +++
 id = "0064"
 title = "W07 implementation: the generator, modules, manifest, dictionaries 2 and 5, SDK diff"
-status = "open"
+status = "in_progress"
 waypoint = "W07"
 kind = "feature"
 priority = 1
-owner = ""
+owner = "impl-w07 (opus)"
 depends_on = ["0063","0046"]
 created = 2026-11-28T22:29:02Z
-updated = 2026-11-29T06:20:05Z
+updated = 2026-11-29T17:47:55Z
 evidence = []
 closed_reason = ""
 +++
@@ -33,3 +33,5 @@ D-0044 (amendment 1) adds: sense choices in the selection; groups for `Objective
 of hidden protocols wrapped on conforming types; `fallback` source-map entries for dictionary-5 rewrites;
 the plugin and `gikh compile` write `_GikhImplicitImports.swift`; `FallbackTable.builtIn` from the
 manifest.
+
+Started by impl-w07 in .worktrees/w07-impl on the held tests.

@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T17:32Z.
+Last updated: 2026-11-29T17:47Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,26 +162,28 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T17:32Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T17:47Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| checks-w06 (sonnet) | W06 checks: correct W06.3, W06.4, W06.5 (and one fixture) to the official spellings the tool writes (D-0047), before the lock | `.worktrees/w06-checks` (builds in `.worktrees/w06-impl`) | `evidence/W06/checks-spelling-fix-report.md` (in the workspace) | 19:35Z |
-| checks-w05 (sonnet) | 0085: prepare the fix of locked check W05.4, whose "real variant" step picks a keyword's variant (fails at the head since D-0045); goes through a reviewed lock change | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w054-fix-report.md` | 18:35Z |
+| reviewer-w06 (opus) | Independent review of W06 at `2935b58`: every exit check, own probes, the five-app round trip reproduced | `.worktrees/w06-review` | `evidence/W06/review.md` (in the workspace) | 21:45Z |
+| impl-w07 (opus) | 0064 (with 0076): W07 implementation against the 67 held tests; real SDK generation; the five apps again with dictionaries 2 and 5 | `.worktrees/w07-impl` (on the held tests, change `rrvzmullxpky`) | `evidence/W07/implementation-report.md` (in the workspace) | 23:50Z |
+| orchestrator | every non-GUI check on the W06 merge | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w06-merged.log` | 18:30Z |
 
-**Task 0085 is fixed at `4ad0e40` but not closed.** 369 tests pass; one older locked expectation
-was changed by a reviewed lock change (D-0048). Of the non-GUI checks 57 pass and one fails
-(`evidence/W05/check-non-gui-4ad0e40.log`): W05.4's script takes row 0 of the real spelling
-table, which is a variant of `associatedtype`'s word, and expects the ordinary message. The
-script, not the tool, is wrong; its fix is being prepared. The `#` keywords are not covered:
-task 0088 (D-0049).
+**Task 0085 is closed.** `gikh fmt` leaves a variant of a keyword's word as written and warns;
+`verify` reports it (D-0045). 369 tests and all 58 non-GUI checks pass at `334e6ae`
+(`evidence/W05/check-non-gui-334e6ae.log`). Two older locked expectations that D-0045 made wrong
+were changed by reviewed lock changes (D-0048, D-0050). Left open: the `#` keywords (task 0088,
+D-0049).
 
-**W06 is implemented, not merged** (`.worktrees/w06-impl`,
-`evidence/W06/implementation-report.md` there): 360 tests pass (333 + 27), all 42 app files
-come back byte for byte, 10 names stay English (all the two-sense word `set`, W07's job). Three
-of its six check scripts expected unpointed words (D-0047) and are being corrected. Then: lock
-the W06 tests and checks, merge onto the head (which has tasks 0075 and 0085; the A→B formatting
-step must use the keyword-aware formatter), run the checks, independent review.
+**W06 is implemented and merged at `2935b58`; its checks and review are running.** A→B and B→A,
+the compiler index reader, the project dictionary writer, the compiled lexicon, `gikh
+to-yiddish`, `to-english`, `to-hybrid`. 396 tests pass (27 are W06's, locked before the merge,
+byte-equal to what their author delivered). All 42 files of the five example apps go to Yiddish
+and back byte for byte; 10 names stay English, all the two-sense word `set` (W07's `senses:`).
+Three check scripts expected unpointed words and were corrected by their author before the lock
+(D-0047). Known gap, to be a task after the review: A→B and B→A still format with the
+keyword-unaware formatter.
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
