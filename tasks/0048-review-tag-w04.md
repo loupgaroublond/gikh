@@ -1,14 +1,14 @@
 +++
 id = "0048"
 title = "Review W04, tag w04-done, push"
-status = "in_progress"
+status = "blocked"
 waypoint = "W04"
 kind = "chore"
 priority = 0
 owner = "reviewer-w04 (opus) reviews; orchestrator tags"
 depends_on = ["0046","0047"]
 created = 2026-11-28T20:34:03Z
-updated = 2026-11-29T01:35:35Z
+updated = 2026-11-29T01:46:27Z
 evidence = []
 closed_reason = ""
 +++
@@ -18,3 +18,8 @@ Independent review against W04.1–W04.6, then tag and push.
 ## Acceptance criteria
 
 - Reviewer report in `evidence/W04/` agrees; `check.sh` passes in full; tag pushed.
+
+Reviewed (`evidence/W04/review.md`): the reviewer agrees on W04.1–W04.6 with two should-fix findings
+(tasks 0072, 0073) and nothing blocking; only the launch and screenshot of W04.4 (check W04.4b) remain.
+Blocked on the GUI hold (task 0056): run W04.4b at the W04 complete commit, look at the screenshot, then
+tag `w04-done` there and push.

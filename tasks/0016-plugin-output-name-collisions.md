@@ -2,13 +2,13 @@
 id = "0016"
 title = "Build plugin: two .gikh files with the same base name collide"
 status = "open"
-waypoint = "W04"
+waypoint = "W09"
 kind = "bug"
-priority = 2
+priority = 0
 owner = ""
 depends_on = []
 created = 2026-11-28T03:50:00Z
-updated = 2026-11-28T03:50:00Z
+updated = 2026-11-29T01:46:27Z
 evidence = []
 closed_reason = ""
 +++
@@ -19,3 +19,7 @@ with the same name in different folders of one target would overwrite each other
 ## Acceptance criteria
 
 - A fixture target with `A/x.gikh` and `B/x.gikh` builds and both files' code runs.
+
+The W04 review reproduced it as a loud build error and agreed it does not block W04 (D-0038). It must be
+fixed before the example apps are converted (W09): give each generated file a path-derived name that is
+unique per target.
