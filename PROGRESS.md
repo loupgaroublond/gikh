@@ -166,10 +166,12 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-w05 (opus) | 0081: independent review of W05 at `a753727`, with tampering experiments and its own probes; no GUI | `.worktrees/w05-review` | `evidence/W05/review.md` | 04:15Z |
-| tests-0075 (sonnet) | 0075: tests for `private(set)` and the other modifier details, before the fix | `.worktrees/t0075` | job tmp `t0075-tests-report.md` | 03:30Z |
-| checks-w06 (sonnet) | 0083: W06 check scripts, validated against the prototype | `.worktrees/w06-checks` | job tmp `w06-checks-report.md` | 03:50Z |
-| checks-w08 (sonnet) | 0084: W08 check scripts, validated against the reference implementation | `.worktrees/w08-checks` | job tmp `w08-checks-report.md` | 03:55Z |
+| reviewer-w05 (opus) | 0081: independent review of W05 at `a753727`, with tampering experiments and its own probes; no GUI | `.worktrees/w05-review` | `evidence/W05/review.md` | 08:05Z |
+| impl-0075 (opus) | 0075: `private(set)` and the other modifier details, against 19 held tests | `.worktrees/t0075` | `evidence/W04/0075-implementation-report.md` (in the workspace) | 07:30Z |
+| checks-w06 (sonnet) | 0083: W06 check scripts, validated against the prototype | `.worktrees/w06-checks` | job tmp `w06-checks-report.md` | 07:35Z |
+| checks-w08 (sonnet) | 0084: W08 check scripts, validated against the reference implementation | `.worktrees/w08-checks` | job tmp `w08-checks-report.md` | 07:35Z |
+| tests-w07 (opus) | 0063: the held W07 tests amended for D-0044 | `.worktrees/w07-tests` | job tmp `w07-tests-amendment-report.md` | 07:40Z |
+| checks-w07 (sonnet) | 0065: the held W07 checks amended for D-0044 | `.worktrees/w07-checks` | job tmp `w07-checks-amendment-report.md` | 07:30Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -225,8 +227,8 @@ run**, so tags will lag the work until then.
   did not notice. The handover's "Running unattended" section is the fix.
 - 2026-11-28, 21:37Z to 22:11Z: the Mac slept (lid closed, on battery). Everything froze and
   resumed on wake. The run only moves while the Mac is awake.
-- 2026-11-28 22:34Z to 2026-11-29 01:04Z: a usage limit. Three agents were cut off mid-task and
-  were resumed from where they stopped.
+- 2026-11-28 22:34Z to 2026-11-29 01:04Z, and 2026-11-29 02:39Z to 06:15Z: usage limits. Each
+  time the agents in flight were cut off mid-task and were resumed from where they stopped.
 - One breach of the GUI hold: the W04 designer launched a SwiftUI app while verifying its
   fixtures, having been briefed before the hold; the orchestrator had relayed the hold only to
   the one agent it knew was running GUI checks. Every brief since carries the rule.
