@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T21:50Z.
+Last updated: 2026-11-29T22:19Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -19,7 +19,7 @@ Run every check: `scripts/check.sh`.
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: follows `w04-done` |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | implemented, every non-GUI check passes, independently reviewed twice (agrees); **not tagged**: follows `w05-done` |
-| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes; independent review in progress ◀ WE ARE HERE |
+| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes; the independent review found four must-fix defects (task 0105) ◀ WE ARE HERE |
 | **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -162,7 +162,7 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T21:50Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T22:19Z:
 
 **Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
 limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
@@ -175,9 +175,9 @@ when W07 has delivered.
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-w07 (opus) | 0066: independent review of W07 at the head: every exit check, own probes, the real SDK generation and the five apps reproduced | `.worktrees/w07-review` | `evidence/W07/review.md` (in the workspace) | 02:00Z |
+| tests-w07 (opus) | 0105: tests before the fix for the W07 review's must-fix findings (D-0057), a check that compiles calls through the library, and the deferred dictionary-5 test | `.worktrees/t0105` | `evidence/W07/0105-tests-report.md` (in the workspace) | 01:30Z |
 
-**W07 is merged and checked; its review is running.** The ביבליאָטעק generator (`gikh bridge`),
+**W07 is merged and checked; the independent review DISAGREES: W07 is not done.** The ביבליאָטעק generator (`gikh bridge`),
 the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
 seven checks and two fixtures were locked before the merge; `W07.2.sh` was corrected by its
 author after its first real run; three `Package.resolved` files changed by a reviewed lock
@@ -187,7 +187,12 @@ real SDK 845 symbols are selected and 782 wrapped; the five apps go to Yiddish a
 byte with no English name left. Not yet true: none of the five compiles fully as Mode C against
 the library (22 errors, mostly missing words: W09's work list), and `gikh compile` does not link
 the library (task 0104). The same check run closes tasks 0088, 0086, 0101 and 0102.
-Still to do for W07: the deferred dictionary-5 test (second batch), after the review.
+The reviewer (`evidence/W07/review.md`) found nothing bent and the library structurally renames
+only, but: with the library imported, ordinary SwiftUI calls (`Text("a")`, `Spacer()`) are
+ambiguous; six Foundation wrappers are generated twice; one wrapper lost its setter; three types
+the viewer app uses have no wrapper and no fallback; and the Mode C of the five apps has 158
+compile errors, not 22 (26 from these defects, the rest missing words and W09's fallbacks). No
+check ever called a wrapper. Must-fix: task 0105 (D-0057), tests first. Smaller points: task 0106.
 
 **Task 0085 is closed.** `gikh fmt` leaves a variant of a keyword's word as written and warns;
 `verify` reports it (D-0045). 369 tests and all 58 non-GUI checks pass at `334e6ae`

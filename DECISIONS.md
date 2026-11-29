@@ -1675,3 +1675,35 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** each was forced by the real SDK or by a locked test, and none adds behaviour to the
   library, which stays renames only. Items 12 and 15 change what the design said and are the
   ones for the user to look at.
+
+## D-0057 — A wrapper never changes how an existing call is resolved (tentative)
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's findings F2, F3, F4 and
+  F1 (`evidence/W07/review.md`); item 1 is tentative and for the user: it uses an attribute
+  whose name begins with an underscore
+- **Tasks:** tasks/0105-w07-review-must-fix.md
+- **Decision:** "renames only" also means that importing ביבליאָטעק changes nothing for code
+  that does not use a Yiddish name. As built, it does: `Text("a")` no longer compiles.
+  1. Every forwarding wrapper (function, initializer, subscript, property) is declared
+     `@_disfavoredOverload`, so that where a call fits both the original and its wrapper the
+     compiler takes the original; a call that writes a Yiddish name or label fits only the
+     wrapper. Where the original itself is disfavored, or where this does not settle a call,
+     the wrapper is not generated and the symbol gets the reason `unsupported-feature`.
+  2. A symbol that two interfaces of a module declare is one symbol also when the two differ
+     only in an ownership word (`__shared`, `__owned`, `borrowing`, `consuming` on a
+     parameter); the generator refuses to write the same wrapper twice, and deriving
+     dictionary 2 refuses a repeated declaration.
+  3. A wrapper is as mutable as its original: when the original can be assigned through
+     (`set`, `_modify`, `modify`, an unsafe mutable address), the wrapper forwards `set`.
+  4. A type the examples name through a protocol's member alias
+     (`FileDocument.ReadConfiguration`, `NSViewRepresentable.Context`) is wrapped where a type
+     alias can express it, or else has a fallback class and task.
+  5. A check compiles real calls through the built library; until now no check called a
+     wrapper.
+- **Alternatives:** for 1, generate no wrapper whenever a call can be written without a
+  Yiddish label (then those labels have no Yiddish form at all); give every such wrapper a
+  different Yiddish base name (impossible for `init`); for 3, leave such members unwrapped.
+- **Why:** the design's rule for the library is that it adds names and nothing else. The
+  reviewer measured 158 compile errors in the five example apps' Mode C, 26 of them caused by
+  these defects, and showed that any SwiftUI view stops compiling once the library is imported.
