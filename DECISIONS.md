@@ -1451,3 +1451,23 @@ Newest entries are at the bottom. IDs are never reused.
   correct when written and became wrong by a later recorded decision, as D-0045 foresaw ("if
   an existing locked test expects a keyword variant to be rewritten, that test is reported,
   not worked around"). The implementer reported it and did not touch the test.
+
+## D-0049 — D-0045 also holds for the `#` keywords (tentative)
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from impl-0085's report (claude-opus);
+  tentative with D-0045 (`QUESTIONS.md` E8)
+- **Tasks:** tasks/0088-fmt-hash-keywords.md
+- **Decision:** D-0045's rule compares one word with a keyword's whole Yiddish text, so it
+  misses the keywords written with `#`, whose text includes the `#` and may be several words
+  joined by a maqaf (`#available`, `#selector`, `#colorLiteral`). `fmt` can still turn
+  `#פאראן` into `#available`. The rule is extended: when the name after a `#` would, with its
+  variants rewritten, be exactly a `#` keyword's text, `fmt` leaves the whole name as written
+  and warns, and `verify` reports it. Not yet implemented; task 0088, tests first.
+- **Alternatives:** never rewrite spelling after a `#` (then a macro's name written with a
+  variant is never fixed, though a macro's name is an ordinary name); leave it (the hole
+  D-0045 closed stays open for eight words).
+- **Why:** the same promise as D-0045: formatting never changes what the code means. It is
+  less urgent than D-0045 was, because a name after `#` that is not a keyword is a macro's
+  name, and a macro named exactly like an unpointed `#` keyword is unlikely; so it is its own
+  task and does not hold up W06.
