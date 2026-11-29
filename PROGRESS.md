@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:20Z.
+Last updated: 2026-11-29T02:21Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -166,7 +166,8 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| (shell) | every check except the three GUI ones, on `f018fdd` (W04 with its review fixes) | `.worktrees/checks` | job tmp `w04-final-nongui.log` | 02:40Z |
+| (shell) | every check except the three GUI ones, on the merged W05 tree | `.worktrees/checks` | job tmp `w05-nongui.log` | 02:55Z |
+| reviewer-w05 (opus) | 0081: independent review of W05 at `a753727`, with tampering experiments and its own probes; no GUI | `.worktrees/w05-review` | `evidence/W05/review.md` | 04:15Z |
 | prep-apps (opus) | 0078: the five English originals prepared for conversion (Yiddish visible text, sense choices, the `#if` block); built, never launched | `.mode-a/` | `evidence/W09/string-translations-report.md` | 04:05Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
@@ -175,7 +176,8 @@ every check except the three GUI ones passes on the merged tree (`evidence/W04/c
 An independent reviewer ran the checks and 17 probes of its own, proved the plugin really compiles
 the `.gikh` file, found nothing bent, and agrees on W04.1–W04.6 (`evidence/W04/review.md`). Its
 two should-fix findings (tasks 0072 and 0073) are fixed, tests first (D-0039; checks W04.7, W04.8). What remains is the launch and screenshot of
-W04.4 (check W04.4b), which needs the screen: `w04-done` is tagged after that.
+W04.4 (check W04.4b), which needs the screen: `w04-done` is tagged after that, on `f018fdd`,
+where every other check passes (49 of 49 plus the lock lines; `evidence/W04/check-non-gui-f018fdd.log`).
 
 **W05 is implemented and merged** (`a753727`): `gikh fmt` and the bidi annotator, `gikh verify`,
 C→B, the compiled spelling table, and the build-form check in the build tools. 333 tests pass on

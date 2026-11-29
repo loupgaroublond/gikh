@@ -8,7 +8,7 @@ priority = 0
 owner = "orchestrator (claude-fable-5-2)"
 depends_on = []
 created = 2026-11-28T20:59:30Z
-updated = 2026-11-29T02:20:30Z
+updated = 2026-11-29T02:21:34Z
 evidence = []
 closed_reason = ""
 +++
@@ -27,7 +27,9 @@ they do, and the screen is unlocked, run this queue in order and save the eviden
    lists nine launch risks, first of all whether the bidi markers are really invisible and the text
    really right-to-left in the NSTextView. Expect fixes after the first launch.
    **W04.4b** (the Mode B hello app built by `xcodebuild`, launched, screenshot) must run at the W04
-   complete commit before `w04-done` can be tagged: in a workspace at that commit,
+   complete commit before `w04-done` can be tagged. That commit is **`f018fdd`** (W04 with its review
+   fixes; every non-GUI check passes there, `evidence/W04/check-non-gui-f018fdd.log`). In a workspace at
+   that commit,
    `GIKH_SAVE_EVIDENCE=1 scripts/check.sh --log evidence/W04/check.log`.
    **W05.7** (evidence for the user, not a check): screenshots of one `fmt`-formatted file in an RTL
    editor and in a fixed-LTR viewer (`docs/fmt-and-verify.md` §11 says which file and how).
