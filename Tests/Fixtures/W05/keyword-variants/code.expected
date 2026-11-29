@@ -1,0 +1,11 @@
+⟨RLM⟩⟨RLI⟩פונקציע שאפן() {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩לאז א = פאלש⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩לאז ב = ⟨U+05D5⟩⟨U+05D5⟩ערט⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩שאפן()⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ג = שא⟨U+05B7⟩פ⟨U+05BF⟩ן()⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ד = `שאפן`⟨PDI⟩
+⟨RLM⟩⟨RLI⟩// שאפן פאלש ⟨U+05F0⟩ערט
+⟨RLM⟩⟨RLI⟩לאז ה = ⟨FSI⟩"שאפן פאלש ⟨U+05F0⟩ערט"⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ו = שאפן(פאלש)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ז = `⟨U+05D5⟩⟨U+05D5⟩ערט`⟨PDI⟩

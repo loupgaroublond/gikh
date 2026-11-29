@@ -1,0 +1,10 @@
+format: 1
+tier: canonical
+entries:
+  - {yiddish: פונקציע, english: func, keyword: true, note: placeholder}
+  - {yiddish: לאז, english: let, keyword: true, note: placeholder}
+  - {yiddish: צוריק, english: return, keyword: true, note: placeholder}
+  - {yiddish: אמת, english: "true", keyword: true, note: placeholder}
+  - {yiddish: "ש\U000005D0\U000005B7פ\U000005BFן", english: init, keyword: true, variants: [שאפן], note: placeholder}
+  - {yiddish: "פ\U000005BF\U000005D0\U000005B7לש", english: "false", keyword: true, variants: [פאלש], note: placeholder}
+# Placeholder words for the W05_9 tests only. None of them is a translation.

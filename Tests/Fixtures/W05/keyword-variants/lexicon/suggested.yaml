@@ -1,0 +1,5 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: "\U000005D5\U000005D5\U000005E2\U000005E8\U000005D8", english: value, variants: ["\U000005F0\U000005E2\U000005E8\U000005D8"], note: placeholder}
+  - {yiddish: נאמען, english: name, note: placeholder}
