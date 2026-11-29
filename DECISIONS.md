@@ -1111,18 +1111,25 @@ Newest entries are at the bottom. IDs are never reused.
   1. `gikh compile` runs the compiler in the caller's working directory, so relative paths in
      the arguments after `--` mean what the caller wrote. Its intermediate files stay in the
      temporary directory, and nothing may be left in the working directory.
-  2. In a rewritten diagnostic, a quoted English word is replaced by a keyword's Yiddish word
-     only if the file's source map has a `keyword` entry whose Mode C text is that word, that
-     is, only if the file really uses that keyword. This replaces step 3.2 of
-     `docs/b-to-c.md` §6.3 (D-0030 item 5), which replaced every word that is any keyword's
-     English. A name such as `copy` or `none` that is not a keyword use in the file is left as
-     the compiler wrote it.
+  2. In a rewritten diagnostic, a quoted English word that is a keyword's English is replaced
+     by that keyword's Yiddish word, **unless** the file's source map shows the file using that
+     word as a name and never as a keyword (a `name` entry with that Mode C text, and no
+     `keyword` entry with it). So `copy` in `[1].copy()` and `none` in `case none` stay as the
+     compiler wrote them, while a keyword the message mentions but the file does not use
+     (`'Type'`, `'#if'`) is still written in Yiddish, as the locked W04.5 tests expect. This
+     adds one exception to step 3.2 of `docs/b-to-c.md` §6.3 (D-0030 item 5).
+     *First version of this item, withdrawn the same day:* "replace only if the map has a
+     `keyword` entry for the word". The test writer found that a locked W04.5 case contradicts
+     it and did not write around it; that case is right (a message that suggests a keyword the
+     file lacks should read in Yiddish), so the rule changed, not the test.
   Both are added as new locked tests in a new file, written before the code; no existing
-  locked test is changed. If an existing locked test contradicts item 2, that item waits for a
-  reviewed lock change.
+  locked test is changed.
 - **Alternatives:** for 2, limit the rule to reserved keywords (then a contextual keyword the
-  file does use, such as `get`, stays English in messages); or skip words that are a `name`
-  entry in the map (misses names that come from other modules).
+  file does use, such as `get`, stays English in messages); or decide by the position of each
+  quoted word (messages do not give one). Known limit of the rule chosen: a keyword-spelled
+  name that the message mentions but the file does not contain (a "did you mean 'copy'?"
+  suggestion) is still written as the keyword's Yiddish word; and a word the file uses both as
+  a keyword and as a name is replaced.
 - **Why:** a message must not name a word that appears nowhere in the source. The reviewer
   showed `[1].copy()` reported as "has no member 'קאָפּירן'".
 
