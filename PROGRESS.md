@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:34Z.
+Last updated: 2026-11-29T01:35Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,6 +167,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | (shell) | every check except the three GUI ones, on the merged W04 tree `e232bbe` | `.worktrees/checks` | job tmp `w04-merged-nongui.log` | 02:10Z |
+| reviewer-w04 (opus) | 0048: independent review of W04 at `e232bbe`, with its own probes; no GUI | `.worktrees/w04-review` | `evidence/W04/review.md` | 03:15Z |
 | design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
 | design-w08 (opus) | 0069: W08 design | `.worktrees/w08-design` | `evidence/W08/design-report.md` (in the workspace) | 03:07Z |
 

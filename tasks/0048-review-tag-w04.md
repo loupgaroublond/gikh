@@ -1,14 +1,14 @@
 +++
 id = "0048"
 title = "Review W04, tag w04-done, push"
-status = "open"
+status = "in_progress"
 waypoint = "W04"
 kind = "chore"
 priority = 0
-owner = ""
+owner = "reviewer-w04 (opus) reviews; orchestrator tags"
 depends_on = ["0046","0047"]
 created = 2026-11-28T20:34:03Z
-updated = 2026-11-28T20:34:03Z
+updated = 2026-11-29T01:35:35Z
 evidence = []
 closed_reason = ""
 +++
