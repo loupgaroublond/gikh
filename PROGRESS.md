@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T19:19Z.
+Last updated: 2026-11-29T20:22Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,7 +162,7 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T19:19Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T20:22Z:
 
 **Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
 limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
@@ -175,7 +175,18 @@ when W07 has delivered.
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| impl-w07 (opus) | 0064 (with 0076): W07 implementation against the 67 held tests; real SDK generation; the five apps again with dictionaries 2 and 5 | `.worktrees/w07-impl` (on the held tests, change `rrvzmullxpky`) | `evidence/W07/implementation-report.md` (in the workspace) | 23:50Z |
+| checks-w07 (sonnet) | 0065: correct `W07.2.sh` after its first real run (it demanded an import the compiler forbids; its client could pick a protocol), before the lock | `.worktrees/w07-checks` (runs against `.worktrees/w07-impl`) | `evidence/W07/checks-first-run-fix-report.md` (in the workspace) | 22:15Z |
+
+**W07 is implemented, not merged** (`.worktrees/w07-impl`, `evidence/W07/implementation-report.md`
+there; the implementer's figures, not yet verified by the orchestrator): 463 tests pass; from the
+real SDK 845 symbols are selected, 782 wrapped, 23 need no rename, 39 wait for missing words,
+`print` cannot be wrapped (variadic); regeneration is byte-identical; the five apps go to Yiddish
+and back byte for byte with no English name left. None of the five compiles fully as Mode C
+against the library yet (22 errors in all, mostly missing words: W09's work list). In order, one
+at a time: (1) the W07.2 script fix; (2) a reviewed lock change for three `Package.resolved`
+files that the new swift-argument-parser dependency rewrites; (3) lock the W07 tests and checks,
+merge, record the implementer's 18 choices; (4) phase 2 of tasks 0101/0102 and one check run for
+it, task 0088 and W07; (5) the independent W07 review.
 
 **Task 0085 is closed.** `gikh fmt` leaves a variant of a keyword's word as written and warns;
 `verify` reports it (D-0045). 369 tests and all 58 non-GUI checks pass at `334e6ae`
