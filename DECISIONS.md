@@ -1729,3 +1729,43 @@ Newest entries are at the bottom. IDs are never reused.
   if a subclass overrode the class member, which a forwarding rename need not follow: the
   wrapper is declared on the base class and names the base class's member. Recorded as a known
   limit for the user.
+
+## D-0059 — Lock change: `@_disfavoredOverload` in two expected wrapper files and one test; check W07.8's sweep corrected
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2); prepared by tests-w07 (claude-opus), the
+  author of all four files
+- **Tasks:** tasks/0105-w07-review-must-fix.md
+- **Reviewed by:** reviewer-d0048 (claude-opus), independent; sign-off in
+  `evidence/W00/review-14-d0059.md` (both parts) for the four files with the SHA-256 values
+  listed there
+- **Locked paths changed:** `Tests/Fixtures/W07/expected/״קיט/״קיט.swift`,
+  `Tests/Fixtures/W07/pile/expected/״הויפן/״הויפן.swift`,
+  `Tests/GikhCoreTests/W07_4_Senses.swift`, `scripts/checks/W07.8.sh`.
+- **Decision:**
+  1. **Where the attribute stands.** D-0057 item 1 puts `@_disfavoredOverload` on every
+     forwarding wrapper. It is written first on the wrapper's declaration line, before
+     `@_transparent public` or `public`, after any attribute lines copied from the original,
+     exactly once, and on no other line. This placement is what the locked `W07_8_` tests and
+     step 4 of check W07.8 enforce.
+  2. **The expected files.** Six locked W07 tests compare the generator's output byte for
+     byte with two expected wrapper files that had no attribute; no generator could satisfy
+     them and D-0057. Seventeen lines change (13, 2, and the 2 lines of `W07_4_Senses.swift`
+     that look a wrapper line up by its text); each only gains the prefix. No line is added or
+     removed and no assertion changes; the tests now also pin the attribute.
+  3. **Check W07.8.** Its sweep for label-free initializer calls looked for lines beginning
+     `@_transparent public … init`; with the placement of item 1 it matched nothing and passed
+     having tested nothing (found by the reviewer; the script had been locked an hour earlier,
+     before anyone asked whether it survives the fix it checks). The pattern accepts the
+     prefix; the sweep fails below 50 wrappers considered or 6 calls synthesised (87 and 11
+     today). A new step requires the attribute, placed as in item 1, on every forwarding
+     declaration of the generated library (719 today, counted the same by the reviewer's own
+     scanner) and refuses a wrapper of an original that is itself disfavored. Every other
+     step is byte-identical.
+- **Alternatives:** the attribute on a line of its own (four locked test files change instead
+  of one); a generator switch that omits the attribute under test (special-casing).
+- **Why:** a locked file changes only to fix a genuine defect in it: the expected files became
+  wrong by a later recorded decision, and the sweep was written for a placement that was then
+  decided otherwise. **Left open by the review, in task 0106:** the refusal of wrappers of
+  disfavored originals does not read computed properties (three such wrappers pass that one
+  cross-check today), and the new step has no minimum on its own counts.
