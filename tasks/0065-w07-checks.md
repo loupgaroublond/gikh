@@ -1,14 +1,14 @@
 +++
 id = "0065"
 title = "W07 checks W07.1–W07.7 in scripts/checks"
-status = "open"
+status = "in_progress"
 waypoint = "W07"
 kind = "test"
 priority = 1
-owner = ""
+owner = "checks-w07 (sonnet)"
 depends_on = ["0063"]
 created = 2026-11-28T22:29:02Z
-updated = 2026-11-28T22:29:02Z
+updated = 2026-11-29T01:56:25Z
 evidence = []
 closed_reason = ""
 +++
