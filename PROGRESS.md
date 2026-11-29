@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:21Z.
+Last updated: 2026-11-29T02:28Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -168,7 +168,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 |---|---|---|---|---|
 | (shell) | every check except the three GUI ones, on the merged W05 tree | `.worktrees/checks` | job tmp `w05-nongui.log` | 02:55Z |
 | reviewer-w05 (opus) | 0081: independent review of W05 at `a753727`, with tampering experiments and its own probes; no GUI | `.worktrees/w05-review` | `evidence/W05/review.md` | 04:15Z |
-| prep-apps (opus) | 0078: the five English originals prepared for conversion (Yiddish visible text, sense choices, the `#if` block); built, never launched | `.mode-a/` | `evidence/W09/string-translations-report.md` | 04:05Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -205,8 +204,9 @@ hashes are recorded on delivery):
   client fixture in `.worktrees/w07-checks` (`evidence/W07/checks-report.md`).
 - Designs accepted for every waypoint through W08: W04 (D-0030), W05 (D-0035), W06 (D-0041),
   W07 (D-0033), W08 (D-0040).
-- The English originals of all five example apps, built with zero warnings (`.mode-a/`,
-  `evidence/W09/`); every word they use has a suggested Yiddish word.
+- The English originals of all five example apps, prepared for conversion: their visible text
+  and comments are Yiddish drafts (`evidence/W09/string-translations-report.md`), each rebuilt
+  with zero warnings; every word they use has a suggested Yiddish word.
 
 **GUI checks are on hold** (the user's instruction, 2026-11-28T20:37Z: "hold off on the gui testing
 for now, so i can use the machine too"). Nothing launches an app or takes a screenshot until the
@@ -302,6 +302,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | E1–E7 | The official form: stray markers, what builds check, numbers, comment lines, isolates, regexes, blank lines | see `QUESTIONS.md` section E |
 | F1–F5 | The tools: what `lexicon --add` adds, grouping in `scan`, `--suggest`, underscored protocols, `to-hybrid` | see `QUESTIONS.md` section F |
 | G1–G6 | English↔Yiddish: file names, choosing a sense, `#if DEBUG`, ambiguity, **visible text in the apps**, regexes | see `QUESTIONS.md` section G |
+| H1–H6 | The example apps' visible text: 252 translated strings to review; English that remains at run time; typing pointed flag names | see `QUESTIONS.md` section H |
 | C1 | Review the 66 keyword suggestions | in use as placeholders |
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
 | C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |

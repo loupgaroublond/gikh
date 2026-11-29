@@ -1,0 +1,7 @@
+DIFF cli/Sources/FileLoader.swift 
+   was:  location.path) else { throw ToolError.fileNotFound(path) } #if DEBUG FileHandle.standardError.write(Data(S.utf8)) #endif let data = try Data(contents 
+   now:  location.path) else { throw ToolError.fileNotFound(path) } let data = try Data(contentsOf: location) guard let text = String(data: data, encoding: .u
+DIFF swiftdata/Sources/Models.swift 
+   was:  year = publicationDate.formatted(.dateTime.year()) return SUnknown authorS } } extension Array where Element == Book { var totalPageCount: Int { map( 
+   now:  year = publicationDate.formatted(.dateTime.year()) return Sאומבאַקאַנטער מחברS } } extension Array where Element == Book { var totalPageCount: Int { 
+42 files compared; 2 differ outside strings and comments

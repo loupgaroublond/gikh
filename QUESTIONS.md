@@ -554,3 +554,51 @@ The design keeps regex literals exactly as written, but the check's list of allo
 does not mention them. The CLI example has one. **Default in use:** a regex literal is an allowed
 exception; it is not a name.
 
+## H. The example apps' visible text, from their preparation for conversion
+
+`evidence/W09/string-translations-report.md` lists every translated string with the English
+beside it (252 strings, 69 comment lines), a glossary, and twelve open points. **All of it is an
+agent's draft for your review**, like the lexicon suggestions.
+
+### H1. The translations themselves
+
+Button and menu text, titles, messages, the CLI's help and output, and the sample data shown on
+screen (recipes, book titles, city names). **Default in use:** the drafts. **Cost of changing
+later:** a string can be changed in the English original and the app converted again; nothing
+else depends on it.
+
+### H2. English that remains when the apps run
+
+None of it is in the `.gikh` sources: the apps' bundle and executable names (`RecipeBook`,
+`texttool`, … from `project.yml`); the system's own menus and panels; ArgumentParser's built-in
+words (`USAGE:`, `OPTIONS:`, `Error:`, `--help`); dates and numbers formatted by the system
+locale. **Default in use:** left as they are, except that at W09 the apps' product names become
+Yiddish, as the W01 spike showed is possible. Say if you want the rest pursued (a Yiddish layer
+over ArgumentParser's help, for example).
+
+### H3. Typing Yiddish command and flag names
+
+After conversion the CLI's commands and flags are Yiddish (`--דזשסאָן`). ArgumentParser compares
+exactly, so a user must type them with their points in stored form; `--דזשסאן` without the
+kamats is not accepted. **Default in use:** exactly that. An alternative is to accept unpointed
+spellings as aliases, which would need code in the app.
+
+### H4. The CLI's sample texts stay English
+
+The `convert` command changes letter case, which Yiddish letters do not have, so its sample
+input stays English and the transcript shows English sample words inside Yiddish sentences.
+**Default in use:** English samples. The alternative is Yiddish samples and a `convert` that
+visibly does nothing.
+
+### H5. `לעקסיקאן.yaml` or `לעקסיקאָן.yaml`
+
+The project dictionary's file name is unpointed in the design doc, while the lexicon would
+point the word. **Default in use:** unpointed, as the design doc writes it.
+
+### H6. Smaller choices
+
+The weather app's "condition" follows the lexicon word (באַדינג) though צושטאַנד reads more
+naturally for weather; units are abbreviated (מ״מ, שע׳); Yiddish dates in the CLI come from the
+system's `yi` locale, whose spelling is not always YIVO; comments were translated too, which
+cost some precision where they named files. Details are points 4 to 9 of the report.
+

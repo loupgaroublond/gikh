@@ -1,0 +1,113 @@
+$ texttool צאָל <project>/Samples/fox.txt <project>/Samples/swift.txt --top 2
+fox.txt: 2 ליניעס, 16 ווערטער, 80 אותיות
+לענגסטע וואָרט: sleeps
+  the קומט פֿאָר 4 מאָל
+  dog קומט פֿאָר 2 מאָל
+swift.txt: 2 ליניעס, 10 ווערטער, 48 אותיות
+לענגסטע וואָרט: Swift
+  is קומט פֿאָר 3 מאָל
+  swift קומט פֿאָר 3 מאָל
+[exit 0]
+$ texttool צאָל <project>/Samples/fox.txt <project>/Samples/swift.txt --דזשסאָן
+[
+  {
+    "name" : "fox.txt",
+    "statistics" : {
+      "characterCount" : 80,
+      "frequentWords" : [
+        {
+          "count" : 4,
+          "word" : "the"
+        },
+        {
+          "count" : 2,
+          "word" : "dog"
+        },
+        {
+          "count" : 2,
+          "word" : "fox"
+        }
+      ],
+      "lineCount" : 2,
+      "longestWord" : "sleeps",
+      "wordCount" : 16
+    }
+  },
+  {
+    "name" : "swift.txt",
+    "statistics" : {
+      "characterCount" : 48,
+      "frequentWords" : [
+        {
+          "count" : 3,
+          "word" : "is"
+        },
+        {
+          "count" : 3,
+          "word" : "swift"
+        },
+        {
+          "count" : 1,
+          "word" : "and"
+        }
+      ],
+      "lineCount" : 2,
+      "longestWord" : "Swift",
+      "wordCount" : 10
+    }
+  }
+]
+[exit 0]
+$ texttool טאָטאַל reports.json
+טאָטאַל: 4 ליניעס, 26 ווערטער, 128 אותיות
+די גרעסטע טעקע האָט 16 ווערטער.
+[exit 0]
+$ texttool פֿאַרבײַטן fox cat edit.txt
+The quick brown cat jumps over the lazy dog.
+The dog sleeps. The cat runs away!
+געפֿונען 2 מאָל.
+[exit 0]
+$ texttool פֿאַרבײַטן T(he) Our edit.txt --expression
+Our quick brown fox jumps over the lazy dog.
+Our dog sleeps. Our fox runs away!
+געפֿונען 3 מאָל.
+[exit 0]
+$ texttool פֿאַרבײַטן the a edit.txt --ignore-case --write
+פֿאַרביטן 1 מאָל אין edit.txt.
+[exit 0]
+$ texttool פֿאַרוואַנדלען sentence edit.txt
+A quick brown fox jumps over a lazy dog.
+A dog sleeps. A fox runs away!
+[exit 0]
+$ texttool פֿאַרוואַנדלען title <project>/Samples/swift.txt
+Swift Is Quick.
+Swift Is Safe And Swift Is Fun.
+[exit 0]
+$ texttool ברענגען file://<project>/Samples/page.html
+טיטל: A Small Page
+ווערטער: 11
+אויסצוג: A Small Page Hello & welcome This page has very few words.
+[exit 0]
+$ texttool ברענגען file://<project>/Samples/page.html --excerpt-length 20
+טיטל: A Small Page
+ווערטער: 11
+אויסצוג: A Small Page Hello &
+[exit 0]
+$ texttool ברענגען ערגעץ
+Error: דער אַדרעס ערגעץ איז ניט גילטיק.
+[exit 1]
+$ texttool באַריכט folder --date 2026-03-14T09:30:00Z
+באַריכט פֿאַר 2 טעקעס
+געשריבן אום שבת, 14 מערץ 2026 (2026-03-14)
+- fox.txt: 16 ווערטער
+- swift.txt: 10 ווערטער
+[exit 0]
+$ texttool צאָל missing.txt
+Error: די טעקע missing.txt עקזיסטירט ניט.
+[exit 1]
+$ texttool פֿאַרבײַטן ( x edit.txt --expression
+Error: דער אויסדרוק ( איז ניט גילטיק.
+[exit 1]
+$ texttool באַריכט folder --date נעכטן
+Error: די דאַטע נעכטן איז ניט גילטיק.
+[exit 1]
