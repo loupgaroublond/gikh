@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:35Z.
+Last updated: 2026-11-29T01:42Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -16,7 +16,7 @@ Run every check: `scripts/check.sh`.
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | **done** — tag `w01-done` (`abd5e30`), pushed |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
-| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented and merged (275 tests pass); non-GUI checks running; review and the GUI check W04.4b remain ◀ WE ARE HERE |
+| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented and merged; every non-GUI check passes; under independent review; the GUI check W04.4b waits for the hold ◀ WE ARE HERE |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | designed ahead (D-0035); waits for W04 |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
@@ -166,7 +166,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| (shell) | every check except the three GUI ones, on the merged W04 tree `e232bbe` | `.worktrees/checks` | job tmp `w04-merged-nongui.log` | 02:10Z |
 | reviewer-w04 (opus) | 0048: independent review of W04 at `e232bbe`, with its own probes; no GUI | `.worktrees/w04-review` | `evidence/W04/review.md` | 03:15Z |
 | design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
 | design-w08 (opus) | 0069: W08 design | `.worktrees/w08-design` | `evidence/W08/design-report.md` (in the workspace) | 03:07Z |
@@ -181,7 +180,8 @@ file names the W04 fixtures have. W04 is not reached yet: its review and its GUI
 
 **Next, in order:**
 
-1. Every non-GUI check on the merged tree (running now).
+1. Done: every check except the three GUI ones passes on the merged tree `e232bbe`: 47 of 47,
+   plus the four lock lines (`evidence/W04/check-non-gui.log`).
 2. Independent review of W04 against W04.1–W04.6 (task 0048). Its tag waits for W04.4b, the one
    GUI check, which is in the GUI queue (task 0056).
 3. W05: commit and lock its prepared tests, lock its checks after their first real run,
