@@ -1,0 +1,19 @@
+#sourceLocation(file: "/fixtures/details.gikh", line: 1)
+struct ״מונה {
+    private(set) var ערך = 1
+    fileprivate(set) var פנים = 2
+    internal(set) var מיט = 3
+    package(set) var חבילה = 4
+    public internal(set) var ציבור = 5
+}
+class ״קאפעטע {
+    unowned(safe) var א: ״מונה?
+    unowned(unsafe) var ב: ״מונה?
+}
+nonisolated(unsafe) var גלאבאל = 1
+nonisolated(nonsending) func טון() async {
+}
+private(אנדערע) var שאד = 1
+let שטעל = 1
+let זיכער = שטעל
+טון(שטעל)

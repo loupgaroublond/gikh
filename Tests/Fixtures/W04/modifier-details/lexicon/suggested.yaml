@@ -1,0 +1,19 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: ווען, english: when, note: placeholder}
+  - {yiddish: קוואל, english: source, note: placeholder}
+  - {yiddish: ארט, english: location, note: placeholder}
+  - {yiddish: פריוואט, english: private, keyword: true, note: placeholder}
+  - {yiddish: טעקפריוואט, english: fileprivate, keyword: true, note: placeholder}
+  - {yiddish: אינערלעך, english: internal, keyword: true, note: placeholder}
+  - {yiddish: עפנטלעך, english: public, keyword: true, note: placeholder}
+  - {yiddish: פעקל, english: package, keyword: true, note: placeholder}
+  - {yiddish: אפן, english: open, keyword: true, note: placeholder}
+  - {yiddish: הפקר, english: unowned, keyword: true, note: placeholder}
+  - {yiddish: זיכער, english: safe, keyword: true, note: placeholder}
+  - {yiddish: אומזיכער, english: unsafe, keyword: true, note: placeholder}
+  - {yiddish: אומאיזאלירט, english: nonisolated, keyword: true, note: placeholder}
+  - {yiddish: אומשיקנדיק, english: nonsending, keyword: true, note: placeholder}
+  - {yiddish: אסינק, english: async, keyword: true, note: placeholder}
+# Placeholder words for the W04.9 tests only (W04 fixture lexicon plus modifier words). None of them is a translation.
