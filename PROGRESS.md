@@ -171,7 +171,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | impl-w04-followups (opus) | 0072, 0073: the two W04 review fixes against 12 locked tests and two new checks | `.worktrees/w04-followups` | `evidence/W04/followups-implementation-report.md` (in the workspace) | 02:50Z |
 | tests-w06 (opus) | 0080: W06 tests and fixtures, written ahead | `.worktrees/w06-tests` | job tmp `w06-tests-report.md` | 03:35Z |
 | prep-apps (opus) | 0078: the five English originals prepared for conversion (Yiddish visible text, sense choices, the `#if` block); built, never launched | `.mode-a/` | `evidence/W09/string-translations-report.md` | 04:05Z |
-| checks-w07 (sonnet) | 0065: check scripts W07.1–W07.7 and the client fixture, validated against a mock | `.worktrees/w07-checks` | job tmp `w07-checks-report.md` | 03:20Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -203,7 +202,8 @@ hashes are recorded on delivery):
   fail when a single marker is removed from an expected output.
 - W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`).
 - W07: 52 tests and 14 fixtures in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`); one
-  test deferred until the W07 implementation adds the API it needs.
+  test deferred until the W07 implementation adds the API it needs. Seven check scripts and a
+  client fixture in `.worktrees/w07-checks` (`evidence/W07/checks-report.md`).
 - Designs accepted for every waypoint through W08: W04 (D-0030), W05 (D-0035), W06 (D-0041),
   W07 (D-0033), W08 (D-0040).
 - The English originals of all five example apps, built with zero warnings (`.mode-a/`,
