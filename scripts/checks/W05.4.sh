@@ -8,6 +8,7 @@ fail() { echo "$1"; exit 1; }
 ROOT="${GIKH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 FIX="$ROOT/Tests/Fixtures/W05"
 TABLE="$ROOT/Sources/GikhCore/Generated/CompiledSpellingTable.swift"
+KWTABLE="$ROOT/Sources/GikhCore/Generated/CompiledKeywordTable.swift"
 for f in verify/unformatted.gikh verify/misplaced.gikh verify/inside-token.gikh verify/presentation-form.gikh; do
     [ -f "$FIX/$f" ] || fail "Tests/Fixtures/W05/$f does not exist"
 done
@@ -119,13 +120,25 @@ if cmd == "decode":
         fail("fmt/ltr-runs.gikh does not exist")
     print("%d" % used)
 elif cmd == "variant":
-    table, dest = sys.argv[2:4]
+    table, dest, kwtable = sys.argv[2:5]
     rows = re.findall(r'SpellingRow\(variant: "((?:[^"\\]|\\.)*)", official: "((?:[^"\\]|\\.)*)"\)', read(table))
     if not rows:
         fail("the compiled spelling table has no rows; the non-official spelling check has nothing to use")
-    v, o = unescape(rows[0][0]), unescape(rows[0][1])
-    if not v or not o or v == o:
-        fail("the first row of the compiled spelling table is not a variant with a different official spelling")
+    # A variant of a KEYWORD's word is reported with a different message (D-0045; check W05.9), so the
+    # row used here is the first whose official spelling is the Yiddish word of no keyword row.
+    kwrows = re.findall(r'KeywordRow\(english: "[^"]*", yiddish: "((?:[^"\\]|\\.)*)"', read(kwtable))
+    if not kwrows:
+        fail("the compiled keyword table has no rows (or cannot be read); cannot tell keyword variants from others")
+    keywords = set(unescape(k) for k in kwrows)
+    chosen = None
+    for rv, ro in rows:
+        v, o = unescape(rv), unescape(ro)
+        if v and o and v != o and o not in keywords:
+            chosen = (v, o)
+            break
+    if chosen is None:
+        fail("no row of the compiled spelling table has an official spelling that is not a keyword's Yiddish word")
+    v, o = chosen
     write(dest, chr(0x200F) + chr(0x2067) + chr(0x5DC) + chr(0x5D0) + chr(0x5D6) + " " + v + " = 1" + chr(0x2069) + "\n")
     with open(dest + ".var", "wb") as f:
         f.write((v + "\n" + o + "\n").encode("utf-8"))
@@ -218,7 +231,8 @@ done
 
 # A non-official spelling from the real lexicon's generated table.
 [ -f "$TABLE" ] || fail "Sources/GikhCore/Generated/CompiledSpellingTable.swift does not exist"
-python3 -I "$WORK/tool.py" variant "$TABLE" "$WORK/v/realvariant.gikh" || exit 1
+[ -f "$KWTABLE" ] || fail "Sources/GikhCore/Generated/CompiledKeywordTable.swift does not exist"
+python3 -I "$WORK/tool.py" variant "$TABLE" "$WORK/v/realvariant.gikh" "$KWTABLE" || exit 1
 "$GBIN/gikh" verify "$WORK/v/realvariant.gikh" > "$WORK/rv.out" 2> "$WORK/rv.err" < /dev/null
 status=$?
 if [ "$status" -ne 1 ]; then
