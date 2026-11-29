@@ -1,0 +1,3 @@
+⟨RLM⟩⟨RLI⟩לאז וועג = ⟨FSI⟩"a\u{2F}(b)"⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז רוי = ⟨FSI⟩#"c\#u{2F}#(d)"#⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ציפערן = ⟨LRI⟩#/[0-9]+/#⟨PDI⟩⟨PDI⟩

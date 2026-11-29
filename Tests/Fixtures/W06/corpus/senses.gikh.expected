@@ -1,0 +1,11 @@
+⟨RLM⟩⟨RLI⟩סטרוקטור ״טיר {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל איז־אפן = פאלש⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩    ⟨RLI⟩ענדערנדיק פונקציע עפענען() {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩איז־אפן = אמת⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩בייטל טיר = ״טיר()⟨PDI⟩
+⟨RLM⟩⟨RLI⟩טיר.עפענען()⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ⟨LRI⟩open־טירן⟨PDI⟩ = [טיר].פילטער { $0.איז־אפן }⟨PDI⟩

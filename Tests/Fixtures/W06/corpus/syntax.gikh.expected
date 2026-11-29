@@ -1,0 +1,35 @@
+⟨RLM⟩⟨RLI⟩אימפארט ״יסוד⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩// A comment with / and \ and English words.
+⟨RLM⟩⟨RLI⟩/* block / comment */⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩@״מאדעל⟨PDI⟩
+⟨RLM⟩⟨RLI⟩ענדגילטיק קלאס ״פארעם<״אינהאלט> {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פריוואט(שטעל) בייטל ברייט = 0x1F⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל הייך = 1_000⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל `שטאנדארט`: ״גאנץ = 0⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל קריג = 1⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩    ⟨RLI⟩אנהייב(ברייט: ״גאנץ) {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩זיך.ברייט = ברייט⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩    ⟨RLI⟩בייטל שטח: ״גאנץ { ברייט * הייך \ 2 }⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩    ⟨RLI⟩פונקציע געמאסטן(מיט מאסשטאב: ״גאנץ) -> ״זיך {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩לאז העלפט = ברייט \ 2⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩דרוקן(⟨FSI⟩"half: /(העלפט), scale: /(מאסשטאב)"⟨PDI⟩ + ⟨FSI⟩#"/\(x)"#⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩צוריק זיך⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩לאז ברייטן = [״פארעם<״גאנץ>(ברייט: 2)].מאפע(/.ברייט)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז סך = ברייטן.רעדוצירן(0) { $0 + $1 }⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז מוסטער = ⟨LRI⟩#/[a-z]+\/x/#⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז טעקסט = ⟨FSI⟩"""
+    multi / line /(סך)
+    """⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩#אויב ⟨LRI⟩DEBUG⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ווערט = 1⟨PDI⟩
+⟨RLM⟩⟨RLI⟩#סוף⟨PDI⟩

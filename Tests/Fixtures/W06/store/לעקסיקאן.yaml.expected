@@ -1,0 +1,10 @@
+format: 1
+names:
+  - namespace: Store.Box
+    english: "load(from:)"
+    yiddish: "לאדן(פון:)"
+    note: "Added by gikh to-yiddish: its Yiddish has more than one English reading."
+  - namespace: Store.Crate
+    english: "load(of:)"
+    yiddish: "לאדן(פון:)"
+    note: "Added by gikh to-yiddish: its Yiddish has more than one English reading."

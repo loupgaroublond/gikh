@@ -1,0 +1,62 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: באניצער, english: user, note: placeholder}
+  - {yiddish: נאמען, english: name, note: placeholder}
+  - {yiddish: זיצונג, english: session, note: placeholder}
+  - {yiddish: באזע, english: base, note: placeholder}
+  - {yiddish: ור״ל, english: URL, note: placeholder}
+  - {yiddish: ורל, english: url, note: placeholder}
+  - {yiddish: דאטן, english: data, note: placeholder}
+  - {yiddish: שפייכלער, english: storage, note: placeholder}
+  - {yiddish: אידענט, english: id, note: placeholder}
+  - {yiddish: קאדירט, english: encoded, note: placeholder}
+  - {yiddish: איז, english: is, note: placeholder}
+  - {yiddish: ליידיק, english: empty, note: placeholder}
+  - {yiddish: הטטפ״ס, english: HTTPS, note: placeholder}
+  - {yiddish: בלויז, english: only, note: placeholder}
+  - {yiddish: מאכן, english: make, note: placeholder}
+  - {yiddish: שטריקל, english: string, note: placeholder}
+  - {yiddish: גאנץ, english: int, note: placeholder}
+  - {yiddish: בול, english: bool, note: placeholder}
+  - {yiddish: יסוד, english: foundation, note: placeholder}
+  - {yiddish: פארעם, english: shape, note: placeholder}
+  - {yiddish: אינהאלט, english: content, note: placeholder}
+  - {yiddish: ברייט, english: width, note: placeholder}
+  - {yiddish: ברייטן, english: widths, note: placeholder}
+  - {yiddish: הייך, english: height, note: placeholder}
+  - {yiddish: שטח, english: area, note: placeholder}
+  - {yiddish: געמאסטן, english: scaled, note: placeholder}
+  - {yiddish: מיט, english: by, note: placeholder}
+  - {yiddish: מאסשטאב, english: scale, note: placeholder}
+  - {yiddish: העלפט, english: half, note: placeholder}
+  - {yiddish: סך, english: total, note: placeholder}
+  - {yiddish: רעדוצירן, english: reduce, note: placeholder}
+  - {yiddish: מאפע, english: map, note: placeholder}
+  - {yiddish: מוסטער, english: pattern, note: placeholder}
+  - {yiddish: טעקסט, english: text, note: placeholder}
+  - {yiddish: דרוקן, english: print, note: placeholder}
+  - {yiddish: מאדעל, english: model, note: placeholder}
+  - {yiddish: טיר, english: door, note: placeholder}
+  - {yiddish: טירן, english: doors, note: placeholder}
+  - {yiddish: פילטער, english: filter, note: placeholder}
+  - {yiddish: עפענען, english: open, sense: verb, note: placeholder (to open)}
+  - {yiddish: אפן, english: open, sense: state, note: placeholder (not closed)}
+  - {yiddish: צאל, english: count, note: placeholder}
+  - {yiddish: ווערט, english: value, note: placeholder}
+  - {yiddish: וועג, english: path, note: placeholder}
+  - {yiddish: רוי, english: raw, note: placeholder}
+  - {yiddish: ציפערן, english: digits, note: placeholder}
+  - {yiddish: קעפל, english: header, note: placeholder}
+  - {yiddish: רשימה, english: list, note: placeholder (shares the enum keyword's word)}
+  - {yiddish: קעסטל, english: box, note: placeholder}
+  - {yiddish: קאסטן, english: crate, note: placeholder}
+  - {yiddish: לאדן, english: load, note: placeholder}
+  - {yiddish: פון, english: from, note: placeholder (shares its word with of)}
+  - {yiddish: פון, english: of, note: placeholder (shares its word with from)}
+  - {yiddish: אנפאנג, english: start, note: placeholder}
+  - {yiddish: גרייס, english: size, note: placeholder}
+  - {yiddish: ערשט, english: first, note: placeholder}
+  - {yiddish: צווייט, english: second, note: placeholder}
+  - {yiddish: ביידע, english: both, note: placeholder}
+# Placeholder words for the W06 tests only. None of them is a translation.
