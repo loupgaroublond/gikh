@@ -16,7 +16,7 @@ public enum CompilerIndexError: Error, Hashable, Sendable {
 }
 
 /// One symbol occurrence from the index store, as libIndexStore reports it.
-public struct IndexOccurrence: Hashable, Sendable {
+public struct CompilerIndexOccurrence: Hashable, Sendable {
     /// The source file of the record: for a Gikh build, the Mode C file in the plugin work
     /// directory (the index ignores `#sourceLocation`).
     public var file: String
@@ -58,9 +58,9 @@ public struct IndexOccurrence: Hashable, Sendable {
 public struct CompilerIndex: Sendable {
 
     /// Every occurrence of every record of every unit, in store order.
-    public let occurrences: [IndexOccurrence]
+    public let occurrences: [CompilerIndexOccurrence]
 
-    public init(occurrences: [IndexOccurrence]) {
+    public init(occurrences: [CompilerIndexOccurrence]) {
         self.occurrences = occurrences
     }
 
@@ -86,12 +86,12 @@ public struct CompilerIndex: Sendable {
 
     /// The non-implicit occurrence that starts at (`line`, `column`) of `file`, preferring one
     /// with the call role; nil if there is none.
-    public func occurrence(file: String, line: Int, column: Int) -> IndexOccurrence? {
+    public func occurrence(file: String, line: Int, column: Int) -> CompilerIndexOccurrence? {
         fatalError("unimplemented: W06")
     }
 
     /// The first occurrence of `usr` with the definition or declaration role, or nil.
-    public func definition(usr: String) -> IndexOccurrence? {
+    public func definition(usr: String) -> CompilerIndexOccurrence? {
         fatalError("unimplemented: W06")
     }
 }
