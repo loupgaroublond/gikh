@@ -6,7 +6,8 @@ selection, manifest, dictionary 5), the checks W07.1–W07.7 run on it, and the 
 command. The Swift API is the skeleton in `Sources/GikhCore/Bibliotek*.swift`,
 `InterfaceDiff.swift` and `MacroSelectorDictionary.swift`; the tests are planned in
 [`w07-test-plan.md`](w07-test-plan.md). The experiments behind every rule here are in
-`evidence/W07/design-report.md` (cited as **E***n*).
+`evidence/W07/design-report.md` (cited as **E***n*) and, for amendment 1, in
+`evidence/W07/design-amendment-1.md` (cited as **E-A***n*).
 
 **About the Yiddish words in this document.** Every Yiddish word that is not in
 `lexicon/canonical.yaml` is a placeholder that shows a rule. The generator never invents words:
@@ -138,25 +139,71 @@ deploymentTarget: "27.0"
 umbrella: ביבליאָטעק
 groups:
   - {english: Swift, modules: [Swift, _Concurrency, _StringProcessing], reexports: []}
-  - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, Observation]}
+  - {english: ObjectiveC, modules: [ObjectiveC], reexports: [Swift]}
+  - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
   - {english: Observation, modules: [Observation], reexports: [Swift]}
-  - {english: CoreGraphics, modules: [CoreGraphics], reexports: [Swift]}
+  - {english: CoreGraphics, modules: [CoreGraphics], reexports: [Foundation]}
   - {english: UniformTypeIdentifiers, modules: [UniformTypeIdentifiers], reexports: [Foundation]}
-  - {english: SwiftUI, modules: [SwiftUI, SwiftUICore], reexports: [Foundation, CoreGraphics, Observation, UniformTypeIdentifiers]}
+  - {english: Symbols, modules: [Symbols], reexports: [Foundation]}
+  - {english: SwiftUI, modules: [SwiftUI, SwiftUICore], reexports: [Foundation, CoreGraphics, Observation, UniformTypeIdentifiers, Symbols]}
   - {english: Charts, modules: [Charts], reexports: [SwiftUI]}
   - {english: SwiftData, modules: [SwiftData, _SwiftData_SwiftUI], reexports: [Foundation, Observation]}
   - {english: AppKit, modules: [AppKit], reexports: [Foundation, CoreGraphics, UniformTypeIdentifiers]}
   - {english: ArgumentParser, modules: [ArgumentParser], reexports: [Swift]}
 interfaces:
   - {module: Swift, sdk: usr/lib/swift/Swift.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: _Concurrency, sdk: usr/lib/swift/_Concurrency.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: _StringProcessing, sdk: usr/lib/swift/_StringProcessing.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: ObjectiveC, sdk: usr/lib/swift/ObjectiveC.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: ObjectiveC, clang: true}
   - {module: Foundation, sdk: System/Library/Frameworks/Foundation.framework/Versions/C/Modules/Foundation.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: Foundation, clang: true}
+  - {module: CoreFoundation, sdk: usr/lib/swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: CoreFoundation, clang: true}
+  - {module: Observation, sdk: usr/lib/swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: CoreGraphics, sdk: System/Library/Frameworks/CoreGraphics.framework/Versions/A/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: CoreGraphics, clang: true}
+  - {module: UniformTypeIdentifiers, sdk: usr/lib/swift/UniformTypeIdentifiers.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: UniformTypeIdentifiers, clang: true}
+  - {module: Symbols, sdk: System/Library/Frameworks/Symbols.framework/Versions/A/Modules/Symbols.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: Symbols, clang: true}
+  - {module: SwiftUI, sdk: System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: SwiftUICore, sdk: System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: Charts, sdk: System/Library/Frameworks/Charts.framework/Versions/A/Modules/Charts.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: SwiftData, sdk: System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: _SwiftData_SwiftUI, sdk: System/Library/Frameworks/_SwiftData_SwiftUI.framework/Versions/A/Modules/_SwiftData_SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: AppKit, sdk: System/Library/Frameworks/AppKit.framework/Versions/C/Modules/AppKit.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: AppKit, clang: true}
   - {module: ArgumentParser, file: bibliotek/interfaces/ArgumentParser.swiftinterface}
-  # … one item per interface; a module may have a Swift part and a Clang part
 fallbackTasks:
-  - {class: requirement, task: "0050"}
-  # … one per fallback class (§10)
+  - {class: requirement, task: "NNNN"}
+  - {class: override, task: "NNNN"}
+  - {class: enum-case-pattern, task: "NNNN"}
+  - {class: variadic, task: "NNNN"}
+  - {class: untranslated, task: "NNNN"}
+  - {class: unsupported, task: "NNNN"}
 ```
+
+This is the whole file for SDK 27.2 (amendment 1); `NNNN` are the ids of the six `fallback`
+tasks, which the orchestrator creates. Every `sdk:` path exists in Xcode 27.2's SDK and every
+`clang: true` module synthesizes and parses with no diagnostics except Foundation's one `@abi`
+declaration (§3.2; amendment E-A5). Notes:
+
+- **`ObjectiveC`** holds `NSObject` (Clang part) and `ObjCBool` (Swift part); the examples reach
+  `NSObject.init()` through `DateFormatter()` and `ObjCBool` through
+  `FileManager.fileExists(atPath:isDirectory:)`. Foundation re-exports it.
+- **`Symbols`** holds `SymbolEffect` and `.bounce` (`extension Symbols::SymbolEffect where Self ==
+  Symbols::BounceSymbolEffect`). SwiftUI re-exports it, as `import SwiftUI` makes `.bounce`
+  usable in English.
+- **`CGPoint`, `CGSize`, `CGRect`** are declared in the Clang part of **CoreFoundation** in SDK
+  27.2, and `CGFloat` in CoreFoundation's Swift part, so their namespaces are
+  `Foundation.CGPoint`, `Foundation.CGFloat` (§6.2), not `CoreGraphics.…`. CoreGraphics keeps
+  `CGContext`, `CGColor`, `CGImage` and the like.
+- Module names, all converting with the current lexicon (`evidence/translations/module-name-words-report.md`):
+  `Swift` ״גיך, `ObjectiveC` ״אָביעקטיוו־צע, `Foundation` ״יסוד, `Observation` ״באַאָבאַכטונג,
+  `CoreGraphics` ״קערן־גראַפֿיק, `UniformTypeIdentifiers` ״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן,
+  `Symbols` ״סימבאָלן, `SwiftUI` ״גיך־ו״י, `Charts` ״דיאַגראַמען, `SwiftData` ״גיך־דאַטן, `AppKit`
+  ״אַפּ־כּלים, `ArgumentParser` ״אַרגומענט־צעגלידערער. (Suggested words; the user reviews them.)
 
 - **A group** is one wrapper module. `english` is the module a developer imports in Mode A and
   the first component of every namespace of the group's declarations (§6.2). `modules` are the
@@ -192,6 +239,7 @@ group re-exporting itself).
 ```yaml
 format: 1
 symbols:
+  - {namespace: Swift, english: Set, senses: {set: collection}}
   - {namespace: SwiftUI, english: VStack}
   - {namespace: SwiftUI.View, english: "padding(_:)"}
   - {namespace: SwiftUI.VStack, english: "init(alignment:spacing:content:)"}
@@ -209,9 +257,49 @@ symbols:
   (`selectedSymbolNotFound`, with its line) so typos cannot hide.
 - Subscripts are `subscript(label:)`; initializers `init(label:)`; enum cases their plain name,
   or `name(label:)` for a case with a payload.
-- Validation: as §4 for file-level keys (`format`, `symbols`); per item exactly `namespace`
+- **Members of an internal or underscored protocol** are selected on the public type that
+  conforms to it: `{namespace: Swift.Array, english: "filter(_:)"}` for `_ArrayProtocol.filter`
+  (§6.1).
+- Validation: as §4 for file-level keys (`format`, `symbols`); per item the keys `namespace`
   (valid namespace text, no `#`) and `english` (a `Signature` whose base and labels are ASCII
-  identifiers, labels may be `_`); then `selectedTwice`.
+  identifiers, labels may be `_`), both required, and optionally `senses` (§5.1); any other key is
+  `unknownKey`; then `selectedTwice`.
+
+### 5.1 Choosing a word's sense (amendment 1)
+
+A lexicon word may have several senses (`set`: `assign` שטעלן / `collection` מענגע; `open`:
+`access` / `verb`; `reading`: `activity` / `measurement`). The generator never chooses one
+(§15.1). An item chooses for its own symbol:
+
+```yaml
+  - {namespace: Swift, english: Set, senses: {set: collection}}
+  - {namespace: SwiftUI.Binding, english: "init(get:set:)", senses: {set: assign}}
+  - {namespace: Foundation.NSMutableAttributedString, english: "setAttributedString(_:)", senses: {set: assign}}
+```
+
+- `senses` is a mapping. Each key is a **lookup key** as the lexicon writes `english` (a
+  lower-case word `set`, or an acronym `URL`; docs/lexicon-format.md §3.3), else
+  `invalidValue(<item line>, key: "senses", problem: "not an English word")`; each value is a
+  sense tag, non-empty (`problem: "empty"`); a list or scalar in place of the mapping is
+  `malformed(<item line>, key: "senses", expected: "mapping")`. `senses: {}` is the same as no key.
+- **Applied** as the lookup filter of the name conversion of that symbol only (base name and
+  every label, §7.1 step 2): a lookup of a chosen key returns only the entries of
+  `Lexicon.entries` with that `english` and that `sense`. Other words are looked up as usual. One
+  choice per word per symbol: a word used twice in one name gets the same sense both times.
+- **Checked by the generator** (it has the lexicon), item by item in selection order, and within
+  an item key by key in Unicode-scalar order, before any translation: first whether the key is a
+  lookup key of the name, then whether the sense exists. A chosen (word, sense) with no such entry is `unknownSense(<item line>, word:,
+  sense:)`; a chosen word that is not a lookup key of the symbol's base name or labels is
+  `senseForUnusedWord(<item line>, word:)`. Both fail generation: a choice that does nothing is a
+  mistake to fix, not to ignore. A choice for a word with only one entry is allowed if that entry
+  has the chosen sense (it pins the word against a later second sense).
+- **No choice for an ambiguous word:** as before, unwrapped with reason `ambiguous-words`,
+  fallback class `untranslated`, `words` the ambiguous keys; `--missing-words` lists each with its
+  sense tags (`BibliotekMissingWord.senses`) so a person can add the choice.
+- **The manifest does not record the choice.** Its entry holds the result (`״מענגע`), which is
+  all B→C and A↔B use; the choice stays in `selection.yaml`, an input of the deterministic run
+  (§17). W08's `gikh scan --format yaml` knows no senses: when its output replaces or diffs the
+  selection, existing `senses` keys must be carried over (a W08 consequence, amendment 1 §6).
 
 **Selection policy (decided here; D-candidate 1).** The generator wraps only the selected
 symbols, not "everything the lexicon can translate". Numbers (E2, E5): the interfaces the
@@ -242,7 +330,17 @@ From the parsed interface, in source order:
 - **Enum cases** of a counted enum, one per element (`case leading, trailing` is two).
 - **Top-level** `public func` and `public var`/`let`.
 
-Not counted: anything whose base name or any enclosing type name starts with `_`; `deinit`;
+**Members of a non-public or underscored protocol** (amendment 1). A member declared in an
+`extension` of a protocol that is not counted (it is `internal`, or its name starts with `_`)
+is counted once **for each counted type of the same interface that conforms to that protocol**
+(in its declaration's inheritance clause or in an `extension T : P`), in that type's namespace,
+in conformer order of appearance. `_ArrayProtocol.filter(_:)` in the Swift interface becomes
+`Swift.Array filter(_:)`, `Swift.ArraySlice filter(_:)`, `Swift.ContiguousArray filter(_:)`; the
+wrapper is emitted in `extension Swift::Array` with the protocol extension's `where` clause and
+types copied verbatim (`Self.Element` works there, E-A1). Not counted when the conformance is
+itself in another interface.
+
+Not counted: anything else whose base name or any enclosing type name starts with `_`; `deinit`;
 operator functions (a name that is not an identifier); `precedencegroup`, `operator` and
 `macro` declarations (macros are dictionary 5, §12); `@_spi` declarations;
 members of extensions whose extended type cannot be resolved (§6.2).
@@ -302,7 +400,8 @@ Then, in this order, the first that applies decides:
    `unavailable`; `no-rename-needed`; then the remaining declarations are those with no skip; if
    none is left, the reason is that of the first declaration's skip (`variadic` → fallback
    `variadic`, `unsupported-feature` → fallback `unsupported`);
-2. the names translate (§15): the base name with `NameConverter.toYiddish` (`init` → empty base;
+2. the names translate (§15), with the item's sense choices applied as the lookup filter (§5.1):
+   the base name with `NameConverter.toYiddish`'s algorithm (`init` → empty base;
    `subscript` stays `subscript`), each label likewise (`_` stays `_`; the label `wrappedValue` of
    an initializer of a `@propertyWrapper` type stays `wrappedValue`, which the compiler
    requires). Any `untranslated` issue → unwrapped `missing-words` (fallback `untranslated`,
@@ -326,7 +425,11 @@ internal name; one with no usable internal name gets `p0`, `p1`, … by position
 the enclosing types (outermost first), then of the enclosing extension, then of the member;
 `@discardableResult`; `@_disfavoredOverload`; `@preconcurrency`; `@MainActor` and
 `@_Concurrency::MainActor`; `@_unavailableFromAsync`. **Modifiers, copied:** `static` (`class` is
-written `static`), `mutating`, `nonmutating`, `nonisolated`.
+written `static`), `mutating`, `nonmutating`, `nonisolated`, `consuming` and `borrowing` (`__consuming`
+is written `consuming`; `_ArrayProtocol.filter` is `consuming`, E-A1). **Parameter attributes**
+written before a parameter's first name (`@_inheritActorContext get: …` in `Binding.init(get:set:)`,
+`@_implicitSelfCapture`, `@_nonEphemeral`) are copied verbatim in front of the Yiddish label
+(E-A3).
 
 **Dropped:** `@inlinable`, `@_alwaysEmitIntoClient`, `@_transparent`, `@inline(…)`,
 `@_effects(…)`, `@_semantics(…)`, `@_specialize(…)`, `@_specializeExtension`, `@backDeployed(…)`,
@@ -348,8 +451,8 @@ their accessors. `@_alwaysEmitIntoClient` (the design doc's fallback) was never 
 
 Indentation is four spaces. *Y* is the Yiddish base name, *E* the English one, *M* the
 declaring module of the outermost type (or of a top-level declaration), *T* the type path.
-*params* are `<Yiddish label> <internal name>: <type>[ = <default>]`, or `_ <internal name>:`
-when the English label is `_`. *args* are `<English label>: <prefix><internal name><suffix>`
+*params* are `[<parameter attributes> ]<Yiddish label> <internal name>: <type>[ = <default>]`,
+or `_ <internal name>:` (after the attributes) when the English label is `_`. *args* are `<English label>: <prefix><internal name><suffix>`
 (no `label: ` for `_`), prefix `&` for `inout`, `repeat each ` for a pack, suffix `()` for
 `@autoclosure`. *effects* are copied; the call is prefixed `try ` if the original throws or
 rethrows and `await ` if it is `async` (`try await`).
@@ -492,7 +595,8 @@ with `moduleNameUntranslatable` (no partial library: every symbol needs its modu
 ### 8.2 Compiled names (D-0022)
 
 The SwiftPM target is named with the Yiddish name; the compiler's module name is
-`compiledModuleName(ofTarget:)`: ״ and ־ (and any other scalar not valid in a C99 identifier)
+`compiledModuleName(ofTarget:)`, which gives the same result as W04's `ModuleName.compiled` for
+every Gikh name (the implementer may implement one with the other): ״ and ־ (and any other scalar not valid in a C99 identifier)
 become `_`; Hebrew letters and all sixteen pointed letters' marks are kept (measured for ״ ־ and
 U+05B4 U+05B7 U+05B8 U+05BC U+05BF U+05C2, E21). `״יסוד` → `_יסוד`;
 `״סוויפט־ו״י` → `_סוויפט_ו_י`. B→C writes the compiled name in `import` (D-0022); wrapper files
@@ -735,6 +839,26 @@ canonical or suggested (W07.4's check includes dictionary 5).
   `<type>` as written and writes the English member.
 - Every application is a fallback and is counted by kind (W09x.10).
 
+### 12.4 Source-map entries for these rewrites (amendment 1)
+
+Every token that §12.3 writes in English gets one source-map entry of the **existing** kind
+`fallback` (docs/b-to-c.md §5.1, `SourceMapEntryKind.fallback`): `swiftText` = the English text
+written, `gikhText` = the Mode B token's text, positions as for any entry (Mode B line *L* is
+Mode C line *L* + 1). One entry per rewritten **word token**:
+
+| Rewrite | Tokens with a `fallback` entry |
+|---|---|
+| macro name (`@״מאָדעל` → `@Model`, `#״פּרעדיקאַט` → `#Predicate`) | the name word (not the `@` or `#`, which are `text`) |
+| macro argument labels (`סאָרטיר:` → `sort:`) | each label word that changes |
+| `arguments: english` members (`ווערט` → `value`) | each member word that changes |
+| selector member (`לאָד` → `load`, `ענדיקן(_:)` → `terminate(_:)`) | the base-name word and each label word that changes (`_` does not change) |
+
+A word that §12.3 leaves as it is gets the usual `name` entry. So no new entry kind is needed:
+C→B (docs/fmt-and-verify.md §5.3 step 3.1) already replaces every `fallback` entry's
+`swiftText` by its `gikhText`, and `gikh verify`'s B→C→B round trip restores these words byte
+for byte. Module names in `import` keep W04's `module` kind. The implicit stdlib import (§16.1)
+adds nothing to any Mode C file and so has no entry.
+
 ---
 
 ## 13. The SDK diff (W07.7)
@@ -760,7 +884,7 @@ All paths are relative to the repository root (the current directory).
 |---|---|---|
 | `gikh bridge --generate [--sdk <path>]` | reads config, selection, lexicon, interfaces (§3); writes §2's generated files; prints a summary (`N wrapped, M unwrapped by reason`) and each missing word | 0; non-zero on any `BibliotekError` (nothing written) |
 | `gikh bridge --generate --check [--sdk <path>]` | the same in memory; compares with the files on disk | 0 if byte-identical (W08.4); else names each differing file |
-| `gikh bridge --missing-words [--sdk <path>]` | `BibliotekGenerator.missingWords` as one `english<TAB>usedBy…` line per word, for the translator | 0 |
+| `gikh bridge --missing-words [--sdk <path>]` | `BibliotekGenerator.missingWords` as one `english<TAB>usedBy…` line per word, for the translator; an ambiguous word's line ends with `<TAB>senses: <tag>, <tag>` (§5.1) | 0 |
 | `gikh bridge --forms [<dir>]` | W07.1 form check over every `.swift` file under `<dir>` (default `Sources/ביבליאָטעק`) | 0 if no violation; prints `<file>:<line>: <kind>: <excerpt>` |
 | `gikh bridge --verify-dictionary` | W07.3: derive from `Sources/ביבליאָטעק`, compare with `bibliotek/manifest.yaml`, build the `NameMap` | 0 if equal and no duplicate; prints the first difference |
 | `gikh bridge --lexicon-check` | W07.4: `LexiconCheck.missingWords` over the manifest's dictionary entries and dictionary 5 with `lexicon/` | 0 if none |
@@ -776,7 +900,8 @@ All paths are relative to the repository root (the current directory).
 
 Names are translated only with `NameConverter` over the loaded lexicon (canonical, then
 surviving suggested). **The generator never writes a word into any lexicon file** and never
-guesses: a missing or ambiguous word leaves the symbol unwrapped (`missing-words` /
+guesses: a sense is used only where a selection item chooses it (§5.1); a missing or ambiguous
+word leaves the symbol unwrapped (`missing-words` /
 `ambiguous-words`, fallback class `untranslated`), recorded in the manifest with the lookup keys
 (`frobnicate`; a capitalized `Foo` is reported as `foo`, an acronym as itself). The translator
 lane runs `gikh bridge --missing-words`, drafts **suggested** entries with candidates (handover
@@ -805,16 +930,43 @@ B→C needs only `NameMap`s and two small lookups, all from texts:
    `NameMap(entries:)`.
 2. **Imports:** a Mode B module name found in namespace `#module` is written as
    `BibliotekGenerator.compiledModuleName(ofTarget:)` of it (`״יסוד` → `_יסוד`, D-0022).
-3. **Implicit stdlib import:** Swift files import the `Swift` module implicitly; the Yiddish
-   names of the `Swift` group (`״שטריקל` for `String`) need its wrapper. B→C writes
-   `import <compiled name of the Swift group's wrapper>` as the first line of every Mode C file
-   (before the first `#sourceLocation`), when the manifest has a `Swift` module. (Tentative,
-   D-candidate 9.)
+3. **Implicit stdlib import (amended):** Swift files import the `Swift` module implicitly; the
+   Yiddish names of the `Swift` group (`״שטריקל` for `String`) need its wrapper. **No Mode C file
+   changes for this.** The build plugin (and `gikh compile`) adds **one extra generated Swift
+   file per target**, `_GikhImplicitImports.swift`, whose whole text is
+
+   ```
+   // GENERATED by gikh. Do not edit.
+   @_exported import <compiled name of the Swift group's wrapper>
+   ```
+
+   (`@_exported import _גיך` with today's lexicon), followed by `\n`. An `@_exported import` in one
+   file of a module makes the module's names visible in **every** file of that module, also with
+   `MemberImportVisibility` on; a plain `import` does not (E-A2). So every Mode C file keeps
+   W04's invariant "Mode B line *L* is Mode C line *L* + 1" (docs/b-to-c.md §1.1), its source map
+   needs no entry for it, and C→B and `gikh verify` have nothing to undo. The file is written
+   only when the manifest has a `Swift` module and the target depends (directly or through
+   another target) on the `ביבליאָטעק` product; `gikh compile` always links ביבליאטעק, so it
+   always adds it. The file name is reserved: a `.gikh` file named `_GikhImplicitImports.gikh`
+   is an error in the plugin and in `gikh compile`. Side effect, accepted: the target re-exports
+   the stdlib wrapper to modules that import it, which only makes more Yiddish names visible
+   there. Rejected placements (E-A2): on the directive line ("extra tokens at the end of
+   #sourceLocation directive"); before the directive (moves every Mode C line by one); prefixed to
+   Mode C line 2 or appended at the end of the file (both compile, but both add tokens that are
+   not in Mode B, which source-map invariant 2 forbids and C→B would copy into Mode B).
+   `gikh to-hybrid` prints the Mode C file alone; it is for reading, not for compiling.
 4. **Fallback contexts:** `manifest.fallbackContexts(of:in:)` says whether a Yiddish name in a
    namespace must be English in conformance (`requirement`), `override` or pattern
    (`enum-case-pattern`) context. Deciding *which* namespace applies (the protocols a type
    conforms to, the superclass, the enum of a `switch`) is B→C's job.
-5. Dictionary 5 as in §12.3, from `compiledMacrosAndSelectorsText`.
+5. Dictionary 5 as in §12.3, from `compiledMacrosAndSelectorsText`, with source-map entries as
+   in §12.4.
+6. **The built-in fallback table** (docs/b-to-c.md §4.4, `FallbackTable.builtIn`, "generated
+   from ביבליאטעק in W07") is `manifest.requirementFallbacks`: one `requirement` row per manifest
+   entry with the `requirement` context that is not an initializer (W04's row is keyed by a
+   member's base name; requirement initializers such as `init(from:)` keep the manifest's
+   context only and are matched by B→C from `fallbackContexts`). `FallbackTable.builtIn` is built
+   from it at run time, from the embedded manifest; no second generated file.
 
 ### 16.2 W06 (A↔B) and W08 (tooling)
 

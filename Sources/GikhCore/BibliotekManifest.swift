@@ -115,6 +115,17 @@ public struct BibliotekManifest: Hashable, Sendable {
         fatalError("unimplemented: W07")
     }
 
+    /// The built-in part of W04's fallback table (docs/b-to-c.md §4.4, BG §16.1): one
+    /// `FallbackEntry(kind: .requirement, …)` per entry whose `fallback` contains
+    /// ``FallbackClass/requirement`` and whose English signature is not an initializer, in
+    /// ``entries`` order: `protocolName` = the Yiddish of the type entry for the namespace's last
+    /// component (its English name if that type is not wrapped), `englishProtocol` = the
+    /// namespace path, `member` / `englishMember` = the Yiddish / English base names, `task` =
+    /// ``fallbackTasks``[.requirement], `location` nil.
+    public var requirementFallbacks: [FallbackEntry] {
+        fatalError("unimplemented: W07")
+    }
+
     /// Dictionary 2 as data (BG §9.3): first one entry per module in namespace
     /// ``BibliotekDictionary/moduleNamespace`` (english = group name, yiddish = Yiddish module
     /// name, both plain), then one per ``entries`` item, all with `dictionary: .bibliotek` and

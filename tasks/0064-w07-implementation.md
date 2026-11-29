@@ -8,7 +8,7 @@ priority = 1
 owner = ""
 depends_on = ["0063","0046"]
 created = 2026-11-28T22:29:02Z
-updated = 2026-11-29T01:55:08Z
+updated = 2026-11-29T06:20:05Z
 evidence = []
 closed_reason = ""
 +++
@@ -28,3 +28,8 @@ source map as a `fallback` entry, or C→B and `verify` cannot undo it.
 From the W08 design (`evidence/W08/design-report.md` section 6, item 6; D-0040): `bibliotek/config.yaml`
 needs groups for the `ObjectiveC` and `Symbols` modules, which the examples use; `CGPoint` is declared in
 CoreFoundation in SDK 27.2; decide `Array.filter` (declared on `_ArrayProtocol`, QUESTIONS F4).
+
+D-0044 (amendment 1) adds: sense choices in the selection; groups for `ObjectiveC` and `Symbols`; members
+of hidden protocols wrapped on conforming types; `fallback` source-map entries for dictionary-5 rewrites;
+the plugin and `gikh compile` write `_GikhImplicitImports.swift`; `FallbackTable.builtIn` from the
+manifest.

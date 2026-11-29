@@ -436,6 +436,28 @@ evaluates them one by one.
 
 **Default in use:** generation fails and nothing is written; each such case comes to you.
 
+### D9. A word's sense, chosen per wrapped symbol
+
+`set`, `open` and `reading` have two Yiddish words each. For the wrapper library the choice is
+made per symbol in `bibliotek/selection.yaml` (`Set` is the collection, `Binding.init(get:set:)`
+is the assignment); for a project's own names it is made in the project's `לעקסיקאן.yaml` (G2).
+**Default in use:** both, as described (D-0044).
+
+### D10. `ObjectiveC` and `Symbols` as Yiddish modules of their own
+
+**Default in use:** yes (״אָביעקטיוו־צע, ״סימבאָלן), because the examples use symbols from both.
+
+### D11. `CGPoint` under Foundation
+
+The SDK declares `CGPoint`, `CGSize` and `CGRect` in CoreFoundation, not CoreGraphics.
+**Default in use:** the wrapper follows the SDK, so they belong to the Foundation module.
+
+### D12. Every Gikh module re-exports the Yiddish standard-library names
+
+So that `״שטריקל` works without an `import` line, each target gets one generated file that
+re-exports the standard-library wrapper; modules that import a Gikh module then see those names
+through it too. **Default in use:** accepted.
+
 ## E. The official form of a `.gikh` file, from the W05 design
 
 Each is explained in `evidence/W05/design-report.md` (sections 2 to 4) and `docs/fmt-and-verify.md`.

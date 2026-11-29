@@ -51,6 +51,13 @@ public enum BibliotekError: Error, Hashable, Sendable {
     /// several, or a result that is not a valid Yiddish name. `words` are the English words
     /// that failed.
     case moduleNameUntranslatable(group: String, words: [String])
+    /// A selection item chooses sense `sense` for `word` (BG §5.1), and the lexicon (canonical and
+    /// surviving suggested) has no entry with that `english` and that `sense`. `location` is the
+    /// item's `-` line.
+    case unknownSense(SourceLocation, word: String, sense: String)
+    /// A selection item chooses a sense for `word`, and `word` is not a lookup key of the item's
+    /// base name or labels. `location` is the item's `-` line.
+    case senseForUnusedWord(SourceLocation, word: String)
     /// Two selected English declarations in one namespace get the same Yiddish signature (the
     /// design doc's "genuine collision"). Nothing is written.
     case collision(namespace: Namespace, yiddish: Signature, first: Signature, second: Signature)

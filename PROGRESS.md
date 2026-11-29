@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:35Z.
+Last updated: 2026-11-29T06:20Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -170,7 +170,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | tests-0075 (sonnet) | 0075: tests for `private(set)` and the other modifier details, before the fix | `.worktrees/t0075` | job tmp `t0075-tests-report.md` | 03:30Z |
 | checks-w06 (sonnet) | 0083: W06 check scripts, validated against the prototype | `.worktrees/w06-checks` | job tmp `w06-checks-report.md` | 03:50Z |
 | checks-w08 (sonnet) | 0084: W08 check scripts, validated against the reference implementation | `.worktrees/w08-checks` | job tmp `w08-checks-report.md` | 03:55Z |
-| design-w07 (opus) | 0076: amendment to the W07 design (a sense per selected symbol; two missing module groups; recording W07's rewrites in the source map) | `.worktrees/w07-amend` | `evidence/W07/design-amendment-1.md` (in the workspace) | 04:00Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -253,6 +252,7 @@ run**, so tags will lag the work until then.
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0044](DECISIONS.md) amendment to the W07 design: a sense per wrapped symbol; two more modules; `Array.filter` can be wrapped; how W07's rewrites survive the round trip (**tentative**)
 - [D-0043](DECISIONS.md) choices made while implementing W05 (C→B restores `#selector`-style keywords)
 - [D-0042](DECISIONS.md) lock change: the six spike files written by `gikh fmt` (reviewed)
 - [D-0041](DECISIONS.md) W06 design: English to Yiddish and back; **all 42 files of the five real apps round-trip byte for byte in the prototype** (part **tentative**)
@@ -302,7 +302,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | B11 | `gikh compile` and modules before W07 | flags after `--` |
 | B12 | `@main` and other attributes | wait for dictionary 5 (W07) |
 | B13 | A placeholder Swift file in SwiftPM packages to silence one build warning | no placeholder; the warning stays there |
-| D1–D8 | The wrapper library: wrap everything or a selection; what renames cannot translate; module names; macros | see `QUESTIONS.md` section D |
+| D1–D12 | The wrapper library: wrap everything or a selection; what renames cannot translate; module names; macros; senses per symbol | see `QUESTIONS.md` section D |
 | E1–E7 | The official form: stray markers, what builds check, numbers, comment lines, isolates, regexes, blank lines | see `QUESTIONS.md` section E |
 | F1–F5 | The tools: what `lexicon --add` adds, grouping in `scan`, `--suggest`, underscored protocols, `to-hybrid` | see `QUESTIONS.md` section F |
 | G1–G6 | English↔Yiddish: file names, choosing a sense, `#if DEBUG`, ambiguity, **visible text in the apps**, regexes | see `QUESTIONS.md` section G |

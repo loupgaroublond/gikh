@@ -8,7 +8,7 @@ priority = 0
 owner = "design-w07 (opus) amends the design; the tests' author then amends the held tests"
 depends_on = ["0049"]
 created = 2026-11-29T01:58:36Z
-updated = 2026-11-29T02:29:35Z
+updated = 2026-11-29T06:20:05Z
 evidence = []
 closed_reason = ""
 +++
@@ -24,3 +24,7 @@ as the lookup filter of the generator's name conversion.
 - `docs/bibliotek-generator.md` and `docs/w07-test-plan.md` say how a sense is chosen; the held W07 tests
   are amended by their author before they are locked (the selection loader today accepts exactly two
   keys per item); the three named symbols get Yiddish wrappers.
+
+Design amended and accepted (D-0044; `evidence/W07/design-amendment-1.md`). Still to do before this
+closes: the held W07 tests and check scripts amended by their authors (its section 5); then the W07
+implementation.

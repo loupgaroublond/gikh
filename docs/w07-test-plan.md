@@ -202,7 +202,8 @@ entries:
   - {yiddish: קעסטל, english: box, note: placeholder}
   - {yiddish: ווערט, english: value, note: placeholder}
   - {yiddish: מאפע, english: map, note: placeholder}
-  - {yiddish: אפשטעל, english: reset, note: placeholder}
+  - {yiddish: אפשטעל, english: reset, sense: restore, note: placeholder}
+  - {yiddish: נייסטארט, english: reset, sense: restart, note: placeholder}
   - {yiddish: צו, english: to, note: placeholder}
   - {yiddish: צאל, english: count, note: placeholder}
   - {yiddish: פון, english: of, note: placeholder}
@@ -225,6 +226,10 @@ entries:
   - {yiddish: פרעדיקאט, english: predicate, note: placeholder}
   - {yiddish: פראגע, english: query, note: placeholder}
   - {yiddish: סארטיר, english: sort, note: placeholder}
+  - {yiddish: הויפן, english: pile, note: placeholder}
+  - {yiddish: שטאפל, english: stack, note: placeholder}
+  - {yiddish: שלאנג, english: queue, note: placeholder}
+  - {yiddish: שפיץ, english: top, note: placeholder}
 # W07 fixture lexicon. Every word is a placeholder for testing only.
 ```
 
@@ -260,7 +265,9 @@ fallbackTasks:
 ### 1.5 `selection.yaml`
 
 Every counted declaration of `Kit` except `Box.Label`'s `init()`, deliberately not in sorted
-order (the output must be sorted, BG §7.4).
+order (the output must be sorted, BG §7.4). Line 11 chooses the sense `restore` of the word
+`reset`, which has two senses in §1.3 (amendment 1); with that choice the outputs of §1.6–§1.8
+are what they were before the amendment, byte for byte.
 
 ```yaml
 format: 1
@@ -273,7 +280,7 @@ symbols:
   - {namespace: Kit.Side, english: leading}
   - {namespace: Kit, english: "makeBox(value:)"}
   - {namespace: Kit.Box, english: "init(value:)"}
-  - {namespace: Kit.Box, english: "reset(to:)"}
+  - {namespace: Kit.Box, english: "reset(to:)", senses: {reset: restore}}
   - {namespace: Kit.Box, english: "count(of:)"}
   - {namespace: Kit.Box, english: "subscript(slot:)"}
   - {namespace: Kit.Box, english: old}
@@ -540,6 +547,140 @@ let פ = #Predicate<״זאך> { $0.נאמען.value > 0 }
 let ק = #selector(״קראם.load)
 ```
 
+### 1.12 `pile/` — members of an underscored, internal protocol (amendment 1)
+
+The shape of the stdlib's `_ArrayProtocol.filter`: a `@usableFromInline internal protocol` with
+an underscored name, a public member in its extension, and two public conformers, one
+conforming in its declaration and one in an extension. Real `swiftc` 6.4.2 output for this
+source (kept here for reference only, not a fixture):
+
+```swift
+@usableFromInline protocol _PileProtocol { var items: [Int] { get } }
+extension _PileProtocol { @_alwaysEmitIntoClient public func top() -> Int? { items.last } }
+public struct Stack: _PileProtocol { public var items: [Int]; public init(items: [Int]) { self.items = items } }
+public struct Queue { public var items: [Int]; public init(items: [Int]) { self.items = items } }
+extension Queue: _PileProtocol {}
+```
+
+`pile/Pile.swiftinterface` (25 lines):
+
+```swift
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macos27.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Pile
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@usableFromInline
+internal protocol _PileProtocol {
+  var items: [Swift::Int] { get }
+}
+extension Pile::_PileProtocol {
+  @_alwaysEmitIntoClient public func top() -> Swift::Int? { items.last }
+}
+public struct Stack : Pile::_PileProtocol {
+  public var items: [Swift::Int]
+  public init(items: [Swift::Int])
+}
+public struct Queue {
+  public var items: [Swift::Int]
+  public init(items: [Swift::Int])
+}
+extension Pile::Queue : Pile::_PileProtocol {
+}
+```
+
+`pile/config.yaml`:
+
+```yaml
+format: 1
+deploymentTarget: "27.0"
+umbrella: ביבליאטעק
+groups:
+  - {english: Pile, modules: [Pile], reexports: []}
+interfaces:
+  - {module: Pile, file: Pile.swiftinterface}
+fallbackTasks:
+  - {class: requirement, task: "0901"}
+  - {class: override, task: "0902"}
+  - {class: enum-case-pattern, task: "0903"}
+  - {class: variadic, task: "0904"}
+  - {class: untranslated, task: "0905"}
+  - {class: unsupported, task: "0906"}
+# W07 fixture configuration for members of an underscored protocol. Placeholder words and task ids.
+```
+
+`pile/selection.yaml`:
+
+```yaml
+format: 1
+symbols:
+  - {namespace: Pile.Stack, english: "top()"}
+  - {namespace: Pile, english: Stack}
+  - {namespace: Pile.Queue, english: "top()"}
+  - {namespace: Pile, english: Queue}
+# W07 fixture selection: _PileProtocol.top() selected on each conformer.
+```
+
+`pile/expected/״הויפן/״הויפן.swift` (byte for byte; compiled against the real `Pile` module and
+used by a client through `import ביבליאטעק` only, which printed `Optional(2) Optional(3)`;
+the client binary references no wrapper symbol, amendment E-A4):
+
+```swift
+// GENERATED by `gikh bridge --generate`. Do not edit.
+// ״הויפן: Yiddish names for Pile.
+
+@_exported import Pile
+import Swift
+
+public typealias ״שלאנג = Pile::Queue
+
+public typealias ״שטאפל = Pile::Stack
+
+extension Pile::Queue {
+    @_transparent public func שפיץ() -> Swift::Int? {
+        self.top()
+    }
+}
+
+extension Pile::Stack {
+    @_transparent public func שפיץ() -> Swift::Int? {
+        self.top()
+    }
+}
+```
+
+`pile/expected/ביבליאטעק/ביבליאטעק.swift`:
+
+```swift
+// GENERATED by `gikh bridge --generate`. Do not edit.
+// ביבליאטעק: every Yiddish wrapper module.
+
+@_exported import _הויפן
+```
+
+`pile/expected/manifest.yaml`:
+
+```yaml
+# GENERATED by `gikh bridge --generate`. Do not edit.
+format: 1
+sdkVersion: "fixture"
+inputs:
+  - "Pile.swiftinterface"
+modules:
+  - {english: "Pile", yiddish: "״הויפן", compiled: "_הויפן", reexports: []}
+umbrella: "ביבליאטעק"
+fallbackTasks: []
+entries:
+  - {namespace: "Pile", english: "Queue", yiddish: "״שלאנג", kind: type, generic: false}
+  - {namespace: "Pile", english: "Stack", yiddish: "״שטאפל", kind: type, generic: false}
+  - {namespace: "Pile.Queue", english: "top()", yiddish: "שפיץ()", kind: func}
+  - {namespace: "Pile.Stack", english: "top()", yiddish: "שפיץ()", kind: func}
+unwrapped: []
+```
+
 ---
 
 ## 2. Loaders (`W07_0_Loaders`)
@@ -568,6 +709,18 @@ Not a criterion of their own; every other suite depends on them.
   | config: the fixture with a second group `{english: Kat, modules: [Kit], reexports: []}` | `.moduleInTwoGroups(module: "Kit", first: "Kit", second: "Kat")` |
   | config: the fixture with `reexports: [Kit]` | `.unknownReexport(group: "Kit", reexport: "Kit")` |
   | config: the fixture with `task: "12"` in the first fallback item | `.invalidValue(config.yaml:9, key: "task", problem: "not a task id")` |
+- **Senses (amendment 1).** The fixture selection's item 9 (line 11) has `senses == ["reset":
+  "restore"]`; every other item has `senses == [:]`. `BibliotekSelection.load` of
+  `format: 1\nsymbols:\n  - {namespace: Kit, english: a, senses: {set: collection, URL: web}}\n`
+  gives one symbol with `senses == ["set": "collection", "URL": "web"]`; with `senses: {}` it gives
+  `[:]`. Errors (label `"t.yaml"`, the item on line 3):
+
+  | Item | Error |
+  |---|---|
+  | `{namespace: Kit, english: a, senses: [set]}` | `.malformed(t.yaml:3, key: "senses", expected: "mapping")` |
+  | `{namespace: Kit, english: a, senses: {Set: collection}}` | `.invalidValue(t.yaml:3, key: "senses", problem: "not an English word")` |
+  | `{namespace: Kit, english: a, senses: {set: ""}}` | `.invalidValue(t.yaml:3, key: "senses", problem: "empty")` |
+  | `{namespace: Kit, english: a, extra: 1}` | `.unknownKey(t.yaml:3, key: "extra")` (an item has `namespace`, `english` and optionally `senses`; nothing else) |
 - `BibliotekManifest.load` of `expected/manifest.yaml` gives a value whose `text` is the file's
   bytes exactly (round trip), with 1 module, 18 entries and 4 unwrapped.
 
@@ -615,6 +768,21 @@ declarations, in this order (kind, namespace, english, contexts, skip, line):
 `expected/ביבליאטעק/ביבליאטעק.swift`. Run it twice: identical (determinism, W08.4 in small).
 Run it with the selection's symbols reversed: identical output (order comes from §7.4, not the
 selection).
+
+**Members of an underscored protocol (amendment 1).** `InterfaceReader.declarations` of
+`pile/Pile.swiftinterface` (module `Pile`, config `pile/config.yaml`) returns exactly, in order
+(kind, namespace, english, contexts, skip, line): `(func, Pile.Stack, top(), –, –, 14)`,
+`(func, Pile.Queue, top(), –, –, 14)`, `(type, Pile, Stack, –, –, 16)`,
+`(var, Pile.Stack, items, –, –, 17)`, `(init, Pile.Stack, init(items:), –, –, 18)`,
+`(type, Pile, Queue, –, –, 20)`, `(var, Pile.Queue, items, –, –, 21)`,
+`(init, Pile.Queue, init(items:), –, –, 22)`. (The protocol, its requirement `items` and the
+extension produce nothing of their own; the projected members are ordered by line, then by
+conformer order: `Stack` conforms on line 16, `Queue` on line 24.) The standard run with the
+`pile/` config, selection and interface (and the shared fixture lexicon) gives two files whose
+bytes equal `pile/expected/״הויפן/״הויפן.swift` and `pile/expected/ביבליאטעק/ביבליאטעק.swift`,
+and a manifest whose `text` equals `pile/expected/manifest.yaml`. `BibliotekFormCheck` finds no
+violation in either expected file, and `BibliotekDictionary.derive` of them gives the manifest's
+5 dictionary entries (`#module Pile ↔ ״הויפן` at line 4, then lines 7, 9, 11, 17).
 
 **Form check:** `BibliotekFormCheck.violations(in:)`:
 
@@ -698,7 +866,14 @@ A config whose group is `{english: Kot, …}` (no lexicon word `kot`) makes `gen
      and uses R's first non-generic Yiddish type — proves the declared re-exports.
    The build must succeed with no warning. The script prints the module table (english, yiddish,
    compiled) so the log shows the real names.
-4. A run check: the client prints nothing GUI-related; it is only built, never launched with a
+4. **Implicit stdlib import (amendment 1, BG §16.1 item 3).** A plugin package
+   `Spikes/bibliotek-implicit/` (new; its `.gikh` file in fmt form) whose only source uses the
+   `Swift` group's Yiddish name for `String` and has no `import` line builds with warnings as
+   errors and runs; its build directory contains `_GikhImplicitImports.swift` with exactly the
+   two lines of BG §16.1; its Mode C file's line 2 is its `.gikh` file's line 1 (the directive is
+   line 1). This step needs W04's plugin change; until it lands the step prints `SKIP` with the
+   reason and the check fails, so W07 cannot be tagged without it.
+5. A run check: the client prints nothing GUI-related; it is only built, never launched with a
    window (it has no `App`).
 
 ## 5. W07.3 — dictionary 2 from the sources equals the manifest
@@ -766,6 +941,30 @@ entry (an empty library must not pass).
 - A manifest text edited so one entry's `yiddish` is `"זאכן"` (not in the fixture lexicon)
   gives `missingWords` == exactly `זאכן`, used by that entry (W02.8's machinery on dictionary 2).
 
+**Sense choice (amendment 1; suite `W07_4_Senses`).** All with the fixture lexicon of §1.3, in
+which `reset` has the senses `restore` (אפשטעל) and `restart` (נייסטארט):
+
+- the standard run (selection line 11: `senses: {reset: restore}`) gives exactly §1.6–§1.8:
+  the choice is applied (without it the symbol would be unwrapped);
+- the selection with line 11 changed to `senses: {reset: restart}` gives §1.6 with line 43
+  changed to `    @_transparent public mutating func נייסטארט(צו value: Value) {` and §1.8 with
+  line 25 changed to `  - {namespace: "Kit.Box", english: "reset(to:)", yiddish: "נייסטארט(צו:)", kind: func}`;
+  nothing else changes;
+- the selection with line 11's `senses` removed: `reset(to:)` is not in `entries`; `unwrapped`
+  has `{namespace: "Kit.Box", english: "reset(to:)", reason: ambiguous-words, fallback:
+  untranslated, words: ["reset"]}` after the `old` item; the wrapper has no `אפשטעל` block
+  (§1.6 without lines 42–47); and `BibliotekGenerator.missingWords` returns exactly two items, in first-use order
+  (the sorted symbols: `Kit frobnicate()` comes before `Kit.Box reset(to:)`): the `frobnicate`
+  item of §6.1, then `BibliotekMissingWord(english: "reset", ambiguous: true, usedBy: ["Kit.Box
+  reset(to:)"], senses: ["restore", "restart"])`;
+- line 11 as `senses: {reset: rewind}` → `generate` throws
+  `.unknownSense(selection.yaml:11, word: "reset", sense: "rewind")`;
+- line 11 as `senses: {reset: restore, frob: x}` → `.senseForUnusedWord(selection.yaml:11, word:
+  "frob")`;
+- line 11 as `senses: {to: restore}` → `.unknownSense(selection.yaml:11, word: "to", sense:
+  "restore")` (`to` is a word of the name, with one entry and no sense);
+- the `value` test above is unchanged by the amendment and still applies.
+
 ### 6.2 Script check `W07.4.sh`
 
 `gikh bridge --lexicon-check` exits 0: `LexiconCheck.missingWords` over the real manifest's
@@ -785,6 +984,11 @@ unused). With a config lacking the `variadic` task item, `generate` throws
 `.fallbackClassWithoutTask(.variadic)`. A selection with `{namespace: Kit.Box, english:
 "frob()"}` makes `generate` throw `.selectedSymbolNotFound(namespace: Kit.Box, english: frob(),
 location: selection.yaml:<line>)`.
+
+`manifest.requirementFallbacks` of the standard run is exactly one entry:
+`FallbackEntry(kind: .requirement, protocolName: "״פארעם", englishProtocol: "Kit.Shape",
+member: "שטח", englishMember: "area", task: "0901", location: nil)` (amendment 1; BG §16.1
+item 6). For the `pile/` run it is `[]`.
 
 ### 7.2 Script check `W07.5.sh`
 
@@ -845,6 +1049,23 @@ location: selection.yaml:<line>)`.
   stays); line 7, a selector (`״קראם` stays, `לאד` → `load`). **This test needs W04's B→C; if
   W04's API differs from what is described here, the test writer follows W04's design and
   records the adaptation.**
+- **Source map of that run (amendment 1, BG §12.4).** Its entries of kind `module` and
+  `fallback` are exactly these, in order (`swiftLine`, `swiftColumn`, `gikhLine`, `gikhColumn`,
+  kind, `swiftText`, `gikhText`; columns as in docs/b-to-c.md §5.1, UTF-8 bytes for Mode C and
+  scalars for Mode B):
+
+  | | | | | | | |
+  |---|---|---|---|---|---|---|
+  | 2 | 8 | 1 | 9 | module | `_קיט` | `״קיט` |
+  | 3 | 2 | 2 | 2 | fallback | `Model` | `״מאדעל` |
+  | 4 | 6 | 3 | 6 | fallback | `Query` | `״פראגע` |
+  | 4 | 12 | 3 | 13 | fallback | `sort` | `סארטיר` |
+  | 7 | 11 | 6 | 10 | fallback | `Predicate` | `״פרעדיקאט` |
+  | 7 | 47 | 6 | 37 | fallback | `value` | `ווערט` |
+  | 8 | 31 | 7 | 25 | fallback | `load` | `לאד` |
+
+  and C→B (W05's `CToB.transpile`) of that Mode C with that map gives back `w07-6.gikh`'s tokens
+  (compare after both are put through `gikh fmt`'s annotator, since the fixture has no markers).
 
 ### 8.2 Script check `W07.6.sh`
 

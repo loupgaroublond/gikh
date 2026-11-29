@@ -1304,3 +1304,43 @@ Newest entries are at the bottom. IDs are never reused.
   C again with the Mode B lexer (a larger change).
 - **Why:** each is the smallest reading that passes the locked tests; item 1 was found by
   running the real keyword table, which the design's reference implementation had not used.
+
+## D-0044 — Amendment to the W07 design: senses, two more modules, hidden protocols, the round trip
+
+- **Date:** 2026-11-29
+- **Decided by:** design-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2).
+  **Tentative** throughout, as D-0033 (`QUESTIONS.md` D9–D12).
+- **Tasks:** tasks/0076-sense-choice-in-the-wrapper-selection.md, tasks/0064-w07-implementation.md,
+  tasks/0063-w07-locked-tests.md, tasks/0065-w07-checks.md
+- **Decision:** the changes to `docs/bibliotek-generator.md` and `docs/w07-test-plan.md` listed in
+  `evidence/W07/design-amendment-1.md`, with its twelve choices (section 3) accepted as written:
+  1. **A sense is chosen per selected symbol**, by the lexicon's sense tag:
+     `senses: {set: collection}` on an item of `bibliotek/selection.yaml`. It filters the word
+     lookup for that symbol only. A choice that names an unknown sense, or a word the symbol
+     does not have, fails generation; no choice for an ambiguous word leaves the symbol
+     unwrapped, as before. The manifest's format does not change (items 1–5).
+  2. **Two more wrapper modules**, for `ObjectiveC` and `Symbols`, which the examples use. The
+     geometry types (`CGPoint`, `CGSize`, `CGRect`) are declared in CoreFoundation in this SDK,
+     so their namespace is under Foundation (items 6, 7).
+  3. **Members of a hidden protocol are wrapped on each type that conforms to it.**
+     `Array.filter` is declared on the standard library's `_ArrayProtocol`; a wrapper written on
+     `Array` compiles, resolves to the original and does not clash with the `Sequence` wrapper
+     of the same Yiddish name (item 8; this answers F4).
+  4. **Every English name B→C writes because of dictionary 5** (macros, selectors, `#Predicate`
+     arguments) **gets a source-map entry of the existing kind `fallback`**, so C→B and
+     `gikh verify` restore it with no new machinery (item 10).
+  5. **The implicit import of the standard-library wrapper is a separate generated file** in
+     each target (`_GikhImplicitImports.swift`, holding `@_exported import`), not a line in
+     Mode C. Every placement inside the Mode C file either does not compile or breaks "Mode B
+     line L is Mode C line L + 1" (item 11). This replaces D-0033 item 4's "adds an import to
+     every Mode C file".
+  6. **W04's built-in fallback table is computed from the generator's manifest** (item 12).
+- **What it asks of other waypoints:** W04's plugin and `gikh compile` write the implicit-imports
+  file and reject a `.gikh` file of that name; B→C writes the `fallback` entries of item 4; the
+  held W07 tests and check scripts are amended by their authors before they are locked (the
+  amendment's section 5 is the list); W08's `scan` carries existing `senses` keys over.
+- **Alternatives:** given per item in the amendment, with the measured results of each
+  rejected placement of the import.
+- **Why:** each point came from a later design (W05, W06, W08) finding something W07 must
+  absorb, and each answer was compiled and run before it was written down.
+

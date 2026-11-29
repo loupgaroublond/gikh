@@ -88,18 +88,25 @@ public struct SelectedSymbol: Hashable, Sendable {
     public var namespace: Namespace
     public var english: Signature
     public var location: SourceLocation
+    /// The item's sense choices (BG §5.1): lexicon lookup key (`set`, `URL`) → sense tag
+    /// (`collection`). Empty when the item has no `senses` key.
+    public var senses: [String: String]
 
-    public init(namespace: Namespace, english: Signature, location: SourceLocation) {
+    public init(namespace: Namespace, english: Signature, location: SourceLocation, senses: [String: String] = [:]) {
         self.namespace = namespace
         self.english = english
         self.location = location
+        self.senses = senses
     }
 }
 
 /// The parsed `bibliotek/selection.yaml` (BG §5).
 public enum BibliotekSelection {
-    /// Loads the selection. Each item's location is its `-` line. Throws the first problem in
-    /// document order, then ``BibliotekError/selectedTwice(namespace:english:first:second:)``.
+    /// Loads the selection. Each item's location is its `-` line. An item has the keys
+    /// `namespace` and `english` and may have `senses` (a mapping of lookup keys to sense tags,
+    /// BG §5.1); any other key is ``BibliotekError/unknownKey(_:key:)``. Throws the first problem
+    /// in document order, then ``BibliotekError/selectedTwice(namespace:english:first:second:)``.
+    /// Whether a chosen sense exists is checked by the generator, which has the lexicon.
     public static func load(_ source: SourceText) throws(BibliotekError) -> [SelectedSymbol] {
         fatalError("unimplemented: W07")
     }

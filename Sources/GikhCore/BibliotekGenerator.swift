@@ -108,11 +108,15 @@ public struct BibliotekMissingWord: Hashable, Sendable {
     public var ambiguous: Bool
     /// What uses it, in first-use order: `module SwiftUI` or `<namespace> <signature>`.
     public var usedBy: [String]
+    /// For an ambiguous word: the sense tags of its entries, in lexicon order (an entry with no
+    /// `sense` contributes `""`), so a person can write the `senses` choice. Empty otherwise.
+    public var senses: [String]
 
-    public init(english: String, ambiguous: Bool, usedBy: [String]) {
+    public init(english: String, ambiguous: Bool, usedBy: [String], senses: [String] = []) {
         self.english = english
         self.ambiguous = ambiguous
         self.usedBy = usedBy
+        self.senses = senses
     }
 }
 
@@ -170,7 +174,8 @@ public enum BibliotekGenerator {
         fatalError("unimplemented: W07")
     }
 
-    /// The name SwiftPM and Xcode give the module of a target named `target` (D-0022): every
+    /// The name SwiftPM and Xcode give the module of a target named `target` (D-0022). Equal to
+    /// W04's ``ModuleName/compiled(_:)`` for every name Gikh's orthography allows: every
     /// scalar that is not valid in a C99 identifier becomes `_` (in Yiddish names: ״ U+05F4 and
     /// ־ U+05BE); Hebrew letters U+05D0–U+05EA, U+05F0–U+05F2 and the points U+05B0–U+05B9,
     /// U+05BB–U+05BD, U+05BF, U+05C1–U+05C2, ASCII letters, digits and `_` are kept; a leading
