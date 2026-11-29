@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T06:48Z.
+Last updated: 2026-11-29T09:06Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -166,8 +166,8 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| impl-w06 (opus) | 0087: W06 implementation against the 27 held tests, with the five-app round trip as its proof (not on the branch until the two fixes below land) | `.worktrees/w06-impl` | `evidence/W06/implementation-report.md` (in the workspace) | 08:55Z |
-| impl-0085 (opus) | 0085: phase 1, only the empty declarations the held tests need (then all 17 tests are locked, then the fix) | `.worktrees/t0085` | job tmp `t0085-phase1.md` | 07:30Z |
+| impl-w06 (opus) | 0087: W06 implementation against the 27 held tests, with the five-app round trip as its proof (not on the branch until the two fixes below land) | `.worktrees/w06-impl` | `evidence/W06/implementation-report.md` (in the workspace) | 09:40Z, later if the Mac sleeps |
+| impl-0085 (opus) | 0085: phase 2, the fix, against 17 locked tests and check W05.9 (the branch head fails those tests until it lands) | `.worktrees/t0085` | `evidence/W05/0085-implementation-report.md` (in the workspace) | 09:20Z, later if the Mac sleeps |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -225,6 +225,9 @@ run**, so tags will lag the work until then.
   did not notice. The handover's "Running unattended" section is the fix.
 - 2026-11-28, 21:37Z to 22:11Z: the Mac slept (lid closed, on battery). Everything froze and
   resumed on wake. The run only moves while the Mac is awake.
+- 2026-11-29, from about 06:50Z: the Mac is asleep again on battery, waking for seconds at a
+  time (`pmset -g log`: maintenance sleep and dark wakes). Agents and the loop advance only in
+  those bursts, so deadlines in the table above are stretched. Nothing is lost.
 - 2026-11-28 22:34Z to 2026-11-29 01:04Z, and 2026-11-29 02:39Z to 06:15Z: usage limits. Each
   time the agents in flight were cut off mid-task and were resumed from where they stopped.
 - One breach of the GUI hold: the W04 designer launched a SwiftUI app while verifying its
