@@ -1,0 +1,9 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: ווען, english: when, note: placeholder}
+  - {yiddish: קוואל, english: source, note: placeholder}
+  - {yiddish: ארט, english: location, note: placeholder}
+  - {yiddish: ווערט, english: value, variants: [װערט], note: placeholder}
+  - {yiddish: נאמען, english: name, variants: ["נא\U000005B8מען"], note: placeholder}
+# Placeholder words for the W05 tests only. None of them is a translation.

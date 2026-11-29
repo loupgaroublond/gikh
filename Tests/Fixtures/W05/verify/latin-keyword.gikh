@@ -1,0 +1,3 @@
+⟨RLM⟩⟨RLI⟩⟨LRI⟩func⟨PDI⟩ ה() {}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩⟨LRI⟩#if⟨PDI⟩ ⟨LRI⟩os⟨PDI⟩(⟨LRI⟩macOS⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩⟨LRI⟩#endif⟨PDI⟩⟨PDI⟩

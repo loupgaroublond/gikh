@@ -1,0 +1,7 @@
+⟨RLM⟩⟨RLI⟩לאז ארט = ⟨LRI⟩Locale⟨PDI⟩(״קענונג: קאד)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז א = ⟨LRI⟩Foo⟨PDI⟩.⟨LRI⟩bar⟨PDI⟩(⟨LRI⟩baz⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ב = ⟨LRI⟩$foo⟨PDI⟩ + ⟨LRI⟩`class`⟨PDI⟩ + `קלאס` + $0⟨PDI⟩
+⟨RLM⟩⟨RLI⟩⟨LRI⟩@objc⟨PDI⟩ פונקציע ג() {}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩@״צושטאנד בייטל ד = ⟨LRI⟩#selector⟨PDI⟩(⟨LRI⟩foo⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ו = ⟨LRI⟩x⟨PDI⟩.⟨LRI⟩count⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ז = ⟨LRI⟩Ελλάδα⟨PDI⟩ + ⟨LRI⟩Москва⟨PDI⟩ + איקס1⟨PDI⟩

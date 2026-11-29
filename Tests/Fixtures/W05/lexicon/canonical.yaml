@@ -1,0 +1,34 @@
+format: 1
+tier: canonical
+entries:
+  - {yiddish: פונקציע, english: func, keyword: true, note: placeholder}
+  - {yiddish: לאז, english: let, keyword: true, note: placeholder}
+  - {yiddish: בייטל, english: var, keyword: true, note: placeholder}
+  - {yiddish: צוריק, english: return, keyword: true, note: placeholder}
+  - {yiddish: אויב, english: if, keyword: true, note: placeholder}
+  - {yiddish: אנדערש, english: else, keyword: true, note: placeholder}
+  - {yiddish: פאר, english: for, keyword: true, note: placeholder}
+  - {yiddish: אין, english: in, keyword: true, note: placeholder}
+  - {yiddish: סטרוקטור, english: struct, keyword: true, note: placeholder}
+  - {yiddish: קלאס, english: class, keyword: true, note: placeholder}
+  - {yiddish: רשימה, english: enum, keyword: true, note: placeholder}
+  - {yiddish: פראטאקאל, english: protocol, keyword: true, note: placeholder}
+  - {yiddish: פארלענגערונג, english: extension, keyword: true, note: placeholder}
+  - {yiddish: אימפארט, english: import, keyword: true, note: placeholder}
+  - {yiddish: וועקסל, english: switch, keyword: true, variants: [װעקסל], note: placeholder}
+  - {yiddish: פאל, english: case, keyword: true, note: placeholder}
+  - {yiddish: שטאנדארט, english: default, keyword: true, note: placeholder}
+  - {yiddish: זיך, english: self, keyword: true, note: placeholder}
+  - {yiddish: אנהייב, english: init, keyword: true, note: placeholder}
+  - {yiddish: אמת, english: "true", keyword: true, note: placeholder}
+  - {yiddish: פאלש, english: "false", keyword: true, note: placeholder}
+  - {yiddish: גארנישט, english: nil, keyword: true, note: placeholder}
+  - {yiddish: קריג, english: get, keyword: true, note: placeholder}
+  - {yiddish: שטעל, english: set, keyword: true, note: placeholder}
+  - {yiddish: עפעס, english: some, keyword: true, note: placeholder}
+  - {yiddish: סטאטיש, english: static, keyword: true, note: placeholder}
+  - {yiddish: טיפנאמען, english: typealias, keyword: true, note: placeholder}
+  - {yiddish: ענדערנדיק, english: mutating, keyword: true, note: placeholder}
+  - {yiddish: סארט, english: type, note: placeholder}
+  - {yiddish: סוף, english: endif, note: placeholder}
+# Placeholder words for the W05 tests only. None of them is a translation.

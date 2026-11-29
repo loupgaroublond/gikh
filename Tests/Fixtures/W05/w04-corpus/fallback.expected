@@ -1,0 +1,42 @@
+⟨RLM⟩⟨RLI⟩אימפארט ״פרוב⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩סטרוקטור ״באגריסונג: ״בליק {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל גוף: ״שורה { ⟨FSI⟩"שלום"⟨PDI⟩ }⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩סטרוקטור ״אינעווייניק {⟨PDI⟩
+⟨RLM⟩        ⟨RLI⟩בייטל גוף = 1⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩סטרוקטור ״סצענע־ביישפיל: ״פרוב.״סצענע, ״לויפער {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל גוף: ״צאל { 7 }⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פונקציע לויפן() -> ״צאל { 0 }⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩קלאס ״לויפער־קלאס: ״לויפער {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פונקציע לויפן() -> ״צאל { 1 }⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩סטרוקטור ״באדינגט: ״בליק {⟨PDI⟩
+⟨RLM⟩⟨RLI⟩#אויב טעסט⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל גוף: ״שורה { ⟨FSI⟩"א"⟨PDI⟩ }⟨PDI⟩
+⟨RLM⟩⟨RLI⟩#אנדערש⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל גוף: ״שורה { ⟨FSI⟩"ב"⟨PDI⟩ }⟨PDI⟩
+⟨RLM⟩⟨RLI⟩#סוף⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩סטרוקטור ״שפעטער {}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩פארלענגערונג ״שפעטער: ״בליק {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל גוף: ״שורה { ⟨FSI⟩"שפעטער"⟨PDI⟩ }⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩סטרוקטור ״פשוט {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל גוף = ⟨FSI⟩"נישט"⟨PDI⟩⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩פונקציע לויפן() {}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩פונקציע מאכן(גוף: ״צאל) -> ״צאל {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩לאז לויפן = גוף + 1⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩צוריק לויפן⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז גוף = מאכן(גוף: 1)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז אנדער = ״פשוט().גוף⟨PDI⟩

@@ -1,0 +1,5 @@
+⟨RLM⟩⟨RLI⟩לאז א = ⟨LRI⟩#/[a-z]+/#⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ב = ⟨LRI⟩##/\d+ "/" /##⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ג = ⟨LRI⟩#/
+  [א-ת]+
+  /#⟨PDI⟩

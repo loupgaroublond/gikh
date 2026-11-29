@@ -1,0 +1,6 @@
+⟨RLM⟩⟨RLI⟩לאז א = ⟨FSI⟩"שלום"⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩דרוקן(⟨FSI⟩"א"⟨PDI⟩, ⟨FSI⟩"ב"⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩דרוקן(⟨FSI⟩"גרויס: /(א) /(פונקט.העלפט())"⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩דרוקן(⟨FSI⟩"/(צונויף(⟨FSI⟩"אינעווייניק"⟨PDI⟩, 2))"⟨PDI⟩)⟨PDI⟩
+⟨RLM⟩⟨RLI⟩לאז ב = ⟨FSI⟩""⟨PDI⟩⟨PDI⟩
+⟨RLM⟩⟨RLI⟩דרוקן(⟨FSI⟩"Hello, /(⟨LRI⟩name⟨PDI⟩)!"⟨PDI⟩)⟨PDI⟩
