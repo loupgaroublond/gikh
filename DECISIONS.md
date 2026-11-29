@@ -1555,3 +1555,25 @@ Newest entries are at the bottom. IDs are never reused.
 - **Alternatives:** given per item in the report.
 - **Why:** none contradicts the design; the reviewer found nothing hard-coded for a fixture and
   asked only that they be recorded. Items 1 and 6 are the ones for the user to look at.
+
+## D-0053 — A→B writes a translated name in official spelling, also inside a compound (tentative)
+
+- **Date:** 2026-11-29
+- **Decided by:** impl-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2); tentative
+  with D-0045 (`QUESTIONS.md` E8)
+- **Tasks:** tasks/0089-a-b-must-not-create-keywords.md
+- **Decision:** D-0045 makes `fmt` leave a keyword's variant as written wherever it stands,
+  also as one word of a compound name, where it could never be read as a keyword (`אפן` in
+  `איז־אפן`; `אָפֿן` is `open`). `verify` then reports it. A→B therefore does not rely on `fmt`
+  for the names it translates: once a whole name is known not to collide with a keyword
+  (D-0051 item 1), A→B writes each of its words in official spelling itself. B→A looks a word
+  or a dictionary entry up under both spellings (as keyword-aware `fmt` leaves it, and
+  official), so both a whole name written as a variant and the same word inside a compound are
+  read. Further: the command line prints A→B's keyword-variant lines with the output file's
+  path (their positions are in the output) and B→A's with the input path.
+  Unchanged: in a Mode B file a person wrote, `fmt` and `verify` keep and report a keyword's
+  variant inside a compound too. Whether `fmt` should fix those (it safely could) is part of E8.
+- **Alternatives:** leave the compound's word as `fmt` does (then the tool's own output fails
+  `verify`: check W06.2 showed it on the real lexicon).
+- **Why:** the tool's output must pass the tool's own `verify`; the official spelling inside a
+  compound changes no meaning.

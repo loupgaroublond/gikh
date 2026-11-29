@@ -512,6 +512,13 @@ a name spelled like one must be written in backticks. That keeps typing without 
 convenient, at the price that those spellings are reserved. **Cost of changing later:** low; one
 rule in `fmt` and `verify` (and, for the second choice, in B→C).
 
+The same default now holds in three more places, each with its own decision: the keywords
+written with `#` (D-0049, not yet built); English ↔ Yiddish conversion, which never makes or
+reads a keyword through a spelling change (D-0051); and one refinement: inside a compound name
+(`איז־אפן`) an unpointed word cannot be a keyword, so the converter writes it pointed, while
+`fmt` still leaves and reports it in a file a person wrote (D-0053). Should `fmt` simply fix it
+there?
+
 ## F. The command-line tools, from the W08 design
 
 Each is explained in `evidence/W08/design-report.md` (sections 4 to 6) and `docs/tooling.md`.
