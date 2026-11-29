@@ -4,7 +4,10 @@ Fixtures that prove every build path and naming assumption before the transpiler
 Nothing here translates anything: the `.gikh` files hold Swift with English keywords and Yiddish
 names. Since W04 the plugin and `gikh compile` read them as Mode B (docs/b-to-c.md §9.5): English
 keywords and names pass through unchanged, and string interpolation is written Mode B's way, `/(`,
-which B→C turns back into `\(`. The Yiddish words are throwaway placeholders, not lexicon entries.
+which B→C turns back into `\(`. Since W05 the six `.gikh` files are in fmt form (written by
+`gikh fmt`, never by hand; docs/fmt-and-verify.md §8.3): every line carries its bidi markers, and
+the build tools refuse a file that is not in build form. The Yiddish words are throwaway
+placeholders, not lexicon entries.
 
 This file is the **contract** between the fixtures and the checks `scripts/checks/W01.1.sh` … `W01.8.sh`. The checks are
 written against this layout by a different agent from the one building the fixtures. If the

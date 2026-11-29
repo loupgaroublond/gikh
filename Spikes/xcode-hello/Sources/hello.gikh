@@ -1,22 +1,22 @@
-// Mode C: a SwiftUI app with Yiddish names, built through GikhPlugin inside Xcode.
-
-import SwiftUI
-
-@main
-struct ״העלא־אפ: App {
-    var body: some Scene {
-        WindowGroup {
-            ״באגריסונג()
-        }
-    }
-}
-
-struct ״באגריסונג: View {
-    let טעקסט = "שלום, גיך!"
-
-    var body: some View {
-        Text(טעקסט)
-            .font(.largeTitle)
-            .padding(60)
-    }
-}
+‏⁧// Mode C: a SwiftUI app with Yiddish names, built through GikhPlugin inside Xcode.
+‏
+‏⁧⁦import⁩ ⁦SwiftUI⁩⁩
+‏
+‏⁧⁦@main⁩⁩
+‏⁧⁦struct⁩ ״העלא־אַפּ: ⁦App⁩ {⁩
+‏    ⁧⁦var⁩ ⁦body⁩: ⁦some⁩ ⁦Scene⁩ {⁩
+‏        ⁧⁦WindowGroup⁩ {⁩
+‏            ⁧״באגריסונג()⁩
+‏        ⁧}⁩
+‏    ⁧}⁩
+‏⁧}⁩
+‏
+‏⁧⁦struct⁩ ״באגריסונג: ⁦View⁩ {⁩
+‏    ⁧⁦let⁩ טעקסט = ⁨"שלום, גיך!"⁩⁩
+‏
+‏    ⁧⁦var⁩ ⁦body⁩: ⁦some⁩ ⁦View⁩ {⁩
+‏        ⁧⁦Text⁩(טעקסט)⁩
+‏            ⁧.⁦font⁩(.⁦largeTitle⁩)⁩
+‏            ⁧.⁦padding⁩(60)⁩
+‏    ⁧}⁩
+‏⁧}⁩

@@ -1,12 +1,12 @@
-// Mode C (valid Swift with Yiddish names), built through GikhPlugin.
-
-struct ״באגריסונג {
-    let נאמען: String
-
-    func טעקסט() -> String {
-        "שלום, /(נאמען)!"
-    }
-}
-
-let באגריסונג = ״באגריסונג(נאמען: "גיך")
-print(באגריסונג.טעקסט())
+‏⁧// Mode C (valid Swift with Yiddish names), built through GikhPlugin.
+‏
+‏⁧⁦struct⁩ ״באגריסונג {⁩
+‏    ⁧⁦let⁩ נאָמען: ⁦String⁩⁩
+‏
+‏    ⁧⁦func⁩ טעקסט() -> ⁦String⁩ {⁩
+‏        ⁧⁨"שלום, /(נאָמען)!"⁩⁩
+‏    ⁧}⁩
+‏⁧}⁩
+‏
+‏⁧⁦let⁩ באגריסונג = ״באגריסונג(נאָמען: ⁨"גיך"⁩)⁩
+‏⁧⁦print⁩(באגריסונג.טעקסט())⁩

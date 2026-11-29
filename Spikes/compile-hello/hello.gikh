@@ -1,15 +1,15 @@
-// Mode C, a complete program for `gikh compile`.
-
-struct ״צײלער {
-    var צאל = 0
-
-    mutating func צײלן() -> Int {
-        צאל += 1
-        return צאל
-    }
-}
-
-var צײלער = ״צײלער()
-for _ in 0..<3 {
-    print("גיך /(צײלער.צײלן())")
-}
+‏⁧// Mode C, a complete program for `gikh compile`.
+‏
+‏⁧⁦struct⁩ ״צײלער {⁩
+‏    ⁧⁦var⁩ צאָל = 0⁩
+‏
+‏    ⁧⁦mutating⁩ ⁦func⁩ צײלן() -> ⁦Int⁩ {⁩
+‏        ⁧צאָל += 1⁩
+‏        ⁧⁦return⁩ צאָל⁩
+‏    ⁧}⁩
+‏⁧}⁩
+‏
+‏⁧⁦var⁩ צײלער = ״צײלער()⁩
+‏⁧⁦for⁩ _ ⁦in⁩ 0..<3 {⁩
+‏    ⁧⁦print⁩(⁨"גיך /(צײלער.צײלן())"⁩)⁩
+‏⁧}⁩

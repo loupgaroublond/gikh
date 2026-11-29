@@ -1,22 +1,22 @@
-// Mode C: a SwiftUI app with one deliberate type error on line 16.
-
-import SwiftUI
-
-@main
-struct ״פעלער־אפ: App {
-    var body: some Scene {
-        WindowGroup {
-            ״באגריסונג()
-        }
-    }
-}
-
-struct ״באגריסונג: View {
-    let טעקסט = "שלום, גיך!"
-    let צאל: Int = "ניט קיין צאל" // DELIBERATE-ERROR
-
-    var body: some View {
-        Text(טעקסט)
-            .padding(60)
-    }
-}
+‏⁧// Mode C: a SwiftUI app with one deliberate type error on line 16.
+‏
+‏⁧⁦import⁩ ⁦SwiftUI⁩⁩
+‏
+‏⁧⁦@main⁩⁩
+‏⁧⁦struct⁩ ״פעלער־אַפּ: ⁦App⁩ {⁩
+‏    ⁧⁦var⁩ ⁦body⁩: ⁦some⁩ ⁦Scene⁩ {⁩
+‏        ⁧⁦WindowGroup⁩ {⁩
+‏            ⁧״באגריסונג()⁩
+‏        ⁧}⁩
+‏    ⁧}⁩
+‏⁧}⁩
+‏
+‏⁧⁦struct⁩ ״באגריסונג: ⁦View⁩ {⁩
+‏    ⁧⁦let⁩ טעקסט = ⁨"שלום, גיך!"⁩⁩
+‏    ⁧⁦let⁩ צאָל: ⁦Int⁩ = ⁨"ניט קיין צאל"⁩ // DELIBERATE-ERROR
+‏
+‏    ⁧⁦var⁩ ⁦body⁩: ⁦some⁩ ⁦View⁩ {⁩
+‏        ⁧⁦Text⁩(טעקסט)⁩
+‏            ⁧.⁦padding⁩(60)⁩
+‏    ⁧}⁩
+‏⁧}⁩
