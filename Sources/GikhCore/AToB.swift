@@ -16,12 +16,19 @@ public struct AToBResult: Sendable {
     /// project declaration whose Yiddish signature does not give back its English signature by
     /// words alone (AB §5.2), in input order, `dictionary: .project`, `location: nil`.
     public let projectAdditions: [DictionaryEntry]
+    /// == ModeBFormatter.format(text, spellings: dictionaries.spellings, keywords: dictionaries.keywords).keywordVariants
+    /// (positions in the Mode B output, where `verify` reports them)
+    public let keywordVariants: [KeywordVariant]
 
-    public init(text: String, warnings: [ABWarning], untranslatedWords: [String], projectAdditions: [DictionaryEntry]) {
+    public init(
+        text: String, warnings: [ABWarning], untranslatedWords: [String], projectAdditions: [DictionaryEntry],
+        keywordVariants: [KeywordVariant] = []
+    ) {
         self.text = text
         self.warnings = warnings
         self.untranslatedWords = untranslatedWords
         self.projectAdditions = projectAdditions
+        self.keywordVariants = keywordVariants
     }
 }
 
@@ -52,10 +59,13 @@ public struct BToAResult: Sendable {
     public let text: String
     /// Every warning, in input order (AB §7.2).
     public let warnings: [ABWarning]
+    /// step 1's keyword-aware fmt keywordVariants (positions in the Mode B input)
+    public let keywordVariants: [KeywordVariant]
 
-    public init(text: String, warnings: [ABWarning]) {
+    public init(text: String, warnings: [ABWarning], keywordVariants: [KeywordVariant] = []) {
         self.text = text
         self.warnings = warnings
+        self.keywordVariants = keywordVariants
     }
 }
 
