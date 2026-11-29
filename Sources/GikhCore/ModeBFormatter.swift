@@ -24,16 +24,43 @@ public struct FormatChange: Hashable, Sendable {
     }
 }
 
+/// A recorded variant of a keyword's Yiddish word, found in a code word outside backticks
+/// (task 0085, D-0045): fmt does not rewrite it, it warns.
+public struct KeywordVariant: Hashable, Sendable {
+    /// The variant as written (stored form).
+    public var variant: String
+    /// The keyword's Yiddish word (``KeywordRow/yiddish``).
+    public var official: String
+    /// The keyword's English word, e.g. `init`.
+    public var keyword: String
+    /// The position of the variant's first scalar, in the input text.
+    public var position: TextPosition
+    /// The warning text.
+    public var message: String
+
+    public init(variant: String, official: String, keyword: String, position: TextPosition, message: String) {
+        self.variant = variant
+        self.official = official
+        self.keyword = keyword
+        self.position = position
+        self.message = message
+    }
+}
+
 /// The result of ``ModeBFormatter/format(_:spellings:)``.
 public struct FormattedModeB: Sendable {
     /// The text in fmt form (or build form, with ``SpellingTable/none``).
     public let text: String
     /// Every spelling change, in input order.
     public let changes: [FormatChange]
+    /// Every keyword variant left as written, in input order (only from
+    /// ``ModeBFormatter/format(_:spellings:keywords:)``).
+    public let keywordVariants: [KeywordVariant]
 
-    public init(text: String, changes: [FormatChange]) {
+    public init(text: String, changes: [FormatChange], keywordVariants: [KeywordVariant] = []) {
         self.text = text
         self.changes = changes
+        self.keywordVariants = keywordVariants
     }
 }
 
@@ -55,6 +82,14 @@ public enum ModeBFormatter {
         let lexed = try lexer.lex(text)
         let spelled = spell(lexed.tokens, spellings: spellings)
         return FormattedModeB(text: annotate(spelled.bareTokens), changes: spelled.changes)
+    }
+
+    /// `gikh fmt` knowing the keywords (task 0085, D-0045): a variant of a keyword's Yiddish word
+    /// is not rewritten but listed in ``FormattedModeB/keywordVariants``.
+    public static func format(
+        _ text: String, spellings: SpellingTable, keywords: KeywordTable
+    ) throws(ModeBError) -> FormattedModeB {
+        fatalError("unimplemented: task 0085")
     }
 
     // MARK: The lexer of fmt (§2.9)

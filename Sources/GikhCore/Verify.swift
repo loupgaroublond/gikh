@@ -44,10 +44,14 @@ public struct VerifyProblem: Hashable, Sendable {
     public var kind: Kind
     /// Where in the file (``TextPosition/line`` and ``TextPosition/column`` are printed).
     public var position: TextPosition
+    /// The keyword's English word when the problem is a keyword variant (task 0085); `nil`
+    /// otherwise.
+    public var keyword: String?
 
-    public init(kind: Kind, position: TextPosition) {
+    public init(kind: Kind, position: TextPosition, keyword: String? = nil) {
         self.kind = kind
         self.position = position
+        self.keyword = keyword
     }
 
     /// The exact message of docs/fmt-and-verify.md §6.2 (printed after `<file>:<line>:<column>: `).
