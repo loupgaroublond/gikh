@@ -168,7 +168,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 |---|---|---|---|---|
 | reviewer-lockchg (opus) | 0071: review of the six spike files rewritten by `gikh fmt` (to become D-0042) | scratch copy; reads `.worktrees/w05-impl` | `evidence/W00/review-10-d0042.md` | 03:10Z |
 | (shell) | every check except the three GUI ones, on `f018fdd` (W04 with its review fixes) | `.worktrees/checks` | job tmp `w04-final-nongui.log` | 02:40Z |
-| tests-w06 (opus) | 0080: W06 tests and fixtures, written ahead | `.worktrees/w06-tests` | job tmp `w06-tests-report.md` | 03:35Z |
 | prep-apps (opus) | 0078: the five English originals prepared for conversion (Yiddish visible text, sense choices, the `#if` block); built, never launched | `.mode-a/` | `evidence/W09/string-translations-report.md` | 04:05Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
@@ -199,6 +198,8 @@ hashes are recorded on delivery):
 - W05: 46 tests and 58 fixtures in `.worktrees/w05-tests` (`evidence/W05/tests-report.md`), and
   seven check scripts in `.worktrees/w05-checks` (`evidence/W05/checks-report.md`), each shown to
   fail when a single marker is removed from an expected output.
+- W06: 27 tests (58 cases) and 19 fixtures in `.worktrees/w06-tests` (`evidence/W06/tests-report.md`);
+  its check scripts are not written yet.
 - W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`).
 - W07: 52 tests and 14 fixtures in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`); one
   test deferred until the W07 implementation adds the API it needs. Seven check scripts and a
