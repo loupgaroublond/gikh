@@ -179,12 +179,17 @@ func compile(_ arguments: [String]) -> Int32 {
         return 1
     }
 
+    // Linked in the temporary directory and moved to `-o` only on success, creating its directory,
+    // so a failed build leaves nothing in the working directory.
+    let linked = temporary.appendingPathComponent("executable")
     let swiftc = Process()
     swiftc.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
     swiftc.arguments =
-        ["swiftc", "-swift-version", "6", "-diagnostic-style=llvm", swiftFile.path, "-o", absoluteURL(executable).path]
+        ["swiftc", "-swift-version", "6", "-diagnostic-style=llvm", swiftFile.path, "-o", linked.path]
         + swiftcArguments
-    swiftc.currentDirectoryURL = temporary
+    // In the caller's working directory, so relative paths after `--` mean what the caller wrote
+    // (D-0039 item 1); swiftc's own intermediate files go to TMPDIR, not here.
+    swiftc.currentDirectoryURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
     let pipe = Pipe()
     swiftc.standardOutput = pipe
     swiftc.standardError = pipe
@@ -200,7 +205,20 @@ func compile(_ arguments: [String]) -> Int32 {
     let rewriter = DiagnosticRewriter(sourceMaps: [file.sourceMap], keywords: KeywordTable.compiled)
     let text = String(decoding: output, as: UTF8.self)
     FileHandle.standardError.write(Data(rewriter.rewrite(output: text).utf8))
-    return swiftc.terminationStatus
+    guard swiftc.terminationStatus == 0 else { return swiftc.terminationStatus }
+    let destination = absoluteURL(executable)
+    do {
+        try FileManager.default.createDirectory(
+            at: destination.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if FileManager.default.fileExists(atPath: destination.path) {
+            try FileManager.default.removeItem(at: destination)
+        }
+        try FileManager.default.moveItem(at: linked, to: destination)
+    } catch {
+        printError("gikh: cannot write \(destination.path): \(error.localizedDescription)")
+        return 1
+    }
+    return 0
 }
 
 // MARK: fallbacks --check

@@ -433,7 +433,12 @@ the string) and `#sourceLocation` lines exactly.
       `swiftText` that has two different `gikhText`s in the map;
    2. then every keyword table row's `english` → `yiddish`, for keys that are not a `swiftText` of
       a `fallback` or `module` entry of the map (so an ambiguous name left out by (1) is not
-      replaced by a keyword's Yiddish either: it is left as it is).
+      replaced by a keyword's Yiddish either: it is left as it is), **except** a key that is the
+      `swiftText` of a `name` entry of the map and of no `keyword` entry of it: the file uses that
+      word as a name and never as a keyword, so it is left as the compiler wrote it (D-0039 item 2:
+      `copy` in `[1].copy()`). Known limits: a keyword-spelled name the message mentions but the
+      file does not contain (a "did you mean 'copy'?" suggestion) is still replaced, and so is a
+      word the file uses both as a keyword and as a name.
 4. Output: `<gikhPath>:<line>:<column>: <S>: <message>`.
 
 `rewrite(output:)` applies this to every line and keeps line ends exactly.
@@ -500,8 +505,11 @@ Usage errors exit 64 as now. Descriptions are not asserted by tests; positions a
 Standalone, for single files (design doc). In W04 it takes one `.gikh` file.
 
 1. B→C as in §8.1, into a new temporary directory (`main.swift`; the source map stays in memory).
-2. Runs `xcrun swiftc -swift-version 6 -diagnostic-style=llvm <tmp>/main.swift -o <executable>`
-   followed by every argument after `--`, verbatim. `-swift-version 6` is the language mode the
+2. Runs `xcrun swiftc -swift-version 6 -diagnostic-style=llvm <tmp>/main.swift -o <tmp>/executable`
+   followed by every argument after `--`, verbatim, **in the caller's working directory**, so
+   relative paths after `--` mean what the caller wrote (D-0039 item 1). On success the executable
+   is moved to `-o` (relative to the working directory), creating its directory; on failure
+   nothing is written there. `-swift-version 6` is the language mode the
    other two paths use (SwiftPM tools 6.4, the examples' `SWIFT_VERSION`).
 3. Reads the compiler's standard output and standard error (one stream, in the order written), rewrites them with
    `DiagnosticRewriter([that map], keywords: KeywordTable.compiled)`, writes the result to standard

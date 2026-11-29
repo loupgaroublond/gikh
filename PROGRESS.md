@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:09Z.
+Last updated: 2026-11-29T02:12Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -168,7 +168,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 |---|---|---|---|---|
 | reviewer-lockchg (opus) | 0071: review of the six spike files rewritten by `gikh fmt` (to become D-0042) | scratch copy; reads `.worktrees/w05-impl` | `evidence/W00/review-10-d0042.md` | 03:10Z |
 | checks-w05 (sonnet) | 0070: fix one script (W05.4) and run all seven for real against the implementation | `.worktrees/w05-checks` | job tmp `w05-checks-real-run.md` | 03:00Z |
-| impl-w04-followups (opus) | 0072, 0073: the two W04 review fixes against 12 locked tests and two new checks | `.worktrees/w04-followups` | `evidence/W04/followups-implementation-report.md` (in the workspace) | 02:50Z |
 | tests-w06 (opus) | 0080: W06 tests and fixtures, written ahead | `.worktrees/w06-tests` | job tmp `w06-tests-report.md` | 03:35Z |
 | prep-apps (opus) | 0078: the five English originals prepared for conversion (Yiddish visible text, sense choices, the `#if` block); built, never launched | `.mode-a/` | `evidence/W09/string-translations-report.md` | 04:05Z |
 
@@ -177,14 +176,14 @@ B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compil
 every check except the three GUI ones passes on the merged tree (`evidence/W04/check-non-gui.log`).
 An independent reviewer ran the checks and 17 probes of its own, proved the plugin really compiles
 the `.gikh` file, found nothing bent, and agrees on W04.1–W04.6 (`evidence/W04/review.md`). Its
-two should-fix findings are tasks 0072 and 0073. What remains is the launch and screenshot of
+two should-fix findings (tasks 0072 and 0073) are fixed, tests first (D-0039; checks W04.7, W04.8). What remains is the launch and screenshot of
 W04.4 (check W04.4b), which needs the screen: `w04-done` is tagged after that.
 
 **W05 is implemented in its workspace** (`.worktrees/w05-impl`; report
 `evidence/W05/implementation-report.md` there): 321 tests pass (the orchestrator re-ran them), no
 unimplemented W05 code is left, the held tests are byte-identical to what their author delivered,
 and six of the seven W05 scripts reach their pass lines. The seventh failed on a script bug, now
-with its author. Not merged: first the W04 review fixes land, then the W05 tests are locked, the
+with its author. Not merged yet: the W04 review fixes have landed; next the W05 tests are locked, the
 scripts locked after their real run, and the spike-file lock change reviewed.
 
 **Next, in order:**

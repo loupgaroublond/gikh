@@ -8,7 +8,8 @@ public struct DiagnosticRewriter: Sendable {
         let map: SourceMap
         let path: [Unicode.Scalar]
         /// English run → Yiddish (docs/b-to-c.md §6.3 step 3): the map's fallback and module
-        /// entries, then the keyword table, by exact scalars.
+        /// entries, then the keyword table (except words the file uses only as names), by exact
+        /// scalars.
         let names: [[Unicode.Scalar]: String]
     }
 
@@ -32,7 +33,19 @@ public struct DiagnosticRewriter: Sendable {
             var names: [[Unicode.Scalar]: String] = [:]
             for (key, yiddish) in seen where yiddish.count == 1 { names[key] = yiddish[0] }
             // A key with two Yiddish texts is left out, and not taken from the keyword table either.
-            names.merge(keywordNames.filter { seen[$0.key] == nil }) { mapped, _ in mapped }
+            // A keyword's English that this file uses as a name and never as a keyword is left as
+            // the compiler wrote it (D-0039 item 2).
+            var nameTexts: Set<[Unicode.Scalar]> = []
+            var keywordTexts: Set<[Unicode.Scalar]> = []
+            for entry in map.entries {
+                if entry.kind == .name { nameTexts.insert(Array(entry.swiftText.unicodeScalars)) }
+                if entry.kind == .keyword { keywordTexts.insert(Array(entry.swiftText.unicodeScalars)) }
+            }
+            names.merge(
+                keywordNames.filter {
+                    seen[$0.key] == nil && !(nameTexts.contains($0.key) && !keywordTexts.contains($0.key))
+                }
+            ) { mapped, _ in mapped }
             return File(map: map, path: Array(map.gikhPath.unicodeScalars), names: names)
         }
     }

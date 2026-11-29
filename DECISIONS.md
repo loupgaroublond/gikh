@@ -1227,4 +1227,10 @@ Newest entries are at the bottom. IDs are never reused.
 - **Alternatives:** listed per item in the report.
 - **Why:** the designer built the whole path as a prototype and ran it over the real apps and
   the real lexicon before writing the plan; every expected output in the plan comes from it.
+- **Added when implemented (2026-11-29):** for item 1, `gikh compile` links the executable in
+  its temporary directory and moves it to the `-o` path only when the compiler succeeds,
+  creating that path's directory and replacing a file already there. A failed build therefore
+  leaves no directory and no partial file behind. Check W04.7 was corrected by its author
+  after its first real run (its expected listing had left out three files that its own library
+  build writes); the two hash lists in `evidence/W04/` show the change.
 
