@@ -1,14 +1,14 @@
 +++
 id = "0078"
 title = "Prepare the five English originals for conversion: Yiddish strings, sense choices, the #if block"
-status = "open"
+status = "in_progress"
 waypoint = "W09"
 kind = "feature"
 priority = 0
-owner = ""
+owner = "prep-apps (opus)"
 depends_on = ["0068"]
 created = 2026-11-29T01:58:36Z
-updated = 2026-11-29T01:58:36Z
+updated = 2026-11-29T02:05:45Z
 evidence = []
 closed_reason = ""
 +++
