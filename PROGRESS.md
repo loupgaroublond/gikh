@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:17Z.
+Last updated: 2026-11-29T01:19Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -16,7 +16,7 @@ Run every check: `scripts/check.sh`.
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | **done** — tag `w01-done` (`abd5e30`), pushed |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
-| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | design accepted (D-0030); 37 tests locked; being implemented ◀ WE ARE HERE |
+| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented in its workspace (275 tests pass, W04.1–W04.6 pass there); a lock change and the scripts under review before the merge ◀ WE ARE HERE |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | designed ahead (D-0035); waits for W04 |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
@@ -166,7 +166,8 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| impl-w04 (opus) | 0046: W04 implementation against 37 locked tests | `.worktrees/w04-impl` | `evidence/W04/implementation-report.md` (in the workspace); applying a proposed fix to two locked app fixtures, for review | 02:40Z |
+| reviewer-lockchg (opus) | 0046: review of the seven locked files the first real build showed to be wrong (to become D-0036) | scratch copy; reads `.worktrees/w04-impl` | `evidence/W00/review-9-d0036.md` | 02:30Z |
+| checks-w04 (sonnet) | 0047: the W04 scripts must remove the build directories they leave under `Tests/`; then a real run of all six | `.worktrees/w04-checks`, run against `.worktrees/w04-impl` | job tmp `w04-checks-cleanup.md` | 02:20Z |
 
 **The Mac slept from 21:37Z to 22:11Z** (lid closed, on battery; `pmset -g log`). Every agent, the
 watchers and the loop's clock froze and resumed on wake; nothing was lost. Deadlines above are
@@ -183,6 +184,13 @@ before it is merged (D-0032); the implementer may not change them.
 **Stopped by a usage limit from 22:34Z on 2026-11-28 to 01:04Z on 2026-11-29.** All three agents
 were cut off mid-task with their partial work intact, and were resumed from where they stopped at
 2026-11-29T01:05Z. Overdue times above are counted from the resume.
+
+**W04 implementation delivered** (`.worktrees/w04-impl`, report `evidence/W04/implementation-report.md`
+there): 275 tests pass (the orchestrator re-ran them), no unimplemented W04 code is left, and the
+six non-GUI W04 scripts reach their pass lines. It is not merged yet. Before the merge: an
+independent review of seven locked files the first real build showed to be wrong (two app
+fixtures whose Xcode project could not find its packages; two spike files that still wrote
+`\(`), and a fix to the check scripts, which leave build directories under `Tests/`.
 
 **Prepared and waiting** (D-0034: tests join the branch when their waypoint is next): W07's 52
 tests and 14 fixtures, in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`; hashes recorded).
