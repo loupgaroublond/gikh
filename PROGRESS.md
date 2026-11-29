@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T06:22Z.
+Last updated: 2026-11-29T06:23Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -166,6 +166,8 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
+| impl-w06 (opus) | 0087: W06 implementation against the 27 held tests, with the five-app round trip as its proof (not on the branch until the two fixes below land) | `.worktrees/w06-impl` | `evidence/W06/implementation-report.md` (in the workspace) | 08:55Z |
+| tests-0085 (sonnet) | 0085: tests for "`fmt` must not turn a name into a keyword" (D-0045), before the fix | `.worktrees/t0085` | job tmp `t0085-tests-report.md` | 07:25Z |
 | impl-0075 (opus) | 0075: `private(set)` and the other modifier details, against 19 held tests | `.worktrees/t0075` | `evidence/W04/0075-implementation-report.md` (in the workspace) | 07:30Z |
 | checks-w08 (sonnet) | 0084: W08 check scripts, validated against the reference implementation | `.worktrees/w08-checks` | job tmp `w08-checks-report.md` | 07:35Z |
 | tests-w07 (opus) | 0063: the held W07 tests amended for D-0044 | `.worktrees/w07-tests` | job tmp `w07-tests-amendment-report.md` | 07:40Z |

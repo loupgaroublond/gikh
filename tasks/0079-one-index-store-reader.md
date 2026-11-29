@@ -1,14 +1,14 @@
 +++
 id = "0079"
 title = "One index-store reader for W06 and W08"
-status = "open"
+status = "in_progress"
 waypoint = "W06"
 kind = "chore"
 priority = 1
-owner = ""
+owner = "impl-w06 (opus), as part of task 0087"
 depends_on = []
 created = 2026-11-29T01:59:10Z
-updated = 2026-11-29T01:59:10Z
+updated = 2026-11-29T06:23:55Z
 evidence = []
 closed_reason = ""
 +++
