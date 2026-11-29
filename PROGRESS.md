@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:19Z.
+Last updated: 2026-11-29T01:25Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,30 +167,23 @@ watcher that wakes the orchestrator when the file gets its verdict line or the d
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | reviewer-lockchg (opus) | 0046: review of the seven locked files the first real build showed to be wrong (to become D-0036) | scratch copy; reads `.worktrees/w04-impl` | `evidence/W00/review-9-d0036.md` | 02:30Z |
-| checks-w04 (sonnet) | 0047: the W04 scripts must remove the build directories they leave under `Tests/`; then a real run of all six | `.worktrees/w04-checks`, run against `.worktrees/w04-impl` | job tmp `w04-checks-cleanup.md` | 02:20Z |
 
 **The Mac slept from 21:37Z to 22:11Z** (lid closed, on battery; `pmset -g log`). Every agent, the
 watchers and the loop's clock froze and resumed on wake; nothing was lost. Deadlines above are
 shifted by that half hour. The unattended run only moves while the Mac is awake; the
 orchestrator does not run `caffeinate` (the user keeps the machine awake).
 
-The W04 check scripts W04.1–W04.6 and W04.4b are written (`evidence/W04/checks-report.md`) and
-wait in `.worktrees/w04-checks`. They are locked after the implementation has run them once and
-before it is merged (D-0032); the implementer may not change them.
-| tests-w05 (opus) | 0067: W05 tests and fixtures, written ahead | `.worktrees/w05-tests` | job tmp `w05-tests-report.md` | 02:57Z |
-| design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
-| design-w08 (opus) | 0069: W08 design | `.worktrees/w08-design` | `evidence/W08/design-report.md` (in the workspace) | 03:07Z |
-
-**Stopped by a usage limit from 22:34Z on 2026-11-28 to 01:04Z on 2026-11-29.** All three agents
-were cut off mid-task with their partial work intact, and were resumed from where they stopped at
-2026-11-29T01:05Z. Overdue times above are counted from the resume.
+The W04 check scripts W04.1–W04.6 and W04.4b are locked (D-0032): written before the
+implementation, run for real against it, then locked before the merge. What changed in between
+(build-output cleanup in five of them, by their author) is shown by the two hash lists in
+`evidence/W04/`.
 
 **W04 implementation delivered** (`.worktrees/w04-impl`, report `evidence/W04/implementation-report.md`
 there): 275 tests pass (the orchestrator re-ran them), no unimplemented W04 code is left, and the
 six non-GUI W04 scripts reach their pass lines. It is not merged yet. Before the merge: an
 independent review of seven locked files the first real build showed to be wrong (two app
 fixtures whose Xcode project could not find its packages; two spike files that still wrote
-`\(`), and a fix to the check scripts, which leave build directories under `Tests/`.
+`\(`).
 
 **Prepared and waiting** (D-0034: tests join the branch when their waypoint is next): W07's 52
 tests and 14 fixtures, in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`; hashes recorded).
