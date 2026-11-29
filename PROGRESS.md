@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T06:25Z.
+Last updated: 2026-11-29T06:28Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -169,7 +169,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | impl-w06 (opus) | 0087: W06 implementation against the 27 held tests, with the five-app round trip as its proof (not on the branch until the two fixes below land) | `.worktrees/w06-impl` | `evidence/W06/implementation-report.md` (in the workspace) | 08:55Z |
 | tests-0085 (sonnet) | 0085: tests for "`fmt` must not turn a name into a keyword" (D-0045), before the fix | `.worktrees/t0085` | job tmp `t0085-tests-report.md` | 07:25Z |
 | impl-0075 (opus) | 0075: `private(set)` and the other modifier details, against 19 held tests | `.worktrees/t0075` | `evidence/W04/0075-implementation-report.md` (in the workspace) | 07:30Z |
-| checks-w07 (sonnet) | 0065: the held W07 checks amended for D-0044 | `.worktrees/w07-checks` | job tmp `w07-checks-amendment-report.md` | 07:30Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -205,8 +204,8 @@ hashes are recorded on delivery):
 - W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`), and
   four check scripts with a goldens helper in `.worktrees/w08-checks` (`evidence/W08/checks-report.md`).
 - W07: 67 tests and 20 fixtures in `.worktrees/w07-tests`, amended for D-0044
-  (`evidence/W07/tests-amendment-report.md`); one test deferred until the W07 implementation adds the API it needs. Seven check scripts and a
-  client fixture in `.worktrees/w07-checks` (`evidence/W07/checks-report.md`).
+  (`evidence/W07/tests-amendment-report.md`); one test deferred until the W07 implementation adds the API it needs. Seven check scripts and
+  two spike fixtures in `.worktrees/w07-checks`, amended too (`evidence/W07/checks-amendment-report.md`).
 - Designs accepted for every waypoint through W08: W04 (D-0030), W05 (D-0035), W06 (D-0041),
   W07 (D-0033), W08 (D-0040).
 - The English originals of all five example apps, prepared for conversion: their visible text
