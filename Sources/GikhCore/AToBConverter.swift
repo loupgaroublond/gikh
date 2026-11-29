@@ -247,6 +247,15 @@ enum AToBConverter {
             }
         }
 
+        /// True if `token` is written directly after a `#` (no trivia between them).
+        static func followsPound(_ token: TokenSyntax) -> Bool {
+            guard token.leadingTriviaLength.utf8Length == 0,
+                let previous = token.previousToken(viewMode: .sourceAccurate),
+                case .pound = previous.tokenKind
+            else { return false }
+            return previous.trailingTriviaLength.utf8Length == 0
+        }
+
         static func isWord(_ token: TokenSyntax) -> Bool {
             switch token.tokenKind {
             case .identifier, .keyword: return true
@@ -332,6 +341,15 @@ enum AToBConverter {
             // not be a keyword's word, whether the Yiddish is that word or a variant of it.
             if !HebrewText.sameScalars(yiddish, bare), let keyword = spelling.keyword(readingName: yiddish),
                 keyword.english != bare
+            {
+                warnings.append((at, .keywordCollision(name: bare, yiddish: keyword.yiddish, keyword: keyword.english)))
+                yiddish = bare
+            }
+            // The same for a name written directly after `#` (a macro's name, D-0049): `#` and the
+            // name in official spelling must not be a `#` keyword's text, which the Mode B lexer
+            // would read as that keyword.
+            if !HebrewText.sameScalars(yiddish, bare), Self.followsPound(token),
+                let keyword = spelling.keyword(readingName: yiddish, afterPound: true), keyword.english != "#" + bare
             {
                 warnings.append((at, .keywordCollision(name: bare, yiddish: keyword.yiddish, keyword: keyword.english)))
                 yiddish = bare

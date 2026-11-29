@@ -143,7 +143,15 @@ public enum ModeBFormatter {
         bare.reserveCapacity(tokens.count)
         var changes: [FormatChange] = []
         var keywordVariants: [KeywordVariant] = []
-        for var token in tokens where token.kind != .marker {
+        for (k, var token) in tokens.enumerated() where token.kind != .marker {
+            if token.kind == .word, keywords != nil, k > 0, let found = hashKeywordVariant(
+                token, after: tokens[k - 1], spellings: spellings, keywordWords: keywordWords)
+            {
+                // D-0049, checked before D-0045's rule: the whole name stays as written.
+                keywordVariants.append(found)
+                bare.append(token)
+                continue
+            }
             if token.kind == .word {
                 let scalars = Array(token.text.unicodeScalars)
                 let start = token.range.start
@@ -175,6 +183,30 @@ public enum ModeBFormatter {
             bare.append(token)
         }
         return Spelled(bareTokens: bare, changes: changes, keywordVariants: keywordVariants)
+    }
+
+    /// D-0049: `name` is the word token directly after the `#` token `pound` (nothing between
+    /// them). If `#` + the name with every recorded variant rewritten (and normalized) is exactly a
+    /// `#` keyword row's Yiddish text, and `#` + the name as written is not, the name is a keyword
+    /// variant: `variant` is `#` + the name as written, `official` and `keyword` the row's texts
+    /// (with `#`), the position the `#`'s. A backticked name is never one.
+    static func hashKeywordVariant(
+        _ name: ModeBToken, after pound: ModeBToken, spellings: SpellingTable,
+        keywordWords: [[Unicode.Scalar]: String]
+    ) -> KeywordVariant? {
+        guard pound.kind == .punctuation, Array(pound.text.unicodeScalars) == ["#"],
+            pound.range.end.offset == name.range.start.offset
+        else { return nil }
+        let scalars = Array(name.text.unicodeScalars)
+        guard scalars.first != "`" else { return nil }
+        let rewritten: [Unicode.Scalar] = ["#"] + spellWord(scalars, spellings: spellings).scalars
+        let written: [Unicode.Scalar] = ["#"] + scalars
+        guard rewritten != written, let english = keywordWords[rewritten] else { return nil }
+        let variant = HebrewText.string(written)
+        let official = HebrewText.string(rewritten)
+        return KeywordVariant(
+            variant: variant, official: official, keyword: english, position: pound.range.start,
+            message: KeywordVariant.message(variant: variant, official: official, keyword: english))
     }
 
     /// One word normalized and its variants rewritten, with the changes as (scalar index in the

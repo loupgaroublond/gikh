@@ -289,6 +289,16 @@ struct ABSpelling: Sendable {
         guard let english = keywords.english(forYiddish: official) else { return nil }
         return (english, official)
     }
+
+    /// With `afterPound`, the `#` keyword `#` + the name would be read as (D-0049): `#` and the
+    /// name in official spelling is a `#` row's text. Returns the row's English and Yiddish (both
+    /// with `#`).
+    func keyword(readingName name: String, afterPound: Bool) -> (english: String, yiddish: String)? {
+        guard afterPound else { return keyword(readingName: name) }
+        let text = "#" + official(name)
+        guard let english = keywords.english(forYiddish: text) else { return nil }
+        return (english, text)
+    }
 }
 
 /// The English readings of Yiddish words, as B→A reads names (AB §6.2 step 2), shared with A→B's

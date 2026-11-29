@@ -311,9 +311,25 @@ is a name: neither rewritten nor reported. Every other variant is rewritten as a
 backticks too). So a keyword typed without its points (`װעקסל` for `וועקסל`) is no longer fixed
 silently: the programmer is told and writes the exact spelling. The table-only overload
 `format(text, spellings:)` keeps rewriting every variant (the build-form check and C→B use it
-with the empty table `SpellingTable.none`, where the two overloads agree). Not covered by the
-rule: the word after `#` of a `#` keyword (`#פאראן` is rewritten to `#פֿאַראַן`, `#available`), since
-no row's Yiddish word equals the word alone (implementation report of task 0085). Never inside string text or comments.
+with the empty table `SpellingTable.none`, where the two overloads agree). Never inside string
+text or comments.
+
+**Nor a `#` keyword (D-0049, task 0088).** A `#` keyword's row holds `#` and its name
+(`#פֿאַראַן`, `#קאָליר־ליטעראַל`), so the word rule above never sees it. The name is the `word` token
+written directly after a `#` token (maqaf-joined words are one token; `#` + space + word and `#`
++ a backticked word are not `#` keywords and follow the ordinary rules). If `#` + the name with
+every recorded variant rewritten (and normalized) is exactly a `#` row's Yiddish text, and `#` +
+the name as written is not, the **whole** name stays as written (no word of it is rewritten or
+normalized, no change is recorded) and one keyword variant is listed: `variant` = `#` + the name
+as written, `official` and the keyword = the row's Yiddish and English texts (both with `#`),
+position = the `#`, the message of §6.2. `#פאראן` stays, with `"#פאראן" is a spelling variant of
+the keyword "#פֿאַראַן" (#available); …`; so do `#קאליר־ליטעראל` and `#קאליר־ליטעראַל` (only one
+word a variant). Any other name after `#` (a macro's name, a name only part of which matches) is
+spelled word by word as before. **Order:** the `#` rule is checked first, on the whole token; if
+it does not apply, the token is spelled word by word with the D-0045 rule (so a name after `#`
+that is a variant of a non-`#` keyword's word still stays as written and is listed). A→B applies
+the same rule to the names it writes after `#` (a translated macro name whose official spelling
+would make a `#` keyword's text is a keyword collision and stays English, AB D-0051 item 1).
 The table comes from the lexicon, compiled into the binary (§9), first spelling wins in
 `Lexicon.entries` order (the rule `VariantRewriter` already follows). Comparison is by exact
 scalars, after normalization (task 0052's concern does not arise: the new code never uses
@@ -554,7 +570,9 @@ file, in order of position and then of the kind order below:
    (`markOrder`, at the letter), then each recorded variant after normalization
    (`spellingVariant`, at the variant's first scalar). A variant of a keyword's word (§3.2,
    D-0045) is a `spellingVariant` with `VerifyProblem.keyword` set to the keyword's English word
-   (its own message, §6.2), outside backticks only; a backticked one is not reported.
+   (its own message, §6.2), outside backticks only; a backticked one is not reported. A name
+   after `#` that would become a `#` keyword's text (§3.2, D-0049) is one such problem, at the
+   `#`, with `#` + the name as written, the row's Yiddish text and its English (`#available`).
 4. Markers: let `f = ModeBFormatter.format(repaired text, spellings:)`. If the repaired text has
    no marker token and `f` has at least one: one problem `noMarkers` at 1:1. Otherwise compare
    the **marker gaps**: the bare tokens of the repaired text and of `f` correspond one to one
@@ -796,7 +814,8 @@ gikh compile …                     unchanged arguments; build-form check first
 - **`gikh fmt <path>...`**: paths as for `verify`. A file is rewritten only if its bytes change
   (atomic write; others are not touched). A file that cannot be formatted is left alone and gets
   `<file>:<line>:<column>: error: <message>` on standard error (§6.3; `not valid UTF-8` at 1:1);
-  the others are still formatted. Each keyword variant left as written (§3.2, D-0045) gets
+  the others are still formatted. Each keyword variant left as written (§3.2, D-0045, and the `#`
+  keyword names of D-0049, at the `#`) gets
   `<file>:<line>:<column>: warning: <message>` on standard error (the message of §6.2; position in
   the input), in input order; the rest of the file is still formatted and warnings do not change
   the exit status. Nothing else is printed on success. Exit 0, or 1 if any file
