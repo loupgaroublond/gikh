@@ -33,44 +33,40 @@ Scratch: `/Users/yankee/.claude/jobs/7b2fa5e1/tmp/w06-impl/`.
 
 ## 2. `swift build` and `swift test`
 
+During my work the orchestrator moved this workspace onto the commits that lock the W06 tests and
+checks (`47a150c`, `4939543`, `115a2ed`, 09:37); the base also brought in tests from other lanes. Final runs, on that base:
+
 - `NO_COLOR=1 swift build --build-tests -Xswiftc -warnings-as-errors`: `Build complete!`, no warning. The first build after the `Package.swift` change rebuilt everything (swift-syntax included) in about 23 minutes.
-- `NO_COLOR=1 swift test -Xswiftc -warnings-as-errors`: exit 0. The last lines:
+- `NO_COLOR=1 swift test -Xswiftc -warnings-as-errors`: exit 0, no `✘`. The last lines:
 
 ```
-✔ Test bToAResolvesBothLoadsThroughTheIndex() passed after 5.494 seconds.
-✔ Suite W06_3_Index passed after 5.509 seconds.
-✔ Test run with 360 tests in 39 suites passed after 5.510 seconds.
+✔ Test withAStaleIndexTheIndexIsNotUsedAndThatIsReported() passed after 1.471 seconds.
+✔ Suite W06_4_BestEffort passed after 5.014 seconds.
+✔ Test run with 396 tests in 42 suites passed after 5.019 seconds.
 ```
 
-  360 = 333 earlier + 27 W06 test functions (58 cases). All six W06 suites pass, including W06_3 (the real `swiftc -index-file` store read through `CompilerIndex`) and W06_4.
+  396 equals the sum of `scripts/test-counts/*`, including W06's 27 test functions (58 cases). Before the base moved, the same code gave `Test run with 360 tests in 39 suites passed` (333 + 27). All six W06 suites pass, including W06_3 (a real `swiftc -index-file` store read through `CompilerIndex`) and W06_4.
 
 ## 3. Check scripts
 
 ### The W06 scripts
 
-Run from `.worktrees/w06-checks/scripts/checks/` with `GIKH_ROOT=<w06-impl>`, `NO_COLOR=1`.
+Final run: the scripts as locked in this workspace (`scripts/checks/W06.*.sh`, byte-equal to `.worktrees/w06-checks`), run with `GIKH_ROOT=<w06-impl>` and `NO_COLOR=1`. Logs are in `tmp/w06-impl/final/`.
 
 | Script | Exit | Last line |
 |---|---|---|
 | W06.1 | 0 | `A→B goldens (W06_1_) and the smaller parts (W06_0_) pass` |
 | W06.2 | 0 | `A→B→A byte-exact for names syntax senses missing (gikh to-yiddish, gikh verify, gikh to-english, cmp)` |
-| W06.3 | 1 | `swift build in the store package failed (exit 1): error: Build failed` (spelling conflict, §6.1) |
-| W06.4 | 1 | `no index: a warning line is not of the form '…"פון" in "לאדן(פון:)"…': p/Sources/Store/main.gikh:19:27: warning: "פֿון" in "לאָדן(פֿון:)" could be Store.Box.load(from:), Store.Crate.load(of:); wrote "from"` (spelling conflict, §6.1) |
-| W06.5 | 1 | `standard output does not contain 'frobnicate־צאל'` (spelling conflict, §6.1) |
+| W06.3 | 0 | `W06.3 passed: the index resolves load(from:) and load(of:) at every use` |
+| W06.4 | 0 | `W06.4 passed: output produced and every ambiguous spot warned with file:line and both candidates` |
+| W06.5 | 0 | `W06.5 passed: the three missing words stay English and are reported` |
 | W06.6 | 0 | `compiled lexicon is current (4677 lines)` |
 
-W06.3, W06.4 and W06.5 fail for the same one reason, explained in §6.1. Apart from it, everything they check holds:
-- **W06.4:** `swift build` fails with `main.gikh:22:`, `to-english` exits 0, the output equals `broken/main.swift.expected` byte for byte, and there are exactly 4 warnings at lines 19, 20, 21, 21 naming both candidates. Only the regex's word spelling differs.
-- **W06.5:** the five warnings, no keyword line and the summary `untranslated words: widget, frobnicate, http` all match.
-- **W06.3:** done by hand with the prelude's `״גאנץ` respelled `״גאַנץ` as fmt writes it (`tmp/w06-impl/w063/`), every step of the script holds:
-  - `to-yiddish` exits 0 with no warning, and `לעקסיקאן.yaml` equals the expected file;
-  - `swift build` exits 0, with the store at `p/.build/out`;
-  - `to-english --index-store p/.build/out` gives `store/main.swift` byte for byte with no warning;
-  - the control without the index gives exactly 4 warnings and an output that differs.
-
-  So `CompilerIndex` and B→A resolve the real SwiftPM/plugin store end to end.
+In the first real run, against the scripts as first written, W06.3, W06.4 and W06.5 failed only because of the fixture spelling (§6.1). Their author has since corrected them (D-0047), and §10 has the proof made before that correction.
 
 ### Earlier non-GUI checks
+
+These were run on the base before the lock commits, except W00.3 and W00.7, which were rerun on the final base. My code did not change between the two runs.
 
 Each script was run directly with bash, except `W01.6`, `W01.8` and `W04.4b`. The ones that need `GIKH_ROOT` were rerun with it set to the workspace.
 
@@ -78,11 +74,11 @@ Each script was run directly with bash, except `W01.6`, `W01.8` and `W04.4b`. Th
 |---|---|---|
 | W00.1 | 0 | Build complete! |
 | W00.2 | 0 | runner self-test passed |
-| W00.3 | 1 | `lock: 26 problem(s); first: file is not locked: Tests/Fixtures/W06/broken/main.gikh`. These are exactly the 26 W06 test files, which are locked later. |
+| W00.3 | 0 | `lock verified; verifier self-test passed` (final base, W06 locked). In the run before the lock commits it gave `lock: 26 problem(s)`, exactly the 26 W06 files. |
 | W00.4 | 0 | task files valid; validator self-test passed |
 | W00.5 | 0 | ladder complete, marker present, decision template present |
 | W00.6 | 0 | w00-done tagged; pushed attempt-003 contains it |
-| W00.7 | 1 | `360 tests ran; scripts/test-counts/ expects exactly 333`. The `scripts/test-counts/W06` file (27) is not added yet, as expected. |
+| W00.7 | 0 | `396 tests ran and passed, as expected` (final base). Before the lock commits: `360 tests ran; scripts/test-counts/ expects exactly 333`, as expected without the W06 count file. |
 | W01.1 | 0 | Spikes/names builds with warnings as errors; target ״פרוב־מאדול exists and is imported by name |
 | W01.2 | 0 | Spikes/names builds: Date is available to פרוב through ״יסוד alone |
 | W01.3 | 0 | פרוב ran and printed exactly expected-output.txt |
@@ -98,7 +94,8 @@ Each script was run directly with bash, except `W01.6`, `W01.8` and `W04.4b`. Th
 
 After the runs:
 - `find Tests Spikes scripts \( -name .build -o -name .swiftpm \) -type d` is empty. The spike checks had left `Spikes/{names,plugin-error,plugin-hello,xcode-error}/.build`; I removed them.
-- `python3 -I scripts/testlock.py verify --tree-only` reports exactly the 26 W06 files (7 Swift files, 19 fixtures) as `file is not locked`, and nothing else.
+- `python3 -I scripts/testlock.py verify --tree-only`: before the lock commits it reported exactly the 26 W06 files (7 Swift files, 19 fixtures) as `file is not locked` and nothing else; on the final base it reports `lock: 371 locked file(s) verified`.
+- `git status --porcelain Tests scripts Spikes` is empty: nothing of mine is under those roots.
 
 ## 4. The five apps (the real proof)
 
@@ -176,19 +173,58 @@ Each choice is listed with its alternatives and the reason. Items 1–9 are also
 
 ## 6. Where a test, fixture, script or the design is wrong
 
-### 6.1 The fixture lexicon's spellings vs the real spelling table (W06.3, W06.4, W06.5 vs W06.2)
+### 6.1 The fixture lexicon's spellings vs the real spelling table (W06.3, W06.4, W06.5): settled by D-0047
 
-The W06 fixture words are unpointed (`צאל`, `גאנץ`, `לאדן`, `פון`, `קעפל`, `ברייט`, …). The real compiled spelling table records them as variants (`צאָל`, `גאַנץ`, `לאָדן`, `פֿון`, `קעפּל`, `ברײט`). The scripts expect contradictory things:
+The W06 fixture words are unpointed. The CLI's `fmt` step uses the compiled spelling table, which records 26 of them as variants of official spellings. The orchestrator ruled to keep the tool as it is (D-0047) and to correct the scripts. The scripts' author has done so: the locked W06.3, W06.4 and W06.5 pass (§3).
 
-- **W06.2** runs `gikh verify` on the CLI's output. Verify always uses the compiled table, so the output must be in the official spellings. If A→B used the `--lexicon`'s spellings instead, verify would report 49 `non-official spelling` problems.
-- **W06.3** builds with `Tests/Fixtures/W06/store/prelude.swift`, which declares `typealias ״גאנץ = Int`, while the CLI's `main.gikh` says `״גאַנץ` (`cannot find type '״גאַנץ' in scope`). The plan's §4.2 step 3 assumes "names are the same".
-- **W06.4** reads the regex word from the fixture's `yiddish:` line (`פון`, `לאדן(פון:)`), but the warnings say `פֿון`, `לאָדן(פֿון:)`. Everything else in W06.4 holds.
-- **W06.5** expects `frobnicate־צאל` and `http־קעפל` on standard output; the output is `frobnicate־צאָל` and `http־קעפּל`.
+Where the original scripts were at fault, with the replacements I proved on scratch copies (§10):
 
-No CLI behaviour satisfies W06.2 together with W06.3, W06.4 and W06.5. I followed AB §3.2 (compiled spellings). The orchestrator was told (two messages). Fixes I would make, any one of them:
-- (a) **In the scripts** (smallest): W06.3/W06.4 write the prelude and take the expected words through the compiled spelling, for example `printf '%s' "$SIG" | gikh fmt -` with the markers removed, or compare after mapping both sides with the spelling table. W06.5 checks for the words `gikh fmt -` gives for `frobnicate־צאל` and `http־קעפל`.
-- (b) **In the fixtures**: write the fixture lexicon, the goldens, the store files and the prelude in official spellings. This is a large change to tests that are not locked yet, and the goldens came from the prototype.
-- (c) **In the design**: `--lexicon` also selects that lexicon's spellings, and `gikh verify` gets `--lexicon` (W05 code). Then W06.2 has to pass it.
+- **W06.3.sh and W06.4.sh, the prelude.**
+  - The line `cp "$FIX/store/prelude.swift" "$P/Sources/Store/prelude.swift" || fail …` in `make_package` (W06.3.sh line 151, W06.4.sh line 152 in the first version) copies the prelude as it is, so it declares `״גאנץ` while the CLI's `main.gikh` says `״גאַנץ`.
+  - Replacement: after the copy, rewrite `״גאנץ` (U+05F4 U+05D2 U+05D0 U+05E0 U+05E5) as `״גאַנץ` (U+05F4 U+05D2 U+05D0 U+05B7 U+05E0 U+05E5) in the copy. `מאפע` is not a variant and stays.
+  - **The fixture `Tests/Fixtures/W06/store/prelude.swift` itself must not change.** The Swift tests W06_3 and W06_4 compile the unpointed golden Mode B against it. While the workspace briefly held a pointed prelude (09:33, from the base update), those two tests failed with `swiftc -index-file exited 1`.
+- **W06.3.sh and W06.4.sh, the expected signature.**
+  - `SIG` (read from the fixture dictionary's `yiddish:` line: `לאדן(פון:)`) feeds the warning regex of the control (W06.3) and of the best-effort run (W06.4). The tool writes `לאָדן(פֿון:)` (U+05DC U+05D0 U+05B8 U+05D3 U+05DF ( U+05E4 U+05BF U+05D5 U+05DF : )).
+  - Replacement I proved: after `build_gikh`, `SIG="$(printf '%s\n' "$SIG" | "$GBIN/gikh" fmt - | <strip the five markers>)"`. The author instead hard-codes those scalars, which is equivalent.
+  - The project-dictionary comparison is right as it is: dictionary-3 entries keep the lexicon's own spelling (`לאדן(פון:)`), which is what `LexiconCheck` requires, and B→A respells both sides.
+- **W06.5.sh line 108 (first version)**, the `need` list:
+  - `[0x5E6, 0x5D0, 0x5DC]` becomes `[0x5E6, 0x5D0, 0x5B8, 0x5DC]` (`צאָל`);
+  - `[0x5E7, 0x5E2, 0x5E4, 0x5DC]` becomes `[0x5E7, 0x5E2, 0x5E4, 0x5BC, 0x5DC]` (`קעפּל`).
+
+  Its final pass message still prints the unpointed words; that is only cosmetic.
+
+**Every fixture lexicon word the compiled table respells** (variant → official). Method: each `yiddish` value of `Tests/Fixtures/W06/lexicon/{canonical,suggested}.yaml`, one per line, through `gikh fmt -`, markers removed. 26 of 90 change:
+
+| Tier | Variant | Official | English |
+|---|---|---|---|
+| canonical | פאלש | פֿאַלש | false (keyword) |
+| canonical | גארנישט | גאָרנישט | nil (keyword) |
+| canonical | עפעס | עפּעס | some (keyword) |
+| canonical | טיפנאמען | טיפּנאָמען | typealias (keyword) |
+| canonical | סארט | סאָרט | Type |
+| suggested | נאמען | נאָמען | name |
+| suggested | דאטן | דאַטן | data |
+| suggested | שפייכלער | שפּײַכלער | storage |
+| suggested | ליידיק | לײדיק | empty |
+| suggested | מאכן | מאַכן | make |
+| suggested | גאנץ | גאַנץ | int |
+| suggested | פארעם | פֿאָרעם | shape |
+| suggested | אינהאלט | אינהאַלט | content |
+| suggested | ברייט | ברײט | width |
+| suggested | הייך | הײך | height |
+| suggested | געמאסטן | געמאָסטן | scaled |
+| suggested | מאסשטאב | מאַסשטאַב | scale |
+| suggested | מאדעל | מאָדעל | model |
+| suggested | עפענען | עפֿענען | open (verb) |
+| suggested | אפן | אָפֿן | open (state) |
+| suggested | צאל | צאָל | count |
+| suggested | קעפל | קעפּל | header |
+| suggested | לאדן | לאָדן | load |
+| suggested | פון | פֿון | from |
+| suggested | פון | פֿון | of |
+| suggested | גרייס | גרײס | size |
+
+The four keyword words in canonical are only relevant with the fixture keyword table. Note for task 0085: with W05's `format` they are respelled like any word.
 
 ### 6.2 Smaller points
 
@@ -228,11 +264,32 @@ No CLI behaviour satisfies W06.2 together with W06.3, W06.4 and W06.5. I followe
 - **The first build after this `Package.swift` change** rebuilds everything (about 23 minutes here). W06.3 and W06.4 each compile swift-syntax again in their scratch package (about 10–15 minutes each).
 - **Compiling the Mode C** of `private(set)` fails until task 0075 lands. Conversion and the round trip do not depend on it.
 
-## 10. Proof of the fixture fixes (in progress)
+## 10. Proof of the fixture fixes on scratch copies (before the author's correction)
 
-- W06.5 with its expected words corrected (scratch copy `tmp/w06-impl/fixproof/scripts/W06.5.sh`): exit 0, `W06.5 passed: the three missing words stay English and are reported`.
-- W06.3 with the prelude respelled and the signature respelled (first scratch run `tmp/w06-impl/fixproof/`): exit 0, `W06.3 passed: the index resolves load(from:) and load(of:) at every use`.
-- **Outside edit:** at 09:33:01 something outside my session changed `Tests/Fixtures/W06/store/prelude.swift` in this workspace to `typealias ״גאַנץ = Int`. That breaks the Swift tests W06_3 and W06_4 (`swiftc -index-file exited 1`), which compile the unpointed golden Mode B against that prelude. The fixture must stay as committed; the fix belongs in the scripts only. The orchestrator has been told.
-- W06.3, W06.4 with the script-only fix: running.
+All runs used `GIKH_ROOT=<w06-impl>` and the real tool; nothing in the repository tree was changed.
+- **W06.5** (`tmp/w06-impl/fixproof/scripts/W06.5.sh`, only the `need` list changed): exit 0, `W06.5 passed: the three missing words stay English and are reported`.
+- **W06.3 and W06.4** (`tmp/w06-impl/fixproof2/scripts/W06.{3,4}.sh`):
+  - `FIX` points to a scratch copy of the committed fixtures (`git archive HEAD`, prelude byte-equal to `HEAD`);
+  - the prelude is respelled only in the package copy, and `SIG` is respelled with `gikh fmt -` after `build_gikh`;
+  - a full run, suites included, gave exit 0 for both: `1 W06_3_ tests ran and passed … W06.3 passed: the index resolves load(from:) and load(of:) at every use` and `4 W06_4_ tests ran and passed … W06.4 passed: output produced and every ambiguous spot warned with file:line and both candidates`.
+- The locked scripts (the author's correction) then passed too (§3).
 
-VERDICT: NOT DONE — in progress
+## 11. Calls with a real spelling table (for task 0085 / D-0045 at the merge)
+
+`ModeBFormatter.format(_:spellings:keywords:)` must leave a variant of a keyword's word unrewritten. These are every W06 call that formats or respells with `dictionaries.spellings` (the compiled table in the CLI) and would need switching:
+
+1. **A→B's final `fmt`:** `Sources/GikhCore/AToBConverter.swift:70`, `ModeBFormatter.format(String(result), spellings: dictionaries.spellings)`. Pass `dictionaries.keywords`.
+2. **B→A's first `fmt`:** `Sources/GikhCore/BToAConverter.swift:17`, `ModeBFormatter.format(modeB, spellings: dictionaries.spellings)`. Pass `dictionaries.keywords`.
+3. **Word respelling:** `Sources/GikhCore/ABNames.swift:67`, `ABEntryIndex.formatted(_:spellings:)` → `ModeBFormatter.spellWord(_, spellings:)`. It is used:
+   - by `ABWords.init` (`ABNames.swift:267`; created at `AToBConverter.swift:202` and `BToAConverter.swift:87`);
+   - by A→B's dictionary-3 check (`AToBConverter.swift:373`);
+   - by B→A's entry index (`BToAConverter.swift:86`).
+
+   These calls only build lookup keys and never write output. They must apply the same keyword exception as `format`, so that a key matches what `format` leaves in the file. With the new API, `formatted` should skip a word whose official spelling is a keyword table word, exactly as `format` does.
+4. **`gikh to-yiddish` of a Mode B input:** `Sources/gikh/TranspileCommands.swift:275`, `ModeBFormatter.format(text, spellings: setup.dictionaries.spellings)`. Pass `KeywordTable.compiled`.
+
+(`Sources/gikh/FormatCommands.swift:94` and `:120` are W05's `gikh fmt`, not W06 code.)
+
+On "never turn a name into a keyword": A→B already refuses a name whose Yiddish is another keyword's word (keyword collision, AB §4.2 step 4), but it checks the text before `fmt`. A name word that is a variant of a keyword's official word could still be turned into that keyword by `fmt`'s respelling. That is the case 0085 closes, and it needs item 1. B→A's respelling (item 3) only builds lookup keys and cannot turn a name into a keyword in the output.
+
+VERDICT: DONE — 396 tests pass; all six W06 scripts pass (W06.3/W06.4/W06.5 after their author's D-0047 spelling correction, proved on scratch copies in §10)
