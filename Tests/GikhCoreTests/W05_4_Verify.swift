@@ -47,7 +47,7 @@ import GikhCore
                 kind: .spellingVariant(variant: "\(ligatureAyin)\u{05E8}\u{05D8}", official: "\(vav2Ayin)\u{05E8}\u{05D8}")),
             Expected(
                 line: 2, column: 3,
-                message: "non-official spelling \"\(ligatureAyin)\u{05E7}\u{05E1}\u{05DC}\"; the official spelling is \"\(vav2Ayin)\u{05E7}\u{05E1}\u{05DC}\"",
+                message: "\"\(ligatureAyin)\u{05E7}\u{05E1}\u{05DC}\" is a spelling variant of the keyword \"\(vav2Ayin)\u{05E7}\u{05E1}\u{05DC}\" (switch); write it as \"\(vav2Ayin)\u{05E7}\u{05E1}\u{05DC}\" if the keyword is meant, or in backticks if it is a name",
                 kind: .spellingVariant(
                     variant: "\(ligatureAyin)\u{05E7}\u{05E1}\u{05DC}", official: "\(vav2Ayin)\u{05E7}\u{05E1}\u{05DC}")),
         ],
@@ -71,7 +71,7 @@ import GikhCore
     @Test func theExpectedMessagesAreThePlansWords() {
         // The escaped strings above, against the plan's text.
         #expect(scalars(Self.expectedProblems["variant"]![0].message) == scalars("non-official spelling \"װערט\"; the official spelling is \"ווערט\""))
-        #expect(scalars(Self.expectedProblems["variant"]![1].message) == scalars("non-official spelling \"װעקסל\"; the official spelling is \"וועקסל\""))
+        #expect(scalars(Self.expectedProblems["variant"]![1].message) == scalars("\"װעקסל\" is a spelling variant of the keyword \"וועקסל\" (switch); write it as \"וועקסל\" if the keyword is meant, or in backticks if it is a name"))
         #expect(scalars(Self.expectedProblems["latin-keyword"]![0].message) == scalars("B→C→B changes \"func\" to \"פונקציע\""))
         #expect(scalars(Self.expectedProblems["misplaced"]![0].message) == scalars("bidi markers here are ⟨RLI⟩; gikh fmt writes ⟨RLM⟩⟨RLI⟩"))
     }
