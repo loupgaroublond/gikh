@@ -1471,3 +1471,29 @@ Newest entries are at the bottom. IDs are never reused.
   less urgent than D-0045 was, because a name after `#` that is not a keyword is a macro's
   name, and a macro named exactly like an unpointed `#` keyword is unlikely; so it is its own
   task and does not hold up W06.
+
+## D-0050 — Lock change: check W05.4 takes a spelling row that is no keyword's variant
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2); fix prepared by checks-w05 (claude-sonnet),
+  the script's author
+- **Tasks:** tasks/0085-fmt-must-not-create-keywords.md
+- **Reviewed by:** reviewer-d0048 (claude-opus), independent; sign-off in
+  `evidence/W00/review-12-d0050.md` for the file with SHA-256
+  `38aa4bddadf2b6a26d0e82f9b2495d834f619c348c06f1f35125abd3d72e5308`
+- **Locked paths changed:** `scripts/checks/W05.4.sh`.
+- **Decision:** the check's "real variant" step proves that `gikh verify` reports a
+  non-official spelling from the real lexicon with the ordinary message. It took row 0 of the
+  compiled spelling table, `מיטטיפ` → `מיטטיפּ`, which is the word of the keyword
+  `associatedtype`; since D-0045 `verify` rightly gives such a word the keyword-variant
+  message, and the check failed at `4ad0e40` (`evidence/W05/check-non-gui-4ad0e40.log`). The
+  step now takes the first row whose official spelling is the Yiddish word of no row of the
+  compiled keyword table (today `טיפ` → `טיפּ`), and fails if that table cannot be read or no
+  such row exists. What it expects (the ordinary message at 1:7, exit status 1, one problem)
+  and every other step are unchanged. Review 11 (D-0048) had judged this step unaffected; that
+  was a mistake, found by the first check run on the merged tree and corrected in review 12.
+- **Alternatives:** accept either message (weakens the check); a fixed word (breaks when the
+  lexicon changes); expect the keyword message for keyword rows (check W05.9 does that).
+- **Why:** a locked file changes only to fix a genuine defect in it: the row choice depended on
+  an accident of the table's order, which a later decision turned into a failure. If task 0088
+  widens the keyword rule, this filter widens with it; otherwise the step fails loudly.
