@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T19:03Z.
+Last updated: 2026-11-29T19:06Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,11 +162,17 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T19:03Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T19:06Z:
+
+**Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
+limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
+is running. The two lanes below were already running and finish; the next piece of work
+(phase 2 of tasks 0101/0102, by impl-w06 in `.worktrees/t0089`, whose 17 tests and check W06.8
+are locked at `5f73338`: the head fails 3 of those tests and that check until it lands) starts
+when both have delivered.
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| tests-w06 (sonnet) | 0101 and 0102: tests first (a locked test for D-0053; a project lexicon whose words merge after respelling, D-0054); check W06.8 | `.worktrees/t0089` | `evidence/W06/0101-tests-report.md` (in the workspace) | 21:25Z |
 | impl-0085 (opus) | 0088 (with 0086): phase 2, the `#` keyword fix (D-0049), against 18 locked tests and check W05.10 (the branch head fails 7 of those tests and that check until it lands) | `.worktrees/t0085` | `evidence/W05/0088-implementation-report.md` (in the workspace) | 21:35Z |
 | impl-w07 (opus) | 0064 (with 0076): W07 implementation against the 67 held tests; real SDK generation; the five apps again with dictionaries 2 and 5 | `.worktrees/w07-impl` (on the held tests, change `rrvzmullxpky`) | `evidence/W07/implementation-report.md` (in the workspace) | 23:50Z |
 
