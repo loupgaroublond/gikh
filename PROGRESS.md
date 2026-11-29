@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T09:06Z.
+Last updated: 2026-11-29T17:32Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,12 +162,26 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T01:27Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T17:32Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| impl-w06 (opus) | 0087: W06 implementation against the 27 held tests, with the five-app round trip as its proof (not on the branch until the two fixes below land) | `.worktrees/w06-impl` | `evidence/W06/implementation-report.md` (in the workspace) | 09:40Z, later if the Mac sleeps |
-| impl-0085 (opus) | 0085: phase 2, the fix, against 17 locked tests and check W05.9 (the branch head fails those tests until it lands) | `.worktrees/t0085` | `evidence/W05/0085-implementation-report.md` (in the workspace) | 09:20Z, later if the Mac sleeps |
+| checks-w06 (sonnet) | W06 checks: correct W06.3, W06.4, W06.5 (and one fixture) to the official spellings the tool writes (D-0047), before the lock | `.worktrees/w06-checks` (builds in `.worktrees/w06-impl`) | `evidence/W06/checks-spelling-fix-report.md` (in the workspace) | 19:35Z |
+| checks-w05 (sonnet) | 0085: prepare the fix of locked check W05.4, whose "real variant" step picks a keyword's variant (fails at the head since D-0045); goes through a reviewed lock change | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w054-fix-report.md` | 18:35Z |
+
+**Task 0085 is fixed at `4ad0e40` but not closed.** 369 tests pass; one older locked expectation
+was changed by a reviewed lock change (D-0048). Of the non-GUI checks 57 pass and one fails
+(`evidence/W05/check-non-gui-4ad0e40.log`): W05.4's script takes row 0 of the real spelling
+table, which is a variant of `associatedtype`'s word, and expects the ordinary message. The
+script, not the tool, is wrong; its fix is being prepared. The `#` keywords are not covered:
+task 0088 (D-0049).
+
+**W06 is implemented, not merged** (`.worktrees/w06-impl`,
+`evidence/W06/implementation-report.md` there): 360 tests pass (333 + 27), all 42 app files
+come back byte for byte, 10 names stay English (all the two-sense word `set`, W07's job). Three
+of its six check scripts expected unpointed words (D-0047) and are being corrected. Then: lock
+the W06 tests and checks, merge onto the head (which has tasks 0075 and 0085; the A→B formatting
+step must use the keyword-aware formatter), run the checks, independent review.
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
