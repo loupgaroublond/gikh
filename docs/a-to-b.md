@@ -1,0 +1,534 @@
+# A↔B: importing English Swift and rendering Yiddish for English readers (W06)
+
+This document specifies A→B (Mode A, English Swift, to Mode B, a `.gikh` file in fmt form), B→A
+(back), the project dictionary `לעקסיקאן.yaml` (dictionary 3) as A↔B uses and writes it, how B→A
+uses the compiler's index, the warnings, and the commands `gikh to-yiddish`, `gikh to-english` and
+`gikh to-hybrid`. It builds on [`lexicon-format.md`](lexicon-format.md) (LF §N),
+[`mode-b-lexer.md`](mode-b-lexer.md) (ML §N), [`b-to-c.md`](b-to-c.md) (BC §N),
+[`fmt-and-verify.md`](fmt-and-verify.md) (FV §N) and [`bibliotek-generator.md`](bibliotek-generator.md)
+(BG §N). The API is the skeleton in `Sources/GikhCore/{ABDictionaries,AToB,CompilerIndex,ProjectDictionaryWriter,CompiledLexicon}.swift`
+and `Sources/gikh/TranspileCommands.swift`; the tests are planned in
+[`w06-test-plan.md`](w06-test-plan.md). The experiments and numbers behind every rule are in
+`evidence/W06/design-report.md` (cited as **R§N**).
+
+**Yiddish words in this document are placeholders** that show the rules. Invisible characters are
+written as in ML: `⟨RLM⟩` U+200F, `⟨RLI⟩` U+2067, `⟨LRI⟩` U+2066, `⟨FSI⟩` U+2068, `⟨PDI⟩` U+2069.
+
+---
+
+## 1. The idea in one paragraph
+
+A→B is C→B (FV §5.3) with one more replacement: C→B turns English **keywords** of Mode C into
+Yiddish and keeps the names, because Mode C names are already Yiddish; A→B does the same with
+keywords and also turns every English **name** into Yiddish. B→A is B→C (BC §3) with one more
+replacement: B→C writes Yiddish names as they are, B→A writes them in English. Everything else
+(whitespace, line ends, comments, string text, regex literals, numbers, operators, punctuation) is
+copied exactly; slashes are flipped by the existing `SlashFlip` functions; markers are placed by
+`fmt` and dropped by B→A. So the round trip A→B→A is exact whenever every name comes back to the
+same English (§9), and that is a question of the dictionaries alone.
+
+Measured on the five example apps (R§3): 42 files, 6,587 name occurrences; with the real lexicon
+and three dictionary entries per app at most, A→B translates 6,544 of them, and A→B→A reproduces
+all 42 files byte for byte **from the tables alone**. The real lexicon has no Yiddish word shared
+by two English words, so B→A needs the compiler's index for nothing in the apps today; the index
+exists for the general case the design doc describes (W06.3).
+
+```
+Mode A ─parse (swift-syntax)─► keyword and name tokens ─┐
+       ─SlashFlip.toModeB────► flipped text ────────────┴─► replace tokens ─► fmt ─► Mode B (fmt form)
+                                                                         (A→B, §4)
+
+Mode B ─fmt─► ModeBParser (W03) ─► tokens, roles ─► each token's parse-text output,
+                                                     names in English ───────────► Mode A
+                                                                         (B→A, §6)
+```
+
+---
+
+## 2. What each direction changes, token by token
+
+| Token | A→B writes | B→A writes |
+|---|---|---|
+| whitespace, line ends | as is | as is |
+| comment, string text, regex literal | as is (but see §4.1 for two rewrites) | as is |
+| number, operator, punctuation | as is, except slashes flipped (ML §5) | as is, slashes flipped back |
+| keyword token | dictionary 1's Yiddish (§4.4) | its English spelling (ML §6) |
+| name | its Yiddish (§4.2) | its English (§6.2) |
+| bidi marker | placed by `fmt` (FV §2) | nothing |
+
+"As is" means byte for byte. Neither direction ever changes a scalar inside string text or a
+comment (design doc, Orthography: "The text inside string literals and comments is never
+touched"). **W06 does nothing to the text of string literals.** User-visible text in the example
+apps must therefore be Yiddish already in their Mode A sources (R§7.3).
+
+---
+
+## 3. The dictionaries and where they come from
+
+### 3.1 Order and roles
+
+| # | Dictionary | A→B uses it for | B→A uses it for |
+|---|---|---|---|
+| 1 | keywords (`KeywordTable`) | keyword tokens (§4.4) | keyword uses (ML §6) |
+| — | the lexicon (words) | every name, word by word (`NameConverter.toYiddish`) | every name (`NameConverter.toEnglish`) |
+| 2 | ביבליאטעק (`BibliotekManifest.dictionaryEntries`) | names of framework symbols, by name (§4.2); module names (`#module`) | the same, by Yiddish name; framework definitions found in the index (§6.3) |
+| 3 | project (`לעקסיקאן.yaml`) | names of the project's declarations, by name; sense choices | declarations (by namespace and signature); references by name or through the index |
+| 5 | macros and selectors | attribute and macro names (`#macro`); members inside `#selector(…)` | the same, by Yiddish name |
+
+A name is looked up in the dictionaries first and converted word by word only when no dictionary
+entry applies (§4.2). Because dictionary 2 is generated with the same `NameConverter` over the same
+lexicon (BG §15), its Yiddish equals the word-by-word conversion for every symbol whose words have
+one sense; the dictionaries matter exactly where the words alone cannot decide: a word with
+several senses (`set`, `open`, `reading` in the real lexicon), a label the compiler requires in
+English (`wrappedValue`, BG §7.1), a dictionary-5 name chosen by hand, and B→A of a Yiddish word
+shared by several English words (`פון` for `from` and `of`, the design doc's example).
+
+### 3.2 Where the tool finds them
+
+`ABDictionaries` holds all of them; tests build it from fixture files and values. The commands
+(§8) fill it like this:
+
+- **keywords:** `KeywordTable.compiled` (the build uses the same table, so A→B output builds);
+- **words:** `CompiledLexicon.lexicon`, a new generated file like the keyword and spelling tables,
+  written by `gikh lexicon --compiled-lexicon lexicon` into
+  `Sources/GikhCore/Generated/CompiledLexiconText.swift` (two raw-string constants holding
+  `canonical.yaml` and `suggested.yaml`). `--lexicon <dir>` replaces it (fixtures, and a
+  translator trying words before they are compiled in). Without the compiled copy, `gikh
+  to-yiddish` could not run in an example project, which has no `lexicon/` directory;
+- **spellings:** `SpellingTable.compiled` (W05);
+- **dictionary 2 and 5:** from the compiled manifest and dictionary-5 text (BG §8.4) once W07 is
+  implemented; empty before;
+- **dictionary 3:** `ProjectDictionary.load` of `<project>/לעקסיקאן.yaml` (`--project`), if the file
+  exists; its words are checked with `LexiconCheck.missingWords` against the words in use, and a
+  missing word is an error (design doc: every word in dictionaries 1, 2, 3, 5 is in canonical or
+  suggested).
+
+Proposed check **W06.6**: regenerate `CompiledLexiconText.swift` into a temporary file and fail if
+it differs from the checked-in one (the W03.7 / W05.8 pattern).
+
+---
+
+## 4. A→B
+
+### 4.1 Preconditions and the two rewrites
+
+1. **Parse** Mode A with swift-syntax (`Parser.parse`). A syntax error (the first diagnostic) throws
+   `ABError.modeASyntax` with its position: an English file that does not parse cannot be
+   imported reliably, and the result would not be trusted.
+2. **A bare regex literal `/…/`** (a regex token with no `#` before its first `/`) cannot be written
+   in Mode B: a bare `/` there starts a key path (QUESTIONS B1; task 0042). A→B rewrites it as
+   `#/…/#` (a `#` before and after the literal, text unchanged) and warns. Same regex; the round
+   trip then gives back `#/…/#`, so the file is outside the byte-exact corpus (§9). The example
+   apps use only `#/…/#` (R§7).
+3. **A literal `/(` in string text** would be read as Mode B's interpolation (QUESTIONS B2). A→B
+   rewrites the `/` as `\u{2F}` (with the literal's `#`s after the backslash, `\#u{2F}`, in a raw
+   string) and warns. Same string value; not byte-exact (§9). None in the example apps.
+4. **Flip slashes**: `SlashFlip.toModeB` on the text after the rewrites. It maps scalars one to
+   one, so token offsets stay valid. Its errors (`slashFormsComment`, an unterminated literal)
+   throw `ABError.slashes`.
+
+### 4.2 Names
+
+A **name** is every swift-syntax token of kind `identifier` or `dollarIdentifier`, with the role
+W03 defines (ML §8.5; the same rules applied to the Mode A tree), except the tokens §4.4 treats
+as keywords. Its English text is the token text without backticks and without a leading `$`;
+`$0`, `$1` … and `_` are not names and are copied. Backticks and `$` are written around the
+Yiddish exactly as they were around the English.
+
+For each name, in this order:
+
+1. **Kept names.** A name whose role is `compilationCondition` (`DEBUG`, `os`, `macOS` inside
+   `#if`) is kept as written, with a warning: B→C has no rule for them, and a Yiddish `DEBUG` would
+   test a flag nobody defines (question Q3 in the report).
+2. **Dictionary entries, by name.** The candidates are, by role:
+   - `attribute`, `macro`: entries of namespace `#macro` whose English base name is the name;
+   - `module`: entries of namespace `#module` whose English base name is the name;
+   - `argumentLabel` (call labels, declaration first names, `f(a:)` references, trailing-closure
+     labels): for every dictionary-2/3 entry and every argument label of its English signature
+     equal to the name, the Yiddish label at that position;
+   - every other role: dictionary-2/3 entries whose English base name is the name (types,
+     properties, cases, functions, `init` excluded: `init` is a keyword token).
+   Inside `#selector(…)` the member's candidates are the `#selector.*` entries first.
+   If the candidates hold **exactly one** distinct Yiddish text, it is written. If they hold
+   **several**, the word conversion of step 3 is written when it has no issue and is one of them,
+   otherwise the name stays as written; either way with a `dictionaryDisagreement` warning.
+3. **Word by word**: `NameConverter.toYiddish` (LF §5.1). A word with no entry stays English inside
+   the name and gets an `untranslatedWord` warning (W06.5); a word with several senses stays
+   English and gets an `ambiguousWord` warning listing the senses' Yiddish.
+4. **Keyword collision.** If the whole Yiddish name equals the Yiddish of a dictionary-1 row whose
+   English is not the name itself, the Mode B lexer would read it as that keyword (ML §1): the name
+   stays English, with a `keywordCollision` warning (QUESTIONS B5). (A contextual keyword used as
+   a name, `var get`, is not a collision: its Yiddish is its own keyword's word, the lexer converts
+   it back to `get`, and swift-syntax reads a name, exactly as in English.)
+
+Step 2 is "resolution by name": it does not know which declaration an occurrence refers to, only
+its spelling. That is enough for the example apps (R§3) and for every case W06's criteria name.
+Resolving each English occurrence to its declaration through the compiler's index (as B→A does,
+§6.3) would make step 2 exact; it is not needed now and is left for later (decision 7 in the
+report).
+
+### 4.3 What a name's namespace is
+
+Dictionary-3 entries A→B writes (§5.2), and B→A's lookups of declarations, use the namespace of a
+**declaration**: the English module name given to the tool (`module`), then the English names of
+the enclosing type declarations and extended types, outermost first (`Store.Box`; a function in
+`extension Box` inside `Store` is in `Store.Box`; a member of `extension String` is in
+`Store.String`). A→B and B→A compute it the same way (B→A turns the enclosing Yiddish names into
+English first), so the key is consistent even where it is not the namespace dictionary 2 would
+use for a framework type.
+
+### 4.4 Keyword tokens
+
+Written as dictionary 1's Yiddish for their text (`keywords.yiddish(forEnglish:)`):
+
+- every swift-syntax token of kind `keyword(_)`, and every `#` keyword token (`#if`, `#else`,
+  `#elseif`, `#endif`, `#available`, `#unavailable`, `#sourceLocation`);
+- an identifier `Type` or `Protocol` that is the name of a member access (the reverse of BC §3.4);
+- **an identifier that is the detail of a declaration modifier**: `set` in `private(set)`,
+  `fileprivate(set)`, `public(set)`; `safe`/`unsafe` in `unowned(safe)`, `nonisolated(unsafe)`.
+  swift-syntax makes these identifiers, but they are keywords to the compiler
+  (`private(שטעל)` is "expected 'set' as subject of 'private' modifier", R§2.6). The real lexicon
+  gives `set` two senses, so without this rule every `private(set)` in the apps (7 of them) would
+  stay English.
+
+A keyword token whose spelling has no row in the table is an error in the CLI (the real table has
+all 114 spellings, W03.1) and is copied with an `untranslatedWord` warning in the API (fixtures
+with small tables).
+
+### 4.5 What A→B never translates
+
+String text (§2), comments (including `MARK:` and `TODO:`, design doc exceptions), regex
+literals, `#if` condition names (§4.2), numbers, `$0`, `_`, operators. Platform names in
+`@available(macOS 27, *)` are `other`-role identifiers and are translated like any name if the
+lexicon has them; none occurs in the apps (they would need dictionary-5 treatment in B→C, as
+`#if` names do; question Q3).
+
+### 4.6 Formatting
+
+The result of §4.2–§4.4 is formatted with `ModeBFormatter.format(_, spellings:)` (W05): code words
+are normalized and recorded variants rewritten (a no-op for names that came from the lexicon,
+which are official spellings in stored form), and the markers of the rule are placed. So A→B's
+output is in fmt form by construction (W06.1), `gikh verify` passes on it when B→C→B does, and
+`gikh fmt` leaves it unchanged.
+
+---
+
+## 5. Dictionary 3: the project dictionary
+
+### 5.1 Format
+
+Unchanged from LF §8: `format: 1` and `names:`, each entry `namespace`, `english`, `yiddish`,
+optional `note`. The file is named `לעקסיקאן.yaml` and lives at the project root; it is committed
+with the project's `.gikh` files (handover, W09 step 3).
+
+### 5.2 What goes in it
+
+Two kinds of entries, and nothing else:
+
+1. **Sense choices, written by people** (the developer, or in W09 the agent that converts an
+   app). For a name with a word of several senses (`WeatherReading`, `reading`, `setCity(_:enabled:)`),
+   an entry with the Yiddish of the chosen sense. Because A→B uses entries by name (§4.2 step 2), a
+   plain entry such as `{namespace: WeatherCharts, english: reading, yiddish: אָפּלײענונג}` serves
+   every local, parameter and member named `reading` in the project. `gikh to-yiddish` never
+   chooses a sense itself: it warns, and the warning names the senses.
+2. **Reversibility entries, written by A→B.** For every **declaration** of the project (a `func`,
+   `init`, `subscript`, `struct`/`class`/`enum`/`actor`/`protocol`/`typealias`, a property, an enum
+   case) whose Yiddish signature does not give back its English signature word by word
+   (`NameConverter.toEnglish` of the base name or a label is ambiguous or differs), A→B returns an
+   entry in `AToBResult.projectAdditions`, which `gikh to-yiddish` appends to the file (§5.3). The
+   only cause today is a Yiddish word shared by several English words. The design doc's example:
+   `load(from:)` in `Box` and `load(of:)` in `Crate` both become `לאדן(פון:)`; B→A needs the two
+   entries to give each declaration back its English, and with the index, every reference too.
+   An entry already in the file (same namespace and English signature) is not added again.
+
+The design doc lets the translation of names change over time; dictionary 3 records only what the
+tables cannot derive, so a lexicon change regenerates everything else.
+
+### 5.3 Life cycle
+
+- `gikh to-yiddish --project <dir>` loads `<dir>/לעקסיקאן.yaml` if it exists (strict map, LF §8;
+  words checked, §3.2), converts, and then writes `ProjectDictionary.appending(additions, to:
+  existing)`: the existing text unchanged, then four lines per new entry (namespace, quoted
+  English and Yiddish signatures, `note: "Added by gikh to-yiddish: its Yiddish has more than one
+  English reading."`). It creates the file when there are additions and no file. It never edits or
+  removes an existing line. `names` must be the file's last top-level key and must not be written
+  `names: []`; otherwise nothing is written and the command fails.
+- Without `--project`, additions cannot be recorded: each is printed as a warning and the command
+  exits 1, because B→A of that output would not be exact.
+- `gikh to-english --project <dir>` reads it the same way. It never writes it.
+- The checks that validate it: `ProjectDictionary.load` (W02 rules: format, namespaces,
+  signatures, no Latin in Yiddish, strict map), and `LexiconCheck.missingWords` over its entries
+  (W02.8): every Yiddish word must be in canonical or suggested. Both run on every `to-yiddish` and
+  `to-english`; a failure is an error with the file and line (`<file>:<line>: error: …`). A later
+  repository-wide check (W09) runs them on every committed `לעקסיקאן.yaml`.
+
+---
+
+## 6. B→A
+
+### 6.1 The pipeline
+
+1. `ModeBFormatter.format(text, spellings:)` (normalization and recorded variants; markers placed).
+   A lexer error throws `ABError.modeB`. This makes B→A accept a `.gikh` file that is not in fmt
+   form, with variant spellings or presentation forms, as `fmt` would read it.
+2. `ModeBParser.parse(_, keywords:)` (W03): tokens, the parse text, roles, keyword uses. Syntax
+   errors do not stop B→A (it converts a project that does not build, W06.4).
+3. Output, token by token: a marker writes nothing; a name writes its English (§6.2); every other
+   token writes its parse-text output (keywords in English, slashes flipped back, ML §3.1).
+
+### 6.2 Names
+
+For each name, in this order:
+
+1. **Dictionary entries, by Yiddish name**, with the roles of §4.2 step 2 read the other way: the
+   distinct English texts of the candidate entries. Exactly one: written.
+2. **Word by word**: `NameConverter.toEnglish` (LF §5.2). No issue: written. A word with no entry
+   stays as written (Latin is copied; a Yiddish word gets an `untranslatedYiddish` warning).
+3. **A Yiddish word with several English readings** (`פון`) is settled by the name's **signature
+   group**:
+   - a **declaration group** is a `func`/`init`/`subscript` declaration's name and the first names
+     of its parameters, or a type, property or case declaration's name. Its English is the
+     dictionary-3 entry with the declaration's namespace (§4.3) and Yiddish signature;
+   - a **call group** is a call's callee name (the member name of `x.f(…)`, the name of `f(…)`, the
+     type name for an initializer call `T(…)`) with its argument labels and trailing-closure labels;
+     a function reference `f(a:b:)` likewise; a plain reference is a group of one name. Its English
+     comes from the entry it refers to: the candidates are the dictionary-2/3 entries whose
+     Yiddish base equals the callee's and whose Yiddish labels contain the call's labels in order
+     (a call may leave out defaulted arguments). One English signature among them: that one.
+     Several: **the index decides** (§6.3). No index, or the index does not cover the spot: the
+     first candidate is written, with an `ambiguousYiddish` warning that lists every candidate as
+     `<namespace>.<English signature>` (W06.4).
+   - The English of a label in the group is the entry's English label at the position the
+     alignment (call labels as a subsequence of the entry's labels, first match) gives it.
+   A word in no group (a local variable whose Yiddish word is shared) is written as its first
+   English reading in lexicon order, with an `ambiguousYiddish` warning listing the readings.
+
+### 6.3 The compiler's index
+
+**What the compiler gives** (R§2): every build of a Gikh project compiles the Mode C files B→C
+wrote. SwiftPM 6.4 and Xcode 27.2 both write an index store while building (SwiftPM to
+`.build/out`, `xcodebuild` to `<DerivedData>/Index.noindex/DataStore`; `swiftc -index-file
+-index-file-path <file> … -index-store-path <dir>` for one file). In it, each Mode C file is a unit
+whose records list every symbol occurrence with its **physical** Mode C line and **UTF-8 byte
+column** (the index ignores `#sourceLocation`), roles (definition, reference, call, implicit), the
+symbol's USR and its name with argument labels as declared (`לאדן(פון:)`). Those are exactly the
+source map's `swiftLine` and `swiftColumn` (BC §5.1), so each occurrence maps to a `.gikh` token
+through the `.gikhmap` that B→C wrote next to the Mode C file. Two occurrences of the same Yiddish
+signature in different types have different USRs: the index tells `״קעסטל.לאדן(פון:)` from
+`״קאסטן.לאדן(פון:)`, including on `$0.לאדן(פון: 5)` inside a closure, where only type inference
+knows the type (verified, R§2.4).
+
+**How B→A uses it**, for a call group that the dictionaries left ambiguous:
+
+1. Among the store's units, find those whose main file is a Mode C file with a `.gikhmap` next to
+   it whose `gikh` line is this file's `gikhPath` (`CompilerIndex.modeCFiles(forGikhPath:)`). The
+   map must match the file exactly: the `name`, `keyword`, `module` and `fallback` entries and the
+   current file's name and keyword tokens (after B→A's `fmt`, §6.1) must be at the same
+   (`gikhLine`, `gikhColumn`) positions, one to one, with equal text (exact scalars). If there is
+   no such unit, or the map does not match (the file changed since the build, even by an added
+   line), one `indexNotUsable` warning at 1:1 and B→A goes on without the index for this file.
+   (With several matching units, the first in store order is used.)
+2. The callee token's source-map entry gives its Mode C position; the non-implicit occurrence at
+   that position (`CompilerIndex.occurrence`) gives the referenced USR; the occurrence of that USR
+   with the definition role (`CompilerIndex.definition`) says where it is declared:
+   - **in a Mode C file of this project** (one with a `.gikhmap`): map it to its `.gikh` file and
+     position, find the declaration there and take its English by the declaration rule (§6.2,
+     dictionary 3 by namespace and signature, else words);
+   - **in a ביבליאטעק wrapper source file** (the unit's module is a wrapper module of the manifest):
+     `BibliotekDictionary.derive` of that file gives the entry whose location is the definition's
+     line; its English signature is the answer (BG §9.4: the sources are the dictionary);
+   - **anywhere else** (an SDK module): the source map's entry for the callee is a `fallback` entry
+     whose `swiftText` is already English; that is the answer.
+3. Labels are then aligned as in §6.2.
+
+**How the library is reached.** libIndexStore is a C library in the toolchain
+(`…/XcodeDefault.xctoolchain/usr/lib/libIndexStore.dylib`, 81 exported functions, no header
+shipped). Gikh loads it with `dlopen` at the path from `xcrun --find swift` (`../lib/`) and calls it
+through function pointers declared in a new **header-only C target `CIndexStore`**
+(`Sources/CIndexStore/include/CIndexStore.h`: the opaque handle types, `indexstore_string_ref_t`,
+and one function-pointer typedef per function used; an empty `shim.c`). Linking the library
+instead would need `unsafeFlags`, which SwiftPM forbids in a package used as a dependency, and
+every example app depends on Gikh for the build plugin. Verified: the reader builds with no flags
+and reads SwiftPM, `swiftc` and Xcode stores (R§2.3).
+
+### 6.4 When the project does not build
+
+B→A never needs the project to build: steps 6.1–6.2 use the text and the dictionaries only, and the
+index is used where it has a matching occurrence. A project that does not build either has no
+index (nothing was passed), or an index of an older text (the map does not match: §6.3 step 1), or
+a partial one (a failed build can still write records, R§2.5; occurrences that exist are real and
+are used). Every spot the dictionaries leave ambiguous and the index does not settle gets the first
+candidate and a warning with its position and every candidate's English (W06.4).
+
+---
+
+## 7. Warnings
+
+Printed by the commands as `<file>:<line>:<column>: warning: <message>` on standard error, where
+`<file>` is the input path as given and the position is the start of the name in the input file
+(1-based; columns in Unicode scalars; in Mode B, markers count, as everywhere in Gikh, B8).
+`ABWarning.message` is exactly:
+
+### 7.1 A→B
+
+| Kind | Message |
+|---|---|
+| `untranslatedWord(w, n)` | `no lexicon word for "<w>"; it stays English in "<n>"` |
+| `ambiguousWord(w, n, s)` | `"<w>" has several senses (<s₁>, <s₂>, …) and no dictionary entry chooses one; it stays English in "<n>"` |
+| `keywordCollision(n, y, k)` | `"<n>" would be written "<y>", the word of the keyword "<k>"; the name stays English` |
+| `compilationCondition(n)` | `"<n>" is a compilation condition; it stays English` |
+| `dictionaryDisagreement(n, c, w)` | `dictionary entries give "<n>" several Yiddish names (<c₁>, <c₂>, …); wrote "<w>"` |
+| `bareRegexRewritten` | `bare regex literal written as #/…/# (Mode B has no bare regex literal)` |
+| `slashParenRewritten` | `"/(" in string text written with \u{2F} (Mode B reads "/(" as interpolation)` |
+
+`<w>` is the word as it appears in the name (`Widget`, `http`, `HTTP`); lists are separated by
+`, `; senses are listed in lexicon order. `AToBResult.untranslatedWords` lists each missing word
+once, as its **lookup key** (LF §5.1 step 3: `widget` for `Widget`, an acronym as itself), in order
+of first use: the list a translator works from (W06.5).
+
+### 7.2 B→A
+
+| Kind | Message |
+|---|---|
+| `ambiguousYiddish(w, n, c, x)` | `"<w>" in "<n>" could be <c₁>, <c₂>, …; wrote "<x>"` |
+| `untranslatedYiddish(w, n)` | `no English for "<w>"; it stays as written in "<n>"` |
+| `indexNotUsable` | `the index has no up-to-date Mode C for this file; names are resolved by the dictionaries only` |
+
+For a group, `<n>` is the group's Yiddish signature (`לאדן(פון:)`) and each candidate is
+`<namespace>.<English signature>` (`Store.Box.load(from:)`); for a word in no group, `<n>` is the
+name and the candidates are English words.
+
+### 7.3 Summary lines
+
+After all files, `gikh to-yiddish` prints `to-yiddish: <f> files, <k> names stay English;
+untranslated words: <w₁>, <w₂>, …` (or `none`), and `gikh to-english` prints `to-english: <f>
+files, <a> ambiguous places`. Not asserted by tests beyond their presence.
+
+---
+
+## 8. The commands
+
+Hand-parsed (D-0015), in `Sources/gikh/TranspileCommands.swift`.
+
+### 8.1 Inputs and modes
+
+Each path is a file or a directory; a directory is searched recursively for `*.swift` and
+`*.gikh` files, skipping `.build` and directories whose name starts with `.`, in Unicode scalar
+order of the path (the `gikh verify` rule, FV §6.5). Each file's mode is `SourceMode.detect`: `.gikh`
+→ Mode B; a `.swift` file whose first line starts with `#sourceLocation(file: "` and whose
+`.gikhmap` exists → Mode C; any other `.swift` → Mode A.
+
+Outputs: one file per input. With a single file and no `-o`, the result goes to standard output.
+Otherwise `-o <dir>` is required (exit 64 without it) and each result is written to
+`<dir>/<path relative to the directory given>/<stem>.<ext>` (for a file given directly,
+`<dir>/<stem>.<ext>`), creating directories. File **stems are kept** (`ContentView.swift` ↔
+`ContentView.gikh`; question Q1 in the report).
+
+Common options: `--project <dir>` (dictionary 3, §5.3), `--module <English name>` (required with
+`--project`; default `Main`), `--lexicon <dir>` (words, §3.2).
+
+### 8.2 `gikh to-yiddish`
+
+Mode A → A→B (W06); Mode C → C→B (W05, unchanged); Mode B → `fmt` of it. Writes `<stem>.gikh`.
+Then appends the additions to `לעקסיקאן.yaml` (§5.3). Exit 0 when every file converted (warnings
+do not fail it: W06.5 asks that missing words be reported, not refused); 1 on any error (each as
+`<file>:<line>:<column>: error: <message>`; files that converted are still written); 64 for usage.
+
+### 8.3 `gikh to-english`
+
+Mode B → B→A; Mode C → C→B then B→A; Mode A → copied. Writes `<stem>.swift`.
+`--index-store <dir>`: the store (§6.3), read once with `CompilerIndex.load`. `gikhPath` for each
+`.gikh` file is its absolute standardized path, the path the plugin passes to B→C (BC §8.1). Exit
+codes as `to-yiddish`.
+
+### 8.4 `gikh to-hybrid`
+
+Mode B → B→C (W04) with the fallback table B→C would use (`--fallbacks`, BC §8.1), writing
+`<stem>.swift` and `<stem>.gikhmap`; Mode A → A→B, then B→C of the result (with `gikhPath` the
+output path of the `.gikh` file to-yiddish would write); Mode C → copied with its map. For people
+who want to read what the compiler reads; the build never uses it.
+
+### 8.5 Changes to existing files (made by the implementer)
+
+- `Sources/gikh/main.swift`: cases `to-english` → `toEnglishCommand`, `to-hybrid` →
+  `toHybridCommand`; usage lines.
+- `Sources/gikh/FormatCommands.swift` (W05): `toYiddishCommand` calls `toYiddishFromModeA` for every
+  input that is not Mode C, instead of exiting with "Mode A input arrives with W06".
+- `Sources/gikh/LexiconCommand.swift`: `--compiled-lexicon <dir>` prints
+  `CompiledLexicon.swiftSource(canonical:suggested:)` of the two files.
+- `Package.swift`: a target `CIndexStore` (C, no sources besides `shim.c`, public header in
+  `include/`), and `GikhCore` depends on it.
+- `Sources/GikhCore/Generated/CompiledLexiconText.swift`: generated, committed.
+
+---
+
+## 9. Why A→B→A is byte-exact
+
+Let `a` be a Mode A text that A→B accepts with no `bareRegexRewritten` or `slashParenRewritten`
+warning, `b = AToB(a)`, and B→A run with the same dictionaries, plus the project additions A→B
+returned.
+
+1. **Only tokens change.** A→B's text before `fmt` is `a` with slashes flipped (scalar for scalar,
+   in code only: ML §5.4) and some whole tokens replaced. `fmt` then adds markers between tokens and
+   normalizes code words (a no-op on lexicon spellings and on Latin). Whitespace, line ends,
+   comments, string text, regex literals and numbers are never touched by either step.
+2. **B→A undoes `fmt`.** Its own `fmt` is a no-op on `b` (FV §3.7, idempotence); markers write
+   nothing.
+3. **B→A undoes the flip.** Every non-name token is written as its parse-text output, which flips
+   slashes back; `SlashFlip.toModeC(SlashFlip.toModeB(x)) == x` for every `x` without a bare regex
+   and without `\` before `/` or `*` in code (the regex is excluded by the precondition; the second
+   is refused by A→B).
+4. **Keywords come back.** A keyword token was written as its row's Yiddish; the Mode B lexer
+   matches that word by exact scalars (ML §6) and swift-syntax reads the parse text, which is `a`'s
+   keyword text in the same place, the same way; B→A writes the row's English, `a`'s text.
+   A Yiddish name never equals another keyword's word (§4.2 step 4), so no name turns into a
+   keyword. The modifier-detail rule (§4.4) is symmetric: `שטעל` is converted to `set` by the
+   lexer and B→A writes `set` from the lexicon (`set`'s keyword entry).
+5. **Names come back.** The parse text is `a` with names replaced by their Yiddish; swift-syntax
+   gives the same tree shape (an identifier is an identifier), so every name has the same role
+   and group in both. For each name:
+   - written by a dictionary entry: B→A finds the same entry by its Yiddish (one candidate, or the
+     group or index picks it), and writes its English, the name;
+   - written word by word: `toEnglish(toYiddish(e)) == e` when every Yiddish word has one English
+     entry (LF §5.3, W02.4); a word shared by several English words is settled by the declaration's
+     dictionary-3 entry (A→B wrote it, §5.2) or, for references, by the candidates or the index;
+   - left English (untranslated, ambiguous, kept, collision): Latin runs are copied (LF §5.2) and
+     maqafs next to Latin are dropped, so the English comes back unchanged.
+
+So `BToA(AToB(a)) == a` byte for byte, provided every place §6.2 settles is settled (one
+candidate, a dictionary-3 entry, or a usable index). This is the design doc's "A→B→A is
+byte-exact for code whose every name is covered by dictionaries 1–5": a name that is not covered
+stays English and still comes back. **The covered corpus** of W06.2 is every text without a
+rewritten regex or `/(`.
+
+What can make it fail, and how each shows: a lexicon change between A→B and B→A (the old Yiddish is
+then an unknown word: `untranslatedYiddish`); a Yiddish word shared by several English words in a
+reference with no index (an `ambiguousYiddish` warning at that spot); a hand edit of the `.gikh`
+(that is what W09x.3 exists to catch).
+
+---
+
+## 10. Interaction with other waypoints
+
+- **W03.** A→B reuses W03's role rules on the Mode A tree; B→A uses `ModeBParser` unchanged.
+- **W04.** B→C must also write a modifier detail (`private(שטעל)`) in English: it is a name in
+  W03's roles (`other`, with `keywordSpelling` `set`) and B→C keeps names as written, which does not
+  compile (R§2.6). A required change to `docs/b-to-c.md` §3 (a rule like §3.4, kind `keyword`), and
+  its reverse in C→B (FV §5.3 step 3). The example apps have seven `private(set)`.
+- **W05.** A→B ends with `ModeBFormatter.format`, B→A starts with it; `gikh to-yiddish` keeps W05's
+  Mode C path. C→B (W05) and A→B share the token-replacement shape; an implementer may factor it.
+- **W07.** Dictionary 2 needs **sense choices** too: the generator converts names with
+  `NameConverter` and leaves a symbol unwrapped when a word is ambiguous (BG §7.1, `ambiguous-words`),
+  so `Swift.Set` (`set`: assign or collection), `SwiftUI.Binding.init(get:set:)` and
+  `setAttributedString(_:)` would stay English in Mode B. W07 needs a way to choose (proposed: an
+  optional `senses: {set: collection}` per item of `selection.yaml`, applied by the generator's
+  conversion). A→B then finds the entry by name. Required change, R§6.
+  Fallbacks (`body`, `id`, `run()`, `print`, enum cases in patterns, macros) need nothing from
+  A↔B: Mode B is Yiddish in all of them and B→C writes the English (BG §10); A→B and B→A just
+  translate the names. Dictionary 5 is used by name for attributes and macros (§4.2).
+- **W08.** `gikh scan` can reuse A→B's name pass and its warnings; `gikh lexicon --add` writes
+  dictionary-3 entries with `ProjectDictionary.appending`.
+- **W09.** Each app: `gikh to-yiddish .mode-a/<app>/Sources -o <app>/Sources --project <app>
+  --module <Target>`, then `gikh fmt` (a no-op, §4.6); W09x.3 is `gikh to-english <app>/Sources -o
+  <tmp> --project <app> --module <Target>` (optionally `--index-store <DerivedData>/Index.noindex/DataStore`)
+  and a byte comparison with the originals.

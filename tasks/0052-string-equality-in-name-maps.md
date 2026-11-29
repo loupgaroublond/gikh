@@ -8,7 +8,7 @@ priority = 2
 owner = ""
 depends_on = []
 created = 2026-11-28T20:53:08Z
-updated = 2026-11-28T20:53:08Z
+updated = 2026-11-29T01:58:36Z
 evidence = []
 closed_reason = ""
 +++
@@ -22,3 +22,7 @@ normalize first.
 
 - Either these compare scalars too, with locked tests, or every caller in B→C and A↔B is shown to
   normalize first. Decide when W06 uses them.
+
+The W06 design (D-0041, report decision 30) argues that A↔B normalizes before every lookup, so the name
+maps never see unnormalized text from it. Closes with a W06 test that B→A of a presentation-form name
+gives the same English.

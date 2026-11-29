@@ -1,0 +1,18 @@
+FILE swiftui/ContentView.swift names=165 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/Models.swift names=112 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/PlateStudioView.swift names=261 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/RecipeBookApp.swift names=16 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/RecipeDetailView.swift names=206 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/RecipeEditorView.swift names=167 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/RecipeStore.swift names=132 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/Styling.swift names=247 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+TOTAL files=8 names=1306 b-names=1306 exact-table=8 exact-index=8 b2a-ambiguous-spots=0
+OUTCOME digits 6
+OUTCOME translated 1300
+ROLE argumentLabel translated 247
+ROLE attribute translated 30
+ROLE member translated 350
+ROLE module translated 9
+ROLE type translated 145
+ROLE value digits 6
+ROLE value translated 519

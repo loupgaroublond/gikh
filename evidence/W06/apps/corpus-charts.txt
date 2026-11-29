@@ -1,0 +1,54 @@
+FILE charts/ComparisonScreen.swift names=155 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/ConditionsScreen.swift names=121 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+RES charts/ExplorerScreen:32:50: resolved reading by name → אָפּלײענונג
+RES charts/ExplorerScreen:34:39: resolved reading by name → אָפּלײענונג
+RES charts/ExplorerScreen:35:51: resolved reading by name → אָפּלײענונג
+RES charts/ExplorerScreen:37:58: resolved reading by name → אָפּלײענונג
+FILE charts/ExplorerScreen.swift names=152 a2b-issues=4 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/HeatMapScreen.swift names=82 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+RES charts/Models:35:26: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+RES charts/Models:61:8: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+FILE charts/Models.swift names=266 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+RES charts/TrendsScreen:27:46: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:28:28: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:68:28: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:68:37: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+RES charts/TrendsScreen:69:21: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:72:40: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:73:53: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:76:40: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:77:53: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:81:41: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:82:53: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:83:44: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:91:49: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:92:29: resolved reading by name → אָפּלײענונג
+RES charts/TrendsScreen:93:25: resolved reading by name → אָפּלײענונג
+FILE charts/TrendsScreen.swift names=281 a2b-issues=15 b2a-ambiguous=0 exact-table=true exact-index=true
+RES charts/WeatherChartsApp:58:49: resolved set by name → שטעלן
+RES charts/WeatherChartsApp:58:62: resolved setCity by name → שטעלן־שטאָט
+FILE charts/WeatherChartsApp.swift names=139 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+RES charts/WeatherStore:13:25: resolved Set by name → ״מענגע
+RES charts/WeatherStore:13:37: resolved Set by name → ״מענגע
+RES charts/WeatherStore:21:10: resolved setCity by name → שטעלן־שטאָט
+RES charts/WeatherStore:25:45: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+RES charts/WeatherStore:26:22: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+RES charts/WeatherStore:36:31: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+RES charts/WeatherStore:43:27: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+RES charts/WeatherStore:56:39: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+RES charts/WeatherStore:58:38: resolved WeatherReading by name → ״וועטער־אָפּלײענונג
+RES charts/WeatherStore:63:62: resolved reading by name → אָפּלײענונג
+RES charts/WeatherStore:64:28: resolved reading by name → אָפּלײענונג
+RES charts/WeatherStore:64:49: resolved reading by name → אָפּלײענונג
+NAMECOUNT charts/WeatherStore a=290 b=292
+FILE charts/WeatherStore.swift names=290 a2b-issues=12 b2a-ambiguous=0 exact-table=true exact-index=true
+TOTAL files=8 names=1486 b-names=1488 exact-table=8 exact-index=8 b2a-ambiguous-spots=0
+OUTCOME digits 15
+OUTCOME translated 1471
+ROLE argumentLabel translated 204
+ROLE attribute translated 23
+ROLE member translated 495
+ROLE module translated 16
+ROLE type translated 163
+ROLE value digits 15
+ROLE value translated 570

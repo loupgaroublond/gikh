@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:57Z.
+Last updated: 2026-11-29T01:58Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -18,7 +18,7 @@ Run every check: `scripts/check.sh`.
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | design accepted (D-0035), tests and checks written; being implemented ◀ WE ARE HERE |
-| **W06** A↔B | Import English Swift; render Yiddish for English readers | not started |
+| **W06** A↔B | Import English Swift; render Yiddish for English readers | designed ahead (D-0041); a prototype round-trips all five real apps |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
 | **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -170,7 +170,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | impl-w04-followups (opus) | 0072, 0073: the two W04 review fixes against 12 locked tests and two new checks | `.worktrees/w04-followups` | `evidence/W04/followups-implementation-report.md` (in the workspace) | 02:50Z |
 | tests-w08 (sonnet) | 0074: W08 tests and fixtures, written ahead | `.worktrees/w08-tests` | job tmp `w08-tests-report.md` | 03:10Z |
 | checks-w07 (sonnet) | 0065: check scripts W07.1–W07.7 and the client fixture, validated against a mock | `.worktrees/w07-checks` | job tmp `w07-checks-report.md` | 03:20Z |
-| design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -195,7 +194,8 @@ hashes are recorded on delivery):
   fail when a single marker is removed from an expected output.
 - W07: 52 tests and 14 fixtures in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`); one
   test deferred until the W07 implementation adds the API it needs.
-- Designs accepted: W04 (D-0030), W05 (D-0035), W07 (D-0033), W08 (D-0040). In progress: W06.
+- Designs accepted for every waypoint through W08: W04 (D-0030), W05 (D-0035), W06 (D-0041),
+  W07 (D-0033), W08 (D-0040).
 - The English originals of all five example apps, built with zero warnings (`.mode-a/`,
   `evidence/W09/`); every word they use has a suggested Yiddish word.
 
@@ -240,6 +240,7 @@ run**, so tags will lag the work until then.
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0041](DECISIONS.md) W06 design: English to Yiddish and back; **all 42 files of the five real apps round-trip byte for byte in the prototype** (part **tentative**)
 - [D-0040](DECISIONS.md) W08 design: `scan` and `audit` read the compiler's index store; lexicon files edited by appends (part **tentative**)
 - [D-0039](DECISIONS.md) two fixes from the W04 review: where swiftc runs; which names a diagnostic rewrites (part **tentative**)
 - [D-0038](DECISIONS.md) choices made while implementing W04 (one worth your eye: where the plugin looks for `gikh-fallbacks.yaml`)
@@ -289,6 +290,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | D1–D8 | The wrapper library: wrap everything or a selection; what renames cannot translate; module names; macros | see `QUESTIONS.md` section D |
 | E1–E7 | The official form: stray markers, what builds check, numbers, comment lines, isolates, regexes, blank lines | see `QUESTIONS.md` section E |
 | F1–F5 | The tools: what `lexicon --add` adds, grouping in `scan`, `--suggest`, underscored protocols, `to-hybrid` | see `QUESTIONS.md` section F |
+| G1–G6 | English↔Yiddish: file names, choosing a sense, `#if DEBUG`, ambiguity, **visible text in the apps**, regexes | see `QUESTIONS.md` section G |
 | C1 | Review the 66 keyword suggestions | in use as placeholders |
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
 | C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |

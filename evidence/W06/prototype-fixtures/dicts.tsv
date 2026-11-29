@@ -1,0 +1,10 @@
+#module	Foundation	״יסוד
+Foundation	URL	ור״ל
+Foundation	Data	״דאטן
+Swift	String	״שטריקל
+Swift	Int	״גאנץ
+Swift	Bool	״בול
+Foundation.URL	init(string:)	(שטריקל:)
+#macro	Model	״מאדעל
+Shop.Door	isOpen	איז־אפן
+Shop.Door	open()	עפענען()

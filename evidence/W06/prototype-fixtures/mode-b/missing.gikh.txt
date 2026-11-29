@@ -1,0 +1,7 @@
+⟨RLM⟩⟨RLI⟩סטרוקטור ⟨LRI⟩Widget⟨PDI⟩ {⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל ⟨LRI⟩frobnicate־צאל⟨PDI⟩ = 0⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל ⟨LRI⟩http־קעפל⟨PDI⟩ = ⟨FSI⟩""⟨PDI⟩⟨PDI⟩
+⟨RLM⟩    ⟨RLI⟩בייטל ⟨LRI⟩list⟨PDI⟩ = 0⟨PDI⟩
+⟨RLM⟩⟨RLI⟩}⟨PDI⟩
+⟨RLM⟩
+⟨RLM⟩⟨RLI⟩לאז ⟨LRI⟩widget⟨PDI⟩ = ⟨LRI⟩Widget⟨PDI⟩()⟨PDI⟩

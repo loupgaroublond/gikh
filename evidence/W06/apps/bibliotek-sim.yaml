@@ -1,0 +1,11 @@
+format: 1
+names:
+  - namespace: Swift
+    english: Set
+    yiddish: ״מענגע
+  - namespace: SwiftUI.Binding
+    english: "init(get:set:)"
+    yiddish: "(קריגן:שטעלן:)"
+  - namespace: Foundation.NSMutableAttributedString
+    english: "setAttributedString(_:)"
+    yiddish: "שטעלן־אַטריבוטירט־שטריקל(_:)"

@@ -1175,3 +1175,56 @@ Newest entries are at the bottom. IDs are never reused.
   arguments from Gikh, and is the only source that separates what the code spells from what
   the compiler adds.
 
+## D-0041 — W06 design: English to Yiddish and back
+
+- **Date:** 2026-11-29
+- **Decided by:** design-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2).
+  **Tentative** where it answers a question that is the user's (`QUESTIONS.md` G1–G6).
+- **Tasks:** tasks/0068-w06-design.md, tasks/0075-modifier-detail-keywords-in-mode-c.md,
+  tasks/0076-sense-choice-in-the-wrapper-selection.md, tasks/0077-translate-module-name-words.md,
+  tasks/0078-prepare-example-apps-for-conversion.md, tasks/0042-bare-regex-in-to-mode-b.md,
+  tasks/0052-string-equality-in-name-maps.md
+- **Decision:** the design in `docs/a-to-b.md` and the test plan in `docs/w06-test-plan.md`. All
+  31 choices, each with alternatives and reason, are numbered in
+  `evidence/W06/design-report.md` section 4 and accepted as written. The ones that shape the
+  rest:
+  1. **Token replacement over the original text.** A→B is C→B plus names, and B→A is B→C plus
+     names: whitespace, comments and strings are never rebuilt, which is what makes the round
+     trip byte-exact (item 1).
+  2. **String text is never changed** by A↔B (item 2). So for an example app to be Yiddish
+     throughout and still convert back to its English original byte for byte, its English
+     original must already hold the Yiddish text of its visible strings (G5).
+  3. **Names are looked up in the dictionaries by name first, then word by word** (item 3).
+     **A→B needs no compiler index** (item 6): by-name lookup settled every name in the five
+     real apps.
+  4. **A word with several senses is never chosen by the tool.** The name stays English with a
+     warning that lists the senses, and a person adds one entry to the project's dictionary
+     (`לעקסיקאן.yaml`), which chooses the sense for that name in the whole project (items 10,
+     13; G2).
+  5. **B→A uses the compiler's index only where one Yiddish word has two English readings**,
+     reading the index store through the toolchain's own library, as W08's design also does
+     (items 20–22); one shared C target serves both. Without a usable index it writes the
+     first candidate and warns at every such spot (item 18; G4).
+  6. **The word lexicon is compiled into the binary**, like the keyword and spelling tables, so
+     the tool works in any project (item 23).
+  7. **File names are kept** (`ContentView.swift` ↔ `ContentView.gikh`; item 25; G1).
+- **What the prototype showed on the five real example apps** (42 files, 6,587 names; logs in
+  `evidence/W06/apps/`): English → Yiddish → English gives **every file back byte for byte**.
+  6,544 names translate; 36 are `$0`-style names; 7 stay English, all inside three module names
+  whose words are missing (`parser`, `uniform`, `identifiers`, `kit`) plus `DEBUG`. The real
+  lexicon has no Yiddish word with two English words, so B→A needed no index for any file.
+- **What other waypoints must change** (report section 7):
+  - **W04:** `private(set)` fails to compile, because the `set` inside it is written in Yiddish
+    in Mode C. The detail of a declaration modifier must be written in English (task 0075). The
+    apps have seven of these.
+  - **W07:** the wrapper generator needs a way to choose a word's sense per selected symbol, or
+    `Set`, `Binding.init(get:set:)` and every symbol with `open` or `reading` stay English
+    (task 0076).
+  - **Lexicon:** four words (task 0077).
+  - **The example apps before conversion** (task 0078): Yiddish text in their visible strings;
+    the one `#if DEBUG` block in the CLI app (G3); a project dictionary per app with its sense
+    choices (eight entries in all).
+- **Alternatives:** listed per item in the report.
+- **Why:** the designer built the whole path as a prototype and ran it over the real apps and
+  the real lexicon before writing the plan; every expected output in the plan comes from it.
+

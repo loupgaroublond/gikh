@@ -1,0 +1,32 @@
+FILE swiftdata/BookDetailView.swift names=170 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+RES swiftdata/BookEditorView:27:29: resolved ReadingStatus by name → ״לײענונג־סטאַטוס
+RES swiftdata/BookEditorView:60:13: resolved set by name → שטעלן
+FILE swiftdata/BookEditorView.swift names=190 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+RES swiftdata/BookListView:47:27: resolved readingSummary by name → לײענונג־רעזומע
+FILE swiftdata/BookListView.swift names=113 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/ContentView.swift names=156 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/LibraryApp.swift names=24 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/LibraryFilter.swift names=118 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/LibraryStore.swift names=124 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+RES swiftdata/Models:4:6: resolved ReadingStatus by name → ״לײענונג־סטאַטוס
+RES swiftdata/Models:5:22: resolved reading by name → לײענונג
+RES swiftdata/Models:10:15: resolved reading by name → לײענונג
+RES swiftdata/Models:18:15: resolved reading by name → לײענונג
+RES swiftdata/Models:52:17: resolved ReadingStatus by name → ״לײענונג־סטאַטוס
+RES swiftdata/Models:58:18: resolved ReadingStatus by name → ״לײענונג־סטאַטוס
+RES swiftdata/Models:74:9: resolved readingSummary by name → לײענונג־רעזומע
+FILE swiftdata/Models.swift names=146 a2b-issues=7 b2a-ambiguous=0 exact-table=true exact-index=true
+RES swiftdata/SampleData:6:40: resolved ReadingStatus by name → ״לײענונג־סטאַטוס
+RES swiftdata/SampleData:11:45: resolved reading by name → לײענונג
+FILE swiftdata/SampleData.swift names=105 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/SummaryView.swift names=78 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+TOTAL files=10 names=1224 b-names=1224 exact-table=10 exact-index=10 b2a-ambiguous-spots=0
+OUTCOME translated 1224
+ROLE argumentLabel translated 157
+ROLE attribute translated 41
+ROLE macro translated 7
+ROLE member translated 315
+ROLE module translated 20
+ROLE tupleLabel translated 8
+ROLE type translated 167
+ROLE value translated 509

@@ -1,0 +1,23 @@
+FILE cli/Commands.swift names=351 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/Errors.swift names=43 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/FileLoader.swift names=137 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/PageFetcher.swift names=137 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/StringProcessing.swift names=140 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+NAMECOUNT cli/TextStatistics a=186 b=188
+FILE cli/TextStatistics.swift names=186 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/TextTool.swift names=17 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+TOTAL files=7 names=1011 b-names=1013 exact-table=7 exact-index=7 b2a-ambiguous-spots=0
+OUTCOME digits 5
+OUTCOME kept 1
+OUTCOME partial 3
+OUTCOME translated 1002
+ROLE argumentLabel translated 146
+ROLE attribute translated 17
+ROLE compilationCondition kept 1
+ROLE member translated 191
+ROLE module partial 3
+ROLE module translated 6
+ROLE type translated 135
+ROLE value digits 5
+ROLE value translated 507
+MISSING Parser 3

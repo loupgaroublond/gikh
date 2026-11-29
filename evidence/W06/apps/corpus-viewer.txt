@@ -1,0 +1,35 @@
+FILE viewer/CodeViewerApp.swift names=18 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+RES viewer/DocumentWindow:63:23: resolved openSelection by name → עפֿענען־אויסוואַל
+FILE viewer/DocumentWindow.swift names=109 a2b-issues=3 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/FileTree.swift names=98 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/KeywordList.swift names=43 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/PaneViews.swift names=147 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/SourceDocument.swift names=44 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+RES viewer/SourceTextView:35:31: resolved setAttributedString by name → שטעלן־אַטריבוטירט־שטריקל
+FILE viewer/SourceTextView.swift names=178 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+RES viewer/SyntaxHighlighter:27:19: resolved Set by name → ״מענגע
+RES viewer/SyntaxHighlighter:30:25: resolved Set by name → ״מענגע
+RES viewer/SyntaxHighlighter:45:19: resolved Set by name → ״מענגע
+RES viewer/SyntaxHighlighter:49:34: resolved Set by name → ״מענגע
+RES viewer/SyntaxHighlighter:194:28: resolved Set by name → ״מענגע
+FILE viewer/SyntaxHighlighter.swift names=703 a2b-issues=5 b2a-ambiguous=0 exact-table=true exact-index=true
+RES viewer/Workspace:67:10: resolved openSelection by name → עפֿענען־אויסוואַל
+RES viewer/Workspace:70:9: resolved open by name → עפֿענען
+RES viewer/Workspace:74:10: resolved open by name → עפֿענען
+NAMECOUNT viewer/Workspace a=220 b=223
+FILE viewer/Workspace.swift names=220 a2b-issues=3 b2a-ambiguous=0 exact-table=true exact-index=true
+TOTAL files=9 names=1560 b-names=1563 exact-table=9 exact-index=9 b2a-ambiguous-spots=0
+OUTCOME digits 10
+OUTCOME partial 3
+OUTCOME translated 1547
+ROLE argumentLabel translated 220
+ROLE attribute translated 7
+ROLE member translated 296
+ROLE module partial 3
+ROLE module translated 9
+ROLE type translated 190
+ROLE value digits 10
+ROLE value translated 825
+MISSING Identifiers 2
+MISSING Uniform 2
+MISSING Kit 1

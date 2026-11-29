@@ -487,3 +487,49 @@ unresolved, and W07 decides whether to wrap it directly on `Array`.
 
 **Default in use:** one file at a time, to standard output.
 
+## G. English to Yiddish and back, from the W06 design
+
+Each is explained in `evidence/W06/design-report.md` (sections 4 to 6) and `docs/a-to-b.md`.
+
+### G1. File names
+
+Should `.gikh` files have Yiddish names (`״אינהאַלט־בליק.gikh`)? The design doc does not say.
+**Default in use:** the English stem is kept (`ContentView.gikh`). **Cost of changing later:** a
+name conversion of the stem in both directions.
+
+### G2. Choosing a word's sense
+
+`reading`, `set` and `open` each have two Yiddish words. The tool never picks one. **Default in
+use:** one entry in the project's `לעקסיקאן.yaml` chooses the sense for that English name
+everywhere in the project (`reading` means the measurement throughout the charts app). The
+alternative is a choice per declaration, which needs a build of the English project.
+
+### G3. `#if DEBUG` and platform names
+
+Names in `#if` conditions and `@available` are build settings and compiler built-ins; no
+dictionary covers them, so they stay English in Mode B, which the "no Latin names" check counts.
+**Default in use:** they stay English with a warning, and the one `#if DEBUG` block in the CLI
+example is removed before conversion. Options: allow them as an exception; or let dictionary 5
+translate compilation conditions.
+
+### G4. When Yiddish to English cannot tell which English word was meant
+
+Only possible where one Yiddish word has two English words and the project does not build.
+**Default in use:** the first candidate is written, with a warning at that spot. The real lexicon
+has no such word today.
+
+### G5. Visible text in the example apps
+
+The design wants every visible string Yiddish, says string text is never touched by the
+transpiler, and requires that converting the Yiddish app back gives the English original byte
+for byte. All three hold only if **the English original already contains the Yiddish text** of
+its buttons, titles and messages. **Default in use:** exactly that: the apps' strings are
+translated in their English originals before conversion. Those translations are drafts by an
+agent for your review, like the lexicon suggestions.
+
+### G6. Regex literals and the "no Latin names" check
+
+The design keeps regex literals exactly as written, but the check's list of allowed exceptions
+does not mention them. The CLI example has one. **Default in use:** a regex literal is an allowed
+exception; it is not a name.
+

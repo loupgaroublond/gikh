@@ -1,0 +1,25 @@
++++
+id = "0075"
+title = "private(set) does not compile: the detail of a declaration modifier is written in Yiddish in Mode C"
+status = "open"
+waypoint = "W06"
+kind = "bug"
+priority = 0
+owner = ""
+depends_on = []
+created = 2026-11-29T01:58:36Z
+updated = 2026-11-29T01:58:36Z
+evidence = []
+closed_reason = ""
++++
+
+From the W06 design (`evidence/W06/design-report.md`, experiment 2.6 and section 7 item 4; D-0041).
+swift-syntax makes the `set` in `private(set)` an identifier, so B→C leaves the Yiddish word in place and
+the compiler reports "expected 'set' as subject of 'private' modifier". The five example apps have seven
+of these.
+
+## Acceptance criteria
+
+- B→C writes the detail of a declaration modifier in English when it is a keyword's word, records it as a
+  `keyword` entry in the source map, and C→B writes it back; new locked tests (a golden with
+  `private(set)` that also compiles); `docs/b-to-c.md` §3 updated; every earlier check still passes.

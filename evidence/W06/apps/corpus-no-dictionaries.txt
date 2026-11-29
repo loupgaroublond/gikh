@@ -1,0 +1,78 @@
+FILE cli/Commands.swift names=351 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/Errors.swift names=43 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/FileLoader.swift names=137 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/PageFetcher.swift names=137 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/StringProcessing.swift names=140 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+NAMECOUNT cli/TextStatistics a=186 b=188
+FILE cli/TextStatistics.swift names=186 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE cli/TextTool.swift names=17 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/ContentView.swift names=165 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/Models.swift names=112 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/PlateStudioView.swift names=261 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/RecipeBookApp.swift names=16 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/RecipeDetailView.swift names=206 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/RecipeEditorView.swift names=167 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/RecipeStore.swift names=132 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftui/Styling.swift names=247 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/ComparisonScreen.swift names=155 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/ConditionsScreen.swift names=121 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/ExplorerScreen.swift names=152 a2b-issues=4 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/HeatMapScreen.swift names=82 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/Models.swift names=266 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/TrendsScreen.swift names=281 a2b-issues=15 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE charts/WeatherChartsApp.swift names=139 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+NAMECOUNT charts/WeatherStore a=290 b=292
+FILE charts/WeatherStore.swift names=290 a2b-issues=12 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/BookDetailView.swift names=170 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/BookEditorView.swift names=190 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/BookListView.swift names=113 a2b-issues=1 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/ContentView.swift names=156 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/LibraryApp.swift names=24 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/LibraryFilter.swift names=118 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/LibraryStore.swift names=124 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/Models.swift names=146 a2b-issues=7 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/SampleData.swift names=105 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE swiftdata/SummaryView.swift names=78 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/CodeViewerApp.swift names=18 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/DocumentWindow.swift names=109 a2b-issues=3 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/FileTree.swift names=98 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/KeywordList.swift names=43 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/PaneViews.swift names=147 a2b-issues=0 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/SourceDocument.swift names=44 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/SourceTextView.swift names=178 a2b-issues=2 b2a-ambiguous=0 exact-table=true exact-index=true
+FILE viewer/SyntaxHighlighter.swift names=703 a2b-issues=5 b2a-ambiguous=0 exact-table=true exact-index=true
+NAMECOUNT viewer/Workspace a=220 b=223
+FILE viewer/Workspace.swift names=220 a2b-issues=3 b2a-ambiguous=0 exact-table=true exact-index=true
+TOTAL files=42 names=6587 b-names=6594 exact-table=42 exact-index=42 b2a-ambiguous-spots=0
+OUTCOME ambiguous 36
+OUTCOME digits 36
+OUTCOME kept 1
+OUTCOME partial 27
+OUTCOME translated 6487
+ROLE argumentLabel ambiguous 2
+ROLE argumentLabel translated 972
+ROLE attribute translated 118
+ROLE compilationCondition kept 1
+ROLE macro translated 7
+ROLE member ambiguous 3
+ROLE member partial 4
+ROLE member translated 1640
+ROLE module partial 6
+ROLE module translated 60
+ROLE tupleLabel translated 8
+ROLE type ambiguous 5
+ROLE type partial 12
+ROLE type translated 783
+ROLE value ambiguous 26
+ROLE value digits 36
+ROLE value partial 5
+ROLE value translated 2899
+MISSING Parser 3
+MISSING Identifiers 2
+MISSING Uniform 2
+MISSING Kit 1
+AMBIG-A Reading → לײענונג|אָפּלײענונג 14
+AMBIG-A Set → שטעלן|מענגע 7
+AMBIG-A open → אָפֿן|עפֿענען 4
+AMBIG-A reading → לײענונג|אָפּלײענונג 27
+AMBIG-A set → שטעלן|מענגע 5
