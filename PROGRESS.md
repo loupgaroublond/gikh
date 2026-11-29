@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T06:20Z.
+Last updated: 2026-11-29T06:22Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -17,8 +17,8 @@ Run every check: `scripts/check.sh`.
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
-| **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented and merged; every non-GUI check passes; under independent review ◀ WE ARE HERE |
-| **W06** A↔B | Import English Swift; render Yiddish for English readers | designed ahead (D-0041); a prototype round-trips all five real apps |
+| **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: follows `w04-done` |
+| **W06** A↔B | Import English Swift; render Yiddish for English readers | design accepted (D-0041), tests and checks written; a prototype round-trips all five real apps; next to implement ◀ WE ARE HERE |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
 | **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -166,9 +166,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-w05 (opus) | 0081: independent review of W05 at `a753727`, with tampering experiments and its own probes; no GUI | `.worktrees/w05-review` | `evidence/W05/review.md` | 08:05Z |
 | impl-0075 (opus) | 0075: `private(set)` and the other modifier details, against 19 held tests | `.worktrees/t0075` | `evidence/W04/0075-implementation-report.md` (in the workspace) | 07:30Z |
-| checks-w06 (sonnet) | 0083: W06 check scripts, validated against the prototype | `.worktrees/w06-checks` | job tmp `w06-checks-report.md` | 07:35Z |
 | checks-w08 (sonnet) | 0084: W08 check scripts, validated against the reference implementation | `.worktrees/w08-checks` | job tmp `w08-checks-report.md` | 07:35Z |
 | tests-w07 (opus) | 0063: the held W07 tests amended for D-0044 | `.worktrees/w07-tests` | job tmp `w07-tests-amendment-report.md` | 07:40Z |
 | checks-w07 (sonnet) | 0065: the held W07 checks amended for D-0044 | `.worktrees/w07-checks` | job tmp `w07-checks-amendment-report.md` | 07:30Z |
@@ -182,27 +180,28 @@ two should-fix findings (tasks 0072 and 0073) are fixed, tests first (D-0039; ch
 W04.4 (check W04.4b), which needs the screen: `w04-done` is tagged after that, on `f018fdd`,
 where every other check passes (49 of 49 plus the lock lines; `evidence/W04/check-non-gui-f018fdd.log`).
 
-**W05 is implemented and merged** (`a753727`): `gikh fmt` and the bidi annotator, `gikh verify`,
-C→B, the compiled spelling table, and the build-form check in the build tools. 333 tests pass on
-the merged tree. Landed in order: the 46 held tests (byte-identical to what their author
-delivered) committed alone and locked; the seven checks locked after their real run; the
-reviewed lock change for the six spike files, which `gikh fmt` rewrote (D-0042); then the code
-(D-0043). Every check except the three GUI ones passes on the merged tree: 56 of 56 plus the
-lock lines (`evidence/W05/check-non-gui.log`). W05 is not reached yet: the independent review
-is running, and `w05-done` cannot be tagged before `w04-done`.
+**W05 is implemented, checked and reviewed; it is tagged after W04.** Merged at `a753727`:
+`gikh fmt` and the bidi annotator, `gikh verify`, C→B, the compiled spelling table, the
+build-form check. 333 tests pass; every check except the three GUI ones passes at `6e4243a`
+(`evidence/W05/check-non-gui.log`), the commit `w05-done` will go on. An independent reviewer
+agrees on W05.1–W05.6 (`evidence/W05/review.md`): in nine tampering experiments every tampered
+fixture or code path turned a test or script red, so nothing is stripped or normalized before
+any comparison; and all 116 rows of the real keyword table round-trip byte for byte. Its two
+should-fix findings: `fmt` could turn a name into a keyword by fixing its spelling (D-0045,
+task 0085), and the `private(set)` fix must also cover C→B (task 0075, being fixed).
 
 **Next, in order:**
 
-1. W05: the independent review (running).
-2. W06, W07, W08 from their accepted designs and held tests; tasks 0075, 0076, 0079 and 0016 on
-   the way.
+1. Tasks 0075 and 0085 (two fixes found by the W05 and W06 work), tests first.
+2. W06: lock its held tests, lock its checks after their first real run, implement (with task
+   0079, one index reader), review. Then W07 and W08 the same way; task 0016 before W09.
 3. W09: convert the five example apps (their English originals are built), then W10 to W12.
 
 **Prepared and waiting** (D-0034: tests join the branch only when their waypoint is next; their
 hashes are recorded on delivery):
 
-- W06: 27 tests (58 cases) and 19 fixtures in `.worktrees/w06-tests` (`evidence/W06/tests-report.md`);
-  its check scripts are not written yet.
+- W06: 27 tests (58 cases) and 19 fixtures in `.worktrees/w06-tests` (`evidence/W06/tests-report.md`),
+  and six check scripts in `.worktrees/w06-checks` (`evidence/W06/checks-report.md`).
 - W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`).
 - W07: 52 tests and 14 fixtures in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`); one
   test deferred until the W07 implementation adds the API it needs. Seven check scripts and a
@@ -254,6 +253,7 @@ run**, so tags will lag the work until then.
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0045](DECISIONS.md) `gikh fmt` does not turn a word into a keyword by fixing its spelling (**tentative**: a question about the language)
 - [D-0044](DECISIONS.md) amendment to the W07 design: a sense per wrapped symbol; two more modules; `Array.filter` can be wrapped; how W07's rewrites survive the round trip (**tentative**)
 - [D-0043](DECISIONS.md) choices made while implementing W05 (C→B restores `#selector`-style keywords)
 - [D-0042](DECISIONS.md) lock change: the six spike files written by `gikh fmt` (reviewed)
@@ -305,7 +305,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | B12 | `@main` and other attributes | wait for dictionary 5 (W07) |
 | B13 | A placeholder Swift file in SwiftPM packages to silence one build warning | no placeholder; the warning stays there |
 | D1–D12 | The wrapper library: wrap everything or a selection; what renames cannot translate; module names; macros; senses per symbol | see `QUESTIONS.md` section D |
-| E1–E7 | The official form: stray markers, what builds check, numbers, comment lines, isolates, regexes, blank lines | see `QUESTIONS.md` section E |
+| E1–E8 | The official form: stray markers, what builds check, numbers, comment lines, isolates, regexes, blank lines, **a keyword typed without its points** | see `QUESTIONS.md` section E |
 | F1–F5 | The tools: what `lexicon --add` adds, grouping in `scan`, `--suggest`, underscored protocols, `to-hybrid` | see `QUESTIONS.md` section F |
 | G1–G6 | English↔Yiddish: file names, choosing a sense, `#if DEBUG`, ambiguity, **visible text in the apps**, regexes | see `QUESTIONS.md` section G |
 | H1–H6 | The example apps' visible text: 252 translated strings to review; English that remains at run time; typing pointed flag names | see `QUESTIONS.md` section H |

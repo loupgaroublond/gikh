@@ -8,7 +8,7 @@ priority = 0
 owner = "tests-0075 (sonnet), then an implementer"
 depends_on = []
 created = 2026-11-29T01:58:36Z
-updated = 2026-11-29T02:29:35Z
+updated = 2026-11-29T06:22:23Z
 evidence = []
 closed_reason = ""
 +++
@@ -23,3 +23,7 @@ of these.
 - B→C writes the detail of a declaration modifier in English when it is a keyword's word, records it as a
   `keyword` entry in the source map, and C→B writes it back; new locked tests (a golden with
   `private(set)` that also compiles); `docs/b-to-c.md` §3 updated; every earlier check still passes.
+
+The W05 review (F2) confirms the scope the tests already cover (every declaration-modifier and
+`unowned(…)` detail) and that C→B must restore the detail by syntax, not through the map, so the locked
+W05.3 test keeps holding.

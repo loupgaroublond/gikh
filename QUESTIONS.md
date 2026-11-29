@@ -500,6 +500,18 @@ regex question (B1).
 **Default in use:** a blank line holds RLM alone ("every line starts with RLM"). Lines inside a
 multi-line string or comment get no marker, because it would become part of the text.
 
+### E8. A keyword typed without its points
+
+`שאפן` is `שאַפֿן` (`init`) without points; `פאלש` is `false`; `גארנישט` is `nil`. As first
+built, `fmt` fixed such a word to the keyword's spelling, like any spelling variant. The W05
+reviewer showed that this can change a program: a function someone named `שאפן` becomes `init`.
+**Default in use (D-0045):** `fmt` leaves such a word alone and says so; `verify` reports it; the
+programmer writes the keyword's exact spelling, or puts the name in backticks. **The other
+natural choice:** an unpointed keyword always *is* the keyword, everywhere (in builds too), and
+a name spelled like one must be written in backticks. That keeps typing without points
+convenient, at the price that those spellings are reserved. **Cost of changing later:** low; one
+rule in `fmt` and `verify` (and, for the second choice, in B→C).
+
 ## F. The command-line tools, from the W08 design
 
 Each is explained in `evidence/W08/design-report.md` (sections 4 to 6) and `docs/tooling.md`.

@@ -1344,3 +1344,34 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** each point came from a later design (W05, W06, W08) finding something W07 must
   absorb, and each answer was compiled and run before it was written down.
 
+## D-0045 — `gikh fmt` does not turn a word into a keyword by fixing its spelling
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w05's finding F1
+  (`evidence/W05/review.md`). **Tentative**: this is a question about the language for the user
+  (`QUESTIONS.md` E8).
+- **Tasks:** tasks/0085-fmt-must-not-create-keywords.md
+- **Decision:** 70 rows of the compiled spelling table have a keyword's Yiddish word as their
+  official spelling; their variants are mostly the same word typed without its points (`שאפן`
+  for `שאַפֿן`, which is `init`; `פאלש` for `false`; `גארנישט` for `nil`). Today `fmt` rewrites
+  such a variant like any other, so a function a programmer named `שאפן` becomes the keyword
+  `init` and the formatted file stops compiling, or worse, a reference silently becomes `false`
+  or `nil`. From now on:
+  1. `fmt`'s spelling step leaves a word alone when its official spelling is a keyword's word.
+  2. `verify` reports each such word, with its position: it is a spelling variant of the
+     keyword, to be written with the keyword's exact spelling if the keyword is meant, or in
+     backticks if it is a name. `fmt` prints the same lines as warnings and still formats the
+     rest of the file.
+  3. A word in backticks is never reported or rewritten into a keyword.
+  This costs convenience: a keyword typed without its points is no longer fixed silently; the
+  programmer is told and fixes it.
+- **Alternatives:** keep rewriting (formatting can change what a program means: the finding);
+  rewrite only where the word stands in a keyword position (the lexer cannot know that for a
+  word it does not recognise as a keyword, and guessing from a second parse is fragile); make
+  B→C treat every variant of a keyword's word as that keyword (then builds and `fmt` agree,
+  but B→C needs the spelling table, and a name spelled like an unpointed keyword can never be
+  written without backticks: the user may prefer exactly this, see E8).
+- **Why:** the design's first promise for `fmt` is that it never changes what the code means.
+  Added as new locked tests in a new file before the code; if an existing locked test expects a
+  keyword variant to be rewritten, that test is reported, not worked around.
+
