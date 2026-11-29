@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T06:38Z.
+Last updated: 2026-11-29T06:48Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,7 +167,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | impl-w06 (opus) | 0087: W06 implementation against the 27 held tests, with the five-app round trip as its proof (not on the branch until the two fixes below land) | `.worktrees/w06-impl` | `evidence/W06/implementation-report.md` (in the workspace) | 08:55Z |
-| tests-0085 (sonnet) | 0085: tests for "`fmt` must not turn a name into a keyword" (D-0045), before the fix | `.worktrees/t0085` | job tmp `t0085-tests-report.md` | 07:25Z |
+| impl-0085 (opus) | 0085: phase 1, only the empty declarations the held tests need (then all 17 tests are locked, then the fix) | `.worktrees/t0085` | job tmp `t0085-phase1.md` | 07:30Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
