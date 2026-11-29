@@ -458,9 +458,17 @@ derived. Consequences:
       text must equal `swiftText` (else `CToBError.sourceMapMismatch(entry)`); replace it with
       `gikhText`;
    2. else if the token is a keyword token (swift-syntax `TokenKind.keyword(_)`, or a `#` keyword
-      token such as `poundIf`, `poundElse`, `poundElseif`, `poundEndif`, `poundAvailable`,
+      token: `poundIf`, `poundElse`, `poundElseif`, `poundEndif`, `poundAvailable`,
       `poundUnavailable`, `poundSourceLocation`) and its text is the `english` of a row of the
-      table: replace it with that row's `yiddish`;
+      table: replace it with that row's `yiddish`; **or** the token is a `pound` (`#`) with no
+      trivia between it and the identifier or keyword token after it, and `#` + that token's text
+      is the `english` of a row: replace both with the row's `yiddish`. (Implementation note:
+      swift-syntax 604 reads `#selector`, `#keyPath`, `#colorLiteral`, `#fileLiteral` and
+      `#imageLiteral` as a `pound` token and an identifier, a macro expansion, not as one keyword
+      token. Without this rule a Yiddish `#סעלעקטאָר` in Mode B comes back as `#selector`, and
+      §5.4's argument for step 3.2 fails for those five rows of the real table. With it, a
+      `#selector` typed in Latin comes back in Yiddish, which is the "keyword typed in Latin"
+      row of the table below);
    3. else if the token is an identifier `Type` or `Protocol` that is the `declName` of a member
       access expression (the reverse of BC §3.4): replace it with the table's `yiddish` for that
       spelling;
@@ -469,7 +477,9 @@ derived. Consequences:
    unused one.
 4. Apply the replacements to the flipped body; the result is Mode B without markers.
 5. Return `ModeBFormatter.format(result, spellings: .none).text`: normalization (a no-op on text
-   that came from fmt form) and the annotator.
+   that came from fmt form) and the annotator. (Implementation note: if that lex fails, which
+   cannot happen for Mode C that B→C wrote, the lexer error is thrown as `CToBError.slashes`,
+   the other text-level refusal; `CToBError` has no case of its own for it.)
 
 ### 5.4 Why B→C→B reproduces fmt output byte for byte
 
@@ -535,6 +545,17 @@ file, in order of position and then of the kind order below:
    the byte comparison; the token walk only locates and names the difference). A B→C error:
    `bToCFailed`; a C→B error: `cToBFailed`.
 
+Implementation notes (what the code does where the above is silent):
+
+- Item 3's mark-order check looks at the word after presentation forms are decomposed (the mark
+  runs `Orthography.normalize` sorts), and reports at the input scalar the letter came from.
+- Item 5's token walk lexes both texts with the empty table, so for `#selector` the token named is
+  the word after `#` (`B→C→B changes "selector" to "סעלעקטאָר"`, at the word). If every non-marker
+  token agrees and only markers differ, the problem is `roundTripChanges(from: "", to: "")` at
+  the first scalar that differs (not reachable when items 1–4 found nothing).
+- Positions: `bToCFailed` at the lexer error's position or the `#` of the directive;
+  `cToBFailed(sourceMapMismatch(e))` at `e`'s `gikhLine`:`gikhColumn`; other `cToBFailed` at 1:1.
+
 All positions are positions in the file as given (`TextPosition.line` and `.column`, scalars,
 markers counted, B8).
 
@@ -597,6 +618,11 @@ gikh verify <path>...
   exist: problem `<path>:1:1: no such file or directory`.
 - Exit 0 with no problem, 1 with any, 64 for a usage error (no path; an option; a file not ending
   in `.gikh`).
+- Implementation notes: a path that does not exist counts as one of the `<n>` files (and one of
+  the `<k>`); a file whose fallback file cannot be loaded gets only that problem line and is not
+  otherwise checked; `<line>` in that line is the line the YAML error names (1 when it names
+  none); a file named twice (directly and through a directory, with the same printed path) is
+  checked once.
 
 Repository-wide `verify` (design doc, Code quality: "in CI") is a later check (W09x.6, W12). It
 must leave out `Tests/Fixtures/` (test data, including deliberately broken files) and `Spikes/`
@@ -747,14 +773,19 @@ gikh compile …                     unchanged arguments; build-form check first
   (atomic write; others are not touched). A file that cannot be formatted is left alone and gets
   `<file>:<line>:<column>: error: <message>` on standard error (§6.3; `not valid UTF-8` at 1:1);
   the others are still formatted. Nothing is printed on success. Exit 0, or 1 if any file
-  failed, 64 for usage. No `--check`: `gikh verify` is the check.
+  failed, 64 for usage. No `--check`: `gikh verify` is the check. (Implementation: a path that
+  does not exist gets `<path>:1:1: error: no such file or directory` on standard error and makes
+  the exit status 1; the other files are still formatted.)
 - **`gikh fmt -`**: reads standard input, writes the result to standard output; on an error
   writes nothing to standard output, the error line (with `<stdin>` as the file) to standard
   error, exit 1. For editors' format-on-save.
 - **`gikh to-yiddish <file.swift>`**: the design doc's "any mode → Mode B". W05 implements the
   Mode C case: the file's first line starts with `#sourceLocation(file: "` and the map
   `SourceMap.fileName(forSwiftFile:)` exists next to it. Writes `CToB.transpile` to standard
-  output, exit 0; errors exit 1 (`gikh: <message>`). Any other input exits 1 with
+  output, exit 0; errors exit 1 (`gikh: <message>`; the messages: `gikh: <file>: the first line is
+  not the #sourceLocation header of <map>`, `gikh: <file>: <slash error message>`, `gikh: <file>:
+  the source map does not match the Mode C text at <swiftLine>:<swiftColumn>`, `gikh: <map>:<line>:
+  malformed source map`). Any other input exits 1 with
   `gikh: not Mode C (Mode A input arrives with W06)`. W06 adds Mode A and directories.
 - **`gikh lexicon --spelling-table <dir>`**: loads the lexicon, prints
   `SpellingTable.generate(from:).swiftSource()`, exit 0 (errors as `--keyword-table`).

@@ -5,10 +5,15 @@ import GikhCore
 /// load error or tier conflict on its own line (`<file>:<line>: ...` where the location is
 /// known), and returns 0 only if the lexicon loads with no error and no conflict.
 func lexiconCommand(_ arguments: [String]) -> Int32 {
-    guard arguments.count == 2, arguments[0] == "--check" || arguments[0] == "--keyword-table" else {
-        fail("lexicon takes --check <directory> or --keyword-table <directory>\n\(usage)", status: 64)
+    guard arguments.count == 2,
+        ["--check", "--keyword-table", "--spelling-table"].contains(arguments[0])
+    else {
+        fail(
+            "lexicon takes --check <directory>, --keyword-table <directory> or --spelling-table <directory>\n\(usage)",
+            status: 64)
     }
     if arguments[0] == "--keyword-table" { return keywordTableCommand(absoluteURL(arguments[1])) }
+    if arguments[0] == "--spelling-table" { return spellingTableCommand(absoluteURL(arguments[1])) }
     let directory = absoluteURL(arguments[1])
     let lexicon: Lexicon
     do {
@@ -65,6 +70,21 @@ func keywordTableCommand(_ directory: URL) -> Int32 {
             + "\(build.table.rows.count - canonical) suggested) of \(SwiftKeywords.all.count) keywords, "
             + "\(build.issues.count) issues")
     FileHandle.standardOutput.write(Data(build.table.swiftSource().utf8))
+    return 0
+}
+
+/// `gikh lexicon --spelling-table <directory>`: prints the Swift source of the compiled spelling
+/// table generated from the lexicon in `directory` (docs/fmt-and-verify.md §9). Errors go to
+/// standard error, as for `--keyword-table`; nothing is printed to standard output then.
+func spellingTableCommand(_ directory: URL) -> Int32 {
+    let lexicon: Lexicon
+    do {
+        lexicon = try Lexicon.load(directory: directory)
+    } catch {
+        FileHandle.standardError.write(Data((describe(error) + "\n").utf8))
+        return 1
+    }
+    FileHandle.standardOutput.write(Data(SpellingTable.generate(from: lexicon).swiftSource().utf8))
     return 0
 }
 

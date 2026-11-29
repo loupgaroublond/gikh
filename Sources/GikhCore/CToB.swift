@@ -1,5 +1,8 @@
-// W05 skeleton: C→B, Mode C (as B→C wrote it, with its source map) back to Mode B in fmt form.
+// C→B: Mode C (as B→C wrote it, with its source map) back to Mode B in fmt form.
 // Specification: docs/fmt-and-verify.md ("C→B and the round trip"). Tests: docs/w05-test-plan.md.
+
+import SwiftParser
+import SwiftSyntax
 
 public enum CToBError: Error, Hashable, Sendable {
     /// The first line is not `BToC.sourceLocationDirective(gikhPath: sourceMap.gikhPath)`.
@@ -28,6 +31,135 @@ public enum CToB {
     public static func transpile(
         _ modeC: String, sourceMap: SourceMap, keywords: KeywordTable
     ) throws(CToBError) -> String {
-        fatalError("unimplemented: W05")
+        let scalars = Array(modeC.unicodeScalars)
+
+        // 1. The header.
+        let header = Array(BToC.sourceLocationDirective(gikhPath: sourceMap.gikhPath).unicodeScalars)
+        guard scalars.starts(with: header) else { throw .headerMismatch }
+        let body = HebrewText.string(scalars[header.count...])
+
+        // 2. Slashes. The flip maps scalars one to one, so body offsets stay valid.
+        let flipped: [Unicode.Scalar]
+        do {
+            flipped = Array(try SlashFlip.toModeB(body).unicodeScalars)
+        } catch {
+            throw .slashes(error)
+        }
+
+        // 3. Tokens to restore.
+        let replacements = try self.replacements(in: modeC, scalars: scalars, sourceMap: sourceMap, keywords: keywords)
+
+        // 4. Apply them to the flipped body.
+        var result = String.UnicodeScalarView()
+        var copied = 0
+        for replacement in replacements {
+            let start = replacement.range.lowerBound - header.count
+            result.append(contentsOf: flipped[copied..<start])
+            result.append(contentsOf: replacement.text.unicodeScalars)
+            copied = replacement.range.upperBound - header.count
+        }
+        result.append(contentsOf: flipped[copied...])
+
+        // 5. Normalization (a no-op on text that came from build form) and the annotator.
+        do {
+            return try ModeBFormatter.format(String(result), spellings: .none).text
+        } catch {
+            // B→C's output always flips back to text the lexer reads; anything else is Mode C that
+            // B→C did not write. Reported with the slash errors, the other text-level refusal.
+            throw .slashes(error)
+        }
+    }
+
+    private struct Replacement {
+        /// Scalar offsets in the Mode C text.
+        var range: Range<Int>
+        var text: String
+    }
+
+    /// Every token of lines 2 and later to write in Yiddish, in text order.
+    private static func replacements(
+        in modeC: String, scalars: [Unicode.Scalar], sourceMap: SourceMap, keywords: KeywordTable
+    ) throws(CToBError) -> [Replacement] {
+        let positions = ModeBCharacters.positions(scalars)
+        // UTF-8 offset → scalar offset, and the UTF-8 offset where each line starts.
+        var scalarAtUTF8: [Int: Int] = [:]
+        var lineStartUTF8: [Int: Int] = [:]
+        for position in positions {
+            scalarAtUTF8[position.utf8Offset] = position.offset
+            if position.column == 1, lineStartUTF8[position.line] == nil { lineStartUTF8[position.line] = position.utf8Offset }
+        }
+
+        let restored = sourceMap.entries.enumerated().filter { $0.element.kind == .module || $0.element.kind == .fallback }
+        var entryAt: [LineColumn: Int] = [:]
+        for (index, entry) in restored where entryAt[LineColumn(line: entry.swiftLine, column: entry.swiftColumn)] == nil {
+            entryAt[LineColumn(line: entry.swiftLine, column: entry.swiftColumn)] = index
+        }
+        var used = Set<Int>()
+
+        var result: [Replacement] = []
+        let tokens = Array(Parser.parse(source: modeC).tokens(viewMode: .sourceAccurate))
+        var k = 0
+        while k < tokens.count {
+            let token = tokens[k]
+            defer { k += 1 }
+            guard let start = scalarAtUTF8[token.positionAfterSkippingLeadingTrivia.utf8Offset] else { continue }
+            let position = positions[start]
+            guard position.line > BToC.headerLineCount else { continue }
+            let text = token.text
+            let end = start + text.unicodeScalars.count
+
+            // 3.1 A module or fallback entry at this position.
+            let column = position.utf8Offset - (lineStartUTF8[position.line] ?? position.utf8Offset) + 1
+            if let index = entryAt[LineColumn(line: position.line, column: column)] {
+                let entry = sourceMap.entries[index]
+                guard HebrewText.sameScalars(entry.swiftText, text) else { throw .sourceMapMismatch(entry) }
+                used.insert(index)
+                result.append(Replacement(range: start..<end, text: entry.gikhText))
+                continue
+            }
+
+            // 3.2 A keyword token, or `#` written directly before a word (`#selector`), whose
+            // English is a row of the table.
+            if case .pound = token.tokenKind, token.trailingTriviaLength.utf8Length == 0, k + 1 < tokens.count,
+                tokens[k + 1].leadingTriviaLength.utf8Length == 0, isWord(tokens[k + 1]),
+                let yiddish = keywords.yiddish(forEnglish: "#" + tokens[k + 1].text)
+            {
+                result.append(Replacement(range: start..<(end + tokens[k + 1].text.unicodeScalars.count), text: yiddish))
+                k += 1
+                continue
+            }
+            if isKeywordToken(token) || isMetatypeMember(token), let yiddish = keywords.yiddish(forEnglish: text) {
+                result.append(Replacement(range: start..<end, text: yiddish))
+            }
+        }
+
+        if let unused = restored.first(where: { !used.contains($0.offset) }) {
+            throw .sourceMapMismatch(unused.element)
+        }
+        return result
+    }
+
+    private static func isWord(_ token: TokenSyntax) -> Bool {
+        switch token.tokenKind {
+        case .identifier, .keyword: return true
+        default: return false
+        }
+    }
+
+    /// A keyword token: `TokenKind.keyword`, or one of the `#` keyword tokens.
+    private static func isKeywordToken(_ token: TokenSyntax) -> Bool {
+        switch token.tokenKind {
+        case .keyword, .poundIf, .poundElse, .poundElseif, .poundEndif, .poundAvailable, .poundUnavailable,
+            .poundSourceLocation:
+            return true
+        default:
+            return false
+        }
+    }
+
+    /// An identifier `Type` or `Protocol` that is the name of a member access (BC §3.4 reversed).
+    private static func isMetatypeMember(_ token: TokenSyntax) -> Bool {
+        guard case .identifier = token.tokenKind, token.text == "Type" || token.text == "Protocol" else { return false }
+        return token.parent?.keyPathInParent == \MemberAccessExprSyntax.declName
     }
 }

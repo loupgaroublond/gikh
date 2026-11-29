@@ -1,5 +1,5 @@
-// W05 skeleton: lexing past bidi markers that sit inside a token (task 0043), so `gikh verify` can
-// name every one of them. Built on the public `ModeBLexer.lex`; ModeBLexerCore is unchanged.
+// Lexing past bidi markers that sit inside a token (task 0043), so `gikh verify` can name every
+// one of them. Built on the public `ModeBLexer.lex`; ModeBLexerCore is unchanged.
 // Specification: docs/fmt-and-verify.md ("Reading unformatted or damaged input").
 
 /// A bidi marker that was inside a token, and where it was in the input.
@@ -33,7 +33,7 @@ public struct RepairedLexing: Sendable {
 
     /// The input position of a position in `lexed.source`.
     public func inputPosition(of position: TextPosition) -> TextPosition {
-        fatalError("unimplemented: W05")
+        inputPositions[inputOffsets[position.offset]]
     }
 }
 
@@ -43,6 +43,29 @@ extension ModeBLexer {
     /// lex; on `markerInsideToken`, remove that one scalar, record it with its input position,
     /// and lex again. Any other error is thrown with its position mapped back to the input.
     public func lexRemovingMarkersInsideTokens(_ text: String) throws(ModeBError) -> RepairedLexing {
-        fatalError("unimplemented: W05")
+        let input = Array(text.unicodeScalars)
+        let inputPositions = ModeBCharacters.positions(input)
+        var scalars = input
+        // inputOffsets[i] is the input offset of scalar i of `scalars`; one more entry for the end.
+        var inputOffsets = Array(0...input.count)
+        var removed: [RemovedMarker] = []
+        var source = text
+        while true {
+            do {
+                let lexed = try lex(source)
+                return RepairedLexing(
+                    lexed: lexed, removed: removed, inputOffsets: inputOffsets, inputPositions: inputPositions)
+            } catch {
+                guard case .markerInsideToken(let marker, let position) = error else {
+                    throw error.mappingPosition { inputPositions[inputOffsets[$0.offset]] }
+                }
+                // The lexer reports the first marker inside a token in text order, so the removed
+                // markers are recorded in input order.
+                removed.append(RemovedMarker(marker: marker, position: inputPositions[inputOffsets[position.offset]]))
+                scalars.remove(at: position.offset)
+                inputOffsets.remove(at: position.offset)
+                source = HebrewText.string(scalars)
+            }
+        }
     }
 }

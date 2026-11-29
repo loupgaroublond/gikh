@@ -63,6 +63,8 @@ func modeC(_ options: BToCOptions) -> Result<ModeCFile, CommandFailure> {
     guard let source = String(validating: data, as: UTF8.self) else {
         return .failure(CommandFailure(line: "gikh: \(input.path) is not valid UTF-8"))
     }
+    // Only files in build form are built (docs/fmt-and-verify.md §7); exits on a difference.
+    requireBuildForm(source, input: input)
     let fallbacks: FallbackTable
     switch loadFallbacks(options.fallbackFiles) {
     case .success(let table): fallbacks = table

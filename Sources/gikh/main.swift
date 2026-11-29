@@ -6,9 +6,14 @@ import GikhCore
 let usage = """
     usage: gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]...
            gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [-- <swiftc argument>...]
+           gikh fmt <path>...
+           gikh fmt -
+           gikh verify <path>...
+           gikh to-yiddish <file.swift>
            gikh fallbacks --check <tasks-directory> [<file.yaml>...]
            gikh lexicon --check <directory>
            gikh lexicon --keyword-table <directory>
+           gikh lexicon --spelling-table <directory>
            gikh --version
     """
 
@@ -30,6 +35,12 @@ case "transpile-for-build":
     exit(transpileForBuild(Array(arguments.dropFirst())))
 case "compile":
     exit(compile(Array(arguments.dropFirst())))
+case "fmt":
+    exit(fmtCommand(Array(arguments.dropFirst())))
+case "verify":
+    exit(verifyCommand(Array(arguments.dropFirst())))
+case "to-yiddish":
+    exit(toYiddishCommand(Array(arguments.dropFirst())))
 case "fallbacks":
     exit(fallbacksCommand(Array(arguments.dropFirst())))
 case "lexicon":

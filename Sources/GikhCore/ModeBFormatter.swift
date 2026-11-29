@@ -1,6 +1,6 @@
-// W05 skeleton: `gikh fmt` — the one official form of a `.gikh` file (design doc, "gikh fmt"):
-// normalized code words, official spellings, and the bidi markers of strategy 5, placed by the
-// annotator. Specification: docs/fmt-and-verify.md. Tests: docs/w05-test-plan.md.
+// `gikh fmt` — the one official form of a `.gikh` file (design doc, "gikh fmt"): normalized code
+// words, official spellings, and the bidi markers of strategy 5, placed by the annotator.
+// Specification: docs/fmt-and-verify.md. Tests: docs/w05-test-plan.md.
 
 /// A change `fmt` made to a code word (markers are not listed: they are always re-placed).
 public struct FormatChange: Hashable, Sendable {
@@ -52,7 +52,249 @@ public enum ModeBFormatter {
     /// Whitespace, line ends, string text, comments, regex literals and every other token are
     /// copied exactly. Idempotent.
     public static func format(_ text: String, spellings: SpellingTable) throws(ModeBError) -> FormattedModeB {
-        fatalError("unimplemented: W05")
+        let lexed = try lexer.lex(text)
+        let spelled = spell(lexed.tokens, spellings: spellings)
+        return FormattedModeB(text: annotate(spelled.bareTokens), changes: spelled.changes)
+    }
+
+    // MARK: The lexer of fmt (§2.9)
+
+    /// The keyword table fmt lexes with: empty, so markers and spellings never depend on which
+    /// words are keywords, and rewriting a spelling never changes the token structure.
+    static let emptyKeywords: KeywordTable = {
+        do {
+            return try KeywordTable(rows: [])
+        } catch {
+            preconditionFailure("the empty keyword table is invalid: \(error)")
+        }
+    }()
+
+    static let lexer = ModeBLexer(keywords: emptyKeywords)
+
+    // MARK: Step 2: spelling (§3)
+
+    /// The tokens without markers, every word spelled, and the changes made (positions in the
+    /// lexed text).
+    struct Spelled {
+        var bareTokens: [ModeBToken]
+        var changes: [FormatChange]
+    }
+
+    static func spell(_ tokens: [ModeBToken], spellings: SpellingTable) -> Spelled {
+        var bare: [ModeBToken] = []
+        bare.reserveCapacity(tokens.count)
+        var changes: [FormatChange] = []
+        for var token in tokens where token.kind != .marker {
+            if token.kind == .word {
+                let word = spellWord(Array(token.text.unicodeScalars), spellings: spellings)
+                if !word.changes.isEmpty {
+                    let start = token.range.start
+                    let scalars = Array(token.text.unicodeScalars)
+                    for (index, kind) in word.changes {
+                        // A word never holds a line end: the position moves along the line.
+                        let utf8 = scalars[..<index].reduce(0) { $0 + UTF8.width($1) }
+                        let position = TextPosition(
+                            offset: start.offset + index, utf8Offset: start.utf8Offset + utf8, line: start.line,
+                            column: start.column + index)
+                        changes.append(FormatChange(kind: kind, position: position))
+                    }
+                    token.text = HebrewText.string(word.scalars)
+                }
+            }
+            bare.append(token)
+        }
+        return Spelled(bareTokens: bare, changes: changes)
+    }
+
+    /// One word normalized and its variants rewritten, with the changes as (scalar index in the
+    /// input word, kind), ordered by index and then by kind (presentation form, mark order,
+    /// variant).
+    static func spellWord(
+        _ input: [Unicode.Scalar], spellings: SpellingTable
+    ) -> (scalars: [Unicode.Scalar], changes: [(Int, FormatChange.Kind)]) {
+        var changes: [(index: Int, rank: Int, kind: FormatChange.Kind)] = []
+
+        // Presentation forms, decomposed one scalar at a time; `origin` maps each decomposed
+        // scalar back to the input scalar it came from.
+        var decomposed: [Unicode.Scalar] = []
+        var origin: [Int] = []
+        for (i, scalar) in input.enumerated() {
+            if (0xFB1D...0xFB4E).contains(scalar.value) {
+                let stored = Array(Orthography.normalize(String(scalar)).unicodeScalars)
+                if stored != [scalar] {
+                    changes.append((i, 0, .presentationForm(scalar: scalar, storedForm: stored)))
+                }
+                decomposed.append(contentsOf: stored)
+                origin.append(contentsOf: repeatElement(i, count: stored.count))
+            } else {
+                decomposed.append(scalar)
+                origin.append(i)
+            }
+        }
+
+        // Mark order: each mark run after a letter that is not in canonical order (the runs
+        // `Orthography.normalize` sorts). Reported at the letter.
+        var i = 0
+        while i < decomposed.count {
+            guard HebrewText.isLetter(decomposed[i]) else {
+                i += 1
+                continue
+            }
+            var end = i + 1
+            while end < decomposed.count, combiningClass(decomposed[end]) != 0 { end += 1 }
+            let classes = decomposed[(i + 1)..<end].map(combiningClass)
+            if zip(classes, classes.dropFirst()).contains(where: { $0 > $1 }) {
+                changes.append((origin[i], 1, .markOrder))
+            }
+            i = max(end, i + 1)
+        }
+
+        // Normalization only reorders marks inside a run, so letters keep their index and
+        // `origin` still holds for every word start.
+        let normalized = Array(Orthography.normalize(HebrewText.string(input)).unicodeScalars)
+        var output: [Unicode.Scalar] = []
+        output.reserveCapacity(normalized.count)
+        var copied = 0
+        for range in HebrewText.wordRanges(normalized) {
+            let variant = Array(normalized[range])
+            guard let official = spellings.official(forVariantScalars: variant) else { continue }
+            output.append(contentsOf: normalized[copied..<range.lowerBound])
+            output.append(contentsOf: official.unicodeScalars)
+            copied = range.upperBound
+            changes.append(
+                (origin[range.lowerBound], 2,
+                 .spellingVariant(variant: HebrewText.string(variant), official: official)))
+        }
+        output.append(contentsOf: normalized[copied...])
+
+        changes.sort { ($0.index, $0.rank) < ($1.index, $1.rank) }
+        return (output, changes.map { ($0.index, $0.kind) })
+    }
+
+    private static func combiningClass(_ scalar: Unicode.Scalar) -> UInt8 {
+        scalar.properties.canonicalCombiningClass.rawValue
+    }
+
+    // MARK: Step 3: the annotator (§2.3, §2.9)
+
+    /// The right-to-left script ranges of §2.5.
+    private static let rightToLeftRanges: [ClosedRange<UInt32>] = [
+        0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF, 0x10800...0x10FFF, 0x1E800...0x1EFFF,
+    ]
+
+    /// A left-to-right letter (§2.5): Alphabetic and not in a right-to-left script range.
+    static func isLeftToRightLetter(_ scalar: Unicode.Scalar) -> Bool {
+        scalar.properties.isAlphabetic && !rightToLeftRanges.contains { $0.contains(scalar.value) }
+    }
+
+    /// A `word` token with at least one left-to-right letter.
+    static func isLeftToRightWord(_ token: ModeBToken) -> Bool {
+        token.kind == .word && token.text.unicodeScalars.contains(where: isLeftToRightLetter)
+    }
+
+    private static func containsLineEnd(_ text: String) -> Bool {
+        text.unicodeScalars.contains(where: ModeBCharacters.isLineEnd)
+    }
+
+    /// Writes `tokens` (no `marker` token among them) with the markers of the rule.
+    static func annotate(_ tokens: [ModeBToken]) -> String {
+        var out = String.UnicodeScalarView()
+        var atLineStart = true
+        var isolateOpen = false
+        var depth = 0
+
+        func write(_ text: String) { out.append(contentsOf: text.unicodeScalars) }
+        // A3: the line isolate opens before the first token of a line's code.
+        func open() {
+            if depth == 0 && !isolateOpen {
+                out.append(BidiMarker.rli)
+                isolateOpen = true
+            }
+        }
+
+        var k = 0
+        while k < tokens.count {
+            let token = tokens[k]
+            defer { k += 1 }
+            if depth == 0 && atLineStart {
+                // A1, A2.
+                out.append(BidiMarker.rlm)
+                atLineStart = false
+                if token.kind == .whitespace {
+                    write(token.text)
+                    continue
+                }
+            }
+            switch token.kind {
+            case .newline:
+                // A4.
+                if depth == 0 && isolateOpen { out.append(BidiMarker.pdi) }
+                isolateOpen = false
+                write(token.text)
+                if depth == 0 { atLineStart = true }
+            case .whitespace:
+                // A4: trailing whitespace stays outside the isolate.
+                let next = k + 1 < tokens.count ? tokens[k + 1] : nil
+                if depth == 0 && isolateOpen && (next == nil || next?.kind == .newline) {
+                    out.append(BidiMarker.pdi)
+                    isolateOpen = false
+                }
+                write(token.text)
+            case .stringOpen:
+                // B1.
+                open()
+                out.append(BidiMarker.fsi)
+                write(token.text)
+                depth += 1
+            case .stringClose:
+                // B2.
+                write(token.text)
+                out.append(BidiMarker.pdi)
+                depth -= 1
+            case .punctuation where isPoundOrAt(token) && k + 1 < tokens.count && isLeftToRightWord(tokens[k + 1]):
+                // C2: `#` or `@` joins the left-to-right word written directly after it.
+                open()
+                out.append(BidiMarker.lri)
+                write(token.text)
+                write(tokens[k + 1].text)
+                out.append(BidiMarker.pdi)
+                k += 1
+            case .word where isLeftToRightWord(token):
+                // C1.
+                open()
+                out.append(BidiMarker.lri)
+                write(token.text)
+                out.append(BidiMarker.pdi)
+            case .lineComment:
+                // A5: the paragraph ends right after the comment and closes the isolate.
+                open()
+                write(token.text)
+                isolateOpen = false
+            case .regex:
+                // C3, A5.
+                open()
+                out.append(BidiMarker.lri)
+                write(token.text)
+                out.append(BidiMarker.pdi)
+                if containsLineEnd(token.text) { isolateOpen = false }
+            case .stringText, .interpolationOpen, .interpolationClose:
+                // Inside a string: never a line marker.
+                write(token.text)
+                if containsLineEnd(token.text) { isolateOpen = false }
+            default:
+                open()
+                write(token.text)
+                if containsLineEnd(token.text) { isolateOpen = false }
+            }
+        }
+        // A4 at the end of the text.
+        if depth == 0 && isolateOpen { out.append(BidiMarker.pdi) }
+        return String(out)
+    }
+
+    private static func isPoundOrAt(_ token: ModeBToken) -> Bool {
+        let scalars = Array(token.text.unicodeScalars)
+        return scalars == ["#"] || scalars == ["@"]
     }
 }
 
@@ -63,12 +305,18 @@ public enum BuildForm {
     /// otherwise the position, in `text`, of the first scalar where the two differ (the end of
     /// `text` if it is a prefix of the other). Throws what `format` throws.
     public static func firstDifference(_ text: String) throws(ModeBError) -> TextPosition? {
-        fatalError("unimplemented: W05")
+        let formatted = try ModeBFormatter.format(text, spellings: .none).text
+        let given = Array(text.unicodeScalars)
+        let wanted = Array(formatted.unicodeScalars)
+        if given == wanted { return nil }
+        var index = 0
+        while index < given.count, index < wanted.count, given[index] == wanted[index] { index += 1 }
+        return ModeBCharacters.positions(given)[index]
     }
 
     /// `<input>:<line>:<column>: error: this file is not in gikh fmt form; run: gikh fmt <input>`
     /// (no line end).
     public static func errorLine(input: String, position: TextPosition) -> String {
-        fatalError("unimplemented: W05")
+        "\(input):\(position.line):\(position.column): error: this file is not in gikh fmt form; run: gikh fmt \(input)"
     }
 }
