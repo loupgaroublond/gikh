@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:00Z.
+Last updated: 2026-11-29T02:02Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -169,7 +169,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | impl-w05 (opus) | 0071: W05 implementation against the 46 held tests (not on the branch until the W04 review is in) | `.worktrees/w05-impl` | `evidence/W05/implementation-report.md` (in the workspace) | 03:45Z |
 | impl-w04-followups (opus) | 0072, 0073: the two W04 review fixes against 12 locked tests and two new checks | `.worktrees/w04-followups` | `evidence/W04/followups-implementation-report.md` (in the workspace) | 02:50Z |
 | translator-modules (opus) | 0077: words the framework module names still lack | `.worktrees/translate3` | `evidence/translations/module-name-words-report.md` (in the workspace) | 02:50Z |
-| tests-w08 (sonnet) | 0074: W08 tests and fixtures, written ahead | `.worktrees/w08-tests` | job tmp `w08-tests-report.md` | 03:10Z |
 | checks-w07 (sonnet) | 0065: check scripts W07.1–W07.7 and the client fixture, validated against a mock | `.worktrees/w07-checks` | job tmp `w07-checks-report.md` | 03:20Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
@@ -193,6 +192,7 @@ hashes are recorded on delivery):
 - W05: 46 tests and 58 fixtures in `.worktrees/w05-tests` (`evidence/W05/tests-report.md`), and
   seven check scripts in `.worktrees/w05-checks` (`evidence/W05/checks-report.md`), each shown to
   fail when a single marker is removed from an expected output.
+- W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`).
 - W07: 52 tests and 14 fixtures in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`); one
   test deferred until the W07 implementation adds the API it needs.
 - Designs accepted for every waypoint through W08: W04 (D-0030), W05 (D-0035), W06 (D-0041),
