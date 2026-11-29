@@ -8,7 +8,7 @@ priority = 1
 owner = ""
 depends_on = []
 created = 2026-11-28T06:35:07Z
-updated = 2026-11-28T06:35:07Z
+updated = 2026-11-29T01:15:13Z
 evidence = []
 closed_reason = ""
 +++
@@ -22,3 +22,6 @@ to read and repair (or report precisely).
 
 - `fmt` can process a file with a misplaced marker and either repair it or name its position,
   as W05.4 requires.
+
+Designed in D-0035: `fmt` names the position; a repairing lexer serves `verify`. Closes with the W05
+implementation.

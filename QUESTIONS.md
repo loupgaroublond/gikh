@@ -415,3 +415,45 @@ evaluates them one by one.
 
 **Default in use:** generation fails and nothing is written; each such case comes to you.
 
+## E. The official form of a `.gikh` file, from the W05 design
+
+Each is explained in `evidence/W05/design-report.md` (sections 2 to 4) and `docs/fmt-and-verify.md`.
+
+### E1. A stray marker inside a name: reject or repair?
+
+**Default in use:** `fmt` rejects it and names its position, as the design doc says ("rejects
+any name containing a format character"). Repairing would delete an invisible character and
+give exactly what the reader sees. **Cost of changing later:** one line.
+
+### E2. What the build checks
+
+**Default in use:** builds check markers and stored form only, not spelling variants; `verify`
+checks spellings. Otherwise every new variant added to the lexicon could break builds.
+
+### E3. Numbers
+
+**Default in use:** numbers are not wrapped in LRI. `1+2` written without spaces then reads left
+to right. The alternative wraps every number.
+
+### E4. Lines that end in a `//` comment
+
+The design's rule 3 wraps "the rest of the line" in RLI…PDI, and rule 6 forbids a marker inside
+a comment; both cannot hold. **Default in use:** no closing PDI on such lines (the isolate ends
+with the line). Rendering shows this is the only form that keeps right-to-left order in viewers
+locked to left-to-right when the comment has English in it (`TODO:`, `MARK:`).
+
+### E5. One isolate per English word, or per English expression?
+
+**Default in use:** each English word is its own isolate, so code reads right to left
+throughout. One isolate around `Foo.bar(baz)` would read left to right inside.
+
+### E6. Regex literals
+
+**Default in use:** wrapped in LRI…PDI, or `#/[a-z]+/#` renders scrambled. Part of the parked
+regex question (B1).
+
+### E7. Blank lines
+
+**Default in use:** a blank line holds RLM alone ("every line starts with RLM"). Lines inside a
+multi-line string or comment get no marker, because it would become part of the text.
+

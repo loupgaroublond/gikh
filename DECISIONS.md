@@ -958,3 +958,45 @@ Newest entries are at the bottom. IDs are never reused.
   then be run later, in a workspace at that waypoint's complete commit, without later
   waypoints' unimplemented tests failing there.
 
+## D-0035 — W05 design: the official form, the annotator, `fmt`, `verify`, C→B
+
+- **Date:** 2026-11-29
+- **Decided by:** design-w05 (claude-opus), accepted by orchestrator (claude-fable-5-2).
+  **Tentative** where it answers a question that is the user's (`QUESTIONS.md` E1–E7).
+- **Tasks:** tasks/0061-w05-design.md, tasks/0043-tolerant-lex-for-fmt.md
+- **Decision:** the design in `docs/fmt-and-verify.md` and the test plan in
+  `docs/w05-test-plan.md`. All 33 choices, each with alternatives and reason, are numbered in
+  `evidence/W05/design-report.md` section 2 and accepted as written. The ones that shape the
+  rest:
+  1. **Where the design doc's marker rule cannot hold, the text wins over the marker.** A line
+     that starts inside a multi-line string or comment gets no RLM, and a line that ends in a
+     `//` comment or inside a multi-line token gets no closing PDI, because either marker would
+     become part of the string or comment (rule 6). The isolate then ends with the line, which
+     Unicode's algorithm does anyway (items 1, 4). Blank lines carry RLM alone (item 2).
+  2. **A left-to-right run is one word that contains a left-to-right letter**, with a `#` or
+     `@` directly before it; each gets its own LRI…PDI. Numbers are not wrapped; regex literals
+     are (items 6–8).
+  3. **`fmt` changes code words only:** normalization and spelling never touch string text,
+     comments or regex literals. It does not flip slashes (its input is already Mode B), does
+     not apply final forms, and leaves whitespace and line ends alone (items 5, 11–13).
+  4. **A marker inside a name is rejected with its position**, as the design doc says, not
+     repaired; `verify` reports every such marker through a new repairing lexer built on the
+     existing one (items 15, 17; task 0043).
+  5. **Spellings come from a table compiled into the binary** (`gikh lexicon
+     --spelling-table`), like the keyword table, so `fmt` works in a project without the
+     lexicon files (item 19).
+  6. **C→B** uses the Mode C text, the keyword table, and only the `module` and `fallback`
+     entries of the source map, because module-name mangling cannot be reversed from the text
+     (״, ־ and ׳ all become `_`). It finishes with `fmt` (items 20–22).
+  7. **The build tools check "build form"** (markers and stored form), not spelling variants,
+     so adding a variant to the lexicon can never break a build or a locked fixture; `verify`
+     checks spellings (items 26–28).
+  8. **The six `.gikh` files under `Spikes/` must be replaced by their `gikh fmt` output** when
+     the build check lands, through a reviewed lock change, or W01.4–W01.8 would break. The
+     locked W04 build fixtures are already in build form.
+- **Alternatives:** listed per item in the report.
+- **Why:** the designer built a reference implementation that reproduces all six locked W04
+  golden files byte for byte, is idempotent on every fixture, and round-trips B→C→B byte for
+  byte on 27 texts; the marker placements were rendered with CoreText in a fixed left-to-right
+  paragraph and a first-strong paragraph before they were chosen.
+
