@@ -1,14 +1,14 @@
 +++
 id = "0086"
 title = "Pin verify's byte comparison with a test; round-trip every real keyword row in a check"
-status = "open"
+status = "in_progress"
 waypoint = "W06"
 kind = "test"
 priority = 2
-owner = ""
+owner = "tests-0085 (sonnet)"
 depends_on = []
 created = 2026-11-29T06:22:23Z
-updated = 2026-11-29T06:22:23Z
+updated = 2026-11-29T18:50:52Z
 evidence = []
 closed_reason = ""
 +++

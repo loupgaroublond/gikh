@@ -1,14 +1,14 @@
 +++
 id = "0101"
 title = "No locked test covers D-0053 (official spelling inside a compound; the two lookup spellings)"
-status = "open"
+status = "in_progress"
 waypoint = "W08"
 kind = "test"
 priority = 1
-owner = ""
+owner = "tests-w06 (sonnet)"
 depends_on = []
 created = 2026-11-29T18:44:03Z
-updated = 2026-11-29T18:44:03Z
+updated = 2026-11-29T18:50:52Z
 evidence = ["evidence/W06/review-2.md"]
 closed_reason = ""
 +++

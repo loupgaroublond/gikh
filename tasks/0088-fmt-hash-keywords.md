@@ -1,14 +1,14 @@
 +++
 id = "0088"
 title = "gikh fmt can still turn a name into a # keyword through a spelling variant"
-status = "open"
+status = "in_progress"
 waypoint = "W08"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "tests-0085 (sonnet), then an implementer"
 depends_on = ["0085"]
 created = 2026-11-29T17:20:04Z
-updated = 2026-11-29T17:20:04Z
+updated = 2026-11-29T18:50:52Z
 evidence = ["evidence/W05/0085-implementation-report.md"]
 closed_reason = ""
 +++
