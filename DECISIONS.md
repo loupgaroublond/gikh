@@ -1577,3 +1577,22 @@ Newest entries are at the bottom. IDs are never reused.
   `verify`: check W06.2 showed it on the real lexicon).
 - **Why:** the tool's output must pass the tool's own `verify`; the official spelling inside a
   compound changes no meaning.
+
+## D-0054 — A project lexicon whose words become one word after respelling is refused (tentative)
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w06's finding R2
+  (`evidence/W06/review-2.md`); tentative, a question about project lexicons for the user
+- **Tasks:** tasks/0102-lexicon-words-merged-by-respelling.md
+- **Decision:** since D-0047 a project lexicon's words are written in the official spelling.
+  Two entries with different words can then end as the same written word (`שאפן` "create" is
+  respelled onto `שאַפֿן`, another entry's word), two English names become one Yiddish name, and
+  `gikh to-english` returns one of them for both without a warning. `gikh to-yiddish` and
+  `gikh to-english` therefore check a `--lexicon` after respelling by the rules the lexicon
+  loader already applies to the words as written (one written word, one English word per
+  sense), and refuse it with exit status 1 and a message naming both entries. Not yet built;
+  tests first.
+- **Alternatives:** warn and go on (the round trip is then knowingly wrong); keep the first
+  entry (silent, as today).
+- **Why:** a conversion that cannot be undone must not happen silently; the real lexicon is
+  already checked this way when it is loaded.
