@@ -1,14 +1,14 @@
 +++
 id = "0077"
 title = "Draft suggestions for the words module names still lack"
-status = "open"
+status = "in_progress"
 waypoint = "W07"
 kind = "translation"
 priority = 0
-owner = ""
+owner = "translator-modules (opus)"
 depends_on = []
 created = 2026-11-29T01:58:36Z
-updated = 2026-11-29T01:58:36Z
+updated = 2026-11-29T02:00:47Z
 evidence = []
 closed_reason = ""
 +++
