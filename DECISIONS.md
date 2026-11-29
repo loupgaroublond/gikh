@@ -1596,3 +1596,34 @@ Newest entries are at the bottom. IDs are never reused.
   entry (silent, as today).
 - **Why:** a conversion that cannot be undone must not happen silently; the real lexicon is
   already checked this way when it is loaded.
+
+## D-0055 — Lock change: three `Package.resolved` files gain the swift-argument-parser pin
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from impl-w07's finding (claude-opus)
+- **Tasks:** tasks/0064-w07-implementation.md
+- **Reviewed by:** reviewer-d0048 (claude-opus), independent; sign-off in
+  `evidence/W00/review-13-d0055.md` for the three files with the SHA-256 values listed there
+- **Locked paths changed:** `Spikes/plugin-hello/Package.resolved`,
+  `Spikes/plugin-error/Package.resolved`,
+  `Tests/Fixtures/W04/builds/hello-package/Package.resolved`.
+- **Decision:** ביבליאָטעק is part of the root package, and its wrapper module for
+  ArgumentParser depends on that product, so the root package gains
+  `swift-argument-parser`, pinned exactly at 1.8.2 by URL (`docs/bibliotek-generator.md` §3.3,
+  §8.3). The three fixtures are packages that depend on the root by path; SwiftPM rewrites
+  their `Package.resolved` with the new pin, and check W01.4, which requires a build to leave
+  the tree unchanged, fails with the old files. Each file gains exactly that one pin (nine
+  lines) and nothing else. This is the rule D-0019 item 1 already set: when the root's
+  dependencies change, these files are regenerated. The reviewer reproduced the rewrite on a
+  scratch copy, twice, byte-identical to the proposed files, and confirmed the pinned revision
+  is the official tag.
+- **Alternatives:** ביבליאָטעק in a package of its own (against the design, W00.1 and W07.2;
+  the apps would need a second dependency); the ArgumentParser wrapper alone in another package
+  (splits the umbrella module); no ArgumentParser group (the command-line example loses its
+  Yiddish names).
+- **Why:** a locked file changes only to fix a genuine defect in it; these lockfiles are
+  derived from the root manifest and became stale when it changed. **Open, for the user later:**
+  every new dependency of the root package now needs this lock change. A fixture's
+  `Package.resolved` could instead be treated as derived (generated and checked for freshness
+  like the compiled tables, or not tracked); that changes the lock verifier or the "tree
+  unchanged" checks and needs its own decision.
