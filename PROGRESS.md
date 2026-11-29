@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T23:07Z.
+Last updated: 2026-11-29T23:36Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,7 +162,7 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T23:07Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T23:36Z:
 
 **Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
 limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
@@ -175,7 +175,7 @@ when W07 has delivered.
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-d0048 (opus) | Review of the lock change the fix of task 0105 forces: two expected wrapper files and one test gain `@_disfavoredOverload` (to be D-0059) | reads only | `evidence/W00/review-14-d0059.md` | 01:10Z |
+| impl-w07 (opus) | 0105: the fix of the W07 review's must-fix defects (D-0057, D-0058) against 24 locked tests and check W07.8; the per-file Mode C error count of the five apps measured again | `.worktrees/t0105` | `evidence/W07/0105-implementation-report.md` (in the workspace) | 04:40Z |
 
 **W07 is merged and checked; the independent review DISAGREES: W07 is not done.** The ביבליאָטעק generator (`gikh bridge`),
 the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
@@ -195,8 +195,9 @@ compile errors, not 22 (26 from these defects, the rest missing words and W09's 
 check ever called a wrapper. Must-fix: task 0105 (D-0057), tests first. Smaller points: task 0106. The tests are written and
 locked (24 test functions, check W07.8 with a client that calls wrappers; 551 tests in all, 12 fail
 at the head until the fix lands). Writing them found a fifth defect: 16 static wrappers on
-classes crash the compiler when called (D-0058). Next: the lock-change review, then the fix by
-impl-w07 in `.worktrees/t0105`, then the reviewer's second look.
+classes crash the compiler when called (D-0058). The lock change the fix forces is reviewed and applied (D-0059: two expected wrapper files, one
+test, and check W07.8, whose sweep would have gone blind). The head is red until the fix lands.
+Then: the reviewer's second look.
 
 **Task 0085 is closed.** `gikh fmt` leaves a variant of a keyword's word as written and warns;
 `verify` reports it (D-0045). 369 tests and all 58 non-GUI checks pass at `334e6ae`
