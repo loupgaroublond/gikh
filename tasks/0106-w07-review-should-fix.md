@@ -8,7 +8,7 @@ priority = 2
 owner = ""
 depends_on = ["0105"]
 created = 2026-11-29T22:19:56Z
-updated = 2026-11-29T22:19:56Z
+updated = 2026-11-29T23:36:11Z
 evidence = ["evidence/W07/review.md"]
 closed_reason = ""
 +++
@@ -24,3 +24,6 @@ From the independent W07 review (F5, F6, F7, F9, F10).
 - F9: SwiftUI's constant-range overloads are recognised by the SDK's own attribute.
 - F10: `docs/bibliotek-generator.md` says which host and SDK the generator assumes and how it fails on
   another.
+- From review 14 (D-0059): step 4 of check W07.8 refuses a wrapper of a disfavored original only for
+  functions, initializers and subscripts; it must read computed properties too (three such wrappers pass
+  that cross-check today), and the step needs minimums on its own counts. A reviewed lock change.
