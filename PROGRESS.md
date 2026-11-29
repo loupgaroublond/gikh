@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:33Z.
+Last updated: 2026-11-29T01:34Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,7 +167,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | (shell) | every check except the three GUI ones, on the merged W04 tree `e232bbe` | `.worktrees/checks` | job tmp `w04-merged-nongui.log` | 02:10Z |
-| checks-w05 (sonnet) | 0070: check scripts W05.1–W05.6 and W05.8, validated against a mock | `.worktrees/w05-checks` | job tmp `w05-checks-report.md` | 02:40Z |
 | design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
 | design-w08 (opus) | 0069: W08 design | `.worktrees/w08-design` | `evidence/W08/design-report.md` (in the workspace) | 03:07Z |
 
@@ -191,7 +190,9 @@ file names the W04 fixtures have. W04 is not reached yet: its review and its GUI
 **Prepared and waiting** (D-0034: tests join the branch only when their waypoint is next; their
 hashes are recorded on delivery):
 
-- W05: 46 tests and 58 fixtures in `.worktrees/w05-tests` (`evidence/W05/tests-report.md`).
+- W05: 46 tests and 58 fixtures in `.worktrees/w05-tests` (`evidence/W05/tests-report.md`), and
+  seven check scripts in `.worktrees/w05-checks` (`evidence/W05/checks-report.md`), each shown to
+  fail when a single marker is removed from an expected output.
 - W07: 52 tests and 14 fixtures in `.worktrees/w07-tests` (`evidence/W07/tests-report.md`); one
   test deferred until the W07 implementation adds the API it needs.
 - Designs accepted: W04 (D-0030), W05 (D-0035), W07 (D-0033). In progress: W06, W08.
