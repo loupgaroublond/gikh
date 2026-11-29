@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T18:14Z.
+Last updated: 2026-11-29T18:29Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,11 +162,12 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T18:14Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T18:29Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| impl-w06 (opus) | 0089 and 0090: phase 2, the fix (D-0051), against 29 locked tests and check W06.7 (the branch head fails 20 of those tests until it lands) | `.worktrees/t0089` | `evidence/W06/0089-implementation-report.md` (in the workspace) | 20:45Z |
+| reviewer-w06 (opus) | Follow-up review of the fix for its findings F1 and F2 (tasks 0089, 0090) at `6ba4e1f` | `.worktrees/w06-review` | `evidence/W06/review-2.md` (in the workspace) | 20:55Z |
+| orchestrator | every non-GUI check at `6ba4e1f` | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w06-0089.log` | 19:00Z |
 | impl-w07 (opus) | 0064 (with 0076): W07 implementation against the 67 held tests; real SDK generation; the five apps again with dictionaries 2 and 5 | `.worktrees/w07-impl` (on the held tests, change `rrvzmullxpky`) | `evidence/W07/implementation-report.md` (in the workspace) | 23:50Z |
 
 **Task 0085 is closed.** `gikh fmt` leaves a variant of a keyword's word as written and warns;
@@ -186,7 +187,9 @@ apps (42 of 42, no parse error in the Mode C) and found nothing bent. Must-fix F
 know D-0045, so `to-english` and `to-yiddish` can turn a name into a keyword (task 0089,
 D-0051). Should-fix F2: an operator declaration makes `to-yiddish` exit 1 (task 0090). Smaller
 points: task 0091. Every non-GUI check passes on the merged tree at `0a221f3`: 64 of 64 and the lock lines
-(`evidence/W06/check-non-gui-0a221f3.log`). W06 counts as done when 0089 has landed.
+(`evidence/W06/check-non-gui-0a221f3.log`). Tasks 0089 and 0090 are fixed at `e245fbd`, tests first (29 tests and check W06.7, locked before
+the fix; D-0051, D-0053): 425 tests pass and the five apps still round-trip 42 of 42. Their
+check run and the reviewer's second look are in progress.
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
