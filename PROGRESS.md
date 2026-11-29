@@ -167,6 +167,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | reviewer-w04 (opus) | 0048: independent review of W04 at `e232bbe`, with its own probes; no GUI | `.worktrees/w04-review` | `evidence/W04/review.md` | 03:15Z |
+| impl-w05 (opus) | 0071: W05 implementation against the 46 held tests (not on the branch until the W04 review is in) | `.worktrees/w05-impl` | `evidence/W05/implementation-report.md` (in the workspace) | 03:45Z |
 | design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
 | design-w08 (opus) | 0069: W08 design | `.worktrees/w08-design` | `evidence/W08/design-report.md` (in the workspace) | 03:07Z |
 
