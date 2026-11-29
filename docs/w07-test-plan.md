@@ -782,7 +782,7 @@ conformer order: `Stack` conforms on line 16, `Queue` on line 24.) The standard 
 bytes equal `pile/expected/״הויפן/״הויפן.swift` and `pile/expected/ביבליאטעק/ביבליאטעק.swift`,
 and a manifest whose `text` equals `pile/expected/manifest.yaml`. `BibliotekFormCheck` finds no
 violation in either expected file, and `BibliotekDictionary.derive` of them gives the manifest's
-5 dictionary entries (`#module Pile ↔ ״הויפן` at line 4, then lines 7, 9, 11, 17).
+5 dictionary entries (`#module Pile ↔ ״הויפן` at line 4, then lines 7, 9, 12, 18).
 
 **Form check:** `BibliotekFormCheck.violations(in:)`:
 
