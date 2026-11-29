@@ -1,14 +1,14 @@
 +++
 id = "0073"
 title = "Diagnostic rewriter writes a keyword's Yiddish word into names that are not keywords"
-status = "open"
+status = "in_progress"
 waypoint = "W05"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "tests-w04-followups (sonnet), then an implementer"
 depends_on = []
 created = 2026-11-29T01:46:27Z
-updated = 2026-11-29T01:46:27Z
+updated = 2026-11-29T01:50:20Z
 evidence = []
 closed_reason = ""
 +++

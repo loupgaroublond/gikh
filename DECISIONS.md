@@ -1100,3 +1100,29 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** each is the smallest reading that passes the locked tests and keeps output
   deterministic.
 
+## D-0039 — Two fixes from the W04 review: where swiftc runs, and which names a diagnostic rewrites
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w04's findings S1 and S2
+  (`evidence/W04/review.md`). **Tentative** for item 2, which changes a rule of the W04 design.
+- **Tasks:** tasks/0072-compile-relative-swiftc-paths.md,
+  tasks/0073-rewriter-keyword-words-in-names.md
+- **Decision:**
+  1. `gikh compile` runs the compiler in the caller's working directory, so relative paths in
+     the arguments after `--` mean what the caller wrote. Its intermediate files stay in the
+     temporary directory, and nothing may be left in the working directory.
+  2. In a rewritten diagnostic, a quoted English word is replaced by a keyword's Yiddish word
+     only if the file's source map has a `keyword` entry whose Mode C text is that word, that
+     is, only if the file really uses that keyword. This replaces step 3.2 of
+     `docs/b-to-c.md` §6.3 (D-0030 item 5), which replaced every word that is any keyword's
+     English. A name such as `copy` or `none` that is not a keyword use in the file is left as
+     the compiler wrote it.
+  Both are added as new locked tests in a new file, written before the code; no existing
+  locked test is changed. If an existing locked test contradicts item 2, that item waits for a
+  reviewed lock change.
+- **Alternatives:** for 2, limit the rule to reserved keywords (then a contextual keyword the
+  file does use, such as `get`, stays English in messages); or skip words that are a `name`
+  entry in the map (misses names that come from other modules).
+- **Why:** a message must not name a word that appears nowhere in the source. The reviewer
+  showed `[1].copy()` reported as "has no member 'קאָפּירן'".
+

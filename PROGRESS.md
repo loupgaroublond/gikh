@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T01:46Z.
+Last updated: 2026-11-29T01:50Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,6 +167,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | impl-w05 (opus) | 0071: W05 implementation against the 46 held tests (not on the branch until the W04 review is in) | `.worktrees/w05-impl` | `evidence/W05/implementation-report.md` (in the workspace) | 03:45Z |
+| tests-w04-followups (sonnet) | 0072, 0073: tests for the two W04 review findings (D-0039) | `.worktrees/w04-followups` | job tmp `w04-followups-tests-report.md` | 02:35Z |
 | design-w06 (opus) | 0068: W06 design, with a prototype run over the five real apps | `.worktrees/w06-design` | `evidence/W06/design-report.md` (in the workspace) | 03:17Z |
 | design-w08 (opus) | 0069: W08 design | `.worktrees/w08-design` | `evidence/W08/design-report.md` (in the workspace) | 03:07Z |
 
@@ -238,6 +239,7 @@ run**, so tags will lag the work until then.
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0039](DECISIONS.md) two fixes from the W04 review: where swiftc runs; which names a diagnostic rewrites (part **tentative**)
 - [D-0038](DECISIONS.md) choices made while implementing W04 (one worth your eye: where the plugin looks for `gikh-fallbacks.yaml`)
 - [D-0037](DECISIONS.md) the lock verifier's pin moves to the commit of its last reviewed change (tag `w03-lock-done`)
 - [D-0036](DECISIONS.md) lock change: two W04 app fixtures and two W01 spike fixtures (reviewed)
