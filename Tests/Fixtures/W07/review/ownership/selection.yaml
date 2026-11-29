@@ -1,0 +1,9 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Box}
+  - {namespace: Kit.Box, english: "init(name:)"}
+  - {namespace: Kit.Box, english: "put(_:)"}
+  - {namespace: Kit.Box, english: "take(_:)"}
+  - {namespace: Kit.Box, english: "give(_:)"}
+  - {namespace: Kit.Box, english: "other(_:)"}
+# W07 review fixture selection (D-0057 item 2).

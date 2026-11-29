@@ -1,0 +1,19 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Gadget}
+  - {namespace: Kit.Gadget, english: shared}
+  - {namespace: Kit.Gadget, english: "make(count:)"}
+  - {namespace: Kit.Gadget, english: zone}
+  - {namespace: Kit, english: Tool}
+  - {namespace: Kit.Tool, english: shared}
+  - {namespace: Kit.Tool, english: "make(count:)"}
+  - {namespace: Kit, english: Box}
+  - {namespace: Kit.Box, english: empty}
+  - {namespace: Kit.Box, english: "make(count:)"}
+  - {namespace: Kit, english: Side}
+  - {namespace: Kit.Side, english: standard}
+  - {namespace: Kit.Side, english: "make(count:)"}
+  - {namespace: Kit, english: Shape}
+  - {namespace: Kit.Shape, english: unit}
+  - {namespace: Kit.Shape, english: "make(count:)"}
+# W07 review fixture selection (D-0058).

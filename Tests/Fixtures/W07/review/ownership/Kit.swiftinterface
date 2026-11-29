@@ -1,0 +1,16 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct Box {
+  public init()
+  public init(name: __shared Swift::String)
+  public func put(_ value: __owned Swift::Int)
+  public func take(_ value: borrowing Swift::Int)
+  public func give(_ value: consuming Swift::Int)
+  public func other(_ value: Swift::Int)
+}

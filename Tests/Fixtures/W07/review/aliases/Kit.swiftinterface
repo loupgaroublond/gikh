@@ -1,0 +1,22 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct ReadConfig : Swift::Sendable {
+  public init()
+}
+public struct Context<V> where V : Kit::Document {
+  public init()
+}
+public protocol Document {
+  associatedtype Snapshot
+  typealias ReadConfiguration = Kit::ReadConfig
+  typealias Context = Kit::Context<Self>
+  typealias Item = Self.Snapshot
+  init(configuration: Self.ReadConfiguration)
+  func make(context: Self.Context) -> Self.Snapshot
+}

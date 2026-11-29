@@ -1,0 +1,56 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+open class Gadget {
+  public init()
+  public static var shared: Kit::Gadget {
+    get
+  }
+  public static func make(count: Swift::Int) -> Kit::Gadget
+  open class var zone: Swift::Int {
+    get
+  }
+  @objc deinit
+}
+final public class Tool {
+  public init()
+  public static var shared: Kit::Tool {
+    get
+  }
+  public static func make(count: Swift::Int) -> Kit::Tool
+  @objc deinit
+}
+public struct Box {
+  public init()
+  public static var empty: Kit::Box {
+    get
+  }
+  public static func make(count: Swift::Int) -> Kit::Box
+}
+public enum Side {
+  case leading
+  public static var standard: Kit::Side {
+    get
+  }
+  public static func make(count: Swift::Int) -> Kit::Side
+  public static func == (a: Kit::Side, b: Kit::Side) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public protocol Shape {
+}
+extension Kit::Shape {
+  public static var unit: Swift::Int {
+    get
+  }
+  public static func make(count: Swift::Int) -> Swift::Int
+}
+extension Kit::Side : Swift::Equatable {}
+extension Kit::Side : Swift::Hashable {}

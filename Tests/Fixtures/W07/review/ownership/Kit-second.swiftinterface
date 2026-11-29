@@ -1,0 +1,10 @@
+// A second interface of module Kit, as a Clang part would add one: the same members as
+// Kit.swiftinterface without the ownership words, and other(_:) with another type.
+import Swift
+extension Kit::Box {
+  public init(name: Swift::String)
+  public func put(_ value: Swift::Int)
+  public func take(_ value: Swift::Int)
+  public func give(_ value: Swift::Int)
+  public func other(_ value: Swift::Double)
+}

@@ -1,0 +1,8 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Document}
+  - {namespace: Kit.Document, english: ReadConfiguration}
+  - {namespace: Kit.Document, english: Context}
+  - {namespace: Kit.Document, english: Item}
+  - {namespace: Kit.Document, english: Snapshot}
+# W07 review fixture selection (D-0057 item 4).

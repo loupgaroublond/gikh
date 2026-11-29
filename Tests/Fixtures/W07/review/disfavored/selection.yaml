@@ -1,0 +1,17 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Box}
+  - {namespace: Kit.Box, english: "init()"}
+  - {namespace: Kit.Box, english: "init(value:)"}
+  - {namespace: Kit.Box, english: "init(_:label:)"}
+  - {namespace: Kit.Box, english: "count(of:)"}
+  - {namespace: Kit.Box, english: "make(value:)"}
+  - {namespace: Kit.Box, english: value}
+  - {namespace: Kit.Box, english: size}
+  - {namespace: Kit.Box, english: "subscript(slot:)"}
+  - {namespace: Kit.Box, english: "make(item:)"}
+  - {namespace: Kit, english: Side}
+  - {namespace: Kit.Side, english: leading}
+  - {namespace: Kit.Side, english: "custom(_:)"}
+  - {namespace: Kit, english: "log(value:)"}
+# W07 review fixture selection (D-0057 item 1).

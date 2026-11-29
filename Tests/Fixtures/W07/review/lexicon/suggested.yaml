@@ -1,0 +1,46 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: קעסטל, english: box, note: placeholder}
+  - {yiddish: ווערט, english: value, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}
+  - {yiddish: פון, english: of, note: placeholder}
+  - {yiddish: זאך, english: item, note: placeholder}
+  - {yiddish: מאך, english: make, note: placeholder}
+  - {yiddish: גרייס, english: size, note: placeholder}
+  - {yiddish: שפאלט, english: slot, note: placeholder}
+  - {yiddish: זייט, english: side, note: placeholder}
+  - {yiddish: פארנט, english: leading, note: placeholder}
+  - {yiddish: אייגן, english: custom, note: placeholder}
+  - {yiddish: צעטל, english: label, note: placeholder}
+  - {yiddish: טעקסט, english: text, note: placeholder}
+  - {yiddish: לאג, english: log, note: placeholder}
+  - {yiddish: נאמען, english: name, note: placeholder}
+  - {yiddish: לייג, english: put, note: placeholder}
+  - {yiddish: נעם, english: take, note: placeholder}
+  - {yiddish: גיב, english: give, note: placeholder}
+  - {yiddish: אנדער, english: other, note: placeholder}
+  - {yiddish: גלאט, english: plain, note: placeholder}
+  - {yiddish: גערעכנט, english: computed, note: placeholder}
+  - {yiddish: געענדערט, english: modified, note: placeholder}
+  - {yiddish: לייען, english: read, note: placeholder}
+  - {yiddish: נאר, english: only, note: placeholder}
+  - {yiddish: טייטל, english: pointer, note: placeholder}
+  - {yiddish: געטייטלט, english: pointee, note: placeholder}
+  - {yiddish: ביי, english: at, note: placeholder}
+  - {yiddish: דאקומענט, english: document, note: placeholder}
+  - {yiddish: קאנפיגוראציע, english: configuration, note: placeholder}
+  - {yiddish: קאנטעקסט, english: context, note: placeholder}
+  - {yiddish: בילד, english: snapshot, note: placeholder}
+  - {yiddish: געביטן, english: changed, note: placeholder}
+  - {yiddish: צעל, english: cell, note: placeholder}
+  - {yiddish: גאדזשעט, english: gadget, note: placeholder}
+  - {yiddish: געטיילט, english: shared, note: placeholder}
+  - {yiddish: זאנע, english: zone, note: placeholder}
+  - {yiddish: געצייג, english: tool, note: placeholder}
+  - {yiddish: ליידיק, english: empty, note: placeholder}
+  - {yiddish: נארמאל, english: standard, note: placeholder}
+  - {yiddish: איינהייט, english: unit, note: placeholder}
+  - {yiddish: פארעם, english: shape, note: placeholder}
+# W07 review fixture lexicon (task 0105). Every word is a placeholder for testing only.

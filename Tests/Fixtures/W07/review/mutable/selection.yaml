@@ -1,0 +1,16 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Box}
+  - {namespace: Kit.Box, english: plain}
+  - {namespace: Kit.Box, english: computed}
+  - {namespace: Kit.Box, english: modified}
+  - {namespace: Kit.Box, english: readOnly}
+  - {namespace: Kit.Box, english: "subscript(slot:)"}
+  - {namespace: Kit.Box, english: "subscript(item:)"}
+  - {namespace: Kit.Box, english: "subscript(value:)"}
+  - {namespace: Kit, english: Pointer}
+  - {namespace: Kit.Pointer, english: pointee}
+  - {namespace: Kit.Pointer, english: "subscript(at:)"}
+  - {namespace: Kit, english: Cell}
+  - {namespace: Kit.Cell, english: changed}
+# W07 review fixture selection (D-0057 item 3).

@@ -1,0 +1,45 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct Box {
+  public init()
+  public var plain: Swift::Int
+  public var computed: Swift::Int {
+    get
+    set
+  }
+  public var modified: Swift::Int {
+    get
+    _modify
+  }
+  public var readOnly: Swift::Int {
+    get
+  }
+  public subscript(slot i: Swift::Int) -> Swift::Int {
+    get
+    set
+  }
+  public subscript(item i: Swift::Int) -> Swift::Int {
+    get
+    _modify
+  }
+  public subscript(value i: Swift::Int) -> Swift::Int {
+    get
+  }
+}
+public struct Pointer {
+  public init(_ base: Swift::UnsafeMutablePointer<Swift::Int>)
+  public var pointee: Swift::Int {
+    unsafeAddress
+    nonmutating unsafeMutableAddress
+  }
+  public subscript(at i: Swift::Int) -> Swift::Int {
+    unsafeAddress
+    nonmutating unsafeMutableAddress
+  }
+}
