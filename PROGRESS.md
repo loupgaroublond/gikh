@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:29Z.
+Last updated: 2026-11-29T02:32Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -17,7 +17,7 @@ Run every check: `scripts/check.sh`.
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
-| **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented and merged (333 tests pass); non-GUI checks and the independent review next ◀ WE ARE HERE |
+| **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented and merged; every non-GUI check passes; under independent review ◀ WE ARE HERE |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | designed ahead (D-0041); a prototype round-trips all five real apps |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
 | **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
@@ -166,7 +166,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| (shell) | every check except the three GUI ones, on the merged W05 tree | `.worktrees/checks` | job tmp `w05-nongui.log` | 02:55Z |
 | reviewer-w05 (opus) | 0081: independent review of W05 at `a753727`, with tampering experiments and its own probes; no GUI | `.worktrees/w05-review` | `evidence/W05/review.md` | 04:15Z |
 | tests-0075 (sonnet) | 0075: tests for `private(set)` and the other modifier details, before the fix | `.worktrees/t0075` | job tmp `t0075-tests-report.md` | 03:30Z |
 | checks-w06 (sonnet) | 0083: W06 check scripts, validated against the prototype | `.worktrees/w06-checks` | job tmp `w06-checks-report.md` | 03:50Z |
@@ -186,12 +185,13 @@ C→B, the compiled spelling table, and the build-form check in the build tools.
 the merged tree. Landed in order: the 46 held tests (byte-identical to what their author
 delivered) committed alone and locked; the seven checks locked after their real run; the
 reviewed lock change for the six spike files, which `gikh fmt` rewrote (D-0042); then the code
-(D-0043). W05 is not reached yet: the full non-GUI run on the merged tree and the independent
-review remain, and `w05-done` cannot be tagged before `w04-done`.
+(D-0043). Every check except the three GUI ones passes on the merged tree: 56 of 56 plus the
+lock lines (`evidence/W05/check-non-gui.log`). W05 is not reached yet: the independent review
+is running, and `w05-done` cannot be tagged before `w04-done`.
 
 **Next, in order:**
 
-1. W05: every non-GUI check on the merged tree, then the independent review.
+1. W05: the independent review (running).
 2. W06, W07, W08 from their accepted designs and held tests; tasks 0075, 0076, 0079 and 0016 on
    the way.
 3. W09: convert the five example apps (their English originals are built), then W10 to W12.

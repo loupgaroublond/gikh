@@ -1,16 +1,16 @@
 +++
 id = "0071"
 title = "W05 implementation: fmt, the annotator, verify, C-to-B, the spelling table, the build-form check"
-status = "in_progress"
+status = "done"
 waypoint = "W05"
 kind = "feature"
 priority = 0
 owner = "impl-w05 (opus)"
 depends_on = ["0067", "0046"]
 created = 2026-11-29T01:42:58Z
-updated = 2026-11-29T02:20:30Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-29T02:32:01Z
+evidence = ["evidence/W05/implementation-report.md", "evidence/W05/check-non-gui.log", "evidence/W00/review-10-d0042.md"]
+closed_reason = "Implemented against the 46 locked tests and merged at a753727: 333 tests pass; every check except the three GUI ones passes on the merged tree at 6e4243a (56 of 56 plus the four lock lines), run by the orchestrator. The lock change for the six spike files was reviewed (D-0042). Review: task 0081"
 +++
 
 Implement `docs/fmt-and-verify.md` against the 46 held tests, in jj workspace `.worktrees/w05-impl`,
