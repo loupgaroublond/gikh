@@ -1,16 +1,16 @@
 +++
 id = "0088"
 title = "gikh fmt can still turn a name into a # keyword through a spelling variant"
-status = "in_progress"
+status = "done"
 waypoint = "W08"
 kind = "bug"
 priority = 1
 owner = "tests-0085 (sonnet), then an implementer"
 depends_on = ["0085"]
 created = 2026-11-29T17:20:04Z
-updated = 2026-11-29T18:50:52Z
-evidence = ["evidence/W05/0085-implementation-report.md"]
-closed_reason = ""
+updated = 2026-11-29T21:50:58Z
+evidence = ["evidence/W05/0088-tests-report.md", "evidence/W05/0088-implementation-report.md", "evidence/W07/check-non-gui-afad4a2.log"]
+closed_reason = "Fixed at ad3224f, tests first (D-0049): 18 tests and check W05.10 locked before the fix. Every non-GUI check passes at afad4a2."
 +++
 
 Found by impl-0085 (`evidence/W05/0085-implementation-report.md`, choice 5); rule in D-0049

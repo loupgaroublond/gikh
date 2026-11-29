@@ -1,16 +1,16 @@
 +++
 id = "0086"
 title = "Pin verify's byte comparison with a test; round-trip every real keyword row in a check"
-status = "in_progress"
+status = "done"
 waypoint = "W06"
 kind = "test"
 priority = 2
 owner = "tests-0085 (sonnet)"
 depends_on = []
 created = 2026-11-29T06:22:23Z
-updated = 2026-11-29T18:50:52Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-29T21:50:58Z
+evidence = ["evidence/W05/0088-tests-report.md", "evidence/W05/0088-implementation-report.md", "evidence/W07/check-non-gui-afad4a2.log"]
+closed_reason = "Done with task 0088: four locked tests pin the byte comparison through a seam in verify; check W05.10 sweeps every real keyword row and every real spelling row. Passes at afad4a2."
 +++
 
 From the W05 review (`evidence/W05/review.md`, N1 and N2). No test of its own pins the byte comparison

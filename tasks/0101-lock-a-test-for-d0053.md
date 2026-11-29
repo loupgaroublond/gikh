@@ -1,16 +1,16 @@
 +++
 id = "0101"
 title = "No locked test covers D-0053 (official spelling inside a compound; the two lookup spellings)"
-status = "in_progress"
+status = "done"
 waypoint = "W08"
 kind = "test"
 priority = 1
 owner = "tests-w06 (sonnet)"
 depends_on = []
 created = 2026-11-29T18:44:03Z
-updated = 2026-11-29T18:50:52Z
-evidence = ["evidence/W06/review-2.md"]
-closed_reason = ""
+updated = 2026-11-29T21:50:58Z
+evidence = ["evidence/W06/review-2.md", "evidence/W06/0101-tests-report.md", "evidence/W07/check-non-gui-afad4a2.log"]
+closed_reason = "Twelve locked tests pin D-0053; each of the reviewer s two tampering experiments turns a test red (shown on a scratch copy). Passes at afad4a2."
 +++
 
 From the second W06 review (`evidence/W06/review-2.md`, R1). Removing the official spelling in A→B, or the

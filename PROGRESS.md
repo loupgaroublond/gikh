@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T21:28Z.
+Last updated: 2026-11-29T21:50Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -19,7 +19,7 @@ Run every check: `scripts/check.sh`.
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: follows `w04-done` |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | implemented, every non-GUI check passes, independently reviewed twice (agrees); **not tagged**: follows `w05-done` |
-| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | design accepted (D-0033, D-0044), tests and checks written; implementation in progress ◀ WE ARE HERE |
+| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes; independent review in progress ◀ WE ARE HERE |
 | **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -162,7 +162,7 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T21:28Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T21:50Z:
 
 **Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
 limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
@@ -175,17 +175,19 @@ when W07 has delivered.
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| impl-w06 (opus) | 0101 and 0102: phase 2, the check of a project lexicon after respelling (D-0054), against 17 locked tests and check W06.8 (the head fails 3 of those tests until it lands) | `.worktrees/t0089` | `evidence/W06/0101-implementation-report.md` (in the workspace) | 00:00Z |
+| reviewer-w07 (opus) | 0066: independent review of W07 at the head: every exit check, own probes, the real SDK generation and the five apps reproduced | `.worktrees/w07-review` | `evidence/W07/review.md` (in the workspace) | 02:00Z |
 
-**W07 is merged; not yet checked or reviewed.** Its 67 tests, seven checks and two fixtures are
-locked (476 files); `W07.2.sh` was corrected by its author before the lock; three
-`Package.resolved` files changed by a reviewed lock change (D-0055). On the merged tree 527 tests
-run and 524 pass; the 3 failures are the locked tests of task 0102, not yet implemented. STILL TO
-DO, in this order: (1) phase 2 of tasks 0101/0102 (impl-w06, `.worktrees/t0089`, to be moved onto
-the head first); (2) one non-GUI check run in `.worktrees/checks` for it, task 0088 and W07, then
-close tasks 0088, 0086, 0101, 0102; (3) record the W07 implementer's 18 choices
-(`evidence/W07/implementation-report.md` §7) as a decision, and the deferred dictionary-5 test
-(second batch, by tests-w07); (4) the independent W07 review; (5) W08.
+**W07 is merged and checked; its review is running.** The ביבליאָטעק generator (`gikh bridge`),
+the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
+seven checks and two fixtures were locked before the merge; `W07.2.sh` was corrected by its
+author after its first real run; three `Package.resolved` files changed by a reviewed lock
+change (D-0055); the implementer's 18 choices are D-0056. 527 tests and every non-GUI check pass
+at `afad4a2` (74 of 74 and the lock lines; `evidence/W07/check-non-gui-afad4a2.log`). From the
+real SDK 845 symbols are selected and 782 wrapped; the five apps go to Yiddish and back byte for
+byte with no English name left. Not yet true: none of the five compiles fully as Mode C against
+the library (22 errors, mostly missing words: W09's work list), and `gikh compile` does not link
+the library (task 0104). The same check run closes tasks 0088, 0086, 0101 and 0102.
+Still to do for W07: the deferred dictionary-5 test (second batch), after the review.
 
 **Task 0085 is closed.** `gikh fmt` leaves a variant of a keyword's word as written and warns;
 `verify` reports it (D-0045). 369 tests and all 58 non-GUI checks pass at `334e6ae`
@@ -237,9 +239,6 @@ hashes are recorded on delivery):
 
 - W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`), and
   four check scripts with a goldens helper in `.worktrees/w08-checks` (`evidence/W08/checks-report.md`).
-- W07: 67 tests and 20 fixtures in `.worktrees/w07-tests`, amended for D-0044
-  (`evidence/W07/tests-amendment-report.md`); one test deferred until the W07 implementation adds the API it needs. Seven check scripts and
-  two spike fixtures in `.worktrees/w07-checks`, amended too (`evidence/W07/checks-amendment-report.md`).
 - Designs accepted for every waypoint through W08: W04 (D-0030), W05 (D-0035), W06 (D-0041),
   W07 (D-0033), W08 (D-0040).
 - The English originals of all five example apps, prepared for conversion: their visible text
