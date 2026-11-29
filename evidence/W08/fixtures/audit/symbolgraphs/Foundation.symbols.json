@@ -1,0 +1,59 @@
+{
+ "module": {
+  "name": "Foundation"
+ },
+ "relationships": [],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation3URLV"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "URL"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation3URLV15fileURLWithPathACSSh_tcfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "URL",
+    "init(fileURLWithPath:)"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation3URLV17lastPathComponentSSvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "URL",
+    "lastPathComponent"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation3URLV4pathSSvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "URL",
+    "path"
+   ]
+  }
+ ]
+}

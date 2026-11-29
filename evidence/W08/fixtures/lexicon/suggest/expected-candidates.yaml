@@ -1,0 +1,25 @@
+format: 1
+tier: candidates
+entries:
+  - yiddish: קאדירן
+    english: encode
+    note: "To convert into a coded form."
+    origin: loanword
+    register: "technical"
+    etymology: "From German kodieren."
+    alternatives: [פארשליסלען]
+
+  - yiddish: פארשליסלען
+    english: encode
+    note: "To put into a code."
+    origin: germanic
+    register: "common"
+    etymology: "From שליסל, key."
+    alternatives: [קאדירן]
+
+  - yiddish: טעקע
+    english: file
+    note: "A named collection of data on a disk."
+    origin: slavic
+    register: "common"
+    etymology: "From Polish teka, a folder."

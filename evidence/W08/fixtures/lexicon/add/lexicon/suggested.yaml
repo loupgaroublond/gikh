@@ -1,0 +1,31 @@
+format: 1
+tier: suggested
+entries:
+  - yiddish: רייזע
+    english: trip
+    note: A journey. Placeholder.
+
+  - yiddish: קראם
+    english: store
+    note: A place where things are kept. Placeholder.
+
+  - yiddish: צולייגן
+    english: add
+    note: To put something into a collection. Placeholder.
+
+  - yiddish: אריינלייגן
+    english: insert
+    note: To put something in at a place. Placeholder.
+
+  - yiddish: צאל
+    english: count
+    note: The number of elements. Placeholder.
+
+  - yiddish: גרויסע
+    english: big
+    note: Large. Placeholder.
+
+  - yiddish: אותיות
+    english: letters
+    note: Characters of an alphabet. Placeholder.
+# Fixture for the W08 locked tests. Every Yiddish word is a placeholder.

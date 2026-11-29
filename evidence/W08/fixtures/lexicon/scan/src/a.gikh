@@ -1,0 +1,6 @@
+אימפארט ״יסוד
+
+לאז נאמען = "Hello, world" // TODO: English in a comment is fine
+פונקציע גרוס(_ ווער: ״שטריקל) -> ״שטריקל {
+    צוריק ווער.uppercased()
+}

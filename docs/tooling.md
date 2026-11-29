@@ -1,0 +1,768 @@
+# Tooling: `gikh scan`, `gikh audit`, `gikh lexicon --add/--scan/--suggest`, `gikh to-hybrid` (W08)
+
+This document specifies the command-line tools of the design doc's "Tooling" section that no
+earlier waypoint document specifies, and says which document owns every other `gikh` command
+(§1). The Swift API is the skeleton in `Sources/GikhCore/{SymbolResolution,Scan,Audit,LexiconTools}.swift`
+and `Sources/gikh/ToolingCommands.swift`; the tests are planned in
+[`w08-test-plan.md`](w08-test-plan.md). The experiments behind every rule are in
+`evidence/W08/design-report.md` (cited as **E***n*). Other documents are cited as LF
+([`lexicon-format.md`](lexicon-format.md)), BG ([`bibliotek-generator.md`](bibliotek-generator.md)),
+BC ([`b-to-c.md`](b-to-c.md)) and FV ([`fmt-and-verify.md`](fmt-and-verify.md)).
+
+**About the Yiddish words in this document.** Every Yiddish word that is not in
+`lexicon/canonical.yaml` is a placeholder that shows a rule. No tool here invents a word:
+`--suggest` copies proposals from dictionary 4 into suggested and candidates (§5.4), and only the
+user writes canonical.
+
+---
+
+## 1. Every `gikh` command and the document that owns it
+
+| Command | What it does | Specified in |
+|---|---|---|
+| `gikh --version`, `gikh help` | version, usage | `Sources/gikh/main.swift` (W00/W01) |
+| `gikh transpile-for-build` | B→C for the build plugin | BC §8.1; build-form check FV §7 |
+| `gikh compile` | B→C→swiftc for one file, links ביבליאטעק | BC §8.2; FV §7; BG §16.1 (ביבליאטעק flags) |
+| `gikh fallbacks --check` | checks fallback tables and their tasks | BC §8.3 |
+| `gikh fmt` | the official form | FV §10 |
+| `gikh verify` | fmt-form check + byte-exact B→C→B | FV §6.5 |
+| `gikh to-yiddish` (Mode C input) | C→B | FV §10 |
+| `gikh to-yiddish` (Mode A input, directories) | A→B | the W06 document (written in parallel) |
+| `gikh to-english` | any mode → Mode A | the W06 document |
+| **`gikh to-hybrid`** | any mode → Mode C | **this document, §6** |
+| `gikh lexicon --check` | loads the three tiers, reports conflicts | `Sources/gikh/LexiconCommand.swift` (W02) |
+| `gikh lexicon --keyword-table` | prints the compiled keyword table | `docs/mode-b-lexer.md` §7.3 (W03) |
+| `gikh lexicon --spelling-table` | prints the compiled spelling table | FV §9 |
+| **`gikh lexicon --add`** | adds a name to `לעקסיקאן.yaml`, rejecting collisions | **§5.2** |
+| **`gikh lexicon --scan`** | untranslated names in `.gikh` files | **§5.3** |
+| **`gikh lexicon --suggest`** | proposals from dictionary 4 into suggested and candidates | **§5.4** |
+| **`gikh scan`** | framework symbols a Mode A codebase uses, covered or untranslated | **§3** |
+| **`gikh audit --compiled`** | framework symbols a Gikh build still uses in English | **§4** |
+| `gikh bridge --generate [--check]`, `--missing-words`, `--forms`, `--verify-dictionary`, `--lexicon-check`, `--coverage`, `--package-interface` | the ביבליאטעק generator and its checks | BG §14 |
+| `gikh bridge --diff` | the SDK diff ("compares `.swiftinterface` files between SDK versions") | BG §13, §14 |
+
+The design doc's list (Transpilation, Lexicon and dictionaries, Scanning and auditing,
+ביבליאטעק) has an owner for every line. W08.4 (`gikh bridge --generate` reproduces the committed
+ביבליאטעק byte for byte) is `gikh bridge --generate --check` (BG §14, §17); §7 adds only its
+check script.
+
+---
+
+## 2. Conventions for every command in this document
+
+- **Hand-parsed arguments** (D-0015), in the style of `Sources/gikh/main.swift`: options are
+  `--name value`; an unknown option, a missing value or a missing operand prints
+  `gikh: <message>` and the usage to standard error and exits **64**.
+- **Exit codes.** 0 = done and nothing to report as a failure; 1 = done, and the result is a
+  failure the caller asked about (an uncovered symbol, an untranslated name, a rejected
+  addition); 2 = could not do the job (an input missing or unreadable, no index store, a tool
+  failed); 64 = usage. Each command lists its own.
+- **Paths.** Relative paths are relative to the current directory. Defaults name files of the
+  Gikh repository (`bibliotek/…`, `lexicon/…`), so the commands are run from the repository root.
+  **No output contains an absolute path, a date, a time, a user name, an SDK build number or a
+  tool version**, unless a path given on the command line was itself absolute and is echoed as
+  given.
+- **Determinism.** Every list in every output is sorted as its section says; all text
+  comparisons for sorting are by **Unicode scalar values** (Swift: compare
+  `Array(s.unicodeScalars)` lexicographically by `.value`; never `String <`, which is locale-free
+  but compares by grapheme clusters and canonical equivalence). Output is UTF-8 with `\n` line
+  ends, no trailing spaces, and ends in exactly one `\n`.
+- **Messages** go to standard error, reports to standard output.
+
+---
+
+## 3. `gikh scan`
+
+### 3.1 What it does, and its one dependency
+
+`gikh scan` analyzes a Swift codebase in Mode A without changing it. For every **framework
+symbol** the code uses (a type, initializer, method, property, enum case or static member,
+property wrapper type, macro, or a protocol requirement or class member the code implements), it
+reports the symbol's dictionary-2 namespace and English signature (LF §7, BG §6.2) and whether it
+is **covered** (Mode B will have a Yiddish name for it) or **untranslated**, grouped by module
+(§3.5–§3.6).
+
+Its output feeds three consumers (§3.8): `bibliotek/selection.yaml` (W07.5), the translator's
+missing-word list, and `gikh lexicon --suggest --from-scan`.
+
+The only step that needs the compiler is **name resolution**, behind one protocol
+(`FrameworkSymbolResolver`, `Sources/GikhCore/SymbolResolution.swift`):
+
+> given a Mode A project and its build, list the framework symbols its sources use, with module,
+> namespace and signature.
+
+W08 provides two implementations: **index resolution** (§3.2–§3.3, with a build: exact) and
+**syntactic resolution** (§3.4, without a build: names only). Everything after resolution
+(classification, formats) is pure and takes a `SymbolResolution` value. W06 (A↔B, which also
+resolves names with the compiler's index) may supply its own resolver; nothing else changes.
+
+### 3.2 Reading the compiler's index store
+
+**Why the index store** (E1–E6; alternatives in the report, decision 1). The index store is what
+the compiler writes while it builds (Xcode, `xcodebuild` and SwiftPM all write one); it records
+every occurrence of every symbol with its USR, its Swift name (`fileExists(atPath:)`, also for
+Objective-C declarations), its kind, its roles (reference, call, **implicit**, definition) and
+its relations (**overrideOf**: the requirement a declaration implements). It needs no compiler
+arguments from Gikh: `gikh scan` reads what the project's own build produced.
+
+#### 3.2.1 The reader
+
+`libIndexStore.dylib` ships in the toolchain (`$(dirname $(xcrun --find swift))/../lib/libIndexStore.dylib`;
+Xcode 27.2: `…/XcodeDefault.xctoolchain/usr/lib/libIndexStore.dylib`) but no header. Gikh adds a
+**C target `CIndexStore`** to `Package.swift` (§7): a header declaring the 25 functions it uses
+with its own types, and a `.c` file that `dlopen`s the library at run time and calls through
+`dlsym` pointers. No link-time dependency, no package dependency (IndexStoreDB was rejected:
+a large C++ dependency with LMDB for a read Gikh does once). The exact source is
+`evidence/W08/experiments/idxdump/` (built with `-warnings-as-errors`, E2), to be copied into
+`Sources/CIndexStore/`.
+
+`IndexStoreReader.occurrences(root:)`:
+
+1. Every unit (`indexstore_store_units_apply_f`, sorted) that is **not a system unit**.
+2. For each unit, its record dependencies (kind 2) in order; for each record, every occurrence
+   (`indexstore_record_reader_occurrences_apply_f`), with the unit's module name, the record's
+   file path, line, column, roles, symbol kind, subkind, name, USR, and relations (roles, USR).
+3. A file path that starts with `<root>/` is given relative to `root`; any other path stays
+   absolute. A relative path therefore means "inside the root".
+
+The same occurrence may be recorded by several units (a file compiled for two targets); the
+reader keeps every one, and §3.3 aggregates.
+
+#### 3.2.2 Finding the store
+
+`--built <dir>` names a build directory. The store root is `<dir>` if it contains `v5/units` and
+`v5/records`; otherwise the unique directory at depth ≤ 4 below `<dir>` that does. Measured:
+SwiftPM (Swift 6.4.2) writes `.build/out/Products/Debug/index/store` or `.build/out/` depending
+on the build; `xcodebuild -derivedDataPath <dd>` writes `<dd>/Index.noindex/DataStore` (E3). No
+store: exit 2 with `gikh: no index store under <dir> (build with indexing: swift build
+--enable-index-store, or xcodebuild with -derivedDataPath)`. Several: exit 2 listing them.
+
+#### 3.2.3 The index dump format
+
+`IndexDump` turns occurrences into text and back, so fixtures can hold an index and
+`gikh scan --dump-index` can show one (debugging only):
+
+```
+# index-dump 1
+<module>\t<file>\t<line>\t<column>\t<roles>\t<kind>\t<subkind>\t<name>\t<usr>\t<relations>
+```
+
+Ten tab-separated fields per line; integers in decimal; `<relations>` is empty or
+`<roles>:<usr>` items joined by `;` (split each item at its first `:`). Example (from E7):
+
+```
+NoteTool	Sources/NoteTool/NoteTool.swift	15	35	65548	20	0	default	c:objc(cs)NSFileManager(cpy)defaultManager	65536:s:8NoteToolAAV4mainyyKFZ
+```
+
+### 3.3 Index resolution: from occurrences to symbols
+
+Input: the occurrences, the project root (a file is a **project file** if its path is relative
+and none of its components starts with `.`, which leaves out `.build/` and `.swiftpm/`), the
+symbol table, and `bibliotek/config.yaml`'s groups.
+
+**Step 1: uses.** For each occurrence in a project file, in order:
+
+- a. **Skip** if roles has `implicit` (256): the code does not spell it (string interpolation,
+  literal conversions, `Decodable` from `Codable`).
+- b. **A reference**: roles has `reference` (4) and neither `declaration` (1) nor `definition`
+  (2). Skip it if its USR is a project symbol (below), its kind is module (1) or parameter (25),
+  its subkind is 1013 (a generic parameter), or its name starts with letters and a `:`
+  (`getter:path`, `setter:x`: accessors; the property is recorded beside them). Otherwise it is a
+  use with context *reference*.
+- c. **An implementation**: roles has `declaration` or `definition`. For each relation with role
+  `overrideOf` (2048) whose USR is not a project symbol: a use of that USR with context
+  *requirement* if the symbol table marks it as a requirement or does not know it, otherwise
+  *override*. (`var body` in a `View` → `SwiftUI.View` `body`, requirement; `func run()` →
+  `ArgumentParser.AsyncParsableCommand` `run()`.)
+- d. **Synthesized conformance members.** A reference whose USR is a project symbol but has no
+  declaration occurrence in the project, and whose name is in this table, is a use of the
+  table's requirement, context *requirement* (the compiler synthesizes these in the project's
+  types; E8):
+
+  | name | namespace | signature | kind |
+  |---|---|---|---|
+  | `allCases` | `Swift.CaseIterable` | `allCases` | var |
+  | `rawValue` | `Swift.RawRepresentable` | `rawValue` | var |
+  | `init(rawValue:)` | `Swift.RawRepresentable` | `init(rawValue:)` | init |
+  | `hash(into:)` | `Swift.Hashable` | `hash(into:)` | func |
+  | `encode(to:)` | `Swift.Encodable` | `encode(to:)` | func |
+  | `init(from:)` | `Swift.Decodable` | `init(from:)` | init |
+
+**Project symbols** are the USRs with a declaration or definition occurrence in a project file,
+plus every USR that starts with `s:` + the decimal UTF-8 length + the name of a module of a
+project file's unit (`s:8TextTool…`), for ASCII module names. Relation USRs count too.
+
+**Step 2: kinds.** Index kinds used when the table does not know a symbol: 5 enum, 6 struct, 7
+class, 8 protocol, 11 type alias → `type`; 12 function, 16 instance method, 17 class method, 18
+static method → `func`; 13 variable, 19 instance property, 20 class property, 21 static property
+→ `var`; 22 constructor → `init`; 15 enum constant → `case`; 4 macro → `macro`. Any other kind is
+dropped.
+
+**Step 3: the symbol table** (`SymbolGraphTable`). USR → (module, extended module,
+`pathComponents`, kind, is-requirement), from **symbol graphs**:
+
+```
+xcrun swift-symbolgraph-extract -module-name <M> -target arm64-apple-macosx27.0 \
+      -sdk <sdk> -output-dir <cache>/<sdkVersion>/<M> -minimum-access-level public \
+      -skip-synthesized-members -skip-inherited-docs [-I <dir>]…
+```
+
+The graphs give the Swift name path of every declaration, Objective-C ones included, under the
+USR the index uses (`c:objc(cs)NSFileManager(cpy)defaultManager` → `["FileManager", "default"]`;
+`c:@E@NSStringCompareOptions@NSCaseInsensitiveSearch` → `["NSString", "CompareOptions",
+"caseInsensitive"]`), and for an extension member `swiftExtension.extendedModule`
+(`String.init(data:encoding:)` in Foundation's graph → extended module `Swift`). Measured: the 16
+modules of the examples' groups extract in 35 s into 112 MB (E5); they are cached per SDK
+version under `--cache` (default `.build/gikh/symbolgraphs`), never in the source tree.
+
+- a. **Which modules.** Every module of every group of `bibliotek/config.yaml`, in config order,
+  each with `-I` for every directory under `--built` that contains a `<M>.swiftmodule` (package
+  dependencies such as ArgumentParser), and each `--interface <file>` (a textual interface of a
+  module that is not in the SDK: copied to `<cache>/interfaces/<M>.swiftmodule/arm64-apple-macos.swiftinterface`,
+  `<M>` from its `-module-name` flag, and added with `-I`; E6).
+- b. **Loading.** The graph files of all modules sorted by file name (Unicode scalars); the first
+  graph that lists a USR wins. A symbol is a requirement if a `requirementOf` or
+  `optionalRequirementOf` relationship has it as source.
+- c. **On demand.** After the first pass, each still unknown `s:` USR whose mangling starts with
+  `<length><identifier>` that is not a project module and not yet extracted (`s:7Symbols…`) has
+  that module extracted too, once, and is looked up again.
+- d. **Imported C types.** An unknown USR `s:So<n><Name>…` (a member the importer synthesizes on
+  the C type `Name`, `CGPoint.init(x:y:)`) is resolved to the table's `c:` type whose
+  `pathComponents` is exactly `[Name]`; the signature is the occurrence's name.
+- e. Still unknown: the symbol is **unresolved**: namespace `?`, signature the occurrence's
+  name, kind from step 2.
+
+**Step 4: namespace and signature** (BG §6.2, so that they match dictionary 2 and the selection).
+For a symbol with module *M*, extended module *X* and path *p₁…pₙ*: the **home module** is *X*
+if present, else *M*; its **group** is the configuration group whose `modules` contain it. The
+prefix is the group's English name, or the home module itself when it is in no group (the entry
+is then `no-group`, §3.5). Namespace = prefix, followed by `.p₁…pₙ₋₁` when n > 1; signature =
+*pₙ*. A macro (graph kind `swift.macro`) has namespace `#macro` and the macro's group. Graph kinds
+map to scan kinds: `swift.struct|class|enum|protocol|typealias|associatedtype|actor` → `type`;
+`swift.func|method|type.method` → `func`; `swift.property|type.property|var` → `var`;
+`swift.init` → `init`; `swift.subscript|type.subscript` → `subscript`; `swift.enum.case` →
+`case`; `swift.macro` → `macro`; any other kind (operators `swift.func.op`, `swift.deinit`) is
+dropped, and so is a signature whose base name is not an identifier.
+
+**Step 5: aggregate.** One `ResolvedSymbol` per (namespace, signature, kind): its uses (file,
+line) sorted, its contexts (set of *requirement*, *override*), and whether it is unresolved.
+
+### 3.4 Syntactic resolution: no build
+
+Without `--built`, `gikh scan` parses the project's `.swift` files (project files as in §3.3,
+sorted by path) with swift-syntax and reports **names**, not declarations. Precision
+`syntactic`; every symbol is in group `?` and is never selectable. Collected, outside the
+project's own declarations:
+
+| Syntax | Symbol |
+|---|---|
+| a type name in a type position (`: String`, inheritance, generic arguments); each component of a member type `A.B` | `?` `A`, kind `type` (and `?.A` `B`) |
+| a call whose callee is a capitalized name `T(…)` or `T.init(…)` | `?` `T` `type`, and `?.T` `init(<labels>)` `init` |
+| any other call `f(…)` / `x.f(…)` / `.f(…)` | `?` `f(<labels>)` `func` (a lower-case callee not declared in the project) |
+| a member access that is not called, `x.p` / `.p` | `?` `p` `var` |
+| a member access or call on a capitalized name not declared in the project, `T.p` / `T.f(…)` | `?` `T` `type`, and `?.T` `p` `var` / `?.T` `f(<labels>)` `func` |
+| an attribute with a capitalized name `@State`, `@Argument(…)` | `?` `State` `type` |
+| a freestanding macro `#Predicate` | `#macro` `Predicate` `macro` |
+
+Labels are the call's argument labels, `_` for an unlabeled argument, and `_` for an unlabeled
+first trailing closure (`map { }` → `map(_:)`); later trailing closures add their labels. Left
+out: names declared anywhere in the project (types, functions, properties, cases, parameters,
+locals), keywords, `self`, `Self`, `super`, `$`-names, operators, attributes with a lower-case
+name (`@main`, `@escaping`), `import` lines.
+
+Known limits, by construction: call-site labels are not declaration labels (`write(to:)` for
+`write(to:options:)`), defaulted arguments disappear, members are not attached to their
+declaring type, and a project name that shadows a framework name hides it. The syntactic scan
+answers "which names would stay English", nothing more; W08.1's goldens use the index.
+
+**Status in syntactic mode:** *covered* if the manifest has a wrapped entry, or an unwrapped
+`no-rename-needed` symbol, with the same signature (for `?.T`, also with a namespace whose last
+component is `T`); otherwise *untranslated*. Reason `syntactic`; words as §3.5.2.
+
+**`gikh audit` without an index store** does not fall back to syntax: it exits 2 (§4.5). Its
+question ("which declarations does the build use in English") has no syntactic answer;
+`gikh lexicon --scan` (§5.3) is the syntactic tool for `.gikh` files.
+
+### 3.5 Classification
+
+#### 3.5.1 Status and reason
+
+Against `ScanDictionaries` (config, manifest = dictionary 2, dictionary 5, lexicon), first match:
+
+| Symbol | Status | Reason |
+|---|---|---|
+| unresolved | untranslated | `unresolved` |
+| kind `macro`, a dictionary-5 macro with the same base name | covered | `dictionary 5` |
+| kind `macro`, none | untranslated | `not-in-dictionary-5` |
+| home module in no group | untranslated | `no-group` |
+| a manifest **entry** with this namespace and English signature | covered | `wrapped` (fallback = the entry's `fallback`) |
+| a manifest **unwrapped** symbol, reason `no-rename-needed` | covered | `no-rename-needed` |
+| a manifest unwrapped symbol, any other reason | untranslated | its reason (`missing-words`, `ambiguous-words`, `deprecated`, `unavailable`, `variadic`, `unsupported-feature`); fallback = its class; words = its `words` |
+| anything else | untranslated | `not-selected` |
+
+**Selectable** (may be an item of `bibliotek/selection.yaml`): not unresolved, not a macro, not
+`no-group`, namespace does not start with `?` or `#`.
+
+#### 3.5.2 Words
+
+For reasons `not-selected`, `no-group`, `unresolved` and `syntactic` (untranslated only), when a
+lexicon is loaded: the **missing lookup keys** of the signature (`ScanWords.missingWords`): the
+base name unless it is `init` or `subscript`, then each label other than `_`; each split into
+parts at `_` and into segments by LF §5.1 step 2; for each word segment the lookup key (lower
+word as is, capitalized word lower-cased, acronym as is; digits skipped) that matches no
+`english` of `Lexicon.entries`; each key once, in order of first appearance. For manifest
+reasons the words are the manifest's `words`. Otherwise none.
+
+#### 3.5.3 The NOTE text
+
+`<reason>`, then, each only when non-empty and each preceded by `; `:
+`fallback: <classes joined by ", ">`, `implements: <contexts joined by ", ">` (sorted:
+`override`, `requirement`), `words: <words joined by ", ">`. Examples:
+`wrapped; fallback: requirement; implements: requirement`,
+`missing-words; fallback: untranslated; words: file, with`, `not-selected; words: JSON, encoder`.
+
+#### 3.5.4 Order
+
+Entries sorted by **group label** (the group's English name; the home module when it has no
+group; `?` for unresolved and syntactic symbols), then namespace, then signature text, then kind
+raw value, all by Unicode scalars.
+
+### 3.6 The three formats, byte for byte
+
+Golden examples of all three are in `w08-test-plan.md` §2.
+
+#### 3.6.1 `--format table` (the default)
+
+```
+gikh scan: <label>: <N> symbols, <C> covered, <U> untranslated (resolution: <index|syntactic>)
+
+<group label>: <c> covered, <u> untranslated
+<row>
+<row>
+
+<next group label>: …
+```
+
+- `<label>`: the last path component of each project directory, joined by `, `, in argument
+  order.
+- Before each group heading one empty line.
+- `<row>`: six columns STATUS (`covered`/`untranslated`), NAMESPACE, SIGNATURE, KIND, USES
+  (decimal count of uses), NOTE. The first five are each padded on the right with spaces to the
+  widest value of that column **in the whole report** (widths in Unicode scalars), columns are
+  joined by two spaces, NOTE is not padded, and trailing spaces are removed from the line.
+- With no symbol: the first line only.
+
+#### 3.6.2 `--format yaml`: a selection file with status comments
+
+```
+# GENERATED by `gikh scan`: <label> (resolution: <r>). Loads as bibliotek/selection.yaml.
+format: 1
+symbols:
+  # <group label>: <c> covered, <u> untranslated
+  - {namespace: <namespace>, english: "<signature>"}  # <status>: <kind>, uses: <n>; <note>
+  # <status>: <namespace> <signature>: <kind>, uses: <n>; <note>
+```
+
+- Entries in §3.5.4 order, a `  # <group heading>` line before each group.
+- A **selectable** entry is an item line, unless an earlier entry already wrote an item with the
+  same namespace and signature (two kinds), in which case it is a comment line like the others.
+  Non-selectable entries (macros, `no-group`, unresolved, syntactic) are comment lines.
+- `symbols:` is written `symbols: []` when there is no item line; the comment lines still follow.
+- The text loads with `BibliotekSelection.load` (BG §5): items have exactly `namespace` and
+  `english`, signatures are double-quoted, no item repeats.
+
+#### 3.6.3 `--format diff`: against the selection
+
+```
+--- <selection path as given>
++++ gikh scan: <label>
++  - {namespace: <namespace>, english: "<signature>"}
+-  - {namespace: <namespace>, english: "<signature>"}
+```
+
+The union of the selectable (namespace, signature) pairs of the scan and the items of the
+selection file (`--selection`, default `bibliotek/selection.yaml`), sorted by namespace then
+signature (Unicode scalars). A `+` line for a pair the scan uses and the selection lacks; a `-`
+line for a pair the selection has and the scan does not use; nothing for a pair in both. The
+text after the first character of a `+` line is a valid selection item line. With no
+difference, only the two header lines.
+
+The diff is against the selection because that is what the scan changes (§3.8). A `-` line
+means "no scanned project uses this"; it is meaningful when every project that feeds the
+selection is scanned in one run (§3.7).
+
+### 3.7 Command line
+
+```
+gikh scan <project> [--built <dir>] [<project> [--built <dir>]]...
+          [--interface <file.swiftinterface>]... [--format table|yaml|diff]
+          [--config <file>] [--manifest <file>] [--macros <file>] [--selection <file>]
+          [--lexicon <dir>] [--cache <dir>] [--dump-index]
+```
+
+- Each `--built` applies to the project before it. Either every project has `--built`
+  (resolution `index`) or none has (resolution `syntactic`); a mix is a usage error. Several
+  projects are scanned one by one and merged (`ScanReport.merge`): uses and contexts combined per
+  (namespace, signature, kind).
+- Defaults: `--config bibliotek/config.yaml`, `--manifest bibliotek/manifest.yaml`,
+  `--macros bibliotek/macros-and-selectors.yaml`, `--selection bibliotek/selection.yaml` (read
+  only for `diff`), `--lexicon lexicon` (words are computed only if the directory exists),
+  `--cache .build/gikh/symbolgraphs`, `--format table`.
+- `--interface`: §3.3 step 3a. `--dump-index`: prints the index dump of the first project's
+  build (§3.2.3) instead of a report.
+- Reads: the build's index store, the source files (syntactic), the YAML inputs, the symbol-graph
+  cache. Writes: only the cache. Never writes in a project.
+- SDK: `xcrun --sdk macosx --show-sdk-path` and the `Version` of its `SDKSettings.json` (as BG
+  §3.1, §9.1) name the cache directory.
+- Exit 0 with the report on standard output; 2 if an input cannot be read, no index store is
+  found, or `swift-symbolgraph-extract` fails for a configured module (its standard error is
+  passed on); 64 for usage.
+
+### 3.8 How the output is used
+
+1. **`bibliotek/selection.yaml` (W07.5).** From W08 on the selection is generated:
+
+   ```
+   gikh scan .mode-a/cli --built <dd-cli> .mode-a/swiftui --built <dd-swiftui> \
+             .mode-a/charts --built <dd-charts> .mode-a/swiftdata --built <dd-swiftdata> \
+             .mode-a/viewer --built <dd-viewer> --format yaml > bibliotek/selection.yaml
+   gikh bridge --generate
+   ```
+
+   where each `<dd-…>` is the `-derivedDataPath` of an `xcodebuild` of that Mode A app. The
+   comments are informative and may go stale after `--generate` (they describe the manifest the
+   scan saw); the items are what the generator reads. **W07.5.sh's step 2** ("provisional
+   cross-check until W08") becomes: the same `gikh scan` of the five apps with `--format diff`
+   prints no `+` line (every symbol the examples use is selected). Unresolved, `no-group` and
+   macro symbols are reported in the table and are W07's to classify (a config group, a
+   dictionary-5 entry, or a fallback task).
+2. **The translator's missing-word list.** `gikh bridge --missing-words` (BG §14) lists the
+   words of selected symbols. The scan adds the words of symbols not selected yet (`words:` in
+   the NOTE), so translation can start before the selection is regenerated.
+3. **`gikh lexicon --suggest --from-scan <scan.yaml>`** reads the words of a `--format yaml`
+   output (§5.4.2).
+
+---
+
+## 4. `gikh audit --compiled`
+
+### 4.1 What "a build uses" means (decision 6)
+
+The **index store of the Mode C build**. Measured on a Mode C client of a wrapper module (E9):
+a use of a ביבליאטעק name records the wrapper's own symbol (the `typealias`, the forwarding
+member), defined in a unit of the wrapper module; a name that Mode C still writes in English
+records the framework's symbol. So "symbols a build uses that ביבליאטעק does not cover" =
+occurrences in Mode C files whose symbol is declared neither in the project nor in ביבליאטעק.
+Rejected:
+
+- **The binary's undefined symbols** (`nm -u`, demangled): Objective-C methods are not symbols
+  (only selector strings: `fileExistsAtPath:`), `@_transparent`/`@inlinable` code leaves no
+  reference, and the list is full of runtime internals (`__DataStorage._bytes.getter`, type
+  metadata accessors). Not declaration-level. (E10: 1 098 undefined symbols for the CLI app,
+  `fileExists` not among them.)
+- **The Mode C text alone**: it shows English words, not which declaration they name; that is
+  `gikh lexicon --scan`'s syntactic job on Mode B, and W09x.10's fallback count.
+
+### 4.2 Inputs
+
+- The occurrences of every non-system unit of the store under `--compiled <dir>` (§3.2.2),
+  files relative to `<dir>`.
+- **Mode C files**: every occurrence file inside `<dir>` that ends in `.swift` and whose first
+  line is `#sourceLocation(file: "<path>", line: 1)` (BC §2). Its `.gikh` file is `<path>` made
+  relative to `--project` (default: the current directory); a path outside it stays as written.
+  Mode C line L is `.gikh` line L − 1 (BC §1.1).
+- **Excluded USRs**: those declared (declaration or definition role) in a Mode C file, and those
+  declared in a unit whose module is a ביבליאטעק module (the manifest's `modules[].compiled`).
+- Symbol table, config, manifest, dictionary 5: as `gikh scan` (§3.3, §3.7 defaults).
+
+Uses are collected as §3.3 step 1 (a–c) over Mode C files only, and resolved as steps 2–5.
+Initializers whose labels are all `_` (`init()`, `init(_:)`) are left out: Mode C spells only
+the type's Yiddish name for them.
+
+### 4.3 Status, first match
+
+| Symbol | Status | NOTE |
+|---|---|---|
+| unresolved | uncovered | `unresolved` |
+| macro with a dictionary-5 entry (same base name) | fallback | `dictionary 5; fallback: macro (task <its task>)` |
+| macro without | uncovered | `not-in-dictionary-5` |
+| home module in no group | uncovered | `no-group` |
+| has a context (*requirement* or *override*), and the manifest's `fallbackTasks` has a task for that class (the first context in sorted order) | fallback | `wrapped` or `not-selected`, then `; fallback: <class> (task <id>)` |
+| has a context, no task | uncovered | `fallback: <class> (no task)` |
+| a manifest entry | wrapped | `wrapped` |
+| manifest unwrapped `no-rename-needed` | left out | |
+| manifest unwrapped with a class that has a task | fallback | `<reason>; fallback: <class> (task <id>)` |
+| manifest unwrapped otherwise | uncovered | `<reason>` |
+| anything else | uncovered | `not-selected` |
+
+### 4.4 Format, byte for byte
+
+```
+gikh audit: <label>: <N> symbols used in English in Mode C: <F> fallback, <W> wrapped, <U> uncovered
+
+<row>
+```
+
+`<label>`: the last path component of `--project`. Rows sorted by namespace, signature, kind
+(Unicode scalars), seven columns STATUS, NAMESPACE, SIGNATURE, KIND, USES, FIRST
+(`<.gikh path>:<line>` of the earliest use by (path, line)), NOTE; padding and trailing-space
+rules as §3.6.1 (widths over all rows). With no row: the first line only, no empty line.
+
+### 4.5 Command line
+
+```
+gikh audit --compiled <build dir> [--project <dir>] [--config <file>] [--manifest <file>]
+           [--macros <file>] [--cache <dir>]
+```
+
+Defaults as §3.7. Exit 0 if no row is `uncovered`, 1 if one is, 2 if the store or an input
+cannot be read, 64 for usage. Writes only the symbol-graph cache.
+
+---
+
+## 5. `gikh lexicon --add`, `--scan`, `--suggest`
+
+### 5.1 Editing hand-reviewed YAML: append, never re-serialize (decision 9)
+
+The lexicon files and `לעקסיקאן.yaml` carry comments, blank lines and hand-chosen layout, and are
+reviewed as diffs. Yams cannot write a document back with its comments, so no tool re-serializes
+them. `YAMLAppend.appending(items:toList:in:)`:
+
+1. The list key must be the **last top-level key** of the file: a line `<key>:` or `<key>: []`
+   (nothing else on the line) after which every line is empty, a comment, or starts with a
+   space. Otherwise `listNotLast(key)`.
+2. If the line is `<key>: []`, it becomes `<key>:` (the only existing byte that changes).
+3. If the text does not end in `\n`, one is added.
+4. Each item is appended: `\n` first (one empty line) unless it is the first item of the list,
+   then the item text.
+
+The new text is then loaded with the normal loader and compared with the old entries plus the
+new ones; any difference is a bug and nothing is written. Files are written atomically.
+
+### 5.2 `gikh lexicon --add <english> <yiddish>`
+
+Adds one **name** to the project dictionary `<project>/לעקסיקאן.yaml` (dictionary 3, LF §8; LF
+§1 already names `--add` as its writer). The design doc's collision rule ("rejects an entry that
+collides") is about names: merging is "per namespace and per declaration signature".
+
+- `<english>` is qualified: `<namespace>.<signature>`, split at the last `.` that is not inside
+  parentheses (`ReiseApp.TripStore.add(trip:)` → `ReiseApp.TripStore` + `add(trip:)`).
+- `<yiddish>` is a signature of the same shape (`צולייגן(רייזע:)`); it is normalized
+  (`Orthography.normalize`) before anything else.
+
+#### 5.2.1 What is written
+
+The item, appended by §5.1 to the list `names`:
+
+```
+  - namespace: <namespace>
+    english: "<english signature>"
+    yiddish: "<yiddish signature>"
+    note: "<note>"
+```
+
+(`note` only with `--note`; values through `YAMLAppend.quoted`.) If the file does not exist it is
+created as `format: 1\nnames:\n` followed by the item.
+
+#### 5.2.2 Checks, in order, and their exact messages
+
+The CLI prints `gikh: lexicon --add: <message>` to standard error and exits 1.
+
+1. `<english>` has no `.` outside parentheses → `<english> is not qualified: write <namespace>.<signature>`
+2. the namespace is not valid namespace text (LF §7) → `invalid namespace '<namespace>'`
+3. a signature does not parse, or the two differ in shape → `invalid signature '<text>'` /
+   `the signatures differ in shape: <english signature> / <yiddish signature>`
+4. the existing file does not load → `<the loader error, as gikh lexicon --check prints it>`
+5. the new entry breaks an LF §8 value rule (Latin in the Yiddish, a format character, …) →
+   the same loader message
+6. a Yiddish word is in neither canonical nor suggested →
+   `<yiddish signature> uses words in neither canonical nor suggested: <words joined by ", ">`
+7. dictionaries 1, 2, 5 and the existing names already collide → `the dictionaries already collide before this addition: <message 8 or 9 for that pair>; run gikh verify`
+8. **collision, same Yiddish signature** (`NameMap` `duplicateYiddishName`) →
+   `collision in <namespace>: <english> = <yiddish> has the Yiddish signature of <english₁> = <yiddish₁> in <source₁>`
+9. **collision, same English signature** (`duplicateEnglishName`) →
+   `collision in <namespace>: <english> is already mapped to <yiddish₁> in <source₁>`
+
+where `<english>`/`<yiddish>` are the new entry's signatures, index 1 marks the earlier entry,
+and `<source₁>` is `the keyword table (dictionary 1)`, `ביבליאטעק (dictionary 2)`,
+`macros and selectors (dictionary 5)`, or `<file label>:<line>` for a project entry (the line of
+its `-`). The order of the merged list is dictionary 1, 2, 5, the existing names in file order,
+the new name last, so the new name is always the second of a pair. Examples (fixtures of
+`w08-test-plan.md` §3):
+
+```
+collision in ReiseApp.TripStore: insert(trip:) = צולייגן(רייזע:) has the Yiddish signature of add(trip:) = צולייגן(רייזע:) in לעקסיקאן.yaml:9
+collision in ReiseApp.TripStore: add(trip:) is already mapped to צולייגן(רייזע:) in לעקסיקאן.yaml:9
+collision in Swift.String: shout() = גרויסע־אותיות() has the Yiddish signature of uppercased() = גרויסע־אותיות() in ביבליאטעק (dictionary 2)
+```
+
+#### 5.2.3 Command line
+
+```
+gikh lexicon --add <english> <yiddish> [--note <text>] [--project <dir>] [--lexicon <dir>]
+             [--manifest <file>] [--macros <file>]
+```
+
+Defaults: `--project .`, `--lexicon lexicon`; dictionary 1 is `KeywordTable.compiled`; dictionaries
+2 and 5 are the compiled ones B→C uses (`compiledBibliotekManifestText`,
+`compiledMacrosAndSelectorsText`, BG §8.4) unless `--manifest`/`--macros` name files. Success:
+prints `added <namespace>.<english> = <yiddish> to <file>` and exits 0; rejection 1; unreadable
+input or unwritable file 2; usage 64. Writes only `לעקסיקאן.yaml`.
+
+### 5.3 `gikh lexicon --scan <path>...`
+
+Lists the untranslated names in `.gikh` files: every token of kind `word` or `poundKeyword`
+(W03 lexer, `ModeBLexer` with `KeywordTable.compiled`) that contains a **Latin letter** (an
+ASCII letter, or a letter of any Latin Unicode block: the W02.12 rule). String text, comments and
+regex literals are never looked at, so the allowed exceptions of W09x.5 (string-literal text,
+SF Symbol name strings, `MARK:`/`TODO:` in comments) never appear. English keywords appear
+(`func` is a word with Latin letters), and so does a half-translated name (`foo־זיצונג`).
+
+- Paths: as `gikh verify` (FV §6.5): files, or directories searched recursively for `*.gikh`,
+  skipping `.build` and directories starting with `.`; files in Unicode-scalar order of the path
+  as printed (`<the path as given>/<relative path>`).
+- Output: one line per name, `<file>:<line>:<column>: <name>` (column in Unicode scalars, as
+  `TextPosition`), in file order then position; then the summary
+  `<n> untranslated names (<d> distinct) in <k> of <m> files` (`d` = distinct texts).
+- A file that is not UTF-8 or does not lex: `<file>:<line>:<column>: error: <message>` (FV §6.3)
+  on standard error; the other files are still scanned.
+- Exit 0 if no name was found and every file was read; 1 if a name was found; 2 if a file could
+  not be read or lexed (2 wins); 64 for usage (no path, a non-`.gikh` file argument).
+
+This is the check W09x.5 needs ("finds zero Latin-letter keywords or names … every hit listed
+with `file:line`").
+
+### 5.4 `gikh lexicon --suggest` and dictionary 4
+
+#### 5.4.1 Dictionary 4: `lexicon/common-words.yaml`
+
+The design doc's "bundled reference list" of common words, read only by `--suggest`, never by
+the transpiler. Written by the translator lane (agents); its proposals are data, not approvals.
+
+```yaml
+format: 1
+words:
+  - english: encode
+    proposals:
+      - yiddish: קאדירן
+        note: To convert into a coded form.
+        origin: loanword
+        register: technical
+        etymology: From German kodieren.
+```
+
+Rules (`CommonWords.load`, errors as `GikhError` with LF §6 locations): top keys exactly `format`
+(`1`) and `words` (a list); each word exactly `english` (LF §3.3 English word rule) and
+`proposals` (a non-empty list); each proposal exactly `yiddish` (Y1–Y4, LF §6.2), `note`,
+`register`, `etymology` (non-empty) and `origin` (one of the five origins); one item per
+`english` (a second is `duplicateSense`). Until the translator fills it, the file is
+`format: 1\nwords: []\n`.
+
+#### 5.4.2 What `--suggest` does
+
+1. **Words.** With `--from-scan <file>`: every line of a `gikh scan --format yaml` text that
+   contains `; words: ` contributes the comma-and-space separated list after the last
+   `; words: ` (to the end of the line). Without it: the `words` of every manifest unwrapped
+   symbol with reason `missing-words`. Each word once; then sorted by Unicode scalars.
+2. **For each word** *w*:
+   - an entry of `Lexicon.entries` has `english` == *w* → `known`, nothing written;
+   - dictionary 4 has no proposal for *w* → `no proposal`, nothing written;
+   - otherwise the **first** proposal becomes a suggested entry, and **every** proposal a
+     candidates entry (skipping one whose `english` and `yiddish` a candidates entry already
+     has).
+3. **Texts appended** (§5.1), to `entries` of `suggested.yaml`:
+
+   ```
+     - yiddish: <yiddish>
+       english: <w>
+       note: "<note> Proposed by `gikh lexicon --suggest` from the common-words list, for the user to review."
+   ```
+
+   and of `candidates.yaml`, one per proposal in dictionary-4 order:
+
+   ```
+     - yiddish: <yiddish>
+       english: <w>
+       note: "<note>"
+       origin: <origin>
+       register: "<register>"
+       etymology: "<etymology>"
+       alternatives: [<the other proposals' yiddish, joined by ", ">]
+   ```
+
+   (`alternatives` only when there are others.)
+4. **Check.** `Lexicon.load(canonical:suggested:candidates:)` with the **unchanged canonical
+   text** and the two new texts must succeed with no more tier conflicts than before;
+   otherwise nothing is written and the command exits 1 with the load error.
+
+#### 5.4.3 Command line and output
+
+```
+gikh lexicon --suggest [--from-scan <scan.yaml>] [--lexicon <dir>] [--common-words <file>]
+                       [--manifest <file>]
+```
+
+Defaults: `--lexicon lexicon`, `--common-words lexicon/common-words.yaml`,
+`--manifest bibliotek/manifest.yaml`. Standard output, one line per word in order:
+`suggested: <w> = <yiddish> (candidates: <n>)`, `known: <w>`, `no proposal: <w>`; then
+`<s> suggested, <c> candidates, <k> known, <n> without a proposal`. Exit 0 (also when some words
+have no proposal), 1 if the check fails, 2 if an input is unreadable, 64 for usage.
+
+#### 5.4.4 The canonical guarantee
+
+`--suggest` never writes `canonical.yaml`: the code path has no canonical output
+(`SuggestionPlan` has no canonical field), the file is only read, and W08.2's check compares its
+SHA-256 before and after. The same holds for `--add` (it writes only `לעקסיקאן.yaml`) and for
+`--scan` (writes nothing).
+
+---
+
+## 6. `gikh to-hybrid`
+
+The design doc: "any mode → Mode C". A rendering for people; the build path is
+`transpile-for-build`.
+
+```
+gikh to-hybrid <file>
+```
+
+- `.gikh` input (Mode B): `BToC.transpile` (BC §8.1, with `KeywordTable.compiled`, the built-in
+  fallback table merged with the nearest `gikh-fallbacks.yaml`, and the compiled dictionaries),
+  written to standard output **without** the `#sourceLocation` header line and with the source
+  map discarded: a reader's copy, line L = `.gikh` line L.
+- `.swift` input whose first line starts with `#sourceLocation(file: "` (Mode C): the rest of
+  the file after the first line, unchanged.
+- Other `.swift` input (Mode A): A→B (the W06 API) then B→C as above. Until W06 is implemented:
+  exit 1 with `gikh: not Mode B or Mode C (Mode A input arrives with W06)`.
+- Errors as `transpile-for-build` (BC §8.1); exit 0, 1 on a transpiler error, 64 for usage. No
+  directories in this round (the design doc's `src/` examples are illustrative; one file at a
+  time keeps it standard-output only). Not part of W08's acceptance criteria; no locked test
+  beyond a smoke check in W08.1's script.
+
+---
+
+## 7. Changes to existing files (made by the implementer)
+
+- **`Package.swift`**: a new target `.target(name: "CIndexStore")` (path `Sources/CIndexStore`,
+  C, no dependencies, no linker settings: the library is `dlopen`ed), and `"CIndexStore"` added
+  to `GikhCore`'s dependencies. No package dependency is added (IndexStoreDB, decision 2).
+- **`Sources/gikh/main.swift`**: usage lines for the new commands; cases `"scan"` →
+  `exit(scanCommand(Array(arguments.dropFirst())))`, `"audit"` → `auditCommand`, `"to-hybrid"`.
+- **`Sources/gikh/LexiconCommand.swift`**: `lexiconCommand` dispatches `--add`, `--scan`,
+  `--suggest` to `lexiconAddCommand`, `lexiconScanCommand`, `lexiconSuggestCommand` before its
+  current two-argument check.
+- **`lexicon/common-words.yaml`**: new, `format: 1\nwords: []\n` until the translator fills it.
+- **`scripts/checks/W08.1.sh` … `W08.4.sh`**: new (`w08-test-plan.md`). `W07.5.sh` step 2 changes
+  as §3.8 says (a reviewed change if it is locked by then).
+- **`.gitignore`**: nothing (the cache is under `.build/`).
+
+---
+
+## 8. Questions for the user (each answered tentatively; nothing waits)
+
+Listed with reasons in `evidence/W08/design-report.md` §5: whether `--add` writes names
+(dictionary 3) or words (Q1; names); whether `gikh scan` groups by wrapper group or by declaring
+module (Q2; group); whether `--suggest` may write a suggested entry without a person choosing
+among proposals (Q3; yes, the first proposal, all as candidates); `Array.filter` and other
+members of underscored protocols (Q4; reported `unresolved`, W07's to decide); `to-hybrid` on
+directories (Q5; single files).

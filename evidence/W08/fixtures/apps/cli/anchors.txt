@@ -1,0 +1,8 @@
+ArgumentParser.AsyncParsableCommand run()
+ArgumentParser.NameSpecification shortAndLong
+Foundation.FileManager default
+Foundation.FileManager fileExists(atPath:)
+Foundation.NSString.CompareOptions caseInsensitive
+Foundation.URLSession data(from:delegate:)
+Swift print(_:separator:terminator:)
+Swift.CaseIterable allCases

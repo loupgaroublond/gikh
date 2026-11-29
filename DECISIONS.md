@@ -1133,3 +1133,45 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** a message must not name a word that appears nowhere in the source. The reviewer
   showed `[1].copy()` reported as "has no member 'קאָפּירן'".
 
+## D-0040 — W08 design: `scan`, `audit`, the lexicon subcommands, `to-hybrid`
+
+- **Date:** 2026-11-29
+- **Decided by:** design-w08 (claude-opus), accepted by orchestrator (claude-fable-5-2).
+  **Tentative** where it answers a question that is the user's (`QUESTIONS.md` F1–F5).
+- **Tasks:** tasks/0069-w08-design.md, tasks/0064-w07-implementation.md
+- **Decision:** the design in `docs/tooling.md` and the test plan in `docs/w08-test-plan.md`.
+  All 21 choices, each with alternatives and reason, are numbered in
+  `evidence/W08/design-report.md` section 4 and accepted as written. The ones that shape the
+  rest:
+  1. **`gikh scan` reads the compiler's index store** that the project's own build wrote, and
+     turns each used symbol into its Swift name path with symbol graphs cached per SDK. The
+     store is read through a small C target that loads the toolchain's library at run time; no
+     new package dependency (items 1–3). Xcode's and SwiftPM's stores of the same sources are
+     identical. Without a build, `scan` falls back to names only.
+  2. **Requirements a project implements count as uses** (`body`, `run()`, `id`), which is
+     exactly the list of `requirement` fallbacks W07 must account for (item 5).
+  3. **`scan --format yaml` is a valid selection file** for the wrapper generator, with each
+     symbol's status in comments, so the hand-written symbol lists are replaced by the tool's
+     output; `--format diff` is the change to the committed selection (item 7).
+  4. **`gikh audit --compiled` reads the index store of the Mode C build**: a Yiddish name
+     resolves to a wrapper, an English one to the framework, which is what remains uncovered
+     (item 6).
+  5. **Lexicon files are edited by minimal textual appends**, never re-serialized, because they
+     are reviewed as diffs (item 9). `lexicon --add` adds a name to the project dictionary and
+     rejects a collision in any of dictionaries 1, 2, 3, 5; `--scan` lists every Latin-letter
+     word in the code of `.gikh` files; `--suggest` writes to suggested and candidates only
+     (items 10–16).
+  6. **`gikh to-hybrid`**, which no other document specified, is defined here (item 19).
+- **What the experiments found that other waypoints must act on:** the wrapper generator's
+  configuration (W07) has no group for the `ObjectiveC` and `Symbols` modules, which the
+  examples use, and `CGPoint` is declared in CoreFoundation in this SDK; `Array.filter` is
+  declared on an underscored protocol that neither tool reads (F4). The hand-written symbol
+  lists of the CLI and SwiftUI examples had a few errors and many omissions (members listed
+  without their declaring protocol, shortened signatures); every difference is accounted for
+  in the report's E8.
+- **Alternatives:** listed per item in the report, with the mechanisms that were tried and
+  rejected (AST dumps, demangling, the API digester, the binary's undefined symbols).
+- **Why:** the index store is written by every build path Gikh uses, needs no compiler
+  arguments from Gikh, and is the only source that separates what the code spells from what
+  the compiler adds.
+

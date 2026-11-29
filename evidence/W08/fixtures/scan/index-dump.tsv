@@ -1,0 +1,53 @@
+# index-dump 1
+NoteTool	Sources/NoteTool/NoteTool.swift	1	8	4	1	0	Foundation	c:@M@Foundation	
+NoteTool	Sources/NoteTool/NoteTool.swift	3	8	770	22	0	init(title:created:)	s:8NoteTool0A0V5title7createdACSS_10Foundation4DateVtcfc	512:s:8NoteTool0A0V
+NoteTool	Sources/NoteTool/NoteTool.swift	3	8	2	6	0	Note	s:8NoteTool0A0V	
+NoteTool	Sources/NoteTool/NoteTool.swift	3	14	4	11	0	Codable	s:s7Codablea	
+NoteTool	Sources/NoteTool/NoteTool.swift	3	14	1284	8	0	Decodable	s:Se	1024:s:8NoteTool0A0V
+NoteTool	Sources/NoteTool/NoteTool.swift	3	14	1284	8	0	Encodable	s:SE	1024:s:8NoteTool0A0V
+NoteTool	Sources/NoteTool/NoteTool.swift	3	23	1028	8	0	CustomStringConvertible	s:s23CustomStringConvertibleP	1024:s:8NoteTool0A0V
+NoteTool	Sources/NoteTool/NoteTool.swift	4	9	33538	16	3	getter:title	s:8NoteTool0A0V5titleSSvg	33280:s:8NoteTool0A0V5titleSSvp
+NoteTool	Sources/NoteTool/NoteTool.swift	4	9	33538	16	4	setter:title	s:8NoteTool0A0V5titleSSvs	33280:s:8NoteTool0A0V5titleSSvp
+NoteTool	Sources/NoteTool/NoteTool.swift	4	9	514	19	0	title	s:8NoteTool0A0V5titleSSvp	512:s:8NoteTool0A0V
+NoteTool	Sources/NoteTool/NoteTool.swift	4	16	65540	6	0	String	s:SS	65536:s:8NoteTool0A0V5titleSSvp
+NoteTool	Sources/NoteTool/NoteTool.swift	5	9	33538	16	3	getter:created	s:8NoteTool0A0V7created10Foundation4DateVvg	33280:s:8NoteTool0A0V7created10Foundation4DateVvp
+NoteTool	Sources/NoteTool/NoteTool.swift	5	9	33538	16	4	setter:created	s:8NoteTool0A0V7created10Foundation4DateVvs	33280:s:8NoteTool0A0V7created10Foundation4DateVvp
+NoteTool	Sources/NoteTool/NoteTool.swift	5	9	514	19	0	created	s:8NoteTool0A0V7created10Foundation4DateVvp	512:s:8NoteTool0A0V
+NoteTool	Sources/NoteTool/NoteTool.swift	5	18	65540	6	0	Date	s:10Foundation4DateV	65536:s:8NoteTool0A0V7created10Foundation4DateVvp
+NoteTool	Sources/NoteTool/NoteTool.swift	7	9	2562	19	0	description	s:8NoteTool0A0V11descriptionSSvp	2048:s:s23CustomStringConvertibleP11descriptionSSvp;512:s:8NoteTool0A0V
+NoteTool	Sources/NoteTool/NoteTool.swift	7	22	65540	6	0	String	s:SS	65536:s:8NoteTool0A0V11descriptionSSvp
+NoteTool	Sources/NoteTool/NoteTool.swift	7	29	33282	16	3	getter:description	s:8NoteTool0A0V11descriptionSSvg	33280:s:8NoteTool0A0V11descriptionSSvp
+NoteTool	Sources/NoteTool/NoteTool.swift	8	9	74020	16	3	getter:title	s:8NoteTool0A0V5titleSSvg	73728:s:8NoteTool0A0V11descriptionSSvg
+NoteTool	Sources/NoteTool/NoteTool.swift	8	9	65548	19	0	title	s:8NoteTool0A0V5titleSSvp	65536:s:8NoteTool0A0V11descriptionSSvg
+NoteTool	Sources/NoteTool/NoteTool.swift	8	15	73764	16	0	uppercased()	s:SS10uppercasedSSyF	73728:s:8NoteTool0A0V11descriptionSSvg
+NoteTool	Sources/NoteTool/NoteTool.swift	13	8	770	22	0	init()	s:8NoteToolAAVABycfc	512:s:8NoteToolAAV
+NoteTool	Sources/NoteTool/NoteTool.swift	13	8	2	6	0	NoteTool	s:8NoteToolAAV	
+NoteTool	Sources/NoteTool/NoteTool.swift	14	17	514	18	0	main()	s:8NoteToolAAV4mainyyKFZ	512:s:8NoteToolAAV
+NoteTool	Sources/NoteTool/NoteTool.swift	15	23	65540	7	0	FileManager	c:objc(cs)NSFileManager	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	15	35	74084	17	3	getter:default	c:objc(cs)NSFileManager(cm)defaultManager	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	15	35	65548	20	0	default	c:objc(cs)NSFileManager(cpy)defaultManager	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	16	19	65540	6	0	URL	s:10Foundation3URLV	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	16	19	73764	22	0	init(fileURLWithPath:)	s:10Foundation3URLV15fileURLWithPathACSSh_tcfc	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	17	20	65540	6	0	Note	s:8NoteTool0A0V	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	17	20	73764	22	0	init(title:created:)	s:8NoteTool0A0V5title7createdACSS_10Foundation4DateVtcfc	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	17	25	65540	19	0	title	s:8NoteTool0A0V5titleSSvp	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	17	46	65540	19	0	created	s:8NoteTool0A0V7created10Foundation4DateVvp	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	17	55	65540	6	0	Date	s:10Foundation4DateV	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	17	55	73764	22	0	init()	s:10Foundation4DateVACycfc	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	18	24	65540	7	0	JSONEncoder	s:10Foundation11JSONEncoderC	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	18	24	73764	22	0	init()	s:10Foundation11JSONEncoderCACycfc	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	18	38	77924	16	0	encode(_:)	s:10Foundation11JSONEncoderC6encodeyAA4DataVxKSERzlF	73728:s:8NoteToolAAV4mainyyKFZ;4096:s:10Foundation11JSONEncoderC
+NoteTool	Sources/NoteTool/NoteTool.swift	18	45	74020	22	0	init(arrayLiteral:)	s:Sa12arrayLiteralSayxGxd_tcfc	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	19	18	73764	16	0	write(to:options:)	s:10Foundation4DataV5write2to7optionsyAA3URLV_So20NSDataWritingOptionsVtKF	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	20	26	74020	16	3	getter:title	s:8NoteTool0A0V5titleSSvg	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	20	26	65548	19	0	title	s:8NoteTool0A0V5titleSSvp	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	20	32	77924	16	0	split(separator:maxSplits:omittingEmptySubsequences:)	s:SlsSQ7ElementRpzrlE5split9separator9maxSplits25omittingEmptySubsequencesSay11SubSequenceQzGAB_SiSbtF	73728:s:8NoteToolAAV4mainyyKFZ;4096:s:SS
+NoteTool	Sources/NoteTool/NoteTool.swift	20	54	77924	16	0	map(_:)	s:SlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF	73728:s:8NoteToolAAV4mainyyKFZ;4096:s:Sa
+NoteTool	Sources/NoteTool/NoteTool.swift	20	60	65540	6	0	String	s:SS	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	20	60	73764	22	0	init(_:)	s:SSySSSshcfc	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	21	9	73764	12	0	print(_:separator:terminator:)	s:s5print_9separator10terminatoryypd_S2StF	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	21	23	77924	16	0	fileExists(atPath:)	c:objc(cs)NSFileManager(im)fileExistsAtPath:	73728:s:8NoteToolAAV4mainyyKFZ;4096:c:objc(cs)NSFileManager
+NoteTool	Sources/NoteTool/NoteTool.swift	21	46	74020	16	3	getter:path	s:10Foundation3URLV4pathSSvg	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	21	46	65548	19	0	path	s:10Foundation3URLV4pathSSvp	65536:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	21	59	74020	16	3	getter:count	s:Sa5countSivg	73728:s:8NoteToolAAV4mainyyKFZ
+NoteTool	Sources/NoteTool/NoteTool.swift	21	59	65548	19	0	count	s:Sa5countSivp	65536:s:8NoteToolAAV4mainyyKFZ

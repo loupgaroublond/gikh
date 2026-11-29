@@ -8,7 +8,7 @@ priority = 1
 owner = ""
 depends_on = ["0063","0046"]
 created = 2026-11-28T22:29:02Z
-updated = 2026-11-29T01:15:13Z
+updated = 2026-11-29T01:55:08Z
 evidence = []
 closed_reason = ""
 +++
@@ -24,3 +24,7 @@ its section 5.
 From the W05 design (`evidence/W05/design-report.md` section 5, item 6): every B→C rewrite of a name
 into English that W07 adds (dictionary-5 macros, selectors, `#Predicate` arguments) must be recorded in the
 source map as a `fallback` entry, or C→B and `verify` cannot undo it.
+
+From the W08 design (`evidence/W08/design-report.md` section 6, item 6; D-0040): `bibliotek/config.yaml`
+needs groups for the `ObjectiveC` and `Symbols` modules, which the examples use; `CGPoint` is declared in
+CoreFoundation in SDK 27.2; decide `Array.filter` (declared on `_ArrayProtocol`, QUESTIONS F4).

@@ -457,3 +457,33 @@ regex question (B1).
 **Default in use:** a blank line holds RLM alone ("every line starts with RLM"). Lines inside a
 multi-line string or comment get no marker, because it would become part of the text.
 
+## F. The command-line tools, from the W08 design
+
+Each is explained in `evidence/W08/design-report.md` (sections 4 to 6) and `docs/tooling.md`.
+
+### F1. What `gikh lexicon --add <english> <yiddish>` adds
+
+**Default in use:** a *name* in the project's own dictionary (`לעקסיקאן.yaml`), written as
+`<namespace>.<signature>`, which is where the design's collision rule applies. Adding a *word*
+would be a second command later.
+
+### F2. "Grouped by module" in `gikh scan`
+
+**Default in use:** the module a developer imports (`SwiftUI`), not the module that happens to
+declare the symbol (`SwiftUICore`).
+
+### F3. May `gikh lexicon --suggest` pick a suggestion without a person choosing?
+
+**Default in use:** yes: the first proposal becomes the suggested word and all proposals go to
+candidates for your review. It never writes to canonical.
+
+### F4. `Array.filter` and other members declared on underscored protocols
+
+The compiler resolves `filter` on an array to a protocol named `_ArrayProtocol`, which neither
+the symbol tables nor the wrapper generator read. **Default in use:** `scan` reports it as
+unresolved, and W07 decides whether to wrap it directly on `Array`.
+
+### F5. `gikh to-hybrid` on a directory
+
+**Default in use:** one file at a time, to standard output.
+

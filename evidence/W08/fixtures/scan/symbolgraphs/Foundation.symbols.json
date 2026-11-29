@@ -1,0 +1,163 @@
+{
+ "module": {
+  "name": "Foundation"
+ },
+ "relationships": [],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:objc(cs)NSFileManager"
+   },
+   "kind": {
+    "identifier": "swift.class"
+   },
+   "pathComponents": [
+    "FileManager"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:objc(cs)NSFileManager(cpy)defaultManager"
+   },
+   "kind": {
+    "identifier": "swift.type.property"
+   },
+   "pathComponents": [
+    "FileManager",
+    "default"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:objc(cs)NSFileManager(im)fileExistsAtPath:"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "FileManager",
+    "fileExists(atPath:)"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation11JSONEncoderC"
+   },
+   "kind": {
+    "identifier": "swift.class"
+   },
+   "pathComponents": [
+    "JSONEncoder"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation11JSONEncoderC6encodeyAA4DataVxKSERzlF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "JSONEncoder",
+    "encode(_:)"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation11JSONEncoderCACycfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "JSONEncoder",
+    "init()"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation3URLV"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "URL"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation3URLV15fileURLWithPathACSSh_tcfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "URL",
+    "init(fileURLWithPath:)"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation3URLV4pathSSvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "URL",
+    "path"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation4DataV5write2to7optionsyAA3URLV_So20NSDataWritingOptionsVtKF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Data",
+    "write(to:options:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Foundation"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation4DateV"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Date"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation4DateVACycfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "Date",
+    "init()"
+   ]
+  }
+ ]
+}

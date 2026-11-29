@@ -1,0 +1,8 @@
+format: 1
+tier: canonical
+entries:
+  - yiddish: פונקציע
+    english: func
+    keyword: true
+    note: Swift keyword `func`. Placeholder spelling for the W08 fixture.
+# Fixture for the W08 locked tests. Agents never write to the real canonical.yaml.

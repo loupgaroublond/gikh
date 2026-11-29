@@ -1,0 +1,281 @@
+gikh scan: RecipeBook: 268 symbols, 0 covered, 268 untranslated (resolution: index)
+
+?: 0 covered, 2 untranslated
+untranslated  ?                                 bounce                                                                          var        1   unresolved
+untranslated  ?                                 filter(_:)                                                                      func       1   unresolved
+
+CoreGraphics: 0 covered, 1 untranslated
+untranslated  CoreGraphics.CGLineCap            round                                                                           case       1   not-selected
+
+Foundation: 0 covered, 18 untranslated
+untranslated  Foundation                        CGPoint                                                                         type       5   not-selected
+untranslated  Foundation                        CGRect                                                                          type       1   not-selected
+untranslated  Foundation                        CGSize                                                                          type       3   not-selected
+untranslated  Foundation                        UUID                                                                            type       7   not-selected
+untranslated  Foundation.CGFloat                infinity                                                                        var        4   not-selected
+untranslated  Foundation.CGPoint                init(x:y:)                                                                      init       5   not-selected
+untranslated  Foundation.CGPoint                x                                                                               var        3   not-selected
+untranslated  Foundation.CGPoint                y                                                                               var        3   not-selected
+untranslated  Foundation.CGRect                 maxY                                                                            var        1   not-selected
+untranslated  Foundation.CGRect                 midX                                                                            var        5   not-selected
+untranslated  Foundation.CGRect                 midY                                                                            var        2   not-selected
+untranslated  Foundation.CGRect                 minY                                                                            var        2   not-selected
+untranslated  Foundation.CGRect                 width                                                                           var        1   not-selected
+untranslated  Foundation.CGSize                 height                                                                          var        3   not-selected
+untranslated  Foundation.CGSize                 init(width:height:)                                                             init       1   not-selected
+untranslated  Foundation.CGSize                 width                                                                           var        3   not-selected
+untranslated  Foundation.CGSize                 zero                                                                            var        2   not-selected
+untranslated  Foundation.UUID                   init()                                                                          init       4   not-selected
+
+Observation: 0 covered, 1 untranslated
+untranslated  #macro                            Observable()                                                                    macro      1   not-in-dictionary-5
+
+Swift: 0 covered, 30 untranslated
+untranslated  Swift                             Array                                                                           type       2   not-selected
+untranslated  Swift                             Bool                                                                            type       1   not-selected
+untranslated  Swift                             CaseIterable                                                                    type       1   not-selected
+untranslated  Swift                             Comparable                                                                      type       1   not-selected
+untranslated  Swift                             Double                                                                          type       8   not-selected
+untranslated  Swift                             Hashable                                                                        type       4   not-selected
+untranslated  Swift                             Identifiable                                                                    type       4   not-selected
+untranslated  Swift                             Int                                                                             type       3   not-selected
+untranslated  Swift                             KeyPath                                                                         type       1   not-selected
+untranslated  Swift                             MainActor                                                                       type       1   not-selected
+untranslated  Swift                             String                                                                          type       11  not-selected
+untranslated  Swift                             Void                                                                            type       2   not-selected
+untranslated  Swift                             max(_:_:)                                                                       func       1   not-selected
+untranslated  Swift                             min(_:_:)                                                                       func       2   not-selected
+untranslated  Swift.Array                       append(_:)                                                                      func       2   not-selected
+untranslated  Swift.Array                       init(_:)                                                                        init       1   not-selected
+untranslated  Swift.Array                       subscript(_:)                                                                   subscript  2   not-selected
+untranslated  Swift.BinaryFloatingPoint         formatted()                                                                     func       3   not-selected
+untranslated  Swift.Bool                        toggle()                                                                        func       2   not-selected
+untranslated  Swift.CaseIterable                allCases                                                                        var        1   not-selected; implements: requirement
+untranslated  Swift.Collection                  firstIndex(where:)                                                              func       2   not-selected
+untranslated  Swift.Identifiable                id                                                                              var        4   not-selected; implements: requirement
+untranslated  Swift.RandomAccessCollection      indices                                                                         var        1   not-selected
+untranslated  Swift.RangeReplaceableCollection  removeAll(where:)                                                               func       1   not-selected
+untranslated  Swift.RawRepresentable            rawValue                                                                        var        1   not-selected; implements: requirement
+untranslated  Swift.Sequence                    enumerated()                                                                    func       1   not-selected
+untranslated  Swift.Sequence                    first(where:)                                                                   func       1   not-selected
+untranslated  Swift.Sequence                    sorted(by:)                                                                     func       1   not-selected
+untranslated  Swift.String                      isEmpty                                                                         var        2   not-selected
+untranslated  Swift.StringProtocol              localizedCaseInsensitiveContains(_:)                                            func       1   not-selected
+
+SwiftUI: 0 covered, 216 untranslated
+untranslated  #macro                            State()                                                                         macro      13  not-in-dictionary-5
+untranslated  SwiftUI                           AngularGradient                                                                 type       1   not-selected
+untranslated  SwiftUI                           App                                                                             type       1   not-selected
+untranslated  SwiftUI                           Bindable                                                                        type       1   not-selected
+untranslated  SwiftUI                           Binding                                                                         type       4   not-selected
+untranslated  SwiftUI                           Button                                                                          type       6   not-selected
+untranslated  SwiftUI                           Capsule                                                                         type       2   not-selected
+untranslated  SwiftUI                           Circle                                                                          type       9   not-selected
+untranslated  SwiftUI                           Color                                                                           type       19  not-selected
+untranslated  SwiftUI                           ContentUnavailableView                                                          type       2   not-selected
+untranslated  SwiftUI                           DragGesture                                                                     type       1   not-selected
+untranslated  SwiftUI                           Environment                                                                     type       4   not-selected
+untranslated  SwiftUI                           ForEach                                                                         type       7   not-selected
+untranslated  SwiftUI                           Form                                                                            type       2   not-selected
+untranslated  SwiftUI                           Gesture                                                                         type       2   not-selected
+untranslated  SwiftUI                           GestureState                                                                    type       1   not-selected
+untranslated  SwiftUI                           HStack                                                                          type       6   not-selected
+untranslated  SwiftUI                           Image                                                                           type       3   not-selected
+untranslated  SwiftUI                           Label                                                                           type       5   not-selected
+untranslated  SwiftUI                           LabeledContent                                                                  type       1   not-selected
+untranslated  SwiftUI                           LinearGradient                                                                  type       1   not-selected
+untranslated  SwiftUI                           List                                                                            type       1   not-selected
+untranslated  SwiftUI                           LongPressGesture                                                                type       1   not-selected
+untranslated  SwiftUI                           MagnifyGesture                                                                  type       1   not-selected
+untranslated  SwiftUI                           Namespace                                                                       type       1   not-selected
+untranslated  SwiftUI                           NavigationLink                                                                  type       1   not-selected
+untranslated  SwiftUI                           NavigationSplitView                                                             type       1   not-selected
+untranslated  SwiftUI                           NavigationStack                                                                 type       2   not-selected
+untranslated  SwiftUI                           Path                                                                            type       2   not-selected
+untranslated  SwiftUI                           Picker                                                                          type       1   not-selected
+untranslated  SwiftUI                           RadialGradient                                                                  type       1   not-selected
+untranslated  SwiftUI                           Rectangle                                                                       type       1   not-selected
+untranslated  SwiftUI                           RoundedRectangle                                                                type       2   not-selected
+untranslated  SwiftUI                           Scene                                                                           type       1   not-selected
+untranslated  SwiftUI                           ScrollView                                                                      type       1   not-selected
+untranslated  SwiftUI                           Section                                                                         type       6   not-selected
+untranslated  SwiftUI                           Shape                                                                           type       1   not-selected
+untranslated  SwiftUI                           Slider                                                                          type       3   not-selected
+untranslated  SwiftUI                           Spacer                                                                          type       3   not-selected
+untranslated  SwiftUI                           State                                                                           type       1   not-selected
+untranslated  SwiftUI                           Stepper                                                                         type       1   not-selected
+untranslated  SwiftUI                           StrokeStyle                                                                     type       1   not-selected
+untranslated  SwiftUI                           Text                                                                            type       13  not-selected
+untranslated  SwiftUI                           TextField                                                                       type       4   not-selected
+untranslated  SwiftUI                           Toggle                                                                          type       3   not-selected
+untranslated  SwiftUI                           ToolbarItem                                                                     type       2   not-selected
+untranslated  SwiftUI                           VStack                                                                          type       6   not-selected
+untranslated  SwiftUI                           View                                                                            type       33  not-selected
+untranslated  SwiftUI                           ViewBuilder                                                                     type       2   not-selected
+untranslated  SwiftUI                           ViewModifier                                                                    type       1   not-selected
+untranslated  SwiftUI                           WindowGroup                                                                     type       1   not-selected
+untranslated  SwiftUI                           ZStack                                                                          type       4   not-selected
+untranslated  SwiftUI                           withAnimation(_:_:)                                                             func       3   not-selected
+untranslated  SwiftUI.Alignment                 leading                                                                         var        1   not-selected
+untranslated  SwiftUI.Alignment                 trailing                                                                        var        1   not-selected
+untranslated  SwiftUI.Angle                     degrees(_:)                                                                     func       3   not-selected
+untranslated  SwiftUI.AngularGradient           init(colors:center:angle:)                                                      init       1   not-selected
+untranslated  SwiftUI.Animatable                animatableData                                                                  var        1   not-selected; implements: requirement
+untranslated  SwiftUI.Animation                 easeInOut(duration:)                                                            func       3   not-selected
+untranslated  SwiftUI.Animation                 snappy                                                                          var        1   not-selected
+untranslated  SwiftUI.Animation                 spring                                                                          var        1   not-selected
+untranslated  SwiftUI.Animation                 spring(duration:bounce:blendDuration:)                                          func       2   not-selected; words: blend
+untranslated  SwiftUI.App                       body                                                                            var        1   not-selected; implements: requirement
+untranslated  SwiftUI.Axis                      vertical                                                                        case       1   not-selected
+untranslated  SwiftUI.Binding                   animation(_:)                                                                   func       1   not-selected
+untranslated  SwiftUI.Binding                   subscript(_:)                                                                   subscript  1   not-selected
+untranslated  SwiftUI.Button                    init(_:action:)                                                                 init       2   not-selected
+untranslated  SwiftUI.Button                    init(_:systemImage:action:)                                                     init       3   not-selected
+untranslated  SwiftUI.Button                    init(_:systemImage:role:action:)                                                init       1   not-selected
+untranslated  SwiftUI.ButtonRole                destructive                                                                     var        1   not-selected
+untranslated  SwiftUI.Capsule                   init(style:)                                                                    init       2   not-selected
+untranslated  SwiftUI.Circle                    init()                                                                          init       9   not-selected
+untranslated  SwiftUI.Color                     accentColor                                                                     var        1   not-selected
+untranslated  SwiftUI.Color                     black                                                                           var        2   not-selected
+untranslated  SwiftUI.Color                     clear                                                                           var        1   not-selected
+untranslated  SwiftUI.Color                     gradient                                                                        var        2   not-selected
+untranslated  SwiftUI.Color                     green                                                                           var        2   not-selected
+untranslated  SwiftUI.Color                     init(_:white:opacity:)                                                          init       1   not-selected
+untranslated  SwiftUI.Color                     init(hue:saturation:brightness:opacity:)                                        init       1   not-selected
+untranslated  SwiftUI.Color                     opacity(_:)                                                                     func       8   not-selected
+untranslated  SwiftUI.Color                     orange                                                                          var        1   not-selected
+untranslated  SwiftUI.Color                     primary                                                                         var        1   not-selected
+untranslated  SwiftUI.Color                     red                                                                             var        1   not-selected
+untranslated  SwiftUI.Color                     secondary                                                                       var        1   not-selected
+untranslated  SwiftUI.Color                     white                                                                           var        2   not-selected
+untranslated  SwiftUI.Color                     yellow                                                                          var        1   not-selected
+untranslated  SwiftUI.ContentUnavailableView    init(_:systemImage:description:)                                                init       2   not-selected
+untranslated  SwiftUI.DismissAction             callAsFunction()                                                                func       2   not-selected
+untranslated  SwiftUI.DragGesture               init(minimumDistance:coordinateSpace:)                                          init       1   not-selected; words: coordinate
+untranslated  SwiftUI.DragGesture.Value         translation                                                                     var        2   not-selected
+untranslated  SwiftUI.Edge.Set                  horizontal                                                                      var        1   not-selected
+untranslated  SwiftUI.Edge.Set                  vertical                                                                        var        1   not-selected
+untranslated  SwiftUI.Environment               init(_:)                                                                        init       4   not-selected
+untranslated  SwiftUI.EnvironmentValues         dismiss                                                                         var        1   not-selected
+untranslated  SwiftUI.Font                      bold()                                                                          func       3   not-selected
+untranslated  SwiftUI.Font                      caption                                                                         var        1   not-selected
+untranslated  SwiftUI.Font                      headline                                                                        var        2   not-selected
+untranslated  SwiftUI.Font                      largeTitle                                                                      var        2   not-selected
+untranslated  SwiftUI.Font                      system(size:weight:design:)                                                     func       1   not-selected; words: design
+untranslated  SwiftUI.Font                      title                                                                           var        1   not-selected
+untranslated  SwiftUI.Font                      title2                                                                          var        1   not-selected
+untranslated  SwiftUI.Font                      weight(_:)                                                                      func       1   not-selected
+untranslated  SwiftUI.Font.Weight               semibold                                                                        var        1   not-selected
+untranslated  SwiftUI.ForEach                   init(_:content:)                                                                init       3   not-selected
+untranslated  SwiftUI.ForEach                   init(_:id:content:)                                                             init       4   not-selected
+untranslated  SwiftUI.Form                      init(content:)                                                                  init       2   not-selected
+untranslated  SwiftUI.FormStyle                 grouped                                                                         var        2   not-selected
+untranslated  SwiftUI.Gesture                   onChanged(_:)                                                                   func       2   not-selected
+untranslated  SwiftUI.Gesture                   onEnded(_:)                                                                     func       3   not-selected
+untranslated  SwiftUI.Gesture                   updating(_:body:)                                                               func       1   not-selected
+untranslated  SwiftUI.HStack                    init(alignment:spacing:content:)                                                init       6   not-selected
+untranslated  SwiftUI.HorizontalAlignment       leading                                                                         var        4   not-selected
+untranslated  SwiftUI.Image                     init(systemName:)                                                               init       3   not-selected
+untranslated  SwiftUI.InsettableShape           strokeBorder(_:lineWidth:antialiased:)                                          func       2   not-selected; words: antialiased
+untranslated  SwiftUI.Label                     init(_:systemImage:)                                                            init       5   not-selected
+untranslated  SwiftUI.LabeledContent            init(_:content:)                                                                init       1   not-selected
+untranslated  SwiftUI.LinearGradient            init(colors:startPoint:endPoint:)                                               init       1   not-selected
+untranslated  SwiftUI.List                      init(selection:content:)                                                        init       1   not-selected
+untranslated  SwiftUI.LongPressGesture          init(minimumDuration:maximumDistance:)                                          init       1   not-selected; words: maximum
+untranslated  SwiftUI.MagnifyGesture            init(minimumScaleDelta:)                                                        init       1   not-selected; words: delta
+untranslated  SwiftUI.MagnifyGesture.Value      magnification                                                                   var        1   not-selected
+untranslated  SwiftUI.NavigationLink            init(value:label:)                                                              init       1   not-selected
+untranslated  SwiftUI.NavigationSplitView       init(sidebar:detail:)                                                           init       1   not-selected
+untranslated  SwiftUI.NavigationStack           init(root:)                                                                     init       2   not-selected
+untranslated  SwiftUI.Path                      addQuadCurve(to:control:)                                                       func       2   not-selected
+untranslated  SwiftUI.Path                      closeSubpath()                                                                  func       1   not-selected
+untranslated  SwiftUI.Path                      init()                                                                          init       1   not-selected
+untranslated  SwiftUI.Path                      move(to:)                                                                       func       1   not-selected
+untranslated  SwiftUI.Picker                    init(_:selection:content:)                                                      init       1   not-selected
+untranslated  SwiftUI.PrimitiveButtonStyle      plain                                                                           var        1   not-selected
+untranslated  SwiftUI.RadialGradient            init(colors:center:startRadius:endRadius:)                                      init       1   not-selected
+untranslated  SwiftUI.Rectangle                 init()                                                                          init       1   not-selected
+untranslated  SwiftUI.RoundedRectangle          init(cornerRadius:style:)                                                       init       2   not-selected
+untranslated  SwiftUI.ScrollView                init(_:content:)                                                                init       1   not-selected
+untranslated  SwiftUI.Section                   init(_:content:)                                                                init       6   not-selected
+untranslated  SwiftUI.Shape                     fill(_:style:)                                                                  func       6   not-selected
+untranslated  SwiftUI.Shape                     path(in:)                                                                       func       1   not-selected; implements: requirement
+untranslated  SwiftUI.Shape                     stroke(_:lineWidth:antialiased:)                                                func       1   not-selected; words: antialiased
+untranslated  SwiftUI.Shape                     stroke(_:style:antialiased:)                                                    func       1   not-selected; words: antialiased
+untranslated  SwiftUI.Shape                     trim(from:to:)                                                                  func       1   not-selected
+untranslated  SwiftUI.ShapeStyle                background                                                                      var        1   not-selected
+untranslated  SwiftUI.ShapeStyle                bar                                                                             var        1   not-selected
+untranslated  SwiftUI.ShapeStyle                secondary                                                                       var        3   not-selected
+untranslated  SwiftUI.ShapeStyle                white                                                                           var        2   not-selected
+untranslated  SwiftUI.ShapeStyle                yellow                                                                          var        1   not-selected
+untranslated  SwiftUI.Slider                    init(value:in:label:onEditingChanged:)                                          init       2   not-selected
+untranslated  SwiftUI.Slider                    init(value:in:step:onEditingChanged:)                                           init       1   not-selected
+untranslated  SwiftUI.Spacer                    init(minLength:)                                                                init       3   not-selected
+untranslated  SwiftUI.State                     init(initialValue:)                                                             init       1   not-selected
+untranslated  SwiftUI.Stepper                   init(_:value:in:step:onEditingChanged:)                                         init       1   not-selected
+untranslated  SwiftUI.StrokeStyle               init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)                     init       1   not-selected; words: join, miter
+untranslated  SwiftUI.Text                      font(_:)                                                                        func       4   not-selected
+untranslated  SwiftUI.Text                      foregroundStyle(_:)                                                             func       3   not-selected
+untranslated  SwiftUI.Text                      init(_:)                                                                        init       10  not-selected
+untranslated  SwiftUI.Text                      init(_:tableName:bundle:comment:)                                               init       3   not-selected
+untranslated  SwiftUI.Text                      monospacedDigit()                                                               func       1   not-selected
+untranslated  SwiftUI.TextField                 init(_:text:)                                                                   init       3   not-selected
+untranslated  SwiftUI.TextField                 init(_:text:axis:)                                                              init       1   not-selected
+untranslated  SwiftUI.Toggle                    init(_:isOn:)                                                                   init       3   not-selected
+untranslated  SwiftUI.ToolbarItem               init(placement:content:)                                                        init       2   not-selected
+untranslated  SwiftUI.ToolbarItemPlacement      cancellationAction                                                              var        1   not-selected
+untranslated  SwiftUI.ToolbarItemPlacement      confirmationAction                                                              var        1   not-selected
+untranslated  SwiftUI.Transition                combined(with:)                                                                 func       1   not-selected
+untranslated  SwiftUI.Transition                opacity                                                                         var        1   not-selected
+untranslated  SwiftUI.Transition                scale                                                                           var        2   not-selected
+untranslated  SwiftUI.UnitPoint                 center                                                                          var        3   not-selected
+untranslated  SwiftUI.UnitPoint                 top                                                                             var        1   not-selected
+untranslated  SwiftUI.VStack                    init(alignment:spacing:content:)                                                init       6   not-selected
+untranslated  SwiftUI.VerticalEdge              bottom                                                                          case       1   not-selected
+untranslated  SwiftUI.View                      animation(_:value:)                                                             func       4   not-selected
+untranslated  SwiftUI.View                      background(_:ignoresSafeAreaEdges:)                                             func       3   not-selected; words: edges
+untranslated  SwiftUI.View                      background(_:in:fillStyle:)                                                     func       2   not-selected
+untranslated  SwiftUI.View                      body                                                                            var        11  not-selected; implements: requirement
+untranslated  SwiftUI.View                      buttonStyle(_:)                                                                 func       1   not-selected
+untranslated  SwiftUI.View                      clipShape(_:style:)                                                             func       1   not-selected
+untranslated  SwiftUI.View                      clipped(antialiased:)                                                           func       1   not-selected; words: antialiased
+untranslated  SwiftUI.View                      contentShape(_:eoFill:)                                                         func       2   not-selected; words: eo
+untranslated  SwiftUI.View                      contextMenu(menuItems:)                                                         func       1   not-selected
+untranslated  SwiftUI.View                      disabled(_:)                                                                    func       1   not-selected
+untranslated  SwiftUI.View                      environment(_:)                                                                 func       1   not-selected
+untranslated  SwiftUI.View                      font(_:)                                                                        func       4   not-selected
+untranslated  SwiftUI.View                      foregroundStyle(_:)                                                             func       4   not-selected
+untranslated  SwiftUI.View                      formStyle(_:)                                                                   func       2   not-selected
+untranslated  SwiftUI.View                      frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)  func       5   not-selected
+untranslated  SwiftUI.View                      frame(width:height:alignment:)                                                  func       12  not-selected
+untranslated  SwiftUI.View                      gesture(_:including:)                                                           func       3   not-selected
+untranslated  SwiftUI.View                      id(_:)                                                                          func       1   not-selected
+untranslated  SwiftUI.View                      keyboardShortcut(_:modifiers:)                                                  func       1   not-selected; words: modifiers
+untranslated  SwiftUI.View                      labelsHidden()                                                                  func       1   not-selected
+untranslated  SwiftUI.View                      matchedGeometryEffect(id:in:properties:anchor:isSource:)                        func       1   not-selected
+untranslated  SwiftUI.View                      modifier(_:)                                                                    func       1   not-selected
+untranslated  SwiftUI.View                      navigationDestination(for:destination:)                                         func       1   not-selected
+untranslated  SwiftUI.View                      navigationTitle(_:)                                                             func       5   not-selected
+untranslated  SwiftUI.View                      offset(_:)                                                                      func       1   not-selected
+untranslated  SwiftUI.View                      offset(x:y:)                                                                    func       1   not-selected
+untranslated  SwiftUI.View                      onChange(of:initial:_:)                                                         func       1   not-selected
+untranslated  SwiftUI.View                      onTapGesture(count:perform:)                                                    func       2   not-selected
+untranslated  SwiftUI.View                      opacity(_:)                                                                     func       1   not-selected
+untranslated  SwiftUI.View                      overlay(_:alignment:)                                                           func       1   not-selected
+untranslated  SwiftUI.View                      padding(_:)                                                                     func       3   not-selected
+untranslated  SwiftUI.View                      padding(_:_:)                                                                   func       2   not-selected
+untranslated  SwiftUI.View                      phaseAnimator(_:content:animation:)                                             func       1   not-selected
+untranslated  SwiftUI.View                      rotationEffect(_:anchor:)                                                       func       3   not-selected
+untranslated  SwiftUI.View                      safeAreaInset(edge:alignment:spacing:content:)                                  func       1   not-selected
+untranslated  SwiftUI.View                      scaleEffect(_:anchor:)                                                          func       2   not-selected
+untranslated  SwiftUI.View                      searchable(text:placement:prompt:)                                              func       1   not-selected
+untranslated  SwiftUI.View                      shadow(color:radius:x:y:)                                                       func       3   not-selected
+untranslated  SwiftUI.View                      sheet(item:onDismiss:content:)                                                  func       1   not-selected
+untranslated  SwiftUI.View                      symbolEffect(_:options:value:)                                                  func       1   not-selected
+untranslated  SwiftUI.View                      tag(_:includeOptional:)                                                         func       3   not-selected; words: include
+untranslated  SwiftUI.View                      toolbar(content:)                                                               func       3   not-selected
+untranslated  SwiftUI.View                      transition(_:)                                                                  func       2   not-selected
+untranslated  SwiftUI.ViewModifier              Content                                                                         type       1   not-selected
+untranslated  SwiftUI.ViewModifier              body(content:)                                                                  func       1   not-selected; implements: requirement
+untranslated  SwiftUI.WindowGroup               init(_:makeContent:)                                                            init       1   not-selected
+untranslated  SwiftUI.ZStack                    init(alignment:content:)                                                        init       4   not-selected
