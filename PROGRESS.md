@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T02:13Z.
+Last updated: 2026-11-29T02:20Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -17,7 +17,7 @@ Run every check: `scripts/check.sh`.
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
-| **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | design accepted (D-0035), tests and checks written; being implemented ◀ WE ARE HERE |
+| **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented and merged (333 tests pass); non-GUI checks and the independent review next ◀ WE ARE HERE |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | designed ahead (D-0041); a prototype round-trips all five real apps |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
 | **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
@@ -166,7 +166,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-lockchg (opus) | 0071: review of the six spike files rewritten by `gikh fmt` (to become D-0042) | scratch copy; reads `.worktrees/w05-impl` | `evidence/W00/review-10-d0042.md` | 03:10Z |
 | (shell) | every check except the three GUI ones, on `f018fdd` (W04 with its review fixes) | `.worktrees/checks` | job tmp `w04-final-nongui.log` | 02:40Z |
 | prep-apps (opus) | 0078: the five English originals prepared for conversion (Yiddish visible text, sense choices, the `#if` block); built, never launched | `.mode-a/` | `evidence/W09/string-translations-report.md` | 04:05Z |
 
@@ -178,26 +177,24 @@ the `.gikh` file, found nothing bent, and agrees on W04.1–W04.6 (`evidence/W04
 two should-fix findings (tasks 0072 and 0073) are fixed, tests first (D-0039; checks W04.7, W04.8). What remains is the launch and screenshot of
 W04.4 (check W04.4b), which needs the screen: `w04-done` is tagged after that.
 
-**W05 is implemented in its workspace** (`.worktrees/w05-impl`; report
-`evidence/W05/implementation-report.md` there): 321 tests pass (the orchestrator re-ran them), no
-unimplemented W05 code is left, the held tests are byte-identical to what their author delivered,
-and all seven W05 scripts pass in a real run after their author fixed one of them
-(`evidence/W05/checks-real-run-report.md`). Not merged yet: the W04 review fixes have landed; next the W05 tests are locked, the
-scripts locked after their real run, and the spike-file lock change reviewed.
+**W05 is implemented and merged** (`a753727`): `gikh fmt` and the bidi annotator, `gikh verify`,
+C→B, the compiled spelling table, and the build-form check in the build tools. 333 tests pass on
+the merged tree. Landed in order: the 46 held tests (byte-identical to what their author
+delivered) committed alone and locked; the seven checks locked after their real run; the
+reviewed lock change for the six spike files, which `gikh fmt` rewrote (D-0042); then the code
+(D-0043). W05 is not reached yet: the full non-GUI run on the merged tree and the independent
+review remain, and `w05-done` cannot be tagged before `w04-done`.
 
 **Next, in order:**
 
-1. W05: the implementer works against the held tests now. When it delivers: commit and lock
-   the tests, lock the checks, review the spike-file lock change, merge, review the waypoint.
-2. W06, W07, W08 the same way, each from its accepted design; tasks 0072, 0073 and 0016 on the way.
+1. W05: every non-GUI check on the merged tree, then the independent review.
+2. W06, W07, W08 from their accepted designs and held tests; tasks 0075, 0076, 0079 and 0016 on
+   the way.
 3. W09: convert the five example apps (their English originals are built), then W10 to W12.
 
 **Prepared and waiting** (D-0034: tests join the branch only when their waypoint is next; their
 hashes are recorded on delivery):
 
-- W05: 46 tests and 58 fixtures in `.worktrees/w05-tests` (`evidence/W05/tests-report.md`), and
-  seven check scripts in `.worktrees/w05-checks` (`evidence/W05/checks-report.md`), each shown to
-  fail when a single marker is removed from an expected output.
 - W06: 27 tests (58 cases) and 19 fixtures in `.worktrees/w06-tests` (`evidence/W06/tests-report.md`);
   its check scripts are not written yet.
 - W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`).
@@ -250,6 +247,8 @@ run**, so tags will lag the work until then.
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0043](DECISIONS.md) choices made while implementing W05 (C→B restores `#selector`-style keywords)
+- [D-0042](DECISIONS.md) lock change: the six spike files written by `gikh fmt` (reviewed)
 - [D-0041](DECISIONS.md) W06 design: English to Yiddish and back; **all 42 files of the five real apps round-trip byte for byte in the prototype** (part **tentative**)
 - [D-0040](DECISIONS.md) W08 design: `scan` and `audit` read the compiler's index store; lexicon files edited by appends (part **tentative**)
 - [D-0039](DECISIONS.md) two fixes from the W04 review: where swiftc runs; which names a diagnostic rewrites (part **tentative**)

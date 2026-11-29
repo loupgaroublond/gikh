@@ -8,7 +8,7 @@ priority = 0
 owner = "impl-w05 (opus)"
 depends_on = ["0067", "0046"]
 created = 2026-11-29T01:42:58Z
-updated = 2026-11-29T01:42:58Z
+updated = 2026-11-29T02:20:30Z
 evidence = []
 closed_reason = ""
 +++
@@ -22,3 +22,8 @@ replaced by their `gikh fmt` output, to be judged by an independent reviewer.
 
 - 321 tests pass; W05.1–W05.6 and W05.8 pass; every earlier non-GUI check still passes; byte-exact
   comparisons throughout.
+
+Merged at `a753727`: 333 tests pass on the merged tree (the orchestrator re-ran them); the compiled spelling
+table was regenerated after the merge because 11 lexicon words had landed meanwhile, and the six spike files
+are still byte-identical to `gikh fmt` output under it. The lock change for the spike files was reviewed
+(D-0042). Closes when every non-GUI check has passed on the merged tree.

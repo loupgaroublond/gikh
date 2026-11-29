@@ -1,16 +1,16 @@
 +++
 id = "0070"
 title = "W05 checks W05.1–W05.6 and W05.8 in scripts/checks"
-status = "review"
+status = "done"
 waypoint = "W05"
 kind = "test"
 priority = 1
 owner = "checks-w05 (sonnet)"
 depends_on = ["0061"]
 created = 2026-11-29T01:26:38Z
-updated = 2026-11-29T01:34:14Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-29T02:20:30Z
+evidence = ["evidence/W05/checks-report.md", "evidence/W05/checks-real-run-report.md", "evidence/W05/check-scripts-before-implementation.sha256", "evidence/W05/check-scripts-after-real-run.sha256"]
+closed_reason = "Seven scripts written before the implementation; all pass in a real run; one corrected by its author (D-0043); locked before the merge"
 +++
 
 One script per criterion, as `docs/w05-test-plan.md` specifies, written ahead and validated against a

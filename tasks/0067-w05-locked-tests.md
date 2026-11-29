@@ -1,16 +1,16 @@
 +++
 id = "0067"
 title = "W05 tests and fixtures, written from the test plan"
-status = "review"
+status = "done"
 waypoint = "W05"
 kind = "test"
 priority = 1
 owner = "tests-w05 (opus)"
 depends_on = ["0061"]
 created = 2026-11-29T01:17:25Z
-updated = 2026-11-29T01:26:38Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-29T02:20:30Z
+evidence = ["evidence/W05/tests-report.md", "evidence/W05/tests-before-lock.sha256"]
+closed_reason = "46 test functions and 58 fixtures; byte-identical at lock time to what their author delivered (hashes compared); committed alone (eee3df1) and locked"
 +++
 
 From `docs/w05-test-plan.md`, written ahead while W04 is implemented; held in jj workspace
