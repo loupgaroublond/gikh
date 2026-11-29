@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T18:29Z.
+Last updated: 2026-11-29T18:49Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -18,8 +18,8 @@ Run every check: `scripts/check.sh`.
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: follows `w04-done` |
-| **W06** A↔B | Import English Swift; render Yiddish for English readers | design accepted (D-0041), tests and checks written; a prototype round-trips all five real apps; next to implement ◀ WE ARE HERE |
-| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | designed ahead (D-0033); waits for W04 |
+| **W06** A↔B | Import English Swift; render Yiddish for English readers | implemented, every non-GUI check passes, independently reviewed twice (agrees); **not tagged**: follows `w05-done` |
+| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | design accepted (D-0033, D-0044), tests and checks written; implementation in progress ◀ WE ARE HERE |
 | **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -162,12 +162,10 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T18:29Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-29T18:49Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-w06 (opus) | Follow-up review of the fix for its findings F1 and F2 (tasks 0089, 0090) at `6ba4e1f` | `.worktrees/w06-review` | `evidence/W06/review-2.md` (in the workspace) | 20:55Z |
-| orchestrator | every non-GUI check at `6ba4e1f` | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w06-0089.log` | 19:00Z |
 | impl-w07 (opus) | 0064 (with 0076): W07 implementation against the 67 held tests; real SDK generation; the five apps again with dictionaries 2 and 5 | `.worktrees/w07-impl` (on the held tests, change `rrvzmullxpky`) | `evidence/W07/implementation-report.md` (in the workspace) | 23:50Z |
 
 **Task 0085 is closed.** `gikh fmt` leaves a variant of a keyword's word as written and warns;
@@ -176,20 +174,18 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 were changed by reviewed lock changes (D-0048, D-0050). Left open: the `#` keywords (task 0088,
 D-0049).
 
-**W06 is implemented and merged at `2935b58`; reviewed with one must-fix; not done yet.** A→B and B→A,
-the compiler index reader, the project dictionary writer, the compiled lexicon, `gikh
-to-yiddish`, `to-english`, `to-hybrid`. 396 tests pass (27 are W06's, locked before the merge,
-byte-equal to what their author delivered). All 42 files of the five example apps go to Yiddish
-and back byte for byte; 10 names stay English, all the two-sense word `set` (W07's `senses:`).
-Three check scripts expected unpointed words and were corrected by their author before the lock
-(D-0047). The independent reviewer (`evidence/W06/review.md`) agrees on W06.1–W06.5, reproduced the five
-apps (42 of 42, no parse error in the Mode C) and found nothing bent. Must-fix F1: A↔B does not
-know D-0045, so `to-english` and `to-yiddish` can turn a name into a keyword (task 0089,
-D-0051). Should-fix F2: an operator declaration makes `to-yiddish` exit 1 (task 0090). Smaller
-points: task 0091. Every non-GUI check passes on the merged tree at `0a221f3`: 64 of 64 and the lock lines
-(`evidence/W06/check-non-gui-0a221f3.log`). Tasks 0089 and 0090 are fixed at `e245fbd`, tests first (29 tests and check W06.7, locked before
-the fix; D-0051, D-0053): 425 tests pass and the five apps still round-trip 42 of 42. Their
-check run and the reviewer's second look are in progress.
+**W06 is implemented, checked and reviewed; it is tagged after W05.** Merged at `2935b58`, with
+the review's fixes at `e245fbd`: A→B and B→A, the compiler index reader, the project dictionary
+writer, the compiled lexicon, `gikh to-yiddish`, `to-english`, `to-hybrid`. 425 tests pass; every
+check except the three GUI ones passes at `6ba4e1f` (65 of 65 and the lock lines;
+`evidence/W06/check-non-gui-6ba4e1f.log`), the commit `w06-done` will go on. All 42 files of the
+five example apps go to Yiddish and back byte for byte and the Mode C parses; 10 names stay
+English, all the two-sense word `set` (W07's `senses:`). The independent reviewer agrees on
+W06.1–W06.5 and found nothing bent (`evidence/W06/review.md`); its must-fix (A↔B did not know
+D-0045: task 0089, D-0051, D-0053) and should-fix (operators: task 0090) were fixed tests first
+and verified in its second review (`evidence/W06/review-2.md`). Follow-ups, not blocking: tasks
+0101 (a locked test for D-0053), 0102 (a project lexicon whose words merge after respelling),
+0091 (small points), 0088 (`#` keywords).
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -212,16 +208,14 @@ task 0085), and the `private(set)` fix must also cover C→B (task 0075, fixed: 
 
 **Next, in order:**
 
-1. Task 0085 (`fmt` and keyword spellings), tests first. Task 0075 is done (D-0046).
-2. W06: lock its held tests, lock its checks after their first real run, implement (with task
-   0079, one index reader), review. Then W07 and W08 the same way; task 0016 before W09.
+1. W07: the implementation is running against the held tests; then lock its tests and checks,
+   merge, check run, independent review. Then W08 the same way; task 0016 before W09.
+2. Follow-ups of the W06 review alongside: tasks 0101, 0102, 0088, 0086, 0091.
 3. W09: convert the five example apps (their English originals are built), then W10 to W12.
 
 **Prepared and waiting** (D-0034: tests join the branch only when their waypoint is next; their
 hashes are recorded on delivery):
 
-- W06: 27 tests (58 cases) and 19 fixtures in `.worktrees/w06-tests` (`evidence/W06/tests-report.md`),
-  and six check scripts in `.worktrees/w06-checks` (`evidence/W06/checks-report.md`).
 - W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`), and
   four check scripts with a goldens helper in `.worktrees/w08-checks` (`evidence/W08/checks-report.md`).
 - W07: 67 tests and 20 fixtures in `.worktrees/w07-tests`, amended for D-0044

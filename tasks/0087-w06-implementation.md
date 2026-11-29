@@ -1,16 +1,16 @@
 +++
 id = "0087"
 title = "W06 implementation: A-to-B, B-to-A, the project dictionary writer, the compiled lexicon, one index reader"
-status = "review"
+status = "done"
 waypoint = "W06"
 kind = "feature"
 priority = 0
 owner = "impl-w06 (opus)"
 depends_on = ["0080", "0071"]
 created = 2026-11-29T06:23:55Z
-updated = 2026-11-29T17:47:55Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-29T18:49:39Z
+evidence = ["evidence/W06/implementation-report.md", "evidence/W06/review.md", "evidence/W06/review-2.md", "evidence/W06/check-non-gui-6ba4e1f.log"]
+closed_reason = "Merged at 2935b58; 425 tests and every non-GUI check pass at 6ba4e1f; independently reviewed twice. The tag waits for the GUI checks (task 0056)."
 +++
 
 Implement `docs/a-to-b.md` against the 27 held tests, in jj workspace `.worktrees/w06-impl`, stacked on the
