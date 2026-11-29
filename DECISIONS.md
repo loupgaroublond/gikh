@@ -1402,3 +1402,25 @@ Newest entries are at the bottom. IDs are never reused.
   fix, cover every form; the check compiles and runs a program with four of them using the real
   keyword table.
 
+
+## D-0047 — A project lexicon's words are spelled by the compiled spelling table (tentative)
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), on a question from impl-w06 (claude-opus);
+  tentative, to be revisited with the user after the first build
+- **Tasks:** tasks/0087 (W06 implementation)
+- **Decision:** `gikh to-yiddish` and `gikh to-english` always use the compiled spelling table,
+  as `docs/a-to-b.md` §3.2 says. When a project lexicon given with `--lexicon` holds a word in
+  a spelling the table lists as a variant (צאל for צאָל, פון for פֿון), the tool writes the
+  official spelling in the Yiddish file, in its warnings and in the dictionaries, and reads it
+  back the same way, so round trips stay byte-exact and `gikh verify` finds nothing.
+  `--lexicon` does not bring its own spellings, and `verify` gets no `--lexicon` option.
+  The W06 fixture lexicon is written without pointing; the two check scripts that expected the
+  unpointed words in the output (W06.3's `prelude.swift`, W06.4's warning pattern) are
+  corrected by their author before they are locked.
+- **Alternatives:** the lexicon's spellings win over the table when `--lexicon` is given
+  (then `verify` reports every such word, or needs the lexicon too, and a file's spelling
+  depends on which lexicon produced it); rewriting the fixture lexicon in official spelling
+  (also sound, more files change; may still be done at review).
+- **Why:** Mode B has one spelling (design §2); a tool that writes a file `gikh fmt` would
+  change is wrong by D-0035. The fixture, not the tool, was at odds with that.
