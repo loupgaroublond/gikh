@@ -157,6 +157,13 @@ private func setup(_ options: TranspileOptions) -> Setup? {
             printError(describe(error))
             return nil
         }
+        // Two words the compiled spelling table respells into one would become one name in Mode B
+        // (D-0054, task 0102): refused before any input is read.
+        let merges = LexiconCheck.respellingMerges(in: lexicon, spellings: SpellingTable.compiled)
+        for merge in merges {
+            printError("\(merge.second.location): error: \(merge.message)")
+        }
+        if !merges.isEmpty { return nil }
     } else {
         lexicon = CompiledLexicon.lexicon
     }

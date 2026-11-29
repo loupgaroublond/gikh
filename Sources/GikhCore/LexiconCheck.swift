@@ -91,8 +91,24 @@ extension LexiconCheck {
     /// Every pair of entries of `lexicon.entries` whose words are equal after respelling with
     /// `spellings` but differ as written (exact scalars); each later entry paired with the first
     /// such earlier entry (D-0054, task 0102).
+    ///
+    /// "Respelled" is what `fmt` without the keyword exception makes of a word, the spelling A→B
+    /// writes (`ModeBFormatter.spellWord` with no keyword words): normalized, then every recorded
+    /// variant in official spelling. Entries with the same word as written (two senses, two English
+    /// words) are never a merge; candidates are not checked.
     public static func respellingMerges(in lexicon: Lexicon, spellings: SpellingTable) -> [RespellingMerge] {
-        // Phase 1 of task 0102: the declaration only; the rule comes in phase 2.
-        []
+        // Earlier entries by their respelled word, in entries order.
+        var earlier: [[Unicode.Scalar]: [LexiconEntry]] = [:]
+        var merges: [RespellingMerge] = []
+        for entry in lexicon.entries {
+            let written = Array(entry.yiddish.unicodeScalars)
+            let respelled = ModeBFormatter.spellWord(written, spellings: spellings).scalars
+            if let first = earlier[respelled]?.first(where: { Array($0.yiddish.unicodeScalars) != written }) {
+                merges.append(
+                    RespellingMerge(official: HebrewText.string(respelled), first: first.reference, second: entry.reference))
+            }
+            earlier[respelled, default: []].append(entry)
+        }
+        return merges
     }
 }

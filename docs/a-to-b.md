@@ -470,6 +470,19 @@ Otherwise `-o <dir>` is required (exit 64 without it) and each result is written
 Common options: `--project <dir>` (dictionary 3, §5.3), `--module <English name>` (required with
 `--project`; default `Main`), `--lexicon <dir>` (words, §3.2).
 
+**A `--lexicon` that respelling would merge is refused** (D-0054, task 0102). Right after the
+`--lexicon` is loaded, before any input is read, `LexiconCheck.respellingMerges(in:spellings:)` runs
+with the compiled spelling table. Two entries whose words differ as written but are the same word
+once respelled (normalized, every recorded variant in official spelling: the spelling A→B writes,
+§4.2 step 5) would become one name in Mode B, and B→A could not give each back its English. Each
+such pair is printed as `<file>:<line>: error: two entries are both written '<official>' after
+respelling: <later entry>; earlier: <earlier entry>` (each entry `<file>:<line> [<tier>] <yiddish> =
+<english>`, with ` (sense: <sense>)` when it has one, as `gikh lexicon` writes entries), and the
+command (`to-yiddish`, `to-english`, `to-hybrid`) exits 1 without writing anything. Each later entry
+is reported once, with the first earlier entry it merges with. Entries with the same word as
+written (two senses, two English words) are not a merge; candidates are not checked. The compiled
+lexicon is not checked by the commands: it has no merge (checked when task 0102 was implemented).
+
 ### 8.2 `gikh to-yiddish`
 
 Mode A → A→B (W06); Mode C → C→B (W05, unchanged); Mode B → keyword-aware `fmt` of it, exactly
@@ -633,3 +646,8 @@ Points this document left open or stated slightly differently, as the code does 
     keyword-aware and official spelling (§6.1). No dictionary-3 entry for an operator or a name
     left as written (§5.2). Item 1 changes item 1 above: lookups use keyword-aware spelling, plus
     official spelling for words inside compound names.
+11. **D-0054 (task 0102).** A `--lexicon` whose words the compiled spelling table respells onto
+    another entry's word is refused before any input is read (§8.1). The check is a separate
+    function (`LexiconCheck.respellingMerges`), called only by the commands with `--lexicon`: the
+    conversion functions themselves accept any lexicon (fixtures may merge on purpose), and the
+    compiled lexicon has no merge.
