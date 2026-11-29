@@ -1375,3 +1375,30 @@ Newest entries are at the bottom. IDs are never reused.
   Added as new locked tests in a new file before the code; if an existing locked test expects a
   keyword variant to be rewritten, that test is reported, not worked around.
 
+## D-0046 — The detail of a declaration modifier is a keyword use (`private(set)`)
+
+- **Date:** 2026-11-29
+- **Decided by:** impl-0075 (claude-opus), accepted by orchestrator (claude-fable-5-2); the rule
+  itself comes from the W06 design (D-0041) and the W05 review (finding F2)
+- **Tasks:** tasks/0075-modifier-detail-keywords-in-mode-c.md
+- **Decision:** the parser reads the word inside `private(set)`, `unowned(unsafe)`,
+  `nonisolated(nonsending)` and the like as an ordinary name, so B→C left the Yiddish word in
+  place and the compiler rejected it. Now:
+  1. When the detail of a declaration modifier is a keyword's Yiddish word, it is a keyword
+     use: B→C writes the English word and records a `keyword` entry in the source map. The rule
+     lives in the role analysis, so everything that asks "what are the names of this file" no
+     longer sees such a detail as a name.
+  2. C→B recognises the detail by its place in the syntax and writes the Yiddish word back,
+     without using the map, so B→C→B stays byte-exact from a map holding only `module` and
+     `fallback` entries, as the locked W05.3 test requires.
+  3. Any keyword's word is accepted as a detail, not only the ones Swift allows there; the
+     compiler remains the judge of validity. A word that is not a keyword's word stays a name.
+  The rule is §3.4a of `docs/b-to-c.md` and is added to §5.3 of `docs/fmt-and-verify.md`.
+- **Alternatives:** a special case in the Mode C writer only (the role analysis would still call
+  the detail a name); restoring it in C→B through `keyword` map entries (contradicts the locked
+  W05.3 test and D-0035 item 6).
+- **Why:** ten modifier forms failed to compile from Yiddish, seven occurrences of
+  `private(set)` in the example apps among them. 19 tests and check W04.9, written before the
+  fix, cover every form; the check compiles and runs a program with four of them using the real
+  keyword table.
+

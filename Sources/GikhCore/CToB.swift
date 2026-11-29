@@ -23,7 +23,9 @@ public enum CToB {
     /// 3. with swift-syntax (internally): a token at the position of a `module` or `fallback` map
     ///    entry is written as its `gikhText`; a keyword token whose text is a row's `english` as
     ///    that row's `yiddish`; an identifier `Type`/`Protocol` that is a member access's name as
-    ///    the table's Yiddish for it; every other token as it is. No other map entry is read;
+    ///    the table's Yiddish for it; an identifier that is a declaration modifier's detail
+    ///    (`private(set)`) and is a row's `english`, as that row's `yiddish`; every other token as
+    ///    it is. No other map entry is read;
     /// 4. `ModeBFormatter.format(_, spellings: .none)`.
     ///
     /// For every build-form text `y` that B→C accepts, `transpile` of B→C's output gives `y` byte
@@ -128,7 +130,7 @@ public enum CToB {
                 k += 1
                 continue
             }
-            if isKeywordToken(token) || isMetatypeMember(token), let yiddish = keywords.yiddish(forEnglish: text) {
+            if isKeywordToken(token) || isMetatypeMember(token) || isModifierDetail(token), let yiddish = keywords.yiddish(forEnglish: text) {
                 result.append(Replacement(range: start..<end, text: yiddish))
             }
         }
@@ -155,6 +157,13 @@ public enum CToB {
         default:
             return false
         }
+    }
+
+    /// An identifier that is the detail of a declaration modifier (`set` in `private(set)`,
+    /// `unsafe` in `nonisolated(unsafe)`): BC §3.4a reversed.
+    private static func isModifierDetail(_ token: TokenSyntax) -> Bool {
+        guard case .identifier = token.tokenKind else { return false }
+        return token.keyPathInParent == \DeclModifierDetailSyntax.detail
     }
 
     /// An identifier `Type` or `Protocol` that is the name of a member access (BC §3.4 reversed).

@@ -52,6 +52,10 @@ enum ModeBRoles {
                 continue
             }
             let word = tokens[index]
+            // The detail of a declaration modifier (`private(set)`, `unowned(unsafe)`,
+            // `nonisolated(unsafe)`) is an identifier to swift-syntax; when it is a keyword row's
+            // word it is a keyword use, not a name (docs/b-to-c.md §3.4a, D-0041).
+            if word.keywordSpelling != nil, treeToken.keyPathInParent == \DeclModifierDetailSyntax.detail { continue }
             let (role, occurrence) = role(of: treeToken)
             names.append(
                 (

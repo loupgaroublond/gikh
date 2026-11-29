@@ -471,7 +471,11 @@ derived. Consequences:
       row of the table below);
    3. else if the token is an identifier `Type` or `Protocol` that is the `declName` of a member
       access expression (the reverse of BC §3.4): replace it with the table's `yiddish` for that
-      spelling;
+      spelling; **or** the token is an identifier that is the `detail` of a declaration
+      modifier (`DeclModifierDetailSyntax`: the `set` of `private(set)`, the `unsafe` of
+      `nonisolated(unsafe)`; the reverse of BC §3.4a) and its text is the `english` of a row:
+      replace it with that row's `yiddish`. Like the `#` rule, this goes by role, not by the
+      map's `keyword` entries (D-0043 item 1); a detail that is no row's `english` is kept;
    4. else keep it.
    Every `module` and `fallback` entry must have been used, else `sourceMapMismatch` for the first
    unused one.
@@ -496,7 +500,9 @@ text; every other token as its parse-text output, i.e. with slashes flipped (BC 
   places as the parse text it saw in W03; names that were keyword words are Yiddish in Mode C and
   are never touched), and the table's `yiddish` is the Mode B text, because the lexer matched it
   by exact scalars (ML §6);
-- step 3.3 restores `Type`/`Protocol` the same way;
+- step 3.3 restores `Type`/`Protocol` and the details of declaration modifiers the same way
+  (swift-syntax gives the detail the same role in Mode C as in the parse text, where B→C made
+  it a keyword use, BC §3.4a);
 - so step 4 gives the bare tokens of `y`, and step 5 gives `annotate(bare(y))`, which is `y`
   because `y` is the annotator's output on the same bare tokens (§3.7) and `spell` is a no-op on
   it.
@@ -508,6 +514,7 @@ text; every other token as its parse-text output, i.e. with slashes flipped (BC 
 | a marker anywhere `fmt` would not put it | gone | fmt's placement | `verify` requires fmt form |
 | a keyword typed in Latin (`func`, `#if`) | `func` | the Yiddish keyword | `verify` reports `B→C→B changes "func" to "פונקציע"` |
 | `Type`/`Protocol` typed in Latin after a dot | `Type` | ״סארט | same |
+| a modifier detail typed in Latin (`פּריוואַט(set)`) | `set` | the Yiddish `set` | same |
 | a non-stored-form or variant keyword word | a name | — | `fmt` normalizes and rewrites first; `verify` reports it |
 | `#sourceLocation` in its Mode B spelling | B→C refuses (BC §1.1) | — | `verify` reports `B→C fails: …` |
 

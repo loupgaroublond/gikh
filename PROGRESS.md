@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-29T06:28Z.
+Last updated: 2026-11-29T06:38Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -168,7 +168,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 |---|---|---|---|---|
 | impl-w06 (opus) | 0087: W06 implementation against the 27 held tests, with the five-app round trip as its proof (not on the branch until the two fixes below land) | `.worktrees/w06-impl` | `evidence/W06/implementation-report.md` (in the workspace) | 08:55Z |
 | tests-0085 (sonnet) | 0085: tests for "`fmt` must not turn a name into a keyword" (D-0045), before the fix | `.worktrees/t0085` | job tmp `t0085-tests-report.md` | 07:25Z |
-| impl-0075 (opus) | 0075: `private(set)` and the other modifier details, against 19 held tests | `.worktrees/t0075` | `evidence/W04/0075-implementation-report.md` (in the workspace) | 07:30Z |
 
 **W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
@@ -187,11 +186,11 @@ agrees on W05.1–W05.6 (`evidence/W05/review.md`): in nine tampering experiment
 fixture or code path turned a test or script red, so nothing is stripped or normalized before
 any comparison; and all 116 rows of the real keyword table round-trip byte for byte. Its two
 should-fix findings: `fmt` could turn a name into a keyword by fixing its spelling (D-0045,
-task 0085), and the `private(set)` fix must also cover C→B (task 0075, being fixed).
+task 0085), and the `private(set)` fix must also cover C→B (task 0075, fixed: D-0046).
 
 **Next, in order:**
 
-1. Tasks 0075 and 0085 (two fixes found by the W05 and W06 work), tests first.
+1. Task 0085 (`fmt` and keyword spellings), tests first. Task 0075 is done (D-0046).
 2. W06: lock its held tests, lock its checks after their first real run, implement (with task
    0079, one index reader), review. Then W07 and W08 the same way; task 0016 before W09.
 3. W09: convert the five example apps (their English originals are built), then W10 to W12.
@@ -253,6 +252,7 @@ run**, so tags will lag the work until then.
 - [D-0023](DECISIONS.md) W01 and W02 are tagged at the commit where W02 was completed
 - [D-0024](DECISIONS.md) parallel agents work in jj workspaces (your instruction)
 - [D-0025](DECISIONS.md) choices made while implementing W03; review follow-ups
+- [D-0046](DECISIONS.md) the detail of a declaration modifier is a keyword use: `private(set)` compiles from Yiddish
 - [D-0045](DECISIONS.md) `gikh fmt` does not turn a word into a keyword by fixing its spelling (**tentative**: a question about the language)
 - [D-0044](DECISIONS.md) amendment to the W07 design: a sense per wrapped symbol; two more modules; `Array.filter` can be wrapped; how W07's rewrites survive the round trip (**tentative**)
 - [D-0043](DECISIONS.md) choices made while implementing W05 (C→B restores `#selector`-style keywords)

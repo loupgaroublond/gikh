@@ -170,6 +170,29 @@ notes), so W03 reports `״מצב.״סארט.זיך` with `״סארט` as a `memb
 `member` and whose `keywordSpelling` is `Type` or `Protocol` is written in English**, kind
 `keyword`: `״מצב.Type.self`. In type position they are already keyword uses.
 
+### 3.4a The detail of a declaration modifier (D-0041, task 0075)
+
+swift-syntax makes the detail of a declaration modifier an identifier: the `set` in `private(set)`,
+`fileprivate(set)`, `internal(set)`, `public(set)`, `package(set)`, `open(set)`; `safe`/`unsafe` in
+`unowned(…)`; `unsafe`/`nonsending` in `nonisolated(…)`. Left as a name, the Yiddish word stays in
+Mode C and the compiler rejects it ("expected 'set' as subject of 'private' modifier"). Rule: **a
+word that is the `detail` of a `DeclModifierDetailSyntax` in the parse text and has a
+`keywordSpelling` is a keyword use**, not a name: `ModeBRoles` leaves it out of
+`ParsedModeB.names`, so it is in `ParsedModeB.keywords` and the table's first row applies: Mode C
+`private(set)`, kind `keyword`. This is the one exception to §3.1's "a keyword word that
+swift-syntax made a name is a name". Not affected:
+
+- a detail that is not a keyword row's word (`פּריוואַט(אנדערע)`) stays as written, kind `name`;
+- the same word used as an ordinary name anywhere else (a variable, a member, an argument) is a
+  name as before;
+- `get`/`set` in accessor position are keyword tokens already.
+
+C→B restores the detail by its role (fmt-and-verify §5.3 step 3.3), not from the map. A detail
+typed in Latin in Mode B (`פּריוואַט(set)`) therefore comes back in Yiddish, and `verify` reports it
+like any keyword typed in Latin. In diagnostics (§6) the new `keyword` entries mean a quoted `'set'`
+in a message about a file that uses `private(set)` is shown with the Yiddish word, as for every
+other keyword the file uses.
+
 ### 3.5 What W04 leaves as written (later waypoints)
 
 These pass through as written and do not compile unless something declares the Yiddish name. Each
