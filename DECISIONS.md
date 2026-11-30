@@ -2136,3 +2136,42 @@ Newest entries are at the bottom. IDs are never reused.
   - Items 1, 2, 4: the readings docs/a-to-b.md already implies (§6.4, §5.3, §7).
 - **Tentative because:** item 5 narrows "Mode B is 100% Yiddish" by two classes of Latin
   letters (numerals and platform names). The user may want them shown differently.
+
+## D-0071 — `gikh compile` links ביבליאָטעק when the built library is beside the tool or named with `--bibliotek`; the three fallback contexts in B→C (tentative)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), on the tests author's measured proposal
+  (`evidence/W04/0104-tests-report.md` §1, §3, §6)
+- **Tasks:** tasks/0104-gikh-compile-and-bibliotek.md, 0093, 0094, 0095
+- **Amends:** docs/bibliotek-generator.md §16.1 item 3 ("always links") and docs/b-to-c.md §8.2
+- **Decision:**
+  1. **Where the library is.** `gikh compile` takes it from `--bibliotek <dir>` when given,
+     otherwise from the directory of the running `gikh` executable (symlinks resolved). It is
+     found when that directory holds the umbrella module's `.swiftmodule` and `.a` file, which
+     an ordinary `swift build` puts there.
+  2. **When found,** `gikh compile` adds the implicit-imports file and `-I`, `-L`, `-l` for the
+     library. The implicit import is added whenever the library is linked, never by guessing
+     which names the program uses.
+  3. **`--bibliotek <dir>` without a library there** exits 1 before compiling and names the
+     remedy.
+  4. **Not found and no option:** it compiles as today. If the compiler then fails, one note
+     says the library is not linked and how to build it.
+  5. **The variadic table.** B→C learns the Yiddish names of variadic framework functions
+     (`print`, which the manifest records without a Yiddish name) from a table the CLI computes
+     from the compiled lexicon (`ModeCDictionaries.variadics`), not from a new manifest field.
+  6. **The three fallback contexts** (`override`, `enum-case-pattern`, `variadic`) are applied
+     by B→C as the report's §3 states, including: the English signature all candidates share
+     when no namespace decides; names the file declares itself are skipped; an override whose
+     differing label has no internal name is left Yiddish for the compiler to report.
+- **Why:**
+  - Option B is the only candidate under which a one-file program using wrapped names compiles
+    with no extra flag after `swift build`, while the locked W01.5 and W04.7 hello programs
+    (built without the library) keep passing. Measured: linking adds nothing to compile time; a
+    library-only cold build takes 32 s.
+  - Rejected: an option only (an extra flag every time); building on demand into a cache
+    (hidden cost, a second build system); only through a package (the task's criterion fails);
+    `gikh` depending on the library target (30 s more per cold build, no `.a` to link).
+  - Item 5: a `yiddish:` field in the manifest would change a format a locked W07 fixture pins
+    byte for byte; A→B wrote the name from the same lexicon, so the two agree by construction.
+- **Tentative because:** it softens the design's "always links" to "links when built"; an
+  installed `gikh` needs the library files beside it (a packaging task later).

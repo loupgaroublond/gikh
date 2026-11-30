@@ -1,7 +1,7 @@
 +++
 id = "0104"
 title = "gikh compile does not link ביבליאָטעק, though the design says it always does"
-status = "open"
+status = "in_progress"
 waypoint = "W09"
 kind = "feature"
 priority = 1
