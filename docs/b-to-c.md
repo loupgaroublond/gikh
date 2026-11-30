@@ -595,7 +595,7 @@ plugin (SwiftPM and Xcode alike) runs `GikhBaseNames.problems(inGikhFiles:)` on 
 `.gikh` paths and, on any problem, throws one error whose lines are the problems' descriptions;
 nothing is generated and the build fails. A problem is either two or more files whose stems are
 equal after canonical decomposition and case folding (macOS volumes are by default insensitive to
-both; `swiftc` likewise refuses one file name used twice), named together in one line, or a file
+both; `swiftc` refuses one file name used twice too, but compares names exactly; Gikh is stricter because its generated files share one directory), named together in one line, or a file
 whose stem is `_GikhImplicitImports` in any case, the name of the file the plugin generates. The
 check is one file, byte-identical in `Sources/GikhCore/GikhBaseNames.swift` and
 `Plugins/GikhPlugin/GikhBaseNames.swift`, because a plugin cannot import GikhCore (check W04.10).

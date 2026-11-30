@@ -2028,6 +2028,8 @@ Newest entries are at the bottom. IDs are never reused.
   and `Plugins/GikhPlugin/GikhBaseNames.swift` (a plugin cannot import GikhCore); check
   W04.10 compares the two. Names are compared by stem after canonical decomposition and
   Foundation's case folding.
+- **Also (the implementer's choice, accepted by the reviewer):** `gikh compile` uses the same
+  shared check, so it too refuses the reserved stem in any case; its message text changed.
 - **Effect on task 0016:** the acceptance criterion becomes "a target with `A/x.gikh` and
   `B/x.gikh` fails to build with an error naming both files; a target whose files differ in
   base name builds as before".
