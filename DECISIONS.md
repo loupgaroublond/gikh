@@ -1910,3 +1910,30 @@ Newest entries are at the bottom. IDs are never reused.
   user typed) or refuse a non-official spelling (stricter than D-0047 is anywhere else).
 - **Why:** tests written ahead of two waypoints must be made true again before they are
   locked, not after; each change is listed with its reason in the author's report.
+
+## D-0065 — Overloads that a call can confuse are wrapped together or not at all (tentative)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's third review
+  (`evidence/W07/review-3.md`, H1 and H3); tentative, for the user with H7
+- **Tasks:** tasks/0110-yiddish-call-takes-a-sibling-overload.md,
+  tasks/0107-fallback-disfavored-original.md
+- **Decision:** the selection names symbols by their full signature, but a call that leaves
+  defaulted labels out can reach any overload with the same base name. When only some of
+  those overloads are wrapped, a Yiddish call takes one of the wrapped ones where the English
+  call would have taken another: it compiles and means something else. Rule: the overloads of
+  one base name on one type that a single call shape can reach form a family; the generator
+  wraps a family whole, and when it cannot (a member is not selected, lacks words, or is one
+  of the 22 overloads D-0061 leaves unwrapped), it reports the family as incomplete, by name,
+  in the manifest and in `gikh bridge`'s output. Whether an incomplete family is an error or
+  a warning is decided with the tests of task 0110; until then nothing changes in the
+  library, and the eleven families the reviewer found are a known limit. Also: the 22
+  overloads D-0061 leaves unwrapped are listed in the manifest (they are overloads of symbols
+  whose other overloads are wrapped, so no symbol count shows them); task 0107 is about
+  those 22, no longer about 84.
+- **Alternatives:** leave it (a silent change of meaning, the one thing "renames only" must
+  never do); select by base name instead of by signature (simpler, but wraps overloads no
+  example uses and needs their words).
+- **Why:** a Yiddish call must mean what its English twin means. Not held against W07: its
+  exit checks are met and the example apps do not reach such a call; it must be closed before
+  the apps are converted for good, so the task is in W09.

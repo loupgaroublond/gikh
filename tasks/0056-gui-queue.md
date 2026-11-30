@@ -41,3 +41,5 @@ they do, and the screen is unlocked, run this queue in order and save the eviden
 - Each queued item has its log and screenshots under `evidence/`.
 
 Added 2026-11-29: after `w05-done`, tag `w06-done` on `6ba4e1f` (every non-GUI check passes there; W06 has no GUI check of its own, but the full `check.sh --log` run must pass at the tag).
+
+Added 2026-11-30: after `w06-done`, tag `w07-done` on `08925bb` or a later commit where the full `check.sh --log` passes (W07 has no GUI check of its own).

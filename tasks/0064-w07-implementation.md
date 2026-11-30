@@ -1,16 +1,16 @@
 +++
 id = "0064"
 title = "W07 implementation: the generator, modules, manifest, dictionaries 2 and 5, SDK diff"
-status = "in_progress"
+status = "done"
 waypoint = "W07"
 kind = "feature"
 priority = 1
 owner = "impl-w07 (opus)"
 depends_on = ["0063","0046"]
 created = 2026-11-28T22:29:02Z
-updated = 2026-11-29T17:47:55Z
-evidence = []
-closed_reason = ""
+updated = 2026-11-30T04:01:24Z
+evidence = ["evidence/W07/implementation-report.md", "evidence/W07/review.md", "evidence/W07/review-2.md", "evidence/W07/review-3.md", "evidence/W07/check-non-gui-08925bb.log"]
+closed_reason = "Merged at 95e0bef, with the fixes of three independent reviews (tasks 0105, 0108); 559 tests and every non-GUI check pass at 08925bb; the third review agrees. The tag waits for the GUI checks (task 0056). Follow-ups: tasks 0106, 0107, 0110, 0104."
 +++
 
 Implement `docs/bibliotek-generator.md` against the locked tests; make the changes to existing files

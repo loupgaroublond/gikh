@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-30T03:47Z.
+Last updated: 2026-11-30T04:01Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -19,8 +19,8 @@ Run every check: `scripts/check.sh`.
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: follows `w04-done` |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | implemented, every non-GUI check passes, independently reviewed twice (agrees); **not tagged**: follows `w05-done` |
-| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes; two independent reviews; the first one's defects are fixed (task 0105), one must-fix from the second remains (task 0108) ◀ WE ARE HERE |
-| **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
+| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes, independently reviewed three times (agrees); **not tagged**: follows `w06-done` |
+| **W08** Tooling | The rest of the command-line tools | design accepted (D-0040, D-0064), tests locked, checks written; implementation in progress ◀ WE ARE HERE |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | not started |
 | **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -162,15 +162,14 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T03:47Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T04:01Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-w07 (opus) | 0066: third review of W07 after task 0108 (D-0061, D-0062) | `.worktrees/w07-review` | `evidence/W07/review-3.md` (in the workspace) | 06:30Z |
 | reviewer-d0048 (opus) | Review of the prepared corrections of the locked checks W07.5 and W07.2 (task 0106; to be D-0063) | reads only | `evidence/W00/review-16-d0063.md` | 06:15Z |
 | impl-w08 (opus) | 0109: W08 implementation (`gikh scan`, `gikh audit`, the lexicon subcommands) against the 95 locked tests; the real-app goldens; the first real run of the four held checks | `.worktrees/w08-impl` | `evidence/W08/implementation-report.md` (in the workspace) | 10:45Z |
 
-**W07 is merged and checked; the independent review DISAGREES: W07 is not done.** The ביבליאָטעק generator (`gikh bridge`),
+**W07 is implemented, checked and reviewed three times; it is tagged after W06.** The ביבליאָטעק generator (`gikh bridge`),
 the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
 seven checks and two fixtures were locked before the merge; `W07.2.sh` was corrected by its
 author after its first real run; three `Package.resolved` files changed by a reviewed lock
@@ -208,7 +207,15 @@ the lock lines; `evidence/W07/check-non-gui-08925bb.log`). Check W07.8 with the 
 sources: the attribute is on exactly 63 reachable wrappers and 62 wrappers of disfavored
 originals; a closure that is not Sendable is accepted by the Yiddish call as by the English; 14
 ranking calls resolve as their English twins; 33,257 references of the sample and the five apps
-resolve identically with and without the library. The reviewer's third look is running.
+resolve identically with and without the library. **The third review agrees**
+(`evidence/W07/review-3.md`): W07 counts as done apart from its follow-up tasks and the GUI
+checks; `w07-done` will go on `08925bb` or later. Twelve English/Yiddish pairs of calls give the
+same diagnostics in Swift 6, Swift 5 and Swift 5 with strict concurrency; correct code is no
+slower to type-check with the library. Follow-ups: a Yiddish call can silently take a sibling
+overload when the one English would choose is not wrapped (task 0110, D-0065; the apps do not
+reach it); the 22 overloads left unwrapped must be listed (task 0107); smaller points (task
+0106, whose two check corrections are under review as D-0063); `gikh compile` and the library
+(task 0104).
 Still owed in task 0105: check W07.5's
 comparison with the examples gives 11 false alarms on the apps' own types (a locked script; its
 author and a reviewed lock change).

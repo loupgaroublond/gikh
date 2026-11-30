@@ -1,16 +1,16 @@
 +++
 id = "0105"
 title = "W07 review: wrappers make ordinary calls ambiguous, six are doubled, one loses its setter, three types are missing"
-status = "in_progress"
+status = "done"
 waypoint = "W07"
 kind = "bug"
 priority = 0
 owner = "tests-w07 (opus), then impl-w07 (opus)"
 depends_on = []
 created = 2026-11-29T22:19:56Z
-updated = 2026-11-29T22:19:56Z
-evidence = ["evidence/W07/review.md"]
-closed_reason = ""
+updated = 2026-11-30T04:01:24Z
+evidence = ["evidence/W07/review.md", "evidence/W07/0105-tests-report.md", "evidence/W07/0105-implementation-report.md", "evidence/W07/review-2.md", "evidence/W07/review-3.md"]
+closed_reason = "Fixed at cb1c748, tests first (D-0057, D-0058, lock change D-0059); its rule for the attribute was then replaced by D-0061 (task 0108). Confirmed fixed by the second and third reviews. The W07.5 comparison rule is in task 0106 (lock change D-0063)."
 +++
 
 From the independent W07 review (`evidence/W07/review.md`; verdict: disagree). Rules in D-0057.
