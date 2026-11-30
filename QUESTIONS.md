@@ -552,6 +552,24 @@ reads a keyword through a spelling change (D-0051); and one refinement: inside a
 `fmt` still leaves and reports it in a file a person wrote (D-0053). Should `fmt` simply fix it
 there?
 
+### C9. Eighteen words for the viewer's harness and ArgumentParser
+
+Drafted on 2026-11-30 (`evidence/translations/w09-words-report.md`): the 13 words of the viewer's
+highlighter harness (describe, expect, actual, failures, samples, covered, gaps, are, and the bidi
+names rlm, lri, rli, fsi, pdi) and five for ArgumentParser (transform, inversion, exclusivity,
+allowing, elements). All are suggestions; none is approved. Tentative answer to each question:
+the suggested word stands until you choose.
+
+1. **The bidi abbreviations** are written letter for letter (רלם, לרי, רלי, פֿסי, פּדי), as `url`
+   ורל and `utf` וטף are. Or keep the acronym's ״ even in lower case (רל״ם), or use descriptive
+   Yiddish words?
+2. **`are`:** זענען or זײַנען?
+3. **`gaps`:** לוקעס, or a Germanic word such as שפּאַלטן?
+4. **`transform`:** the loan טראַנספֿאָרמירן stands because פֿאַרוואַנדלען is `convert`'s word. Keep
+   the loan, or move `convert`?
+5. **`exclusivity`:** אויסשליסלעכקײט or the loan עקסקלוסיוויטעט? **`inversion`:** אומקערונג or
+   אינווערסיע?
+
 ## F. The command-line tools, from the W08 design
 
 Each is explained in `evidence/W08/design-report.md` (sections 4 to 6) and `docs/tooling.md`.
