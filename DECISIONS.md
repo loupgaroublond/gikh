@@ -1881,6 +1881,40 @@ Newest entries are at the bottom. IDs are never reused.
   right for D-0057 and are wrong for the rule that replaced it. The corrections the reviewer
   asked for were made before the change was applied, not after.
 
+## D-0063 — Lock change: check W07.5 reads every name the apps' symbol lists use; check W07.2 checks the language modes
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2); prepared by checks-w07 (claude-sonnet), the
+  author of both scripts
+- **Tasks:** tasks/0106-w07-should-fix.md
+- **Reviewed by:** reviewer-d0048 (claude-opus), independent; `evidence/W00/review-16-d0063.md`
+  (three rounds; the last ends `VERDICT: APPLY`)
+- **Locked paths changed:** `scripts/checks/W07.5.sh` (SHA-256 `82c6e1ef…` → `81e3ce8a…`),
+  `scripts/checks/W07.2.sh` (`35a6ca59…` → `7b447799…`)
+- **Decision:**
+  - `W07.5.sh` step 2 compared the names in each app's `SYMBOLS.md` with the selection but
+    skipped 45 backticked spans that hold a member call. It now reads the type part of those
+    spans, and keeps qualified names apart instead of pooling them.
+  - `W07.2.sh` gains the check of D-0061 item 1: each wrapper target's language mode in
+    `Package.swift`, in the manifest and in `bibliotek/config.yaml` agree.
+  - Neither script loses a check.
+- **Why:** the skipped spans hid four framework types the apps use and the selection lacks:
+  `SwiftUI.Angle`, `Charts.AxisMarkValues`, `Charts.MarkDimension`,
+  `Charts.AnnotationOverflowResolution.Strategy`. They also hid a wrong name in the charts
+  app's symbol list (`OverflowResolution`, corrected to `AnnotationOverflowResolution`; the
+  reviewer confirmed the name against the SDK interface). A check that passes while the
+  selection is short is worse than one that fails.
+- **Known consequence:** from this commit W07.5 fails until `bibliotek/selection.yaml` holds
+  the four types and the library is regenerated. That is done with the merge of the
+  translator's words after W08 delivers; `w07-done` waits for it.
+- **Known limit:** nine prose and path spans (such as `USAGE:`, `Sources/`,
+  `AllCases.Index == Int`) are deliberately not read, because reading them gave five false
+  alarms. The reviewer checked all nine: they hide no type today. A future span of the form
+  `Type: Other` or `A == B` naming a type mentioned nowhere else would not be read.
+- **Not in the repository:** `.mode-a/` is ignored by git, so the corrected
+  `.mode-a/charts/SYMBOLS.md` exists only in this checkout, like the rest of the originals
+  until W09 commits them.
+
 ## D-0064 — W08 design brought up to W06 and W07; `gikh lexicon --add` keeps the word as written (tentative for the last item)
 
 - **Date:** 2026-11-30
