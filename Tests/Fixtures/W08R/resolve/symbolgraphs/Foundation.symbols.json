@@ -1,0 +1,75 @@
+{
+ "module": {
+  "name": "Foundation"
+ },
+ "relationships": [],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS10FoundationE8EncodingV"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "String",
+    "Encoding"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS10FoundationE8EncodingV4utf8ADvpZ"
+   },
+   "kind": {
+    "identifier": "swift.type.property"
+   },
+   "pathComponents": [
+    "String",
+    "Encoding",
+    "utf8"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:10Foundation4DataV"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Data"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:objc(cs)NSOperation"
+   },
+   "kind": {
+    "identifier": "swift.class"
+   },
+   "pathComponents": [
+    "Operation"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:objc(cs)NSOperation(im)main"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Operation",
+    "main()"
+   ]
+  }
+ ]
+}

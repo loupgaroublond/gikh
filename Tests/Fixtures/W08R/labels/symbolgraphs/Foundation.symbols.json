@@ -1,0 +1,58 @@
+{
+ "module": {
+  "name": "Foundation"
+ },
+ "relationships": [],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@_NSRange"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "_NSRange"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@_NSRange@FI@location"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "_NSRange",
+    "location"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@_NSRange@FI@length"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "_NSRange",
+    "length"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@T@NSRange"
+   },
+   "kind": {
+    "identifier": "swift.typealias"
+   },
+   "pathComponents": [
+    "NSRange"
+   ]
+  }
+ ]
+}

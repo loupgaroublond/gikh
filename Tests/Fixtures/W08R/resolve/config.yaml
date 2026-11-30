@@ -1,0 +1,11 @@
+format: 1
+deploymentTarget: "27.0"
+umbrella: ביבליאטעק
+groups:
+  - {english: Swift, modules: [Swift], reexports: []}
+  - {english: Foundation, modules: [Foundation], reexports: [Swift]}
+interfaces:
+  - {module: Swift, sdk: usr/lib/swift/Swift.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: Foundation, clang: true}
+fallbackTasks: []
+# Fixture for the task 0116 tests (W08R_6). A hand-made dump: every line is described in W08R_6_Resolution.swift.

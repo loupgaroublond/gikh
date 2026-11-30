@@ -1,0 +1,20 @@
+{
+ "module": {
+  "name": "Darwin"
+ },
+ "relationships": [],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@F@sin"
+   },
+   "kind": {
+    "identifier": "swift.func"
+   },
+   "pathComponents": [
+    "sin(_:)"
+   ]
+  }
+ ]
+}

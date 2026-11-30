@@ -1,0 +1,14 @@
+# index-dump 1
+App	Sources/App/a.swift	3	15	77924	16	0	filter(_:)	s:s15_ArrayProtocolPsE6filterySayxGSb7ElementQzKXEKF	73728:s:3App1fyyF;4096:s:Sa
+App	Sources/App/a.swift	4	13	65540	6	0	Data	s:10Foundation4DataV	65536:s:3App1fyyF
+App	Sources/App/a.swift	4	13	73764	22	0	init(fixture:)	s:10Foundation4DataV7fixtureACSi_tcfc	73728:s:3App1fyyF
+App	Sources/App/a.swift	5	20	65548	21	0	utf8	s:SS10FoundationE8EncodingV4utf8ADvpZ	65536:s:3App1fyyF
+AppTests	Sources/App/a.swift	5	20	65548	21	0	utf8	s:SS10FoundationE8EncodingV4utf8ADvpZ	65536:s:3App1fyyF
+App	Sources/App/a.swift	5	40	65548	21	0	utf8	s:SS10FoundationE8EncodingV4utf8ADvpZ	65536:s:3App1fyyF
+AppTests	Sources/App/a.swift	5	40	65548	21	0	utf8	s:SS10FoundationE8EncodingV4utf8ADvpZ	65536:s:3App1fyyF
+App	Sources/App/a.swift	7	19	2562	16	0	main()	s:3App2OpC4mainyyF	2048:c:objc(cs)NSOperation(im)main;512:s:3App2OpC
+App	Sources/App/a.swift	8	9	2562	19	0	description	s:3App1SV11descriptionSSvp	2048:s:s23CustomStringConvertibleP11descriptionSSvp;512:s:3App1SV
+App	Sources/App/a.swift	9	10	2562	16	0	run()	s:3App1CV3runyyKF	2048:s:14ArgumentParser15ParsableCommandP3runyyKF;512:s:3App1CV
+App	Sources/App/a.swift	10	5	73764	12	0	mystery()	c:@F@mystery	73728:s:3App1fyyF
+App	Sources/App/a.swift	11	9	73764	12	0	sin(_:)	c:@F@sin	73728:s:3App1fyyF
+App	Sources/App/a.swift	12	12	65540	6	0	Thing	s:7Symbols5ThingV	65536:s:3App1fyyF

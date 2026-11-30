@@ -1,0 +1,96 @@
+{
+ "module": {
+  "name": "CoreGraphics"
+ },
+ "relationships": [],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@CGPoint"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "CGPoint"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@CGPoint@FI@x"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "CGPoint",
+    "x"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@CGPoint@FI@y"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "CGPoint",
+    "y"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@CGSize"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "CGSize"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@CGSize@FI@width"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "CGSize",
+    "width"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@CGSize@FI@height"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "CGSize",
+    "height"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "c:@S@CGRect"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "CGRect"
+   ]
+  }
+ ]
+}

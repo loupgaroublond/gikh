@@ -1,0 +1,6 @@
+# Project dictionary of the task 0116 fixture project (W08R_3). Every Yiddish word is a placeholder.
+format: 1
+names:
+  - namespace: App
+    english: Trip
+    yiddish: רייזע

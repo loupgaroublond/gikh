@@ -1,0 +1,44 @@
+# Fixture for the task 0116 tests (W08R_3): `gikh lexicon --add` with names that are a keyword's
+# word. The first five words are the Yiddish words of the keywords func, let, if, init and the
+# contextual keyword get, exactly as the compiled keyword table spells them; here they are plain
+# words of the lexicon, as the real lexicon also holds them. שאפן is the unpointed spelling the
+# compiled spelling table records as a variant of שאַפֿן (init's word); it is a word of its own here,
+# so that only the keyword rule can refuse it. The last three are ordinary words.
+format: 1
+tier: suggested
+entries:
+  - yiddish: פֿונקציע
+    english: function
+    note: The word of the keyword func. Fixture.
+
+  - yiddish: לאָז
+    english: leave
+    note: The word of the keyword let. Fixture.
+
+  - yiddish: אויב
+    english: whether
+    note: The word of the keyword if. Fixture.
+
+  - yiddish: שאַפֿן
+    english: create
+    note: The word of the keyword init. Fixture.
+
+  - yiddish: קריגן
+    english: obtain
+    note: The word of the contextual keyword get. Fixture.
+
+  - yiddish: שאפן
+    english: shape
+    note: Spelled as the compiled spelling table's variant of init's word. Fixture.
+
+  - yiddish: צאל
+    english: count
+    note: The number of elements. Fixture.
+
+  - yiddish: קראם
+    english: store
+    note: A place where things are kept. Fixture.
+
+  - yiddish: רייזע
+    english: trip
+    note: A journey. Fixture.

@@ -1,0 +1,63 @@
+{
+ "module": {
+  "name": "Swift"
+ },
+ "relationships": [
+  {
+   "kind": "requirementOf",
+   "source": "s:s23CustomStringConvertibleP11descriptionSSvp",
+   "target": "s:s23CustomStringConvertibleP"
+  }
+ ],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sa"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Array"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "String"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s23CustomStringConvertibleP"
+   },
+   "kind": {
+    "identifier": "swift.protocol"
+   },
+   "pathComponents": [
+    "CustomStringConvertible"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s23CustomStringConvertibleP11descriptionSSvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "CustomStringConvertible",
+    "description"
+   ]
+  }
+ ]
+}
