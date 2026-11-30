@@ -165,9 +165,10 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | orchestrator | 0056: the full `check.sh --log` with the GUI checks at `f018fdd` (W04), `6e4243a` (W05), `6ba4e1f` (W06), in turn; then the tags | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/gui/run.log` | 06:45Z |
-| checks-w07 (sonnet) | 0106: third correction of the prepared check W07.5 (qualified names were pooled; the reviewer disagreed), then the reviewer again; W07.2 is accepted (to be D-0063) | scratch only | `$CLAUDE_JOB_DIR/tmp/t0106/lockchange/README.md` | 06:10Z |
 | tests-w04 (opus) | 0016: rewriting its tests, fixture and check W04.10 to D-0067 (two files of one base name in a target are an error, as in Swift; D-0066's renaming withdrawn, because the compiler's duplicate `#fileID` warning cannot be switched off) | `.worktrees/t0016` | `evidence/W04/0016-tests-report.md` (in the workspace) | 07:25Z |
 | impl-w08 (opus) | 0109: W08 implementation (`gikh scan`, `gikh audit`, the lexicon subcommands) against the 95 locked tests; the real-app goldens; the first real run of the four held checks | `.worktrees/w08-impl` | `evidence/W08/implementation-report.md` (in the workspace) | 10:45Z |
+
+**Check W07.5 fails at the head on purpose (D-0063, applied 2026-11-30).** The corrected check reads names it used to skip and finds four framework types the apps use that `bibliotek/selection.yaml` lacks: `Angle`, `AxisMarkValues`, `MarkDimension`, `AnnotationOverflowResolution.Strategy`. They are added, and the library regenerated, together with the translator's words once W08 delivers. `w07-done` waits for that.
 
 **W07 is implemented, checked and reviewed three times; it is tagged after W06.** The ביבליאָטעק generator (`gikh bridge`),
 the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
