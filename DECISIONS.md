@@ -2402,3 +2402,27 @@ Newest entries are at the bottom. IDs are never reused.
   error text. None blocks the five apps today (each app's own declarations are checked by W09.0),
   so the work rides with the W09 B→C lane and its single writer.
 - **Tentative because:** the user has not seen it.
+
+## D-0081 — Task 0116 implementation: six choices
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W08/0116-implementation-report.md` §5
+- **Tasks:** tasks/0116-w08-review-follow-ups.md; applies D-0072, D-0074 F5, D-0077
+- **Decision:**
+  1. An initializer's argument label is not a use of the type's property only for instance
+     properties (index kind 19). Enum cases never carry `read`, so a wider rule would drop them;
+     static and class properties are not memberwise labels.
+  2. `lexicon --add` decides "is a keyword's word" with A→B's own rule, so the two cannot
+     disagree. Only the base name is checked (D-0077: labels may be keyword words). It runs
+     before the project file is loaded.
+  3. That check is its own public function, not part of the editor's `add`, so the locked W08
+     `add` tests keep their inputs.
+  4. `gikh audit` exits 2 whenever no Mode C file is found under `--compiled`, whatever the
+     cause; the wording is the implementer's.
+  5. For the audit's initializer rows: an unlabelled first trailing closure must start on the
+     line of the call or its `)`; later labelled closures may follow on later lines.
+  6. The syntactic scan unwraps a generic specialization only at the callee or member base; a
+     module-qualified one (`Swift.Array<Int>(…)`) is still not seen. Known gap.
+- **Known doubt:** item 1 rests on how Swift 6.4.2's index records property uses; a toolchain
+  change could move it. The W08 goldens will show it.
+- **Tentative because:** the independent review has not run yet.

@@ -104,6 +104,23 @@ public enum ProjectDictionaryEditor {
         try LexiconEditing.add(
             addition, existing: existing, fileLabel: fileLabel, lexicon: lexicon, otherDictionaries: otherDictionaries)
     }
+
+    /// D-0072 item 1, D-0077 item 2: refuses ``LexiconAddRejection/invalid(message:)`` when the
+    /// base name of the Yiddish signature, as `fmt` writes it in official spelling (`spellings`),
+    /// is the word of a row of `keywords`. A→B never writes such a name (D-0051 item 1), so the
+    /// entry could never take effect. Argument labels are not checked: a label may be a
+    /// keyword's word (`in:`, `for:`). A compound name that only contains a keyword's word is
+    /// accepted, since A→B compares whole names.
+    public static func refuseKeywordWord(
+        _ addition: ProjectNameAddition, spellings: SpellingTable, keywords: KeywordTable
+    ) throws(LexiconAddRejection) {
+        let spelling = ABSpelling(spellings: spellings, keywords: keywords)
+        guard let keyword = spelling.keyword(readingName: addition.yiddish.baseName) else { return }
+        throw .invalid(
+            message: "\(addition.english.text) = \(addition.yiddish.text): Mode B reads \(addition.yiddish.baseName) as "
+                + "the keyword `\(keyword.english)` (its word \(keyword.yiddish)), so A→B never writes it as a name "
+                + "(D-0072)")
+    }
 }
 
 // MARK: - lexicon --scan (TL §5.3)

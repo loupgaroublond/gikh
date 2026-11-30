@@ -169,8 +169,12 @@ extension AuditReport {
 }
 
 enum AuditSpelling {
-    /// The `label:` names written at depth 1 of the argument list that follows the name at
-    /// (line, column) (1-based, UTF-8 column), up to its closing parenthesis.
+    /// The English labels an initializer call spells (D-0072 item 2): the `label:` names at depth
+    /// 1 of the argument list after the name at (line, column) (1-based, UTF-8 column), and the
+    /// labels of the trailing closures after the first one. Before the argument list it skips the
+    /// name, a generic argument list `<…>` and an explicit `.init`. Comments, string literals
+    /// (raw, multi-line, with interpolations) and nested brackets are skipped as units, so a `)`
+    /// or `:` inside them is not read as part of the call.
     static func spelledLabels(in lines: [[Unicode.Scalar]], line: Int, utf8Column: Int) -> Set<String> {
         guard line >= 1, line <= lines.count else { return [] }
         // Flatten from the start position.
@@ -190,46 +194,235 @@ enum AuditSpelling {
             }
             if scalars.count > 20_000 { break }
         }
-        var i = 0
-        // Skip the name (identifier scalars, ״, ־, marks, `.`).
-        while i < scalars.count, !"( {\n\t".unicodeScalars.contains(scalars[i]) { i += 1 }
-        while i < scalars.count, scalars[i] == " " || scalars[i] == "\t" { i += 1 }
-        guard i < scalars.count, scalars[i] == "(" else { return [] }
-        var depth = 0
-        var labels: Set<String> = []
-        var inString = false
-        var word: [Unicode.Scalar] = []
-        var wordStartsArgument = true
-        var previousSignificant: Unicode.Scalar = "("
-        while i < scalars.count {
-            let s = scalars[i]
-            if inString {
-                if s == "\\" { i += 2; continue }
-                if s == "\"" { inString = false }
+        var lexer = CallLexer(scalars: scalars)
+        return lexer.callLabels()
+    }
+}
+
+/// A forward reader over the text of one call, enough of Swift's lexical structure to find the
+/// labels a call spells (``AuditSpelling``).
+struct CallLexer {
+    let scalars: [Unicode.Scalar]
+    var i = 0
+
+    init(scalars: [Unicode.Scalar]) { self.scalars = scalars }
+
+    func at(_ offset: Int = 0) -> Unicode.Scalar? {
+        let k = i + offset
+        return k >= 0 && k < scalars.count ? scalars[k] : nil
+    }
+
+    static func isIdentifier(_ s: Unicode.Scalar) -> Bool {
+        if s == "_" || s == "`" || s == "\u{05F4}" || s == "\u{05BE}" { return true }
+        if s.properties.isAlphabetic || HebrewText.isASCIIDigit(s) { return true }
+        switch s.properties.generalCategory {
+        case .nonspacingMark, .spacingMark, .enclosingMark, .decimalNumber: return true
+        default: return false
+        }
+    }
+
+    /// Skips spaces, tabs, comments and (if `newlines`) line ends. A line comment always stops
+    /// before its line end.
+    mutating func skipTrivia(newlines: Bool) {
+        while let s = at() {
+            if s == " " || s == "\t" || s == "\r" || (newlines && s == "\n") {
+                i += 1
+            } else if s == "/", at(1) == "/" {
+                while let c = at(), c != "\n" { i += 1 }
+            } else if s == "/", at(1) == "*" {
+                i += 2
+                var depth = 1
+                while depth > 0, let c = at() {
+                    if c == "/", at(1) == "*" {
+                        depth += 1
+                        i += 2
+                    } else if c == "*", at(1) == "/" {
+                        depth -= 1
+                        i += 2
+                    } else {
+                        i += 1
+                    }
+                }
+            } else {
+                return
+            }
+        }
+    }
+
+    /// True if a string literal starts here (`"`, or `#`… then `"`).
+    func atString() -> Bool {
+        var k = 0
+        while at(k) == "#" { k += 1 }
+        return at(k) == "\""
+    }
+
+    /// Skips a string literal starting here: raw (`#"…"#`), multi-line (`"""…"""`), with
+    /// escapes and interpolations (`\(…)`, `\#(…)`).
+    mutating func skipString() {
+        var hashes = 0
+        while at() == "#" {
+            hashes += 1
+            i += 1
+        }
+        let multiLine = at() == "\"" && at(1) == "\"" && at(2) == "\""
+        i += multiLine ? 3 : 1
+        func closesHere(_ lexer: CallLexer) -> Int? {
+            let quotes = multiLine ? 3 : 1
+            for q in 0..<quotes where lexer.at(q) != "\"" { return nil }
+            for h in 0..<hashes where lexer.at(quotes + h) != "#" { return nil }
+            return quotes + hashes
+        }
+        while let s = at() {
+            if s == "\\" {
+                var k = 1
+                var matched = true
+                for _ in 0..<hashes {
+                    if at(k) != "#" { matched = false; break }
+                    k += 1
+                }
+                if matched {
+                    i += k
+                    if at() == "(" { skipGroup() } else if at() != nil { i += 1 }
+                    continue
+                }
                 i += 1
                 continue
             }
-            switch s {
-            case "\"": inString = true
-            case "(", "[", "{":
-                depth += 1
-            case ")", "]", "}":
-                depth -= 1
-                if depth == 0 { return labels }
-            case ":":
-                if depth == 1, !word.isEmpty, wordStartsArgument { labels.insert(HebrewText.string(word[...])) }
-            default: break
+            if let length = closesHere(self) {
+                i += length
+                return
             }
-            if s.properties.isAlphabetic || s == "_" || HebrewText.isASCIIDigit(s) {
-                if word.isEmpty { wordStartsArgument = previousSignificant == "(" || previousSignificant == "," }
-                word.append(s)
-            } else {
-                word = []
-                if s != " " && s != "\t" && s != "\n" { previousSignificant = s }
-            }
-            if s.properties.isAlphabetic || s == "_" { previousSignificant = "a" }
+            if s == "\n", !multiLine { return }
             i += 1
         }
+    }
+
+    /// Skips a bracketed group starting at its opener (`(`, `[`, `{`), up to its closer.
+    mutating func skipGroup() {
+        var depth = 0
+        while let s = at() {
+            if atString() { skipString(); continue }
+            if s == "/", at(1) == "/" || at(1) == "*" { skipTrivia(newlines: false); continue }
+            switch s {
+            case "(", "[", "{": depth += 1
+            case ")", "]", "}":
+                depth -= 1
+                if depth <= 0 {
+                    i += 1
+                    return
+                }
+            default: break
+            }
+            i += 1
+        }
+    }
+
+    /// Reads an identifier here (backticks removed), or nil.
+    mutating func identifier() -> String? {
+        var word: [Unicode.Scalar] = []
+        while let s = at(), Self.isIdentifier(s) {
+            if s != "`" { word.append(s) }
+            i += 1
+        }
+        return word.isEmpty ? nil : HebrewText.string(word[...])
+    }
+
+    /// Skips a generic argument list starting at `<`.
+    mutating func skipGenericArguments() {
+        var depth = 0
+        while let s = at() {
+            if s == "-", at(1) == ">" {
+                i += 2
+                continue
+            }
+            switch s {
+            case "<": depth += 1
+            case ">":
+                depth -= 1
+                if depth == 0 {
+                    i += 1
+                    return
+                }
+            case "(", "[":
+                skipGroup()
+                continue
+            case "{", ")", "]", "}", "\n", "=", ";": return  // not a generic argument list
+            default: break
+            }
+            i += 1
+        }
+    }
+
+    /// The labels of the call starting at its name (see ``AuditSpelling/spelledLabels``).
+    mutating func callLabels() -> Set<String> {
+        guard identifier() != nil else { return [] }
+        skipTrivia(newlines: false)
+        if at() == "<" {
+            skipGenericArguments()
+            skipTrivia(newlines: false)
+        }
+        if at() == ".", at(1) == "i", at(2) == "n", at(3) == "i", at(4) == "t" {
+            i += 1
+            _ = identifier()
+            skipTrivia(newlines: false)
+        }
+        var labels: Set<String> = []
+        if at() == "(" {
+            labels = argumentLabels()
+            skipTrivia(newlines: false)
+        }
+        guard at() == "{" else { return labels }
+        skipGroup()
+        // Further trailing closures: `label: { … }`, each possibly on a new line.
+        while true {
+            skipTrivia(newlines: true)
+            let mark = i
+            guard let label = identifier() else { break }
+            skipTrivia(newlines: false)
+            guard at() == ":" else { i = mark; break }
+            i += 1
+            skipTrivia(newlines: true)
+            guard at() == "{" else { i = mark; break }
+            labels.insert(label)
+            skipGroup()
+        }
         return labels
+    }
+
+    /// The labels at depth 1 of the argument list starting at `(`; ends after its `)`.
+    mutating func argumentLabels() -> Set<String> {
+        var labels: Set<String> = []
+        i += 1
+        var argumentStart = true
+        while true {
+            skipTrivia(newlines: true)
+            guard let s = at() else { return labels }
+            if s == ")" {
+                i += 1
+                return labels
+            }
+            if atString() {
+                skipString()
+                argumentStart = false
+            } else if s == "(" || s == "[" || s == "{" {
+                skipGroup()
+                argumentStart = false
+            } else if Self.isIdentifier(s) {
+                let wasStart = argumentStart
+                let word = identifier()
+                argumentStart = false
+                let mark = i
+                skipTrivia(newlines: true)
+                if wasStart, at() == ":", let word {
+                    labels.insert(word)
+                    i += 1
+                } else {
+                    i = mark
+                }
+            } else {
+                argumentStart = s == ","
+                i += 1
+            }
+        }
     }
 }

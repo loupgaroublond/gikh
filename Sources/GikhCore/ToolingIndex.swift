@@ -385,6 +385,10 @@ enum IndexResolver {
                     continue
                 }
                 if o.kind == 1 || o.kind == 25 || o.subkind == 1013 || isAccessorName(o.name) { continue }
+                // An instance property referenced with neither `read` nor `write` is an argument
+                // label of a memberwise initializer call (`CGPoint(x:y:)`), not a use of the
+                // property (D-0072 item 4, task 0116 F5; measured in the W08R tests report §1).
+                if o.kind == 19, o.roles.isDisjoint(with: [.read, .write]) { continue }
                 var hosts = o.kind == 22 ? typesAt[Position(file: o.file, line: o.line, column: o.column)] ?? [] : []
                 hosts += o.relations.filter { $0.roles.contains(.receivedBy) }.map(\.usr)
                 result.append(

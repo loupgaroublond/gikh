@@ -39,6 +39,8 @@ public struct IndexRoles: OptionSet, Hashable, Sendable {
     public static let declaration = IndexRoles(rawValue: 1 << 0)
     public static let definition = IndexRoles(rawValue: 1 << 1)
     public static let reference = IndexRoles(rawValue: 1 << 2)
+    public static let read = IndexRoles(rawValue: 1 << 3)
+    public static let write = IndexRoles(rawValue: 1 << 4)
     public static let call = IndexRoles(rawValue: 1 << 5)
     public static let implicit = IndexRoles(rawValue: 1 << 8)
     /// Relation role: the occurrence's declaration implements or overrides the related symbol.

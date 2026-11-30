@@ -606,6 +606,14 @@ func auditCommand(_ arguments: [String]) -> Int32 {
             modeCFiles[occurrence.file] = IndexStorePaths.relative(path, prefixes: projectPrefixes)
             modeCTexts[occurrence.file] = text
         }
+        // D-0072 item 3: a report over no Mode C file would say "0 symbols" about nothing.
+        guard !modeCFiles.isEmpty else {
+            throw ToolFailure(
+                message: "audit: no Mode C file (first line #sourceLocation(file: \"…\", line: 1)) among the files the "
+                    + "index records inside \(compiled); --compiled must name the directory that holds the Mode C "
+                    + "sources, not the build directory or the index store",
+                status: 2)
+        }
         all = AuditReport.droppingUnspelledInitializers(all, modeCTexts: modeCTexts)
         var builder = try SymbolTableBuilder(
             config: config, cache: parsed.last("--cache") ?? ".build/gikh/symbolgraphs", buildDirectories: [compiled],
@@ -669,18 +677,10 @@ func lexiconAddCommand(_ arguments: [String]) -> Int32 {
     do throws(LexiconAddRejection) {
         addition = try ProjectNameAddition.parse(
             english: parsed.operands[0], yiddish: parsed.operands[1], note: parsed.last("--note"))
+        try ProjectDictionaryEditor.refuseKeywordWord(
+            addition, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled)
         text = try ProjectDictionaryEditor.add(
             addition, existing: existing, fileLabel: fileLabel, lexicon: lexicon, otherDictionaries: others)
-    } catch {
-        return reject(error.message, 1)
-    }
-    // D-0064 item 4: kept as written; a note when Mode B would respell it, refused when the
-    // respelling would merge it with another name of its namespace.
-    let note: String?
-    do throws(LexiconAddRejection) {
-        let existingEntries = existing.flatMap { try? ProjectDictionary.load($0).entries } ?? []
-        note = try ProjectDictionaryEditor.respellingNote(
-            addition, spellings: SpellingTable.compiled, otherEntries: others + existingEntries)
     } catch {
         return reject(error.message, 1)
     }
@@ -689,7 +689,6 @@ func lexiconAddCommand(_ arguments: [String]) -> Int32 {
     } catch {
         return reject("\(fileLabel): cannot write the file", 2)
     }
-    if let note { stderrLine("gikh: lexicon --add: note: " + note) }
     print("added \(addition.namespace.path).\(addition.english.text) = \(addition.yiddish.text) to \(fileLabel)")
     return 0
 }

@@ -141,6 +141,14 @@ private final class NameUses: SyntaxVisitor {
         return (name, reference.baseName)
     }
 
+    /// The expression without a generic specialization (`Dictionary<String, Int>` →
+    /// `Dictionary`, task 0116 F4); the generic arguments are walked, so they count as types.
+    private func unspecialized(_ expression: ExprSyntax?) -> ExprSyntax? {
+        guard let specialization = expression?.as(GenericSpecializationExprSyntax.self) else { return expression }
+        walk(specialization.genericArgumentClause)
+        return specialization.expression
+    }
+
     private func signature(_ base: String, _ labels: [String]) -> String {
         base + "(" + labels.map { $0 + ":" }.joined() + ")"
     }
@@ -190,7 +198,7 @@ private final class NameUses: SyntaxVisitor {
 
     override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {
         let callLabels = labels(node.arguments, trailing: node.trailingClosure, additional: node.additionalTrailingClosures)
-        let callee = node.calledExpression
+        let callee = unspecialized(node.calledExpression) ?? node.calledExpression
         if let reference = callee.as(DeclReferenceExprSyntax.self) {
             let name = SyntacticScanner.name(reference.baseName)
             if SyntacticScanner.isCapitalized(name) {
@@ -203,7 +211,8 @@ private final class NameUses: SyntaxVisitor {
             }
         } else if let access = callee.as(MemberAccessExprSyntax.self) {
             let member = SyntacticScanner.name(access.declName.baseName)
-            if let type = frameworkType(access.base) {
+            let accessBase = unspecialized(access.base)
+            if let type = frameworkType(accessBase) {
                 record("?", type.name, .type, type.token)
                 if member == "init" {
                     record("?." + type.name, signature("init", callLabels), .initializer, access.declName.baseName)
@@ -214,7 +223,7 @@ private final class NameUses: SyntaxVisitor {
                 if member != "init", isUsable(member) {
                     record("?", signature(member, callLabels), .function, access.declName.baseName)
                 }
-                if let base = access.base { walk(base) }
+                if let base = accessBase { walk(base) }
             }
         } else {
             walk(callee)
@@ -227,7 +236,8 @@ private final class NameUses: SyntaxVisitor {
 
     override func visit(_ node: MemberAccessExprSyntax) -> SyntaxVisitorContinueKind {
         let member = SyntacticScanner.name(node.declName.baseName)
-        if let type = frameworkType(node.base) {
+        let base = unspecialized(node.base)
+        if let type = frameworkType(base) {
             record("?", type.name, .type, type.token)
             if ToolingText.isIdentifier(member), !Self.excluded.contains(member) {
                 record("?." + type.name, member, .variable, node.declName.baseName)
@@ -235,7 +245,7 @@ private final class NameUses: SyntaxVisitor {
             return .skipChildren
         }
         if isUsable(member) { record("?", member, .variable, node.declName.baseName) }
-        if let base = node.base { walk(base) }
+        if let base { walk(base) }
         return .skipChildren
     }
 

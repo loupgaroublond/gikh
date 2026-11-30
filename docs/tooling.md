@@ -168,8 +168,12 @@ symbol table, and `bibliotek/config.yaml`'s groups.
 - b. **A reference**: roles has `reference` (4) and neither `declaration` (1) nor `definition`
   (2). Skip it if its USR is a project symbol (below), its kind is module (1) or parameter (25),
   its subkind is 1013 (a generic parameter), or its name starts with letters and a `:`
-  (`getter:path`, `setter:x`: accessors; the property is recorded beside them). Otherwise it is a
-  use with context *reference*.
+  (`getter:path`, `setter:x`: accessors; the property is recorded beside them). Skip it too if
+  its kind is instance property (19) and its roles have neither `read` (8) nor `write` (16): that
+  is an argument label of a memberwise initializer call (`CGPoint(x: …, y: …)` records `x` and `y`
+  as references to the fields, roles 65540, on the line each label is written), not a use of the
+  property; a real use, key paths included, always has `read` or `write` (D-0072 item 4, task
+  0116). Otherwise it is a use with context *reference*.
 - c. **An implementation**: roles has `declaration` or `definition`. For each relation with role
   `overrideOf` (2048) whose USR is not a project symbol: a use of that USR with context
   *requirement* if the symbol table marks it as a requirement or does not know it, otherwise
@@ -258,13 +262,14 @@ project's own declarations:
 | Syntax | Symbol |
 |---|---|
 | a type name in a type position (`: String`, inheritance, generic arguments); each component of a member type `A.B` | `?` `A`, kind `type` (and `?.A` `B`) |
-| a call whose callee is a capitalized name `T(…)` or `T.init(…)` | `?` `T` `type`, and `?.T` `init(<labels>)` `init` |
+| a call whose callee is a capitalized name `T(…)` or `T.init(…)`, also through a generic specialization (`T<A, B>(…)`, `T<A>.init(…)`) | `?` `T` `type`, and `?.T` `init(<labels>)` `init` |
 | any other call `f(…)` / `x.f(…)` / `.f(…)` | `?` `f(<labels>)` `func` (a lower-case callee not declared in the project) |
 | a member access that is not called, `x.p` / `.p` | `?` `p` `var` |
-| a member access or call on a capitalized name not declared in the project, `T.p` / `T.f(…)` | `?` `T` `type`, and `?.T` `p` `var` / `?.T` `f(<labels>)` `func` |
+| a member access or call on a capitalized name not declared in the project, `T.p` / `T.f(…)`, also through a generic specialization (`T<A>.f(…)`) | `?` `T` `type`, and `?.T` `p` `var` / `?.T` `f(<labels>)` `func` |
 | an attribute with a capitalized name `@State`, `@Argument(…)` | `?` `State` `type` |
 | a freestanding macro `#Predicate` | `#macro` `Predicate` `macro` |
 
+The generic arguments of a specialization are type names like any other (`?` `A` `type`).
 Labels are the call's argument labels, `_` for an unlabeled argument, and `_` for an unlabeled
 first trailing closure (`map { }` → `map(_:)`); later trailing closures add their labels. Left
 out: names declared anywhere in the project (types, functions, properties, cases, parameters,
@@ -482,9 +487,23 @@ Rejected:
   declared in a unit whose module is a ביבליאטעק module (the manifest's `modules[].compiled`).
 - Symbol table, config, manifest, dictionary 5: as `gikh scan` (§3.3, §3.7 defaults).
 
+If no occurrence file inside `<dir>` is a Mode C file, the audit stops with exit 2 (D-0072
+item 3): `gikh: audit: no Mode C file (first line #sourceLocation(file: "…", line: 1)) among the
+files the index records inside <dir>; --compiled must name the directory that holds the Mode C
+sources, not the build directory or the index store`. This happens when `--compiled` names the
+build directory or the store root (the Mode C files lie outside it, so their paths stay
+absolute), or when the build is plain Mode A. A report of "0 symbols" over no file is not a pass.
+
 Uses are collected as §3.3 step 1 (a–c) over Mode C files only, and resolved as steps 2–5.
 Initializers whose labels are all `_` (`init()`, `init(_:)`) are left out: Mode C spells only
-the type's Yiddish name for them.
+the type's Yiddish name for them. So is an initializer call that spells none of the
+initializer's English labels (§9 item 7; D-0072 item 2). A call keeps its row when it spells one
+anywhere: inside its argument list (also after a generic argument list `T<A, B>(…)` or an
+explicit `.init`), or as the label of a trailing closure after the first (`Button { } label: { }`,
+also on a later line). Comments, string literals (raw, multi-line, with interpolations) and
+nested brackets are read as units, so a `)` or a `label:` inside them does not count. A label
+written inside a trailing closure by another call (`VStack { Text("a").frame(alignment: …) }`)
+or by the next statement does not count either.
 
 ### 4.3 Status, first match
 
@@ -523,7 +542,7 @@ gikh audit --compiled <build dir> [--project <dir>] [--config <file>] [--manifes
 ```
 
 Defaults as §3.7. Exit 0 if no row is `uncovered`, 1 if one is, 2 if the store or an input
-cannot be read, 64 for usage. Writes only the symbol-graph cache.
+cannot be read or no Mode C file is found (§4.2), 64 for usage. Writes only the symbol-graph cache.
 
 ---
 
@@ -579,6 +598,17 @@ The CLI prints `gikh: lexicon --add: <message>` to standard error and exits 1.
 2. the namespace is not valid namespace text (LF §7) → `invalid namespace '<namespace>'`
 3. a signature does not parse, or the two differ in shape → `invalid signature '<text>'` /
    `the signatures differ in shape: <english signature> / <yiddish signature>`
+3a. **the base name is a keyword's word** (D-0072 item 1, D-0077 item 2): the Yiddish base name,
+   whole and in official spelling (every variant the compiled spelling table records rewritten,
+   as A→B checks a name, D-0051 item 1), is the Yiddish word of a row of the compiled keyword
+   table, contextual keywords included (`פֿונקציע` func, `לאָז` let, `אויב` if, `שאַפֿן` and its
+   variant `שאפן` init, `קריגן` get) →
+   `` <english> = <yiddish>: Mode B reads <base name> as the keyword `<keyword>` (its word <keyword's word>), so A→B never writes it as a name (D-0072) ``.
+   Nothing is written. A→B never writes such a name (it keeps the English and warns
+   `keywordCollision`), so the entry could never take effect. Argument labels are not checked:
+   a label may be a keyword's word (`in:`, `for:`, `where:`), and A→B writes labels by another
+   path. A compound that only contains a keyword's word (`פֿונקציע־צאל`) is accepted, since A→B
+   compares whole names.
 4. the existing file does not load → `<the loader error, as gikh lexicon --check prints it>`
 5. the new entry breaks an LF §8 value rule (Latin in the Yiddish, a format character, …) →
    the same loader message
@@ -610,14 +640,12 @@ gikh lexicon --add <english> <yiddish> [--note <text>] [--project <dir>] [--lexi
              [--manifest <file>] [--macros <file>]
 ```
 
-**Spelling (D-0064 item 4, tentative).** The Yiddish is stored as written, after normalization
-(D-0047). When the spelling table (`gikh fmt`) would write it differently in Mode B, the command
-still adds it and prints `gikh: lexicon --add: note: <yiddish> is kept as written; Mode B (gikh fmt)
-writes it <respelled>` on standard error. When the respelled signature equals the respelled
-Yiddish signature of another name of the same namespace (dictionaries 1, 2, 5 or the file), it is
-refused (exit 1, nothing written) with `<english> = <yiddish> would be written <respelled> in Mode
-B, the Yiddish signature of <english₁> = <yiddish₁> in <source₁> (D-0054)`. This check runs after
-checks 1–9.
+**Spelling.** The Yiddish is stored as written, after normalization (D-0047). There is no
+respelling note and no respelling refusal (D-0077 item 1, withdrawing D-0064 item 4): check 6
+admits only lexicon words, and no lexicon word is a variant the compiled spelling table records
+(the loader refuses a variant that is another entry's word), so with the lexicon the table was
+generated from `gikh fmt` writes every admitted name as written, and no two names can merge
+after respelling.
 
 Defaults: `--project .`, `--lexicon lexicon`; dictionary 1 is `KeywordTable.compiled`; dictionaries
 2 and 5 are the compiled ones B→C uses (`compiledBibliotekManifestText`,
@@ -818,7 +846,11 @@ one is listed here with its reason. Decisions are recorded in `DECISIONS.md`.
 7. **Audit leaves out initializer calls that spell no label in Mode C** (§4.2), not only
    `init()`/`init(_:)` by declaration. A call such as `״קאַפּסל()` or a trailing-closure
    `״האַ־קופּע { }` spells only the type's Yiddish name, so it is not English in Mode C. API:
-   `AuditReport.droppingUnspelledInitializers(_:modeCTexts:)`.
+   `AuditReport.droppingUnspelledInitializers(_:modeCTexts:)`. Narrowed by D-0072 item 2 (task
+   0116): the call is read with a small lexer (comments, strings, interpolations and brackets as
+   units) through a generic argument list and `.init`, and the labels of the later trailing
+   closures count. Not handled: a call longer than 20 000 scalars from its name is read only that
+   far.
 8. **Dictionary 4 duplicate word** (§5.4.1): `duplicateSense` with
    `EntryReference(tier: .candidates, …)`, because there is no dictionary-4 tier in
    `EntryReference`.
@@ -828,7 +860,11 @@ one is listed here with its reason. Decisions are recorded in `DECISIONS.md`.
 10. **`--add` messages the text did not fix** (§5.2):
     - `cannotAppend` → `<file> cannot be appended to: names is not its last top-level key`.
     - The project-file label is `<--project as given>/לעקסיקאן.yaml` (the bare file name for `.`).
-    - The respelling note and the respelling refusal are as given in §5.2.3.
+    - The respelling note and the respelling refusal of D-0064 item 4 were removed in task
+      0116 (D-0077 item 1, §5.2.3).
+    - The keyword-word refusal (check 3a, task 0116) runs right after the signatures parse,
+      before checks 4–9, and its text is the implementation's
+      (D-0077 item 3 leaves the wording open).
     - Dictionary 2's source is the literal text `ביבליאטעק (dictionary 2)`, unpointed, as the
       locked test requires.
 11. **Syntactic macros** (`#Predicate`) are covered when dictionary 5 has the base name. The
@@ -841,6 +877,11 @@ one is listed here with its reason. Decisions are recorded in `DECISIONS.md`.
     `bibliotek/selection.yaml` is read only for `--format diff`.
 14. **D-0064 item 3**: check W08.3's fixture wrapper is spelled `אַדרעס`, as `gikh fmt` writes it.
     This needs no code change.
+15. **Task 0116 (the W08 review's follow-ups).** The audit over no Mode C file exits 2 (§4.2,
+    D-0072 item 3); the syntactic scan reads through generic specializations (§3.4); an
+    instance property referenced with neither `read` nor `write` is an argument label, not a use
+    (§3.3 step 1b, D-0072 item 4). That last rule is limited to instance properties (kind 19):
+    an enum case or a static property is never an argument label of a memberwise initializer.
 
 **What `--format yaml` does not do yet.** A merged scan of the five example apps differs from the
 hand-made `bibliotek/selection.yaml`, so the selection cannot yet be regenerated by §3.8 step 1
