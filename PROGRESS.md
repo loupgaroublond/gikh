@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-30T04:21Z.
+Last updated: 2026-11-30T04:25Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -167,7 +167,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | checks-w07 (sonnet) | 0106: third correction of the prepared check W07.5 (qualified names were pooled; the reviewer disagreed), then the reviewer again; W07.2 is accepted (to be D-0063) | scratch only | `$CLAUDE_JOB_DIR/tmp/t0106/lockchange/README.md` | 06:10Z |
-| translator-apps (sonnet) | Proposals for the 46 words ביבליאָטעק is missing and the words the apps need beyond them, into the suggested and candidates tiers of a scratch copy | scratch only | `$CLAUDE_JOB_DIR/tmp/translate-w07/report.md` | 07:10Z |
 | tests-w04 (opus) | 0016: tests before the fix for the build plugin's output names (D-0066), a build fixture with two files of one name, check W04.10 | `.worktrees/t0016` | `evidence/W04/0016-tests-report.md` (in the workspace) | 07:25Z |
 | impl-w08 (opus) | 0109: W08 implementation (`gikh scan`, `gikh audit`, the lexicon subcommands) against the 95 locked tests; the real-app goldens; the first real run of the four held checks | `.worktrees/w08-impl` | `evidence/W08/implementation-report.md` (in the workspace) | 10:45Z |
 
@@ -272,6 +271,12 @@ hashes are recorded on delivery):
 
 - W08: four check scripts with a goldens helper in `.worktrees/w08-checks` (`evidence/W08/checks-report.md`),
   locked after their first real run. (The 95 W08 tests are on the branch and locked: D-0064.)
+- Suggestions for the 46 words ביבליאָטעק is missing (`evidence/translations/w07-missing-words-report.md`;
+  the edited `suggested.yaml` and `candidates.yaml` are in `$CLAUDE_JOB_DIR/tmp/translate-w07/lexicon/`,
+  SHA-256 `7065d36f…` and `302100f1…`; `canonical.yaml` there is identical to the real one). To merge
+  when the W08 implementation has been delivered: copy the two files, regenerate the compiled
+  lexicon and spelling tables and the library (`gikh bridge --generate`), rerun the checks, and
+  regenerate W08's real-app goldens. Merging earlier would change the library under W08's feet.
 - Designs accepted for every waypoint through W08: W04 (D-0030), W05 (D-0035), W06 (D-0041),
   W07 (D-0033), W08 (D-0040).
 - The English originals of all five example apps, prepared for conversion: their visible text

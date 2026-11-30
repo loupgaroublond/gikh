@@ -382,6 +382,25 @@ framework name converts. These names are what every `import` line in a Yiddish p
 **Cost of changing later:** each changed word renames a module, so the wrapper library is
 regenerated and every `import` line in the examples changes with it.
 
+### C7. 46 words the wrapper library was missing
+
+Drafted on 2026-11-30 for the framework symbols ביבליאָטעק could not name (39 symbols; most of
+the remaining compile errors of the example apps come from them). A table with the sense, the
+reason and the translator's confidence for each: `evidence/translations/w07-missing-words-report.md`.
+They are suggestions and candidates only. (Not yet merged into `lexicon/` when this was written:
+the merge waits for the W08 implementation, because it changes the generated library.)
+
+The translator asks:
+
+| Word | Drafted | Question |
+|---|---|---|
+| `span` / `stride` | פֿאַרנעם / שפּאַן | `spans` was שפּאַנען, the plural of what is now `stride`'s word. Should `spans` follow `span`, or `span` take שפּאַן and `stride` another word? |
+| `maximum` / `minimum` | מאַקסימאַל / מינדסטער | They do not match each other (`max`/`min` are מאַקסימום/מינימום). Both adjectives, or both superlatives? |
+| `priority` | פֿאָרצוג | Or should `precedence` give up פּריאָריטעט? |
+| `design` | פֿאַסאָן | Only the typeface sense. A later "design" as plan or layout needs a second sense. |
+| `weekday` | וואָכנטאָג | Also means "a working day, not Shabbos". Is the neutral וואָכטאָג better? |
+| `preset`, `wrapping`, `miter`, `eo` | פֿאָרויסשטעלונג, אַרומדרײענדיק, מיטרע, גראָדאומגראָד | Low confidence: a coinage, a paraphrase, a loan, and "even-odd" spelled out. |
+
 ## D. The framework wrapper library (ביבליאטעק), from the W07 design
 
 Each is explained, with its experiment, in `evidence/W07/design-report.md` (sections 3 to 6).
