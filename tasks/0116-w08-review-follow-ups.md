@@ -1,11 +1,11 @@
 +++
 id = "0116"
 title = "W08 review: the audit's initializer filter, the vacuous audit, keyword words in --add, generic specializations, argument labels counted as members"
-status = "in_progress"
+status = "review"
 waypoint = "W08"
 kind = "bug"
 priority = 0
-owner = "impl-0116 (opus)"
+owner = "reviewer-0116 (opus)"
 depends_on = ["0109"]
 created = 2026-11-30T06:40:00Z
 updated = 2026-11-30T06:40:00Z
