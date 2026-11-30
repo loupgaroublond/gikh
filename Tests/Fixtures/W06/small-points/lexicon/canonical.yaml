@@ -1,0 +1,12 @@
+format: 1
+tier: canonical
+entries:
+  - {yiddish: פונקציע, english: func, keyword: true, note: placeholder}
+  - {yiddish: לאז, english: let, keyword: true, note: placeholder}
+  - {yiddish: אויב, english: if, keyword: true, note: placeholder}
+  - {yiddish: אנדערש, english: else, keyword: true, note: placeholder}
+  - {yiddish: צוריק, english: return, keyword: true, note: placeholder}
+  - {yiddish: היט, english: guard, keyword: true, note: placeholder}
+  - {yiddish: עפנטלעך, english: public, keyword: true, note: placeholder}
+  - {yiddish: פארלענגערונג, english: extension, keyword: true, note: placeholder}
+# Placeholder words for the W06_11_ tests (task 0091) only. None of them is a translation.

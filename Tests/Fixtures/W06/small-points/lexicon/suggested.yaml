@@ -1,0 +1,20 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: פאראן, english: available, note: "placeholder (the word of #available)"}
+  - {yiddish: נישטא, english: unavailable, note: "placeholder (the word of #unavailable)"}
+  - {yiddish: ווייז, english: show, note: placeholder}
+  - {yiddish: אלט, english: old, note: placeholder}
+  - {yiddish: געוויזן, english: shown, note: placeholder}
+  - {yiddish: פרוב, english: check, note: placeholder}
+  - {yiddish: גאנץ, english: int, note: placeholder}
+  - {yiddish: מעק, english: mac, note: placeholder (so that macOS would translate word by word)}
+  - {yiddish: אס, english: OS, note: placeholder}
+  - {yiddish: אי, english: i, note: placeholder}
+  - {yiddish: זייגער, english: watch, note: placeholder}
+  - {yiddish: זע, english: vision, note: placeholder}
+  - {yiddish: טעלעוויזיע, english: tv, note: placeholder}
+  - {yiddish: קאטאליזאטאר, english: catalyst, note: placeholder}
+  - {yiddish: גיך, english: swift, note: placeholder}
+  - {yiddish: אפליקאציע, english: application, note: placeholder}
+# Placeholder words for the W06_11_ tests (task 0091) only. None of them is a translation.
