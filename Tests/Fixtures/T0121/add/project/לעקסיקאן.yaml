@@ -1,0 +1,6 @@
+# Project dictionary of the task 0121 fixture project (T0121_5, held T0121_6), as Tests/Fixtures/W08R/add/project. Every Yiddish word is a placeholder.
+format: 1
+names:
+  - namespace: App
+    english: Trip
+    yiddish: רייזע

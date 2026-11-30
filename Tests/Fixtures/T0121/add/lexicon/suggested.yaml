@@ -1,0 +1,23 @@
+# Fixture for the task 0121 tests (T0121_5, held T0121_6): `gikh lexicon --add` with a name whose
+# English is the keyword itself (R4) and a name that reads as a `#` keyword after `#` (N2).
+# קריגן is the word of the contextual keyword get; פֿאַראַן is the word of no keyword, but `#` + פֿאַראַן is
+# the `#` keyword #available, exactly as the compiled keyword table spells it (pe with rafe,
+# U+05E4 U+05BF). Here both are plain words of the lexicon. The last two are ordinary words.
+format: 1
+tier: suggested
+entries:
+  - yiddish: קריגן
+    english: obtain
+    note: The word of the contextual keyword get. Fixture.
+
+  - yiddish: פֿאַראַן
+    english: present
+    note: "#פֿאַראַן is the # keyword #available. Fixture."
+
+  - yiddish: צאל
+    english: count
+    note: The number of elements. Fixture.
+
+  - yiddish: רייזע
+    english: trip
+    note: A journey. Fixture.
