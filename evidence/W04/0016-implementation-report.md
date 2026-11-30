@@ -100,6 +100,11 @@ The script's regex `^(.*?):(\d+):(\d+): error: ` does not match this line.
 
 **Suggestion for the orchestrator** (the script is locked, so I changed nothing): in a later lock change, have W04.10 export `NO_COLOR=1` or strip ANSI escapes before matching. Other checks that parse `file:line:col: error:` lines may need the same fix.
 
+**Failure record.** The three failing runs are saved in `evidence/spurious/2026-11-30T053511Z-t0016-impl.log`.
+- It holds the commands, the failed step and the full outputs of the failing runs.
+- It was written after the fact, because the rule for such records came after those runs. So `pgrep` was not taken at failure time.
+- The failure turned out to be explained (colour codes), not spurious.
+
 **A smaller doubt, not checked further.** The compiler's snippet for `y.gikh:4:5` shows line 4 as `func פֿון־ב() {` and the call on line 5. The check requires line 4 and passes. I did not look into whether the snippet comes from Mode C text or from a line offset. It is not part of this task.
 
 VERDICT: DONE
