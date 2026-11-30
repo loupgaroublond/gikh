@@ -1,0 +1,19 @@
+build: gikh and ביבליאָטעק
+fixture: 7 pairs compared, 6 resolve to the wrapper of their English twin's declaration, 1 do not, 0 unreadable
+   pair 4: different: English s:3Kit5PanelV_5alignACSi_Sitcfc / Yiddish forwards to s:3Kit5PanelV_5align5edgesACSi_S2itcfc
+FAIL: fixture: 1 Yiddish calls resolve to another declaration than their English twins (first: pair 4)
+fixture: the family of tint(_:) is withheld (no Yiddish name), as its sibling lacks the word zoom
+sdk: withheld families (R2; their Yiddish calls do not exist until the words are added), pairs not compared:
+   SwiftUI.View overlay(_:alignment:) (missing-words)
+sdk: 27 pairs compared, 26 resolve to the wrapper of their English twin's declaration, 1 do not, 2 unreadable
+   pair 1: incomplete: English s:7SwiftUI4ViewPAAE7overlay_20ignoresSafeAreaEdgesQrqd___AA4EdgeO3SetVtAA10ShapeStyleRd__lF / Yiddish forwards to 
+   pair 2: incomplete: English s:7SwiftUI4ViewPAAE7overlay_9alignmentQrqd___AA9AlignmentVtAaBRd__lF / Yiddish forwards to 
+   pair 21: different: English s:10Foundation13ParseStrategyPA2A4DateV18ISO8601FormatStyleVRszrlE7iso8601AGvpZ / Yiddish forwards to s:10Foundation20ParseableFormatStylePA2A4DateV07ISO8601cD0VRszrlE7iso8601AGvpZ
+FAIL: sdk: 1 Yiddish calls resolve to another declaration than their English twins (first: pair 21)
+FAIL: sdk: 2 probe lines could not be read (incomplete: s:7SwiftUI4ViewPAAE7overlay_20ignoresSafeAreaEdgesQrqd___AA4EdgeO3SetVtAA10ShapeStyleRd__lF)
+d0061: Button(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+d0061: Section(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+d0061: LabeledContent(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+manifest: 31 unwrappedOverloads ({'variadic': 2, 'disfavored-original': 22, 'unsupported-feature': 7}), 55 incompleteFamilies items ({'missing-words': 22, 'variadic': 2, 'disfavored-original': 22, 'unsupported-feature': 7, 'deprecated': 2}), 0 problems
+bridge --families: 55 overloads in incomplete families: missing-words 22, disfavored-original 22, variadic 2, unsupported-feature 7, deprecated 2
+W07.9 FAILED: fixture: 1 Yiddish calls resolve to another declaration than their English twins (first: pair 4)

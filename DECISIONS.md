@@ -2487,3 +2487,39 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** the audit is W09's evidence that no English is left in an app's Mode C; two ways of
   silently dropping a row that spells English make that evidence wrong.
 - **Tentative because:** the user has not seen it.
+
+## D-0084 — Overload families (task 0110): completed, withheld together, never an error; D-0061 item 2 amended
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W07/0110-tests-report.md`
+- **Tasks:** tasks/0110-yiddish-call-takes-a-sibling-overload.md, 0107 (recording half), 0122,
+  0123; settles what D-0065 left open; amends D-0061 item 2
+- **Decision:** the tests author's rules are adopted.
+  1. **Completion (R1).** An overload that a call of the same shape can confuse with a selected
+     one is added and wrapped like a selected one, to a fixpoint. Today: 25 incomplete families,
+     36 overloads added.
+  2. **Together or not at all (R2).** If any member of a connected family lacks words, the whole
+     family is withheld (`unwrapped`, fallback `untranslated`, the missing words listed).
+  3. **Own-rule gaps are recorded (R3)**, not withheld: D-0061's disfavored originals, variadic,
+     unsupported feature, deprecated go into the manifest's optional sections
+     `unwrappedOverloads` and `incompleteFamilies` (written only when non-empty).
+  4. **Never an error.** An incomplete family is recorded, not refused; `gikh bridge --families`
+     lists them.
+  5. **R4, amending D-0061 item 2:** for a shared call shape that writes a Yiddish label, when the
+     overload English would take is disfavored only by rule 2(b), every other wrapper of that
+     shape is disfavored too. Otherwise the Yiddish call flips to the sibling. The unit tests do
+     not pin the attribute, only W07.9's compiled pair does; the implementer may reach the same
+     result another way and says so.
+  6. Suite prefix `W07_11_` for the tests of check W07.9; `SDK_MIN_COMPARED=24`; fixture cases
+     14 and 15 assume task 0106's H2 rule, so 0110 is implemented after 0106 merges (the same
+     files, one writer).
+  7. **The 11 words** (`parsing, comparator, criteria, indicators, maximum, neutral, ticks,
+     modifiers, coordinate, kinds, edges`) go to the translator now, suggested tier, so that no
+     symbol an example app uses (`overlay`, `keyboardShortcut`, `withAnimation`, `Slider`,
+     `SortDescriptor`) is withheld when 0110 lands. Task 0123.
+  8. The `ParseStrategy.iso8601` wrappers forwarding to `ParseableFormatStyle.iso8601` (same
+     value, wrong declaration) is its own defect: task 0122.
+- **Why completion and not refusal:** refusing would make 25 families a build error today and
+  make translation block the build, against "translation work never blocks implementation".
+- **Tentative because:** the user has not seen it; item 5 rests on an approximation of Swift's
+  overload ranking ("fewest parameters").

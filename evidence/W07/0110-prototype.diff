@@ -1,0 +1,667 @@
+--- /dev/null
++++ b/Sources/GikhCore/BibliotekFamilies.swift
+@@ -0,0 +1,179 @@
++import Foundation
++
++enum ProcessInfoShim {
++    static func env(_ k: String) -> String? { ProcessInfo.processInfo.environment[k] }
++    static func log(_ s: String) { FileHandle.standardError.write(s.data(using: .utf8)!) }
++}
++
++// PROTOTYPE (tests-0110 scratch, never in the workspace): overload families (D-0065, task 0110) and the
++// overloads of wrapped symbols that get no wrapper (task 0107).
++
++/// Why one overload has no wrapper while an overload of the same base name on the same type has one.
++public enum OverloadGap: String, Hashable, Sendable, CaseIterable {
++    /// A word of its name is missing / ambiguous / another keyword's word.
++    case missingWords = "missing-words"
++    case ambiguousWords = "ambiguous-words"
++    case keywordWord = "keyword-word"
++    /// D-0061: the original is `@_disfavoredOverload` and an English call could reach its wrapper (the 22).
++    case disfavoredOriginal = "disfavored-original"
++    case variadic
++    case unsupportedFeature = "unsupported-feature"
++    case deprecated
++}
++
++/// One overload without a wrapper whose signature has a wrapped overload (task 0107; the 22 of D-0061).
++public struct UnwrappedOverload: Hashable, Sendable {
++    public var namespace: Namespace
++    public var english: Signature
++    public var gap: OverloadGap
++    /// The label of the interface it was read from (as in ``BibliotekManifest/inputs``) and its 1-based line.
++    public var interface: String
++    public var line: Int
++
++    public init(namespace: Namespace, english: Signature, gap: OverloadGap, interface: String, line: Int) {
++        self.namespace = namespace
++        self.english = english
++        self.gap = gap
++        self.interface = interface
++        self.line = line
++    }
++}
++
++/// One overload a call could confuse with a wrapped one and that has no wrapper (D-0065).
++public struct FamilyGap: Hashable, Sendable {
++    public var namespace: Namespace
++    public var english: Signature
++    public var gap: OverloadGap
++    /// For the word gaps: the missing or ambiguous lookup keys. Empty otherwise.
++    public var words: [String]
++    /// The English signatures of the overloads it shares a call shape with: the wrapped ones for a gap of
++    /// its own (R3); the selected or added ones for a word gap (R2). Sorted by scalars, unique.
++    public var siblings: [Signature]
++    /// One call shape they share, written as a call (`overlay(_:)`, `init(_:content:)`, `toolbar {}`), the
++    /// first in scalar order.
++    public var shape: String
++    public var interface: String
++    public var line: Int
++
++    public init(
++        namespace: Namespace, english: Signature, gap: OverloadGap, words: [String], siblings: [Signature], shape: String,
++        interface: String, line: Int
++    ) {
++        self.namespace = namespace
++        self.english = english
++        self.gap = gap
++        self.words = words
++        self.siblings = siblings
++        self.shape = shape
++        self.interface = interface
++        self.line = line
++    }
++}
++
++enum BibliotekFamilies {
++
++    /// The call shapes a declaration accepts: which labels a call writes in parentheses, in order, and how
++    /// many trailing closures (the first unlabelled, the others with their labels). A defaulted or variadic
++    /// parameter may be left out; a suffix of the written parameters whose types are functions may be
++    /// trailing closures (not for subscripts). Properties and payload-less cases have the one shape `.`.
++    static func shapes(_ d: ReadDeclaration) -> Set<String> {
++        switch d.declaration.kind {
++        case .variable, .type: return ["."]
++        case .enumCase where d.declaration.english.argumentLabels == nil: return ["."]
++        default: break
++        }
++        let base = d.declaration.kind == .subscript ? "[" : "("
++        let close = d.declaration.kind == .subscript ? "]" : ")"
++        let ps = d.parameters
++        let optional = ps.indices.filter { ps[$0].defaultValue != nil || ps[$0].type.hasSuffix("...") }
++        let capped = Array(optional.prefix(14))
++        var result: Set<String> = []
++        for mask in 0..<(1 << capped.count) {
++            var omitted: Set<Int> = []
++            for (bit, index) in capped.enumerated() where mask & (1 << bit) != 0 { omitted.insert(index) }
++            let written = ps.indices.filter { !omitted.contains($0) }.map { ps[$0] }
++            var maxTrailing = 0
++            if d.declaration.kind != .subscript {
++                for p in written.reversed() {
++                    if Reader.isFunctionType(p.type), !p.isAutoclosure { maxTrailing += 1 } else { break }
++                }
++            }
++            for k in 0...maxTrailing {
++                let paren = written.prefix(written.count - k)
++                let trailing = written.suffix(k)
++                var s = base + paren.map { $0.label + ":" }.joined() + close
++                for (t, p) in trailing.enumerated() { s += t == 0 ? "{}" : "{" + p.label + ":}" }
++                result.insert(s)
++            }
++        }
++        return result
++    }
++
++    /// Whether a call of this shape could reach the original itself without a wrapper: an initializer or a
++    /// subscript keeps its English base name, so a shape that writes no translated label (only `_`, and
++    /// `wrappedValue` of a property wrapper) reaches the original as English does (D-0061).
++    static func reachesOriginal(_ shape: String, _ d: ReadDeclaration) -> Bool {
++        guard d.declaration.kind == .initializer || d.declaration.kind == .subscript else { return false }
++        var labels: [String] = []
++        var current = ""
++        for c in shape {
++            if c == ":" { labels.append(current); current = "" } else if "([{}])".contains(c) { current = "" } else { current.append(c) }
++        }
++        return labels.allSatisfy { $0 == "_" || ($0 == "wrappedValue" && d.parentIsPropertyWrapper) }
++    }
++
++    static func relevantShapes(_ d: ReadDeclaration) -> Set<String> {
++        shapes(d).filter { !reachesOriginal($0, d) }
++    }
++
++    /// A shape written as a call: `cover(_:)`, `show {}`, `show(align:) {}`, `init(_:action:)`,
++    /// `subscript(_:slot:)`, a property's bare name.
++    static func callText(_ shape: String, base: String) -> String {
++        if shape == "." { return base }
++        var paren = ""
++        var rest = Substring(shape)
++        if let close = rest.firstIndex(where: { $0 == ")" || $0 == "]" }) {
++            paren = String(rest[rest.index(after: rest.startIndex)..<close])
++            rest = rest[rest.index(after: close)...]
++        }
++        var trailing: [String] = []
++        while let open = rest.firstIndex(of: "{"), let close = rest.firstIndex(of: "}") {
++            trailing.append(String(rest[rest.index(after: open)..<close]))
++            rest = rest[rest.index(after: close)...]
++        }
++        var text = base
++        if !(paren.isEmpty && !trailing.isEmpty) { text += "(" + paren + ")" }
++        for (n, t) in trailing.enumerated() { text += n == 0 ? " {}" : " " + t + " {}" }
++        return text
++    }
++
++    static func gap(of skip: UnwrappedReason?, _ d: ReadDeclaration) -> OverloadGap {
++        if d.disfavoredSkip, skip == .unsupportedFeature { return .disfavoredOriginal }
++        switch skip {
++        case .variadic?: return .variadic
++        case .deprecated?: return .deprecated
++        case .missingWords?: return .missingWords
++        case .ambiguousWords?: return .ambiguousWords
++        case .keywordWord?: return .keywordWord
++        default: return .unsupportedFeature
++        }
++    }
++}
++
++extension BibliotekManifest {
++    /// What `gikh bridge --families` prints: one line per ``incompleteFamilies`` item, then a count by gap.
++    public var familiesText: String {
++        var t = ""
++        for g in incompleteFamilies {
++            t += "\(g.namespace.path) \(g.english.text): \(g.gap.rawValue)"
++            if !g.words.isEmpty { t += " (" + g.words.joined(separator: ", ") + ")" }
++            t += "; shares \(g.shape) with " + g.siblings.map(\.text).joined(separator: ", ") + "\n"
++        }
++        let counts = OverloadGap.allCases.compactMap { gap -> String? in
++            let n = incompleteFamilies.filter { $0.gap == gap }.count
++            return n == 0 ? nil : "\(gap.rawValue) \(n)"
++        }
++        t += "\(incompleteFamilies.count) overloads in incomplete families" + (counts.isEmpty ? "" : ": " + counts.joined(separator: ", ")) + "\n"
++        return t
++    }
++}
+--- a/Sources/GikhCore/BibliotekGenerating.swift
++++ b/Sources/GikhCore/BibliotekGenerating.swift
+@@ -141,15 +141,246 @@
+             guard !indices.isEmpty else {
+                 throw .selectedSymbolNotFound(namespace: symbol.namespace, english: symbol.english, location: symbol.location)
+             }
+-            var declarations = indices.map { prepared.declarations[$0] }
+-            if declarations.contains(where: { $0.declaration.contexts.contains(.requirement) && $0.declaration.kind != .type }) {
+-                declarations = declarations.filter { $0.declaration.contexts.contains(.requirement) }
+-            }
+-            var seen: Set<String> = []
+-            declarations = declarations.filter { seen.insert($0.shapeKey).inserted }
+-            result.append(outcome(symbol, declarations: declarations, translator: translator))
++            result.append(outcome(symbol, declarations: candidates(indices.map { prepared.declarations[$0] }), translator: translator))
+         }
+         return result
++    }
++
++    /// The declarations of one (namespace, signature) that are wrapped together (BG §7.1).
++    static func candidates(_ all: [ReadDeclaration]) -> [ReadDeclaration] {
++        var declarations = all
++        if declarations.contains(where: { $0.declaration.contexts.contains(.requirement) && $0.declaration.kind != .type }) {
++            declarations = declarations.filter { $0.declaration.contexts.contains(.requirement) }
++        }
++        var seen: Set<String> = []
++        return declarations.filter { seen.insert($0.shapeKey).inserted }
++    }
++
++    // MARK: PROTOTYPE families (D-0065), rules R1-R3 of evidence/W07/0110-tests-report.md
++
++    struct FamilyResult {
++        var outcomes: [BibliotekOutcome]
++        var added: [SelectedSymbol]
++        var unwrappedOverloads: [UnwrappedOverload]
++        var gaps: [FamilyGap]
++    }
++
++    static func families(
++        _ prepared: Prepared, outcomes initial: [BibliotekOutcome], translator: BibliotekTranslator, complete: Bool
++    ) -> FamilyResult {
++        var outcomes = initial
++        let decls = prepared.declarations
++        var byKey: [String: [Int]] = [:]
++        for (index, d) in decls.enumerated() {
++            byKey[d.declaration.namespace.path + " " + d.declaration.english.text, default: []].append(index)
++        }
++        func sigKey(_ d: ReadDeclaration) -> String { d.declaration.namespace.path + " " + d.declaration.english.text }
++        func nodeKey(_ i: Int) -> String { decls[i].declaration.namespace.path + "|" + decls[i].shapeKey }
++        // Groups: one namespace, one English base name, static or not, called or read. One node per shape key;
++        // unavailable overloads and default implementations of a requirement are not nodes.
++        var groups: [String: [Int]] = [:]
++        var groupOf: [String: String] = [:]
++        var seen: Set<String> = []
++        for (index, d) in decls.enumerated() {
++            let k = d.declaration.kind
++            guard k != .type, d.declaration.skip != .unavailable else { continue }
++            guard seen.insert(nodeKey(index)).inserted else { continue }
++            let property = k == .variable || (k == .enumCase && d.declaration.english.argumentLabels == nil)
++            let key = [d.declaration.namespace.path, d.declaration.english.baseName, d.isStatic || k == .enumCase ? "static" : "",
++                       property ? "property" : "call"].joined(separator: "|")
++            groups[key, default: []].append(index)
++            groupOf[nodeKey(index)] = key
++        }
++        for key in groups.keys {
++            let ds = groups[key]!
++            let requirementSigs = Set(ds.filter { decls[$0].declaration.contexts.contains(.requirement) }.map { decls[$0].declaration.english.text })
++            groups[key] = ds.filter { decls[$0].declaration.contexts.contains(.requirement) || !requirementSigs.contains(decls[$0].declaration.english.text) }
++        }
++        var shapeCache: [Int: Set<String>] = [:]
++        func shapes(_ i: Int) -> Set<String> {
++            if let s = shapeCache[i] { return s }
++            let s = BibliotekFamilies.relevantShapes(decls[i])
++            shapeCache[i] = s
++            return s
++        }
++        func share(_ a: Int, _ b: Int) -> Bool { !shapes(a).isDisjoint(with: shapes(b)) }
++        func outcomeIndex() -> [String: Int] {
++            var r: [String: Int] = [:]
++            for (i, o) in outcomes.enumerated() { r[o.symbol.namespace.path + " " + o.symbol.english.text] = i }
++            return r
++        }
++        // Candidates: overloads of a selected or added signature that no rule of their own skips.
++        func isCandidate(_ i: Int, _ index: [String: Int]) -> Bool {
++            decls[i].declaration.skip == nil && index[sigKey(decls[i])] != nil
++        }
++        // R1: completion. Every overload that no rule of its own skips and that shares a call shape with a
++        // candidate is added (fixpoint).
++        var added: [SelectedSymbol] = []
++        var changed = complete
++        while changed {
++            changed = false
++            let index = outcomeIndex()
++            for key in groups.keys.sorted(by: BibliotekRules.scalarLess) {
++                let ds = groups[key]!
++                let cands = ds.filter { isCandidate($0, index) }
++                guard !cands.isEmpty else { continue }
++                for i in ds where decls[i].declaration.skip == nil && index[sigKey(decls[i])] == nil {
++                    guard cands.contains(where: { share($0, i) }) else { continue }
++                    guard !added.contains(where: { $0.namespace.path + " " + $0.english.text == sigKey(decls[i]) }) else { continue }
++                    var senses: [String: String] = [:]
++                    for c in cands where share(c, i) {
++                        if let o = index[sigKey(decls[c])] { senses.merge(outcomes[o].symbol.senses) { a, _ in a } }
++                    }
++                    let keys = Set(lookupKeys(decls[i].declaration.english, translator: translator))
++                    senses = senses.filter { keys.contains($0.key) }
++                    let symbol = SelectedSymbol(
++                        namespace: decls[i].declaration.namespace, english: decls[i].declaration.english,
++                        location: SourceLocation(file: "family", line: 0), senses: senses)
++                    added.append(symbol)
++                    outcomes.append(outcome(symbol, declarations: candidates((byKey[sigKey(decls[i])] ?? []).map { decls[$0] }), translator: translator))
++                    changed = true
++                }
++            }
++        }
++        // R2: withholding. A component of candidates (by shared call shapes) that contains a candidate whose words
++        // fail is not wrapped at all; repeated because withholding a signature withholds all its overloads.
++        let wordReasons: Set<UnwrappedReason> = [.missingWords, .ambiguousWords, .keywordWord]
++        var causes: [String: [Int]] = [:]  // withheld signature -> causing declarations
++        var withheldAny = true
++        while withheldAny {
++            withheldAny = false
++            let index = outcomeIndex()
++            for key in groups.keys.sorted(by: BibliotekRules.scalarLess) {
++                let cands = groups[key]!.filter { isCandidate($0, index) }
++                guard !cands.isEmpty else { continue }
++                var parent = Array(cands.indices)
++                func find(_ x: Int) -> Int { var x = x; while parent[x] != x { parent[x] = parent[parent[x]]; x = parent[x] }; return x }
++                for a in cands.indices { for b in cands.indices where b > a && share(cands[a], cands[b]) { parent[find(a)] = find(b) } }
++                var comps: [Int: [Int]] = [:]
++                for a in cands.indices { comps[find(a), default: []].append(cands[a]) }
++                for comp in comps.values {
++                    let bad = comp.filter { i in
++                        guard let o = index[sigKey(decls[i])] else { return false }
++                        if let u = outcomes[o].unwrapped { return wordReasons.contains(u.reason) && causes[sigKey(decls[i])] == nil }
++                        return false
++                    }
++                    let badCauses = bad + comp.flatMap { causes[sigKey(decls[$0])] ?? [] }
++                    guard !badCauses.isEmpty else { continue }
++                    for i in comp {
++                        guard let o = index[sigKey(decls[i])], outcomes[o].entry != nil else { continue }
++                        // withhold this signature
++                        var words: [String] = []
++                        var reason: UnwrappedReason = .keywordWord
++                        let ordered = Array(Set(badCauses)).sorted { less((decls[$0].declaration.namespace, decls[$0].declaration.english), (decls[$1].declaration.namespace, decls[$1].declaration.english)) }
++                        for c in ordered {
++                            guard let co = index[sigKey(decls[c])], let u = outcomes[co].unwrapped else { continue }
++                            for w in u.words where !words.contains(w) { words.append(w) }
++                            if u.reason == .missingWords { reason = .missingWords } else if u.reason == .ambiguousWords, reason != .missingWords { reason = .ambiguousWords }
++                        }
++                        outcomes[o].entry = nil
++                        outcomes[o].declarations = []
++                        outcomes[o].unwrapped = UnwrappedSymbol(namespace: outcomes[o].symbol.namespace, english: outcomes[o].symbol.english,
++                                                               reason: reason, fallback: .untranslated, words: words)
++                        causes[sigKey(decls[i])] = ordered
++                        withheldAny = true
++                    }
++                }
++            }
++        }
++        // R4: a shared call shape that writes a Yiddish label reaches only wrappers. When the overload English
++        // takes for it (approximated: the one with the fewest parameters, if unique) has a wrapper disfavored only
++        // because English calls could reach it (D-0061 item 2(b)), every other wrapper of that shape is disfavored
++        // too, so the ranking among the wrappers stays that of the originals.
++        do {
++            var wrapped: [(o: Int, k: Int, group: String)] = []
++            for (oi, o) in outcomes.enumerated() where o.entry != nil {
++                for (k, d) in o.declarations.enumerated() {
++                    guard let g = groupOf[d.declaration.namespace.path + "|" + d.shapeKey] else { continue }
++                    wrapped.append((oi, k, g))
++                }
++            }
++            let byGroup = Dictionary(grouping: wrapped.indices, by: { wrapped[$0].group })
++            for key in byGroup.keys.sorted(by: BibliotekRules.scalarLess) {
++                let members = byGroup[key]!
++                guard members.count > 1 else { continue }
++                func decl(_ m: Int) -> ReadDeclaration { outcomes[wrapped[m].o].declarations[wrapped[m].k] }
++                var byShape: [String: [Int]] = [:]
++                for m in members { for s in BibliotekFamilies.relevantShapes(decl(m)) { byShape[s, default: []].append(m) } }
++                for s in byShape.keys.sorted(by: BibliotekRules.scalarLess) {
++                    let ms = byShape[s]!
++                    guard ms.count > 1 else { continue }
++                    let fewest = ms.map { decl($0).parameters.count }.min()!
++                    let winners = ms.filter { decl($0).parameters.count == fewest }
++                    guard winners.count == 1, let w = winners.first else { continue }
++                    let wd = decl(w)
++                    guard wd.reachableWithoutALabel, !wd.originalIsDisfavored else { continue }
++                    for m in ms where m != w { outcomes[wrapped[m].o].declarations[wrapped[m].k].familyDisfavored = true }
++                }
++            }
++        }
++        // R3 and the record.
++        let index = outcomeIndex()
++        var wrappedNodes: Set<String> = []
++        for o in outcomes where o.entry != nil { for d in o.declarations { wrappedNodes.insert(d.declaration.namespace.path + "|" + d.shapeKey) } }
++        func label(_ d: ReadDeclaration) -> String { prepared.interfaces[d.interfaceIndex].source.file }
++        func order(_ a: (Namespace, Signature, Int, Int), _ b: (Namespace, Signature, Int, Int)) -> Bool {
++            if !BibliotekRules.sameScalars(a.0.path, b.0.path) { return BibliotekRules.scalarLess(a.0.path, b.0.path) }
++            if !BibliotekRules.sameScalars(a.1.text, b.1.text) { return BibliotekRules.scalarLess(a.1.text, b.1.text) }
++            if a.2 != b.2 { return a.2 < b.2 }
++            return a.3 < b.3
++        }
++        func sigs(_ ids: [Int]) -> [Signature] {
++            var texts: [String] = []
++            for i in ids where !texts.contains(decls[i].declaration.english.text) { texts.append(decls[i].declaration.english.text) }
++            return texts.sorted(by: BibliotekRules.scalarLess).compactMap { SignatureGrammar.parse($0) }
++        }
++        func firstShape(_ i: Int, _ partners: [Int]) -> String {
++            let texts = partners.flatMap { shapes($0).intersection(shapes(i)) }.map { BibliotekFamilies.callText($0, base: decls[i].declaration.english.baseName) }
++            return texts.sorted(by: BibliotekRules.scalarLess).first ?? ""
++        }
++        // R2 records only the overloads whose missing words withheld a wrapper.
++        let recordedCauses = Set(causes.values.flatMap { $0 })
++        var gaps: [FamilyGap] = []
++        for key in groups.keys {
++            let ds = groups[key]!
++            for i in ds {
++                let d = decls[i]
++                if let skip = d.declaration.skip {
++                    // R3: an overload a rule of its own skips, sharing a call shape with a wrapped one.
++                    let partners = ds.filter { wrappedNodes.contains(nodeKey($0)) && share($0, i) }
++                    guard !partners.isEmpty else { continue }
++                    gaps.append(FamilyGap(namespace: d.declaration.namespace, english: d.declaration.english,
++                        gap: BibliotekFamilies.gap(of: skip, d), words: [], siblings: sigs(partners), shape: firstShape(i, partners),
++                        interface: label(d), line: d.declaration.line))
++                } else if let o = index[sigKey(d)], let u = outcomes[o].unwrapped, wordReasons.contains(u.reason), causes[sigKey(d)] == nil,
++                    recordedCauses.contains(i) {
++                    // R2: a candidate whose words fail; its siblings are the candidates it shares a call shape with.
++                    let partners = ds.filter { $0 != i && isCandidate($0, index) && share($0, i) }
++                    guard !partners.isEmpty else { continue }
++                    let gap: OverloadGap = u.reason == .missingWords ? .missingWords : u.reason == .ambiguousWords ? .ambiguousWords : .keywordWord
++                    gaps.append(FamilyGap(namespace: d.declaration.namespace, english: d.declaration.english, gap: gap, words: u.words,
++                        siblings: sigs(partners), shape: firstShape(i, partners), interface: label(d), line: d.declaration.line))
++                }
++            }
++        }
++        gaps.sort { a, b in
++            let ia = prepared.interfaces.firstIndex { $0.source.file == a.interface } ?? 0
++            let ib = prepared.interfaces.firstIndex { $0.source.file == b.interface } ?? 0
++            return order((a.namespace, a.english, ia, a.line), (b.namespace, b.english, ib, b.line))
++        }
++        // Overloads of wrapped signatures without a wrapper (task 0107).
++        var overloads: [(UnwrappedOverload, Int)] = []
++        for o in outcomes where o.entry != nil {
++            let all = candidates((byKey[o.symbol.namespace.path + " " + o.symbol.english.text] ?? []).map { decls[$0] })
++            let done = Set(o.declarations.map(\.shapeKey))
++            for d in all where !done.contains(d.shapeKey) {
++                guard let skip = d.declaration.skip, skip != .unavailable, skip != .noRenameNeeded else { continue }
++                overloads.append((UnwrappedOverload(namespace: d.declaration.namespace, english: d.declaration.english,
++                    gap: BibliotekFamilies.gap(of: skip, d), interface: label(d), line: d.declaration.line), d.interfaceIndex))
++            }
++        }
++        overloads.sort { order(($0.0.namespace, $0.0.english, $0.1, $0.0.line), ($1.0.namespace, $1.0.english, $1.1, $1.0.line)) }
++        return FamilyResult(outcomes: outcomes, added: added, unwrappedOverloads: overloads.map(\.0), gaps: gaps)
+     }
+ 
+     static func outcome(
+@@ -270,12 +501,22 @@
+         }
+ 
+         try checkSenses(selection, translator: translator)
+-        let outcomes = try outcomes(prepared, selection: selection, translator: translator)
++        let selectedOutcomes = try outcomes(prepared, selection: selection, translator: translator)
++        let complete = ProcessInfoShim.env("GIKH_FAMILY_COMPLETE") != "0"
++        let familyResult = families(prepared, outcomes: selectedOutcomes, translator: translator, complete: complete)
++        let outcomes = familyResult.outcomes
++        if ProcessInfoShim.env("GIKH_FAMILY_DEBUG") != nil {
++            var log = "families: added \(familyResult.added.count): " + familyResult.added.map { $0.namespace.path + " " + $0.english.text }.joined(separator: "; ") + "\n"
++            for o in outcomes where o.symbol.location.file == "family" {
++                log += "  added " + o.symbol.namespace.path + " " + o.symbol.english.text + " -> " + (o.entry.map { "wrapped " + $0.yiddish.text } ?? ("unwrapped " + (o.unwrapped.map { $0.reason.rawValue + " " + $0.words.joined(separator: ",") } ?? ""))) + "\n"
++            }
++            ProcessInfoShim.log(log)
++        }
+ 
+         var wrapped = outcomes.filter { $0.entry != nil }
+         wrapped.sort { less(($0.entry!.namespace, $0.entry!.english), ($1.entry!.namespace, $1.entry!.english)) }
+         let entries = wrapped.map { $0.entry! }
+-        let unwrapped = outcomes.compactMap(\.unwrapped).sorted { less(($0.namespace, $0.english), ($1.namespace, $1.english)) }
++        let unwrapped = outcomes.filter { $0.symbol.location.file != "family" }.compactMap(\.unwrapped).sorted { less(($0.namespace, $0.english), ($1.namespace, $1.english)) }
+ 
+         // Collisions (BG §7.1).
+         let moduleEntries = modules.map {
+@@ -306,9 +547,11 @@
+             fallbackTasks[fallbackClass] = task
+         }
+ 
+-        let manifest = BibliotekManifest(
++        var manifest = BibliotekManifest(
+             sdkVersion: sdkVersion, inputs: interfaces.map(\.source.file), modules: modules, umbrella: config.umbrella,
+             fallbackTasks: fallbackTasks, entries: entries, unwrapped: unwrapped)
++        manifest.unwrappedOverloads = familyResult.unwrappedOverloads
++        manifest.incompleteFamilies = familyResult.gaps
+         let files = BibliotekEmitter.files(prepared, modules: modules, wrapped: wrapped)
+         return BibliotekGeneration(files: files, manifest: manifest)
+     }
+@@ -338,7 +581,8 @@
+             add(config.umbrella, ambiguous: false, usedBy: "module \(config.umbrella)")
+         }
+         try checkSenses(selection, translator: translator)
+-        for outcome in try outcomes(prepared, selection: selection, translator: translator) {
++        let selected = try outcomes(prepared, selection: selection, translator: translator)
++        for outcome in families(prepared, outcomes: selected, translator: translator, complete: true).outcomes {
+             for (key, ambiguous) in outcome.words {
+                 add(key, ambiguous: ambiguous, usedBy: "\(outcome.symbol.namespace.path) \(outcome.symbol.english.text)")
+             }
+@@ -453,7 +697,7 @@
+         let attributes = d.attributes.map { indent + $0 }
+         let callPrefix = (d.isThrowing ? "try " : "") + (d.isAsync ? "await " : "")
+         // D-0061 item 2: disfavored exactly when the original is, or an English call could reach it.
+-        let disfavored = d.originalIsDisfavored || d.reachableWithoutALabel ? "@_disfavoredOverload " : ""
++        let disfavored = d.originalIsDisfavored || d.reachableWithoutALabel || d.familyDisfavored ? "@_disfavoredOverload " : ""
+ 
+         switch d.declaration.kind {
+         case .type:
+--- a/Sources/GikhCore/BibliotekManifest.swift
++++ b/Sources/GikhCore/BibliotekManifest.swift
+@@ -83,6 +83,10 @@
+     public var fallbackTasks: [FallbackClass: String]
+     public var entries: [ManifestEntry]
+     public var unwrapped: [UnwrappedSymbol]
++    /// Overloads of wrapped symbols that have no wrapper (task 0107): written only when not empty.
++    public var unwrappedOverloads: [UnwrappedOverload] = []
++    /// Unwrapped overloads a call could confuse with a wrapped one (D-0065, task 0110): written only when not empty.
++    public var incompleteFamilies: [FamilyGap] = []
+ 
+     public init(
+         sdkVersion: String, inputs: [String], modules: [WrapperModule], umbrella: String,
+--- a/Sources/GikhCore/BibliotekManifestText.swift
++++ b/Sources/GikhCore/BibliotekManifestText.swift
+@@ -41,13 +41,29 @@
+             }
+             t += line + "}\n"
+         }
++        if !m.unwrappedOverloads.isEmpty {
++            t += "unwrappedOverloads:\n"
++            for o in m.unwrappedOverloads {
++                t += "  - {namespace: \(quoted(o.namespace.path)), english: \(quoted(o.english.text)), gap: \(o.gap.rawValue), "
++                    + "interface: \(quoted(o.interface)), line: \(o.line)}\n"
++            }
++        }
++        if !m.incompleteFamilies.isEmpty {
++            t += "incompleteFamilies:\n"
++            for g in m.incompleteFamilies {
++                var line = "  - {namespace: \(quoted(g.namespace.path)), english: \(quoted(g.english.text)), gap: \(g.gap.rawValue)"
++                if !g.words.isEmpty { line += ", words: \(list(g.words))" }
++                line += ", siblings: \(list(g.siblings.map(\.text))), shape: \(quoted(g.shape)), interface: \(quoted(g.interface)), line: \(g.line)}"
++                t += line + "\n"
++            }
++        }
+         return t
+     }
+ 
+     static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekManifest {
+         let file = try BibliotekYAML(source)
+         let keys = ["format", "sdkVersion", "inputs", "modules", "umbrella", "fallbackTasks", "entries", "unwrapped"]
+-        let top = try file.topLevel(known: keys, required: keys)
++        let top = try file.topLevel(known: keys + ["unwrappedOverloads", "incompleteFamilies"], required: keys)
+         let sdkVersion = try file.scalar(top["sdkVersion"]!, key: "sdkVersion")
+         let inputs = try file.strings(top["inputs"]!, key: "inputs")
+         let umbrella = try file.scalar(top["umbrella"]!, key: "umbrella")
+@@ -140,9 +156,50 @@
+                 namespace: try namespace(item), english: try signature(item, "english"), reason: reason,
+                 fallback: fallback, words: try item.strings("words") ?? []))
+         }
+-        return BibliotekManifest(
++        func gapValue(_ item: BibliotekYAMLItem) throws(BibliotekError) -> OverloadGap {
++            guard let g = OverloadGap(rawValue: try item.string("gap") ?? "") else {
++                throw .invalidValue(item.location, key: "gap", problem: "unknown gap")
++            }
++            return g
++        }
++        func lineValue(_ item: BibliotekYAMLItem) throws(BibliotekError) -> Int {
++            guard let l = Int(try item.string("line") ?? "") else {
++                throw .invalidValue(item.location, key: "line", problem: "not a line")
++            }
++            return l
++        }
++        var overloads: [UnwrappedOverload] = []
++        if let node = top["unwrappedOverloads"] {
++            for item in try file.items(node, key: "unwrappedOverloads") {
++                try item.checkKeys(known: ["namespace", "english", "gap", "interface", "line"], required: ["namespace", "english", "gap", "interface", "line"])
++                overloads.append(UnwrappedOverload(
++                    namespace: try namespace(item), english: try signature(item, "english"), gap: try gapValue(item),
++                    interface: try item.string("interface") ?? "", line: try lineValue(item)))
++            }
++        }
++        var gaps: [FamilyGap] = []
++        if let node = top["incompleteFamilies"] {
++            for item in try file.items(node, key: "incompleteFamilies") {
++                try item.checkKeys(
++                    known: ["namespace", "english", "gap", "words", "siblings", "shape", "interface", "line"],
++                    required: ["namespace", "english", "gap", "siblings", "shape", "interface", "line"])
++                var wrapped: [Signature] = []
++                for text in try item.strings("siblings") ?? [] {
++                    guard let s = SignatureGrammar.parse(text) else { throw .invalidValue(item.location, key: "siblings", problem: "not a signature") }
++                    wrapped.append(s)
++                }
++                gaps.append(FamilyGap(
++                    namespace: try namespace(item), english: try signature(item, "english"), gap: try gapValue(item),
++                    words: try item.strings("words") ?? [], siblings: wrapped, shape: try item.string("shape") ?? "",
++                    interface: try item.string("interface") ?? "", line: try lineValue(item)))
++            }
++        }
++        var manifest = BibliotekManifest(
+             sdkVersion: sdkVersion, inputs: inputs, modules: modules, umbrella: umbrella, fallbackTasks: fallbackTasks,
+             entries: entries, unwrapped: unwrapped)
++        manifest.unwrappedOverloads = overloads
++        manifest.incompleteFamilies = gaps
++        return manifest
+     }
+ 
+     /// `Sources/GikhCore/Generated/CompiledBibliotek.swift` (BG §8.4).
+--- a/Sources/GikhCore/InterfaceReading.swift
++++ b/Sources/GikhCore/InterfaceReading.swift
+@@ -30,6 +30,10 @@
+     /// D-0061 item 2: an English call could reach the wrapper (an initializer or subscript, so the
+     /// same base name, callable without writing a Yiddish label).
+     var reachableWithoutALabel = false
++    /// PROTOTYPE: skipped by D-0061 alone (no other rule skips it).
++    var disfavoredSkip = false
++    /// PROTOTYPE R4: disfavored because the sibling an English call of a shared shape takes is (D-0061 item 2(b)).
++    var familyDisfavored = false
+     /// Index of the interface it was read from (its file is that interface's group's file).
+     var interfaceIndex = 0
+     /// `M`: the declaring module of the outermost type, or the interface's module at top level.
+@@ -151,7 +155,7 @@
+ 
+ // MARK: - The reader
+ 
+-private final class Reader {
++final class Reader {
+     let interface: InterfaceText
+     let config: BibliotekConfig
+     let tree: SourceFileSyntax
+@@ -852,7 +856,7 @@
+                 if p.label == "wrappedValue", read.declaration.kind == .initializer, read.parentIsPropertyWrapper {
+                     return true
+                 }
+-                return p.defaultValue != nil || (i == parameters.count - 1 && Reader.isFunctionType(p.type))
++                return p.defaultValue != nil || (i == parameters.count - 1 && Reader.isFunctionType(p.type) && !p.isAutoclosure)
+             }
+         }
+         // An `init`/`subscript` with only `_` labels needs no rename whatever else it has (it is
+@@ -879,6 +883,7 @@
+         // wrapped (its unlabelled Yiddish form works without one; task 0107).
+         if read.declaration.skip == nil, read.originalIsDisfavored, read.reachableWithoutALabel {
+             read.declaration.skip = .unsupportedFeature
++            read.disfavoredSkip = true
+         }
+         read.shapeKey = [
+             read.declaration.kind.rawValue, read.declaration.namespace.path, read.declaration.english.text,
+@@ -990,10 +995,11 @@
+                variadic: initializer.signature.parameterClause.parameters.contains { $0.ellipsis != nil })
+         // SwiftUI's initializers over `Range<Int>` (`ForEach(0..<n)`, `List(0..<n)`) require a
+         // literal range at the call; a forwarded parameter is not one ("non-constant range").
+-        if read.declaration.skip == nil, config.group(ofModule: context.module)?.english == "SwiftUI",
++        if read.declaration.skip == nil || read.disfavoredSkip, config.group(ofModule: context.module)?.english == "SwiftUI",
+             let first = parameters.first, normalize(first.type) == "Range < Int >"
+         {
+             read.declaration.skip = .unsupportedFeature
++            read.disfavoredSkip = false
+         }
+         append(read)
+     }
+--- a/Sources/gikh/BridgeCommand.swift
++++ b/Sources/gikh/BridgeCommand.swift
+@@ -8,6 +8,7 @@
+     usage: gikh bridge --generate [--check] [--sdk <path>]
+            gikh bridge --missing-words [--sdk <path>]
+            gikh bridge --forms [<dir>]
++           gikh bridge --families
+            gikh bridge --verify-dictionary
+            gikh bridge --lexicon-check
+            gikh bridge --coverage
+@@ -206,6 +207,11 @@
+             return 0
+         case "--forms":
+             return try forms(rest.count > 1 ? rest[1] : nil)
++        case "--families":
++            let manifest = try BibliotekManifest.load(
++                SourceText(text: try bridgeText("bibliotek/manifest.yaml"), file: "bibliotek/manifest.yaml"))
++            print(manifest.familiesText, terminator: "")
++            return 0
+         case "--verify-dictionary":
+             return try verifyDictionary()
+         case "--lexicon-check":

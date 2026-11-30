@@ -1,0 +1,24 @@
+build: gikh and ביבליאָטעק
+symbols neither wrapped nor withheld: Kit step(_:by:)
+FAIL: fixture: the probe's Yiddish names are not all wrapped (R1: cover(_:edges:), show(align:content:), init(_:align:edges:), subscript(_:slot:size:), step(_:by:), step(_:by:limit:) are added)
+fixture: 6 pairs compared, 5 resolve to the wrapper of their English twin's declaration, 1 do not, 0 unreadable
+   pair 1: different: English s:3Kit5ShownPAAE5cover_5edgesSiqd___SitAA5StyleRd__lF / Yiddish forwards to s:3Kit5ShownPAAE5cover_5alignSiqd___SitAaBRd__lF (wrapper s:3Kit5ShownP008___hiccJcE006HdbEap_0011GdbaipameAbSiqd___SitAaBRd__lF)
+FAIL: fixture: 1 Yiddish calls resolve to another declaration than their English twins (first: pair 1)
+FAIL: fixture: only 6 pairs compared, fewer than 7
+FAIL: fixture: tint(_:) has a Yiddish wrapper although its sibling tint(_:zoom:) lacks a word (R2)
+sdk: 28 pairs compared, 27 resolve to the wrapper of their English twin's declaration, 1 do not, 0 unreadable
+   pair 1: different: English s:7SwiftUI4ViewPAAE7overlay_20ignoresSafeAreaEdgesQrqd___AA4EdgeO3SetVtAA10ShapeStyleRd__lF / Yiddish forwards to s:7SwiftUI4ViewPAAE7overlay_9alignmentQrqd___AA9AlignmentVtAaBRd__lF (wrapper s:7SwiftUI4ViewP0011_____ypeqwdeE0014EdbcdAaqJaEbDe_0017fdbDcgbmczshHbfAsQrqd___AA9AlignmentVtAaBRd__lF)
+FAIL: sdk: 1 Yiddish calls resolve to another declaration than their English twins (first: pair 1)
+d0061: Button(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+d0061: Section(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+d0061: LabeledContent(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+manifest: 0 unwrappedOverloads ({}), 0 incompleteFamilies items ({}), 1 problems
+   unwrappedOverloads disfavored-original by type {}, expected {'SwiftUI.Button': 2, 'SwiftUI.LabeledContent': 2, 'SwiftUI.Section': 5, 'SwiftUI.WindowGroup': 3, 'SwiftUI.ForEach': 5, 'SwiftUI.Group': 5}
+FAIL: manifest: 1 problems; first: unwrappedOverloads disfavored-original by type {}, expected {'SwiftUI.Button': 2, 'SwiftUI.LabeledContent': 2, 'SwiftUI.Section': 5, 'SwiftUI.WindowGroup': 3, 'SwiftUI.ForEach': 5, 'SwiftUI.Group': 5}
+       gikh bridge --verify-dictionary
+       gikh bridge --lexicon-check
+       gikh bridge --coverage
+       gikh bridge --diff <old> <new> [--module <name>]
+       gikh bridge --package-interface ArgumentParser
+FAIL: gikh bridge --families failed
+W07.9 FAILED: fixture: the probe's Yiddish names are not all wrapped (R1: cover(_:edges:), show(align:content:), init(_:align:edges:), subscript(_:slot:size:), step(_:by:), step(_:by:limit:) are added)

@@ -1,0 +1,12 @@
+build: gikh and ביבליאָטעק
+fixture: 7 pairs compared, 7 resolve to the wrapper of their English twin's declaration, 0 do not, 0 unreadable
+fixture: the family of tint(_:) is withheld (no Yiddish name), as its sibling lacks the word zoom
+sdk: withheld families (R2; their Yiddish calls do not exist until the words are added), pairs not compared:
+   SwiftUI.View overlay(_:alignment:) (missing-words)
+sdk: 26 pairs compared, 26 resolve to the wrapper of their English twin's declaration, 0 do not, 0 unreadable
+d0061: Button(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+d0061: Section(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+d0061: LabeledContent(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+manifest: 31 unwrappedOverloads ({'variadic': 2, 'disfavored-original': 22, 'unsupported-feature': 7}), 55 incompleteFamilies items ({'missing-words': 22, 'variadic': 2, 'disfavored-original': 22, 'unsupported-feature': 7, 'deprecated': 2}), 0 problems
+bridge --families: 55 overloads in incomplete families: missing-words 22, disfavored-original 22, variadic 2, unsupported-feature 7, deprecated 2
+W07.9 passed: Yiddish calls resolve to the wrappers of their English twins' declarations; families are whole or withheld; gaps recorded
