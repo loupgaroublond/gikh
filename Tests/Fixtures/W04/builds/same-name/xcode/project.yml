@@ -1,0 +1,38 @@
+# Task 0016 (D-0067): the same-name fixture's sources as an Xcode command-line tool, built through GikhPlugin inside Xcode
+# (which runs the plugin through its Xcode API). build.sh generates the project into
+# xcode/.build/xcode, so nothing is written outside .build/ (docs/b-to-c.md §9.2).
+name: SameNameW04
+options:
+  bundleIdPrefix: org.gikh.fixture
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  gikh:
+    path: ../../../../../../../..
+  wrapper:
+    path: ../../../../wrapper
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  SameNameW04:
+    type: tool
+    platform: macOS
+    sources:
+      - path: ../../../Sources/same
+        buildPhase: sources
+    settings:
+      base:
+        EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
+    dependencies:
+      - package: wrapper
+        product: ״פרוב־יסוד
+    buildToolPlugins:
+      - plugin: GikhPlugin
+        package: gikh
