@@ -164,7 +164,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| orchestrator | 0056: the full `check.sh --log` with the GUI checks at `f018fdd` (W04), `6e4243a` (W05), `6ba4e1f` (W06), in turn; then the tags | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/gui/run.log` | 06:45Z |
+| orchestrator | 0056: the full `check.sh --log` with the GUI checks at `6e4243a` (W05), then `6ba4e1f` (W06), then `f018fdd` (W04) again; then the tags. The first W04 run: 55 passed; the one failure was the runner's tree rule, tripped because I set `GIKH_SAVE_EVIDENCE=1`, which makes W04.4b write its screenshot into the tree (W04.4b itself passed; the hello app shows `שלום, גיך!`). The rerun is without the flag; the screenshot is kept from the first run | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/gui/run.log`, `run2.log` | 07:15Z |
 | tests-w04 (opus) | 0016: rewriting its tests, fixture and check W04.10 to D-0067 (two files of one base name in a target are an error, as in Swift; D-0066's renaming withdrawn, because the compiler's duplicate `#fileID` warning cannot be switched off) | `.worktrees/t0016` | `evidence/W04/0016-tests-report.md` (in the workspace) | 07:25Z |
 | impl-w08 (opus) | 0109: W08 implementation (`gikh scan`, `gikh audit`, the lexicon subcommands) against the 95 locked tests; the real-app goldens; the first real run of the four held checks | `.worktrees/w08-impl` | `evidence/W08/implementation-report.md` (in the workspace) | 10:45Z |
 
