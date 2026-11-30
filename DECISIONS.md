@@ -2523,3 +2523,21 @@ Newest entries are at the bottom. IDs are never reused.
   make translation block the build, against "translation work never blocks implementation".
 - **Tentative because:** the user has not seen it; item 5 rests on an approximation of Swift's
   overload ranking ("fewest parameters").
+
+## D-0086 — The W08 goldens are locked after the apps' English sources are final (0119) and after 0121
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative)
+- **Tasks:** 0119, 0121; amends D-0083 item 4
+- **What happened:** while checks-w08b regenerated the goldens, rtl-probe (task 0119) rewrote ten
+  files of four apps in `.mode-a`. Check W08.1 pins each app's Mode A sources by hash, so its
+  first run failed with "Mode A sources of charts changed". The check worked as designed; two
+  lanes shared one input.
+- **Decision:** the W08 check scripts and goldens are locked once, after task 0121 has merged
+  **and** task 0119 has made the English originals final. Until then checks-w08b works against
+  a frozen snapshot of `.mode-a` (via `GIKH_MODE_A_DIR`) to prove scripts and tool agree.
+  After the lock, any edit of an app's English sources needs a reviewed regeneration of the
+  goldens (docs/w09-test-plan.md §2.2), so W09 lanes do not edit `.mode-a` casually.
+- **Rule for lanes:** only one lane at a time may write `.mode-a`; the progress map names it
+  (today: rtl-probe).
+- **Tentative because:** the user has not seen it.
