@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-30T02:22Z.
+Last updated: 2026-11-30T03:12Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,20 +162,13 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T02:22Z:
-
-**Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
-limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
-is running. The lane below was already running and finishes. Task 0088 (the `#` keywords,
-D-0049) is fixed at the head, tests first (18 tests and check W05.10); its check run is made
-together with the next one. The next piece of work
-(phase 2 of tasks 0101/0102, by impl-w06 in `.worktrees/t0089`, whose 17 tests and check W06.8
-are locked at `5f73338`: the head fails 3 of those tests and that check until it lands) starts
-when W07 has delivered.
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T03:12Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| impl-w07 (opus) | 0108: phase 2, the fix (D-0061: language mode per wrapper module; the mirror rule) against 8 new locked tests and the changed check W07.8 (the head is red until it lands) | `.worktrees/t0105` | `evidence/W07/0108-implementation-report.md` (in the workspace) | 07:20Z |
+| orchestrator | every non-GUI check at `08925bb` (the fix of task 0108, merged; 559 tests pass), then W07.8 with the apps' English sources | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w07-0108.log` | 03:50Z |
+| reviewer-w07 (opus) | 0066: third review of W07 after task 0108 (D-0061, D-0062) | `.worktrees/w07-review` | `evidence/W07/review-3.md` (in the workspace) | 06:30Z |
+| checks-w07 (sonnet) | 0106: prepare, for review, the corrections of two locked checks: W07.5 step 2 (no false alarm on an app's own types) and W07.2 (compare each wrapper target's language mode with the manifest) | `.worktrees/w07-checks` | `$CLAUDE_JOB_DIR/tmp/t0106/lockchange/README.md` | 05:15Z |
 
 **W07 is merged and checked; the independent review DISAGREES: W07 is not done.** The ביבליאָטעק generator (`gikh bridge`),
 the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
@@ -285,9 +278,12 @@ run**, so tags will lag the work until then.
   did not notice. The handover's "Running unattended" section is the fix.
 - 2026-11-28, 21:37Z to 22:11Z: the Mac slept (lid closed, on battery). Everything froze and
   resumed on wake. The run only moves while the Mac is awake.
-- 2026-11-29, from about 06:50Z: the Mac is asleep again on battery, waking for seconds at a
-  time (`pmset -g log`: maintenance sleep and dark wakes). Agents and the loop advance only in
-  those bursts, so deadlines in the table above are stretched. Nothing is lost.
+- 2026-11-29, about 06:50Z to 17:20Z: the Mac slept on battery, waking for seconds at a time;
+  agents and the loop advanced only in those bursts, and two agents' turns were cut off
+  mid-reply and resumed. It went back on mains power at about 17:20Z.
+- 2026-11-29, about 21:10Z to 21:28Z: a usage limit; nothing was in flight.
+- 2026-11-29 19:10Z to 2026-11-30 03:10Z: slow pace at the user's request, to spare the usage
+  limit (hourly loop, one lane at a time). Normal pace since.
 - 2026-11-28 22:34Z to 2026-11-29 01:04Z, and 2026-11-29 02:39Z to 06:15Z: usage limits. Each
   time the agents in flight were cut off mid-task and were resumed from where they stopped.
 - One breach of the GUI hold: the W04 designer launched a SwiftUI app while verifying its
