@@ -1958,3 +1958,35 @@ Newest entries are at the bottom. IDs are never reused.
   command; nested outputs are possible but two targets' conventions differ between SwiftPM
   and Xcode).
 - **Why:** the example apps keep their sources in folders, and W09 converts them.
+
+## D-0067 — Two `.gikh` files with the same base name in one target are an error; D-0066's renaming is withdrawn (tentative)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), on the tests author's finding
+  (`evidence/W04/0016-tests-report.md` §0)
+- **Tasks:** tasks/0016-plugin-output-name-collisions.md
+- **Replaces:** D-0066
+- **Decision:** the build plugin and `gikh transpile-for-build` refuse a target that holds two
+  `.gikh` files whose base names are the same, with one error that names both files. Nothing
+  is generated for that target. Names are compared after Unicode normalization and without
+  regard to case, because the generated files share one work directory and macOS volumes are
+  by default insensitive to both. The stem `_GikhImplicitImports` (any case) is refused for the
+  same reason. Generated files keep the name `<base name>.swift` (D-0015 item 3); the
+  path-derived encoding of D-0066 is not built.
+- **Why:**
+  - Swift has the same limit. `swiftc` refuses two files `A/x.swift` and `B/x.swift` in one
+    module: `error: filename "x.swift" used twice` (checked with Swift 6.4.2). So no Mode A
+    program has the collision, and A→B, which keeps base names, never produces it.
+  - Renaming alone cannot work. `#fileID` is `<module>/<last path component>`, so two line
+    directives naming `A/x.gikh` and `B/x.gikh` draw a warning that belongs to no diagnostic
+    group and cannot be switched off. W04 requires zero warnings.
+  - The alternatives lose more: pointing the directive at an alias makes diagnostics name a
+    file that is not the user's; allowing the warning breaks the zero-warning rule.
+  - The case-insensitive comparison is stricter than Swift (which accepts `X.swift` beside
+    `x.swift`). It is needed because the two generated files would overwrite each other on a
+    default volume. None of the five example apps has such a pair.
+- **Tentative because:** the user may prefer a different wording or the looser, exact
+  comparison on case-sensitive volumes.
+- **Effect on task 0016:** the acceptance criterion becomes "a target with `A/x.gikh` and
+  `B/x.gikh` fails to build with an error naming both files; a target whose files differ in
+  base name builds as before".

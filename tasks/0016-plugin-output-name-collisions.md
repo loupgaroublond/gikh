@@ -18,7 +18,10 @@ with the same name in different folders of one target would overwrite each other
 
 ## Acceptance criteria
 
-- A fixture target with `A/x.gikh` and `B/x.gikh` builds and both files' code runs.
+- (Changed by D-0067.) A fixture target with `A/x.gikh` and `B/x.gikh` fails to build, through SwiftPM and
+  through Xcode, with one error that names both files; the same for names differing only in case or
+  normalization form, and for the stem `_GikhImplicitImports`. Targets whose files differ in base name
+  build as before.
 
 The W04 review reproduced it as a loud build error and agreed it does not block W04 (D-0038). It must be
 fixed before the example apps are converted (W09): give each generated file a path-derived name that is
