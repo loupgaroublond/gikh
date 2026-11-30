@@ -1,0 +1,32 @@
+Mon Nov 30 06:08:03 UTC 2026
+c8a8e7b8a6deb8913ad97ef12335c1e663386792
+c8a8e7b8a6de W08: gikh scan, gikh audit and the lexicon subcommands implemented against the 95 locked tests (task 0109)
+[826 / 860] GikhCore
+[827 / 860] ביבליאָטעק
+[833 / 860] ביבליאָטעק
+[836 / 860] SwiftSyntax
+[838 / 860] SwiftSyntax
+[842 / 860] SwiftParserDiagnostics
+[848 / 861] GikhCore-product
+[848 / 861] gikh-product
+[852 / 875]
+[853 / 875]
+[864 / 875] GikhCoreTests-product
+[869 / 875] GikhCoreTests-product
+[871 / 875] GikhCoreTests-product
+[873 / 875] GikhCoreTests-product
+Build complete! (114.40 sec)
+build exit 0
+✔ Suite W06_2_RoundTrip passed after 7.255 seconds.
+✔ Test theLexerOutputIsTheExpectedText(name:) with 6 test cases passed after 7.152 seconds.
+✔ Suite W03_3_Slashes passed after 7.269 seconds.
+✔ Test everyRowConvertsInBothDirections(row:) with 50 test cases passed after 7.191 seconds.
+✔ Suite W03_1_KeywordTable passed after 7.269 seconds.
+✔ Test modeCHasOneLineMoreThanModeBAndStartsWithTheDirective(name:) with 6 test cases passed after 7.253 seconds.
+✔ Suite W04_1_Golden passed after 7.274 seconds.
+✔ Test run with 665 tests in 86 suites passed after 7.276 seconds.
+test exit 0
+lock: 658 locked file(s) verified
+       2
+/dev/disk3s5   926Gi   874Gi    15Gi    99%    5.6M  154M    4%   /System/Volumes/Data
+Mon Nov 30 06:13:04 UTC 2026
