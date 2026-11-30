@@ -174,11 +174,11 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | orchestrator | verification: build, all tests and every non-GUI check at the head with task 0104 and the regenerated library merged (`fe33a75`), after the 0104 run. Done: the four English original apps build and launch (`evidence/W09/mode-a-launches.md`) | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-0104.log`, `verify-regen.log` | 18:30Z |
-| impl-0121 | 0121: the 0116 review's follow-ups against the locked `T0121_` tests (D-0083, D-0090) | `.worktrees/t0121-impl` | `evidence/W08/0121-implementation-report.md` | 23:30Z |
+| orchestrator | 0121 merged at `c0c581b` (D-0093): own verification after the 0106 run, then one independent review of 0106 and 0121 together | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-0121.log` | 23:30Z |
 | orchestrator | 0106 merged at `518d302` (D-0075 applied, D-0092): own verification, build, all tests, every non-GUI check; then an independent review, then the generator lane takes 0110 and 0125 after the W09 B→C merge | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-0106.log` | 23:00Z |
 | impl-w09-btoc | W09 B→C items P7 to P12 against the locked `W09_` tests (61 active, 21 held; D-0082); task 0120 after its tests | `.worktrees/w09-btoc-impl` | `evidence/W09/btoc-implementation-report.md` | 21:00Z |
 | reviewer-w09-checks (opus) | pre-lock review of the 61 W09 checks and 27 helpers delivered by checks-w09b (`evidence/W09/checks-report.md` in its workspace); merge and lock follow the verdict | scratch | `evidence/W09/checks-prelock-review.md` | 00:30Z |
-| checks-w08b | W08 checks: regenerate the 55 goldens once against `6eaa06a`, run every W08 check twice, rewrite the before-lock hash list | `.worktrees/w08-checks` | `evidence/W08/checks-fix-report.md` | 19:30Z |
+| checks-w08b | W08 checks: the final regeneration of the goldens against `c0c581b` and the live `.mode-a`, every W08 check twice; then lock, full check, `w08-done` | `.worktrees/w08-checks` | `evidence/W08/checks-fix-report.md` | 00:30Z |
 
 **W09 is planned (`docs/w09-test-plan.md`, D-0073).** Measured at the head by the design agent: the five apps go to Yiddish and back byte for byte (42 of 42 files); their Mode C has 134 per-file compile errors, 65 once the prepared words and the four types are in; the plan maps each of the 65 to a work item (P1 to P15). No app is converted for good until check W09.0 shows 0 errors. Lanes L1 and L2 are running, L5 has delivered; L6 (the `Examples/` skeletons) starts when disk allows; L0 (launching the English originals) follows the W05 rerun.
 

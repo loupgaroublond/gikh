@@ -1,15 +1,15 @@
 +++
 id = "0121"
 title = "Follow-ups of the 0116 review: the audit drops rows for next-line closures and type sugar"
-status = "in_progress"
+status = "review"
 waypoint = "W08"
 kind = "bug"
 priority = 1
-owner = "impl-0121"
+owner = "orchestrator"
 depends_on = ["0116"]
 created = 2026-11-30T17:15:00Z
 updated = 2026-11-30T17:15:00Z
-evidence = ["evidence/W08/0116-review.md", "evidence/W08/0121-tests-report.md"]
+evidence = ["evidence/W08/0116-review.md", "evidence/W08/0121-tests-report.md", "evidence/W08/0121-implementation-report.md"]
 closed_reason = ""
 +++
 
