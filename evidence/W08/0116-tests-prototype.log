@@ -1,0 +1,123 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite W08R_4_GenericSpecialization started.
+◇ Suite W08R_7_ScanInterpolation started.
+◇ Suite W08R_3_AddKeywordWords started.
+◇ Suite W08R_6_Resolution started.
+◇ Suite W08R_2_AuditNoModeC started.
+◇ Suite W08R_1_AuditInitializers started.
+◇ Test aSpecializedStaticMemberCall() started.
+◇ Test aSpecializedCallInsideTryAndParentheses() started.
+◇ Test aSpecializedExplicitInit() started.
+◇ Test aSpecializedCallWithATrailingClosure() started.
+◇ Test aSpecializedCallWithTwoGenericArguments() started.
+◇ Test aSpecializedCallWithOneGenericArgument() started.
+◇ Test namesInsideInterpolationsAreReportedAndStringTextIsNot() started.
+◇ Test aCompoundThatContainsAKeywordsWordIsAdded() started.
+◇ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test anOrdinaryWordIsAdded() started.
+◇ Test aSymbolWithNoGraphAndNoHostIsUnresolved() started.
+◇ Test theUnspecializedCallGivesTheSameRows() started.
+◇ Test anImplementationOfAnUnknownSymbolIsRequirement() started.
+◇ Test aMemberNoGraphListsTakesTheTypeThatReceivesIt() started.
+◇ Test theModulesToExtractAreThoseOfUnknownMangledUSRsInOrderOfFirstUse() started.
+◇ Test theReportClassifiesUnresolvedAndNoGroupAndNeitherIsSelectable() started.
+◇ Test anOccurrenceRecordedByTwoUnitsCountsOnceAndTheEnclosingExtensionGivesTheHomeModule() started.
+◇ Test anInitializerNoGraphListsTakesTheTypeAtItsPosition() started.
+◇ Test aSymbolOfAModuleInNoGroupIsNamespacedByItsModule() started.
+◇ Test compiledNamingTheStoreRootExits2() started.
+◇ Test anImplementedRequirementIsRequirement() started.
+◇ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() started.
+◇ Test theControlFindsTheModeCFileAndReportsItsRow() started.
+◇ Test aBuildOfPlainSwiftWithNoModeCFileExits2() started.
+◇ Suite W08R_5_ArgumentLabels started.
+◇ Test anOverrideOfANonRequirementIsOverride() started.
+◇ Test theDecisionsHoldWithAllCallsInOneFile() started.
+◇ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test otherOccurrencesAreKept() started.
+◇ Test case passing 1 argument testCase → App.Store.run() = פֿונקציע() (func) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store.value = לאָז (let) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store = אויב (if) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store = אויב (if) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store.make() = שאַפֿן() (init) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store.make() = שאפן() (init) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store.fetch() = קריגן() (get) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → trailing-closure label on the same line to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → trailing-closure label on a later line to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → two labelled trailing closures after an unlabelled one to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → a labelled trailing closure after an empty argument list to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → generic argument list with a comma to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → generic argument list with a comma, label on the next line to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → nested generic arguments, call wrapped in parentheses to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → a tuple type in the generic arguments to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → generic arguments with a comma, then a trailing closure, after await to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → a block comment holding ) before the label to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → a line comment holding ) before the label to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → a raw string ending in a backslash before the label to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an interpolation holding a string with ) before the label to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → a label inside the parentheses to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → generic arguments without a space to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → explicit .init after generic arguments to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → defaulted arguments only to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an unlabelled trailing closure only to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an unlabelled trailing closure over several lines, then a modifier to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → the initializer's label spelled only inside its trailing closure, by another call to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → the initializer's label spelled only by the next statement's call to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an unlabelled argument and generic arguments with a comma to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an unlabelled argument only to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✔ Test aSpecializedStaticMemberCall() passed after 1.171 seconds.
+✔ Test aSpecializedExplicitInit() passed after 1.171 seconds.
+✔ Test aSpecializedCallWithOneGenericArgument() passed after 1.171 seconds.
+✔ Test aSpecializedCallWithTwoGenericArguments() passed after 1.171 seconds.
+✔ Test namesInsideInterpolationsAreReportedAndStringTextIsNot() passed after 1.171 seconds.
+✔ Test aSpecializedCallInsideTryAndParentheses() passed after 1.171 seconds.
+✔ Test aSpecializedCallWithATrailingClosure() passed after 1.171 seconds.
+✔ Test aSymbolWithNoGraphAndNoHostIsUnresolved() passed after 1.171 seconds.
+✔ Test theUnspecializedCallGivesTheSameRows() passed after 1.171 seconds.
+✔ Test anImplementationOfAnUnknownSymbolIsRequirement() passed after 1.171 seconds.
+✔ Test aMemberNoGraphListsTakesTheTypeThatReceivesIt() passed after 1.171 seconds.
+✔ Test theModulesToExtractAreThoseOfUnknownMangledUSRsInOrderOfFirstUse() passed after 1.171 seconds.
+✔ Test theReportClassifiesUnresolvedAndNoGroupAndNeitherIsSelectable() passed after 1.171 seconds.
+✔ Test anOccurrenceRecordedByTwoUnitsCountsOnceAndTheEnclosingExtensionGivesTheHomeModule() passed after 1.171 seconds.
+✔ Test anInitializerNoGraphListsTakesTheTypeAtItsPosition() passed after 1.171 seconds.
+✔ Test aSymbolOfAModuleInNoGroupIsNamespacedByItsModule() passed after 1.171 seconds.
+✔ Test anImplementedRequirementIsRequirement() passed after 1.171 seconds.
+◇ Test noFieldUseIsOnALabelLine() started.
+◇ Test aFieldNamedOnlyAsAnArgumentLabelIsNotUsed() started.
+◇ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+◇ Test theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+✔ Test anOverrideOfANonRequirementIsOverride() passed after 1.171 seconds.
+✔ Test theDecisionsHoldWithAllCallsInOneFile() passed after 1.171 seconds.
+✔ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) with 23 test cases passed after 1.171 seconds.
+✔ Test otherOccurrencesAreKept() passed after 1.171 seconds.
+◇ Test case passing 3 arguments namespace → "Foundation.CGPoint", name → "x", expected → [20, 21] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+◇ Test case passing 3 arguments namespace → "Foundation.CGPoint", name → "y", expected → [11, 11, 12] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+◇ Test case passing 3 arguments namespace → "Foundation._NSRange", name → "location", expected → [19] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+◇ Test case passing 3 arguments namespace → "Foundation._NSRange", name → "length", expected → [19] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+◇ Test case passing 3 arguments namespace → "Foundation.CGSize", name → "width", expected → [19] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGPoint", name → "init(x:y:)", kind → .initializer, expected → [7, 8] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation._NSRange", name → "init(location:length:)", kind → .initializer, expected → [13, 14] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGSize", name → "init(width:height:)", kind → .initializer, expected → [17] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGRect", name → "midX", kind → .variable, expected → [7] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGRect", name → "minY", kind → .variable, expected → [10] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGRect", name → "height", kind → .variable, expected → [17] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+✔ Suite W08R_4_GenericSpecialization passed after 1.292 seconds.
+✔ Suite W08R_7_ScanInterpolation passed after 1.292 seconds.
+✔ Suite W08R_6_Resolution passed after 1.292 seconds.
+✔ Test noFieldUseIsOnALabelLine() passed after 0.120 seconds.
+✔ Test aFieldNamedOnlyAsAnArgumentLabelIsNotUsed() passed after 0.120 seconds.
+✔ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) with 5 test cases passed after 0.120 seconds.
+✔ Test anOrdinaryWordIsAdded() passed after 1.291 seconds.
+✔ Suite W08R_1_AuditInitializers passed after 1.292 seconds.
+✔ Test theInitializersAndTheRealReadsStay(_:_:_:_:) with 6 test cases passed after 0.129 seconds.
+✔ Suite W08R_5_ArgumentLabels passed after 1.301 seconds.
+✔ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) with 7 test cases passed after 1.436 seconds.
+✔ Test aCompoundThatContainsAKeywordsWordIsAdded() passed after 1.783 seconds.
+✔ Suite W08R_3_AddKeywordWords passed after 1.784 seconds.
+✔ Test compiledNamingTheStoreRootExits2() passed after 3.969 seconds.
+✔ Test aBuildOfPlainSwiftWithNoModeCFileExits2() passed after 5.331 seconds.
+✔ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() passed after 5.404 seconds.
+✔ Test theControlFindsTheModeCFileAndReportsItsRow() passed after 5.449 seconds.
+✔ Suite W08R_2_AuditNoModeC passed after 5.450 seconds.
+✔ Test run with 32 tests in 7 suites passed after 5.450 seconds.

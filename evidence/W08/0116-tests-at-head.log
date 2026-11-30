@@ -1,0 +1,715 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite W08R_3_AddKeywordWords started.
+◇ Suite W08R_1_AuditInitializers started.
+◇ Suite W08R_4_GenericSpecialization started.
+◇ Suite W08R_6_Resolution started.
+◇ Suite W08R_2_AuditNoModeC started.
+◇ Suite W08R_7_ScanInterpolation started.
+◇ Suite W08R_5_ArgumentLabels started.
+◇ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test aCompoundThatContainsAKeywordsWordIsAdded() started.
+◇ Test anOrdinaryWordIsAdded() started.
+◇ Test theDecisionsHoldWithAllCallsInOneFile() started.
+◇ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test otherOccurrencesAreKept() started.
+◇ Test aSpecializedCallWithOneGenericArgument() started.
+◇ Test theUnspecializedCallGivesTheSameRows() started.
+◇ Test aSpecializedCallWithATrailingClosure() started.
+◇ Test aSpecializedExplicitInit() started.
+◇ Test aSpecializedCallWithTwoGenericArguments() started.
+◇ Test aSpecializedCallInsideTryAndParentheses() started.
+◇ Test aSpecializedStaticMemberCall() started.
+◇ Test anOccurrenceRecordedByTwoUnitsCountsOnceAndTheEnclosingExtensionGivesTheHomeModule() started.
+◇ Test aSymbolOfAModuleInNoGroupIsNamespacedByItsModule() started.
+◇ Test anInitializerNoGraphListsTakesTheTypeAtItsPosition() started.
+◇ Test aSymbolWithNoGraphAndNoHostIsUnresolved() started.
+◇ Test aMemberNoGraphListsTakesTheTypeThatReceivesIt() started.
+◇ Test anImplementedRequirementIsRequirement() started.
+◇ Test anImplementationOfAnUnknownSymbolIsRequirement() started.
+◇ Test theModulesToExtractAreThoseOfUnknownMangledUSRsInOrderOfFirstUse() started.
+◇ Test anOverrideOfANonRequirementIsOverride() started.
+◇ Test theReportClassifiesUnresolvedAndNoGroupAndNeitherIsSelectable() started.
+◇ Test theControlFindsTheModeCFileAndReportsItsRow() started.
+◇ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() started.
+◇ Test aBuildOfPlainSwiftWithNoModeCFileExits2() started.
+◇ Test compiledNamingTheStoreRootExits2() started.
+◇ Test namesInsideInterpolationsAreReportedAndStringTextIsNot() started.
+◇ Test theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test noFieldUseIsOnALabelLine() started.
+◇ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+◇ Test aFieldNamedOnlyAsAnArgumentLabelIsNotUsed() started.
+◇ Test case passing 1 argument testCase → App.Store.run() = פֿונקציע() (func) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store.value = לאָז (let) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store = אויב (if) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store = אויב (if) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store.make() = שאפן() (init) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store.make() = שאַפֿן() (init) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+◇ Test case passing 1 argument testCase → App.Store.fetch() = קריגן() (get) to aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) started.
+✘ Test theDecisionsHoldWithAllCallsInOneFile() recorded an issue at W08R_1_AuditInitializers.swift:183:9: Expectation failed: missing.isEmpty && extra.isEmpty
+↳ dropped: ["init(action:label:)", "init(action:label:)", "init(content:label:primaryAction:)", "init(content:primaryAction:)", "init(uniqueKeysWithValues:)", "init(uniqueKeysWithValues:)", "init(uniqueKeysWithValues:)", "init(repeating:count:)", "init(name:priority:operation:)", "init(contentsOf:options:)", "init(fileURLWithPath:)", "init(_:tableName:bundle:comment:)", "init(_:tableName:bundle:comment:)"]; kept: []
+↳ missing.isEmpty && extra.isEmpty → false
+↳   missing.isEmpty → false
+↳   extra.isEmpty → <not evaluated>
+◇ Test case passing 1 argument testCase → trailing-closure label on the same line to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → trailing-closure label on the same line at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: trailing-closure label on the same line
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(action:label:)", usr: "s:7SwiftUI4TypeV19fixture", relations: [])]
+◇ Test case passing 1 argument testCase → trailing-closure label on a later line to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → trailing-closure label on a later line at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: trailing-closure label on a later line
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(action:label:)", usr: "s:7SwiftUI4TypeV19fixture", relations: [])]
+◇ Test case passing 1 argument testCase → two labelled trailing closures after an unlabelled one to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → two labelled trailing closures after an unlabelled one at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: two labelled trailing closures after an unlabelled one
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(content:label:primaryAction:)", usr: "s:7SwiftUI4TypeV34fixture", relations: [])]
+◇ Test case passing 1 argument testCase → a labelled trailing closure after an empty argument list to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → a labelled trailing closure after an empty argument list at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: a labelled trailing closure after an empty argument list
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(content:primaryAction:)", usr: "s:7SwiftUI4TypeV28fixture", relations: [])]
+◇ Test case passing 1 argument testCase → generic argument list with a comma to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → generic argument list with a comma at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: generic argument list with a comma
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(uniqueKeysWithValues:)", usr: "s:7SwiftUI4TypeV27fixture", relations: [])]
+◇ Test case passing 1 argument testCase → generic argument list with a comma, label on the next line to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → generic argument list with a comma, label on the next line at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: generic argument list with a comma, label on the next line
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(uniqueKeysWithValues:)", usr: "s:7SwiftUI4TypeV27fixture", relations: [])]
+◇ Test case passing 1 argument testCase → nested generic arguments, call wrapped in parentheses to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → nested generic arguments, call wrapped in parentheses at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: nested generic arguments, call wrapped in parentheses
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 10, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(uniqueKeysWithValues:)", usr: "s:7SwiftUI4TypeV27fixture", relations: [])]
+◇ Test case passing 1 argument testCase → a tuple type in the generic arguments to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → a tuple type in the generic arguments at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: a tuple type in the generic arguments
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(repeating:count:)", usr: "s:7SwiftUI4TypeV22fixture", relations: [])]
+◇ Test case passing 1 argument testCase → generic arguments with a comma, then a trailing closure, after await to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → generic arguments with a comma, then a trailing closure, after await at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: generic arguments with a comma, then a trailing closure, after await
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 15, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(name:priority:operation:)", usr: "s:7SwiftUI4TypeV30fixture", relations: [])]
+◇ Test case passing 1 argument testCase → a block comment holding ) before the label to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → a block comment holding ) before the label at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: a block comment holding ) before the label
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 13, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(contentsOf:options:)", usr: "s:7SwiftUI4TypeV25fixture", relations: [])]
+◇ Test case passing 1 argument testCase → a line comment holding ) before the label to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → a line comment holding ) before the label at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: a line comment holding ) before the label
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(fileURLWithPath:)", usr: "s:7SwiftUI4TypeV22fixture", relations: [])]
+◇ Test case passing 1 argument testCase → a raw string ending in a backslash before the label to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → a raw string ending in a backslash before the label at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: a raw string ending in a backslash before the label
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(_:tableName:bundle:comment:)", usr: "s:7SwiftUI4TypeV33fixture", relations: [])]
+◇ Test case passing 1 argument testCase → an interpolation holding a string with ) before the label to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) recorded an issue with 1 argument testCase → an interpolation holding a string with ) before the label at W08R_1_AuditInitializers.swift:156:13: Expectation failed: result == [occurrence]
+↳ dropped, but the call spells an English label: an interpolation holding a string with ) before the label
+↳ result == [occurrence] → false
+↳   result → []
+↳   [occurrence] → [GikhCore.IndexOccurrence(module: "App", file: "Sources/App/v.swift", line: 2, column: 9, roles: GikhCore.IndexRoles(rawValue: 73764), kind: 22, subkind: 0, name: "init(_:tableName:bundle:comment:)", usr: "s:7SwiftUI4TypeV33fixture", relations: [])]
+◇ Test case passing 1 argument testCase → a label inside the parentheses to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → generic arguments without a space to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → explicit .init after generic arguments to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → defaulted arguments only to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an unlabelled trailing closure only to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an unlabelled trailing closure over several lines, then a modifier to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → the initializer's label spelled only inside its trailing closure, by another call to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → the initializer's label spelled only by the next statement's call to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an unlabelled argument and generic arguments with a comma to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+◇ Test case passing 1 argument testCase → an unlabelled argument only to anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) started.
+✘ Test aSpecializedCallWithOneGenericArgument() recorded an issue at W08R_4_GenericSpecialization.swift:36:28: Issue recorded
+↳ missing «? Array type»; the scan gave: ["? Int type", "? count var"]
+✘ Test aSpecializedCallWithOneGenericArgument() recorded an issue at W08R_4_GenericSpecialization.swift:36:28: Issue recorded
+↳ missing «?.Array init(repeating:count:) init»; the scan gave: ["? Int type", "? count var"]
+✘ Test aSpecializedCallWithATrailingClosure() recorded an issue at W08R_4_GenericSpecialization.swift:48:28: Issue recorded
+↳ missing «? Task type»; the scan gave: ["? Int type", "? Never type", "? value var"]
+✘ Test aSpecializedCallWithATrailingClosure() recorded an issue at W08R_4_GenericSpecialization.swift:48:28: Issue recorded
+↳ missing «?.Task init(_:) init»; the scan gave: ["? Int type", "? Never type", "? value var"]
+✘ Test aSpecializedExplicitInit() recorded an issue at W08R_4_GenericSpecialization.swift:54:28: Issue recorded
+↳ missing «? Dictionary type»; the scan gave: ["? Int type", "? String type", "? count var"]
+✘ Test aSpecializedExplicitInit() recorded an issue at W08R_4_GenericSpecialization.swift:54:28: Issue recorded
+↳ missing «?.Dictionary init(minimumCapacity:) init»; the scan gave: ["? Int type", "? String type", "? count var"]
+✘ Test aSpecializedCallWithTwoGenericArguments() recorded an issue at W08R_4_GenericSpecialization.swift:28:28: Issue recorded
+↳ missing «? Dictionary type»; the scan gave: ["? Int type", "? String type", "? count var"]
+✘ Test aSpecializedCallWithTwoGenericArguments() recorded an issue at W08R_4_GenericSpecialization.swift:28:28: Issue recorded
+↳ missing «?.Dictionary init(uniqueKeysWithValues:) init»; the scan gave: ["? Int type", "? String type", "? count var"]
+✘ Test aSpecializedCallInsideTryAndParentheses() recorded an issue at W08R_4_GenericSpecialization.swift:42:28: Issue recorded
+↳ missing «? Set type»; the scan gave: ["? Int type", "? String type", "? count var"]
+✘ Test aSpecializedCallInsideTryAndParentheses() recorded an issue at W08R_4_GenericSpecialization.swift:42:28: Issue recorded
+↳ missing «?.Set init(minimumCapacity:) init»; the scan gave: ["? Int type", "? String type", "? count var"]
+✘ Test aSpecializedStaticMemberCall() recorded an issue at W08R_4_GenericSpecialization.swift:60:28: Issue recorded
+↳ missing «? Optional type»; the scan gave: ["? Int type", "? some(_:) func"]
+✘ Test aSpecializedStaticMemberCall() recorded an issue at W08R_4_GenericSpecialization.swift:60:28: Issue recorded
+↳ missing «?.Optional some(_:) func»; the scan gave: ["? Int type", "? some(_:) func"]
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:86:29: Issue recorded
+↳ App.Store = אויב (if): project/לעקסיקאן.yaml changed
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:87:9: Expectation failed: result.status == 1
+↳ App.Store = אויב (if): exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.status == 1 → false
+↳   result.status → 0
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:88:9: Expectation failed: result.standardOutput.isEmpty
+↳ App.Store = אויב (if): exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "added App.Store = אויב to project/לעקסיקאן.yaml
+    "
+↳   isEmpty → false
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:89:9: Expectation failed: result.standardError.hasPrefix("gikh: lexicon --add: ")
+↳ exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: lexicon --add: ") → false
+↳   result.standardError → ""
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:90:9: Expectation failed: Self.asciiTokens(result.standardError).contains(testCase.keyword)
+↳ the message does not name the keyword if: exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.asciiTokens(result.standardError).contains(testCase.keyword) → false
+↳   Self.asciiTokens(result.standardError) → []
+↳   testCase.keyword → "if"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:93:9: Expectation failed: Self.containsBytes(result.standardError, testCase.yiddish)
+↳ the message does not show the name: exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.containsBytes(result.standardError, testCase.yiddish) → false
+↳   Self → W08R_3_AddKeywordWords
+↳   result.standardError → ""
+↳   testCase.yiddish → "אויב"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאפן() (init) at W08R_3_AddKeywordWords.swift:86:29: Issue recorded
+↳ App.Store.make() = שאפן() (init): project/לעקסיקאן.yaml changed
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאפן() (init) at W08R_3_AddKeywordWords.swift:87:9: Expectation failed: result.status == 1
+↳ App.Store.make() = שאפן() (init): exit 0
+  --- stdout
+  added App.Store.make() = שאפן() to project/לעקסיקאן.yaml
+  --- stderr
+  gikh: lexicon --add: note: שאפן() is kept as written; Mode B (gikh fmt) writes it שאַפֿן()
+  
+↳ result.status == 1 → false
+↳   result.status → 0
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאפן() (init) at W08R_3_AddKeywordWords.swift:88:9: Expectation failed: result.standardOutput.isEmpty
+↳ App.Store.make() = שאפן() (init): exit 0
+  --- stdout
+  added App.Store.make() = שאפן() to project/לעקסיקאן.yaml
+  --- stderr
+  gikh: lexicon --add: note: שאפן() is kept as written; Mode B (gikh fmt) writes it שאַפֿן()
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "added App.Store.make() = שאפן() to project/לעקסיקאן.yaml
+    "
+↳   isEmpty → false
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאפן() (init) at W08R_3_AddKeywordWords.swift:90:9: Expectation failed: Self.asciiTokens(result.standardError).contains(testCase.keyword)
+↳ the message does not name the keyword init: exit 0
+  --- stdout
+  added App.Store.make() = שאפן() to project/לעקסיקאן.yaml
+  --- stderr
+  gikh: lexicon --add: note: שאפן() is kept as written; Mode B (gikh fmt) writes it שאַפֿן()
+  
+↳ Self.asciiTokens(result.standardError).contains(testCase.keyword) → false
+↳   Self.asciiTokens(result.standardError) → ["gikh", "written", "B", "lexicon", "as", "note", "it", "writes", "is", "fmt", "kept", "Mode", "add"]
+↳   testCase.keyword → "init"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאפן() (init) at W08R_3_AddKeywordWords.swift:95:9: Expectation failed: !result.standardError.contains("note:")
+↳ exit 0
+  --- stdout
+  added App.Store.make() = שאפן() to project/לעקסיקאן.yaml
+  --- stderr
+  gikh: lexicon --add: note: שאפן() is kept as written; Mode B (gikh fmt) writes it שאַפֿן()
+  
+↳ !result.standardError.contains("note:") → true
+↳   result.standardError.contains("note:") → false
+↳     result.standardError → "gikh: lexicon --add: note: שאפן() is kept as written; Mode B (gikh fmt) writes it שאַפֿן()
+      "
+◇ Test case passing 4 arguments namespace → "Foundation.CGPoint", name → "init(x:y:)", kind → .initializer, expected → [7, 8] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation._NSRange", name → "init(location:length:)", kind → .initializer, expected → [13, 14] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGSize", name → "init(width:height:)", kind → .initializer, expected → [17] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGRect", name → "midX", kind → .variable, expected → [7] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGRect", name → "minY", kind → .variable, expected → [10] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+◇ Test case passing 4 arguments namespace → "Foundation.CGRect", name → "height", kind → .variable, expected → [17] to theInitializersAndTheRealReadsStay(_:_:_:_:) started.
+✘ Test noFieldUseIsOnALabelLine() recorded an issue at W08R_5_ArgumentLabels.swift:67:13: Expectation failed: bad.isEmpty
+↳ Foundation.CGPoint x is used on label lines [7, 9]
+↳ bad.isEmpty → false
+↳   bad → [7, 9]
+↳   isEmpty → false
+✘ Test noFieldUseIsOnALabelLine() recorded an issue at W08R_5_ArgumentLabels.swift:67:13: Expectation failed: bad.isEmpty
+↳ Foundation.CGPoint y is used on label lines [7, 10]
+↳ bad.isEmpty → false
+↳   bad → [7, 10]
+↳   isEmpty → false
+✘ Test noFieldUseIsOnALabelLine() recorded an issue at W08R_5_ArgumentLabels.swift:67:13: Expectation failed: bad.isEmpty
+↳ Foundation.CGSize height is used on label lines [17]
+↳ bad.isEmpty → false
+↳   bad → [17]
+↳   isEmpty → false
+✘ Test noFieldUseIsOnALabelLine() recorded an issue at W08R_5_ArgumentLabels.swift:67:13: Expectation failed: bad.isEmpty
+↳ Foundation.CGSize width is used on label lines [17]
+↳ bad.isEmpty → false
+↳   bad → [17]
+↳   isEmpty → false
+✘ Test noFieldUseIsOnALabelLine() recorded an issue at W08R_5_ArgumentLabels.swift:67:13: Expectation failed: bad.isEmpty
+↳ Foundation._NSRange length is used on label lines [13, 16]
+↳ bad.isEmpty → false
+↳   bad → [13, 16]
+↳   isEmpty → false
+✘ Test noFieldUseIsOnALabelLine() recorded an issue at W08R_5_ArgumentLabels.swift:67:13: Expectation failed: bad.isEmpty
+↳ Foundation._NSRange location is used on label lines [13, 15]
+↳ bad.isEmpty → false
+↳   bad → [13, 15]
+↳   isEmpty → false
+◇ Test case passing 3 arguments namespace → "Foundation.CGPoint", name → "x", expected → [20, 21] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:86:29: Issue recorded
+↳ App.Store = אויב (if): project/לעקסיקאן.yaml was created
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:87:9: Expectation failed: result.status == 1
+↳ App.Store = אויב (if): exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.status == 1 → false
+↳   result.status → 0
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:88:9: Expectation failed: result.standardOutput.isEmpty
+↳ App.Store = אויב (if): exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "added App.Store = אויב to project/לעקסיקאן.yaml
+    "
+↳   isEmpty → false
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:89:9: Expectation failed: result.standardError.hasPrefix("gikh: lexicon --add: ")
+↳ exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: lexicon --add: ") → false
+↳   result.standardError → ""
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:90:9: Expectation failed: Self.asciiTokens(result.standardError).contains(testCase.keyword)
+↳ the message does not name the keyword if: exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.asciiTokens(result.standardError).contains(testCase.keyword) → false
+↳   Self.asciiTokens(result.standardError) → []
+↳   testCase.keyword → "if"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store = אויב (if) at W08R_3_AddKeywordWords.swift:93:9: Expectation failed: Self.containsBytes(result.standardError, testCase.yiddish)
+↳ the message does not show the name: exit 0
+  --- stdout
+  added App.Store = אויב to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.containsBytes(result.standardError, testCase.yiddish) → false
+↳   Self → W08R_3_AddKeywordWords
+↳   result.standardError → ""
+↳   testCase.yiddish → "אויב"
+◇ Test case passing 3 arguments namespace → "Foundation.CGPoint", name → "y", expected → [11, 11, 12] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+✘ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) recorded an issue with 3 arguments namespace → "Foundation.CGPoint", name → "y", expected → [11, 11, 12] at W08R_5_ArgumentLabels.swift:50:9: Expectation failed: actual == expected
+↳ Foundation.CGPoint y: uses on lines [7, 10, 11, 11, 12]
+↳ actual == expected → false
+↳   actual → [7, 10, 11, 11, 12]
+↳     some → [7, 10, 11, 11, 12]
+↳   expected → [11, 11, 12]
+◇ Test case passing 3 arguments namespace → "Foundation._NSRange", name → "location", expected → [19] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+✘ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) recorded an issue with 3 arguments namespace → "Foundation._NSRange", name → "location", expected → [19] at W08R_5_ArgumentLabels.swift:50:9: Expectation failed: actual == expected
+↳ Foundation._NSRange location: uses on lines [13, 15, 19]
+↳ actual == expected → false
+↳   actual → [13, 15, 19]
+↳     some → [13, 15, 19]
+↳   expected → [19]
+◇ Test case passing 3 arguments namespace → "Foundation._NSRange", name → "length", expected → [19] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאַפֿן() (init) at W08R_3_AddKeywordWords.swift:86:29: Issue recorded
+↳ App.Store.make() = שאַפֿן() (init): project/לעקסיקאן.yaml changed
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאַפֿן() (init) at W08R_3_AddKeywordWords.swift:87:9: Expectation failed: result.status == 1
+↳ App.Store.make() = שאַפֿן() (init): exit 0
+  --- stdout
+  added App.Store.make() = שאַפֿן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.status == 1 → false
+↳   result.status → 0
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאַפֿן() (init) at W08R_3_AddKeywordWords.swift:88:9: Expectation failed: result.standardOutput.isEmpty
+↳ App.Store.make() = שאַפֿן() (init): exit 0
+  --- stdout
+  added App.Store.make() = שאַפֿן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "added App.Store.make() = שאַפֿן() to project/לעקסיקאן.yaml
+    "
+↳   isEmpty → false
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאַפֿן() (init) at W08R_3_AddKeywordWords.swift:89:9: Expectation failed: result.standardError.hasPrefix("gikh: lexicon --add: ")
+↳ exit 0
+  --- stdout
+  added App.Store.make() = שאַפֿן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: lexicon --add: ") → false
+↳   result.standardError → ""
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאַפֿן() (init) at W08R_3_AddKeywordWords.swift:90:9: Expectation failed: Self.asciiTokens(result.standardError).contains(testCase.keyword)
+↳ the message does not name the keyword init: exit 0
+  --- stdout
+  added App.Store.make() = שאַפֿן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.asciiTokens(result.standardError).contains(testCase.keyword) → false
+↳   Self.asciiTokens(result.standardError) → []
+↳   testCase.keyword → "init"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.make() = שאַפֿן() (init) at W08R_3_AddKeywordWords.swift:93:9: Expectation failed: Self.containsBytes(result.standardError, testCase.yiddish)
+↳ the message does not show the name: exit 0
+  --- stdout
+  added App.Store.make() = שאַפֿן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.containsBytes(result.standardError, testCase.yiddish) → false
+↳   Self → W08R_3_AddKeywordWords
+↳   result.standardError → ""
+↳   testCase.yiddish → "שאַפֿן()"
+◇ Test case passing 3 arguments namespace → "Foundation.CGSize", name → "width", expected → [19] to aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) started.
+✘ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) recorded an issue with 3 arguments namespace → "Foundation._NSRange", name → "length", expected → [19] at W08R_5_ArgumentLabels.swift:50:9: Expectation failed: actual == expected
+↳ Foundation._NSRange length: uses on lines [13, 16, 19]
+↳ actual == expected → false
+↳   actual → [13, 16, 19]
+↳     some → [13, 16, 19]
+↳   expected → [19]
+✘ Test aFieldNamedOnlyAsAnArgumentLabelIsNotUsed() recorded an issue at W08R_5_ArgumentLabels.swift:56:9: Expectation failed: height == nil
+↳ Foundation.CGSize height has uses on lines [17]
+↳ height == nil → false
+↳   height → [17]
+↳     some → [17]
+✘ Test theDecisionsHoldWithAllCallsInOneFile() failed after 0.827 seconds with 1 issue.
+↳ /// All cases in one Mode C file, each call on its own lines: the decision for one call does not
+↳ /// depend on the calls around it.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) with 23 test cases failed after 0.827 seconds with 13 issues.
+✔ Test otherOccurrencesAreKept() passed after 0.827 seconds.
+✘ Test aSpecializedCallWithOneGenericArgument() failed after 0.827 seconds with 2 issues.
+✔ Test theUnspecializedCallGivesTheSameRows() passed after 0.827 seconds.
+✘ Test aSpecializedCallWithATrailingClosure() failed after 0.827 seconds with 2 issues.
+✘ Test aSpecializedExplicitInit() failed after 0.827 seconds with 2 issues.
+✘ Test aSpecializedCallWithTwoGenericArguments() failed after 0.827 seconds with 2 issues.
+✘ Test aSpecializedCallInsideTryAndParentheses() failed after 0.827 seconds with 2 issues.
+✘ Test aSpecializedStaticMemberCall() failed after 0.827 seconds with 2 issues.
+✔ Test anOccurrenceRecordedByTwoUnitsCountsOnceAndTheEnclosingExtensionGivesTheHomeModule() passed after 0.827 seconds.
+✔ Test aSymbolOfAModuleInNoGroupIsNamespacedByItsModule() passed after 0.827 seconds.
+✔ Test anInitializerNoGraphListsTakesTheTypeAtItsPosition() passed after 0.827 seconds.
+✔ Test aSymbolWithNoGraphAndNoHostIsUnresolved() passed after 0.827 seconds.
+✔ Test aMemberNoGraphListsTakesTheTypeThatReceivesIt() passed after 0.827 seconds.
+✔ Test anImplementedRequirementIsRequirement() passed after 0.827 seconds.
+✔ Test anImplementationOfAnUnknownSymbolIsRequirement() passed after 0.827 seconds.
+✔ Test theModulesToExtractAreThoseOfUnknownMangledUSRsInOrderOfFirstUse() passed after 0.827 seconds.
+✔ Test anOrdinaryWordIsAdded() passed after 0.827 seconds.
+✔ Test anOverrideOfANonRequirementIsOverride() passed after 0.827 seconds.
+✔ Test theReportClassifiesUnresolvedAndNoGroupAndNeitherIsSelectable() passed after 0.827 seconds.
+✔ Test aCompoundThatContainsAKeywordsWordIsAdded() passed after 0.828 seconds.
+✔ Test namesInsideInterpolationsAreReportedAndStringTextIsNot() passed after 0.827 seconds.
+✔ Test theInitializersAndTheRealReadsStay(_:_:_:_:) with 6 test cases passed after 0.827 seconds.
+✘ Test noFieldUseIsOnALabelLine() failed after 0.827 seconds with 6 issues.
+↳ /// No field of the three C structs has a use on a line where it is only an argument label
+↳ /// (lines 9, 10, 15, 16 also hold real reads of `CGRect`'s `minX`, `minY`: those stay).
+✘ Test aFieldNamedOnlyAsAnArgumentLabelIsNotUsed() failed after 0.827 seconds with 1 issue.
+✘ Suite W08R_1_AuditInitializers failed after 0.828 seconds with 14 issues.
+✘ Suite W08R_4_GenericSpecialization failed after 0.828 seconds with 12 issues.
+✔ Suite W08R_6_Resolution passed after 0.828 seconds.
+✔ Suite W08R_7_ScanInterpolation passed after 0.828 seconds.
+✘ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) recorded an issue with 3 arguments namespace → "Foundation.CGSize", name → "width", expected → [19] at W08R_5_ArgumentLabels.swift:50:9: Expectation failed: actual == expected
+↳ Foundation.CGSize width: uses on lines [17, 19]
+↳ actual == expected → false
+↳   actual → [17, 19]
+↳     some → [17, 19]
+↳   expected → [19]
+✘ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) recorded an issue with 3 arguments namespace → "Foundation.CGPoint", name → "x", expected → [20, 21] at W08R_5_ArgumentLabels.swift:50:9: Expectation failed: actual == expected
+↳ Foundation.CGPoint x: uses on lines [7, 9, 20, 21]
+↳ actual == expected → false
+↳   actual → [7, 9, 20, 21]
+↳     some → [7, 9, 20, 21]
+↳   expected → [20, 21]
+✘ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) with 5 test cases failed after 0.831 seconds with 5 issues.
+✘ Suite W08R_5_ArgumentLabels failed after 0.832 seconds with 12 issues.
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.value = לאָז (let) at W08R_3_AddKeywordWords.swift:86:29: Issue recorded
+↳ App.Store.value = לאָז (let): project/לעקסיקאן.yaml changed
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.value = לאָז (let) at W08R_3_AddKeywordWords.swift:87:9: Expectation failed: result.status == 1
+↳ App.Store.value = לאָז (let): exit 0
+  --- stdout
+  added App.Store.value = לאָז to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.status == 1 → false
+↳   result.status → 0
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.value = לאָז (let) at W08R_3_AddKeywordWords.swift:88:9: Expectation failed: result.standardOutput.isEmpty
+↳ App.Store.value = לאָז (let): exit 0
+  --- stdout
+  added App.Store.value = לאָז to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "added App.Store.value = לאָז to project/לעקסיקאן.yaml
+    "
+↳   isEmpty → false
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.value = לאָז (let) at W08R_3_AddKeywordWords.swift:89:9: Expectation failed: result.standardError.hasPrefix("gikh: lexicon --add: ")
+↳ exit 0
+  --- stdout
+  added App.Store.value = לאָז to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: lexicon --add: ") → false
+↳   result.standardError → ""
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.value = לאָז (let) at W08R_3_AddKeywordWords.swift:90:9: Expectation failed: Self.asciiTokens(result.standardError).contains(testCase.keyword)
+↳ the message does not name the keyword let: exit 0
+  --- stdout
+  added App.Store.value = לאָז to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.asciiTokens(result.standardError).contains(testCase.keyword) → false
+↳   Self.asciiTokens(result.standardError) → []
+↳   testCase.keyword → "let"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.value = לאָז (let) at W08R_3_AddKeywordWords.swift:93:9: Expectation failed: Self.containsBytes(result.standardError, testCase.yiddish)
+↳ the message does not show the name: exit 0
+  --- stdout
+  added App.Store.value = לאָז to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.containsBytes(result.standardError, testCase.yiddish) → false
+↳   Self → W08R_3_AddKeywordWords
+↳   result.standardError → ""
+↳   testCase.yiddish → "לאָז"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.fetch() = קריגן() (get) at W08R_3_AddKeywordWords.swift:86:29: Issue recorded
+↳ App.Store.fetch() = קריגן() (get): project/לעקסיקאן.yaml changed
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.fetch() = קריגן() (get) at W08R_3_AddKeywordWords.swift:87:9: Expectation failed: result.status == 1
+↳ App.Store.fetch() = קריגן() (get): exit 0
+  --- stdout
+  added App.Store.fetch() = קריגן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.status == 1 → false
+↳   result.status → 0
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.fetch() = קריגן() (get) at W08R_3_AddKeywordWords.swift:88:9: Expectation failed: result.standardOutput.isEmpty
+↳ App.Store.fetch() = קריגן() (get): exit 0
+  --- stdout
+  added App.Store.fetch() = קריגן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "added App.Store.fetch() = קריגן() to project/לעקסיקאן.yaml
+    "
+↳   isEmpty → false
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.fetch() = קריגן() (get) at W08R_3_AddKeywordWords.swift:89:9: Expectation failed: result.standardError.hasPrefix("gikh: lexicon --add: ")
+↳ exit 0
+  --- stdout
+  added App.Store.fetch() = קריגן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: lexicon --add: ") → false
+↳   result.standardError → ""
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.fetch() = קריגן() (get) at W08R_3_AddKeywordWords.swift:90:9: Expectation failed: Self.asciiTokens(result.standardError).contains(testCase.keyword)
+↳ the message does not name the keyword get: exit 0
+  --- stdout
+  added App.Store.fetch() = קריגן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.asciiTokens(result.standardError).contains(testCase.keyword) → false
+↳   Self.asciiTokens(result.standardError) → []
+↳   testCase.keyword → "get"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.fetch() = קריגן() (get) at W08R_3_AddKeywordWords.swift:93:9: Expectation failed: Self.containsBytes(result.standardError, testCase.yiddish)
+↳ the message does not show the name: exit 0
+  --- stdout
+  added App.Store.fetch() = קריגן() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.containsBytes(result.standardError, testCase.yiddish) → false
+↳   Self → W08R_3_AddKeywordWords
+↳   result.standardError → ""
+↳   testCase.yiddish → "קריגן()"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.run() = פֿונקציע() (func) at W08R_3_AddKeywordWords.swift:86:29: Issue recorded
+↳ App.Store.run() = פֿונקציע() (func): project/לעקסיקאן.yaml changed
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.run() = פֿונקציע() (func) at W08R_3_AddKeywordWords.swift:87:9: Expectation failed: result.status == 1
+↳ App.Store.run() = פֿונקציע() (func): exit 0
+  --- stdout
+  added App.Store.run() = פֿונקציע() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.status == 1 → false
+↳   result.status → 0
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.run() = פֿונקציע() (func) at W08R_3_AddKeywordWords.swift:88:9: Expectation failed: result.standardOutput.isEmpty
+↳ App.Store.run() = פֿונקציע() (func): exit 0
+  --- stdout
+  added App.Store.run() = פֿונקציע() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "added App.Store.run() = פֿונקציע() to project/לעקסיקאן.yaml
+    "
+↳   isEmpty → false
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.run() = פֿונקציע() (func) at W08R_3_AddKeywordWords.swift:89:9: Expectation failed: result.standardError.hasPrefix("gikh: lexicon --add: ")
+↳ exit 0
+  --- stdout
+  added App.Store.run() = פֿונקציע() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: lexicon --add: ") → false
+↳   result.standardError → ""
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.run() = פֿונקציע() (func) at W08R_3_AddKeywordWords.swift:90:9: Expectation failed: Self.asciiTokens(result.standardError).contains(testCase.keyword)
+↳ the message does not name the keyword func: exit 0
+  --- stdout
+  added App.Store.run() = פֿונקציע() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.asciiTokens(result.standardError).contains(testCase.keyword) → false
+↳   Self.asciiTokens(result.standardError) → []
+↳   testCase.keyword → "func"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) recorded an issue with 1 argument testCase → App.Store.run() = פֿונקציע() (func) at W08R_3_AddKeywordWords.swift:93:9: Expectation failed: Self.containsBytes(result.standardError, testCase.yiddish)
+↳ the message does not show the name: exit 0
+  --- stdout
+  added App.Store.run() = פֿונקציע() to project/לעקסיקאן.yaml
+  --- stderr
+  
+↳ Self.containsBytes(result.standardError, testCase.yiddish) → false
+↳   Self → W08R_3_AddKeywordWords
+↳   result.standardError → ""
+↳   testCase.yiddish → "פֿונקציע()"
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) with 7 test cases failed after 0.914 seconds with 41 issues.
+✘ Suite W08R_3_AddKeywordWords failed after 0.914 seconds with 41 issues.
+✔ Test theControlFindsTheModeCFileAndReportsItsRow() passed after 3.636 seconds.
+✘ Test compiledNamingTheStoreRootExits2() recorded an issue at W08R_2_AuditNoModeC.swift:53:9: Expectation failed: result.status == 2
+↳ --compiled proj/build/store: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.status == 2 → false
+↳   result.status → 0
+✘ Test compiledNamingTheStoreRootExits2() recorded an issue at W08R_2_AuditNoModeC.swift:54:9: Expectation failed: result.standardOutput.isEmpty
+↳ --compiled proj/build/store: a report was printed: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+    "
+↳   isEmpty → false
+✘ Test compiledNamingTheStoreRootExits2() recorded an issue at W08R_2_AuditNoModeC.swift:55:9: Expectation failed: result.standardError.hasPrefix("gikh: ")
+↳ --compiled proj/build/store: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: ") → false
+↳   result.standardError → ""
+✘ Test compiledNamingTheStoreRootExits2() recorded an issue at W08R_2_AuditNoModeC.swift:56:9: Expectation failed: result.standardError.contains("Mode C")
+↳ --compiled proj/build/store: the message does not say what is missing: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardError.contains("Mode C") → false
+↳   result.standardError → ""
+✘ Test compiledNamingTheStoreRootExits2() failed after 4.361 seconds with 4 issues.
+✘ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() recorded an issue at W08R_2_AuditNoModeC.swift:53:9: Expectation failed: result.status == 2
+↳ --compiled proj/build: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.status == 2 → false
+↳   result.status → 0
+✘ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() recorded an issue at W08R_2_AuditNoModeC.swift:54:9: Expectation failed: result.standardOutput.isEmpty
+↳ --compiled proj/build: a report was printed: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+    "
+↳   isEmpty → false
+✘ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() recorded an issue at W08R_2_AuditNoModeC.swift:55:9: Expectation failed: result.standardError.hasPrefix("gikh: ")
+↳ --compiled proj/build: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: ") → false
+↳   result.standardError → ""
+✘ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() recorded an issue at W08R_2_AuditNoModeC.swift:56:9: Expectation failed: result.standardError.contains("Mode C")
+↳ --compiled proj/build: the message does not say what is missing: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardError.contains("Mode C") → false
+↳   result.standardError → ""
+✘ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() failed after 4.627 seconds with 4 issues.
+✘ Test aBuildOfPlainSwiftWithNoModeCFileExits2() recorded an issue at W08R_2_AuditNoModeC.swift:53:9: Expectation failed: result.status == 2
+↳ --compiled proj (Mode A only): exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.status == 2 → false
+↳   result.status → 0
+✘ Test aBuildOfPlainSwiftWithNoModeCFileExits2() recorded an issue at W08R_2_AuditNoModeC.swift:54:9: Expectation failed: result.standardOutput.isEmpty
+↳ --compiled proj (Mode A only): a report was printed: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardOutput.isEmpty → false
+↳   result.standardOutput → "gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+    "
+↳   isEmpty → false
+✘ Test aBuildOfPlainSwiftWithNoModeCFileExits2() recorded an issue at W08R_2_AuditNoModeC.swift:55:9: Expectation failed: result.standardError.hasPrefix("gikh: ")
+↳ --compiled proj (Mode A only): exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardError.hasPrefix("gikh: ") → false
+↳   result.standardError → ""
+✘ Test aBuildOfPlainSwiftWithNoModeCFileExits2() recorded an issue at W08R_2_AuditNoModeC.swift:56:9: Expectation failed: result.standardError.contains("Mode C")
+↳ --compiled proj (Mode A only): the message does not say what is missing: exit 0
+  --- stdout
+  gikh audit: proj: 0 symbols used in English in Mode C: 0 fallback, 0 wrapped, 0 uncovered
+  --- stderr
+  
+↳ result.standardError.contains("Mode C") → false
+↳   result.standardError → ""
+✘ Test aBuildOfPlainSwiftWithNoModeCFileExits2() failed after 4.656 seconds with 4 issues.
+✘ Suite W08R_2_AuditNoModeC failed after 4.657 seconds with 12 issues.
+✘ Test run with 32 tests in 7 suites failed after 4.657 seconds with 91 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)
