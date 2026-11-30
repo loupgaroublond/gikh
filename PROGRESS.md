@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-30T00:59Z.
+Last updated: 2026-11-30T02:22Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,7 +162,7 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T00:59Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T02:22Z:
 
 **Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
 limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
@@ -175,7 +175,7 @@ when W07 has delivered.
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| tests-w07 (opus) | 0108: tests before the fix for the second W07 review (D-0061), and the lock changes it forces, prepared for review | `.worktrees/t0105` | `evidence/W07/0108-tests-report.md` (in the workspace) | 04:30Z |
+| impl-w07 (opus) | 0108: phase 2, the fix (D-0061: language mode per wrapper module; the mirror rule) against 8 new locked tests and the changed check W07.8 (the head is red until it lands) | `.worktrees/t0105` | `evidence/W07/0108-implementation-report.md` (in the workspace) | 07:20Z |
 
 **W07 is merged and checked; the independent review DISAGREES: W07 is not done.** The ביבליאָטעק generator (`gikh bridge`),
 the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
@@ -206,7 +206,11 @@ exit checks W07.1–W07.7 met, the English sources of the five apps resolving to
 declarations with and without the library, and the 152 errors; it still disagrees on one point:
 the wrapper modules are built in Swift 6 mode and so refuse a closure the frameworks accept (G1).
 It also shows that only 22 of the 84 disfavored originals need to stay unwrapped. Task 0108,
-D-0061 (replaces D-0057 item 1), tests first, with another reviewed lock change.
+D-0061 (replaces D-0057 item 1), tests first, with another reviewed lock change. Done so far:
+the tests are written and locked (8 functions; 559 in all); a prototype showed the rule holds
+(English resolves identically, Yiddish ranks like English, the apps' errors fall from 152 to
+134); the lock change is reviewed, corrected before it was applied, and applied (D-0062, six
+files).
 Still owed in task 0105: check W07.5's
 comparison with the examples gives 11 false alarms on the apps' own types (a locked script; its
 author and a reviewed lock change).

@@ -8,7 +8,7 @@ priority = 2
 owner = ""
 depends_on = ["0105"]
 created = 2026-11-29T22:19:56Z
-updated = 2026-11-29T23:36:11Z
+updated = 2026-11-30T02:22:17Z
 evidence = ["evidence/W07/review.md"]
 closed_reason = ""
 +++
@@ -24,6 +24,9 @@ From the independent W07 review (F5, F6, F7, F9, F10).
 - F9: SwiftUI's constant-range overloads are recognised by the SDK's own attribute.
 - F10: `docs/bibliotek-generator.md` says which host and SDK the generator assumes and how it fails on
   another.
-- From review 14 (D-0059): step 4 of check W07.8 refuses a wrapper of a disfavored original only for
-  functions, initializers and subscripts; it must read computed properties too (three such wrappers pass
-  that cross-check today), and the step needs minimums on its own counts. A reviewed lock change.
+- (Review 14's two points on step 4 of check W07.8 were closed by D-0062.)
+- From the tests of task 0108 and review 15: check W07.2 compares the package's wrapper targets with the
+  manifest but not their language mode; it should. A locked script: a reviewed lock change by its author.
+- From the second W07 review (G4): the rule for step 2 of check W07.5 (count a backticked type name only
+  when a configured interface declares it and the app's own sources do not), so that the comparison
+  with the examples has no false alarm. A locked script: a reviewed lock change by its author.
