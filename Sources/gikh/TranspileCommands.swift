@@ -452,6 +452,13 @@ func toEnglishCommand(_ arguments: [String]) -> Int32 {
 /// `gikh to-hybrid <path>... [-o <dir>] [--fallbacks <file.yaml>]... [--project <dir>] [--module <name>]
 /// [--lexicon <dir>]` (AB §8.4). Returns the exit status.
 func toHybridCommand(_ arguments: [String]) -> Int32 {
+    // docs/tooling.md §6: `gikh to-hybrid <file>` writes the Mode C reader's copy of one file to
+    // standard output, without the `#sourceLocation` line (and without a source map).
+    if !arguments.contains("-o"), arguments.count == 1, !arguments[0].hasPrefix("-"),
+        !absoluteURL(arguments[0]).hasDirectoryPath(onDisk: true)
+    {
+        return toHybridStandardOutput(arguments[0])
+    }
     guard
         let options = parseOptions(
             arguments, command: "to-hybrid", accepts: ["-o", "--project", "--module", "--lexicon", "--fallbacks"])
@@ -523,6 +530,22 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
         }
     }
     return failed ? 1 : 0
+}
+
+private func toHybridStandardOutput(_ path: String) -> Int32 {
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent("gikh-to-hybrid-\(UUID().uuidString)")
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let status = toHybridCommand([path, "-o", directory.path])
+    guard status == 0 else { return status }
+    guard let enumerator = FileManager.default.enumerator(atPath: directory.path) else { return 1 }
+    while let relative = enumerator.nextObject() as? String {
+        guard relative.hasSuffix(".swift"), let text = readText(directory.appendingPathComponent(relative)) else { continue }
+        let body = text.firstIndex(of: "\n").map { String(text[text.index(after: $0)...]) } ?? ""
+        FileHandle.standardOutput.write(Data(body.utf8))
+        return 0
+    }
+    printError("gikh: to-hybrid: no output was written for \(path)")
+    return 1
 }
 
 extension URL {

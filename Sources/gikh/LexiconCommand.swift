@@ -5,11 +5,17 @@ import GikhCore
 /// load error or tier conflict on its own line (`<file>:<line>: ...` where the location is
 /// known), and returns 0 only if the lexicon loads with no error and no conflict.
 func lexiconCommand(_ arguments: [String]) -> Int32 {
+    switch arguments.first {
+    case "--add": return lexiconAddCommand(Array(arguments.dropFirst()))
+    case "--scan": return lexiconScanCommand(Array(arguments.dropFirst()))
+    case "--suggest": return lexiconSuggestCommand(Array(arguments.dropFirst()))
+    default: break
+    }
     guard arguments.count == 2,
         ["--check", "--keyword-table", "--spelling-table", "--compiled-lexicon"].contains(arguments[0])
     else {
         fail(
-            "lexicon takes --check, --keyword-table, --spelling-table or --compiled-lexicon <directory>\n\(usage)",
+            "lexicon takes --check, --keyword-table, --spelling-table or --compiled-lexicon <directory>, or --add, --scan, --suggest\n\(usage)",
             status: 64)
     }
     if arguments[0] == "--keyword-table" { return keywordTableCommand(absoluteURL(arguments[1])) }
@@ -142,71 +148,8 @@ private func describe(_ conflict: TierConflict) -> String {
         + "\(describe(conflict.suggested)); canonical entry: \(describe(conflict.canonical))"
 }
 
-private func scalarName(_ scalar: Unicode.Scalar) -> String {
-    "U+" + String(format: "%04X", scalar.value)
-}
-
-private func describe(_ problem: ValueProblem) -> String {
-    switch problem {
-    case .empty: return "is empty"
-    case .notStoredForm(let stored):
-        return "is not in the stored form (expected scalars "
-            + stored.unicodeScalars.map(scalarName).joined(separator: " ") + ")"
-    case .disallowedCharacter(let offset, let scalar):
-        return "has a disallowed character \(scalarName(scalar)) at scalar offset \(offset)"
-    case .wrongFinalForms(let expected): return "has wrong final forms (expected \(expected))"
-    case .invalidEnglishWord:
-        return "is not one English word (all lower-case letters, or two or more upper-case letters)"
-    case .keywordNeedsLowerCaseEnglish: return "is true but english is missing or not lower case"
-    case .variantIsOfficialSpelling: return "lists the official spelling as a variant"
-    case .duplicateVariant: return "lists the same variant twice"
-    case .unknownOrigin(let value): return "has an unknown origin '\(value)'"
-    }
-}
-
 func describe(_ error: GikhError) -> String {
-    switch error {
-    case .formatCharacterInName(let name, let offset, let scalar):
-        return "error: name '\(name)' contains format character \(scalarName(scalar)) at scalar offset \(offset)"
-    case .fileUnreadable(let path):
-        return "\(path): error: cannot read the file"
-    case .yamlSyntax(let file, let line, let message):
-        let place = line.map { "\(file):\($0)" } ?? file
-        return "\(place): error: YAML syntax: \(message.replacingOccurrences(of: "\n", with: " "))"
-    case .notAMapping(let location):
-        return "\(location): error: expected a mapping"
-    case .unsupportedFormat(let file, let found):
-        return "\(file):1: error: format must be 1 (found \(found ?? "nothing"))"
-    case .tierMismatch(let file, let expected, let found):
-        return "\(file):1: error: tier must be \(expected.rawValue) (found \(found ?? "nothing"))"
-    case .unknownKey(let location, let key):
-        return "\(location): error: unknown key '\(key)'"
-    case .missingKey(let location, let key):
-        return "\(location): error: missing key '\(key)'"
-    case .wrongType(let location, let key, let expected):
-        return "\(location): error: '\(key)' must be a \(expected.rawValue)"
-    case .invalidValue(let location, let key, let problem):
-        return "\(location): error: '\(key)' \(describe(problem))"
-    case .duplicateSense(let first, let second):
-        return "\(second.location): error: same sense as an earlier entry: "
-            + "\(describe(second)); earlier: \(describe(first))"
-    case .variantConflict(let variant, let first, let second):
-        return "\(second.location): error: spelling '\(variant)' is claimed by two entries: "
-            + "\(describe(second)); earlier: \(describe(first))"
-    case .invalidSignature(let text, let location):
-        return "\(location.map { "\($0)" } ?? "?"): error: invalid signature '\(text)'"
-    case .invalidNamespace(let text, let location):
-        return "\(location.map { "\($0)" } ?? "?"): error: invalid namespace '\(text)'"
-    case .signatureShapeMismatch(let entry):
-        return "\(entry.location.map { "\($0)" } ?? "?"): error: signatures differ in shape: "
-            + "\(entry.english) / \(entry.yiddish)"
-    case .duplicateYiddishName(let namespace, let first, let second):
-        return "\(second.location.map { "\($0)" } ?? "?"): error: Yiddish name \(second.yiddish) "
-            + "already used in \(namespace) by \(first.english)"
-    case .duplicateEnglishName(let namespace, let first, let second):
-        return "\(second.location.map { "\($0)" } ?? "?"): error: English name \(second.english) "
-            + "already mapped in \(namespace) to \(first.yiddish)"
-    }
+    GikhErrorText.describe(error)
 }
 
 /// `gikh lexicon --compiled-lexicon <directory>`: prints the Swift source of

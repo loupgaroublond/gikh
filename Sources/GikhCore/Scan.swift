@@ -1,6 +1,8 @@
 // W08 skeleton: `gikh scan`, covered and untranslated symbols (W08.1).
 // Specification: docs/tooling.md §3 (cited as TL §N). Test plan: docs/w08-test-plan.md.
 
+import Foundation
+
 /// Whether a used symbol has a Yiddish name in Mode B (TL §3.5.1).
 public enum ScanStatus: String, Hashable, Sendable {
     case covered
@@ -37,7 +39,13 @@ public struct ScanEntry: Hashable, Sendable {
     /// The NOTE text (TL §3.5.3): reason, then `fallback: …`, `implements: …`, `words: …`, joined
     /// by `; `.
     public var note: String {
-        fatalError("unimplemented: W08")
+        var parts = [reason]
+        if !fallback.isEmpty { parts.append("fallback: " + fallback.map(\.rawValue).joined(separator: ", ")) }
+        if !symbol.contexts.isEmpty {
+            parts.append("implements: " + symbol.contexts.sorted().map(\.rawValue).joined(separator: ", "))
+        }
+        if !words.isEmpty { parts.append("words: " + words.joined(separator: ", ")) }
+        return parts.joined(separator: "; ")
     }
 }
 
@@ -85,22 +93,23 @@ public struct ScanReport: Hashable, Sendable {
     public static func build(
         label: String, resolution: SymbolResolution, dictionaries: ScanDictionaries
     ) -> ScanReport {
-        fatalError("unimplemented: W08")
+        ScanClassifier.build(label: label, resolution: resolution, dictionaries: dictionaries)
     }
 
     /// The heading a symbol is grouped under: its group, else its module (no group), else `?`.
     public static func groupLabel(of symbol: ResolvedSymbol) -> String {
-        fatalError("unimplemented: W08")
+        if symbol.unresolved { return "?" }
+        return symbol.group ?? symbol.module
     }
 
     /// `--format table` (TL §3.6.1), byte for byte.
     public var tableText: String {
-        fatalError("unimplemented: W08")
+        ScanFormatter.table(self)
     }
 
     /// `--format yaml` (TL §3.6.2): a valid `bibliotek/selection.yaml`, with status comments.
     public var yamlText: String {
-        fatalError("unimplemented: W08")
+        ScanFormatter.yaml(self, selection: [])
     }
 
     /// `--format yaml` with a selection (TL §3.6.2, D-0064): ``yamlText`` with the `senses` of every
@@ -108,19 +117,19 @@ public struct ScanReport: Hashable, Sendable {
     /// (flow mapping, keys sorted by scalars) after `english: "<sig>"`. With `[]` it equals
     /// ``yamlText``.
     public func yamlText(selection: [SelectedSymbol]) -> String {
-        fatalError("unimplemented: W08")
+        ScanFormatter.yaml(self, selection: selection)
     }
 
     /// `--format diff` (TL §3.6.3): the change that makes `selection` list exactly the
     /// selectable symbols of this report. `selectionLabel` is printed in the `---` line.
     public func diffText(selection: [SelectedSymbol], selectionLabel: String) -> String {
-        fatalError("unimplemented: W08")
+        ScanFormatter.diff(self, selection: selection, selectionLabel: selectionLabel)
     }
 
     /// Merges the reports of several projects (TL §3.7): uses and contexts are combined per
     /// (namespace, signature, kind); labels joined by `, ` in argument order.
     public static func merge(_ reports: [ScanReport]) -> ScanReport {
-        fatalError("unimplemented: W08")
+        ScanClassifier.merge(reports)
     }
 }
 
@@ -128,13 +137,22 @@ public struct ScanReport: Hashable, Sendable {
 /// order of first appearance, each once. For `gikh lexicon --suggest --from-scan`.
 public enum ScanWords {
     public static func words(inScanYAML text: String) -> [String] {
-        fatalError("unimplemented: W08")
+        let marker = "; words: "
+        var result: [String] = []
+        var seen: Set<String> = []
+        for line in ToolingText.split(text, on: "\n") {
+            guard let range = line.range(of: marker, options: .backwards) else { continue }
+            for word in line[range.upperBound...].components(separatedBy: ", ") where !word.isEmpty {
+                if seen.insert(word).inserted { result.append(word) }
+            }
+        }
+        return result
     }
 
     /// The missing lookup keys of `signature` (TL §3.5.2): the base name (except `init`,
     /// `subscript`) and each label other than `_`, split into words by docs/lexicon-format.md
     /// §5.1; a key with no entry in `lexicon.entries` is missing.
     public static func missingWords(of signature: Signature, lexicon: Lexicon) -> [String] {
-        fatalError("unimplemented: W08")
+        ScanClassifier.missingWords(of: signature, known: Set(lexicon.entries.compactMap(\.english)))
     }
 }

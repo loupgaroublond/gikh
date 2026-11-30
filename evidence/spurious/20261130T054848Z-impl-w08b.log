@@ -1,0 +1,68 @@
+command: GIKH_ROOT=/Users/yankee/Documents/Projects/gikh/.worktrees/w08-impl NO_COLOR=1 bash /Users/yankee/Documents/Projects/gikh/.worktrees/w08-checks/scripts/checks/W08.3.sh
+date -u: Mon Nov 30 05:48:48 UTC 2026
+cause: No space left on device (df: / 376Mi available, Data volume 100%)
+failing file: swift-syntax SwiftSyntax.swiftmodule in the script's mktemp dir under /private/var/folders (outside the workspace)
+--- pgrep
+86473 /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-build --package-path /Users/yankee/Documents/Projects/gikh/.worktrees/checks --show-bin-path
+--- df
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s5   926Gi   890Gi   219Mi   100%    5.9M  2.2M   73%   /System/Volumes/Data
+--- output (long command lines cut to 400 chars)
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 51] ביבליאָטעק
+Build complete! (1.17 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite W08_3_Audit started.
+◇ Test withNoModeCFilesTheReportIsTheFirstLineOnly() started.
+◇ Test theWrappersOwnSymbolsAndTheProjectsVariableDoNotAppear() started.
+◇ Test withoutTheUnwrappedEntryTheRowBecomesUncovered() started.
+◇ Test theThreeEntriesHaveTheExpectedStatuses() started.
+◇ Test theReportIsTheGoldenByteForByte() started.
+◇ Test aKeywordWordUnwrappedSymbolIsAFallbackWithTheTaskOfItsClass() started.
+◇ Test aManifestEntryMakesTheRowWrappedAndNothingIsUncovered() started.
+✔ Test withNoModeCFilesTheReportIsTheFirstLineOnly() passed after 0.006 seconds.
+✔ Test theReportIsTheGoldenByteForByte() passed after 0.006 seconds.
+✔ Test theThreeEntriesHaveTheExpectedStatuses() passed after 0.007 seconds.
+✔ Test withoutTheUnwrappedEntryTheRowBecomesUncovered() passed after 0.007 seconds.
+✔ Test aKeywordWordUnwrappedSymbolIsAFallbackWithTheTaskOfItsClass() passed after 0.007 seconds.
+✔ Test aManifestEntryMakesTheRowWrappedAndNothingIsUncovered() passed after 0.008 seconds.
+✔ Test theWrappersOwnSymbolsAndTheProjectsVariableDoNotAppear() passed after 0.009 seconds.
+✔ Suite W08_3_Audit passed after 0.009 seconds.
+✔ Test run with 7 tests in 1 suite passed after 0.009 seconds.
+7 W08_3_ tests ran and passed
+[326 / 429]
+[328 / 429]
+[331 / 429] SwiftSyntax
+[333 / 429] SwiftSyntax
+[333 / 429]
+[334 / 429]
+[335 / 429]
+[337 / 429]
+[340 / 429] Yams
+[341 / 429] ״פרוב
+[342 / 429] ״פרוב
+[343 / 429] ״פרוב
+[346 / 429] ״פרוב
+[360 / 429] Yams-product
+[361 / 429] Yams-product
+[362 / 429] Yams-product
+[364 / 429]
+[364 / 429] Yams
+<unknown>:0: error: error opening '/private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.2xvmKEHMFS/broot/Tests/Fixtures/W08/audit-build/.build/out/Intermediates.noindex/swift-syntax.build/Debug/SwiftSyntax-t.build/Objects-normal/arm64/SwiftSyntax.swiftmodule' for output: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.2xvmKEHMFS/broot/Tests/Fixtures/W08/audit-build/.build/out/
+<unknown>:0: error: error opening '/private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.2xvmKEHMFS/broot/Tests/Fixtures/W08/audit-build/.build/out/Intermediates.noindex/swift-syntax.build/Debug/SwiftSyntax-t.build/Objects-normal/arm64/SwiftSyntax-primary-emit-module.d' for output: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.2xvmKEHMFS/broot/Tests/Fixtures/W08/audit-build/.
+<unknown>:0: error: cannot open file '/private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.2xvmKEHMFS/broot/Tests/Fixtures/W08/audit-build/.build/out/Intermediates.noindex/swift-syntax.build/Debug/SwiftSyntax-t.build/Objects-normal/arm64/SwiftSyntax-primary-emit-module.dia' for diagnostics emission (No space left on device)
+Failed frontend command:
+/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-module -experimental-skip-non-inlinable-function-bodies-without-types /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.2xvmKEHMFS/broot/Tests/Fixtures/W08/audit-build/.build/checkouts/swift-syntax/Sources/SwiftSyntax/AbsolutePosition.swift /private/var/folders/ds/nj6jw9
+[364 / 429] SwiftSyntax
+error: mkdtemp(/private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.2xvmKEHMFS/broot/Tests/Fixtures/W08/audit-build/.build/out/Intermediates.noindex/swift-syntax.build/Debug/SwiftSyntax-t.build/Objects-normal/arm64/swbuild.tmp.2MlUtMXj): No space left on device (28)
+error: The file “swbuild.tmp.zTdWlmRt” couldn’t be saved in the folder “arm64”.
+error: The file “swbuild.tmp.12cdMslz” couldn’t be saved in the folder “arm64”.
+error: The file “swbuild.tmp.TDohM9Vp” couldn’t be saved in the folder “arm64”.
+error: The file “swbuild.tmp.zQjthv8q” couldn’t be saved in the folder “arm64”.
+error: Build failed
+swift build --enable-index-store failed in the audit-build fixture
+W08.3 rerun (impl-w08b) after space was back: exit=0 :: gikh audit --compiled on a real index-store build listed the 3 English symbols exactly as expected (exit 1); with the init entry added: 1 wrapped, 0 uncovered (exit 0); no index store: exit 2

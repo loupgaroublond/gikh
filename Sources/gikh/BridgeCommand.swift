@@ -24,7 +24,7 @@ private func bridgeText(_ path: String) throws -> String {
     return text
 }
 
-private func describe(_ error: BibliotekError) -> String {
+func describe(_ error: BibliotekError) -> String {
     switch error {
     case .yamlSyntax(let file, let line, let message): return "\(file):\(line.map(String.init) ?? "?"): YAML: \(message)"
     case .malformed(let l, let key, let expected): return "\(l.file):\(l.line): \(key): expected \(expected)"

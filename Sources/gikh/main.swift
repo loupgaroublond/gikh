@@ -11,12 +11,22 @@ let usage = """
            gikh verify <path>...
            gikh to-yiddish <path>... [-o <dir>] [--project <dir> --module <name>] [--lexicon <dir>]
            gikh to-english <path>... [-o <dir>] [--project <dir> --module <name>] [--lexicon <dir>] [--index-store <dir>]
+           gikh to-hybrid <file>
            gikh to-hybrid <path>... -o <dir> [--fallbacks <file.yaml>]... [--project <dir> --module <name>] [--lexicon <dir>]
            gikh fallbacks --check <tasks-directory> [<file.yaml>...]
            gikh lexicon --check <directory>
            gikh lexicon --keyword-table <directory>
            gikh lexicon --spelling-table <directory>
            gikh lexicon --compiled-lexicon <directory>
+           gikh lexicon --add <namespace>.<signature> <yiddish signature> [--note <text>] [--project <dir>] [--lexicon <dir>]
+                        [--manifest <file>] [--macros <file>]
+           gikh lexicon --scan <path>...
+           gikh lexicon --suggest [--from-scan <scan.yaml>] [--lexicon <dir>] [--common-words <file>] [--manifest <file>]
+           gikh scan <project> [--built <dir>] [<project> [--built <dir>]]... [--interface <file.swiftinterface>]...
+                     [--format table|yaml|diff] [--config <file>] [--manifest <file>] [--macros <file>]
+                     [--selection <file>] [--lexicon <dir>] [--cache <dir>] [--dump-index]
+           gikh audit --compiled <build dir> [--project <dir>] [--config <file>] [--manifest <file>] [--macros <file>]
+                      [--cache <dir>]
            gikh bridge --generate [--check] | --missing-words | --forms [<dir>] | --verify-dictionary
                        | --lexicon-check | --coverage | --diff <old> <new> [--module <name>]
                        | --package-interface ArgumentParser   [--sdk <path>]
@@ -52,6 +62,10 @@ case "to-english":
     exit(toEnglishCommand(Array(arguments.dropFirst())))
 case "to-hybrid":
     exit(toHybridCommand(Array(arguments.dropFirst())))
+case "scan":
+    exit(scanCommand(Array(arguments.dropFirst())))
+case "audit":
+    exit(auditCommand(Array(arguments.dropFirst())))
 case "fallbacks":
     exit(fallbacksCommand(Array(arguments.dropFirst())))
 case "lexicon":

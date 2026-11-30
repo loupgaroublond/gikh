@@ -131,9 +131,10 @@ reader keeps every one, and §3.3 aggregates.
 #### 3.2.2 Finding the store
 
 `--built <dir>` names a build directory. The store root is `<dir>` if it contains `v5/units` and
-`v5/records`; otherwise the unique directory at depth ≤ 4 below `<dir>` that does. Measured:
-SwiftPM (Swift 6.4.2) writes `.build/out/Products/Debug/index/store` or `.build/out/` depending
-on the build; `xcodebuild -derivedDataPath <dd>` writes `<dd>/Index.noindex/DataStore` (E3). No
+`v5/records`; otherwise the unique directory at depth ≤ 6 below `<dir>` that does (symbolic
+links are not followed). Measured: SwiftPM (Swift 6.4.2) writes `.build/out/Products/Debug/index/store`
+(depth 5 below `.build`, 6 below the package, so `--built` may name either) or `.build/out/`
+depending on the build; this text said depth ≤ 4 until the implementation measured it (§9); `xcodebuild -derivedDataPath <dd>` writes `<dd>/Index.noindex/DataStore` (E3). No
 store: exit 2 with `gikh: no index store under <dir> (build with indexing: swift build
 --enable-index-store, or xcodebuild with -derivedDataPath)`. Several: exit 2 listing them.
 
@@ -297,7 +298,7 @@ Against `ScanDictionaries` (config, manifest = dictionary 2, dictionary 5, lexic
 | home module in no group | untranslated | `no-group` |
 | a manifest **entry** with this namespace and English signature | covered | `wrapped` (fallback = the entry's `fallback`) |
 | a manifest **unwrapped** symbol, reason `no-rename-needed` | covered | `no-rename-needed` |
-| a manifest unwrapped symbol, any other reason | untranslated | its reason (`missing-words`, `ambiguous-words`, `deprecated`, `unavailable`, `variadic`, `unsupported-feature`); fallback = its class; words = its `words` |
+| a manifest unwrapped symbol, any other reason | untranslated | its reason (`missing-words`, `ambiguous-words`, `keyword-word` (D-0056 item 10, D-0064 item 1), `deprecated`, `unavailable`, `variadic`, `unsupported-feature`); fallback = its class; words = its `words` |
 | anything else | untranslated | `not-selected` |
 
 **Selectable** (may be an item of `bibliotek/selection.yaml`): not unresolved, not a macro, not
@@ -370,6 +371,11 @@ symbols:
 - `symbols:` is written `symbols: []` when there is no item line; the comment lines still follow.
 - The text loads with `BibliotekSelection.load` (BG §5): items have exactly `namespace` and
   `english`, signatures are double-quoted, no item repeats.
+- **Senses (D-0064 item 2).** With `--selection <file>` given, an item line whose (namespace,
+  signature) is an item of that selection with `senses` carries them over:
+  `  - {namespace: <namespace>, english: "<signature>", senses: {<key>: <tag>, …}}` (keys sorted by
+  Unicode scalars). Without `--selection` nothing is read and nothing is carried. API:
+  `ScanReport.yamlText(selection:)`.
 
 #### 3.6.3 `--format diff`: against the selection
 
@@ -385,7 +391,8 @@ selection file (`--selection`, default `bibliotek/selection.yaml`), sorted by na
 signature (Unicode scalars). A `+` line for a pair the scan uses and the selection lacks; a `-`
 line for a pair the selection has and the scan does not use; nothing for a pair in both. The
 text after the first character of a `+` line is a valid selection item line. With no
-difference, only the two header lines.
+difference, only the two header lines. The diff compares namespace and signature only; `senses`
+play no part (D-0064 item 2).
 
 The diff is against the selection because that is what the scan changes (§3.8). A `-` line
 means "no scanned project uses this"; it is meaningful when every project that feeds the
@@ -491,7 +498,7 @@ the type's Yiddish name for them.
 | has a context, no task | uncovered | `fallback: <class> (no task)` |
 | a manifest entry | wrapped | `wrapped` |
 | manifest unwrapped `no-rename-needed` | left out | |
-| manifest unwrapped with a class that has a task | fallback | `<reason>; fallback: <class> (task <id>)` |
+| manifest unwrapped with a class that has a task | fallback | `<reason>; fallback: <class> (task <id>)` (reasons as §3.5.1, `keyword-word` included) |
 | manifest unwrapped otherwise | uncovered | `<reason>` |
 | anything else | uncovered | `not-selected` |
 
@@ -602,6 +609,15 @@ collision in Swift.String: shout() = גרויסע־אותיות() has the Yiddis
 gikh lexicon --add <english> <yiddish> [--note <text>] [--project <dir>] [--lexicon <dir>]
              [--manifest <file>] [--macros <file>]
 ```
+
+**Spelling (D-0064 item 4, tentative).** The Yiddish is stored as written, after normalization
+(D-0047). When the spelling table (`gikh fmt`) would write it differently in Mode B, the command
+still adds it and prints `gikh: lexicon --add: note: <yiddish> is kept as written; Mode B (gikh fmt)
+writes it <respelled>` on standard error. When the respelled signature equals the respelled
+Yiddish signature of another name of the same namespace (dictionaries 1, 2, 5 or the file), it is
+refused (exit 1, nothing written) with `<english> = <yiddish> would be written <respelled> in Mode
+B, the Yiddish signature of <english₁> = <yiddish₁> in <source₁> (D-0054)`. This check runs after
+checks 1–9.
 
 Defaults: `--project .`, `--lexicon lexicon`; dictionary 1 is `KeywordTable.compiled`; dictionaries
 2 and 5 are the compiled ones B→C uses (`compiledBibliotekManifestText`,
@@ -766,3 +782,67 @@ module (Q2; group); whether `--suggest` may write a suggested entry without a pe
 among proposals (Q3; yes, the first proposal, all as candidates); `Array.filter` and other
 members of underscored protocols (Q4; reported `unresolved`, W07's to decide); `to-hybrid` on
 directories (Q5; single files).
+
+---
+
+## 9. What the implementation settled
+
+The implementation (task 0109) had to settle points this document left open, or got wrong. Each
+one is listed here with its reason. Decisions are recorded in `DECISIONS.md`.
+
+1. **Store depth 6** (§3.2.2). SwiftPM's store is 5 levels below `.build` and 6 below the
+   package. The depth ≤ 4 first written here was wrong. Symbolic links are not followed, and
+   `/var` and `/private/var` prefixes count as the same path.
+2. **Home module through the enclosing extension** (§3.3 step 4). A member declared inside
+   `extension String { … }` in Foundation (`String.Encoding.utf8`) has no `swiftExtension` of its
+   own. Its extended module is the one of the nearest enclosing declaration (by path, in the same
+   graph module) that has one, so it gets `Swift.String.Encoding`, as BG §6.2 and the manifest do.
+3. **Host-type fallback for USRs no graph lists** (§3.3 step 3, before 3e). This covers members of
+   underscored protocols (`_ArrayProtocol.filter`, the Q4 of §8) and Clang-imported members
+   (`NSRange.init(_:in:)`). For an initializer, the type the index records at the same position
+   is used. Otherwise the type from the `receivedBy` relation is used. Only when neither is known
+   is the symbol `unresolved`. This makes `Swift.Array filter(_:)` covered, as the manifest wraps
+   it.
+4. **Identical occurrences recorded by several units are counted once** (§3.2.1, §3.3 step 5).
+   Occurrences are compared by everything except the unit's module, so a file compiled for two
+   targets is not counted twice.
+5. **The syntactic scan skips package manifests** (`Package.swift`, `Package@swift-*.swift`).
+   It also skips directories ending in `.xcodeproj`, as well as dot directories (§3.4). A
+   manifest is not project code (W08.1's NoteTool fixture has one).
+6. **A committed interface file stands in for a build** (§3.3 step 3a). A configured module whose
+   config entry names a committed textual interface (`file:`, e.g. ArgumentParser) and that no
+   `--built` directory provides is extracted from that file, with the path resolved from the
+   current directory. When neither the build nor the file has it, the module is skipped with a
+   note on standard error instead of exit 2, because otherwise every app that does not use
+   ArgumentParser would fail.
+7. **Audit leaves out initializer calls that spell no label in Mode C** (§4.2), not only
+   `init()`/`init(_:)` by declaration. A call such as `״קאַפּסל()` or a trailing-closure
+   `״האַ־קופּע { }` spells only the type's Yiddish name, so it is not English in Mode C. API:
+   `AuditReport.droppingUnspelledInitializers(_:modeCTexts:)`.
+8. **Dictionary 4 duplicate word** (§5.4.1): `duplicateSense` with
+   `EntryReference(tier: .candidates, …)`, because there is no dictionary-4 tier in
+   `EntryReference`.
+9. **`--suggest` failures** (§5.4.2 step 4). A tier file whose `entries` cannot be appended to is
+   reported as `wrongType(<file>:1, entries, list)`. A new tier conflict is reported as
+   `duplicateSense(first: canonical, second: suggested)`.
+10. **`--add` messages the text did not fix** (§5.2):
+    - `cannotAppend` → `<file> cannot be appended to: names is not its last top-level key`.
+    - The project-file label is `<--project as given>/לעקסיקאן.yaml` (the bare file name for `.`).
+    - The respelling note and the respelling refusal are as given in §5.2.3.
+    - Dictionary 2's source is the literal text `ביבליאטעק (dictionary 2)`, unpointed, as the
+      locked test requires.
+11. **Syntactic macros** (`#Predicate`) are covered when dictionary 5 has the base name. The
+    reason stays `syntactic` (§3.4).
+12. **`to-hybrid <file>`** (§6) runs the W06 `to-hybrid … -o` path into a temporary directory and
+    prints the one output file without its first line. The W06 multi-file form with `-o` is
+    unchanged. Mode A input therefore works (A→B→C through W06), and the "until W06" error of §6
+    does not occur.
+13. **`--format yaml` reads `--selection` only when it is given** (D-0064 item 2). The default
+    `bibliotek/selection.yaml` is read only for `--format diff`.
+14. **D-0064 item 3**: check W08.3's fixture wrapper is spelled `אַדרעס`, as `gikh fmt` writes it.
+    This needs no code change.
+
+**What `--format yaml` does not do yet.** A merged scan of the five example apps differs from the
+hand-made `bibliotek/selection.yaml`, so the selection cannot yet be regenerated by §3.8 step 1
+alone. The differences are in `evidence/W08/implementation-report.md` §6, and so is the open
+question of whether to add the enclosing types of used members.

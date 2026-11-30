@@ -1,6 +1,8 @@
 // W08 skeleton: `gikh lexicon --add`, `--scan` and `--suggest` (W08.2), and dictionary 4.
 // Specification: docs/tooling.md §5 (cited as TL §N). Test plan: docs/w08-test-plan.md.
 
+import Foundation
+
 // MARK: - Minimal textual appends (TL §5.1)
 
 /// Appends YAML list items to a hand-reviewed file without re-serializing it: every existing
@@ -18,12 +20,19 @@ public enum YAMLAppend {
     /// empty line unless it becomes the first item of the list. If `text` does not end in `\n`,
     /// one is added first.
     public static func appending(items: [String], toList key: String, in text: String) throws(Problem) -> String {
-        fatalError("unimplemented: W08")
+        try LexiconEditing.append(items: items, toList: key, in: text)
     }
 
     /// A YAML double-quoted scalar: `"` + text with `\` → `\\` and `"` → `\"` + `"`.
     public static func quoted(_ text: String) -> String {
-        fatalError("unimplemented: W08")
+        var out = String.UnicodeScalarView()
+        out.append("\"")
+        for scalar in text.unicodeScalars {
+            if scalar == "\\" || scalar == "\"" { out.append("\\") }
+            out.append(scalar)
+        }
+        out.append("\"")
+        return String(out)
     }
 }
 
@@ -48,12 +57,15 @@ public struct ProjectNameAddition: Hashable, Sendable {
     /// signature and parses the Yiddish signature (normalized first, ``Orthography/normalize(_:)``).
     /// Rejects with ``LexiconAddRejection/invalid(message:)`` (TL §5.2.2, messages 1–3).
     public static func parse(english: String, yiddish: String, note: String?) throws(LexiconAddRejection) -> ProjectNameAddition {
-        fatalError("unimplemented: W08")
+        try LexiconEditing.parseAddition(english: english, yiddish: yiddish, note: note)
     }
 
     /// The item text appended to `לעקסיקאן.yaml` (TL §5.2.1).
     public var itemText: String {
-        fatalError("unimplemented: W08")
+        var text = "  - namespace: \(namespace.path)\n    english: \(YAMLAppend.quoted(english.text))\n"
+            + "    yiddish: \(YAMLAppend.quoted(yiddish.text))\n"
+        if let note { text += "    note: \(YAMLAppend.quoted(note))\n" }
+        return text
     }
 }
 
@@ -73,7 +85,7 @@ public enum LexiconAddRejection: Error, Hashable, Sendable {
 
     /// The exact message (TL §5.2.2).
     public var message: String {
-        fatalError("unimplemented: W08")
+        LexiconEditing.message(self)
     }
 }
 
@@ -89,7 +101,8 @@ public enum ProjectDictionaryEditor {
         _ addition: ProjectNameAddition, existing: SourceText?, fileLabel: String, lexicon: Lexicon,
         otherDictionaries: [DictionaryEntry]
     ) throws(LexiconAddRejection) -> String {
-        fatalError("unimplemented: W08")
+        try LexiconEditing.add(
+            addition, existing: existing, fileLabel: fileLabel, lexicon: lexicon, otherDictionaries: otherDictionaries)
     }
 }
 
@@ -114,7 +127,7 @@ public struct UntranslatedName: Hashable, Sendable {
 
     /// `<file>:<line>:<column>: <name>`.
     public var text: String {
-        fatalError("unimplemented: W08")
+        "\(file):\(line):\(column): \(name)"
     }
 }
 
@@ -123,18 +136,31 @@ public enum UntranslatedNameScanner {
     /// Latin letter (TL §5.3), in text order. String text, comments and regex literals are never
     /// looked at.
     public static func scan(_ text: String, file: String, keywords: KeywordTable) throws(ModeBError) -> [UntranslatedName] {
-        fatalError("unimplemented: W08")
+        let lexed = try ModeBLexer(keywords: keywords).lex(text)
+        return lexed.tokens.compactMap { token in
+            guard token.kind == .word || token.kind == .poundKeyword,
+                token.text.unicodeScalars.contains(where: isLatinLetter)
+            else { return nil }
+            return UntranslatedName(
+                file: file, line: token.range.start.line, column: token.range.start.column, name: token.text)
+        }
     }
 
     /// True for an ASCII letter and for any letter of the Latin Unicode blocks (the W02.12 rule,
     /// docs/lexicon-format.md §8).
     public static func isLatinLetter(_ scalar: Unicode.Scalar) -> Bool {
-        fatalError("unimplemented: W08")
+        ProjectDictionaryLoader.isLatinLetter(scalar)
     }
 
     /// The summary line (TL §5.3): `<n> untranslated names (<d> distinct) in <k> of <m> files`.
     public static func summary(_ names: [UntranslatedName], fileCount: Int) -> String {
-        fatalError("unimplemented: W08")
+        var distinct: Set<[Unicode.Scalar]> = []
+        var files: Set<[Unicode.Scalar]> = []
+        for name in names {
+            distinct.insert(Array(name.name.unicodeScalars))
+            files.insert(Array(name.file.unicodeScalars))
+        }
+        return "\(names.count) untranslated names (\(distinct.count) distinct) in \(files.count) of \(fileCount) files"
     }
 }
 
@@ -170,7 +196,7 @@ public struct CommonWords: Hashable, Sendable {
     /// Loads and validates the file (TL §5.4.1); errors are ``GikhError`` values as for the
     /// lexicon files.
     public static func load(_ source: SourceText) throws(GikhError) -> CommonWords {
-        fatalError("unimplemented: W08")
+        try LexiconEditing.loadCommonWords(source)
     }
 }
 
@@ -185,7 +211,12 @@ public enum SuggestionOutcome: Hashable, Sendable {
 
     /// The output line (TL §5.4.3).
     public var line: String {
-        fatalError("unimplemented: W08")
+        switch self {
+        case .suggested(let english, let yiddish, let candidates):
+            return "suggested: \(english) = \(yiddish) (candidates: \(candidates))"
+        case .known(let english): return "known: \(english)"
+        case .noProposal(let english): return "no proposal: \(english)"
+        }
     }
 }
 
@@ -206,7 +237,17 @@ public struct SuggestionPlan: Hashable, Sendable {
 
     /// The summary line: `<s> suggested, <c> candidates, <k> known, <n> without a proposal`.
     public var summary: String {
-        fatalError("unimplemented: W08")
+        var suggested = 0, candidates = 0, known = 0, none = 0
+        for outcome in outcomes {
+            switch outcome {
+            case .suggested(_, _, let count):
+                suggested += 1
+                candidates += count
+            case .known: known += 1
+            case .noProposal: none += 1
+            }
+        }
+        return "\(suggested) suggested, \(candidates) candidates, \(known) known, \(none) without a proposal"
     }
 }
 
@@ -219,6 +260,7 @@ public enum LexiconSuggester {
         words: [String], canonical: SourceText, suggested: SourceText, candidates: SourceText,
         commonWords: CommonWords
     ) throws(GikhError) -> SuggestionPlan {
-        fatalError("unimplemented: W08")
+        try LexiconEditing.plan(
+            words: words, canonical: canonical, suggested: suggested, candidates: candidates, commonWords: commonWords)
     }
 }

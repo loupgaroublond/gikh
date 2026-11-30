@@ -105,13 +105,13 @@ public enum IndexDump {
     /// file, line, column, roles, kind, subkind, name, usr, relations (`<roles>:<usr>` items
     /// joined by `;`, or empty). An empty last line is allowed.
     public static func parse(_ text: String) throws(ToolingError) -> [IndexOccurrence] {
-        fatalError("unimplemented: W08")
+        try IndexDumpCodec.parse(text)
     }
 
     /// The dump of `occurrences`, in the order given: `header`, then one line per occurrence,
     /// each ending in `\n`.
     public static func text(of occurrences: [IndexOccurrence]) -> String {
-        fatalError("unimplemented: W08")
+        IndexDumpCodec.text(of: occurrences)
     }
 }
 
@@ -122,17 +122,17 @@ public struct IndexStoreReader: Sendable {
     public let storePath: String
 
     /// Finds the store under `directory` (TL §3.2.2): `directory` itself if it contains
-    /// `v5/units` and `v5/records`, otherwise the unique directory at most four levels below it
+    /// `v5/units` and `v5/records`, otherwise the unique directory at most six levels below it
     /// that does.
     public static func locate(in directory: String) throws(ToolingError) -> IndexStoreReader {
-        fatalError("unimplemented: W08")
+        IndexStoreReader(storePath: try IndexStoreLocator.locate(in: directory))
     }
 
     /// Every occurrence of every non-system unit, units in name order, records in dependency
     /// order, occurrences in record order. A file under `root` is given relative to it, any
     /// other file absolutely (TL §3.2.1).
     public func occurrences(root: String) throws(ToolingError) -> [IndexOccurrence] {
-        fatalError("unimplemented: W08")
+        try IndexStoreLocator.occurrences(storePath: storePath, root: root)
     }
 }
 
@@ -167,20 +167,53 @@ public struct GraphSymbol: Hashable, Sendable {
 
 /// USR → declaration, from symbol graph JSON files (TL §3.3, step 3).
 public struct SymbolGraphTable: Sendable {
+    var symbols: [String: GraphSymbol] = [:]
+    var requirementUSRs: Set<String> = []
+    var clangTypes: [String: GraphSymbol] = [:]
+    /// Graph module + path components → the first symbol with that path (for the enclosing types).
+    var byPath: [String: GraphSymbol] = [:]
+
     /// Loads graphs in the order given (callers sort by file name, Unicode scalars). The first
     /// graph that lists a USR wins.
     public init(graphs: [SourceText]) throws(ToolingError) {
-        fatalError("unimplemented: W08")
+        try add(graphs: graphs)
     }
 
+    /// Adds more graphs after those already loaded (TL §3.3 step 3c, modules extracted on
+    /// demand): a USR already in the table keeps its first declaration.
+    public mutating func add(graphs: [SourceText]) throws(ToolingError) {
+        for graph in graphs { try SymbolGraphReader.add(graph, to: &self) }
+    }
+
+    /// The number of USRs in the table.
+    public var count: Int { symbols.count }
+
     public func symbol(usr: String) -> GraphSymbol? {
-        fatalError("unimplemented: W08")
+        guard var symbol = symbols[usr] else { return nil }
+        symbol.isRequirement = requirementUSRs.contains(usr)
+        return symbol
     }
 
     /// The symbol whose USR starts with `c:` and whose `pathComponents` is exactly `[name]`
     /// (the Clang type an `s:So…` USR names, TL §3.3 step 3b), or nil.
     public func clangType(named name: String) -> GraphSymbol? {
-        fatalError("unimplemented: W08")
+        clangTypes[name]
+    }
+
+    /// The module whose group a symbol's namespace takes (BG §6.2, TL §3.3 step 4): the extended
+    /// module of the symbol's extension, or of the extension that declares an enclosing type
+    /// (`String.Encoding.utf8`, declared by Foundation inside `extension String`, belongs to
+    /// `Swift.String.Encoding`); otherwise the graph's module.
+    public func homeModule(of symbol: GraphSymbol) -> String {
+        if let extended = symbol.extendedModule { return extended }
+        var path = symbol.pathComponents.dropLast()
+        while !path.isEmpty {
+            if let parent = byPath[SymbolGraphReader.pathKey(symbol.module, Array(path))], let extended = parent.extendedModule {
+                return extended
+            }
+            path = path.dropLast()
+        }
+        return symbol.module
     }
 }
 
@@ -198,7 +231,7 @@ public enum ScanKind: String, Hashable, Sendable, CaseIterable, Comparable {
 
     /// Order by raw value, Unicode scalars (TL §3.5 sorting).
     public static func < (lhs: ScanKind, rhs: ScanKind) -> Bool {
-        fatalError("unimplemented: W08")
+        BibliotekRules.scalarLess(lhs.rawValue, rhs.rawValue)
     }
 }
 
@@ -210,7 +243,7 @@ public enum SymbolUseContext: String, Hashable, Sendable, CaseIterable, Comparab
     case override
 
     public static func < (lhs: SymbolUseContext, rhs: SymbolUseContext) -> Bool {
-        fatalError("unimplemented: W08")
+        BibliotekRules.scalarLess(lhs.rawValue, rhs.rawValue)
     }
 }
 
@@ -226,7 +259,8 @@ public struct SymbolUse: Hashable, Sendable, Comparable {
 
     /// File (Unicode scalars), then line.
     public static func < (lhs: SymbolUse, rhs: SymbolUse) -> Bool {
-        fatalError("unimplemented: W08")
+        if !BibliotekRules.sameScalars(lhs.file, rhs.file) { return BibliotekRules.scalarLess(lhs.file, rhs.file) }
+        return lhs.line < rhs.line
     }
 }
 
@@ -305,14 +339,21 @@ public enum IndexResolution {
         occurrences: [IndexOccurrence], isProjectFile: (String) -> Bool, excludedUSRs: Set<String>,
         table: SymbolGraphTable, config: BibliotekConfig
     ) -> [ResolvedSymbol] {
-        fatalError("unimplemented: W08")
+        IndexResolver.resolve(
+            occurrences: occurrences, isProjectFile: isProjectFile, excludedUSRs: excludedUSRs, table: table,
+            config: config)
     }
 
     /// USRs that have a declaration or definition occurrence in a file `isProjectFile` accepts.
     public static func declaredUSRs(
         in occurrences: [IndexOccurrence], isProjectFile: (String) -> Bool
     ) -> Set<String> {
-        fatalError("unimplemented: W08")
+        var result: Set<String> = []
+        for occurrence in occurrences
+        where !occurrence.roles.isDisjoint(with: [.declaration, .definition]) && isProjectFile(occurrence.file) {
+            result.insert(occurrence.usr)
+        }
+        return result
     }
 
     /// USRs that have a declaration or definition occurrence in a unit whose module is one of
@@ -320,7 +361,12 @@ public enum IndexResolution {
     public static func declaredUSRs(
         in occurrences: [IndexOccurrence], modules: Set<String>
     ) -> Set<String> {
-        fatalError("unimplemented: W08")
+        var result: Set<String> = []
+        for occurrence in occurrences
+        where !occurrence.roles.isDisjoint(with: [.declaration, .definition]) && modules.contains(occurrence.module) {
+            result.insert(occurrence.usr)
+        }
+        return result
     }
 }
 
@@ -337,6 +383,6 @@ public struct SyntacticResolution: FrameworkSymbolResolver {
     }
 
     public func resolve() throws(ToolingError) -> SymbolResolution {
-        fatalError("unimplemented: W08")
+        SymbolResolution(precision: .syntactic, symbols: SyntacticScanner.resolve(sources))
     }
 }
