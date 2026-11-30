@@ -22,3 +22,7 @@ Class `enum-case-pattern` of `docs/bibliotek-generator.md` §10 (design-report �
 
 - B→C writes the English case name in `case` patterns over manifest enums.
 - A `switch` over a framework enum without `default`, and `if case .x(let v)`, build.
+
+## 2026-11-30 (task 0104)
+
+The fallback now works: the `enum-case-pattern` context is applied by B→C; the apps' one case (viewer `DocumentWindow`) now compiles. The English it writes stays a fallback to remove or justify at W11.

@@ -22,3 +22,7 @@ Class `variadic` of `docs/bibliotek-generator.md` §10 (design-report §5); crea
 
 - B→C writes every manifest symbol unwrapped as `variadic` in English, with a `fallback` source-map entry.
 - swiftdata's Mode C error at LibraryStore.gikh:49:13 is gone.
+
+## 2026-11-30 (task 0104)
+
+The fallback now works: the `variadic` context is applied by B→C; all 15 `print` calls of the apps are written in English and compile. The English it writes stays a fallback to remove or justify at W11.

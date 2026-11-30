@@ -25,3 +25,5 @@ refuse as an unknown attribute. Not checked with the real dictionary 5.
   each failure becomes a test and a fix or a fallback task.
 - The general case of a Mode B name that contains a keyword's word (report §7 item 2) is checked
   against D-0051.
+
+- From the 0091 review (N-2): `@_spi_available` takes platform names too; include it.

@@ -1,7 +1,7 @@
 +++
 id = "0091"
 title = "W06 review: small points (index store missing, empty project dictionary, platform names, hex literals)"
-status = "in_progress"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 2
@@ -9,8 +9,8 @@ owner = "impl-0091 (opus)"
 depends_on = []
 created = 2026-11-29T17:54:13Z
 updated = 2026-11-29T18:28:58Z
-evidence = ["evidence/W06/review.md"]
-closed_reason = ""
+evidence = ["evidence/W06/0091-tests-report.md", "evidence/W06/0091-implementation-report.md", "evidence/W06/0091-review.md", "evidence/W06/0091-build-and-tests-045b1bb.log"]
+closed_reason = "Fixed per D-0070 items 1 to 4 at 045b1bb; the orchestrator's run and the independent review (evidence/W06/0091-review.md: accept with follow-ups, task 0118) agree."
 +++
 
 From the W06 review (F5, N1, N2, N4).

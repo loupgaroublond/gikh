@@ -1,11 +1,11 @@
 +++
 id = "0104"
 title = "gikh compile does not link ביבליאָטעק, though the design says it always does"
-status = "in_progress"
+status = "review"
 waypoint = "W09"
 kind = "feature"
 priority = 1
-owner = "impl-0104 (opus)"
+owner = "reviewer-0104 (opus)"
 depends_on = []
 created = 2026-11-29T21:33:42Z
 updated = 2026-11-29T21:33:42Z

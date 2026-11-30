@@ -22,3 +22,7 @@ Class `override` of `docs/bibliotek-generator.md` §10 (design-report §5); crea
 
 - B→C writes the English name in every `override` and `required init` of a manifest member with the `override` context.
 - An example subclass of an AppKit class builds.
+
+## 2026-11-30 (task 0104)
+
+The fallback now works: the `override` context is applied by B→C (D-0071, D-0078); none of the five apps has an override, so it is proved only by unit fixtures. The English it writes stays a fallback to remove or justify at W11.

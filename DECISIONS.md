@@ -2331,3 +2331,29 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** item 1: code that cannot run cannot be tested, and the note was also wrong for a
   keyword's variant. Item 2: refusing labels would make ordinary framework labels impossible
   to add. Item 4: locking first would need a lock change a few hours later.
+
+## D-0078 — What the task 0104 implementation settled (tentative)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), from the implementer's report
+  (`evidence/W04/0104-implementation-report.md` §2; impl-0104, claude-opus)
+- **Tasks:** tasks/0104-gikh-compile-and-bibliotek.md, 0093, 0094, 0095
+- **Decision:**
+  1. **An unqualified variadic call is left alone when the file imports a module that is
+     neither a manifest module nor the umbrella.** Such a module may declare the name itself;
+     the W04 fixtures' stand-in wrapper does (locked check W04.3 found it). A qualified call
+     (`״גיך.דרוקן(…)`) always matches. The five apps import only manifest modules.
+  2. For `override`: only member declarations count as the program's own; when the superclass
+     namespace offers several candidates with different English, the declaration stays Yiddish;
+     a label is not rewritten when either side is `_`.
+  3. A variadic item whose words the lexicon lacks gives no table entry, without a warning.
+  4. The library is looked for beside `Bundle.main.executableURL`, not `argv[0]`, and before
+     B→C runs.
+- **Why:** item 1 is a heuristic, and the implementer says so: a program that imports its own
+  module and wants Swift's `print` gets a compiler error it can avoid by qualifying the call.
+  The alternative (pass the variadic table only when the target links the library) changes the
+  plugin's contract with `transpile-for-build` in both build systems; it is noted in task 0118
+  for the W09 transpiler work, which already adds a per-target prepass.
+- **Known gap:** `-I <bin directory>` shows a user program every module in that directory
+  (GikhCore, SwiftSyntax, Yams), not only the library's. Task 0118.
+- **Tentative because:** the independent review has not run yet.
