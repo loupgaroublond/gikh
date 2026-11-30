@@ -103,6 +103,14 @@ public struct ScanReport: Hashable, Sendable {
         fatalError("unimplemented: W08")
     }
 
+    /// `--format yaml` with a selection (TL §3.6.2, D-0064): ``yamlText`` with the `senses` of every
+    /// item of `selection` that is also an item line carried over, as `, senses: {<key>: <tag>, ...}`
+    /// (flow mapping, keys sorted by scalars) after `english: "<sig>"`. With `[]` it equals
+    /// ``yamlText``.
+    public func yamlText(selection: [SelectedSymbol]) -> String {
+        fatalError("unimplemented: W08")
+    }
+
     /// `--format diff` (TL §3.6.3): the change that makes `selection` list exactly the
     /// selectable symbols of this report. `selectionLabel` is printed in the `---` line.
     public func diffText(selection: [SelectedSymbol], selectionLabel: String) -> String {
