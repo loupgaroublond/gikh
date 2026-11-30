@@ -1,0 +1,6 @@
+launch-app: started pid 76578 (/Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/charts/dd/Build/Products/Debug/WeatherCharts.app/Contents/MacOS/WeatherCharts)
+launch-app: still running after 10s
+launch-app: window id 15746
+launch-app: screenshot 900x652 distinct=64
+launch-app: saved screenshot /Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/charts/launch.png
+launch-app: app ran 10s and was stopped

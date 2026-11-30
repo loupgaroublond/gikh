@@ -1,0 +1,6 @@
+launch-app: started pid 68313 (/Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/swiftdata/dd/Build/Products/Debug/Library.app/Contents/MacOS/Library)
+launch-app: still running after 10s
+launch-app: window id 15712
+launch-app: screenshot 1100x700 distinct=64
+launch-app: saved screenshot /Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/swiftdata/launch.png
+launch-app: app ran 10s and was stopped

@@ -1,0 +1,6 @@
+launch-app: started pid 73397 (/Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook)
+launch-app: still running after 10s
+launch-app: window id 15737
+launch-app: screenshot 900x572 distinct=64
+launch-app: saved screenshot /Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/swiftui/launch.png
+launch-app: app ran 10s and was stopped

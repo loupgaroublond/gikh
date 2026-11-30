@@ -1,0 +1,6 @@
+launch-app: started pid 71204 (/Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer)
+launch-app: still running after 10s
+launch-app: window id 15725
+launch-app: screenshot 880x448 distinct=64
+launch-app: saved screenshot /Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/viewer/launch.png
+launch-app: app ran 10s and was stopped

@@ -734,3 +734,13 @@ directions.
 product); bundle identifiers stay ASCII. The cli's `commandName` string in the original changes to
 match before its final conversion.
 
+### I4. Should the example apps lay out right to left?
+
+The English originals, launched on 2026-11-30, show Yiddish text in a left-to-right window: the
+sidebar on the left, titles at the left edge (`evidence/W09/*/mode-a/launch.png`). macOS chooses
+the layout direction from the user's language, and the machine runs in English. **Tentative
+answer:** leave the apps as they are (they follow the system, as any app does, and would lay out
+right to left for a user whose system language is Yiddish or Hebrew); the screenshots are taken in
+the machine's setting. The alternative is to force a right-to-left layout in each app
+(`.environment(\.layoutDirection, .rightToLeft)`), which is one line per app in the originals.
+
