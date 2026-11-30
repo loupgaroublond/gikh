@@ -16,7 +16,7 @@ Run every check: `scripts/check.sh`.
 | **W01** Toolchain risk spike | Prove every build path and naming assumption | **done** — tag `w01-done` (`abd5e30`), pushed |
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
-| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
+| **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | **done: tagged `w04-done` at `f018fdd`** (full check with the GUI check, 55 of 55, `evidence/W04/check.log`; the hello app's screenshot `evidence/W04/hello-app.png`); independently reviewed |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: follows `w04-done` |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | implemented, every non-GUI check passes, independently reviewed twice (agrees); **not tagged**: follows `w05-done` |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes, independently reviewed three times (agrees); **not tagged**: follows `w06-done` |
@@ -164,7 +164,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| orchestrator | 0056: the full `check.sh --log` with the GUI checks, without `GIKH_SAVE_EVIDENCE`. W06 at `6ba4e1f`: **71 passed, 0 failed**. W05 at `6e4243a`: 61 passed, 1 failed (W04.5, its xcodebuild step, at 05:48Z while the volume was full; record and diagnosis in `evidence/spurious/2026-11-30T0540Z-checks-W05-W04.5.log`); rerun queued. W04 at `f018fdd` running; then the W05 rerun; then the three tags in order | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/gui/run3.log`, `run4.log` | 07:15Z |
+| orchestrator | 0056: the full `check.sh --log` with the GUI checks. **W04 at `f018fdd`: 55 passed, 0 failed; tagged `w04-done` and pushed.** W06 at `6ba4e1f`: 71 passed, 0 failed (tag after W05). W05 at `6e4243a`: the rerun is going (the first clean run lost W04.5 while the volume was full); then `w05-done` and `w06-done`. After that: the English originals of the four GUI apps and the W05.7 screenshots | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/gui/run4.log` | 07:15Z |
 | reviewer-w08 (opus) | 0109: independent review of W08. The implementation is merged at `c8a8e7b` (16 files; the implementer reports 654 tests in its workspace, W08.2 and W08.3 passing unmodified, W08.1 with three script defects fixed, W08.4 passing in about 19 minutes); my own run at the merged commit: clean warnings-as-errors build, **665 tests pass**, 658 locked files verify (`evidence/W08/build-and-tests-c8a8e7b.log`); the check run waits for the corrected W08 scripts; choices in D-0068, the selection question in D-0069 | reads the main checkout; scratch copy | `evidence/W08/review.md` | 11:20Z |
 | checks-w08b (opus) | 0109: the three defects of the W08 check scripts, the five apps' goldens under `Tests/Fixtures/W08/apps/`, colour independence | `.worktrees/w08-checks` | `evidence/W08/checks-fix-report.md` (in the workspace) | 09:45Z |
 | regen-w07 (opus) | the translator's words (the prepared 46 plus 7 for the four new types; hashes verified, canonical identical; the 45 words the W08 scan listed are the same 46 minus one), the four types into the selection, everything generated regenerated, so that W07.5 passes again; no longer waits for W08 | `.worktrees/regen` | `evidence/W07/regeneration-report.md` (in the workspace) | 09:55Z |
@@ -252,7 +252,7 @@ and verified in its second review (`evidence/W06/review-2.md`). Follow-ups, not 
 0101 (a locked test for D-0053), 0102 (a project lexicon whose words merge after respelling),
 0091 (small points), 0088 (`#` keywords).
 
-**W04 is implemented, checked and reviewed; only its GUI check is missing.** Merged at `e232bbe`:
+**W04 is done and tagged (`w04-done`, 2026-11-30).** Merged at `e232bbe`:
 B→C, the source map, fallbacks, diagnostics, the build plugin and `gikh compile`. 275 tests pass;
 every check except the three GUI ones passes on the merged tree (`evidence/W04/check-non-gui.log`).
 An independent reviewer ran the checks and 17 probes of its own, proved the plugin really compiles
