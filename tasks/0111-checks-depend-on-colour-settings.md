@@ -1,16 +1,16 @@
 +++
 id = "0111"
 title = "A check's result depends on the caller's colour settings"
-status = "in_progress"
+status = "done"
 waypoint = "W04"
 kind = "bug"
 priority = 1
-owner = "tests-w04 (opus), then reviewer-d0048"
+owner = "colour-0111 (opus); reviewed by reviewer-locks"
 depends_on = []
 created = 2026-11-30T05:35:00Z
 updated = 2026-11-30T05:35:00Z
-evidence = ["evidence/W04/0016-implementation-report.md"]
-closed_reason = ""
+evidence = ["evidence/W04/0016-implementation-report.md", "evidence/W00/review-18-d0076.md", "evidence/W04/0111-report.md"]
+closed_reason = "D-0076 applied. Follow-ups moved to task 0117."
 +++
 
 The implementer of task 0016 found that the locked `scripts/checks/W04.10.sh` fails in a shell

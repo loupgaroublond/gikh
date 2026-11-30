@@ -2271,3 +2271,33 @@ Newest entries are at the bottom. IDs are never reused.
 - **Follows:** a lock change to `scripts/checks/W07.8.sh` (its reader counts an `@autoclosure`
   last parameter as a trailing closure, and would fail after the H2 fix); prepared, under
   review, to be D-0075.
+
+## D-0076 — Lock change: every check runs with `NO_COLOR=1`
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2); prepared by colour-0111 (claude-opus), who
+  took over from the retired author of the W04 checks
+- **Tasks:** tasks/0111-checks-depend-on-colour-settings.md
+- **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-18-d0076.md`
+  (`VERDICT: APPLY`); the reviewer reproduced the cause and reran the changed scripts
+- **Locked paths changed:** `scripts/check.sh` (SHA-256 `43326035…` → `4ba27a0d…`),
+  `scripts/checks/W04.10.sh` (`f63299e5…` → `afd07cbb…`), `scripts/checks/W07.8.sh`
+  (`6815695b…` → `c49ec9a7…`)
+- **Decision:** each of the three files gains one block: a comment and `export NO_COLOR=1`.
+  Nothing else changes. Rule for every new check: a check that matches compiler output sets
+  `NO_COLOR=1` itself or strips ANSI codes before matching.
+- **Why:** `swift build` and `swift test` colour compiler diagnostics whenever `NO_COLOR` is
+  absent, even into a file. No other variable or terminal property matters; `swiftc` run
+  directly and `xcodebuild` never colour into a file. A coloured `error:` line does not match
+  the checks' patterns, so in a plain terminal:
+  - W04.10 failed falsely (line 164), which is how this was found;
+  - another W04.10 assertion passed while matching nothing (line 225);
+  - W07.8's sweep passed while matching nothing (line 346: 0 control errors seen, 3 normally).
+  The orchestrator's recorded runs all set the variable, so their results stand.
+- **Not done here, recorded as follow-ups in the task:** W07.8 should record both sweep
+  builds' exit status and fail when a failed build yields no parsable error line (the reviewer
+  advises against raising a count floor, because the control count may legitimately reach 0);
+  W01.7's comment that `NO_COLOR` is "deliberately not set" is now wrong (comment only).
+- **With D-0075:** the H2 change to `W07.8.sh` (review 17) applies on top of this one in the
+  same merge as the generator's H2 fix. The reviewer verified the combined file (SHA-256
+  `754980ce…`) is exactly the two diffs in either order.
