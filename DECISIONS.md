@@ -1880,3 +1880,33 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** a locked file changes only to fix a genuine defect in it; these expectations were
   right for D-0057 and are wrong for the rule that replaced it. The corrections the reviewer
   asked for were made before the change was applied, not after.
+
+## D-0064 — W08 design brought up to W06 and W07; `gikh lexicon --add` keeps the word as written (tentative for the last item)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), from tests-w08's report
+  (`evidence/W08/tests-update-report.md` §6) on bringing the held W08 tests up to the head
+- **Tasks:** tasks/0074-w08-locked-tests.md, the W08 implementation
+- **Decision:** the W08 design (`docs/tooling.md`, D-0040) was written before W06 and W07.
+  1. `keyword-word` (D-0056 item 10) joins the manifest reasons `gikh scan` and `gikh audit`
+     know: untranslated, with the manifest's words.
+  2. `gikh scan --format yaml --selection <file>` carries the `senses` of the selection over
+     onto the lines it writes, as `, senses: {<key>: <tag>, …}` after the `english:` value
+     (keys sorted), so that regenerating the selection does not lose the seven sense choices
+     (task 0076); without `--selection` nothing is carried; `--format diff` compares namespace
+     and signature only. The API is `ScanReport.yamlText(selection:)`.
+  3. The fixture package of check W08.3's build step uses a copy of the wrapper whose name is
+     spelled as `gikh fmt` writes it (`אַדרעס`), not the plan's unpointed one.
+  4. (Tentative; for the user with F1.) `gikh lexicon --add <english> <yiddish>` stores the
+     Yiddish as written, after normalization, as D-0047 says of project dictionaries, and
+     prints a note when the spelling table would write the word differently in Mode B. It
+     refuses the word when adding it would merge two entries after respelling (D-0054).
+  5. W06's `CompilerIndexOccurrence` and W08's `IndexOccurrence` stay two public types over
+     the one internal reader (`IndexStoreLibrary`), as W06 left them; task 0079's "one reader"
+     is met at that level.
+  The W08 tests were changed by their author to match, before they were locked: 95 test
+  functions (88 as first written, 3 new, 4 for item 2).
+- **Alternatives:** for 4, respell the word on entry (then the file no longer holds what the
+  user typed) or refuse a non-official spelling (stricter than D-0047 is anywhere else).
+- **Why:** tests written ahead of two waypoints must be made true again before they are
+  locked, not after; each change is listed with its reason in the author's report.
