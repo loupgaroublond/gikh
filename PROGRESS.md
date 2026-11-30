@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-30T03:21Z.
+Last updated: 2026-11-30T03:34Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -166,7 +166,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| orchestrator | every non-GUI check at `08925bb` (the fix of task 0108, merged; 559 tests pass), then W07.8 with the apps' English sources | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/w07-0108.log` | 03:50Z |
 | reviewer-w07 (opus) | 0066: third review of W07 after task 0108 (D-0061, D-0062) | `.worktrees/w07-review` | `evidence/W07/review-3.md` (in the workspace) | 06:30Z |
 | checks-w07 (sonnet) | 0106: prepare, for review, the corrections of two locked checks: W07.5 step 2 (no false alarm on an app's own types) and W07.2 (compare each wrapper target's language mode with the manifest) | `.worktrees/w07-checks` | `$CLAUDE_JOB_DIR/tmp/t0106/lockchange/README.md` | 05:15Z |
 | tests-w08 (opus) | 0074: bring the 88 held W08 tests up to the head (W06 index layer, the real ביבליאָטעק, the decisions since) before they are locked | `.worktrees/w08-tests` | `evidence/W08/tests-update-report.md` (in the workspace) | 06:45Z |
@@ -204,7 +203,12 @@ D-0061 (replaces D-0057 item 1), tests first, with another reviewed lock change.
 the tests are written and locked (8 functions; 559 in all); a prototype showed the rule holds
 (English resolves identically, Yiddish ranks like English, the apps' errors fall from 152 to
 134); the lock change is reviewed, corrected before it was applied, and applied (D-0062, six
-files).
+files). The fix is merged at `08925bb`: 559 tests and every non-GUI check pass there (75 of 75 and
+the lock lines; `evidence/W07/check-non-gui-08925bb.log`). Check W07.8 with the apps' English
+sources: the attribute is on exactly 63 reachable wrappers and 62 wrappers of disfavored
+originals; a closure that is not Sendable is accepted by the Yiddish call as by the English; 14
+ranking calls resolve as their English twins; 33,257 references of the sample and the five apps
+resolve identically with and without the library. The reviewer's third look is running.
 Still owed in task 0105: check W07.5's
 comparison with the examples gives 11 false alarms on the apps' own types (a locked script; its
 author and a reviewed lock change).
