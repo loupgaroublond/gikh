@@ -25,6 +25,11 @@ struct ReadParameter {
 /// One declaration with everything the emitter needs (BG §7.2, §7.3).
 struct ReadDeclaration {
     var declaration: InterfaceDeclaration
+    /// D-0061 item 2: the original is `@_disfavoredOverload`.
+    var originalIsDisfavored = false
+    /// D-0061 item 2: an English call could reach the wrapper (an initializer or subscript, so the
+    /// same base name, callable without writing a Yiddish label).
+    var reachableWithoutALabel = false
     /// Index of the interface it was read from (its file is that interface's group's file).
     var interfaceIndex = 0
     /// `M`: the declaring module of the outermost type, or the interface's module at top level.
@@ -86,6 +91,9 @@ struct ReadInterface {
     /// `-public-module-name P` of the interface's module flags: the module may only be imported
     /// as `P` (SwiftUICore is public as SwiftUI).
     var publicModuleName: String?
+    /// The language mode the interface states (`-language-mode N` or `-swift-version N` in its
+    /// module flags), nil when it states none (a Clang synthesis). D-0061 item 1.
+    var languageMode: Int?
 }
 
 enum InterfaceReading {
@@ -99,13 +107,21 @@ enum InterfaceReading {
         try reader.checkDiagnostics()
         reader.run()
         var publicModuleName: String?
+        var languageMode: Int?
         for line in interface.source.text.split(separator: "\n", maxSplits: 8).prefix(8) where line.hasPrefix("// swift-module-flags") {
             let words = line.split(separator: " ")
             if let i = words.firstIndex(of: "-public-module-name"), i + 1 < words.count { publicModuleName = String(words[i + 1]) }
+            for flag in ["-language-mode", "-swift-version"] {
+                if let i = words.firstIndex(of: Substring(flag)), i + 1 < words.count,
+                    let mode = Int(words[i + 1].split(separator: ".").first ?? "")
+                {
+                    languageMode = mode
+                }
+            }
         }
         return ReadInterface(
             declarations: reader.declarations, types: reader.types, imports: reader.imports,
-            publicModuleName: publicModuleName)
+            publicModuleName: publicModuleName, languageMode: languageMode)
     }
 
     /// Copies a syntax fragment: its tokens' texts in order; between two tokens nothing if the
@@ -666,7 +682,7 @@ private final class Reader {
             // D-0057 item 1: an original that is itself disfavored is not wrapped (its wrapper,
             // disfavored too, would tie with it).
             if name == "_disfavoredOverload" {
-                unsupported = true
+                read.originalIsDisfavored = true
                 continue
             }
             if Reader.copiedAttributes.contains(name) || name.hasSuffix("MainActor") {
@@ -802,7 +818,43 @@ private final class Reader {
     }
 
     /// Skip reasons that depend on the signature (BG §6.3), applied after availability.
+    /// A parameter type that is a function type (`(T) -> U`, also behind attributes, `sending`,
+    /// `inout`-free ownership words, or as `(() -> T)?`): such a last parameter may be a trailing
+    /// closure.
+    static func isFunctionType(_ type: String) -> Bool {
+        var t = type.trimmingCharacters()
+        while t.hasPrefix("@") || t.hasPrefix("sending ") || t.hasPrefix("__owned ") || t.hasPrefix("__shared ") {
+            guard let space = t.firstIndex(of: " ") else { break }
+            t = String(t[t.index(after: space)...])
+        }
+        if t.hasPrefix("("), t.hasSuffix(")?") || t.hasSuffix(")!") { t = String(t.dropFirst().dropLast(2)) }
+        guard t.hasPrefix("(") else { return false }
+        var depth = 0
+        var previous: Character = " "
+        for (i, c) in t.enumerated() {
+            if c == "(" || c == "[" || c == "<" { depth += 1 }
+            if c == ")" || c == "]" || (c == ">" && previous != "-") { depth -= 1 }
+            previous = c
+            if depth == 0, c == ")" { return t.dropFirst(i + 1).contains("->") }
+        }
+        return false
+    }
+
     func finish(_ read: inout ReadDeclaration, types: [String], variadic: Bool = false) {
+        // D-0061 item 2(b): an initializer or subscript keeps the original's base name; it can be
+        // called without a Yiddish label when every labelled parameter has a default, stays
+        // English (`wrappedValue`), or is the last one and a function type (a trailing closure).
+        if read.declaration.kind == .initializer || read.declaration.kind == .subscript {
+            let parameters = read.parameters
+            read.reachableWithoutALabel = parameters.indices.allSatisfy { i in
+                let p = parameters[i]
+                if p.label == "_" { return true }
+                if p.label == "wrappedValue", read.declaration.kind == .initializer, read.parentIsPropertyWrapper {
+                    return true
+                }
+                return p.defaultValue != nil || (i == parameters.count - 1 && Reader.isFunctionType(p.type))
+            }
+        }
         // An `init`/`subscript` with only `_` labels needs no rename whatever else it has (it is
         // used as is): that also holds for a disfavored one.
         if read.declaration.skip == .unsupportedFeature, read.declaration.kind == .initializer || read.declaration.kind == .subscript,
@@ -822,6 +874,11 @@ private final class Reader {
             } else if variadic {
                 read.declaration.skip = .variadic
             }
+        }
+        // D-0061: a disfavored original an English call could reach through its wrapper is not
+        // wrapped (its unlabelled Yiddish form works without one; task 0107).
+        if read.declaration.skip == nil, read.originalIsDisfavored, read.reachableWithoutALabel {
+            read.declaration.skip = .unsupportedFeature
         }
         read.shapeKey = [
             read.declaration.kind.rawValue, read.declaration.namespace.path, read.declaration.english.text,

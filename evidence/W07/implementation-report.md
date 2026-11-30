@@ -240,4 +240,15 @@ a translated label, 4 Darwin `sin(Double)`, 2 `@escaping` written in Yiddish, 2 
 tuple-element key path, 1 enum-case pattern, 1 `NSRange(_:in:)`. The full list is in
 `0105-implementation-report.md` §5.
 
+**Addendum (2026-11-30, task 0108, D-0061).** With each wrapper module built in its interfaces' language mode
+and `@_disfavoredOverload` mirroring the original (the 62 disfavored originals that need a Yiddish label wrapped
+again), measured the same way: **134** errors, cli 45, swiftui 22, charts 37, swiftdata 17, viewer 13. None from
+an ambiguity, a Sendable/concurrency difference, a duplicate, a lost setter, a missing alias or a crash; none
+from a disfavored original (the 19 of task 0105 are gone). By cause: 74 missing wrappers (lexicon words or not
+selected, one of them a "failed to produce diagnostic" in a chain with an unwrapped `strokeBorder`), 17
+requirement and associated-type fallbacks, 15 variadic `print`, 9 implicit names, 6 `subscript(keyPath:)` with a
+translated label, 4 type checker gave up (two of them new, the known cost of D-0062 item 4), 4 Darwin `sin`, 2
+`@escaping` in Yiddish, 1 tuple key path, 1 enum-case pattern, 1 `NSRange(_:in:)`. List:
+`0108-implementation-report.md` §5.
+
 VERDICT: DONE — 463 tests pass; remaining: the reviewed lock change of three Package.resolved files (§11, proven), the checks author's fix of W07.2.sh line 259 (proven, tmp/w07-impl/scriptfix/), locking the W07 tests and recording the count (W00.3, W00.7); the five apps' Mode C compile errors (§5) are W09's input

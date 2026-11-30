@@ -35,13 +35,13 @@ extension ArgumentParser::Argument {
 
 extension ArgumentParser::AsyncParsableCommand {
     @available(macOS 10.15, macCatalyst 13, iOS 13, tvOS 13, watchOS 6, *)
-    @_disfavoredOverload @_transparent public mutating func לויפֿן() async throws {
+    @_transparent public mutating func לויפֿן() async throws {
         try await self.run()
     }
 }
 
 extension ArgumentParser::NameSpecification {
-    @_disfavoredOverload public static var קורץ־און־לאַנג: ArgumentParser::NameSpecification {
+    public static var קורץ־און־לאַנג: ArgumentParser::NameSpecification {
         @_transparent get {
             Self.shortAndLong
         }
@@ -49,7 +49,7 @@ extension ArgumentParser::NameSpecification {
 }
 
 extension ArgumentParser::ParsableCommand {
-    @_disfavoredOverload public static var קאָנפֿיגוראַציע: ArgumentParser::CommandConfiguration {
+    public static var קאָנפֿיגוראַציע: ArgumentParser::CommandConfiguration {
         @_transparent get {
             Self.configuration
         }

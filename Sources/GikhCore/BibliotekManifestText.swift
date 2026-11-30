@@ -16,7 +16,8 @@ enum BibliotekManifestText {
         t += m.modules.isEmpty ? "modules: []\n" : "modules:\n"
         for module in m.modules {
             t += "  - {english: \(quoted(module.english)), yiddish: \(quoted(module.yiddish)), "
-                + "compiled: \(quoted(module.compiled)), reexports: \(list(module.reexports))}\n"
+                + "compiled: \(quoted(module.compiled)), reexports: \(list(module.reexports))"
+                + (module.languageMode == 6 ? "" : ", languageMode: \(module.languageMode)") + "}\n"
         }
         t += "umbrella: \(quoted(m.umbrella))\n"
         let classes = FallbackClass.allCases.filter { m.fallbackTasks[$0] != nil }
@@ -78,10 +79,18 @@ enum BibliotekManifestText {
         var modules: [WrapperModule] = []
         for item in try file.items(top["modules"]!, key: "modules") {
             let k = ["english", "yiddish", "compiled", "reexports"]
-            try item.checkKeys(known: k, required: k)
+            try item.checkKeys(known: k + ["languageMode"], required: k)
+            var languageMode = 6
+            if let text = try item.string("languageMode") {
+                guard let mode = Int(text), mode > 0 else {
+                    throw .invalidValue(item.location, key: "languageMode", problem: "not a language mode")
+                }
+                languageMode = mode
+            }
             modules.append(WrapperModule(
                 english: try item.string("english") ?? "", yiddish: try item.string("yiddish") ?? "",
-                compiled: try item.string("compiled") ?? "", reexports: try item.strings("reexports") ?? []))
+                compiled: try item.string("compiled") ?? "", reexports: try item.strings("reexports") ?? [],
+                languageMode: languageMode))
         }
         var fallbackTasks: [FallbackClass: String] = [:]
         for item in try file.items(top["fallbackTasks"]!, key: "fallbackTasks") {

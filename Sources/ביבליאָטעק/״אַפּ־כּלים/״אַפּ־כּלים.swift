@@ -43,7 +43,7 @@ public typealias נ״ס־טעקסט־בליק = AppKit::NSTextView
 public typealias נ״ס־שרײַבנדיק־ריכטונג = AppKit::NSWritingDirection
 
 extension AppKit::NSColor {
-    @_disfavoredOverload public static var דורכזיכטיק: AppKit.NSColor {
+    public static var דורכזיכטיק: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.clear
         }
@@ -52,7 +52,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    @_disfavoredOverload public static var צעטל־קאָליר: AppKit.NSColor {
+    public static var צעטל־קאָליר: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.labelColor
         }
@@ -61,7 +61,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    @_disfavoredOverload public static var צווײטראַנגיק־צעטל־קאָליר: AppKit.NSColor {
+    public static var צווײטראַנגיק־צעטל־קאָליר: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.secondaryLabelColor
         }
@@ -70,7 +70,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    @_disfavoredOverload public static var סיסטעם־גרין: AppKit.NSColor {
+    public static var סיסטעם־גרין: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.systemGreen
         }
@@ -79,7 +79,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    @_disfavoredOverload public static var סיסטעם־אָראַנזש: AppKit.NSColor {
+    public static var סיסטעם־אָראַנזש: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.systemOrange
         }
@@ -88,7 +88,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    @_disfavoredOverload public static var סיסטעם־ראָזעווע: AppKit.NSColor {
+    public static var סיסטעם־ראָזעווע: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.systemPink
         }
@@ -97,7 +97,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    @_disfavoredOverload public static var סיסטעם־לילאַ: AppKit.NSColor {
+    public static var סיסטעם־לילאַ: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.systemPurple
         }
@@ -106,7 +106,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    @_disfavoredOverload public static var סיסטעם־רויט: AppKit.NSColor {
+    public static var סיסטעם־רויט: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.systemRed
         }
@@ -115,7 +115,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.12, *)
-    @_disfavoredOverload public static var סיסטעם־ימגרין: AppKit.NSColor {
+    public static var סיסטעם־ימגרין: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.systemTeal
         }
@@ -123,7 +123,7 @@ extension AppKit::NSColor {
 }
 
 extension AppKit::NSColor {
-    @_disfavoredOverload public static var טעקסט־הינטערגרונט־קאָליר: AppKit.NSColor {
+    public static var טעקסט־הינטערגרונט־קאָליר: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.textBackgroundColor
         }
@@ -136,14 +136,14 @@ extension AppKit::NSFont {
 
 extension AppKit::NSFont {
     @available(macOS 10.15, *)
-    @_disfavoredOverload @_transparent public static func גלײַכברײט־סיסטעם־שריפֿט(פֿונעם־גרײס fontSize: CoreFoundation.CGFloat, געוויכט weight: AppKit.NSFont.Weight) -> AppKit.NSFont {
+    @_transparent public static func גלײַכברײט־סיסטעם־שריפֿט(פֿונעם־גרײס fontSize: CoreFoundation.CGFloat, געוויכט weight: AppKit.NSFont.Weight) -> AppKit.NSFont {
         AppKit.NSFont.monospacedSystemFont(ofSize: fontSize, weight: weight)
     }
 }
 
 extension AppKit::NSFont.Weight {
     @available(macOS 10.11, *)
-    @_disfavoredOverload public static var רעגולער: AppKit.NSFont.Weight {
+    public static var רעגולער: AppKit.NSFont.Weight {
         @_transparent get {
             Self.regular
         }
@@ -152,7 +152,7 @@ extension AppKit::NSFont.Weight {
 
 extension AppKit::NSFont.Weight {
     @available(macOS 10.11, *)
-    @_disfavoredOverload public static var האַלבפֿעט: AppKit.NSFont.Weight {
+    public static var האַלבפֿעט: AppKit.NSFont.Weight {
         @_transparent get {
             Self.semibold
         }
@@ -161,7 +161,7 @@ extension AppKit::NSFont.Weight {
 
 extension AppKit::NSMutableParagraphStyle {
     @available(macOS 10.0, *)
-    @_disfavoredOverload public var אויסגלײַכונג: AppKit.NSTextAlignment {
+    public var אויסגלײַכונג: AppKit.NSTextAlignment {
         @_transparent get {
             self.alignment
         }
@@ -173,7 +173,7 @@ extension AppKit::NSMutableParagraphStyle {
 
 extension AppKit::NSMutableParagraphStyle {
     @available(macOS 10.0, *)
-    @_disfavoredOverload public var באַזיס־שרײַבנדיק־ריכטונג: AppKit.NSWritingDirection {
+    public var באַזיס־שרײַבנדיק־ריכטונג: AppKit.NSWritingDirection {
         @_transparent get {
             self.baseWritingDirection
         }
@@ -185,7 +185,7 @@ extension AppKit::NSMutableParagraphStyle {
 
 extension AppKit::NSMutableParagraphStyle {
     @available(macOS 10.0, *)
-    @_disfavoredOverload public var ליניע־אָפּשטאַנד: CoreFoundation.CGFloat {
+    public var ליניע־אָפּשטאַנד: CoreFoundation.CGFloat {
         @_transparent get {
             self.lineSpacing
         }
@@ -196,7 +196,7 @@ extension AppKit::NSMutableParagraphStyle {
 }
 
 extension AppKit::NSScrollView {
-    @_disfavoredOverload public var אויטאָבאַהאַלט־בלעטערערס: Swift.Bool {
+    public var אויטאָבאַהאַלט־בלעטערערס: Swift.Bool {
         @_transparent get {
             self.autohidesScrollers
         }
@@ -207,7 +207,7 @@ extension AppKit::NSScrollView {
 }
 
 extension AppKit::NSScrollView {
-    @_disfavoredOverload public var דאָקומענט־בליק: AppKit.NSView? {
+    public var דאָקומענט־בליק: AppKit.NSView? {
         @_transparent get {
             self.documentView
         }
@@ -218,7 +218,7 @@ extension AppKit::NSScrollView {
 }
 
 extension AppKit::NSScrollView {
-    @_disfavoredOverload public var האָט־ווערטיקאַל־בלעטערער: Swift.Bool {
+    public var האָט־ווערטיקאַל־בלעטערער: Swift.Bool {
         @_transparent get {
             self.hasVerticalScroller
         }
@@ -229,7 +229,7 @@ extension AppKit::NSScrollView {
 }
 
 extension AppKit::NSText {
-    @_disfavoredOverload public var אויסגלײַכונג: AppKit.NSTextAlignment {
+    public var אויסגלײַכונג: AppKit.NSTextAlignment {
         @_transparent get {
             self.alignment
         }
@@ -240,7 +240,7 @@ extension AppKit::NSText {
 }
 
 extension AppKit::NSText {
-    @_disfavoredOverload public var באַזיס־שרײַבנדיק־ריכטונג: AppKit.NSWritingDirection {
+    public var באַזיס־שרײַבנדיק־ריכטונג: AppKit.NSWritingDirection {
         @_transparent get {
             self.baseWritingDirection
         }
@@ -252,7 +252,7 @@ extension AppKit::NSText {
 
 extension AppKit::NSTextAlignment {
     @available(macOS 10.0, *)
-    @_disfavoredOverload public static var רעכטס: Self {
+    public static var רעכטס: Self {
         @_transparent get {
             .right
         }
@@ -260,7 +260,7 @@ extension AppKit::NSTextAlignment {
 }
 
 extension AppKit::NSTextView {
-    @_disfavoredOverload public var הינטערגרונט־קאָליר: AppKit.NSColor {
+    public var הינטערגרונט־קאָליר: AppKit.NSColor {
         @_transparent get {
             self.backgroundColor
         }
@@ -272,7 +272,7 @@ extension AppKit::NSTextView {
 
 extension AppKit::NSTextView {
     @available(macOS 10.5, *)
-    @_disfavoredOverload public var איז־אויטאָמאַטיש־פֿאַרבינדער־דערקענונג־אײַנגעשאַלטן: Swift.Bool {
+    public var איז־אויטאָמאַטיש־פֿאַרבינדער־דערקענונג־אײַנגעשאַלטן: Swift.Bool {
         @_transparent get {
             self.isAutomaticLinkDetectionEnabled
         }
@@ -283,7 +283,7 @@ extension AppKit::NSTextView {
 }
 
 extension AppKit::NSTextView {
-    @_disfavoredOverload public var איז־רעדאַקטירבאַר: Swift.Bool {
+    public var איז־רעדאַקטירבאַר: Swift.Bool {
         @_transparent get {
             self.isEditable
         }
@@ -294,7 +294,7 @@ extension AppKit::NSTextView {
 }
 
 extension AppKit::NSTextView {
-    @_disfavoredOverload public var איז־אויסקלײַבבאַר: Swift.Bool {
+    public var איז־אויסקלײַבבאַר: Swift.Bool {
         @_transparent get {
             self.isSelectable
         }
@@ -306,13 +306,13 @@ extension AppKit::NSTextView {
 
 extension AppKit::NSTextView {
     @available(macOS 10.14, *)
-    @_disfavoredOverload @_transparent public static func בלעטערבאַר־טעקסט־בליק() -> AppKit.NSScrollView {
+    @_transparent public static func בלעטערבאַר־טעקסט־בליק() -> AppKit.NSScrollView {
         AppKit.NSTextView.scrollableTextView()
     }
 }
 
 extension AppKit::NSTextView {
-    @_disfavoredOverload public var טעקסט־באַהעלטער־אײַנרוק: Foundation.NSSize {
+    public var טעקסט־באַהעלטער־אײַנרוק: Foundation.NSSize {
         @_transparent get {
             self.textContainerInset
         }
@@ -323,7 +323,7 @@ extension AppKit::NSTextView {
 }
 
 extension AppKit::NSTextView {
-    @_disfavoredOverload public var טעקסט־אויפֿבאַוואַרונג: AppKit.NSTextStorage? {
+    public var טעקסט־אויפֿבאַוואַרונג: AppKit.NSTextStorage? {
         @_transparent get {
             self.textStorage
         }
@@ -332,7 +332,7 @@ extension AppKit::NSTextView {
 
 extension AppKit::NSTextView {
     @available(macOS 10.7, *)
-    @_disfavoredOverload public var ניצט־געפֿינען־פּאַס: Swift.Bool {
+    public var ניצט־געפֿינען־פּאַס: Swift.Bool {
         @_transparent get {
             self.usesFindBar
         }
@@ -344,7 +344,7 @@ extension AppKit::NSTextView {
 
 extension AppKit::NSWritingDirection {
     @available(macOS 10.0, *)
-    @_disfavoredOverload public static var רעכטס־צו־לינקס: Self {
+    public static var רעכטס־צו־לינקס: Self {
         @_transparent get {
             .rightToLeft
         }
@@ -353,7 +353,7 @@ extension AppKit::NSWritingDirection {
 
 extension Foundation::NSAttributedString.Key {
     @available(macOS 10.0, *)
-    @_disfavoredOverload public static var שריפֿט: Foundation.NSAttributedString.Key {
+    public static var שריפֿט: Foundation.NSAttributedString.Key {
         @_transparent get {
             Self.font
         }
@@ -362,7 +362,7 @@ extension Foundation::NSAttributedString.Key {
 
 extension Foundation::NSAttributedString.Key {
     @available(macOS 10.0, *)
-    @_disfavoredOverload public static var פֿאָרגרונט־קאָליר: Foundation.NSAttributedString.Key {
+    public static var פֿאָרגרונט־קאָליר: Foundation.NSAttributedString.Key {
         @_transparent get {
             Self.foregroundColor
         }
@@ -371,7 +371,7 @@ extension Foundation::NSAttributedString.Key {
 
 extension Foundation::NSAttributedString.Key {
     @available(macOS 10.0, *)
-    @_disfavoredOverload public static var פּאַראַגראַף־סטיל: Foundation.NSAttributedString.Key {
+    public static var פּאַראַגראַף־סטיל: Foundation.NSAttributedString.Key {
         @_transparent get {
             Self.paragraphStyle
         }

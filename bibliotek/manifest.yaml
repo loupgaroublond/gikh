@@ -27,17 +27,17 @@ inputs:
   - "clang:AppKit"
   - "bibliotek/interfaces/ArgumentParser.swiftinterface"
 modules:
-  - {english: "Swift", yiddish: "״גיך", compiled: "_גיך", reexports: []}
+  - {english: "Swift", yiddish: "״גיך", compiled: "_גיך", reexports: [], languageMode: 5}
   - {english: "ObjectiveC", yiddish: "״אָביעקטיוו־צע", compiled: "_אָביעקטיוו_צע", reexports: ["Swift"]}
-  - {english: "Foundation", yiddish: "״יסוד", compiled: "_יסוד", reexports: ["Swift", "ObjectiveC", "Observation"]}
-  - {english: "Observation", yiddish: "״באַאָבאַכטונג", compiled: "_באַאָבאַכטונג", reexports: ["Swift"]}
-  - {english: "CoreGraphics", yiddish: "״קערן־גראַפֿיק", compiled: "_קערן_גראַפֿיק", reexports: ["Foundation"]}
-  - {english: "UniformTypeIdentifiers", yiddish: "״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן", compiled: "_אײנהײטלעך_טיפּ_אידענטיפֿיקאַטאָרן", reexports: ["Foundation"]}
-  - {english: "Symbols", yiddish: "״סימבאָלן", compiled: "_סימבאָלן", reexports: ["Foundation"]}
-  - {english: "SwiftUI", yiddish: "״גיך־ו״י", compiled: "_גיך_ו_י", reexports: ["Foundation", "CoreGraphics", "Observation", "UniformTypeIdentifiers", "Symbols"]}
-  - {english: "Charts", yiddish: "״דיאַגראַמען", compiled: "_דיאַגראַמען", reexports: ["SwiftUI"]}
-  - {english: "SwiftData", yiddish: "״גיך־דאַטן", compiled: "_גיך_דאַטן", reexports: ["Foundation", "Observation"]}
-  - {english: "AppKit", yiddish: "״אַפּ־כּלים", compiled: "_אַפּ_כּלים", reexports: ["Foundation", "CoreGraphics", "UniformTypeIdentifiers"]}
+  - {english: "Foundation", yiddish: "״יסוד", compiled: "_יסוד", reexports: ["Swift", "ObjectiveC", "Observation"], languageMode: 5}
+  - {english: "Observation", yiddish: "״באַאָבאַכטונג", compiled: "_באַאָבאַכטונג", reexports: ["Swift"], languageMode: 5}
+  - {english: "CoreGraphics", yiddish: "״קערן־גראַפֿיק", compiled: "_קערן_גראַפֿיק", reexports: ["Foundation"], languageMode: 5}
+  - {english: "UniformTypeIdentifiers", yiddish: "״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן", compiled: "_אײנהײטלעך_טיפּ_אידענטיפֿיקאַטאָרן", reexports: ["Foundation"], languageMode: 5}
+  - {english: "Symbols", yiddish: "״סימבאָלן", compiled: "_סימבאָלן", reexports: ["Foundation"], languageMode: 5}
+  - {english: "SwiftUI", yiddish: "״גיך־ו״י", compiled: "_גיך_ו_י", reexports: ["Foundation", "CoreGraphics", "Observation", "UniformTypeIdentifiers", "Symbols"], languageMode: 5}
+  - {english: "Charts", yiddish: "״דיאַגראַמען", compiled: "_דיאַגראַמען", reexports: ["SwiftUI"], languageMode: 5}
+  - {english: "SwiftData", yiddish: "״גיך־דאַטן", compiled: "_גיך_דאַטן", reexports: ["Foundation", "Observation"], languageMode: 5}
+  - {english: "AppKit", yiddish: "״אַפּ־כּלים", compiled: "_אַפּ_כּלים", reexports: ["Foundation", "CoreGraphics", "UniformTypeIdentifiers"], languageMode: 5}
   - {english: "ArgumentParser", yiddish: "״אַרגומענט־צעגלידערער", compiled: "_אַרגומענט_צעגלידערער", reexports: ["Swift"]}
 umbrella: "ביבליאָטעק"
 fallbackTasks:
@@ -46,7 +46,6 @@ fallbackTasks:
   - {class: enum-case-pattern, task: "0094"}
   - {class: variadic, task: "0095"}
   - {class: untranslated, task: "0096"}
-  - {class: unsupported, task: "0097"}
 entries:
   - {namespace: "AppKit", english: "NSColor", yiddish: "נ״ס־קאָליר", kind: type, generic: false}
   - {namespace: "AppKit", english: "NSFont", yiddish: "נ״ס־שריפֿט", kind: type, generic: false}
@@ -289,6 +288,7 @@ entries:
   - {namespace: "Foundation.NSMutableAttributedString", english: "setAttributedString(_:)", yiddish: "שטעלן־אַטריבוטירט־שטריקל(_:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.NSString.CompareOptions", english: "caseInsensitive", yiddish: "פֿאַל־אומעמפּפֿינדלעך", kind: var}
   - {namespace: "Foundation.NumberFormatStyleConfiguration.Precision", english: "fractionLength(_:)", yiddish: "פֿראַקציע־לענג(_:)", kind: func}
+  - {namespace: "Foundation.ParseStrategy", english: "iso8601", yiddish: "איסאָ8601", kind: var}
   - {namespace: "Foundation.ProcessInfo", english: "arguments", yiddish: "אַרגומענטן", kind: var, fallback: [override]}
   - {namespace: "Foundation.ProcessInfo", english: "environment", yiddish: "סביבה", kind: var, fallback: [override]}
   - {namespace: "Foundation.ProcessInfo", english: "processInfo", yiddish: "פּראָצעס־אינפֿאָ", kind: var, fallback: [override]}
@@ -803,6 +803,7 @@ entries:
   - {namespace: "SwiftUI.View", english: "onChange(of:initial:_:)", yiddish: "אויף־ענדערן(פֿונעם:אָנפֿאַנגיק:_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "onTapGesture(count:perform:)", yiddish: "אויף־קלאַפּ־זשעסט(צאָל:אויספֿירן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "opacity(_:)", yiddish: "אומדורכזיכטיקײט(_:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "overlay(_:alignment:)", yiddish: "איבערלײג(_:אויסגלײַכונג:)", kind: func}
   - {namespace: "SwiftUI.View", english: "overlay(alignment:content:)", yiddish: "איבערלײג(אויסגלײַכונג:אינהאַלט:)", kind: func}
   - {namespace: "SwiftUI.View", english: "padding(_:)", yiddish: "פּאָלסטער(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "padding(_:_:)", yiddish: "פּאָלסטער(_:_:)", kind: func}
@@ -853,7 +854,6 @@ unwrapped:
   - {namespace: "Foundation.FileManager", english: "replaceItemAt(_:withItemAt:backupItemName:options:)", reason: missing-words, fallback: untranslated, words: ["backup"]}
   - {namespace: "Foundation.JSONDecoder", english: "init()", reason: no-rename-needed}
   - {namespace: "Foundation.JSONEncoder", english: "init()", reason: no-rename-needed}
-  - {namespace: "Foundation.ParseStrategy", english: "iso8601", reason: unsupported-feature, fallback: unsupported}
   - {namespace: "Foundation.SortDescriptor", english: "init(_:comparator:)", reason: missing-words, fallback: untranslated, words: ["comparator"]}
   - {namespace: "Foundation.UUID", english: "init()", reason: no-rename-needed}
   - {namespace: "ObjectiveC.NSObject", english: "init()", reason: no-rename-needed}
@@ -895,6 +895,5 @@ unwrapped:
   - {namespace: "SwiftUI.View", english: "clipped(antialiased:)", reason: missing-words, fallback: untranslated, words: ["antialiased"]}
   - {namespace: "SwiftUI.View", english: "contentShape(_:eoFill:)", reason: missing-words, fallback: untranslated, words: ["eo"]}
   - {namespace: "SwiftUI.View", english: "keyboardShortcut(_:modifiers:)", reason: missing-words, fallback: untranslated, words: ["modifiers"]}
-  - {namespace: "SwiftUI.View", english: "overlay(_:alignment:)", reason: unsupported-feature, fallback: unsupported}
   - {namespace: "SwiftUI.View", english: "tag(_:includeOptional:)", reason: missing-words, fallback: untranslated, words: ["include"]}
   - {namespace: "SwiftUI.View", english: "task(name:priority:file:line:_:)", reason: missing-words, fallback: untranslated, words: ["priority"]}

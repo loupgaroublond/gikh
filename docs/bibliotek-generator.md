@@ -380,7 +380,7 @@ classes and for `required` initializers; `enum-case-pattern` for enum cases.
 | `unavailable` | `@available(*, unavailable)`, `@available(macOS, unavailable)`, `obsoleted: V` ≤ target, `@available(swift, obsoleted: V)` with V ≤ 6 |
 | `no-rename-needed` | an `init` or `subscript` whose labels are all `_` (or none): its Yiddish form would be the English form |
 | `variadic` | a parameter type ends in `...` |
-| `unsupported-feature` | the original is itself `@_disfavoredOverload` (D-0057); an attribute outside §7.2's lists; `@_lifetime`/`@lifetime`; `@_unsafeNonescapableResult`; a type containing `~Escapable` or `@_opaqueReturnTypeOf`; a declaration a parse diagnostic falls in |
+| `unsupported-feature` | the original is `@_disfavoredOverload` and its wrapper could be called without a Yiddish label (D-0061); an attribute outside §7.2's lists; `@_lifetime`/`@lifetime`; `@_unsafeNonescapableResult`; a type containing `~Escapable` or `@_opaqueReturnTypeOf`; a declaration a parse diagnostic falls in |
 
 Each `@available` that applies to the enclosing type or extension applies to the member too.
 `@available(macOS, introduced: 10.0, deprecated: 100000)` (Apple's "to be deprecated") is not
@@ -492,21 +492,27 @@ body get none):
 ```swift
 extension M::T[ where <requirements>] {
     <copied attributes>
-    @_disfavoredOverload @_transparent public [static ][mutating ][nonisolated ]func Y<GP>(<params>)<effects>[ -> R][ where …] {
+    [@_disfavoredOverload ]@_transparent public [static ][mutating ][nonisolated ]func Y<GP>(<params>)<effects>[ -> R][ where …] {
         <try ><await >self.E(<args>)
     }
 }
 ```
 
-**`@_disfavoredOverload`** (D-0057 item 1) opens the declaration line of every forwarding
-wrapper (function, initializer, property, subscript, both enum-case forms), once, after the copied
-attribute lines; type aliases and imports never carry it. Where a call fits both the original and
-its wrapper (an initializer whose labelled parameters all have defaults, `Text("a")`), the
-compiler takes the original, so importing ביבליאָטעק changes no existing call; a call that writes a
-Yiddish name or label fits only the wrapper. An original that is itself `@_disfavoredOverload` is
-not wrapped (its wrapper would tie with it: `Button(title) { }`): that overload is skipped as
-`unsupported-feature`, and a symbol all of whose overloads are disfavored is unwrapped with that
-reason.
+**`@_disfavoredOverload` mirrors the original** (D-0061 item 2, replacing D-0057 item 1's "every
+wrapper"). It opens a forwarding wrapper's declaration line, once, after the copied attribute
+lines, **exactly when** (a) the original is `@_disfavoredOverload`, or (b) an English call could
+reach the wrapper: an initializer or subscript (the same base name as the original) callable
+without writing a Yiddish label, that is, every labelled parameter has a default, stays English
+(`wrappedValue` of a property wrapper), or is the last parameter and of a function type (a
+trailing closure; only the last parameter counts). Every other wrapper (and every enum-case form,
+type alias and import) carries no such attribute, so among Yiddish overloads the compiler ranks as
+among the English ones (a string literal takes the `LocalizedStringKey` overload, a `String` value
+the `StringProtocol` one). Where a call fits both an original and its wrapper (`Text("a")`), the
+compiler takes the original, so importing ביבליאָטעק changes no existing call. An original that is
+disfavored **and** reachable without a Yiddish label is not wrapped (its wrapper would tie with it:
+`Button(title) { }`; its unlabelled Yiddish form works through the type alias, its labelled form
+has none: task 0107): that overload is skipped as `unsupported-feature`, and a symbol all of whose
+overloads are such is unwrapped with that reason.
 
 Receiver: `self` for instance members, `Self` for static ones of structs, enums and protocols,
 and **the module-qualified type** (`AppKit.NSColor.clear`, `Kit.Gadget.make(count: count)`) for
@@ -515,7 +521,7 @@ extension crashes Swift 6.4.2 when called); top-level functions are emitted
 at top level with receiver `M::` (`Kit::makeBox(value: value)`). The receiver is always written,
 so a parameter can never shadow the original.
 
-Initializer: `@_disfavoredOverload @_transparent public init[?](<params>)<effects> {` / `<try >self.init(<args>)` / `}`;
+Initializer: `[@_disfavoredOverload ]@_transparent public init[?](<params>)<effects> {` / `<try >self.init(<args>)` / `}`;
 in an extension of a class it is `public convenience init` (E8).
 
 Property (`var`, or `let`), settable (a wrapper is as mutable as its original, D-0057 item 3)
@@ -525,7 +531,7 @@ stored `var` with no accessor list in a struct or class:
 
 ```swift
 extension M::T {
-    @_disfavoredOverload public [static ]var Y: <type> {
+    [@_disfavoredOverload ]public [static ]var Y: <type> {
         @_transparent get[ async][ throws] {
             <try ><await >self.E
         }
@@ -536,14 +542,14 @@ extension M::T {
 }
 ```
 
-Subscript: the same accessors with `self[<args>]`, declared `@_disfavoredOverload public
+Subscript: the same accessors with `self[<args>]`, declared `[@_disfavoredOverload ]public
 subscript(<params>) -> R`.
 
 Enum case without payload, and with payload:
 
 ```swift
 extension M::T {
-    @_disfavoredOverload public static var Y: Self {
+    public static var Y: Self {
         @_transparent get {
             .E
         }
@@ -551,7 +557,7 @@ extension M::T {
 }
 
 extension M::T {
-    @_disfavoredOverload @_transparent public static func Y(<params>) -> Self {
+    @_transparent public static func Y(<params>) -> Self {
         .E(<args>)
     }
 }
@@ -624,6 +630,14 @@ U+05B4 U+05B7 U+05B8 U+05BC U+05BF U+05C2, E21). `״יסוד` → `_יסוד`;
 `@_exported import` each other by compiled name.
 
 ### 8.3 SwiftPM targets (a change to `Package.swift`, made by the implementer)
+
+**Language mode** (D-0061 item 1): each wrapper module is built in the language mode of the
+interfaces it wraps: the lowest `-language-mode N` or `-swift-version N` among the group's
+interfaces' `swift-module-flags`; an interface without a flags line (a Clang synthesis) states
+none; 6 when none states one. The manifest records it (`languageMode: N`, written only when N ≠ 6)
+and `Package.swift` gives the target `swiftSettings: [.swiftLanguageMode(.v5)]` where it is 5. In
+SDK 27.2 that is every group but ObjectiveC and ArgumentParser. Built in Swift 6 instead, a
+wrapper's `@MainActor () -> Void` parameter demanded a Sendable closure the original does not.
 
 ```swift
 // one per group, in config order, plus the umbrella:
@@ -1098,3 +1112,11 @@ Points this document left open, or that the real SDK showed to need a rule, as t
     and accept `M.T.<member>` as a receiver only where `M.T` is the enclosing extension's type. An
     `init`/`subscript` with only `_` labels stays `no-rename-needed` even when disfavored. Check
     W07.8 compiles and runs real calls through the built library.
+21. **Task 0108 (D-0061, D-0062 item 4), after the second review.** Each wrapper module records and
+    is built in its interfaces' language mode (§8.3; 10 groups in mode 5, ObjectiveC and
+    ArgumentParser in 6). `@_disfavoredOverload` now mirrors the original or marks a wrapper an
+    English call could reach (§7.3): 125 wrappers carry it (62 wrappers of disfavored originals, 63
+    reachable without a Yiddish label), the rest none; the 62 disfavored originals that need a
+    Yiddish label are wrapped again, and only those that are also label-free reachable stay
+    unwrapped. Check W07.8 compares the resolved declarations of English code with and without the
+    library and the ranking of 14 Yiddish calls with their English twins.

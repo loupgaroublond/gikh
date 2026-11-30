@@ -11,12 +11,12 @@ import Swift
 public typealias ק״ג־ליניע־היטל = CoreGraphics::CGLineCap
 
 @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-@_disfavoredOverload @_transparent public func סינוס(_ x: CoreFoundation::CGFloat) -> CoreFoundation::CGFloat {
+@_transparent public func סינוס(_ x: CoreFoundation::CGFloat) -> CoreFoundation::CGFloat {
     CoreGraphics::sin(x)
 }
 
 extension CoreGraphics::CGLineCap {
-    @_disfavoredOverload public static var קײַלעכדיק: Self {
+    public static var קײַלעכדיק: Self {
         @_transparent get {
             .round
         }
@@ -25,14 +25,14 @@ extension CoreGraphics::CGLineCap {
 
 extension CoreFoundation::CGPoint {
     @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-    @_disfavoredOverload @_transparent public init(איקס x: Swift::Int, איגרעק y: Swift::Int) {
+    @_transparent public init(איקס x: Swift::Int, איגרעק y: Swift::Int) {
         self.init(x: x, y: y)
     }
 }
 
 extension CoreFoundation::CGRect {
     @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-    @_disfavoredOverload public var מאַקסימום־איגרעק: CoreFoundation::CGFloat {
+    public var מאַקסימום־איגרעק: CoreFoundation::CGFloat {
         @_transparent get {
             self.maxY
         }
@@ -41,7 +41,7 @@ extension CoreFoundation::CGRect {
 
 extension CoreFoundation::CGRect {
     @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-    @_disfavoredOverload public var מיטל־איקס: CoreFoundation::CGFloat {
+    public var מיטל־איקס: CoreFoundation::CGFloat {
         @_transparent get {
             self.midX
         }
@@ -50,7 +50,7 @@ extension CoreFoundation::CGRect {
 
 extension CoreFoundation::CGRect {
     @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-    @_disfavoredOverload public var מיטל־איגרעק: CoreFoundation::CGFloat {
+    public var מיטל־איגרעק: CoreFoundation::CGFloat {
         @_transparent get {
             self.midY
         }
@@ -59,7 +59,7 @@ extension CoreFoundation::CGRect {
 
 extension CoreFoundation::CGRect {
     @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-    @_disfavoredOverload public var מינימום־איגרעק: CoreFoundation::CGFloat {
+    public var מינימום־איגרעק: CoreFoundation::CGFloat {
         @_transparent get {
             self.minY
         }
@@ -68,7 +68,7 @@ extension CoreFoundation::CGRect {
 
 extension CoreFoundation::CGRect {
     @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-    @_disfavoredOverload public var ברײט: CoreFoundation::CGFloat {
+    public var ברײט: CoreFoundation::CGFloat {
         @_transparent get {
             self.width
         }
@@ -77,14 +77,14 @@ extension CoreFoundation::CGRect {
 
 extension CoreFoundation::CGSize {
     @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-    @_disfavoredOverload @_transparent public init(ברײט width: Swift::Int, הײך height: Swift::Int) {
+    @_transparent public init(ברײט width: Swift::Int, הײך height: Swift::Int) {
         self.init(width: width, height: height)
     }
 }
 
 extension CoreFoundation::CGSize {
     @available(macOS 10.9, iOS 7.0, tvOS 9.0, watchOS 2.0, visionOS 1.0, *)
-    @_disfavoredOverload public static var נול: CoreFoundation::CGSize {
+    public static var נול: CoreFoundation::CGSize {
         @_transparent get {
             Self.zero
         }

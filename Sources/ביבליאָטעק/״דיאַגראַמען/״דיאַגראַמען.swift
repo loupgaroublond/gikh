@@ -83,7 +83,7 @@ extension Charts::AnnotationOverflowResolution {
 
 extension Charts::AnnotationOverflowResolution.Boundary {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload public static var דיאַגראַם: Charts::AnnotationOverflowResolution.Charts::Boundary {
+    public static var דיאַגראַם: Charts::AnnotationOverflowResolution.Charts::Boundary {
         @_transparent get {
             Self.chart
         }
@@ -92,7 +92,7 @@ extension Charts::AnnotationOverflowResolution.Boundary {
 
 extension Charts::AnnotationOverflowResolution.Strategy {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload public static var אויסגעשאַלטן: Charts::AnnotationOverflowResolution.Charts::Strategy {
+    public static var אויסגעשאַלטן: Charts::AnnotationOverflowResolution.Charts::Strategy {
         @_transparent get {
             Self.disabled
         }
@@ -101,14 +101,14 @@ extension Charts::AnnotationOverflowResolution.Strategy {
 
 extension Charts::AnnotationOverflowResolution.Strategy {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload @_transparent public static func פּאַסן(צו boundary: Charts::AnnotationOverflowResolution.Charts::Boundary) -> Charts::AnnotationOverflowResolution.Charts::Strategy {
+    @_transparent public static func פּאַסן(צו boundary: Charts::AnnotationOverflowResolution.Charts::Boundary) -> Charts::AnnotationOverflowResolution.Charts::Strategy {
         Self.fit(to: boundary)
     }
 }
 
 extension Charts::AnnotationPosition {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload public static var דנאָ: Charts::AnnotationPosition {
+    public static var דנאָ: Charts::AnnotationPosition {
         @_transparent get {
             Self.bottom
         }
@@ -117,7 +117,7 @@ extension Charts::AnnotationPosition {
 
 extension Charts::AnnotationPosition {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload public static var איבערלײג: Charts::AnnotationPosition {
+    public static var איבערלײג: Charts::AnnotationPosition {
         @_transparent get {
             Self.overlay
         }
@@ -126,7 +126,7 @@ extension Charts::AnnotationPosition {
 
 extension Charts::AnnotationPosition {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload public static var שפּיץ: Charts::AnnotationPosition {
+    public static var שפּיץ: Charts::AnnotationPosition {
         @_transparent get {
             Self.top
         }
@@ -135,7 +135,7 @@ extension Charts::AnnotationPosition {
 
 extension Charts::AnnotationPosition {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload public static var ענדזײַט: Charts::AnnotationPosition {
+    public static var ענדזײַט: Charts::AnnotationPosition {
         @_transparent get {
             Self.trailing
         }
@@ -144,7 +144,7 @@ extension Charts::AnnotationPosition {
 
 extension Charts::AreaMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>, אָנהויפֿונג stacking: Charts::MarkStackingMethod = .standard) where X : Charts::Plottable, Y : Charts::Plottable {
+    @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>, אָנהויפֿונג stacking: Charts::MarkStackingMethod = .standard) where X : Charts::Plottable, Y : Charts::Plottable {
         self.init(x: x, y: y, stacking: stacking)
     }
 }
@@ -158,7 +158,7 @@ extension Charts::AxisGridLine {
 
 extension Charts::AxisMarkPosition {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload public static var אָנהײבזײַט: Charts::AxisMarkPosition {
+    public static var אָנהײבזײַט: Charts::AxisMarkPosition {
         @_transparent get {
             Self.leading
         }
@@ -174,21 +174,21 @@ extension Charts::AxisTick {
 
 extension Charts::AxisTick {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init(צענטרירט centered: Swift::Bool? = nil, לענג length: CoreFoundation::CGFloat, שטריך stroke: SwiftUICore::StrokeStyle? = nil) {
+    @_transparent public nonisolated init(צענטרירט centered: Swift::Bool? = nil, לענג length: CoreFoundation::CGFloat, שטריך stroke: SwiftUICore::StrokeStyle? = nil) {
         self.init(centered: centered, length: length, stroke: stroke)
     }
 }
 
 extension Charts::AxisValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public func אַלס<P>(_ type: P.Type) -> P? where P : Charts::Plottable {
+    @_transparent public func אַלס<P>(_ type: P.Type) -> P? where P : Charts::Plottable {
         self.as(type)
     }
 }
 
 extension Charts::BarMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>, ברײט width: Charts::MarkDimension = .automatic, הײך height: Charts::MarkDimension = .automatic, אָנהויפֿונג stacking: Charts::MarkStackingMethod = .standard) where X : Charts::Plottable, Y : Charts::Plottable {
+    @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>, ברײט width: Charts::MarkDimension = .automatic, הײך height: Charts::MarkDimension = .automatic, אָנהויפֿונג stacking: Charts::MarkStackingMethod = .standard) where X : Charts::Plottable, Y : Charts::Plottable {
         self.init(x: x, y: y, width: width, height: height, stacking: stacking)
     }
 }
@@ -209,98 +209,98 @@ extension Charts::Chart {
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func אָנמערקונג<C>(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil, @SwiftUICore::ViewBuilder אינהאַלט content: () -> C) -> some Charts::ChartContent where C : SwiftUICore::View {
+    @_transparent public nonisolated func אָנמערקונג<C>(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil, @SwiftUICore::ViewBuilder אינהאַלט content: () -> C) -> some Charts::ChartContent where C : SwiftUICore::View {
         self.annotation(position: position, alignment: alignment, spacing: spacing, content: content)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func אָנמערקונג<C>(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil, @SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::AnnotationContext) -> C) -> some Charts::ChartContent where C : SwiftUICore::View {
+    @_transparent public nonisolated func אָנמערקונג<C>(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil, @SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::AnnotationContext) -> C) -> some Charts::ChartContent where C : SwiftUICore::View {
         self.annotation(position: position, alignment: alignment, spacing: spacing, content: content)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func אָנמערקונג<C>(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil, איבערפֿלוס־לײזונג overflowResolution: Charts::AnnotationOverflowResolution, @SwiftUICore::ViewBuilder אינהאַלט content: () -> C) -> some Charts::ChartContent where C : SwiftUICore::View {
+    @_transparent public nonisolated func אָנמערקונג<C>(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil, איבערפֿלוס־לײזונג overflowResolution: Charts::AnnotationOverflowResolution, @SwiftUICore::ViewBuilder אינהאַלט content: () -> C) -> some Charts::ChartContent where C : SwiftUICore::View {
         self.annotation(position: position, alignment: alignment, spacing: spacing, overflowResolution: overflowResolution, content: content)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func אָנמערקונג<C>(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil, איבערפֿלוס־לײזונג overflowResolution: Charts::AnnotationOverflowResolution, @SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::AnnotationContext) -> C) -> some Charts::ChartContent where C : SwiftUICore::View {
+    @_transparent public nonisolated func אָנמערקונג<C>(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil, איבערפֿלוס־לײזונג overflowResolution: Charts::AnnotationOverflowResolution, @SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::AnnotationContext) -> C) -> some Charts::ChartContent where C : SwiftUICore::View {
         self.annotation(position: position, alignment: alignment, spacing: spacing, overflowResolution: overflowResolution, content: content)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func ווינקל־ראַדיוס(_ radius: CoreFoundation::CGFloat, סטיל style: SwiftUICore::RoundedCornerStyle = .continuous) -> some Charts::ChartContent {
+    @_transparent public nonisolated func ווינקל־ראַדיוס(_ radius: CoreFoundation::CGFloat, סטיל style: SwiftUICore::RoundedCornerStyle = .continuous) -> some Charts::ChartContent {
         self.cornerRadius(radius, style: style)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func פֿאָרגרונט־סטיל<S>(_ style: S) -> some Charts::ChartContent where S : SwiftUICore::ShapeStyle {
+    @_transparent public nonisolated func פֿאָרגרונט־סטיל<S>(_ style: S) -> some Charts::ChartContent where S : SwiftUICore::ShapeStyle {
         self.foregroundStyle(style)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func פֿאָרגרונט־סטיל<D>(דורך value: Charts::PlottableValue<D>) -> some Charts::ChartContent where D : Charts::Plottable {
+    @_transparent public nonisolated func פֿאָרגרונט־סטיל<D>(דורך value: Charts::PlottableValue<D>) -> some Charts::ChartContent where D : Charts::Plottable {
         self.foregroundStyle(by: value)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func אינטערפּאָלאַציע־מעטאָד(_ method: Charts::InterpolationMethod) -> some Charts::ChartContent {
+    @_transparent public nonisolated func אינטערפּאָלאַציע־מעטאָד(_ method: Charts::InterpolationMethod) -> some Charts::ChartContent {
         self.interpolationMethod(method)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func ליניע־סטיל(_ style: SwiftUICore::StrokeStyle) -> some Charts::ChartContent {
+    @_transparent public nonisolated func ליניע־סטיל(_ style: SwiftUICore::StrokeStyle) -> some Charts::ChartContent {
         self.lineStyle(style)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func אומדורכזיכטיקײט(_ value: Swift::Double) -> some Charts::ChartContent {
+    @_transparent public nonisolated func אומדורכזיכטיקײט(_ value: Swift::Double) -> some Charts::ChartContent {
         self.opacity(value)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func סימבאָל<D>(דורך value: Charts::PlottableValue<D>) -> some Charts::ChartContent where D : Charts::Plottable {
+    @_transparent public nonisolated func סימבאָל<D>(דורך value: Charts::PlottableValue<D>) -> some Charts::ChartContent where D : Charts::Plottable {
         self.symbol(by: value)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func סימבאָל־גרײס(_ area: CoreFoundation::CGFloat) -> some Charts::ChartContent {
+    @_transparent public nonisolated func סימבאָל־גרײס(_ area: CoreFoundation::CGFloat) -> some Charts::ChartContent {
         self.symbolSize(area)
     }
 }
 
 extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func סימבאָל־גרײס(_ size: CoreFoundation::CGSize) -> some Charts::ChartContent {
+    @_transparent public nonisolated func סימבאָל־גרײס(_ size: CoreFoundation::CGSize) -> some Charts::ChartContent {
         self.symbolSize(size)
     }
 }
 
 extension Charts::ChartProxy {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload public var צײכענונג־ראַם: SwiftUICore::Anchor<CoreFoundation::CGRect>? {
+    public var צײכענונג־ראַם: SwiftUICore::Anchor<CoreFoundation::CGRect>? {
         @_transparent get {
             self.plotFrame
         }
@@ -309,14 +309,14 @@ extension Charts::ChartProxy {
 
 extension Charts::ChartProxy {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public func ווערט<P>(בײַ־איקס position: CoreFoundation::CGFloat, אַלס `as`: P.Type = P.self) -> P? where P : Charts::Plottable {
+    @_transparent public func ווערט<P>(בײַ־איקס position: CoreFoundation::CGFloat, אַלס `as`: P.Type = P.self) -> P? where P : Charts::Plottable {
         self.value(atX: position, as: `as`)
     }
 }
 
 extension Charts::InterpolationMethod {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload public static var קעטמאַל־ראָם: Charts::InterpolationMethod {
+    public static var קעטמאַל־ראָם: Charts::InterpolationMethod {
         @_transparent get {
             Self.catmullRom
         }
@@ -325,7 +325,7 @@ extension Charts::InterpolationMethod {
 
 extension Charts::InterpolationMethod {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload public static var מאָנאָטאָן: Charts::InterpolationMethod {
+    public static var מאָנאָטאָן: Charts::InterpolationMethod {
         @_transparent get {
             Self.monotone
         }
@@ -334,21 +334,21 @@ extension Charts::InterpolationMethod {
 
 extension Charts::LineMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>) where X : Charts::Plottable, Y : Charts::Plottable {
+    @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>) where X : Charts::Plottable, Y : Charts::Plottable {
         self.init(x: x, y: y)
     }
 }
 
 extension Charts::MarkDimension {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func פֿאַרהעלטעניש(_ value: CoreFoundation::CGFloat) -> Charts::MarkDimension {
+    @_transparent public static func פֿאַרהעלטעניש(_ value: CoreFoundation::CGFloat) -> Charts::MarkDimension {
         Self.ratio(value)
     }
 }
 
 extension Charts::MarkStackingMethod {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload public static var אומאָנגעהויפֿט: Charts::MarkStackingMethod {
+    public static var אומאָנגעהויפֿט: Charts::MarkStackingMethod {
         @_transparent get {
             Self.unstacked
         }
@@ -357,154 +357,219 @@ extension Charts::MarkStackingMethod {
 
 extension Charts::PlottableValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func ווערט(_ labelKey: SwiftUICore::LocalizedStringKey, _ range: Charts::ChartBinRange<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
+    @_transparent public static func ווערט(_ labelKey: SwiftUICore::LocalizedStringKey, _ range: Charts::ChartBinRange<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
         Self.value(labelKey, range)
     }
 }
 
 extension Charts::PlottableValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func ווערט(_ label: SwiftUICore::Text, _ range: Charts::ChartBinRange<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
+    @_disfavoredOverload @_transparent public static func ווערט(_ labelResource: Foundation::LocalizedStringResource, _ range: Charts::ChartBinRange<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
+        Self.value(labelResource, range)
+    }
+}
+
+extension Charts::PlottableValue {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public static func ווערט<S>(_ label: S, _ range: Charts::ChartBinRange<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable, S : Swift::StringProtocol {
         Self.value(label, range)
     }
 }
 
 extension Charts::PlottableValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func ווערט(_ labelKey: SwiftUICore::LocalizedStringKey, _ value: Value) -> Charts::PlottableValue<Value> {
+    @_transparent public static func ווערט(_ label: SwiftUICore::Text, _ range: Charts::ChartBinRange<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
+        Self.value(label, range)
+    }
+}
+
+extension Charts::PlottableValue {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public static func ווערט(_ labelKey: SwiftUICore::LocalizedStringKey, _ value: Value) -> Charts::PlottableValue<Value> {
         Self.value(labelKey, value)
     }
 }
 
 extension Charts::PlottableValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func ווערט(_ label: SwiftUICore::Text, _ value: Value) -> Charts::PlottableValue<Value> {
+    @_disfavoredOverload @_transparent public static func ווערט(_ labelResource: Foundation::LocalizedStringResource, _ value: Value) -> Charts::PlottableValue<Value> {
+        Self.value(labelResource, value)
+    }
+}
+
+extension Charts::PlottableValue {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public static func ווערט<S>(_ label: S, _ value: Value) -> Charts::PlottableValue<Value> where S : Swift::StringProtocol {
         Self.value(label, value)
     }
 }
 
 extension Charts::PlottableValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func ווערט(_ labelKey: SwiftUICore::LocalizedStringKey, _ range: Swift::Range<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
+    @_transparent public static func ווערט(_ label: SwiftUICore::Text, _ value: Value) -> Charts::PlottableValue<Value> {
+        Self.value(label, value)
+    }
+}
+
+extension Charts::PlottableValue {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public static func ווערט(_ labelKey: SwiftUICore::LocalizedStringKey, _ range: Swift::Range<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
         Self.value(labelKey, range)
     }
 }
 
 extension Charts::PlottableValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func ווערט(_ label: SwiftUICore::Text, _ range: Swift::Range<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
+    @_disfavoredOverload @_transparent public static func ווערט(_ labelResource: Foundation::LocalizedStringResource, _ range: Swift::Range<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
+        Self.value(labelResource, range)
+    }
+}
+
+extension Charts::PlottableValue {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public static func ווערט<S>(_ label: S, _ range: Swift::Range<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable, S : Swift::StringProtocol {
         Self.value(label, range)
     }
 }
 
 extension Charts::PlottableValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func ווערט(_ labelKey: SwiftUICore::LocalizedStringKey, _ date: Foundation::Date, אײנהײט unit: Foundation::Calendar.Foundation::Component, קאַלענדאַר calendar: Foundation::Calendar? = nil) -> Charts::PlottableValue<Value> where Value == Foundation::Date {
+    @_transparent public static func ווערט(_ label: SwiftUICore::Text, _ range: Swift::Range<Value>) -> Charts::PlottableValue<Value> where Value : Swift::Comparable {
+        Self.value(label, range)
+    }
+}
+
+extension Charts::PlottableValue {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public static func ווערט(_ labelKey: SwiftUICore::LocalizedStringKey, _ date: Foundation::Date, אײנהײט unit: Foundation::Calendar.Foundation::Component, קאַלענדאַר calendar: Foundation::Calendar? = nil) -> Charts::PlottableValue<Value> where Value == Foundation::Date {
         Self.value(labelKey, date, unit: unit, calendar: calendar)
     }
 }
 
 extension Charts::PlottableValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public static func ווערט(_ label: SwiftUICore::Text, _ date: Foundation::Date, אײנהײט unit: Foundation::Calendar.Foundation::Component, קאַלענדאַר calendar: Foundation::Calendar? = nil) -> Charts::PlottableValue<Value> where Value == Foundation::Date {
+    @_disfavoredOverload @_transparent public static func ווערט(_ labelResource: Foundation::LocalizedStringResource, _ date: Foundation::Date, אײנהײט unit: Foundation::Calendar.Foundation::Component, קאַלענדאַר calendar: Foundation::Calendar? = nil) -> Charts::PlottableValue<Value> where Value == Foundation::Date {
+        Self.value(labelResource, date, unit: unit, calendar: calendar)
+    }
+}
+
+extension Charts::PlottableValue {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public static func ווערט<S>(_ label: S, _ date: Foundation::Date, אײנהײט unit: Foundation::Calendar.Foundation::Component, קאַלענדאַר calendar: Foundation::Calendar? = nil) -> Charts::PlottableValue<Value> where Value == Foundation::Date, S : Swift::StringProtocol {
+        Self.value(label, date, unit: unit, calendar: calendar)
+    }
+}
+
+extension Charts::PlottableValue {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public static func ווערט(_ label: SwiftUICore::Text, _ date: Foundation::Date, אײנהײט unit: Foundation::Calendar.Foundation::Component, קאַלענדאַר calendar: Foundation::Calendar? = nil) -> Charts::PlottableValue<Value> where Value == Foundation::Date {
         Self.value(label, date, unit: unit, calendar: calendar)
     }
 }
 
 extension Charts::PointMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>) where X : Charts::Plottable, Y : Charts::Plottable {
+    @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>) where X : Charts::Plottable, Y : Charts::Plottable {
         self.init(x: x, y: y)
     }
 }
 
 extension Charts::PointMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X>(איקס x: Charts::PlottableValue<X>, איגרעק y: CoreFoundation::CGFloat? = nil) where X : Charts::Plottable {
+    @_transparent public nonisolated init<X>(איקס x: Charts::PlottableValue<X>, איגרעק y: CoreFoundation::CGFloat? = nil) where X : Charts::Plottable {
         self.init(x: x, y: y)
     }
 }
 
 extension Charts::PointMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<Y>(איקס x: CoreFoundation::CGFloat? = nil, איגרעק y: Charts::PlottableValue<Y>) where Y : Charts::Plottable {
+    @_transparent public nonisolated init<Y>(איקס x: CoreFoundation::CGFloat? = nil, איגרעק y: Charts::PlottableValue<Y>) where Y : Charts::Plottable {
         self.init(x: x, y: y)
     }
 }
 
 extension Charts::RectangleMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>, ברײט width: Charts::MarkDimension = .automatic, הײך height: Charts::MarkDimension = .automatic) where X : Charts::Plottable, Y : Charts::Plottable {
+    @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>, ברײט width: Charts::MarkDimension = .automatic, הײך height: Charts::MarkDimension = .automatic) where X : Charts::Plottable, Y : Charts::Plottable {
         self.init(x: x, y: y, width: width, height: height)
     }
 }
 
 extension Charts::RuleMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X>(איקס x: Charts::PlottableValue<X>, איגרעק־אָנהײבן yStart: CoreFoundation::CGFloat? = nil, איגרעק־סוף yEnd: CoreFoundation::CGFloat? = nil) where X : Charts::Plottable {
+    @_transparent public nonisolated init<X>(איקס x: Charts::PlottableValue<X>, איגרעק־אָנהײבן yStart: CoreFoundation::CGFloat? = nil, איגרעק־סוף yEnd: CoreFoundation::CGFloat? = nil) where X : Charts::Plottable {
         self.init(x: x, yStart: yStart, yEnd: yEnd)
     }
 }
 
 extension Charts::RuleMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק־אָנהײבן yStart: Charts::PlottableValue<Y>, איגרעק־סוף yEnd: Charts::PlottableValue<Y>) where X : Charts::Plottable, Y : Charts::Plottable {
+    @_transparent public nonisolated init<X, Y>(איקס x: Charts::PlottableValue<X>, איגרעק־אָנהײבן yStart: Charts::PlottableValue<Y>, איגרעק־סוף yEnd: Charts::PlottableValue<Y>) where X : Charts::Plottable, Y : Charts::Plottable {
         self.init(x: x, yStart: yStart, yEnd: yEnd)
     }
 }
 
 extension Charts::RuleMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<Y>(איקס x: CoreFoundation::CGFloat? = nil, איגרעק־אָנהײבן yStart: Charts::PlottableValue<Y>, איגרעק־סוף yEnd: Charts::PlottableValue<Y>) where Y : Charts::Plottable {
+    @_transparent public nonisolated init<Y>(איקס x: CoreFoundation::CGFloat? = nil, איגרעק־אָנהײבן yStart: Charts::PlottableValue<Y>, איגרעק־סוף yEnd: Charts::PlottableValue<Y>) where Y : Charts::Plottable {
         self.init(x: x, yStart: yStart, yEnd: yEnd)
     }
 }
 
 extension Charts::RuleMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<Y>(איקס־אָנהײבן xStart: CoreFoundation::CGFloat? = nil, איקס־סוף xEnd: CoreFoundation::CGFloat? = nil, איגרעק y: Charts::PlottableValue<Y>) where Y : Charts::Plottable {
+    @_transparent public nonisolated init<Y>(איקס־אָנהײבן xStart: CoreFoundation::CGFloat? = nil, איקס־סוף xEnd: CoreFoundation::CGFloat? = nil, איגרעק y: Charts::PlottableValue<Y>) where Y : Charts::Plottable {
         self.init(xStart: xStart, xEnd: xEnd, y: y)
     }
 }
 
 extension Charts::RuleMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X, Y>(איקס־אָנהײבן xStart: Charts::PlottableValue<X>, איקס־סוף xEnd: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>) where X : Charts::Plottable, Y : Charts::Plottable {
+    @_transparent public nonisolated init<X, Y>(איקס־אָנהײבן xStart: Charts::PlottableValue<X>, איקס־סוף xEnd: Charts::PlottableValue<X>, איגרעק y: Charts::PlottableValue<Y>) where X : Charts::Plottable, Y : Charts::Plottable {
         self.init(xStart: xStart, xEnd: xEnd, y: y)
     }
 }
 
 extension Charts::RuleMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated init<X>(איקס־אָנהײבן xStart: Charts::PlottableValue<X>, איקס־סוף xEnd: Charts::PlottableValue<X>, איגרעק y: CoreFoundation::CGFloat? = nil) where X : Charts::Plottable {
+    @_transparent public nonisolated init<X>(איקס־אָנהײבן xStart: Charts::PlottableValue<X>, איקס־סוף xEnd: Charts::PlottableValue<X>, איגרעק y: CoreFoundation::CGFloat? = nil) where X : Charts::Plottable {
         self.init(xStart: xStart, xEnd: xEnd, y: y)
+    }
+}
+
+extension SwiftUICore::ForEach where Content : Charts::Chart3DContent {
+    @available(iOS 26.0, macOS 26.0, visionOS 26.0, *)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @_disfavoredOverload @_transparent public nonisolated init(_ data: Data, אײַדי id: Swift::KeyPath<Data.Element, ID>, @Charts::Chart3DContentBuilder אינהאַלט content: @escaping (Data.Element) -> Content) {
+        self.init(data, id: id, content: content)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־ווינקלמאָס־אויסוואַל<P>(ווערט value: SwiftUICore::Binding<P?>) -> some SwiftUICore::View where P : Charts::Plottable {
+    @_transparent public nonisolated func דיאַגראַם־ווינקלמאָס־אויסוואַל<P>(ווערט value: SwiftUICore::Binding<P?>) -> some SwiftUICore::View where P : Charts::Plottable {
         self.chartAngleSelection(value: value)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־הינטערגרונט<V>(אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, @SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::ChartProxy) -> V) -> some SwiftUICore::View where V : SwiftUICore::View {
+    @_transparent public nonisolated func דיאַגראַם־הינטערגרונט<V>(אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, @SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::ChartProxy) -> V) -> some SwiftUICore::View where V : SwiftUICore::View {
         self.chartBackground(alignment: alignment, content: content)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־פֿאָרגרונט־סטיל־מאַסשטאַב<Domain, Range>(געביט domain: Domain, אינטערוואַל range: Range, טיפּ type: Charts::ScaleType? = nil) -> some SwiftUICore::View where Domain : Charts::ScaleDomain, Range : Charts::ScaleRange, Range.VisualValue : SwiftUICore::ShapeStyle {
+    @_transparent public nonisolated func דיאַגראַם־פֿאָרגרונט־סטיל־מאַסשטאַב<Domain, Range>(געביט domain: Domain, אינטערוואַל range: Range, טיפּ type: Charts::ScaleType? = nil) -> some SwiftUICore::View where Domain : Charts::ScaleDomain, Range : Charts::ScaleRange, Range.VisualValue : SwiftUICore::ShapeStyle {
         self.chartForegroundStyleScale(domain: domain, range: range, type: type)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־פֿאָרגרונט־סטיל־מאַסשטאַב<Range>(אינטערוואַל range: Range, טיפּ type: Charts::ScaleType? = nil) -> some SwiftUICore::View where Range : Charts::ScaleRange, Range.VisualValue : SwiftUICore::ShapeStyle {
+    @_transparent public nonisolated func דיאַגראַם־פֿאָרגרונט־סטיל־מאַסשטאַב<Range>(אינטערוואַל range: Range, טיפּ type: Charts::ScaleType? = nil) -> some SwiftUICore::View where Range : Charts::ScaleRange, Range.VisualValue : SwiftUICore::ShapeStyle {
         self.chartForegroundStyleScale(range: range, type: type)
     }
 }
@@ -513,7 +578,7 @@ extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_Concurrency::MainActor
     @preconcurrency
-    @_disfavoredOverload @_transparent public func דיאַגראַם־לעגענדע(_ visibility: SwiftUICore::Visibility) -> some SwiftUICore::View {
+    @_transparent public func דיאַגראַם־לעגענדע(_ visibility: SwiftUICore::Visibility) -> some SwiftUICore::View {
         self.chartLegend(visibility)
     }
 }
@@ -522,84 +587,98 @@ extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_Concurrency::MainActor
     @preconcurrency
-    @_disfavoredOverload @_transparent public func דיאַגראַם־לעגענדע(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment? = nil, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil) -> some SwiftUICore::View {
+    @_transparent public func דיאַגראַם־לעגענדע(פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment? = nil, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil) -> some SwiftUICore::View {
         self.chartLegend(position: position, alignment: alignment, spacing: spacing)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איבערלײג<V>(אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, @SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::ChartProxy) -> V) -> some SwiftUICore::View where V : SwiftUICore::View {
+    @_transparent public nonisolated func דיאַגראַם־איבערלײג<V>(אויסגלײַכונג alignment: SwiftUICore::Alignment = .center, @SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::ChartProxy) -> V) -> some SwiftUICore::View where V : SwiftUICore::View {
         self.chartOverlay(alignment: alignment, content: content)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־צײכענונג־סטיל<Content>(@SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::ChartPlotContent) -> Content) -> some SwiftUICore::View where Content : SwiftUICore::View {
+    @_transparent public nonisolated func דיאַגראַם־צײכענונג־סטיל<Content>(@SwiftUICore::ViewBuilder אינהאַלט content: @escaping (Charts::ChartPlotContent) -> Content) -> some SwiftUICore::View where Content : SwiftUICore::View {
         self.chartPlotStyle(content: content)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־בלעטערן־פּאָזיציע(איקס x: SwiftUICore::Binding<some Plottable>) -> some SwiftUICore::View {
+    @_transparent public nonisolated func דיאַגראַם־בלעטערן־פּאָזיציע(איקס x: SwiftUICore::Binding<some Plottable>) -> some SwiftUICore::View {
         self.chartScrollPosition(x: x)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־בלעטערבאַר־אַקסן(_ axes: SwiftUICore::Axis.SwiftUICore::Set) -> some SwiftUICore::View {
+    @_transparent public nonisolated func דיאַגראַם־בלעטערבאַר־אַקסן(_ axes: SwiftUICore::Axis.SwiftUICore::Set) -> some SwiftUICore::View {
         self.chartScrollableAxes(axes)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איקס־אַקס<Content>(@Charts::AxisContentBuilder אינהאַלט content: () -> Content) -> some SwiftUICore::View where Content : Charts::AxisContent {
+    @_transparent public nonisolated func דיאַגראַם־איקס־אַקס<Content>(@Charts::AxisContentBuilder אינהאַלט content: () -> Content) -> some SwiftUICore::View where Content : Charts::AxisContent {
         self.chartXAxis(content: content)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איקס־מאַסשטאַב<Domain>(געביט domain: Domain, טיפּ type: Charts::ScaleType? = nil) -> some SwiftUICore::View where Domain : Charts::ScaleDomain {
+    @_transparent public nonisolated func דיאַגראַם־איקס־מאַסשטאַב<Domain>(געביט domain: Domain, טיפּ type: Charts::ScaleType? = nil) -> some SwiftUICore::View where Domain : Charts::ScaleDomain {
         self.chartXScale(domain: domain, type: type)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איקס־אויסוואַל<P>(ווערט value: SwiftUICore::Binding<P?>) -> some SwiftUICore::View where P : Charts::Plottable {
+    @_transparent public nonisolated func דיאַגראַם־איקס־אויסוואַל<P>(ווערט value: SwiftUICore::Binding<P?>) -> some SwiftUICore::View where P : Charts::Plottable {
         self.chartXSelection(value: value)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איקס־זעבאַר־געביט<P>(לענג length: P) -> some SwiftUICore::View where P : Charts::Plottable, P : Swift::Numeric {
+    @_transparent public nonisolated func דיאַגראַם־איקס־זעבאַר־געביט<P>(לענג length: P) -> some SwiftUICore::View where P : Charts::Plottable, P : Swift::Numeric {
         self.chartXVisibleDomain(length: length)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איגרעק־אַקס<Content>(@Charts::AxisContentBuilder אינהאַלט content: () -> Content) -> some SwiftUICore::View where Content : Charts::AxisContent {
+    @_transparent public nonisolated func דיאַגראַם־איגרעק־אַקס<Content>(@Charts::AxisContentBuilder אינהאַלט content: () -> Content) -> some SwiftUICore::View where Content : Charts::AxisContent {
         self.chartYAxis(content: content)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איגרעק־אַקס־צעטל(_ labelKey: SwiftUICore::LocalizedStringKey, פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment? = nil, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil) -> some SwiftUICore::View {
+    @_transparent public nonisolated func דיאַגראַם־איגרעק־אַקס־צעטל(_ labelKey: SwiftUICore::LocalizedStringKey, פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment? = nil, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil) -> some SwiftUICore::View {
         self.chartYAxisLabel(labelKey, position: position, alignment: alignment, spacing: spacing)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איגרעק־מאַסשטאַב<Domain>(געביט domain: Domain, טיפּ type: Charts::ScaleType? = nil) -> some SwiftUICore::View where Domain : Charts::ScaleDomain {
+    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איגרעק־אַקס־צעטל(_ labelResource: Foundation::LocalizedStringResource, פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment? = nil, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil) -> some SwiftUICore::View {
+        self.chartYAxisLabel(labelResource, position: position, alignment: alignment, spacing: spacing)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public nonisolated func דיאַגראַם־איגרעק־אַקס־צעטל<S>(_ label: S, פּאָזיציע position: Charts::AnnotationPosition = .automatic, אויסגלײַכונג alignment: SwiftUICore::Alignment? = nil, אָפּשטאַנד spacing: CoreFoundation::CGFloat? = nil) -> some SwiftUICore::View where S : Swift::StringProtocol {
+        self.chartYAxisLabel(label, position: position, alignment: alignment, spacing: spacing)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public nonisolated func דיאַגראַם־איגרעק־מאַסשטאַב<Domain>(געביט domain: Domain, טיפּ type: Charts::ScaleType? = nil) -> some SwiftUICore::View where Domain : Charts::ScaleDomain {
         self.chartYScale(domain: domain, type: type)
     }
 }

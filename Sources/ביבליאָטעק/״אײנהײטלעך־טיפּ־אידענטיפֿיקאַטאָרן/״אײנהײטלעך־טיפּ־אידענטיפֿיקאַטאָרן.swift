@@ -11,7 +11,7 @@ public typealias ו״ט־טיפּ = UniformTypeIdentifiers::UTType
 
 extension UniformTypeIdentifiers::UTType {
     @available(macOS 11.0, macCatalyst 14.0, iOS 14.0, watchOS 7.0, tvOS 14.0, *)
-    @_disfavoredOverload public static var פּאַפּקע: UniformTypeIdentifiers::UTType {
+    public static var פּאַפּקע: UniformTypeIdentifiers::UTType {
         @_transparent get {
             Self.folder
         }
@@ -20,14 +20,14 @@ extension UniformTypeIdentifiers::UTType {
 
 extension UniformTypeIdentifiers::UTType {
     @available(macOS 11.0, macCatalyst 14.0, iOS 14.0, watchOS 7.0, tvOS 14.0, *)
-    @_disfavoredOverload @_transparent public init(עקספּאָרטירט־אַלס identifier: Swift::String, שטימענדיק־צו parentType: UniformTypeIdentifiers::UTType? = nil) {
+    @_transparent public init(עקספּאָרטירט־אַלס identifier: Swift::String, שטימענדיק־צו parentType: UniformTypeIdentifiers::UTType? = nil) {
         self.init(exportedAs: identifier, conformingTo: parentType)
     }
 }
 
 extension UniformTypeIdentifiers::UTType {
     @available(macOS 11.0, macCatalyst 14.0, iOS 14.0, watchOS 7.0, tvOS 14.0, *)
-    @_disfavoredOverload public static var מקור־קאָד: UniformTypeIdentifiers::UTType {
+    public static var מקור־קאָד: UniformTypeIdentifiers::UTType {
         @_transparent get {
             Self.sourceCode
         }

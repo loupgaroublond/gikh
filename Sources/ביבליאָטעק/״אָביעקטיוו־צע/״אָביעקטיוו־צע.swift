@@ -10,7 +10,7 @@ public typealias ״אָבדזש־צע־בול = ObjectiveC::ObjCBool
 
 extension ObjectiveC::ObjCBool {
     @available(macOS 10.0, iOS 1.0, tvOS 1.0, watchOS 1.0, *)
-    @_disfavoredOverload public var בול־ווערט: Swift::Bool {
+    public var בול־ווערט: Swift::Bool {
         @_transparent get {
             self.boolValue
         }

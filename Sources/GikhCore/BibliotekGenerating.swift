@@ -258,9 +258,12 @@ enum BibliotekGenerating {
             guard r.missing.isEmpty, r.ambiguous.isEmpty else {
                 throw .moduleNameUntranslatable(group: group.english, words: r.missing + r.ambiguous)
             }
+            // D-0061 item 1: the lowest mode the group's interfaces state; 6 when none states one.
+            let modes = prepared.reads.indices.filter { group.modules.contains(prepared.interfaces[$0].module) }
+                .compactMap { prepared.reads[$0].languageMode }
             modules.append(WrapperModule(
                 english: group.english, yiddish: r.text, compiled: BibliotekGenerator.compiledModuleName(ofTarget: r.text),
-                reexports: group.reexports))
+                reexports: group.reexports, languageMode: modes.min() ?? 6))
         }
         guard lexicon.containsWord(config.umbrella) else {
             throw .moduleNameUntranslatable(group: config.umbrella, words: [config.umbrella])
@@ -449,6 +452,8 @@ enum BibliotekEmitter {
         let mods = d.modifiers.map { $0 + " " }.joined()
         let attributes = d.attributes.map { indent + $0 }
         let callPrefix = (d.isThrowing ? "try " : "") + (d.isAsync ? "await " : "")
+        // D-0061 item 2: disfavored exactly when the original is, or an English call could reach it.
+        let disfavored = d.originalIsDisfavored || d.reachableWithoutALabel ? "@_disfavoredOverload " : ""
 
         switch d.declaration.kind {
         case .type:
@@ -479,7 +484,7 @@ enum BibliotekEmitter {
             open()
             lines += attributes
             let labels = yiddish.argumentLabels ?? []
-            var signature = indent + "@_disfavoredOverload @_transparent public \(mods)func \(y)\(d.genericClause ?? "")("
+            var signature = indent + disfavored + "@_transparent public \(mods)func \(y)\(d.genericClause ?? "")("
             signature += parameters(d.parameters, yiddishLabels: labels) + ")"
             if let effects = d.effects { signature += " " + effects }
             if let result = d.result { signature += " -> " + result }
@@ -493,7 +498,7 @@ enum BibliotekEmitter {
             lines += attributes
             let parentKind = d.parentKind ?? types[BibliotekGenerating.typeKey(m, d.typePath)]?.kind
             let convenience = parentKind == "class" ? "convenience " : ""
-            var signature = indent + "@_disfavoredOverload @_transparent public \(convenience)\(mods)init\(d.failable ?? "")\(d.genericClause ?? "")("
+            var signature = indent + disfavored + "@_transparent public \(convenience)\(mods)init\(d.failable ?? "")\(d.genericClause ?? "")("
             signature += parameters(d.parameters, yiddishLabels: yiddish.argumentLabels ?? []) + ")"
             if let effects = d.effects { signature += " " + effects }
             if let whereClause = d.whereClause { signature += " " + whereClause }
@@ -506,10 +511,10 @@ enum BibliotekEmitter {
             lines += attributes
             let access: String
             if d.declaration.kind == .variable {
-                lines.append(indent + "@_disfavoredOverload public \(mods)var \(y): \(d.propertyType ?? "") {")
+                lines.append(indent + disfavored + "public \(mods)var \(y): \(d.propertyType ?? "") {")
                 access = receiver + e
             } else {
-                var signature = indent + "@_disfavoredOverload public \(mods)subscript\(d.genericClause ?? "")("
+                var signature = indent + disfavored + "public \(mods)subscript\(d.genericClause ?? "")("
                 signature += parameters(d.parameters, yiddishLabels: yiddish.argumentLabels ?? []) + ")"
                 signature += " -> " + (d.result ?? "")
                 if let whereClause = d.whereClause { signature += " " + whereClause }
@@ -533,13 +538,13 @@ enum BibliotekEmitter {
             open()
             lines += attributes
             if d.declaration.english.argumentLabels == nil {
-                lines.append(indent + "@_disfavoredOverload public static var \(y): Self {")
+                lines.append(indent + "public static var \(y): Self {")
                 lines.append(indent + "    @_transparent get {")
                 lines.append(indent + "        .\(e)")
                 lines.append(indent + "    }")
                 lines.append(indent + "}")
             } else {
-                lines.append(indent + "@_disfavoredOverload @_transparent public static func \(y)("
+                lines.append(indent + "@_transparent public static func \(y)("
                     + parameters(d.parameters, yiddishLabels: yiddish.argumentLabels ?? []) + ") -> Self {")
                 lines.append(indent + "    .\(e)(" + arguments(d.parameters) + ")")
                 lines.append(indent + "}")

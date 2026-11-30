@@ -13,7 +13,8 @@ public struct WrapperModule: Hashable, Sendable {
     /// English names of the groups it re-exports.
     public var reexports: [String]
     /// The Swift language mode the wrapper module is built in: that of the framework interface it
-    /// wraps (D-0061). Task 0108, phase 1: stored only; nothing sets or reads it yet.
+    /// wraps (D-0061 item 1): the lowest `-language-mode`/`-swift-version` its interfaces state, 6
+    /// when none states one. The manifest writes it only when it is not 6.
     public var languageMode: Int
 
     public init(english: String, yiddish: String, compiled: String, reexports: [String], languageMode: Int = 6) {
