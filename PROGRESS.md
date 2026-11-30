@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-30T00:37Z.
+Last updated: 2026-11-30T00:59Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -19,7 +19,7 @@ Run every check: `scripts/check.sh`.
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: the GUI check W04.4b waits for the hold |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: follows `w04-done` |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | implemented, every non-GUI check passes, independently reviewed twice (agrees); **not tagged**: follows `w05-done` |
-| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes; the independent review found four must-fix defects (task 0105) ◀ WE ARE HERE |
+| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes; two independent reviews; the first one's defects are fixed (task 0105), one must-fix from the second remains (task 0108) ◀ WE ARE HERE |
 | **W08** Tooling | The rest of the command-line tools | designed ahead (D-0040) |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -162,7 +162,7 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T00:37Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T00:59Z:
 
 **Slow pace until 2026-11-30T03:10Z, at the user's request** (19:10Z, to spare the usage
 limit): the loop wakes hourly instead of every 15 minutes, and no new lane starts while another
@@ -175,7 +175,7 @@ when W07 has delivered.
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-w07 (opus) | 0066: second review of W07 after the fix of its findings (task 0105) at `9cffb0a` | `.worktrees/w07-review` | `evidence/W07/review-2.md` (in the workspace) | 04:40Z |
+| tests-w07 (opus) | 0108: tests before the fix for the second W07 review (D-0061), and the lock changes it forces, prepared for review | `.worktrees/t0105` | `evidence/W07/0108-tests-report.md` (in the workspace) | 04:30Z |
 
 **W07 is merged and checked; the independent review DISAGREES: W07 is not done.** The ביבליאָטעק generator (`gikh bridge`),
 the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
@@ -201,7 +201,13 @@ the lock lines; `evidence/W07/check-non-gui-9cffb0a.log`), check W07.8 among the
 apps' Mode C now has 152 compile errors measured file by file, none caused by a wrapper
 (implementer's count; the reviewer checks it). New and open: an original that is itself
 disfavored is not wrapped, so SwiftUI calls that pass a title as a `String` variable have no
-Yiddish form yet (D-0060, question H7, task 0107). Still owed in task 0105: check W07.5's
+Yiddish form yet (D-0060, question H7, task 0107). The second review (`evidence/W07/review-2.md`) confirms the first review's findings fixed, the
+exit checks W07.1–W07.7 met, the English sources of the five apps resolving to the same 36,507
+declarations with and without the library, and the 152 errors; it still disagrees on one point:
+the wrapper modules are built in Swift 6 mode and so refuse a closure the frameworks accept (G1).
+It also shows that only 22 of the 84 disfavored originals need to stay unwrapped. Task 0108,
+D-0061 (replaces D-0057 item 1), tests first, with another reviewed lock change.
+Still owed in task 0105: check W07.5's
 comparison with the examples gives 11 false alarms on the apps' own types (a locked script; its
 author and a reviewed lock change).
 

@@ -1796,3 +1796,38 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** importing the library must not break code that compiles without it; that outranks
   having a Yiddish form for every overload. Which of the alternatives gives these calls a
   Yiddish form is a question about the language's surface, so the user decides.
+
+## D-0061 — A wrapper mirrors its original: language mode, and "disfavored" only where needed (tentative; replaces D-0057 item 1)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's second review
+  (`evidence/W07/review-2.md`, G1 and G2); tentative with D-0057, question H7
+- **Tasks:** tasks/0108-w07-review-2.md, tasks/0107-fallback-disfavored-original.md
+- **Decision:**
+  1. **Language mode.** A wrapper module is built in the language mode of the framework
+     interface it wraps (mode 5 for every framework today except ObjectiveC), set per target in
+     `Package.swift` by the generator's manifest. Built in Swift 6 mode, a wrapper's parameter
+     of type `@MainActor () -> Void` demanded a Sendable closure where the original does not,
+     so a Yiddish call refused what the English call accepts.
+  2. **Which wrappers are disfavored.** D-0057 item 1 said: every wrapper, and no wrapper for
+     an original that is itself disfavored. The reviewer showed both halves are too broad. A
+     wrapper is declared `@_disfavoredOverload` exactly when (a) its original is, or (b) an
+     English call could reach the wrapper: it has the original's base name and can be called
+     without writing a Yiddish label (initializers and subscripts whose labelled parameters
+     all have defaults or are trailing closures). Otherwise it carries no such attribute, so
+     that among Yiddish overloads the compiler ranks as it does among the English ones (a
+     string literal takes the localized-key overload, a `String` value the other). An
+     original that is itself disfavored AND reachable without a Yiddish label (22 today:
+     `Button(t) { }`, `Section(t) { }` and the like) is still not wrapped; its unlabelled
+     Yiddish form already works without a wrapper, only its labelled form has none (task
+     0107). The other 62 disfavored originals get wrappers again.
+  3. Check W07.8 gains a step that compiles real English code with and without the library
+     and requires the compiler to pick the same declarations.
+- **Alternatives:** for 1, `@preconcurrency` on each wrapper (works too; more text, and
+  mirrors less exactly); for 2, D-0057 item 1 as it was (84 symbols without a Yiddish form, 17
+  to 19 compile errors in the example apps), or every wrapper disfavored including those of
+  disfavored originals (a Yiddish call with a literal then silently loses localization).
+- **Why:** renames only: a Yiddish call must accept, and mean, exactly what its English call
+  does. The reviewer compared 36,507 resolved declarations of the five apps' English sources
+  with and without the library (identical) and probed the mirror rule in a separate module.
+  Attributes whose names begin with an underscore remain the mechanism; that is for the user.
