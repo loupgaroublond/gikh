@@ -1,14 +1,14 @@
 +++
 id = "0016"
 title = "Build plugin: two .gikh files with the same base name collide"
-status = "open"
+status = "in_progress"
 waypoint = "W09"
 kind = "bug"
 priority = 0
-owner = ""
+owner = "tests-w04 (opus), then an implementer"
 depends_on = []
 created = 2026-11-28T03:50:00Z
-updated = 2026-11-29T01:46:27Z
+updated = 2026-11-30T04:21:58Z
 evidence = []
 closed_reason = ""
 +++
