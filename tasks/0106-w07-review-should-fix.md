@@ -1,11 +1,11 @@
 +++
 id = "0106"
 title = "W07 review: smaller points (CGFloat as Double, the form check, Latin letters in a name, the constant-range rule, host assumptions)"
-status = "open"
+status = "review"
 waypoint = "W08"
 kind = "bug"
 priority = 2
-owner = ""
+owner = "orchestrator"
 depends_on = ["0105"]
 created = 2026-11-29T22:19:56Z
 updated = 2026-11-30T04:01:24Z
