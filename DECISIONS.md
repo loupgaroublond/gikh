@@ -2590,3 +2590,23 @@ Newest entries are at the bottom. IDs are never reused.
 - **Kept as the system does it, for the user to overrule (QUESTIONS I5):** in the charts app time
   now runs right to left (January at the right).
 - **Tentative because:** the user has seen only the earlier, unmirrored screenshots.
+
+## D-0087 — Lock change: the held W09 facts fixture and its suite header gain the task 0120 lists
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-20-d0087.md`
+  (verdict: APPLY, as proposed)
+- **Tasks:** tasks/0120-0104-review-follow-ups.md; D-0080, D-0088
+- **Files:** `Tests/Fixtures/W09/held/W09_1_TargetFacts.swift.txt` (three comment lines of the
+  header), `Tests/Fixtures/W09/held/target/facts.txt` (24 lines appended: 15 `declared`, 9
+  `own-member`).
+- **Why:** the W09 batch was locked before the same author's task 0120 batch arrived; the 0120
+  held suite extends the one facts file with three target-wide lists, and the W09 fixture is the
+  expected facts text for its two sources.
+- **What the review established:** no test code changes and nothing gets weaker; all seven held
+  W09 tests pin what they pinned, the facts test and the round trip now pin more. The reviewer
+  derived the appended lines from the rules independently. No `own-case` line is right for those
+  sources. An unknown line kind and version `2` stay pinned as malformed. Order of kinds and the
+  sort keys are pinned by the T0120 held suite.
+- **Format version:** stays `gikh-target-facts 1`; nothing has shipped with it.
