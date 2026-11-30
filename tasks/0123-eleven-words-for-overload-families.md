@@ -24,6 +24,6 @@ closed_reason = ""
 
 Six of the eleven (parsing, comparator, maximum, modifiers, coordinate, edges) were already in the
 suggested tier since `fe33a75`; five are new. Prepared files:
-`$CLAUDE_JOB_DIR/tmp/translate-d/lexicon/{suggested,candidates}.yaml` (SHA-256 `e38f975c…`,
-`10ccee1a…`), built on the task 0106 pair; they are copied in right after task 0106 merges, then
+`$CLAUDE_JOB_DIR/tmp/translate-d/lexicon/{suggested,candidates}.yaml` (SHA-256 `1e31f014…`,
+`8a99ad8f…`, including task 0125's word), built on the task 0106 pair; they are copied in right after task 0106 merges, then
 the library is regenerated with task 0110.

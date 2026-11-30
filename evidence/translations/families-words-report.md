@@ -246,4 +246,183 @@ All are in `/Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/`:
 
 In the repository: only this report. No build directories were created. Scratch is about 0.5 MB.
 
+## Task 0125
+
+This follows task 0125 and D-0089. The example apps' `App.init()` contains
+`UserDefaults.standard.set(true, forKey: "AppleTextDirection")`. The method and rules are the
+same as above, and nothing in the repository was edited except this report.
+
+### What to merge (replaces the hashes above)
+
+The prepared files were extended by a pure append:
+
+```
+1e31f014b833ef63a179d9a2dcdf840e35e1da557380e48ebda65f4f2fc46962  /Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/lexicon/suggested.yaml
+8a99ad8fc8514aa93817f28d267c5469fc76d277e29302dabb0eb8204384f5a2  /Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/lexicon/candidates.yaml
+```
+
+- **Pure append.** Each file begins byte for byte with the task 0123 version I delivered
+  (`e38f975c…a8797` suggested, `10ccee1a…a8797` candidates). Copies are kept as
+  `prev-suggested.yaml` and `prev-candidates.yaml`, and `new.startswith(old)` is True for both.
+  The appends are 695 and 1014 bytes.
+- **One more section at the end of each file:** "Words for task 0125 (UserDefaults)", with 1
+  suggestion and 1 candidate entry.
+- **How it was generated:** by `gen-0125.py`, which is `gen.py` with its own marker and the input
+  `data-0125.txt`. Output: `keyword spellings checked against: 165`,
+  `variants left out …: 0 []`, `1 suggestions, 1 candidates`.
+- `canonical.yaml` is still `8fd811ad…c49c6e`.
+
+### (1) `Defaults`
+
+| English | Sense | Yiddish | Origin | Confidence | Alternatives |
+|---|---|---|---|---|---|
+| defaults | Noun plural: a user's stored default settings (the `UserDefaults` database) | געוויינטלעכקייטן | germanic | low | אײַנשטעלונגען, פּרעפֿערענצן, אָנגענומענע |
+
+- **Absent before:** none of the three tiers has `defaults`.
+- **`default` already has a word:** the suggested keyword-and-member entry
+  `default` → געוויינטלעך (`keyword: true`, variant געװיינטלעך). `defaults` is a different
+  English word, so it needs its own entry.
+- **Why this word.** It is the plural of געוויינטלעכקייט ("the usual, the customary"), derived
+  from `default`'s own word. Three reasons:
+  - default and defaults stay one family;
+  - a reader can predict the English from the Yiddish;
+  - no other likely English word loses its natural Yiddish word.
+- **Why not the more idiomatic options.**
+  - **אײַנשטעלונגען ("settings")** is what a Yiddish reader would call this store. But SwiftUI
+    has `Settings` and `SettingsLink`, which will want that word, and one Yiddish word should not
+    serve two English words.
+  - **פּרעפֿערענצן** would take the natural word for SwiftUI's `preference(key:value:)` and
+    `PreferenceKey`.
+- **Spelling.** The stem keeps `default`'s two-yud spelling (‑ויי‑), so the shared stem is visible.
+  For the suffix I wrote ‑קייט with two yuds too, rather than the lexicon's usual ligature ‑קײט,
+  so the word does not mix the two. The variant generated is געװיינטלעכקייטן. Question 1 below
+  covers this.
+- **How the compound reads:** `UserDefaults` → ״באַניצער־געוויינטלעכקייטן ("user's usual
+  [settings]"). `user` is the suggested באַניצער (note: `userInfo`).
+- **Collisions:**
+  - no keyword spelling (165 checked);
+  - no other entry's spelling or variant;
+  - merge check: 0 hard problems;
+  - `near.py`: nothing within unpointed edit distance 1.
+
+### (2) The sense of `set` in `set(_:forKey:)`
+
+- **The lexicon cannot settle this.** `set` has two suggested entries:
+  - `set`/`assign` → שטעלן (`keyword: true`, also the setter keyword);
+  - `set`/`collection` → מענגע.
+
+  A lexicon entry is a word's sense, not a symbol's. Word-level conversion of `set` is therefore
+  ambiguous by design (docs/lexicon-format.md §3.2, §5.1 step 3).
+- **The probe confirms it.** With the prepared lexicon, `to-yiddish` of a probe declaring
+  `func set(_ value: Bool, forKey defaultName: String)` warns
+  `"set" has several senses (שטעלן, מענגע) and no dictionary entry chooses one; it stays English in "set"`.
+- **The choice is made per symbol in `bibliotek/selection.yaml`, the input of dictionary 2.** Each
+  item may carry `senses: {<english word>: <sense tag>}` (docs/a-to-b.md, "W07" paragraph, R§6;
+  the format is pinned in docs/w07-test-plan.md, amendment 1). The generator applies it when it
+  converts that symbol's name. Existing examples:
+  - `selection.yaml:265` `{namespace: Foundation.NSMutableAttributedString, english: "setAttributedString(_:)", senses: {set: assign}}`;
+  - `selection.yaml:600` `{namespace: SwiftUI.Binding, english: "init(get:set:)", senses: {set: assign}}`;
+  - `selection.yaml:139`, `:152`, `:326`, `:596` and `:637` choose `collection` for `CharacterSet`,
+    `IndexSet` and the `Set` types.
+- **This belongs in a bibliotek/ file, not the lexicon,** so I did not prepare it as a file.
+  These are the proposed `bibliotek/selection.yaml` items for the library lane (task 0125's
+  owner). They go in the file's sorted order, next to the other `Foundation` /
+  `Foundation.U…` items:
+
+```yaml
+  - {namespace: Foundation, english: UserDefaults}
+  - {namespace: Foundation.UserDefaults, english: standard}
+  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)", senses: {set: assign}}
+```
+
+  The resulting manifest entry would be
+  `{namespace: "Foundation.UserDefaults", english: "set(_:forKey:)", yiddish: "שטעלן(_:פֿאַר־שליסל:)", kind: func}`.
+  So the line reads:
+  `״באַניצער־געוויינטלעכקייטן.סטאַנדאַרט.שטעלן(אמת, פֿאַר־שליסל: "AppleTextDirection")`.
+- **Notes for the library lane:**
+  - **`set(_:forKey:)` is an overload family.** `NSUserDefaults` declares `setObject:forKey:`,
+    `setInteger:forKey:`, `setFloat:`, `setDouble:`, `setBool:` and `setURL:forKey:`, and all
+    are imported as `set(_:forKey:)`. One selection item names the English signature they
+    share. Under D-0084 R1 every overload of it is wrapped. The sense choice must reach all of
+    them: the 0110 report lists "the sense choices of added siblings" as open, and the prototype
+    inherits the family's choice.
+  - **`standard` needs no sense.** It has one entry, סטאַנדאַרט.
+  - **The `for` in `forKey` is not the keyword.** Inside the label it is the word of the
+    canonical keyword `for` (פֿאַר), used as a name part. That is allowed, because a keyword and
+    a name with the same English share the Yiddish word (design doc, Keywords).
+
+### (3) The other words: all present (nothing added)
+
+| Word | Entry | Tier |
+|---|---|---|
+| for (in `forKey`) | פֿאַר (keyword `for`) | canonical |
+| key / Key | שליסל ("a key: of a dictionary, a key path, a keyboard key") | suggested |
+| standard | סטאַנדאַרט | suggested |
+| user | באַניצער | suggested |
+| navigation | נאַוויגאַציע | suggested |
+| split | צעשפּאַלטן | suggested |
+| view | בליק | suggested |
+| column | זײַל | suggested |
+| width | ברײט | suggested |
+| min | מינימום | suggested |
+| ideal | אידעאַל | suggested |
+| max | מאַקסימום | suggested |
+
+- Each word has one entry, and none is ambiguous.
+- `navigationSplitViewColumnWidth(min:ideal:max:)` is already selected
+  (`bibliotek/selection.yaml:817`). It is already wrapped:
+  `bibliotek/manifest.yaml:839` gives
+  `נאַוויגאַציע־צעשפּאַלטן־בליק־זײַל־ברײט(מינימום:אידעאַל:מאַקסימום:)`.
+- The probe converts it to the same name.
+
+### Checks (task 0125)
+
+```
+$ gikh lexicon --check /Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/lexicon
+/Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/lexicon: 1039 entries, 1095 candidates, no conflicts
+exit 0
+$ cd translate-d/root && gikh lexicon --keyword-table lexicon > ../kwtable-0125.swift
+keyword table: 115 rows (32 canonical, 83 suggested) of 115 keywords, 0 issues
+$ cmp ../kwtable-0125.swift Sources/GikhCore/Generated/CompiledKeywordTable.swift
+(identical)
+$ python3 -I merge_check.py lexicon     →  hard problems: 0
+$ gikh to-yiddish probe-0125/probe.swift -o out-0125 --lexicon translate-d/lexicon
+probe.swift:3:10: warning: "set" has several senses (שטעלן, מענגע) and no dictionary entry chooses one; it stays English in "set"
+to-yiddish: 1 files, 1 names stay English; untranslated words: none
+```
+
+The probe's output, with bidi marks stripped:
+
+```
+סטרוקטור ״באַניצער־געוויינטלעכקייטן
+    סטאַטיש באַשטימען סטאַנדאַרט = ״באַניצער־געוויינטלעכקייטן()
+    פֿונקציע set(_ ווערט: ״בול, פֿאַר־שליסל געוויינטלעך־נאָמען: ״שטריקל)
+    פֿונקציע נאַוויגאַציע־צעשפּאַלטן־בליק־זײַל־ברײט(מינימום: ״טאָפּל, אידעאַל: ״טאָפּל, מאַקסימום: ״טאָפּל)
+```
+
+The only English left is `set`. The selection item in (2) settles it. A probe file cannot carry
+a selection, so the end-to-end line conversion is the library lane's acceptance check.
+
+New scratch files (in `/Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/`):
+- `gen-0125.py`, `data-0125.txt`, `gen-0125.out`, `rows-0125.json`, `dropped-0125.json`;
+- `prev-suggested.yaml` and `prev-candidates.yaml`;
+- `kwtable-0125.swift` and `kwtable-0125.err`;
+- `probe-0125/`, `out-0125/`.
+
+No build directories were created.
+
+### Questions for the user (task 0125)
+
+5. **`Defaults`: which word?**
+   - געוויינטלעכקייטן, derived from `default` געוויינטלעך (my choice, low confidence);
+   - אײַנשטעלונגען, "settings": the idiomatic word, but SwiftUI's `Settings` would then need
+     another word;
+   - פּרעפֿערענצן, "preferences".
+6. **Two yuds or the ligature in געוויינטלעך and its derivatives?** `default`'s word is one of
+   only two official spellings in the lexicon with יי instead of ײ. I kept it, and the new word
+   follows it. If `default` moves to געווײנטלעך, `defaults` should move with it.
+7. **min/max next to minimum/maximum.** This extends question 4: `min` is מינימום, `max` is
+   מאַקסימום, `minimum` is מינדסטער and `maximum` is מאַקסימאַל. Four words for two ideas;
+   should they be aligned?
+
 VERDICT: DONE

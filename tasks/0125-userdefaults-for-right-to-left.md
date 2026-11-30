@@ -23,3 +23,16 @@ closed_reason = ""
 - The line `UserDefaults.standard.set(true, forKey: "AppleTextDirection")` converts to Mode B
   with no English outside the string, and back byte for byte.
 - Done by the library lane after task 0106 merges (one writer for the generator and `bibliotek/`).
+
+## Notes (translator, 2026-11-30)
+
+- The word: `defaults` געוויינטלעכקייטן (suggested, low confidence; QUESTIONS C11). Prepared files
+  `$CLAUDE_JOB_DIR/tmp/translate-d/lexicon/{suggested,candidates}.yaml`, SHA-256 `1e31f014…` and
+  `8a99ad8f…` (these replace the task 0123 hashes; a pure append).
+- The sense of `set` is chosen in `bibliotek/selection.yaml`, not the lexicon:
+  `{namespace: Foundation, english: UserDefaults}`,
+  `{namespace: Foundation.UserDefaults, english: standard}`,
+  `{namespace: Foundation.UserDefaults, english: "set(_:forKey:)", senses: {set: assign}}`.
+- `set(_:forKey:)` is an overload family (Object, Integer, Float, Double, Bool, URL): the sense
+  choice must reach every member that D-0084 item 1 adds.
+- `navigationSplitViewColumnWidth(min:ideal:max:)` is already selected and wrapped.

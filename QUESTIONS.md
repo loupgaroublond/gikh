@@ -724,6 +724,16 @@ they take effect when merged after task 0106, and nothing waits on your answer.
    מינדסטער־ווערט־צעטל next to מאַקסימאַל־ווערט־צעטל. Change one, to מינימאַל/מאַקסימאַל or to
    מינדסטער/מערסטער? Neither was changed.
 
+### C11. `Defaults`, for the apps' right-to-left line (task 0125)
+
+Suggested tier, low confidence: `defaults` געוויינטלעכקייטן, derived from the existing `default`
+געוויינטלעך, so `UserDefaults` reads ״באַניצער־געוויינטלעכקייטן. Nothing waits on your answer.
+
+1. Which word for `Defaults`? The more idiomatic אײַנשטעלונגען ("settings") was not used
+   because SwiftUI's `Settings` will need it.
+2. The געוויינטלעך family: two yuds or the ligature?
+3. As C10.4: align `min`/`max`/`minimum`/`maximum`?
+
 ## I. The example apps (W09)
 
 From the W09 plan (`docs/w09-test-plan.md` §3; D-0073). Each has a tentative answer; none blocks.
