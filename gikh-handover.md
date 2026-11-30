@@ -434,6 +434,11 @@ At most 4 heavy builds and 2 full check runs run at once (D-0091): beyond that t
 gets slower (load 230 to 480 on 10 cores was measured with 9 to 14 building lanes). Parallel lanes
 are otherwise safe: nothing shared between workspaces breaks a build.
 
+`gikh bridge --generate` (regenerating the wrapper library) is authorized by the user for the
+orchestrator and every subagent (2026-11-30, after one lane's run of it was refused by the
+permission system). A refusal of any other command is still reported to the user and not worked
+around, by the lane or by the orchestrator on its behalf.
+
 ### Agents with large contexts
 
 The user's rule (2026-11-30), lower priority than the build itself: an agent whose context has passed about 250,000 tokens is retired and replaced.
