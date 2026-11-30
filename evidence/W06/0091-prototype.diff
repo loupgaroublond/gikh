@@ -1,0 +1,94 @@
+diff -ru Sources/GikhCore/AToBConverter.swift Sources/GikhCore/AToBConverter.swift
+--- Sources/GikhCore/AToBConverter.swift	2026-11-29 21:42:37
++++ Sources/GikhCore/AToBConverter.swift	2026-11-29 22:05:04
+@@ -300,6 +300,12 @@
+             let bare = decorated.bare
+             let (role, _) = ModeBRoles.role(of: token)
+             let at = range.lowerBound
++            // PROTOTYPE (task 0091 N2): availability platform names stay as written.
++            if token.keyPathInParent == \PlatformVersionSyntax.platform
++                || token.keyPathInParent == \AvailabilityArgumentSyntax.argument
++            {
++                return
++            }
+ 
+             // 1. Kept names.
+             if role == .compilationCondition {
+diff -ru Sources/GikhCore/BToAConverter.swift Sources/GikhCore/BToAConverter.swift
+--- Sources/GikhCore/BToAConverter.swift	2026-11-29 21:42:37
++++ Sources/GikhCore/BToAConverter.swift	2026-11-29 22:05:41
+@@ -38,8 +38,21 @@
+         }
+         // 3. Output.
+         let text = converter.run()
+-        return BToAResult(
+-            text: text, warnings: warnings + converter.warnings, keywordVariants: formatted.keywordVariants)
++        // PROTOTYPE (task 0091): positions back to the input, token by token.
++        var back: [Int: TextPosition] = [:]
++        if let original = try? ModeBLexer(keywords: dictionaries.keywords).lex(modeB) {
++            let a = original.tokens.filter { $0.kind != .marker }
++            let b = lexed.tokens.filter { $0.kind != .marker }
++            if a.count == b.count {
++                for (x, y) in zip(a, b) { back[y.range.start.offset] = x.range.start }
++            }
++        }
++        let all = (warnings + converter.warnings).map { w -> ABWarning in
++            var w = w
++            if let p = back[w.position.offset] { w.position = p }
++            return w
++        }
++        return BToAResult(text: text, warnings: all, keywordVariants: formatted.keywordVariants)
+     }
+ 
+     /// A signature group (§6.2 step 3).
+diff -ru Sources/GikhCore/ProjectDictionaryLoader.swift Sources/GikhCore/ProjectDictionaryLoader.swift
+--- Sources/GikhCore/ProjectDictionaryLoader.swift	2026-11-29 21:42:37
++++ Sources/GikhCore/ProjectDictionaryLoader.swift	2026-11-29 22:04:52
+@@ -77,7 +77,7 @@
+     /// The validated entries of a project dictionary, in file order (docs/lexicon-format.md 8).
+     static func entries(_ source: SourceText) throws(GikhError) -> [DictionaryEntry] {
+         let yaml = try YAMLFile(source)
+-        let items = try YAMLTopLevel.read(yaml, knownKeys: ["format", "names"], tier: nil, listKey: "names")
++        let items = try YAMLTopLevel.read(yaml, knownKeys: ["format", "names"], tier: nil, listKey: "names", emptyListAllowed: true)
+         var result: [DictionaryEntry] = []
+         for item in items {
+             let location = item.location
+diff -ru Sources/GikhCore/YAMLFile.swift Sources/GikhCore/YAMLFile.swift
+--- Sources/GikhCore/YAMLFile.swift	2026-11-29 21:42:37
++++ Sources/GikhCore/YAMLFile.swift	2026-11-29 22:04:52
+@@ -136,7 +136,7 @@
+     /// The file-level rules of docs/lexicon-format.md 6.1, in order. Returns the list items as
+     /// entries located at their `-` lines.
+     static func read(
+-        _ yaml: YAMLFile, knownKeys: [String], tier: Tier?, listKey: String
++        _ yaml: YAMLFile, knownKeys: [String], tier: Tier?, listKey: String, emptyListAllowed: Bool = false
+     ) throws(GikhError) -> [YAMLEntry] {
+         guard let root = yaml.root, case .mapping(let mapping) = root else {
+             throw .notAMapping(yaml.documentLocation)
+@@ -170,6 +170,7 @@
+         }
+         // the list
+         guard let list = lookup(listKey) else { throw .missingKey(yaml.documentLocation, key: listKey) }
++        if emptyListAllowed, list.value.scalarText == "" { return [] }
+         guard case .sequence(let sequence) = list.value else {
+             throw .wrongType(yaml.location(yaml.line(of: list.key)), key: listKey, expected: .list)
+         }
+diff -ru Sources/gikh/TranspileCommands.swift Sources/gikh/TranspileCommands.swift
+--- Sources/gikh/TranspileCommands.swift	2026-11-29 21:42:37
++++ Sources/gikh/TranspileCommands.swift	2026-11-29 22:07:27
+@@ -377,10 +377,12 @@
+             index = try CompilerIndex.load(storePath: absoluteURL(store).path)
+         } catch {
+             switch error {
+-            case .libraryNotFound(let detail): printError("gikh: to-english: cannot load libIndexStore: \(detail)")
+-            case .storeUnreadable(let path, let message): printError("gikh: to-english: cannot read the index store \(path): \(message)")
++            case .libraryNotFound(let detail):
++                printError("gikh: to-english: warning: cannot load libIndexStore (\(detail)); going on without the index")
++            case .storeUnreadable(let path, let message):
++                printError("gikh: to-english: warning: cannot read the index store \(path) (\(message)); going on without the index")
+             }
+-            return 1
++            index = nil
+         }
+     }
+     var failed = false

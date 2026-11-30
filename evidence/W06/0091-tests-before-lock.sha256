@@ -1,0 +1,6 @@
+a74966a54fb16e9c63bf1a845d83b2ec59488be96efa95157bbdfe6363f1eaac  Tests/Fixtures/W06/small-points/held/W06_11_SmallPoints.swift.txt
+8c9bc392b3f6e4745c4b364f0d8c6613ab54235e926060898cf7b62433152ddd  Tests/Fixtures/W06/small-points/lexicon/canonical.yaml
+e05816ed06afc1a91f0d958a6dc833ff90a66062e7558e4fd671c3121443d7f5  Tests/Fixtures/W06/small-points/lexicon/suggested.yaml
+1eeb183e0c81738d73f519496d9289b78edddd032af1b540652a761021473e5d  Tests/Fixtures/W06/small-points/lexicon/candidates.yaml
+e0871ef5678214e31460078b7103d8c3f5c28670ecfd772ce6b176122bcbbe02  Tests/Fixtures/W06/small-points/mode-a/availability.swift
+fa1a589afa60e54ec7db0c49488f692e1a61576b8c0b7f374716036023a2c2b6  scripts/checks/W06.9.sh
