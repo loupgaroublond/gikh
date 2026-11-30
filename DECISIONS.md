@@ -1769,3 +1769,30 @@ Newest entries are at the bottom. IDs are never reused.
   decided otherwise. **Left open by the review, in task 0106:** the refusal of wrappers of
   disfavored originals does not read computed properties (three such wrappers pass that one
   cross-check today), and the new step has no minimum on its own counts.
+
+## D-0060 — A disfavored original stays English until the user decides how it gets a Yiddish form (tentative)
+
+- **Date:** 2026-11-29
+- **Decided by:** orchestrator (claude-fable-5-2), from impl-w07's report on task 0105; a
+  question for the user (`QUESTIONS.md` H7)
+- **Tasks:** tasks/0107-fallback-disfavored-original.md
+- **Decision:** D-0057 item 1 does not wrap an original that is itself
+  `@_disfavoredOverload` (84 symbols): a wrapper of it would tie with it, and the attribute has
+  only one level. The price was not seen when D-0057 was written: SwiftUI marks most of its
+  overloads that take a title as a `String` this way, so `Label(title, systemImage:)`,
+  `Button(title, systemImage:)`, `Toggle(title, isOn:)` and `navigationTitle(title)` with a
+  `String` variable have no Yiddish call. (With a string literal the call takes the
+  localized-key overload, which is wrapped.) For now these symbols are a fallback class of
+  their own, `disfavored-original` in spirit though recorded under `unsupported-feature`, with
+  task 0107: such a call cannot be written in Yiddish yet, and the example apps show 19 compile
+  errors from it. Also accepted from the same report: an initializer or subscript whose labels
+  are all `_` keeps the reason `no-rename-needed` even when disfavored; the derivation tells
+  repeated declarations apart by their extension's `where` clause too; `ViewModifier.Content`
+  joins the selection; the class-static receiver is written `Module.Type.`.
+- **Alternatives:** wrap such an original under a different Yiddish base name (possible for
+  functions, impossible for `init`); have B→C write the call in English when the index says the
+  argument is a `String` (needs a build; W08's index reader could serve); keep wrapping them
+  and accept ambiguous calls (rejected: D-0057).
+- **Why:** importing the library must not break code that compiles without it; that outranks
+  having a Yiddish form for every overload. Which of the alternatives gives these calls a
+  Yiddish form is a question about the language's surface, so the user decides.

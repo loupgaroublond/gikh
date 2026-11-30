@@ -643,3 +643,16 @@ naturally for weather; units are abbreviated (מ״מ, שע׳); Yiddish dates in 
 system's `yi` locale, whose spelling is not always YIVO; comments were translated too, which
 cost some precision where they named files. Details are points 4 to 9 of the report.
 
+### H7. Framework calls that have no Yiddish form: titles given as a `String`
+
+SwiftUI has two overloads of `Label(_:systemImage:)`, `Button(_:systemImage:)`, `Toggle(_:isOn:)`,
+`navigationTitle(_:)` and the like: one for a string literal (a localized key) and one for a
+`String` value, and it marks the second as "use only if nothing else fits". A wrapper of such an
+overload cannot be told apart from it by the compiler, so calls became ambiguous.
+**Default in use (D-0057, D-0060):** these 84 overloads are not wrapped; a call that needs one
+(`Label(title, systemImage: "book")` with `title` a variable) cannot be written in Yiddish yet and
+is listed as a fallback (task 0107). **The other choices:** give them their own Yiddish names;
+or let the transpiler write such a call in English after asking the compiler what type the
+argument has. **Cost of changing later:** moderate; the generator and, for the second choice,
+B→C.
+
