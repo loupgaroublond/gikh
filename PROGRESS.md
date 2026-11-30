@@ -182,7 +182,6 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | checks-w09b (opus) | W09 lane L1: finishing the W09 check scripts from the braindump `evidence/handoffs/checks-w09.md` | `.worktrees/w09-checks` | `evidence/W09/checks-report.md` (in the workspace) | 21:30Z |
 | checks-w08b | W08 checks: regenerate the 55 goldens once against `6eaa06a`, run every W08 check twice, rewrite the before-lock hash list | `.worktrees/w08-checks` | `evidence/W08/checks-fix-report.md` | 19:30Z |
 | parallel-probe (opus) | 0112: is anything shared between workspaces that makes parallel builds unsafe (the user's instruction) | scratch copies only | `evidence/W00/parallel-builds-report.md` | 21:30Z |
-| translate-d (opus) | 0123: the 11 words the overload families need (suggested and candidates tiers only) | scratch | `evidence/translations/families-words-report.md` | 19:30Z |
 
 **W09 is planned (`docs/w09-test-plan.md`, D-0073).** Measured at the head by the design agent: the five apps go to Yiddish and back byte for byte (42 of 42 files); their Mode C has 134 per-file compile errors, 65 once the prepared words and the four types are in; the plan maps each of the 65 to a work item (P1 to P15). No app is converted for good until check W09.0 shows 0 errors. Lanes L1 and L2 are running, L5 has delivered; L6 (the `Examples/` skeletons) starts when disk allows; L0 (launching the English originals) follows the W05 rerun.
 

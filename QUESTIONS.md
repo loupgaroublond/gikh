@@ -707,6 +707,23 @@ or let the transpiler write such a call in English after asking the compiler wha
 argument has. **Cost of changing later:** moderate; the generator and, for the second choice,
 B→C.
 
+### C10. Five words for the overload families (task 0123)
+
+Suggested tier, drafted by the translator (`evidence/translations/families-words-report.md`);
+they take effect when merged after task 0106, and nothing waits on your answer.
+`criteria` קריטעריעס, `indicators` אינדיקאַטאָרן, `neutral` נײטראַל, `ticks` קרעסלעך,
+`kinds` סאָרטן.
+
+1. `indicators`: the loan אינדיקאַטאָרן, or the native אָנווײַזערס (echoing ווײַזט in
+   `showsIndicators`)?
+2. `criteria`: is קריטעריעס the plural you want, or קריטעריומען, or a native word such as
+   קענצײכנס?
+3. `neutral`: the ligature spelling נײטראַל with נייטראַל as a variant, as for the lexicon's
+   other ײ words?
+4. `minimum` מינדסטער (native) and `maximum` מאַקסימאַל (loan) are not parallel; a Slider reads
+   מינדסטער־ווערט־צעטל next to מאַקסימאַל־ווערט־צעטל. Change one, to מינימאַל/מאַקסימאַל or to
+   מינדסטער/מערסטער? Neither was changed.
+
 ## I. The example apps (W09)
 
 From the W09 plan (`docs/w09-test-plan.md` §3; D-0073). Each has a tentative answer; none blocks.
