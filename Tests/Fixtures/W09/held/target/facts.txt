@@ -5,3 +5,27 @@ property	״מיט־אנהייב	איידי	id
 property	״ארבעטס־פלאץ	איידי	id
 memberwise	״רעצעפט
 memberwise	״פונקט
+declared	איידי
+declared	גרייס
+declared	ווייזן
+declared	מאך
+declared	נאמען
+declared	ענלעך
+declared	ערשטער
+declared	צייל
+declared	ק
+declared	״אינעווייניק
+declared	״אנדער
+declared	״ארבעטס־פלאץ
+declared	״מיט־אנהייב
+declared	״פונקט
+declared	״רעצעפט
+own-member	func	גרייס()
+own-member	func	ווייזן()
+own-member	func	ענלעך(_:)
+own-member	func	ערשטער()
+own-member	func	צייל()
+own-member	func	ק()
+own-member	init	(איידי:)
+own-member	var	איידי
+own-member	var	נאמען

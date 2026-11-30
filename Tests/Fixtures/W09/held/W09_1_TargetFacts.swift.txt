@@ -36,7 +36,9 @@
 //
 // The facts file: UTF-8, `\n` line ends, final `\n`; the first line `gikh-target-facts 1`; then one
 // line `property<TAB><type><TAB><yiddish><TAB><english>` per renamed property, then one line
-// `memberwise<TAB><type>` per memberwise type; fields escaped as in the source map (`\\`, `\t`,
+// `memberwise<TAB><type>` per memberwise type, then the `declared`, `own-member` and `own-case`
+// lines of task 0120 (API and rules: Tests/Fixtures/T0120/held/T0120_TargetDeclarations.swift.txt;
+// facts.txt here includes them); fields escaped as in the source map (`\\`, `\t`,
 // `\n`, `\r`). `parse` refuses anything else with `.malformed(line:)`: the number of the first
 // bad line, where a last line without its `\n` is bad (an empty text is line 1).
 //
