@@ -2378,3 +2378,27 @@ Newest entries are at the bottom. IDs are never reused.
   AppKit content alike and says what it costs in wrappers and words.
 - **Why it matters beyond looks:** the viewer shows right-to-left source text; a left-to-right
   window around it is the wrong frame for W10's screenshots.
+
+## D-0080 — Task 0104 review: fallback rules get a target-wide set of declared names
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), on the independent review
+  `evidence/W04/0104-review.md` (accept with follow-ups, no must-fix)
+- **Tasks:** tasks/0120-0104-review-follow-ups.md; corrects D-0078 item 1 and task 0118's
+  preferred replacement
+- **Decision:**
+  1. The import heuristic of D-0078 item 1 stays. What it lacks is knowledge of the other files:
+     the three fallback rules (variadic, override, enum-case pattern) consult the set of names
+     declared anywhere in the target, built by the per-target prepass the W09 plan already adds.
+  2. Task 0118's alternative ("rewrite only when the target links the library") is dropped. In
+     the W04.11 A3 setup (own wrapper plus library) it would silently move the call from the
+     wrapper's `דרוקן` to Swift's `print`, and the check would still pass.
+  3. A qualified call `״גיך.דרוקן(…)` always means the library's and always compiles, import or
+     not, own declaration or not. D-0078's stated workaround did not compile; that is a bug (F2),
+     not a change of rule.
+  4. A library directory is "found" only if every wrapper module the umbrella imports is there
+     (F4).
+- **Why:** F1 is a silent change of meaning, the worst kind; F2 to F4 are compile errors or wrong
+  error text. None blocks the five apps today (each app's own declarations are checked by W09.0),
+  so the work rides with the W09 B→C lane and its single writer.
+- **Tentative because:** the user has not seen it.

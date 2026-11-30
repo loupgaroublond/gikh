@@ -1,16 +1,16 @@
 +++
 id = "0104"
 title = "gikh compile does not link ביבליאָטעק, though the design says it always does"
-status = "review"
+status = "done"
 waypoint = "W09"
 kind = "feature"
 priority = 1
-owner = "reviewer-0104 (opus)"
+owner = ""
 depends_on = []
 created = 2026-11-29T21:33:42Z
-updated = 2026-11-29T21:33:42Z
-evidence = ["evidence/W07/implementation-report.md"]
-closed_reason = ""
+updated = 2026-11-30T17:00:00Z
+evidence = ["evidence/W04/0104-implementation-report.md", "evidence/W04/0104-review.md"]
+closed_reason = "Implemented (D-0078), verified by the orchestrator, independently reviewed: accept with follow-ups (task 0120)"
 +++
 
 From the W07 implementation report (§6 item 7, §9). `docs/bibliotek-generator.md` §16.1 item 3 says
