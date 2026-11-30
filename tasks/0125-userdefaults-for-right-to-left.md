@@ -36,3 +36,6 @@ closed_reason = ""
 - `set(_:forKey:)` is an overload family (Object, Integer, Float, Double, Bool, URL): the sense
   choice must reach every member that D-0084 item 1 adds.
 - `navigationSplitViewColumnWidth(min:ideal:max:)` is already selected and wrapped.
+
+Also for this lane (W09 checks finding F2, task 0130): select and wrap `CGPoint.y` if the scan still
+reports it, and `DismissAction.callAsFunction()`.
