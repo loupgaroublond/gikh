@@ -160,12 +160,12 @@ fixes the example apps force in W09. The GUI checks that were queued behind the 
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T05:45Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T16:35Z (every agent was cut off by the usage limit from about 07:10Z to 16:25Z; four were resumed, three hand over by braindump for context size):
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | orchestrator | 0056: **`w04-done`, `w05-done`, `w06-done` are tagged and pushed** (full checks with the GUI check: 55 of 55, 62 of 62, 71 of 71). Next, not started: the English originals of the four GUI apps launched and screenshotted (W09x.2), the W05.7 screenshots | `.worktrees/checks` | none running | n/a |
-| tests-0116 (opus) | 0116: tests first for the W08 review's follow-ups (D-0072). The review (`evidence/W08/review.md`) accepts W08 with follow-ups: nothing bent, 665 tests pass on the reviewer's copy, no write can reach the canonical lexicon | `.worktrees/t0116` | `evidence/W08/0116-tests-report.md` (in the workspace) | 10:45Z |
+| impl-0116 (opus) | 0116: the fix against the 32 tests locked at `84d21a1` (18 fail until it lands; rules in D-0072 and D-0077) | `.worktrees/t0116-impl` | `evidence/W08/0116-implementation-report.md` (in the workspace) | 20:30Z |
 | tests-w09-btoc (opus) | W09 lane L2: tests first for the transpiler items P7 to P12 of `docs/w09-test-plan.md` (requirement labels and refinement, renamed stored properties, implicit names, three new fallback classes, the fallback report) | `.worktrees/w09-btoc-tests` | `evidence/W09/btoc-tests-report.md` (in the workspace) | 12:10Z |
 | checks-w09 (opus) | W09 lane L1: the W09 check scripts (W09.0, W09x.1 to .12) and shared helpers, exercised against a throwaway `Examples/` tree | `.worktrees/w09-checks` | `evidence/W09/checks-report.md` (in the workspace) | 12:10Z |
 | checks-w08b (opus) | 0109: the corrected W08 scripts and the five apps' goldens are delivered (all four checks pass against the implementation in a scratch copy; W08.4 reduced from three generations to two without losing its negative control). Before the lock: the comparison of the scan tables with the hand-written `SYMBOLS.md` files (the test plan requires it), then the goldens regenerated once the regeneration lane has merged | `.worktrees/w08-checks` | `evidence/W08/checks-fix-report.md` (in the workspace) | 09:45Z |

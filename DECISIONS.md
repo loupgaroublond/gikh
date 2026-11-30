@@ -2301,3 +2301,33 @@ Newest entries are at the bottom. IDs are never reused.
 - **With D-0075:** the H2 change to `W07.8.sh` (review 17) applies on top of this one in the
   same merge as the generator's H2 fix. The reviewer verified the combined file (SHA-256
   `754980ce…`) is exactly the two diffs in either order.
+
+## D-0077 — Task 0116: the unreachable respelling paths of `lexicon --add` are removed; an argument label may be a keyword's word (tentative)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), on the tests author's report
+  (`evidence/W08/0116-tests-report.md` §4, §6)
+- **Tasks:** tasks/0116-w08-review-follow-ups.md
+- **Withdraws:** D-0064 item 4
+- **Decision:**
+  1. `gikh lexicon --add` loses its respelling note and its refusal of words that merge after
+     respelling (D-0064 item 4). With a lexicon the compiled spelling table was generated from,
+     neither can happen: the compiled table is byte-identical to one regenerated from
+     `lexicon/`, and no lexicon word is a recorded variant. They fire only with a lexicon the
+     tool was not built from. `--lexicon` on a foreign lexicon is still refused by D-0054's own
+     check.
+  2. D-0072 item 1 applies to the base name of an entry, not to its argument labels. A label
+     that is a keyword's word is accepted: Swift's own labels are often keywords (`in:`, `for:`,
+     `where:`), their Yiddish words are the keywords' words, and A→B writes labels by another
+     path that allows it.
+  3. The other choices of the report's §6 stand: what "keyword" and "any of its spellings" mean
+     for the refusal (every row of the compiled keyword table, through the compiled spelling
+     table); the exit statuses and message prefixes the tests require; exact wording left to
+     the implementer.
+  4. **Order for W08's goldens:** the five apps' expected scan outputs are regenerated and
+     locked once, after both the library regeneration and the task 0116 fix have merged,
+     because the fix removes the rows that come from argument labels (D-0072 item 4). `w08-done`
+     follows that lock and a full check.
+- **Why:** item 1: code that cannot run cannot be tested, and the note was also wrong for a
+  keyword's variant. Item 2: refusing labels would make ordinary framework labels impossible
+  to add. Item 4: locking first would need a lock change a few hours later.
