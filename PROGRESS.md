@@ -17,8 +17,8 @@ Run every check: `scripts/check.sh`.
 | **W02** Orthography and lexicon core | Orthography and lexicon rules, implemented and proven | **done** — tag `w02-done` (`abd5e30`), pushed |
 | **W03** Mode B lexer and parsing | Mode B text → parse tree with every name's role known | **done** — tag `w03-done` (`d07dceb`), pushed |
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | **done: tagged `w04-done` at `f018fdd`** (full check with the GUI check, 55 of 55, `evidence/W04/check.log`; the hello app's screenshot `evidence/W04/hello-app.png`); independently reviewed |
-| **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | implemented, every non-GUI check passes, independently reviewed (agrees); **not tagged**: follows `w04-done` |
-| **W06** A↔B | Import English Swift; render Yiddish for English readers | implemented, every non-GUI check passes, independently reviewed twice (agrees); **not tagged**: follows `w05-done` |
+| **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | **done: tagged `w05-done` at `6e4243a`** (full check with the GUI check, 62 of 62, `evidence/W05/check.log`); independently reviewed |
+| **W06** A↔B | Import English Swift; render Yiddish for English readers | **done: tagged `w06-done` at `6ba4e1f`** (full check with the GUI check, 71 of 71, `evidence/W06/check.log`); independently reviewed twice |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes, independently reviewed three times (agrees); **not tagged**: follows `w06-done` |
 | **W08** Tooling | The rest of the command-line tools | design accepted (D-0040, D-0064), tests locked, checks written; implementation in progress ◀ WE ARE HERE |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
@@ -164,7 +164,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| orchestrator | 0056: the full `check.sh --log` with the GUI checks. **W04 at `f018fdd`: 55 passed, 0 failed; tagged `w04-done` and pushed.** W06 at `6ba4e1f`: 71 passed, 0 failed (tag after W05). W05 at `6e4243a`: the rerun is going (the first clean run lost W04.5 while the volume was full); then `w05-done` and `w06-done`. After that: the English originals of the four GUI apps and the W05.7 screenshots | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/gui/run4.log` | 07:15Z |
+| orchestrator | 0056: **`w04-done`, `w05-done`, `w06-done` are tagged and pushed** (full checks with the GUI check: 55 of 55, 62 of 62, 71 of 71). Next, not started: the English originals of the four GUI apps launched and screenshotted (W09x.2), the W05.7 screenshots | `.worktrees/checks` | none running | n/a |
 | tests-0116 (opus) | 0116: tests first for the W08 review's follow-ups (D-0072). The review (`evidence/W08/review.md`) accepts W08 with follow-ups: nothing bent, 665 tests pass on the reviewer's copy, no write can reach the canonical lexicon | `.worktrees/t0116` | `evidence/W08/0116-tests-report.md` (in the workspace) | 10:45Z |
 | tests-w09-btoc (opus) | W09 lane L2: tests first for the transpiler items P7 to P12 of `docs/w09-test-plan.md` (requirement labels and refinement, renamed stored properties, implicit names, three new fallback classes, the fallback report) | `.worktrees/w09-btoc-tests` | `evidence/W09/btoc-tests-report.md` (in the workspace) | 12:10Z |
 | checks-w09 (opus) | W09 lane L1: the W09 check scripts (W09.0, W09x.1 to .12) and shared helpers, exercised against a throwaway `Examples/` tree | `.worktrees/w09-checks` | `evidence/W09/checks-report.md` (in the workspace) | 12:10Z |

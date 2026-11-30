@@ -68,3 +68,5 @@ the xcodebuild output has no 'error:' line naming error-app/Sources/main.gikh:13
 # - The same check passed at the same commit in the earlier flagged run (05:03Z to 05:16Z, 62 passed)
 #   and at 6ba4e1f (05:17Z to 05:37Z).
 # - Rerun: queued after the W04 run, with nothing else changed. Result is appended below.
+
+# Rerun (orchestrator, 06:26Z to 07:08Z, 16 GB free, load average about 350): the full check at 6e4243a passed, 62 of 62, W04.5 included. The failure did not reproduce; with the timing above, the full volume is taken as its cause.
