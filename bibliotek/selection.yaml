@@ -60,6 +60,7 @@ symbols:
   - {namespace: Charts, english: AreaMark}
   - {namespace: Charts, english: AxisGridLine}
   - {namespace: Charts, english: AxisMarkPosition}
+  - {namespace: Charts, english: AxisMarkValues}
   - {namespace: Charts, english: AxisMarks}
   - {namespace: Charts, english: AxisTick}
   - {namespace: Charts, english: AxisValue}
@@ -71,12 +72,14 @@ symbols:
   - {namespace: Charts, english: ChartProxy}
   - {namespace: Charts, english: InterpolationMethod}
   - {namespace: Charts, english: LineMark}
+  - {namespace: Charts, english: MarkDimension}
   - {namespace: Charts, english: MarkStackingMethod}
   - {namespace: Charts, english: PlottableValue}
   - {namespace: Charts, english: PointMark}
   - {namespace: Charts, english: RectangleMark}
   - {namespace: Charts, english: RuleMark}
   - {namespace: Charts, english: SectorMark}
+  - {namespace: Charts.AnnotationOverflowResolution, english: Strategy}
   - {namespace: Charts.AnnotationOverflowResolution, english: "init(x:y:)"}
   - {namespace: Charts.AnnotationOverflowResolution.Boundary, english: chart}
   - {namespace: Charts.AnnotationOverflowResolution.Strategy, english: disabled}
@@ -171,6 +174,7 @@ symbols:
   - {namespace: Foundation.CGFloat, english: infinity}
   - {namespace: Foundation.CGPoint, english: "init(x:y:)"}
   - {namespace: Foundation.CGPoint, english: x}
+  - {namespace: Foundation.CGPoint, english: y}
   - {namespace: Foundation.CGRect, english: maxY}
   - {namespace: Foundation.CGRect, english: midX}
   - {namespace: Foundation.CGRect, english: midY}
@@ -483,6 +487,7 @@ symbols:
   - {namespace: SwiftData.Schema.Relationship.DeleteRule, english: nullify}
   - {namespace: SwiftUI, english: Alignment}
   - {namespace: SwiftUI, english: Anchor}
+  - {namespace: SwiftUI, english: Angle}
   - {namespace: SwiftUI, english: AngularGradient}
   - {namespace: SwiftUI, english: Animation}
   - {namespace: SwiftUI, english: App}

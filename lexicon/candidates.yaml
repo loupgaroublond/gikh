@@ -7458,3 +7458,416 @@ entries:
     register: common
     etymology: "פֿאַראַרבעטן (process, work up) + -ונג, as German Verarbeitung."
     alternatives: [באַאַרבעטונג, פּראָצעסירונג]
+
+  # ---- Words missing from the generated library (drafted 2026-11-29): the option placed in suggested.yaml, with the
+  # alternatives considered listed in `alternatives`.
+
+  - yiddish: צעגלידערונג
+    english: parsing
+    note: "Candidate placed in suggested.yaml. Same root as the suggested parse צעגלידערן; -ונג noun as for formatting, encoding."
+    origin: germanic
+    register: common
+    etymology: "Noun of צעגלידערן (to parse; the suggested `parse`), like פֿאָרמאַטירונג from פֿאָרמאַטירן."
+    alternatives: [פּאַרסירונג]
+
+  - yiddish: באַניץ
+    english: usage
+    note: "Candidate placed in suggested.yaml. The plain noun for 'use'; the verb ניצן is already in `uses` ניצט."
+    origin: germanic
+    register: common
+    etymology: "באַניץ (use, usage), from באַניצן; YIVO standard."
+    alternatives: [ניצונג, אָנווענדונג]
+
+  - yiddish: פֿאָרווײַזן
+    english: display
+    note: "Candidate placed in suggested.yaml. ווײַזן is show and געוויזן is displayed; פֿאָרווײַזן is the verb 'to display, exhibit'."
+    origin: germanic
+    register: common
+    etymology: "פֿאָר- + ווײַזן (show): to display, exhibit."
+    alternatives: [אַרויסווײַזן, אויסשטעלן]
+
+  - yiddish: אונטערבאַפֿעל
+    english: subcommand
+    note: Candidate placed in suggested.yaml. Singular of the existing subcommands entry.
+    origin: germanic
+    register: coined
+    etymology: "אונטער- + באַפֿעל (command), singular of the suggested אונטערבאַפֿעלן."
+
+  - yiddish: נעמען
+    english: names
+    note: Candidate placed in suggested.yaml. The standard plural of the suggested name נאָמען.
+    origin: germanic
+    register: common
+    etymology: "Plural of נאָמען (name), YIVO."
+
+  - yiddish: צונעמען
+    english: aliases
+    note: "Candidate placed in suggested.yaml. Parallel to names נעמען; צונאָמען is the everyday 'by-name, alias'."
+    origin: germanic
+    register: common
+    etymology: "Plural of צונאָמען (nickname, by-name)."
+    alternatives: [פּסעוודאָנימען, אַליאַסן]
+
+  - yiddish: אײנציק
+    english: single
+    note: Candidate placed in suggested.yaml. The standard word; unique is the different אײנציקאַרטיק.
+    origin: germanic
+    register: common
+    etymology: "איינציק (single, sole), YIVO; ײ as the ligature (question A1)."
+    alternatives: [אײנצלנע]
+
+  - yiddish: גרענעץ
+    english: bound
+    note: "Candidate placed in suggested.yaml. Singular of the existing bounds entry, so lowerBound = נידעריקער־גרענעץ."
+    origin: germanic
+    register: common
+    etymology: "גרענעץ (border, limit), singular of the suggested bounds גרענעצן."
+
+  - yiddish: פֿאָרויסשטעלונג
+    english: preset
+    note: Candidate placed in suggested.yaml. No established Yiddish term; built like the suggested preview פֿאָרויסבליק.
+    origin: germanic
+    register: coined
+    etymology: "פֿאָרויס (ahead, as in preview פֿאָרויסבליק) + שטעלונג (setting): a setting made in advance."
+    alternatives: [פֿאַרבאַשטימונג, פּרעסעט]
+
+  - yiddish: פֿיל
+    english: multi
+    note: "Candidate placed in suggested.yaml. Yiddish forms multi- compounds with פֿיל-; standalone it reads 'many'."
+    origin: germanic
+    register: common
+    etymology: "פֿיל (many), the Yiddish compounding prefix for multi- (פֿילזײַטיק, פֿילפֿאַרביק)."
+    alternatives: [מער, מולטי]
+
+  - yiddish: צונויפֿשטויס
+    english: collision
+    note: Candidate placed in suggested.yaml. The standard word for a collision.
+    origin: germanic
+    register: common
+    etymology: "צונויפֿ- + שטויס (push): collision, YIVO."
+    alternatives: [קאָליזיע]
+
+  - yiddish: אָריענטאַציע
+    english: orientation
+    note: "Candidate placed in suggested.yaml. The internationalism, as the lexicon does for technical nouns (אָריענטאַציע like ספּעציפֿיקאַציע)."
+    origin: loanword
+    register: technical
+    etymology: International.
+
+  - yiddish: פֿאַרנעם
+    english: span
+    note: "Candidate placed in suggested.yaml. שפּאַן is already the suggested stride, so span takes פֿאַרנעם (offered earlier as an alternative for range)."
+    origin: germanic
+    register: common
+    etymology: "פֿאַרנעם (extent, scope)."
+    alternatives: [אויסשפּרייט]
+
+  - yiddish: אויסנווײניק
+    english: outer
+    note: Candidate placed in suggested.yaml. The exact counterpart of inner.
+    origin: germanic
+    register: common
+    etymology: "אויסנווייניק (outer, outside), YIVO; pairs with the suggested inner אינעווײניק."
+    alternatives: [דרויסנדיק]
+
+  - yiddish: אַרומדרײענדיק
+    english: wrapping
+    note: "Candidate placed in suggested.yaml. Here wrap means cycle round, not package; wrapped (`wrappedValue`) is the different אײַנגעוויקלט."
+    origin: germanic
+    register: coined
+    etymology: "אַרום (around) + דרייענדיק (turning): going round."
+    alternatives: [אַרומגײענדיק]
+
+  - yiddish: באַניצער
+    english: user
+    note: Candidate placed in suggested.yaml. Standard; also the word the design and format docs illustrate with.
+    origin: germanic
+    register: common
+    etymology: "באַניצער (user), from באַניצן; the design doc's own example word."
+    alternatives: [ניצער]
+
+  - yiddish: תּקופֿה
+    english: era
+    note: Candidate placed in suggested.yaml. The standard Yiddish word for an era.
+    origin: hebrew
+    register: common
+    etymology: "תּקופֿה (era, period), from Hebrew."
+    alternatives: [עפּאָכע]
+
+  - yiddish: נאַנאָסעקונדע
+    english: nanosecond
+    note: Candidate placed in suggested.yaml. Built on the existing second.
+    origin: loanword
+    register: technical
+    etymology: נאַנאָ- + the suggested סעקונדע (second).
+
+  - yiddish: וואָכנטאָג
+    english: weekday
+    note: "Candidate placed in suggested.yaml. Built from the existing week and day. In Yiddish usage וואָכנטאָג also means 'working day' as against Shabbos; the API means any day of the week."
+    origin: germanic
+    register: common
+    etymology: "וואָך (week) + טאָג (day), YIVO וואָכנטאָג."
+    alternatives: [וואָכטאָג]
+
+  - yiddish: אָרדינאַל
+    english: ordinal
+    note: Candidate placed in suggested.yaml. The grammar term; סדרצאָל is a native alternative.
+    origin: loanword
+    register: technical
+    etymology: Latin ordinalis; grammar term (אָרדינאַל־צאָל).
+    alternatives: [סדרצאָל]
+
+  - yiddish: פֿערטל
+    english: quarter
+    note: Candidate placed in suggested.yaml. Standard; קוואַרטאַל is the business-quarter loan.
+    origin: germanic
+    register: common
+    etymology: "פֿערטל (a quarter), YIVO."
+    alternatives: [קוואַרטאַל]
+
+  - yiddish: זאַפּאַס
+    english: backup
+    note: "Candidate placed in suggested.yaml. 'a spare' fits a backup item; there is no established Yiddish computing term."
+    origin: slavic
+    register: common
+    etymology: "זאַפּאַס (reserve, spare supply), Slavic."
+    alternatives: [רעזערוו, רעזערווקאָפּיע]
+
+  - yiddish: פֿאַרגלײַכער
+    english: comparator
+    note: "Candidate placed in suggested.yaml. Agent noun of the suggested compare, the same pattern as the lexicon's formatter and decoder."
+    origin: germanic
+    register: technical
+    etymology: "פֿאַרגלײַכן (compare) + -ער, like פֿאָרמאַטירער."
+
+  - yiddish: קאָדירנדיק
+    english: coding
+    note: "Candidate placed in suggested.yaml. קאָדירן (encode) and קאָדירונג (encoding) are taken; -ing used before a noun is -נדיק, as in the earlier draft."
+    origin: loanword
+    register: technical
+    etymology: Participle of קאָדירן (encode).
+    alternatives: [קאָדיר]
+
+  - yiddish: צעשפּאַלטונגען
+    english: splits
+    note: Candidate placed in suggested.yaml. Noun plural of the suggested split.
+    origin: germanic
+    register: common
+    etymology: Plural of the noun of צעשפּאַלטן (split).
+    alternatives: [שפּאַלטן]
+
+  - yiddish: אויסלאָזנדיק
+    english: omitting
+    note: Candidate placed in suggested.yaml. Same verb as the existing omitted.
+    origin: germanic
+    register: common
+    etymology: Participle of אויסלאָזן (omit); omitted is the suggested אויסגעלאָזט.
+
+  - yiddish: אונטערסדרות
+    english: subsequences
+    note: Candidate placed in suggested.yaml. Built like substring אונטערשטריקל.
+    origin: hebrew
+    register: coined
+    etymology: "אונטער- + סדרות (plural of סדרה, the suggested sequence)."
+
+  - yiddish: פֿאַרבײַטונגען
+    english: replacements
+    note: Candidate placed in suggested.yaml. Plural of an existing entry.
+    origin: germanic
+    register: common
+    etymology: Plural of the suggested replacement פֿאַרבײַטונג.
+
+  - yiddish: וואָלקן
+    english: cloud
+    note: Candidate placed in suggested.yaml. Standard word; the computing sense is a calque as in English.
+    origin: germanic
+    register: common
+    etymology: וואָלקן (cloud); cloudy is the suggested פֿאַרוואָלקנט.
+
+  - yiddish: דאַטנבאַזע
+    english: database
+    note: Candidate placed in suggested.yaml. Built on the suggested data דאַטן.
+    origin: loanword
+    register: technical
+    etymology: "דאַטן (data) + באַזע (base), as in German Datenbank / Russian база данных."
+    alternatives: [דאַטנבאַנק]
+
+  - yiddish: מיגראַציע
+    english: migration
+    note: Candidate placed in suggested.yaml. The internationalism.
+    origin: loanword
+    register: technical
+    etymology: International.
+
+  - yiddish: פּלאַן
+    english: plan
+    note: "Candidate placed in suggested.yaml. The everyday noun; a verb 'to plan' (פּלאַנירן) would be its own entry."
+    origin: loanword
+    register: common
+    etymology: פּלאַן (plan).
+
+  - yiddish: טראַנזאַקציע
+    english: transaction
+    note: Candidate placed in suggested.yaml. The internationalism.
+    origin: loanword
+    register: technical
+    etymology: International.
+
+  - yiddish: פֿאַרמישונג
+    english: blend
+    note: "Candidate placed in suggested.yaml. The suggested shuffle is מישן; the noun of פֿאַרמישן is 'mixture, blend'."
+    origin: germanic
+    register: common
+    etymology: "Noun of פֿאַרמישן (mix, blend)."
+    alternatives: [צונויפֿפֿליסונג]
+
+  - yiddish: קאָאָרדינאַט
+    english: coordinate
+    note: Candidate placed in suggested.yaml. The mathematical noun; a verb sense (קאָאָרדינירן) would be a second entry.
+    origin: loanword
+    register: technical
+    etymology: International; coordinator is the suggested קאָאָרדינאַטאָר.
+
+  - yiddish: פֿאַסאָן
+    english: design
+    note: "Candidate placed in suggested.yaml. Not 'design' as planning: the API means the cut of the letters, which פֿאַסאָן names well. A design (plan) sense would need its own entry."
+    origin: loanword
+    register: common
+    etymology: "פֿאַסאָן (cut, style, fashion; French façon)."
+    alternatives: [דיזײַן, צוגעשניט]
+
+  - yiddish: אַנטיאַליאַסירט
+    english: antialiased
+    note: "Candidate placed in suggested.yaml. Technical internationalism, as the lexicon keeps for technical terms; the native option is a coinage."
+    origin: loanword
+    register: technical
+    etymology: The technical term antialias as a -ירט participle.
+    alternatives: [אָפּגעגלעט]
+
+  - yiddish: מאַקסימאַל
+    english: maximum
+    note: "Candidate placed in suggested.yaml. מאַקסימום is the suggested max; the adjective form fits `maximumDistance`. Note: the suggested minimum is מינדסטער, not מינימאַל (question below)."
+    origin: loanword
+    register: technical
+    etymology: מאַקסימאַל (maximal).
+    alternatives: [מערסטער]
+
+  - yiddish: דעלטאַ
+    english: delta
+    note: Candidate placed in suggested.yaml. The mathematical term.
+    origin: loanword
+    register: technical
+    etymology: "The Greek letter delta, the mathematical 'change'."
+    alternatives: [ענדערונג]
+
+  - yiddish: געלענק
+    english: join
+    note: "Candidate placed in suggested.yaml. lineJoin is the joint between segments; פֿאַרבינדונג is already connection. A verb sense 'to join' would be its own entry."
+    origin: germanic
+    register: common
+    etymology: "געלענק (joint, articulation)."
+    alternatives: [שטויס]
+
+  - yiddish: מיטרע
+    english: miter
+    note: "Candidate placed in suggested.yaml. No Yiddish carpentry term is known to me; the loan is kept as for other technical terms. Spelled מיטרע, not מיטער, which is one letter from the canonical guard היטער."
+    origin: loanword
+    register: technical
+    etymology: "מיטרע (mitre), the word the mitre joint is named after."
+    alternatives: [מיטער, שרעגשניט]
+
+  - yiddish: קאַנטן
+    english: edges
+    note: Candidate placed in suggested.yaml. Plural of an existing entry.
+    origin: germanic
+    register: common
+    etymology: Plural of the suggested edge קאַנט.
+
+  - yiddish: גראָדאומגראָד
+    english: eo
+    note: Candidate placed in suggested.yaml. eo abbreviates even-odd; the Yiddish spells it out in one word.
+    origin: germanic
+    register: coined
+    etymology: "גראָד (even) + אומגראָד (odd), written as one word like the English abbreviation."
+    alternatives: [עאָ]
+
+  - yiddish: מאָדיפֿיקאַטאָרן
+    english: modifiers
+    note: Candidate placed in suggested.yaml. Plural of an existing entry.
+    origin: loanword
+    register: technical
+    etymology: Plural of the suggested modifier מאָדיפֿיקאַטאָר.
+
+  - yiddish: אַרײַנרעכענען
+    english: include
+    note: Candidate placed in suggested.yaml. Same verb as the existing including.
+    origin: germanic
+    register: common
+    etymology: "אַרײַן- + רעכענען (count): to include; including is the suggested אַרײַנגערעכנט."
+
+  - yiddish: פֿאָרצוג
+    english: priority
+    note: "Candidate placed in suggested.yaml. פּריאָריטעט, the loan, is already the keyword `precedence` word, and a wrapper may not use a keyword's word (D-0056 item 10)."
+    origin: germanic
+    register: common
+    etymology: "פֿאָרצוג (preference, priority, advantage), YIVO."
+    alternatives: [בכורה, וויכטיקייט]
+
+  # ---- Words for the W08 chart and angle types (drafted 2026-11-29): the option placed in suggested.yaml, with the
+  # alternatives considered listed in `alternatives`.
+
+  - yiddish: ראַדיאַנען
+    english: radians
+    note: "Candidate placed in suggested.yaml. The international unit, as the lexicon keeps for technical terms; plural in -ען like other unit loans."
+    origin: loanword
+    register: technical
+    etymology: "Plural of ראַדיאַן, the international unit (Latin radius); beside the suggested degrees גראַדן and radius ראַדיוס."
+    alternatives: [ראַדיאַנס, ראַדיאַן]
+
+  - yiddish: געוווּנטשן
+    english: desired
+    note: "Candidate placed in suggested.yaml. The plain word for 'desired'; the count is a wish the chart may not meet exactly."
+    origin: germanic
+    register: common
+    etymology: "Participle of ווינטשן (to wish), YIVO; past participle געוווּנטשן, as in דער געוווּנטשענער."
+    alternatives: [געווינטשט, געוואָלט, באַגערט]
+
+  - yiddish: פֿיקסירט
+    english: fixed
+    note: "Candidate placed in suggested.yaml. Follows the participle convention (loan verb in -ירן, participle -ירט); means set, not repaired."
+    origin: loanword
+    register: common
+    etymology: "Participle of פֿיקסירן (Latin fixus), YIVO."
+    alternatives: [פֿעסט, באַשטימט]
+
+  - yiddish: פּאָלסטערן
+    english: pad
+    note: "Candidate placed in suggested.yaml. Same root as the suggested padding פּאָלסטער, so padScale reads 'cushion the scale'."
+    origin: germanic
+    register: common
+    etymology: "Verb from פּאָלסטער (cushion, padding), the suggested padding; פּאָלסטערן is to upholster, to cushion."
+    alternatives: [אויספֿילן, פֿאַרברייטערן, צוגעבן]
+
+  - yiddish: תּחום
+    english: boundary
+    note: "Candidate placed in suggested.yaml. The API means a bounded area, not a line; תּחום is the plain word for a bounded domain, and גרענעץ is already the suggested bound."
+    origin: hebrew
+    register: common
+    etymology: "Hebrew תּחום (limit, bounded domain), as in תּחום־שבת; YIVO spelling with dagesh in tav."
+    alternatives: [גרענעצליניע, באַגרענעצונג, ראַם]
+
+  - yiddish: גאַנצצאָל
+    english: integer
+    note: Candidate placed in suggested.yaml. Transparent compound of two existing words; matches Int ״גאַנץ.
+    origin: germanic
+    register: technical
+    etymology: "גאַנץ (whole; the suggested int) + צאָל (number; the suggested count): Yiddish says גאַנצע צאָל for an integer; one word by A6."
+    alternatives: [אינטעגער]
+
+  - yiddish: האַשירער
+    english: hasher
+    note: Candidate placed in suggested.yaml. Agent noun like comparator פֿאַרגלײַכער and formatter; same stem as hashable.
+    origin: loanword
+    register: technical
+    etymology: "האַשירן (to hash) + -ער, agent noun; beside the suggested hashable האַשירבאַר."
+    alternatives: [האַשער]

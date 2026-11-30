@@ -4674,4 +4674,272 @@ entries:
     english: processing
     note: "processing, working data into another form (`_StringProcessing`). Suggested, for the user to review."
     variants: [פארארבעטונג]
+
+  # ---- Words missing from the generated library (drafted 2026-11-29; suggestions for the user's review) ----
+  # The words `gikh bridge --missing-words` reported: framework symbols the five example apps need
+  # stayed unwrapped in ביבליאָטעק because these words had no entry (report: translate-w07/report.md).
+  # Not approved.
+
+  - yiddish: צעגלידערונג
+    english: parsing
+    note: "Noun: the parsing strategy of an argument (`Argument(parsing:)`, `Option(parsing:)`). Suggested, for the user to review."
+
+  - yiddish: באַניץ
+    english: usage
+    note: "Noun: the usage line of a command's help (`CommandConfiguration(usage:)`). Suggested, for the user to review."
+    variants: [באניץ]
+
+  - yiddish: פֿאָרווײַזן
+    english: display
+    note: "Verb: whether a command is displayed in help (`shouldDisplay`). Suggested, for the user to review."
+    variants: [פארווײזן, פֿאָרװייַזן, פארװייזן]
+
+  - yiddish: אונטערבאַפֿעל
+    english: subcommand
+    note: "Noun: a subcommand (`defaultSubcommand`, `groupedSubcommands`). Suggested, for the user to review."
+    variants: [אונטערבאפעל]
+
+  - yiddish: נעמען
+    english: names
+    note: "Noun plural: names (`helpNames`). Suggested, for the user to review."
+
+  - yiddish: צונעמען
+    english: aliases
+    note: "Noun plural: other names of a command (`aliases:`). Suggested, for the user to review."
+
+  - yiddish: אײנציק
+    english: single
+    note: "Adjective: single (`withSingleDash`). Suggested, for the user to review."
+    variants: [איינציק]
+
+  - yiddish: גרענעץ
+    english: bound
+    note: "Noun: a range bound (`roundLowerBound`, `roundUpperBound`). Suggested, for the user to review."
+
+  - yiddish: פֿאָרויסשטעלונג
+    english: preset
+    note: "Noun: a ready-made configuration (`AxisMarks(preset:)`). Suggested, for the user to review."
+    variants: [פארויסשטעלונג]
+
+  - yiddish: פֿיל
+    english: multi
+    note: "Prefix word: multi (`multiLabelAlignment`). Suggested, for the user to review."
+    variants: [פיל]
+
+  - yiddish: צונויפֿשטויס
+    english: collision
+    note: "Noun: label collision (`collisionResolution`). Suggested, for the user to review."
+    variants: [צונויפשטויס]
+
+  - yiddish: אָריענטאַציע
+    english: orientation
+    note: "Noun: label orientation (`orientation:`). Suggested, for the user to review."
+    variants: [אריענטאציע]
+
+  - yiddish: פֿאַרנעם
+    english: span
+    note: "Noun: how far a mark spans (`position(by:axis:span:)`). Suggested, for the user to review."
+    variants: [פארנעם]
+
+  - yiddish: אויסנווײניק
+    english: outer
+    note: "Adjective: outer (`outerRadius`). Suggested, for the user to review."
+    variants: [אויסנװייניק]
+
+  - yiddish: אַרומדרײענדיק
+    english: wrapping
+    note: "Participle: wrapping round a calendar unit without carrying (`wrappingComponents`). Suggested, for the user to review."
+    variants: [ארומדרײענדיק, אַרומדרייענדיק, ארומדרייענדיק]
+
+  - yiddish: באַניצער
+    english: user
+    note: "Noun: user (`userInfo`). Suggested, for the user to review."
+    variants: [באניצער]
+
+  - yiddish: תּקופֿה
+    english: era
+    note: "Noun: calendar era (`era:`). Suggested, for the user to review."
+    variants: [תקופה]
+
+  - yiddish: נאַנאָסעקונדע
+    english: nanosecond
+    note: "Noun: nanosecond (`nanosecond:`). Suggested, for the user to review."
+    variants: [נאנאסעקונדע]
+
+  - yiddish: וואָכנטאָג
+    english: weekday
+    note: "Noun: day of the week as a number (`weekday:`, `weekdayOrdinal`). Suggested, for the user to review."
+    variants: [וואכנטאג, װאָכנטאָג, װאכנטאג]
+
+  - yiddish: אָרדינאַל
+    english: ordinal
+    note: "Noun/adjective: ordinal (`weekdayOrdinal`). Suggested, for the user to review."
+    variants: [ארדינאל]
+
+  - yiddish: פֿערטל
+    english: quarter
+    note: "Noun: quarter of a year (`quarter:`). Suggested, for the user to review."
+    variants: [פערטל]
+
+  - yiddish: זאַפּאַס
+    english: backup
+    note: "Noun: backup copy (`backupItemName`). Suggested, for the user to review."
+    variants: [זאפאס]
+
+  - yiddish: פֿאַרגלײַכער
+    english: comparator
+    note: "Noun: comparison function (`SortDescriptor(_:comparator:)`). Suggested, for the user to review."
+    variants: [פארגלײכער, פֿאַרגלייַכער, פארגלייכער]
+
+  - yiddish: קאָדירנדיק
+    english: coding
+    note: "Participle used as an adjective: coding (`CodingKey`). Suggested, for the user to review."
+    variants: [קאדירנדיק]
+
+  - yiddish: צעשפּאַלטונגען
+    english: splits
+    note: "Noun plural: number of splits (`maxSplits`). Suggested, for the user to review."
+    variants: [צעשפאלטונגען]
+
+  - yiddish: אויסלאָזנדיק
+    english: omitting
+    note: "Participle: omitting (`omittingEmptySubsequences`). Suggested, for the user to review."
+    variants: [אויסלאזנדיק]
+
+  - yiddish: אונטערסדרות
+    english: subsequences
+    note: "Noun plural: subsequences. Suggested, for the user to review."
+
+  - yiddish: פֿאַרבײַטונגען
+    english: replacements
+    note: "Noun plural: replacements (`maxReplacements`). Suggested, for the user to review."
+    variants: [פארבײטונגען, פֿאַרבייַטונגען, פארבייטונגען]
+
+  - yiddish: וואָלקן
+    english: cloud
+    note: "Noun: cloud (`cloudKitDatabase`). Suggested, for the user to review."
+    variants: [וואלקן, װאָלקן, װאלקן]
+
+  - yiddish: דאַטנבאַזע
+    english: database
+    note: "Noun: database (`cloudKitDatabase`). Suggested, for the user to review."
+    variants: [דאטנבאזע]
+
+  - yiddish: מיגראַציע
+    english: migration
+    note: "Noun: schema migration (`migrationPlan`). Suggested, for the user to review."
+    variants: [מיגראציע]
+
+  - yiddish: פּלאַן
+    english: plan
+    note: "Noun: plan (`migrationPlan`). Suggested, for the user to review."
+    variants: [פלאן]
+
+  - yiddish: טראַנזאַקציע
+    english: transaction
+    note: "Noun: transaction (`Query(filter:sort:transaction:)`). Suggested, for the user to review."
+    variants: [טראנזאקציע]
+
+  - yiddish: פֿאַרמישונג
+    english: blend
+    note: "Noun: blending of one animation into the next (`blendDuration`). Suggested, for the user to review."
+    variants: [פארמישונג]
+
+  - yiddish: קאָאָרדינאַט
+    english: coordinate
+    note: "Noun: coordinate (`coordinateSpace`). Suggested, for the user to review."
+    variants: [קאארדינאט]
+
+  - yiddish: פֿאַסאָן
+    english: design
+    note: "Noun: the design of a typeface: default, serif, rounded, monospaced (`Font.system(size:weight:design:)`). Suggested, for the user to review."
+    variants: [פאסאן]
+
+  - yiddish: אַנטיאַליאַסירט
+    english: antialiased
+    note: "Participle: drawn with antialiasing (`stroke(_:lineWidth:antialiased:)`, `strokeBorder`, `clipped(antialiased:)`). Suggested, for the user to review."
+    variants: [אנטיאליאסירט]
+
+  - yiddish: מאַקסימאַל
+    english: maximum
+    note: "Adjective: maximum (`maximumDistance`). Suggested, for the user to review."
+    variants: [מאקסימאל]
+
+  - yiddish: דעלטאַ
+    english: delta
+    note: "Noun: a change in value (`minimumScaleDelta`). Suggested, for the user to review."
+    variants: [דעלטא]
+
+  - yiddish: געלענק
+    english: join
+    note: "Noun: how two line segments meet (`lineJoin`). Suggested, for the user to review."
+
+  - yiddish: מיטרע
+    english: miter
+    note: "Noun: a mitred corner (`miterLimit`). Suggested, for the user to review."
+
+  - yiddish: קאַנטן
+    english: edges
+    note: "Noun plural: edges (`ignoresSafeAreaEdges`). Suggested, for the user to review."
+    variants: [קאנטן]
+
+  - yiddish: גראָדאומגראָד
+    english: eo
+    note: "Abbreviation: even-odd (`contentShape(_:eoFill:)`). Suggested, for the user to review."
+    variants: [גראדאומגראד]
+
+  - yiddish: מאָדיפֿיקאַטאָרן
+    english: modifiers
+    note: "Noun plural: modifier keys (`keyboardShortcut(_:modifiers:)`). Suggested, for the user to review."
+    variants: [מאדיפיקאטארן]
+
+  - yiddish: אַרײַנרעכענען
+    english: include
+    note: "Verb: include (`tag(_:includeOptional:)`). Suggested, for the user to review."
+    variants: [ארײנרעכענען, אַרייַנרעכענען, אריינרעכענען]
+
+  - yiddish: פֿאָרצוג
+    english: priority
+    note: "Noun: task priority (`task(name:priority:...)`). Suggested, for the user to review."
+    variants: [פארצוג]
+
+  # ---- Words for the W08 chart and angle types (drafted 2026-11-29; suggestions for the user's review) ----
+  # Words in the members of the four types added to the selection for the charts and angle
+  # symbols (Angle, AxisMarkValues, MarkDimension, AnnotationOverflowResolution.Strategy).
+  # Report: translate-b/report.md. Not approved.
+
+  - yiddish: ראַדיאַנען
+    english: radians
+    note: "Noun plural: an angle in radians (`Angle.radians`, `init(radians:)`, `.radians(_:)`). Suggested, for the user to review."
+    variants: [ראדיאנען]
+
+  - yiddish: געוווּנטשן
+    english: desired
+    note: "Participle: wished-for, target (`automatic(desiredCount:)`, `init(range:desiredCount:)`). Suggested, for the user to review."
+    variants: [געווונטשן, געװוּנטשן, געװונטשן]
+
+  - yiddish: פֿיקסירט
+    english: fixed
+    note: "Participle: a fixed size in points (`MarkDimension.fixed(_:)`). Suggested, for the user to review."
+    variants: [פיקסירט]
+
+  - yiddish: פּאָלסטערן
+    english: pad
+    note: "Verb: extend the scale with extra room (`Strategy.padScale`). Suggested, for the user to review."
+    variants: [פאלסטערן]
+
+  - yiddish: תּחום
+    english: boundary
+    note: "Noun: the region an annotation must stay inside, chart or plot (`Strategy.fit(to boundary:)`, the type `AnnotationOverflowResolution.Boundary`). Suggested, for the user to review."
+    variants: [תחום]
+
+  - yiddish: גאַנצצאָל
+    english: integer
+    note: "Noun: an integer (`MarkDimension.init(integerLiteral:)`, ExpressibleByIntegerLiteral). Suggested, for the user to review."
+    variants: [גאנצצאל]
+
+  - yiddish: האַשירער
+    english: hasher
+    note: "Noun: the hasher a Hashable type feeds (`Angle.hash(into hasher:)`). Suggested, for the user to review."
+    variants: [האשירער]
 """#

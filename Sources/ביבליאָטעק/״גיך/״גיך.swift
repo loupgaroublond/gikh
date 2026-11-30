@@ -23,6 +23,8 @@ public typealias ״פֿאַרמאַכט־אינטערוואַל<Bound> = Swift::
 
 public typealias ״קאָדירבאַר = Swift::Codable
 
+public typealias ״קאָדירנדיק־שליסל = Swift::CodingKey
+
 public typealias ״זאַמלונג = Swift::Collection
 
 public typealias ״באַפֿעל־ליניע = Swift::CommandLine
@@ -326,6 +328,12 @@ extension Swift::Collection where Self.Element : Swift::Equatable {
     }
 }
 
+extension Swift::Collection {
+    @_transparent public consuming func צעשפּאַלטן(מאַקסימום־צעשפּאַלטונגען maxSplits: Swift::Int = Int.max, אויסלאָזנדיק־לײדיק־אונטערסדרות omittingEmptySubsequences: Swift::Bool = true, וווּ־אָפּטײלער isSeparator: (Self.Element) throws -> Swift::Bool) rethrows -> [Self.SubSequence] {
+        try self.split(maxSplits: maxSplits, omittingEmptySubsequences: omittingEmptySubsequences, whereSeparator: isSeparator)
+    }
+}
+
 extension Swift::Dictionary {
     @_transparent public init<S, E>(גרופּירונג values: __owned S, דורך keyForValue: (S.Element) throws(E) -> Key) throws(E) where Value == [S.Element], S : Swift::Sequence, E : Swift::Error {
         try self.init(grouping: values, by: keyForValue)
@@ -468,6 +476,20 @@ extension Swift::RangeReplaceableCollection where Self : Swift::BidirectionalCol
     @discardableResult
     @_transparent public mutating func אַוועקנעמען־לעצטער() -> Self.Element {
         self.removeLast()
+    }
+}
+
+extension Swift::RangeReplaceableCollection where Self.Element : Swift::Equatable {
+    @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
+    @_transparent public func פֿאַרבײַטנדיק<C, Replacement>(_ other: C, מיט replacement: Replacement, מאַקסימום־פֿאַרבײַטונגען maxReplacements: Swift::Int = .max) -> Self where C : Swift::Collection, Replacement : Swift::Collection, Self.Element == C.Element, C.Element == Replacement.Element {
+        self.replacing(other, with: replacement, maxReplacements: maxReplacements)
+    }
+}
+
+extension Swift::RangeReplaceableCollection where Self.SubSequence == Swift::Substring {
+    @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
+    @_disfavoredOverload @_transparent public func פֿאַרבײַטנדיק<Replacement>(_ regex: some RegexComponent, מיט replacement: Replacement, מאַקסימום־פֿאַרבײַטונגען maxReplacements: Swift::Int = .max) -> Self where Replacement : Swift::Collection, Replacement.Element == Swift::Character {
+        self.replacing(regex, with: replacement, maxReplacements: maxReplacements)
     }
 }
 

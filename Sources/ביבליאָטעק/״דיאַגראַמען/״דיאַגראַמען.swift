@@ -24,6 +24,9 @@ public typealias ״אַקס־גיטער־ליניע = Charts::AxisGridLine
 public typealias ״אַקס־צײכן־פּאָזיציע = Charts::AxisMarkPosition
 
 @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+public typealias ״אַקס־צײכן־ווערטן = Charts::AxisMarkValues
+
+@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 public typealias ״אַקס־צײכנס<Content> = Charts::AxisMarks<Content> where Content : Charts::AxisMark
 
 @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
@@ -57,6 +60,9 @@ public typealias ״אינטערפּאָלאַציע־מעטאָד = Charts::Inte
 public typealias ״ליניע־צײכן = Charts::LineMark
 
 @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+public typealias ״צײכן־דימענסיע = Charts::MarkDimension
+
+@available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
 public typealias ״צײכן־אָנהויפֿונג־מעטאָד = Charts::MarkStackingMethod
 
 @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
@@ -73,6 +79,11 @@ public typealias ״כּלל־צײכן = Charts::RuleMark
 
 @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
 public typealias ״סעקטאָר־צײכן = Charts::SectorMark
+
+extension Charts::AnnotationOverflowResolution {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    public typealias ״סטראַטעגיע = Charts::AnnotationOverflowResolution.Strategy
+}
 
 extension Charts::AnnotationOverflowResolution {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
@@ -165,6 +176,55 @@ extension Charts::AxisMarkPosition {
     }
 }
 
+extension Charts::AxisMarkValues {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public static func שפּאַן(דורך component: Foundation::Calendar.Foundation::Component, צאָל count: Swift::Int = 1, קײַלעכדיק־נידעריקער־גרענעץ roundLowerBound: Swift::Bool? = nil, קײַלעכדיק־אויבערשט־גרענעץ roundUpperBound: Swift::Bool? = nil, קאַלענדאַר calendar: Foundation::Calendar? = nil) -> Charts::AxisMarkValues {
+        Self.stride(by: component, count: count, roundLowerBound: roundLowerBound, roundUpperBound: roundUpperBound, calendar: calendar)
+    }
+}
+
+extension Charts::AxisMarks {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public nonisolated init(פֿאָרויסשטעלונג preset: Charts::AxisMarkPreset = .automatic, פּאָזיציע position: Charts::AxisMarkPosition = .automatic, ווערטן values: Charts::AxisMarkValues = .automatic, @Charts::AxisMarkBuilder אינהאַלט content: @escaping (Charts::AxisValue) -> Content) {
+        self.init(preset: preset, position: position, values: values, content: content)
+    }
+}
+
+extension Charts::AxisMarks {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public nonisolated init<Value>(פֿאָרויסשטעלונג preset: Charts::AxisMarkPreset = .automatic, פּאָזיציע position: Charts::AxisMarkPosition = .automatic, ווערטן values: [Value], @Charts::AxisMarkBuilder אינהאַלט content: @escaping (Charts::AxisValue) -> Content) where Value : Charts::Plottable {
+        self.init(preset: preset, position: position, values: values, content: content)
+    }
+}
+
+extension Charts::AxisMarks {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public nonisolated init(פֿאָרויסשטעלונג preset: Charts::AxisMarkPreset = .automatic, פּאָזיציע position: Charts::AxisMarkPosition = .automatic, ווערטן values: Charts::AxisMarkValues = .automatic, @Charts::AxisMarkBuilder אינהאַלט content: @escaping () -> Content) {
+        self.init(preset: preset, position: position, values: values, content: content)
+    }
+}
+
+extension Charts::AxisMarks {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public nonisolated init<Value>(פֿאָרויסשטעלונג preset: Charts::AxisMarkPreset = .automatic, פּאָזיציע position: Charts::AxisMarkPosition = .automatic, ווערטן values: [Value], @Charts::AxisMarkBuilder אינהאַלט content: @escaping () -> Content) where Value : Charts::Plottable {
+        self.init(preset: preset, position: position, values: values, content: content)
+    }
+}
+
+extension Charts::AxisMarks {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public nonisolated init(פֿאָרויסשטעלונג preset: Charts::AxisMarkPreset = .automatic, פּאָזיציע position: Charts::AxisMarkPosition = .automatic, ווערטן values: Charts::AxisMarkValues = .automatic, שטריך stroke: SwiftUICore::StrokeStyle? = nil) where Content == Swift::Never {
+        self.init(preset: preset, position: position, values: values, stroke: stroke)
+    }
+}
+
+extension Charts::AxisMarks {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public nonisolated init<Value>(פֿאָרויסשטעלונג preset: Charts::AxisMarkPreset = .automatic, פּאָזיציע position: Charts::AxisMarkPosition = .automatic, ווערטן values: [Value], שטריך stroke: SwiftUICore::StrokeStyle? = nil) where Content == Swift::Never, Value : Charts::Plottable {
+        self.init(preset: preset, position: position, values: values, stroke: stroke)
+    }
+}
+
 extension Charts::AxisTick {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_disfavoredOverload @_transparent public nonisolated init(צענטרירט centered: Swift::Bool? = nil, לענג length: Charts::AxisTick.Charts::Length = .automatic, שטריך stroke: SwiftUICore::StrokeStyle? = nil) {
@@ -183,6 +243,27 @@ extension Charts::AxisValue {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_transparent public func אַלס<P>(_ type: P.Type) -> P? where P : Charts::Plottable {
         self.as(type)
+    }
+}
+
+extension Charts::AxisValueLabel {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public nonisolated init(צענטרירט centered: Swift::Bool? = nil, אַנקער anchor: SwiftUICore::UnitPoint? = nil, פֿיל־צעטל־אויסגלײַכונג multiLabelAlignment: SwiftUICore::Alignment? = nil, צונויפֿשטויס־לײזונג collisionResolution: Charts::AxisValueLabelCollisionResolution = .automatic, פֿאַררוקונגען־צײכנס offsetsMarks: Swift::Bool? = nil, אָריענטאַציע orientation: Charts::AxisValueLabelOrientation = .automatic, האָריזאָנטאַל־אָפּשטאַנד horizontalSpacing: CoreFoundation::CGFloat? = nil, ווערטיקאַל־אָפּשטאַנד verticalSpacing: CoreFoundation::CGFloat? = nil) where Content == Swift::Never {
+        self.init(centered: centered, anchor: anchor, multiLabelAlignment: multiLabelAlignment, collisionResolution: collisionResolution, offsetsMarks: offsetsMarks, orientation: orientation, horizontalSpacing: horizontalSpacing, verticalSpacing: verticalSpacing)
+    }
+}
+
+extension Charts::AxisValueLabel {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_disfavoredOverload @_transparent public nonisolated init(צענטרירט centered: Swift::Bool? = nil, אַנקער anchor: SwiftUICore::UnitPoint? = nil, פֿיל־צעטל־אויסגלײַכונג multiLabelAlignment: SwiftUICore::Alignment? = nil, צונויפֿשטויס־לײזונג collisionResolution: Charts::AxisValueLabelCollisionResolution = .automatic, פֿאַררוקונגען־צײכנס offsetsMarks: Swift::Bool? = nil, אָריענטאַציע orientation: Charts::AxisValueLabelOrientation = .automatic, האָריזאָנטאַל־אָפּשטאַנד horizontalSpacing: CoreFoundation::CGFloat? = nil, ווערטיקאַל־אָפּשטאַנד verticalSpacing: CoreFoundation::CGFloat? = nil, @SwiftUICore::ViewBuilder אינהאַלט content: () -> Content) {
+        self.init(centered: centered, anchor: anchor, multiLabelAlignment: multiLabelAlignment, collisionResolution: collisionResolution, offsetsMarks: offsetsMarks, orientation: orientation, horizontalSpacing: horizontalSpacing, verticalSpacing: verticalSpacing, content: content)
+    }
+}
+
+extension Charts::AxisValueLabel {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public nonisolated init<Format>(פֿאָרמאַט format: Format, צענטרירט centered: Swift::Bool? = nil, אַנקער anchor: SwiftUICore::UnitPoint? = nil, פֿיל־צעטל־אויסגלײַכונג multiLabelAlignment: SwiftUICore::Alignment? = nil, צונויפֿשטויס־לײזונג collisionResolution: Charts::AxisValueLabelCollisionResolution = .automatic, פֿאַררוקונגען־צײכנס offsetsMarks: Swift::Bool? = nil, אָריענטאַציע orientation: Charts::AxisValueLabelOrientation = .automatic, האָריזאָנטאַל־אָפּשטאַנד horizontalSpacing: CoreFoundation::CGFloat? = nil, ווערטיקאַל־אָפּשטאַנד verticalSpacing: CoreFoundation::CGFloat? = nil) where Content == Swift::Never, Format : Foundation::FormatStyle, Format.FormatInput : Charts::Plottable, Format.FormatOutput == Swift::String {
+        self.init(format: format, centered: centered, anchor: anchor, multiLabelAlignment: multiLabelAlignment, collisionResolution: collisionResolution, offsetsMarks: offsetsMarks, orientation: orientation, horizontalSpacing: horizontalSpacing, verticalSpacing: verticalSpacing)
     }
 }
 
@@ -274,6 +355,13 @@ extension Charts::ChartContent {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_transparent public nonisolated func אומדורכזיכטיקײט(_ value: Swift::Double) -> some Charts::ChartContent {
         self.opacity(value)
+    }
+}
+
+extension Charts::ChartContent {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public nonisolated func פּאָזיציע<P>(דורך value: Charts::PlottableValue<P>, אַקס axis: SwiftUICore::Axis? = nil, פֿאַרנעם span: Charts::MarkDimension = .automatic) -> some Charts::ChartContent where P : Charts::Plottable {
+        self.position(by: value, axis: axis, span: span)
     }
 }
 
@@ -534,6 +622,13 @@ extension Charts::RuleMark {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_transparent public nonisolated init<X>(איקס־אָנהײבן xStart: Charts::PlottableValue<X>, איקס־סוף xEnd: Charts::PlottableValue<X>, איגרעק y: CoreFoundation::CGFloat? = nil) where X : Charts::Plottable {
         self.init(xStart: xStart, xEnd: xEnd, y: y)
+    }
+}
+
+extension Charts::SectorMark {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    @_transparent public nonisolated init(ווינקלמאָס angle: Charts::PlottableValue<some Plottable>, אינעווײניק־ראַדיוס innerRadius: Charts::MarkDimension = .automatic, אויסנווײניק־ראַדיוס outerRadius: Charts::MarkDimension = .automatic, ווינקלדיק־אײַנרוק angularInset: CoreFoundation::CGFloat? = nil) {
+        self.init(angle: angle, innerRadius: innerRadius, outerRadius: outerRadius, angularInset: angularInset)
     }
 }
 

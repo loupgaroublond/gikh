@@ -33,6 +33,9 @@ public typealias ״אויסגלײַכונג = SwiftUICore::Alignment
 public typealias ״אַנקער<Value> = SwiftUICore::Anchor<Value>
 
 @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+public typealias ״ווינקלמאָס = SwiftUICore::Angle
+
+@available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
 public typealias ״ווינקלדיק־גראַדיענט = SwiftUICore::AngularGradient
 
 @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
@@ -436,6 +439,13 @@ extension SwiftUICore::Animation {
         @_transparent get {
             Self.spring
         }
+    }
+}
+
+extension SwiftUICore::Animation {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_transparent public static func פֿעדער(געדויער duration: Foundation::TimeInterval = 0.5, אָפּשפּרונג bounce: Swift::Double = 0.0, פֿאַרמישונג־געדויער blendDuration: Swift::Double = 0) -> SwiftUICore::Animation {
+        Self.spring(duration: duration, bounce: bounce, blendDuration: blendDuration)
     }
 }
 
@@ -844,6 +854,18 @@ extension SwiftUI::DocumentGroup where Document : SwiftUI.FileDocument {
     }
 }
 
+extension SwiftUI::DragGesture {
+    @available(iOS 13.0, macOS 10.15, watchOS 6.0, *)
+    @available(tvOS, unavailable)
+    @available(iOS 17.0, macOS 14.0, watchOS 10.0, *)
+    @available(tvOS, unavailable)
+    @_Concurrency.MainActor
+    @preconcurrency
+    @_disfavoredOverload @_transparent public init(מינדסטער־ווײַטקײט minimumDistance: CoreFoundation.CGFloat = 10, קאָאָרדינאַט־רוים coordinateSpace: some CoordinateSpaceProtocol = .local) {
+        self.init(minimumDistance: minimumDistance, coordinateSpace: coordinateSpace)
+    }
+}
+
 extension SwiftUI::DragGesture.Value {
     @available(iOS 13.0, macOS 10.15, watchOS 6.0, *)
     @available(tvOS, unavailable)
@@ -1071,6 +1093,26 @@ extension SwiftUICore::Font {
 
 extension SwiftUICore::Font {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public static func סיסטעם(גרײס size: CoreFoundation::CGFloat, געוויכט weight: SwiftUICore::Font.SwiftUICore::Weight? = nil, פֿאַסאָן design: SwiftUICore::Font.SwiftUICore::Design? = nil) -> SwiftUICore::Font {
+        Self.system(size: size, weight: weight, design: design)
+    }
+}
+
+extension SwiftUICore::Font {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @available(iOS, introduced: 13.0, deprecated: 100000.0, message: "Use `system(size:weight:design:)` instead.")
+    @available(macOS, introduced: 10.15, deprecated: 100000.0, message: "Use `system(size:weight:design:)` instead.")
+    @available(tvOS, introduced: 13.0, deprecated: 100000.0, message: "Use `system(size:weight:design:)` instead.")
+    @available(watchOS, introduced: 6.0, deprecated: 100000.0, message: "Use `system(size:weight:design:)` instead.")
+    @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use `system(size:weight:design:)` instead.")
+    @_disfavoredOverload @_transparent public static func סיסטעם(גרײס size: CoreFoundation::CGFloat, געוויכט weight: SwiftUICore::Font.SwiftUICore::Weight = .regular, פֿאַסאָן design: SwiftUICore::Font.SwiftUICore::Design = .default) -> SwiftUICore::Font {
+        Self.system(size: size, weight: weight, design: design)
+    }
+}
+
+extension SwiftUICore::Font {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     public static var טיטל: SwiftUICore::Font {
         @_transparent get {
             Self.title
@@ -1240,6 +1282,20 @@ extension SwiftUICore::Image {
     @available(macOS 11.0, *)
     @_transparent public init(סיסטעם־נאָמען systemName: Swift::String) {
         self.init(systemName: systemName)
+    }
+}
+
+extension SwiftUICore::InsettableShape {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_disfavoredOverload @_transparent public func שטריך־ראַנד<S>(_ content: S, ליניע־ברײט lineWidth: CoreFoundation::CGFloat = 1, אַנטיאַליאַסירט antialiased: Swift::Bool = true) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle {
+        self.strokeBorder(content, lineWidth: lineWidth, antialiased: antialiased)
+    }
+}
+
+extension SwiftUICore::InsettableShape {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    @_transparent public nonisolated func שטריך־ראַנד<S>(_ content: S = .foreground, ליניע־ברײט lineWidth: CoreFoundation::CGFloat = 1, אַנטיאַליאַסירט antialiased: Swift::Bool = true) -> SwiftUICore::StrokeBorderShapeView<Self, S, SwiftUICore::EmptyView> where S : SwiftUICore::ShapeStyle {
+        self.strokeBorder(content, lineWidth: lineWidth, antialiased: antialiased)
     }
 }
 
@@ -1461,6 +1517,23 @@ extension SwiftUI::List {
     @available(visionOS, unavailable)
     @_disfavoredOverload @_transparent public nonisolated init(אויסוואַל selection: SwiftUICore.Binding<SelectionValue>, @SwiftUICore.ContentBuilder אינהאַלט content: () -> Content) {
         self.init(selection: selection, content: content)
+    }
+}
+
+extension SwiftUI::LongPressGesture {
+    @available(iOS 13.0, macOS 10.15, watchOS 6.0, tvOS 14.0, *)
+    @available(tvOS, unavailable)
+    @_disfavoredOverload @_transparent public nonisolated init(מינדסטער־געדויער minimumDuration: Swift.Double = 0.5, מאַקסימאַל־ווײַטקײט maximumDistance: CoreFoundation.CGFloat = 10) {
+        self.init(minimumDuration: minimumDuration, maximumDistance: maximumDistance)
+    }
+}
+
+extension SwiftUI::MagnifyGesture {
+    @available(iOS 17.0, macOS 14.0, *)
+    @available(watchOS, unavailable)
+    @available(tvOS, unavailable)
+    @_disfavoredOverload @_transparent public nonisolated init(מינדסטער־מאַסשטאַב־דעלטאַ minimumScaleDelta: CoreFoundation.CGFloat = 0.01) {
+        self.init(minimumScaleDelta: minimumScaleDelta)
     }
 }
 
@@ -1748,6 +1821,20 @@ extension SwiftUICore::Shape {
 }
 
 extension SwiftUICore::Shape {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    @_transparent public nonisolated func שטריך<S>(_ content: S, ליניע־ברײט lineWidth: CoreFoundation::CGFloat = 1, אַנטיאַליאַסירט antialiased: Swift::Bool = true) -> SwiftUICore::StrokeShapeView<Self, S, SwiftUICore::EmptyView> where S : SwiftUICore::ShapeStyle {
+        self.stroke(content, lineWidth: lineWidth, antialiased: antialiased)
+    }
+}
+
+extension SwiftUICore::Shape {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    @_transparent public nonisolated func שטריך<S>(_ content: S, סטיל style: SwiftUICore::StrokeStyle, אַנטיאַליאַסירט antialiased: Swift::Bool = true) -> SwiftUICore::StrokeShapeView<Self, S, SwiftUICore::EmptyView> where S : SwiftUICore::ShapeStyle {
+        self.stroke(content, style: style, antialiased: antialiased)
+    }
+}
+
+extension SwiftUICore::Shape {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     @_transparent public nonisolated func אָפּשערן(פֿון startFraction: CoreFoundation::CGFloat = 0, צו endFraction: CoreFoundation::CGFloat = 1) -> some SwiftUICore::Shape {
         self.trim(from: startFraction, to: endFraction)
@@ -1866,6 +1953,16 @@ extension SwiftUI::SpatialTapGesture {
     public typealias ״ווערט = SwiftUI::SpatialTapGesture.Value
 }
 
+extension SwiftUI::SpatialTapGesture {
+    @available(iOS 16.0, macOS 13.0, watchOS 9.0, visionOS 1.0, *)
+    @available(tvOS, unavailable)
+    @available(iOS 17.0, macOS 14.0, watchOS 10.0, *)
+    @available(tvOS, unavailable)
+    @_disfavoredOverload @_transparent public nonisolated init(צאָל count: Swift.Int = 1, קאָאָרדינאַט־רוים coordinateSpace: some CoordinateSpaceProtocol = .local) {
+        self.init(count: count, coordinateSpace: coordinateSpace)
+    }
+}
+
 extension SwiftUI::SpatialTapGesture.Value {
     @available(iOS 16.0, macOS 13.0, watchOS 9.0, visionOS 1.0, *)
     @available(tvOS, unavailable)
@@ -1913,6 +2010,13 @@ extension SwiftUI::Stepper where Label == SwiftUICore.Text {
     @available(tvOS, unavailable)
     @_disfavoredOverload @_transparent public nonisolated init<S, V>(_ title: S, ווערט value: SwiftUICore.Binding<V>, אין bounds: Swift.ClosedRange<V>, טראָט step: V.Stride = 1, אויף־רעדאַקטירנדיק־געענדערט onEditingChanged: @escaping (Swift.Bool) -> Swift.Void = { _ in }) where S : Swift.StringProtocol, V : Swift.Strideable {
         self.init(title, value: value, in: bounds, step: step, onEditingChanged: onEditingChanged)
+    }
+}
+
+extension SwiftUICore::StrokeStyle {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_disfavoredOverload @_transparent public init(ליניע־ברײט lineWidth: CoreFoundation::CGFloat = 1, ליניע־היטל lineCap: CoreGraphics::CGLineCap = .butt, ליניע־געלענק lineJoin: CoreGraphics::CGLineJoin = .miter, מיטרע־לימיט miterLimit: CoreFoundation::CGFloat = 10, שטריכל dash: [CoreFoundation::CGFloat] = [CGFloat](), שטריכל־פֿאַזע dashPhase: CoreFoundation::CGFloat = 0) {
+        self.init(lineWidth: lineWidth, lineCap: lineCap, lineJoin: lineJoin, miterLimit: miterLimit, dash: dash, dashPhase: dashPhase)
     }
 }
 
@@ -2155,6 +2259,13 @@ extension SwiftUICore::View {
 
 extension SwiftUICore::View {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_transparent public nonisolated func הינטערגרונט<S>(_ style: S, איגנאָרירט־זיכער־שטח־קאַנטן edges: SwiftUICore::Edge.SwiftUICore::Set = .all) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle {
+        self.background(style, ignoresSafeAreaEdges: edges)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     @_transparent public nonisolated func הינטערגרונט<S, T>(_ style: S, אין shape: T, אָנפֿילן־סטיל fillStyle: SwiftUICore::FillStyle = FillStyle()) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle, T : SwiftUICore::Shape {
         self.background(style, in: shape, fillStyle: fillStyle)
     }
@@ -2246,6 +2357,13 @@ extension SwiftUICore::View {
 }
 
 extension SwiftUICore::View {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_transparent public nonisolated func אָפּגעשניטן(אַנטיאַליאַסירט antialiased: Swift::Bool = false) -> some SwiftUICore::View {
+        self.clipped(antialiased: antialiased)
+    }
+}
+
+extension SwiftUICore::View {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     @_transparent public nonisolated func באַשטעטיקונג־דיאַלאָג<A>(_ titleKey: SwiftUICore.LocalizedStringKey, איז־פֿאָרגעשטעלט isPresented: SwiftUICore.Binding<Swift.Bool>, טיטל־זעבאַרקײט titleVisibility: SwiftUICore.Visibility = .automatic, @SwiftUICore.ContentBuilder פּעולות actions: () -> A) -> some SwiftUICore.View where A : SwiftUICore.View {
         self.confirmationDialog(titleKey, isPresented: isPresented, titleVisibility: titleVisibility, actions: actions)
@@ -2271,6 +2389,13 @@ extension SwiftUICore::View {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     @_transparent public nonisolated func באַשטעטיקונג־דיאַלאָג<A>(_ title: SwiftUICore.Text, איז־פֿאָרגעשטעלט isPresented: SwiftUICore.Binding<Swift.Bool>, טיטל־זעבאַרקײט titleVisibility: SwiftUICore.Visibility = .automatic, @SwiftUICore.ContentBuilder פּעולות actions: () -> A) -> some SwiftUICore.View where A : SwiftUICore.View {
         self.confirmationDialog(title, isPresented: isPresented, titleVisibility: titleVisibility, actions: actions)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, visionOS 1.0, watchOS 6.0, *)
+    @_transparent public nonisolated func אינהאַלט־פֿאָרעם<S>(_ shape: S, גראָדאומגראָד־אָנפֿילן eoFill: Swift::Bool = false) -> some SwiftUICore::View where S : SwiftUICore::Shape {
+        self.contentShape(shape, eoFill: eoFill)
     }
 }
 
@@ -2409,6 +2534,15 @@ extension SwiftUICore::View {
     @available(watchOS, unavailable)
     @_transparent public nonisolated func קלאַוויאַטור־קיצורדרך(_ shortcut: SwiftUI.KeyboardShortcut?) -> some SwiftUICore.View {
         self.keyboardShortcut(shortcut)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 14.0, macOS 11.0, *)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @_transparent public nonisolated func קלאַוויאַטור־קיצורדרך(_ key: SwiftUI.KeyEquivalent, מאָדיפֿיקאַטאָרן modifiers: SwiftUICore.EventModifiers = .command) -> some SwiftUICore.View {
+        self.keyboardShortcut(key, modifiers: modifiers)
     }
 }
 
@@ -2714,6 +2848,20 @@ extension SwiftUICore::View {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, visionOS 1.0, *)
     @_transparent public nonisolated func סימבאָל־עפֿעקט<T, U>(_ effect: T, אָפּציעס options: Symbols::SymbolEffectOptions = .default, ווערט value: U) -> some SwiftUICore::View where T : Symbols::DiscreteSymbolEffect, T : Symbols::SymbolEffect, U : Swift::Equatable {
         self.symbolEffect(effect, options: options, value: value)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_transparent public nonisolated func עטיקעט<V>(_ tag: V, אַרײַנרעכענען־אָפּציאָנעל includeOptional: Swift::Bool = true) -> some SwiftUICore::View where V : Swift::Hashable {
+        self.tag(tag, includeOptional: includeOptional)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_transparent public nonisolated func אויפֿגאַבע(נאָמען name: Swift.String? = nil, פֿאָרצוג priority: _Concurrency.TaskPriority = .userInitiated, טעקע file: Swift.String = #fileID, ליניע line: Swift.Int = #line, @_inheritActorContext _ action: sending @escaping @isolated(any) () async -> Swift.Void) -> some SwiftUICore.View {
+        self.task(name: name, priority: priority, file: file, line: line, action)
     }
 }
 

@@ -165,6 +165,17 @@ extension CoreFoundation::CGPoint {
     }
 }
 
+extension CoreFoundation::CGPoint {
+    public var איגרעק: Swift.Double {
+        @_transparent get {
+            self.y
+        }
+        @_transparent set {
+            self.y = newValue
+        }
+    }
+}
+
 extension CoreFoundation::CGRect {
     public var אורשפּרונג: CoreFoundation.CGPoint {
         @_transparent get {
@@ -215,6 +226,14 @@ extension Foundation::Calendar {
         @_transparent get {
             Self.current
         }
+    }
+}
+
+extension Foundation::Calendar {
+    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @available(iOS 8.0, *)
+    @_transparent public func דאַטע(דורך־צולײגנדיק component: Foundation::Calendar.Foundation::Component, ווערט value: Swift::Int, צו date: Foundation::Date, אַרומדרײענדיק־באַשטאַנדטײלן wrappingComponents: Swift::Bool = false) -> Foundation::Date? {
+        self.date(byAdding: component, value: value, to: date, wrappingComponents: wrappingComponents)
     }
 }
 
@@ -280,6 +299,13 @@ extension Foundation::CharacterSet {
 extension Foundation::CocoaError {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     public typealias ״קאָד = Foundation::CocoaError.Code
+}
+
+extension Foundation::CocoaError {
+    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @_disfavoredOverload @_transparent public init(_ code: Self.Code, באַניצער־אינפֿאָ userInfo: [Swift::String : Any] = [:]) {
+        self.init(code, userInfo: userInfo)
+    }
 }
 
 extension Foundation::CocoaError.Code {
@@ -458,6 +484,13 @@ extension Foundation::DateComponents {
     }
 }
 
+extension Foundation::DateComponents {
+    @available(macOS 10.9, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @_disfavoredOverload @_transparent public init(קאַלענדאַר calendar: Foundation::Calendar? = nil, צײַט־זאָנע timeZone: Foundation::TimeZone? = nil, תּקופֿה era: Swift::Int? = nil, יאָר year: Swift::Int? = nil, חודש month: Swift::Int? = nil, טאָג day: Swift::Int? = nil, שעה hour: Swift::Int? = nil, מינוט minute: Swift::Int? = nil, סעקונדע second: Swift::Int? = nil, נאַנאָסעקונדע nanosecond: Swift::Int? = nil, וואָכנטאָג weekday: Swift::Int? = nil, וואָכנטאָג־אָרדינאַל weekdayOrdinal: Swift::Int? = nil, פֿערטל quarter: Swift::Int? = nil, וואָך־פֿונעם־חודש weekOfMonth: Swift::Int? = nil, וואָך־פֿונעם־יאָר weekOfYear: Swift::Int? = nil, יאָר־פֿאַר־וואָך־פֿונעם־יאָר yearForWeekOfYear: Swift::Int? = nil) {
+        self.init(calendar: calendar, timeZone: timeZone, era: era, year: year, month: month, day: day, hour: hour, minute: minute, second: second, nanosecond: nanosecond, weekday: weekday, weekdayOrdinal: weekdayOrdinal, quarter: quarter, weekOfMonth: weekOfMonth, weekOfYear: weekOfYear, yearForWeekOfYear: yearForWeekOfYear)
+    }
+}
+
 extension Foundation::DateFormatter {
     public var דאַטע־פֿאָרמאַט: Swift.String! {
         @_transparent get {
@@ -563,6 +596,15 @@ extension Foundation::FileManager {
     @available(macOS 10.6, *)
     @_transparent public func אַוועקנעמען־זאַך(בײַ URL: Foundation.URL) throws {
         try self.removeItem(at: URL)
+    }
+}
+
+extension Foundation::FileManager {
+    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @available(swift 4)
+    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @_transparent public func פֿאַרבײַטן־זאַך־בײַ(_ originalItemURL: Foundation::URL, מיט־זאַך־בײַ newItemURL: Foundation::URL, זאַפּאַס־זאַך־נאָמען backupItemName: Swift::String? = nil, אָפּציעס options: Foundation::FileManager.Foundation::ItemReplacementOptions = []) throws -> Foundation::URL? {
+        try self.replaceItemAt(originalItemURL, withItemAt: newItemURL, backupItemName: backupItemName, options: options)
     }
 }
 
@@ -918,6 +960,36 @@ extension Foundation::ProcessInfo {
         @_transparent get {
             Foundation.ProcessInfo.processInfo
         }
+    }
+}
+
+extension Foundation::SortDescriptor {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard) {
+        self.init(keyPath, comparator: comparator)
+    }
+}
+
+extension Foundation::SortDescriptor {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String?> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard) {
+        self.init(keyPath, comparator: comparator)
+    }
+}
+
+extension Foundation::SortDescriptor {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard) where Compared : ObjectiveC::NSObject {
+        self.init(keyPath, comparator: comparator)
+    }
+}
+
+extension Foundation::SortDescriptor {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String?> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard) where Compared : ObjectiveC::NSObject {
+        self.init(keyPath, comparator: comparator)
     }
 }
 

@@ -45,7 +45,6 @@ fallbackTasks:
   - {class: override, task: "0093"}
   - {class: enum-case-pattern, task: "0094"}
   - {class: variadic, task: "0095"}
-  - {class: untranslated, task: "0096"}
 entries:
   - {namespace: "AppKit", english: "NSColor", yiddish: "נ״ס־קאָליר", kind: type, generic: false}
   - {namespace: "AppKit", english: "NSFont", yiddish: "נ״ס־שריפֿט", kind: type, generic: false}
@@ -95,14 +94,19 @@ entries:
   - {namespace: "ArgumentParser", english: "NameSpecification", yiddish: "״נאָמען־ספּעציפֿיקאַציע", kind: type, generic: false}
   - {namespace: "ArgumentParser", english: "Option", yiddish: "״אָפּציע", kind: type, generic: true}
   - {namespace: "ArgumentParser.Argument", english: "init(help:completion:)", yiddish: "(הילף:פֿאַרענדיקונג:)", kind: init}
+  - {namespace: "ArgumentParser.Argument", english: "init(parsing:help:completion:)", yiddish: "(צעגלידערונג:הילף:פֿאַרענדיקונג:)", kind: init}
   - {namespace: "ArgumentParser.AsyncParsableCommand", english: "run()", yiddish: "לויפֿן()", kind: func, fallback: [requirement]}
+  - {namespace: "ArgumentParser.CommandConfiguration", english: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)", yiddish: "(באַפֿעל־נאָמען:תּמצית:באַניץ:דיסקוסיע:ווערסיע:זאָל־פֿאָרווײַזן:אונטערבאַפֿעלן:גרופּירט־אונטערבאַפֿעלן:געוויינטלעך־אונטערבאַפֿעל:הילף־נעמען:צונעמען:)", kind: init}
+  - {namespace: "ArgumentParser.NameSpecification", english: "customLong(_:withSingleDash:)", yiddish: "צוגעפּאַסט־לאַנג(_:מיט־אײנציק־שטריכל:)", kind: func}
   - {namespace: "ArgumentParser.NameSpecification", english: "shortAndLong", yiddish: "קורץ־און־לאַנג", kind: var}
+  - {namespace: "ArgumentParser.Option", english: "init(name:parsing:help:completion:)", yiddish: "(נאָמען:צעגלידערונג:הילף:פֿאַרענדיקונג:)", kind: init}
   - {namespace: "ArgumentParser.ParsableCommand", english: "configuration", yiddish: "קאָנפֿיגוראַציע", kind: var, fallback: [requirement]}
   - {namespace: "Charts", english: "AnnotationOverflowResolution", yiddish: "״אָנמערקונג־איבערפֿלוס־לײזונג", kind: type, generic: false}
   - {namespace: "Charts", english: "AnnotationPosition", yiddish: "״אָנמערקונג־פּאָזיציע", kind: type, generic: false}
   - {namespace: "Charts", english: "AreaMark", yiddish: "״שטח־צײכן", kind: type, generic: false}
   - {namespace: "Charts", english: "AxisGridLine", yiddish: "״אַקס־גיטער־ליניע", kind: type, generic: false}
   - {namespace: "Charts", english: "AxisMarkPosition", yiddish: "״אַקס־צײכן־פּאָזיציע", kind: type, generic: false}
+  - {namespace: "Charts", english: "AxisMarkValues", yiddish: "״אַקס־צײכן־ווערטן", kind: type, generic: false}
   - {namespace: "Charts", english: "AxisMarks", yiddish: "״אַקס־צײכנס", kind: type, generic: true}
   - {namespace: "Charts", english: "AxisTick", yiddish: "״אַקס־קרעסל", kind: type, generic: false}
   - {namespace: "Charts", english: "AxisValue", yiddish: "״אַקס־ווערט", kind: type, generic: false}
@@ -114,12 +118,14 @@ entries:
   - {namespace: "Charts", english: "ChartProxy", yiddish: "״דיאַגראַם־פֿאַרטרעטער", kind: type, generic: false}
   - {namespace: "Charts", english: "InterpolationMethod", yiddish: "״אינטערפּאָלאַציע־מעטאָד", kind: type, generic: false}
   - {namespace: "Charts", english: "LineMark", yiddish: "״ליניע־צײכן", kind: type, generic: false}
+  - {namespace: "Charts", english: "MarkDimension", yiddish: "״צײכן־דימענסיע", kind: type, generic: false}
   - {namespace: "Charts", english: "MarkStackingMethod", yiddish: "״צײכן־אָנהויפֿונג־מעטאָד", kind: type, generic: false}
   - {namespace: "Charts", english: "PlottableValue", yiddish: "״צײכענבאַר־ווערט", kind: type, generic: true}
   - {namespace: "Charts", english: "PointMark", yiddish: "״פּונקט־צײכן", kind: type, generic: false}
   - {namespace: "Charts", english: "RectangleMark", yiddish: "״רעכטעק־צײכן", kind: type, generic: false}
   - {namespace: "Charts", english: "RuleMark", yiddish: "״כּלל־צײכן", kind: type, generic: false}
   - {namespace: "Charts", english: "SectorMark", yiddish: "״סעקטאָר־צײכן", kind: type, generic: false}
+  - {namespace: "Charts.AnnotationOverflowResolution", english: "Strategy", yiddish: "״סטראַטעגיע", kind: type, generic: false}
   - {namespace: "Charts.AnnotationOverflowResolution", english: "init(x:y:)", yiddish: "(איקס:איגרעק:)", kind: init}
   - {namespace: "Charts.AnnotationOverflowResolution.Boundary", english: "chart", yiddish: "דיאַגראַם", kind: var}
   - {namespace: "Charts.AnnotationOverflowResolution.Strategy", english: "disabled", yiddish: "אויסגעשאַלטן", kind: var}
@@ -131,8 +137,14 @@ entries:
   - {namespace: "Charts.AreaMark", english: "init(x:y:stacking:)", yiddish: "(איקס:איגרעק:אָנהויפֿונג:)", kind: init}
   - {namespace: "Charts.AxisGridLine", english: "init(centered:stroke:)", yiddish: "(צענטרירט:שטריך:)", kind: init}
   - {namespace: "Charts.AxisMarkPosition", english: "leading", yiddish: "אָנהײבזײַט", kind: var}
+  - {namespace: "Charts.AxisMarkValues", english: "stride(by:count:roundLowerBound:roundUpperBound:calendar:)", yiddish: "שפּאַן(דורך:צאָל:קײַלעכדיק־נידעריקער־גרענעץ:קײַלעכדיק־אויבערשט־גרענעץ:קאַלענדאַר:)", kind: func}
+  - {namespace: "Charts.AxisMarks", english: "init(preset:position:values:content:)", yiddish: "(פֿאָרויסשטעלונג:פּאָזיציע:ווערטן:אינהאַלט:)", kind: init}
+  - {namespace: "Charts.AxisMarks", english: "init(preset:position:values:stroke:)", yiddish: "(פֿאָרויסשטעלונג:פּאָזיציע:ווערטן:שטריך:)", kind: init}
   - {namespace: "Charts.AxisTick", english: "init(centered:length:stroke:)", yiddish: "(צענטרירט:לענג:שטריך:)", kind: init}
   - {namespace: "Charts.AxisValue", english: "as(_:)", yiddish: "אַלס(_:)", kind: func}
+  - {namespace: "Charts.AxisValueLabel", english: "init(centered:anchor:multiLabelAlignment:collisionResolution:offsetsMarks:orientation:horizontalSpacing:verticalSpacing:)", yiddish: "(צענטרירט:אַנקער:פֿיל־צעטל־אויסגלײַכונג:צונויפֿשטויס־לײזונג:פֿאַררוקונגען־צײכנס:אָריענטאַציע:האָריזאָנטאַל־אָפּשטאַנד:ווערטיקאַל־אָפּשטאַנד:)", kind: init}
+  - {namespace: "Charts.AxisValueLabel", english: "init(centered:anchor:multiLabelAlignment:collisionResolution:offsetsMarks:orientation:horizontalSpacing:verticalSpacing:content:)", yiddish: "(צענטרירט:אַנקער:פֿיל־צעטל־אויסגלײַכונג:צונויפֿשטויס־לײזונג:פֿאַררוקונגען־צײכנס:אָריענטאַציע:האָריזאָנטאַל־אָפּשטאַנד:ווערטיקאַל־אָפּשטאַנד:אינהאַלט:)", kind: init}
+  - {namespace: "Charts.AxisValueLabel", english: "init(format:centered:anchor:multiLabelAlignment:collisionResolution:offsetsMarks:orientation:horizontalSpacing:verticalSpacing:)", yiddish: "(פֿאָרמאַט:צענטרירט:אַנקער:פֿיל־צעטל־אויסגלײַכונג:צונויפֿשטויס־לײזונג:פֿאַררוקונגען־צײכנס:אָריענטאַציע:האָריזאָנטאַל־אָפּשטאַנד:ווערטיקאַל־אָפּשטאַנד:)", kind: init}
   - {namespace: "Charts.BarMark", english: "init(x:y:width:height:stacking:)", yiddish: "(איקס:איגרעק:ברײט:הײך:אָנהויפֿונג:)", kind: init}
   - {namespace: "Charts.Chart", english: "init(_:content:)", yiddish: "(_:אינהאַלט:)", kind: init}
   - {namespace: "Charts.Chart", english: "init(content:)", yiddish: "(אינהאַלט:)", kind: init}
@@ -144,6 +156,7 @@ entries:
   - {namespace: "Charts.ChartContent", english: "interpolationMethod(_:)", yiddish: "אינטערפּאָלאַציע־מעטאָד(_:)", kind: func}
   - {namespace: "Charts.ChartContent", english: "lineStyle(_:)", yiddish: "ליניע־סטיל(_:)", kind: func}
   - {namespace: "Charts.ChartContent", english: "opacity(_:)", yiddish: "אומדורכזיכטיקײט(_:)", kind: func}
+  - {namespace: "Charts.ChartContent", english: "position(by:axis:span:)", yiddish: "פּאָזיציע(דורך:אַקס:פֿאַרנעם:)", kind: func}
   - {namespace: "Charts.ChartContent", english: "symbol(by:)", yiddish: "סימבאָל(דורך:)", kind: func}
   - {namespace: "Charts.ChartContent", english: "symbolSize(_:)", yiddish: "סימבאָל־גרײס(_:)", kind: func}
   - {namespace: "Charts.ChartProxy", english: "plotFrame", yiddish: "צײכענונג־ראַם", kind: var}
@@ -159,6 +172,7 @@ entries:
   - {namespace: "Charts.RectangleMark", english: "init(x:y:width:height:)", yiddish: "(איקס:איגרעק:ברײט:הײך:)", kind: init}
   - {namespace: "Charts.RuleMark", english: "init(x:yStart:yEnd:)", yiddish: "(איקס:איגרעק־אָנהײבן:איגרעק־סוף:)", kind: init}
   - {namespace: "Charts.RuleMark", english: "init(xStart:xEnd:y:)", yiddish: "(איקס־אָנהײבן:איקס־סוף:איגרעק:)", kind: init}
+  - {namespace: "Charts.SectorMark", english: "init(angle:innerRadius:outerRadius:angularInset:)", yiddish: "(ווינקלמאָס:אינעווײניק־ראַדיוס:אויסנווײניק־ראַדיוס:ווינקלדיק־אײַנרוק:)", kind: init}
   - {namespace: "CoreGraphics", english: "CGLineCap", yiddish: "ק״ג־ליניע־היטל", kind: type, generic: false}
   - {namespace: "CoreGraphics", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
   - {namespace: "CoreGraphics.CGLineCap", english: "round", yiddish: "קײַלעכדיק", kind: case, fallback: [enum-case-pattern]}
@@ -206,6 +220,7 @@ entries:
   - {namespace: "Foundation.CGFloat", english: "infinity", yiddish: "אומענדלעכקײט", kind: var}
   - {namespace: "Foundation.CGPoint", english: "init(x:y:)", yiddish: "(איקס:איגרעק:)", kind: init}
   - {namespace: "Foundation.CGPoint", english: "x", yiddish: "איקס", kind: var}
+  - {namespace: "Foundation.CGPoint", english: "y", yiddish: "איגרעק", kind: var}
   - {namespace: "Foundation.CGRect", english: "maxY", yiddish: "מאַקסימום־איגרעק", kind: var}
   - {namespace: "Foundation.CGRect", english: "midX", yiddish: "מיטל־איקס", kind: var}
   - {namespace: "Foundation.CGRect", english: "midY", yiddish: "מיטל־איגרעק", kind: var}
@@ -218,6 +233,7 @@ entries:
   - {namespace: "Foundation.CGSize", english: "zero", yiddish: "נול", kind: var}
   - {namespace: "Foundation.Calendar", english: "Component", yiddish: "״באַשטאַנדטײל", kind: type, generic: false}
   - {namespace: "Foundation.Calendar", english: "current", yiddish: "איצטיק", kind: var}
+  - {namespace: "Foundation.Calendar", english: "date(byAdding:value:to:wrappingComponents:)", yiddish: "דאַטע(דורך־צולײגנדיק:ווערט:צו:אַרומדרײענדיק־באַשטאַנדטײלן:)", kind: func}
   - {namespace: "Foundation.Calendar", english: "date(from:)", yiddish: "דאַטע(פֿון:)", kind: func}
   - {namespace: "Foundation.Calendar", english: "dateInterval(of:for:)", yiddish: "דאַטע־משך(פֿונעם:פֿאַר:)", kind: func}
   - {namespace: "Foundation.Calendar", english: "isDate(_:inSameDayAs:)", yiddish: "איז־דאַטע(_:אין־זעלביק־טאָג־אַלס:)", kind: func}
@@ -226,6 +242,7 @@ entries:
   - {namespace: "Foundation.CharacterSet", english: "newlines", yiddish: "שורהבראָכן", kind: var}
   - {namespace: "Foundation.CharacterSet", english: "whitespaces", yiddish: "פּוסטרוימען", kind: var}
   - {namespace: "Foundation.CocoaError", english: "Code", yiddish: "״קאָד", kind: type, generic: false}
+  - {namespace: "Foundation.CocoaError", english: "init(_:userInfo:)", yiddish: "(_:באַניצער־אינפֿאָ:)", kind: init}
   - {namespace: "Foundation.CocoaError.Code", english: "fileReadCorruptFile", yiddish: "טעקע־לײענען־צעקאַליעט־טעקע", kind: var}
   - {namespace: "Foundation.ComparisonResult", english: "orderedAscending", yiddish: "געאָרדנט־אַרויפֿגײענדיק", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "Foundation.Data", english: "init(contentsOf:options:)", yiddish: "(אינהאַלטן־פֿונעם:אָפּציעס:)", kind: init}
@@ -248,6 +265,7 @@ entries:
   - {namespace: "Foundation.Date.ISO8601FormatStyle", english: "month()", yiddish: "חודש()", kind: func}
   - {namespace: "Foundation.Date.ISO8601FormatStyle", english: "year()", yiddish: "יאָר()", kind: func}
   - {namespace: "Foundation.DateComponents", english: "date", yiddish: "דאַטע", kind: var}
+  - {namespace: "Foundation.DateComponents", english: "init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:)", yiddish: "(קאַלענדאַר:צײַט־זאָנע:תּקופֿה:יאָר:חודש:טאָג:שעה:מינוט:סעקונדע:נאַנאָסעקונדע:וואָכנטאָג:וואָכנטאָג־אָרדינאַל:פֿערטל:וואָך־פֿונעם־חודש:וואָך־פֿונעם־יאָר:יאָר־פֿאַר־וואָך־פֿונעם־יאָר:)", kind: init}
   - {namespace: "Foundation.DateFormatter", english: "dateFormat", yiddish: "דאַטע־פֿאָרמאַט", kind: var, fallback: [override]}
   - {namespace: "Foundation.DateFormatter", english: "locale", yiddish: "לאָקאַל", kind: var, fallback: [override]}
   - {namespace: "Foundation.DateFormatter", english: "string(from:)", yiddish: "שטריקל(פֿון:)", kind: func, fallback: [override]}
@@ -262,6 +280,7 @@ entries:
   - {namespace: "Foundation.FileManager", english: "fileExists(atPath:)", yiddish: "טעקע־עקזיסטירט(בײַ־וועג:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.FileManager", english: "fileExists(atPath:isDirectory:)", yiddish: "טעקע־עקזיסטירט(בײַ־וועג:איז־אָרדנער:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.FileManager", english: "removeItem(at:)", yiddish: "אַוועקנעמען־זאַך(בײַ:)", kind: func, fallback: [override]}
+  - {namespace: "Foundation.FileManager", english: "replaceItemAt(_:withItemAt:backupItemName:options:)", yiddish: "פֿאַרבײַטן־זאַך־בײַ(_:מיט־זאַך־בײַ:זאַפּאַס־זאַך־נאָמען:אָפּציעס:)", kind: func}
   - {namespace: "Foundation.FileManager", english: "temporaryDirectory", yiddish: "צײַטווײַליק־אָרדנער", kind: var, fallback: [override]}
   - {namespace: "Foundation.FileManager.DirectoryEnumerationOptions", english: "skipsHiddenFiles", yiddish: "איבערשפּרינגט־פֿאַרבאָרגן־טעקעס", kind: var}
   - {namespace: "Foundation.FileWrapper", english: "init(regularFileWithContents:)", yiddish: "(רעגולער־טעקע־מיט־אינהאַלטן:)", kind: init}
@@ -292,6 +311,7 @@ entries:
   - {namespace: "Foundation.ProcessInfo", english: "arguments", yiddish: "אַרגומענטן", kind: var, fallback: [override]}
   - {namespace: "Foundation.ProcessInfo", english: "environment", yiddish: "סביבה", kind: var, fallback: [override]}
   - {namespace: "Foundation.ProcessInfo", english: "processInfo", yiddish: "פּראָצעס־אינפֿאָ", kind: var, fallback: [override]}
+  - {namespace: "Foundation.SortDescriptor", english: "init(_:comparator:)", yiddish: "(_:פֿאַרגלײַכער:)", kind: init}
   - {namespace: "Foundation.SortDescriptor", english: "init(_:order:)", yiddish: "(_:סדר:)", kind: init}
   - {namespace: "Foundation.SortOrder", english: "reverse", yiddish: "איבערקערן", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "Foundation.TimeZone", english: "init(secondsFromGMT:)", yiddish: "(סעקונדעס־פֿון־גמ״ט:)", kind: init}
@@ -322,6 +342,7 @@ entries:
   - {namespace: "Swift", english: "Character", yiddish: "״אות", kind: type, generic: false}
   - {namespace: "Swift", english: "ClosedRange", yiddish: "״פֿאַרמאַכט־אינטערוואַל", kind: type, generic: true}
   - {namespace: "Swift", english: "Codable", yiddish: "״קאָדירבאַר", kind: type, generic: false}
+  - {namespace: "Swift", english: "CodingKey", yiddish: "״קאָדירנדיק־שליסל", kind: type, generic: false}
   - {namespace: "Swift", english: "Collection", yiddish: "״זאַמלונג", kind: type, generic: false}
   - {namespace: "Swift", english: "CommandLine", yiddish: "״באַפֿעל־ליניע", kind: type, generic: false}
   - {namespace: "Swift", english: "Comparable", yiddish: "״פֿאַרגלײַכבאַר", kind: type, generic: false}
@@ -389,6 +410,7 @@ entries:
   - {namespace: "Swift.Collection", english: "map(_:)", yiddish: "מאַפּירן(_:)", kind: func}
   - {namespace: "Swift.Collection", english: "prefix(_:)", yiddish: "פּרעפֿיקס(_:)", kind: func}
   - {namespace: "Swift.Collection", english: "ranges(of:)", yiddish: "אינטערוואַלן(פֿונעם:)", kind: func}
+  - {namespace: "Swift.Collection", english: "split(maxSplits:omittingEmptySubsequences:whereSeparator:)", yiddish: "צעשפּאַלטן(מאַקסימום־צעשפּאַלטונגען:אויסלאָזנדיק־לײדיק־אונטערסדרות:וווּ־אָפּטײלער:)", kind: func}
   - {namespace: "Swift.Dictionary", english: "init(grouping:by:)", yiddish: "(גרופּירונג:דורך:)", kind: init}
   - {namespace: "Swift.Dictionary", english: "mapValues(_:)", yiddish: "מאַפּירן־ווערטן(_:)", kind: func}
   - {namespace: "Swift.Dictionary", english: "subscript(_:default:)", yiddish: "subscript(_:געוויינטלעך:)", kind: subscript}
@@ -408,6 +430,7 @@ entries:
   - {namespace: "Swift.Range", english: "contains(_:)", yiddish: "אַנטהאַלט(_:)", kind: func}
   - {namespace: "Swift.RangeReplaceableCollection", english: "removeAll(where:)", yiddish: "אַוועקנעמען־אַלע(וווּ:)", kind: func, fallback: [requirement]}
   - {namespace: "Swift.RangeReplaceableCollection", english: "removeLast()", yiddish: "אַוועקנעמען־לעצטער()", kind: func}
+  - {namespace: "Swift.RangeReplaceableCollection", english: "replacing(_:with:maxReplacements:)", yiddish: "פֿאַרבײַטנדיק(_:מיט:מאַקסימום־פֿאַרבײַטונגען:)", kind: func}
   - {namespace: "Swift.RawRepresentable", english: "rawValue", yiddish: "רוי־ווערט", kind: var, fallback: [requirement]}
   - {namespace: "Swift.Regex", english: "Match", yiddish: "״טרעף", kind: type, generic: false}
   - {namespace: "Swift.Regex", english: "ignoresCase(_:)", yiddish: "איגנאָרירט־פֿאַל(_:)", kind: func}
@@ -473,6 +496,8 @@ entries:
   - {namespace: "SwiftData", english: "Schema", yiddish: "״סכעמע", kind: type, generic: false}
   - {namespace: "SwiftData.FetchDescriptor", english: "fetchLimit", yiddish: "ברענגען־לימיט", kind: var}
   - {namespace: "SwiftData.FetchDescriptor", english: "init(predicate:sortBy:)", yiddish: "(פּרעדיקאַט:סאָרטירן־דורך:)", kind: init}
+  - {namespace: "SwiftData.ModelConfiguration", english: "init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)", yiddish: "(_:סכעמע:איז־געשפּײַכלערט־אין־זכּרון־בלויז:דערלויבט־אויפֿהיטן:גרופּע־באַהעלטער:וואָלקן־כּלים־דאַטנבאַזע:)", kind: init}
+  - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", yiddish: "(פֿאַר:מיגראַציע־פּלאַן:קאָנפֿיגוראַציעס:)", kind: init}
   - {namespace: "SwiftData.ModelContainer", english: "mainContext", yiddish: "הויפּט־קאָנטעקסט", kind: var}
   - {namespace: "SwiftData.ModelContext", english: "delete(_:)", yiddish: "אויסמעקן(_:)", kind: func}
   - {namespace: "SwiftData.ModelContext", english: "fetch(_:)", yiddish: "ברענגען(_:)", kind: func}
@@ -482,6 +507,7 @@ entries:
   - {namespace: "SwiftData.ModelContext", english: "save()", yiddish: "אויפֿהיטן()", kind: func}
   - {namespace: "SwiftData.ModelContext", english: "undoManager", yiddish: "צוריקדרײען־פֿאַרוואַלטער", kind: var}
   - {namespace: "SwiftData.PersistentModel", english: "persistentModelID", yiddish: "בלײַביק־מאָדעל־אי״ד", kind: var}
+  - {namespace: "SwiftData.Query", english: "init(filter:sort:transaction:)", yiddish: "(פֿילטרירן:סאָרטירן:טראַנזאַקציע:)", kind: init}
   - {namespace: "SwiftData.Schema", english: "Attribute", yiddish: "״אַטריבוט", kind: type, generic: false}
   - {namespace: "SwiftData.Schema", english: "Relationship", yiddish: "״באַציִונג", kind: type, generic: false}
   - {namespace: "SwiftData.Schema", english: "init(_:version:)", yiddish: "(_:ווערסיע:)", kind: init}
@@ -492,6 +518,7 @@ entries:
   - {namespace: "SwiftData.Schema.Relationship.DeleteRule", english: "nullify", yiddish: "אַנולירן", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "SwiftUI", english: "Alignment", yiddish: "״אויסגלײַכונג", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "Anchor", yiddish: "״אַנקער", kind: type, generic: true}
+  - {namespace: "SwiftUI", english: "Angle", yiddish: "״ווינקלמאָס", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "AngularGradient", yiddish: "״ווינקלדיק־גראַדיענט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "Animation", yiddish: "״אַנימאַציע", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "App", yiddish: "״אַפּ", kind: type, generic: false}
@@ -595,6 +622,7 @@ entries:
   - {namespace: "SwiftUI.Animation", english: "easeInOut(duration:)", yiddish: "גרינגקײט־אין־אַרויס(געדויער:)", kind: func}
   - {namespace: "SwiftUI.Animation", english: "snappy", yiddish: "פֿלינק", kind: var}
   - {namespace: "SwiftUI.Animation", english: "spring", yiddish: "פֿעדער", kind: var}
+  - {namespace: "SwiftUI.Animation", english: "spring(duration:bounce:blendDuration:)", yiddish: "פֿעדער(געדויער:אָפּשפּרונג:פֿאַרמישונג־געדויער:)", kind: func}
   - {namespace: "SwiftUI.App", english: "body", yiddish: "גוף", kind: var, fallback: [requirement]}
   - {namespace: "SwiftUI.Axis", english: "Set", yiddish: "״מענגע", kind: type, generic: false}
   - {namespace: "SwiftUI.Axis", english: "vertical", yiddish: "ווערטיקאַל", kind: case, fallback: [enum-case-pattern]}
@@ -631,6 +659,7 @@ entries:
   - {namespace: "SwiftUI.DatePicker", english: "init(_:selection:displayedComponents:)", yiddish: "(_:אויסוואַל:געוויזן־באַשטאַנדטײלן:)", kind: init}
   - {namespace: "SwiftUI.DatePickerComponents", english: "date", yiddish: "דאַטע", kind: var}
   - {namespace: "SwiftUI.DocumentGroup", english: "init(viewing:viewer:)", yiddish: "(קוקנדיק:קוקער:)", kind: init}
+  - {namespace: "SwiftUI.DragGesture", english: "init(minimumDistance:coordinateSpace:)", yiddish: "(מינדסטער־ווײַטקײט:קאָאָרדינאַט־רוים:)", kind: init}
   - {namespace: "SwiftUI.DragGesture.Value", english: "translation", yiddish: "פֿאַרשיבונג", kind: var}
   - {namespace: "SwiftUI.DynamicViewContent", english: "onDelete(perform:)", yiddish: "אויף־אויסמעקן(אויספֿירן:)", kind: func}
   - {namespace: "SwiftUI.Edge", english: "Set", yiddish: "״מענגע", kind: type, generic: false}
@@ -655,6 +684,7 @@ entries:
   - {namespace: "SwiftUI.Font", english: "headline", yiddish: "קעפּל", kind: var}
   - {namespace: "SwiftUI.Font", english: "largeTitle", yiddish: "גרויס־טיטל", kind: var}
   - {namespace: "SwiftUI.Font", english: "subheadline", yiddish: "אונטערקעפּל", kind: var}
+  - {namespace: "SwiftUI.Font", english: "system(size:weight:design:)", yiddish: "סיסטעם(גרײס:געוויכט:פֿאַסאָן:)", kind: func}
   - {namespace: "SwiftUI.Font", english: "title", yiddish: "טיטל", kind: var}
   - {namespace: "SwiftUI.Font", english: "title2", yiddish: "טיטל2", kind: var}
   - {namespace: "SwiftUI.Font", english: "weight(_:)", yiddish: "געוויכט(_:)", kind: func}
@@ -673,6 +703,7 @@ entries:
   - {namespace: "SwiftUI.HStack", english: "init(alignment:spacing:content:)", yiddish: "(אויסגלײַכונג:אָפּשטאַנד:אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.HorizontalAlignment", english: "leading", yiddish: "אָנהײבזײַט", kind: var}
   - {namespace: "SwiftUI.Image", english: "init(systemName:)", yiddish: "(סיסטעם־נאָמען:)", kind: init}
+  - {namespace: "SwiftUI.InsettableShape", english: "strokeBorder(_:lineWidth:antialiased:)", yiddish: "שטריך־ראַנד(_:ליניע־ברײט:אַנטיאַליאַסירט:)", kind: func}
   - {namespace: "SwiftUI.KeyboardShortcut", english: "defaultAction", yiddish: "געוויינטלעך־פּעולה", kind: var}
   - {namespace: "SwiftUI.Label", english: "init(_:systemImage:)", yiddish: "(_:סיסטעם־בילד:)", kind: init}
   - {namespace: "SwiftUI.LabelStyle", english: "iconOnly", yiddish: "בילדל־בלויז", kind: var}
@@ -683,6 +714,8 @@ entries:
   - {namespace: "SwiftUI.List", english: "init(_:children:selection:rowContent:)", yiddish: "(_:קינדער:אויסוואַל:שורה־אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.List", english: "init(_:selection:rowContent:)", yiddish: "(_:אויסוואַל:שורה־אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.List", english: "init(selection:content:)", yiddish: "(אויסוואַל:אינהאַלט:)", kind: init}
+  - {namespace: "SwiftUI.LongPressGesture", english: "init(minimumDuration:maximumDistance:)", yiddish: "(מינדסטער־געדויער:מאַקסימאַל־ווײַטקײט:)", kind: init}
+  - {namespace: "SwiftUI.MagnifyGesture", english: "init(minimumScaleDelta:)", yiddish: "(מינדסטער־מאַסשטאַב־דעלטאַ:)", kind: init}
   - {namespace: "SwiftUI.MagnifyGesture.Value", english: "magnification", yiddish: "פֿאַרגרעסערונג", kind: var}
   - {namespace: "SwiftUI.NSViewRepresentable", english: "Context", yiddish: "״קאָנטעקסט", kind: type, generic: false}
   - {namespace: "SwiftUI.NSViewRepresentable", english: "Coordinator", yiddish: "״קאָאָרדינאַטאָר", kind: type, generic: false, fallback: [requirement]}
@@ -712,6 +745,8 @@ entries:
   - {namespace: "SwiftUI.Section", english: "init(content:)", yiddish: "(אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.Shape", english: "fill(_:style:)", yiddish: "אָנפֿילן(_:סטיל:)", kind: func}
   - {namespace: "SwiftUI.Shape", english: "path(in:)", yiddish: "וועג(אין:)", kind: func, fallback: [requirement]}
+  - {namespace: "SwiftUI.Shape", english: "stroke(_:lineWidth:antialiased:)", yiddish: "שטריך(_:ליניע־ברײט:אַנטיאַליאַסירט:)", kind: func}
+  - {namespace: "SwiftUI.Shape", english: "stroke(_:style:antialiased:)", yiddish: "שטריך(_:סטיל:אַנטיאַליאַסירט:)", kind: func}
   - {namespace: "SwiftUI.Shape", english: "trim(from:to:)", yiddish: "אָפּשערן(פֿון:צו:)", kind: func}
   - {namespace: "SwiftUI.ShapeStyle", english: "background", yiddish: "הינטערגרונט", kind: var}
   - {namespace: "SwiftUI.ShapeStyle", english: "bar", yiddish: "פּאַס", kind: var}
@@ -725,9 +760,11 @@ entries:
   - {namespace: "SwiftUI.Slider", english: "init(value:in:step:onEditingChanged:)", yiddish: "(ווערט:אין:טראָט:אויף־רעדאַקטירנדיק־געענדערט:)", kind: init}
   - {namespace: "SwiftUI.Spacer", english: "init(minLength:)", yiddish: "(מינימום־לענג:)", kind: init}
   - {namespace: "SwiftUI.SpatialTapGesture", english: "Value", yiddish: "״ווערט", kind: type, generic: false}
+  - {namespace: "SwiftUI.SpatialTapGesture", english: "init(count:coordinateSpace:)", yiddish: "(צאָל:קאָאָרדינאַט־רוים:)", kind: init}
   - {namespace: "SwiftUI.SpatialTapGesture.Value", english: "location", yiddish: "אָרט", kind: var}
   - {namespace: "SwiftUI.State", english: "init(initialValue:)", yiddish: "(אָנפֿאַנגיק־ווערט:)", kind: init}
   - {namespace: "SwiftUI.Stepper", english: "init(_:value:in:step:onEditingChanged:)", yiddish: "(_:ווערט:אין:טראָט:אויף־רעדאַקטירנדיק־געענדערט:)", kind: init}
+  - {namespace: "SwiftUI.StrokeStyle", english: "init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)", yiddish: "(ליניע־ברײט:ליניע־היטל:ליניע־געלענק:מיטרע־לימיט:שטריכל:שטריכל־פֿאַזע:)", kind: init}
   - {namespace: "SwiftUI.Text", english: "TruncationMode", yiddish: "״אָפּהאַקונג־מאָדוס", kind: type, generic: false}
   - {namespace: "SwiftUI.Text", english: "font(_:)", yiddish: "שריפֿט(_:)", kind: func}
   - {namespace: "SwiftUI.Text", english: "foregroundStyle(_:)", yiddish: "פֿאָרגרונט־סטיל(_:)", kind: func}
@@ -752,6 +789,7 @@ entries:
   - {namespace: "SwiftUI.VerticalEdge", english: "bottom", yiddish: "דנאָ", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "SwiftUI.View", english: "allowsHitTesting(_:)", yiddish: "דערלויבט־אָנריר־טעסטירנדיק(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "animation(_:value:)", yiddish: "אַנימאַציע(_:ווערט:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "background(_:ignoresSafeAreaEdges:)", yiddish: "הינטערגרונט(_:איגנאָרירט־זיכער־שטח־קאַנטן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "background(_:in:fillStyle:)", yiddish: "הינטערגרונט(_:אין:אָנפֿילן־סטיל:)", kind: func}
   - {namespace: "SwiftUI.View", english: "badge(_:)", yiddish: "אָפּצײכן(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "body", yiddish: "גוף", kind: var, fallback: [requirement]}
@@ -774,7 +812,9 @@ entries:
   - {namespace: "SwiftUI.View", english: "chartYAxisLabel(_:position:alignment:spacing:)", yiddish: "דיאַגראַם־איגרעק־אַקס־צעטל(_:פּאָזיציע:אויסגלײַכונג:אָפּשטאַנד:)", kind: func}
   - {namespace: "SwiftUI.View", english: "chartYScale(domain:type:)", yiddish: "דיאַגראַם־איגרעק־מאַסשטאַב(געביט:טיפּ:)", kind: func}
   - {namespace: "SwiftUI.View", english: "clipShape(_:style:)", yiddish: "אָפּשנײַדן־פֿאָרעם(_:סטיל:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "clipped(antialiased:)", yiddish: "אָפּגעשניטן(אַנטיאַליאַסירט:)", kind: func}
   - {namespace: "SwiftUI.View", english: "confirmationDialog(_:isPresented:titleVisibility:actions:)", yiddish: "באַשטעטיקונג־דיאַלאָג(_:איז־פֿאָרגעשטעלט:טיטל־זעבאַרקײט:פּעולות:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "contentShape(_:eoFill:)", yiddish: "אינהאַלט־פֿאָרעם(_:גראָדאומגראָד־אָנפֿילן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "contextMenu(menuItems:)", yiddish: "קאָנטעקסט־מעניו(מעניו־זאַכן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "disabled(_:)", yiddish: "אויסגעשאַלטן(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "environment(_:)", yiddish: "סביבה(_:)", kind: func}
@@ -789,6 +829,7 @@ entries:
   - {namespace: "SwiftUI.View", english: "help(_:)", yiddish: "הילף(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "id(_:)", yiddish: "אײַדי(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "keyboardShortcut(_:)", yiddish: "קלאַוויאַטור־קיצורדרך(_:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "keyboardShortcut(_:modifiers:)", yiddish: "קלאַוויאַטור־קיצורדרך(_:מאָדיפֿיקאַטאָרן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "labelStyle(_:)", yiddish: "צעטל־סטיל(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "labelsHidden()", yiddish: "צעטלען־פֿאַרבאָרגן()", kind: func}
   - {namespace: "SwiftUI.View", english: "lineLimit(_:)", yiddish: "ליניע־לימיט(_:)", kind: func}
@@ -817,6 +858,8 @@ entries:
   - {namespace: "SwiftUI.View", english: "sheet(isPresented:onDismiss:content:)", yiddish: "בויגן(איז־פֿאָרגעשטעלט:אויף־אַוועקשיקן:אינהאַלט:)", kind: func}
   - {namespace: "SwiftUI.View", english: "sheet(item:onDismiss:content:)", yiddish: "בויגן(זאַך:אויף־אַוועקשיקן:אינהאַלט:)", kind: func}
   - {namespace: "SwiftUI.View", english: "symbolEffect(_:options:value:)", yiddish: "סימבאָל־עפֿעקט(_:אָפּציעס:ווערט:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "tag(_:includeOptional:)", yiddish: "עטיקעט(_:אַרײַנרעכענען־אָפּציאָנעל:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "task(name:priority:file:line:_:)", yiddish: "אויפֿגאַבע(נאָמען:פֿאָרצוג:טעקע:ליניע:_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "toggleStyle(_:)", yiddish: "שאַלטער־סטיל(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "toolbar(content:)", yiddish: "געצײַגפּאַס(אינהאַלט:)", kind: func}
   - {namespace: "SwiftUI.View", english: "transition(_:)", yiddish: "איבערגאַנג(_:)", kind: func}
@@ -834,66 +877,27 @@ entries:
   - {namespace: "UniformTypeIdentifiers.UTType", english: "init(exportedAs:conformingTo:)", yiddish: "(עקספּאָרטירט־אַלס:שטימענדיק־צו:)", kind: init}
   - {namespace: "UniformTypeIdentifiers.UTType", english: "sourceCode", yiddish: "מקור־קאָד", kind: var}
 unwrapped:
-  - {namespace: "ArgumentParser.Argument", english: "init(parsing:help:completion:)", reason: missing-words, fallback: untranslated, words: ["parsing"]}
-  - {namespace: "ArgumentParser.CommandConfiguration", english: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)", reason: missing-words, fallback: untranslated, words: ["usage", "display", "subcommand", "names", "aliases"]}
-  - {namespace: "ArgumentParser.NameSpecification", english: "customLong(_:withSingleDash:)", reason: missing-words, fallback: untranslated, words: ["single"]}
-  - {namespace: "ArgumentParser.Option", english: "init(name:parsing:help:completion:)", reason: missing-words, fallback: untranslated, words: ["parsing"]}
-  - {namespace: "Charts.AxisMarkValues", english: "stride(by:count:roundLowerBound:roundUpperBound:calendar:)", reason: missing-words, fallback: untranslated, words: ["bound"]}
-  - {namespace: "Charts.AxisMarks", english: "init(preset:position:values:content:)", reason: missing-words, fallback: untranslated, words: ["preset"]}
-  - {namespace: "Charts.AxisMarks", english: "init(preset:position:values:stroke:)", reason: missing-words, fallback: untranslated, words: ["preset"]}
-  - {namespace: "Charts.AxisValueLabel", english: "init(centered:anchor:multiLabelAlignment:collisionResolution:offsetsMarks:orientation:horizontalSpacing:verticalSpacing:)", reason: missing-words, fallback: untranslated, words: ["multi", "collision", "orientation"]}
-  - {namespace: "Charts.AxisValueLabel", english: "init(centered:anchor:multiLabelAlignment:collisionResolution:offsetsMarks:orientation:horizontalSpacing:verticalSpacing:content:)", reason: missing-words, fallback: untranslated, words: ["multi", "collision", "orientation"]}
-  - {namespace: "Charts.AxisValueLabel", english: "init(format:centered:anchor:multiLabelAlignment:collisionResolution:offsetsMarks:orientation:horizontalSpacing:verticalSpacing:)", reason: missing-words, fallback: untranslated, words: ["multi", "collision", "orientation"]}
-  - {namespace: "Charts.ChartContent", english: "position(by:axis:span:)", reason: missing-words, fallback: untranslated, words: ["span"]}
-  - {namespace: "Charts.SectorMark", english: "init(angle:innerRadius:outerRadius:angularInset:)", reason: missing-words, fallback: untranslated, words: ["outer"]}
-  - {namespace: "Foundation.Calendar", english: "date(byAdding:value:to:wrappingComponents:)", reason: missing-words, fallback: untranslated, words: ["wrapping"]}
-  - {namespace: "Foundation.CocoaError", english: "init(_:userInfo:)", reason: missing-words, fallback: untranslated, words: ["user"]}
   - {namespace: "Foundation.Data", english: "init(_:)", reason: no-rename-needed}
   - {namespace: "Foundation.Date", english: "init()", reason: no-rename-needed}
-  - {namespace: "Foundation.DateComponents", english: "init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:)", reason: missing-words, fallback: untranslated, words: ["era", "nanosecond", "weekday", "ordinal", "quarter"]}
-  - {namespace: "Foundation.FileManager", english: "replaceItemAt(_:withItemAt:backupItemName:options:)", reason: missing-words, fallback: untranslated, words: ["backup"]}
   - {namespace: "Foundation.JSONDecoder", english: "init()", reason: no-rename-needed}
   - {namespace: "Foundation.JSONEncoder", english: "init()", reason: no-rename-needed}
-  - {namespace: "Foundation.SortDescriptor", english: "init(_:comparator:)", reason: missing-words, fallback: untranslated, words: ["comparator"]}
   - {namespace: "Foundation.UUID", english: "init()", reason: no-rename-needed}
   - {namespace: "ObjectiveC.NSObject", english: "init()", reason: no-rename-needed}
-  - {namespace: "Swift", english: "CodingKey", reason: missing-words, fallback: untranslated, words: ["coding"]}
   - {namespace: "Swift", english: "print(_:separator:terminator:)", reason: variadic, fallback: variadic}
   - {namespace: "Swift.AnyRegexOutput", english: "subscript(_:)", reason: no-rename-needed}
   - {namespace: "Swift.Array", english: "init(_:)", reason: no-rename-needed}
   - {namespace: "Swift.Array", english: "subscript(_:)", reason: no-rename-needed}
-  - {namespace: "Swift.Collection", english: "split(maxSplits:omittingEmptySubsequences:whereSeparator:)", reason: missing-words, fallback: untranslated, words: ["splits", "omitting", "subsequences"]}
   - {namespace: "Swift.Dictionary", english: "subscript(_:)", reason: no-rename-needed}
   - {namespace: "Swift.Double", english: "init(_:)", reason: no-rename-needed}
-  - {namespace: "Swift.RangeReplaceableCollection", english: "replacing(_:with:maxReplacements:)", reason: missing-words, fallback: untranslated, words: ["replacements"]}
   - {namespace: "Swift.Regex", english: "init(_:)", reason: no-rename-needed}
   - {namespace: "Swift.Set", english: "init(_:)", reason: no-rename-needed}
   - {namespace: "Swift.String", english: "init(_:)", reason: no-rename-needed}
-  - {namespace: "SwiftData.ModelConfiguration", english: "init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)", reason: missing-words, fallback: untranslated, words: ["cloud", "database"]}
-  - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", reason: missing-words, fallback: untranslated, words: ["migration", "plan"]}
-  - {namespace: "SwiftData.Query", english: "init(filter:sort:transaction:)", reason: missing-words, fallback: untranslated, words: ["transaction"]}
-  - {namespace: "SwiftUI.Animation", english: "spring(duration:bounce:blendDuration:)", reason: missing-words, fallback: untranslated, words: ["blend"]}
   - {namespace: "SwiftUI.Binding", english: "subscript(_:)", reason: no-rename-needed}
   - {namespace: "SwiftUI.Circle", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.Divider", english: "init()", reason: no-rename-needed}
-  - {namespace: "SwiftUI.DragGesture", english: "init(minimumDistance:coordinateSpace:)", reason: missing-words, fallback: untranslated, words: ["coordinate"]}
   - {namespace: "SwiftUI.Environment", english: "init(_:)", reason: no-rename-needed}
-  - {namespace: "SwiftUI.Font", english: "system(size:weight:design:)", reason: missing-words, fallback: untranslated, words: ["design"]}
   - {namespace: "SwiftUI.GeometryProxy", english: "subscript(_:)", reason: no-rename-needed}
-  - {namespace: "SwiftUI.InsettableShape", english: "strokeBorder(_:lineWidth:antialiased:)", reason: missing-words, fallback: untranslated, words: ["antialiased"]}
-  - {namespace: "SwiftUI.LongPressGesture", english: "init(minimumDuration:maximumDistance:)", reason: missing-words, fallback: untranslated, words: ["maximum"]}
-  - {namespace: "SwiftUI.MagnifyGesture", english: "init(minimumScaleDelta:)", reason: missing-words, fallback: untranslated, words: ["delta"]}
   - {namespace: "SwiftUI.Path", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.ProgressView", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.Rectangle", english: "init()", reason: no-rename-needed}
-  - {namespace: "SwiftUI.Shape", english: "stroke(_:lineWidth:antialiased:)", reason: missing-words, fallback: untranslated, words: ["antialiased"]}
-  - {namespace: "SwiftUI.Shape", english: "stroke(_:style:antialiased:)", reason: missing-words, fallback: untranslated, words: ["antialiased"]}
-  - {namespace: "SwiftUI.SpatialTapGesture", english: "init(count:coordinateSpace:)", reason: missing-words, fallback: untranslated, words: ["coordinate"]}
-  - {namespace: "SwiftUI.StrokeStyle", english: "init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)", reason: missing-words, fallback: untranslated, words: ["join", "miter"]}
   - {namespace: "SwiftUI.Text", english: "init(_:)", reason: no-rename-needed}
-  - {namespace: "SwiftUI.View", english: "background(_:ignoresSafeAreaEdges:)", reason: missing-words, fallback: untranslated, words: ["edges"]}
-  - {namespace: "SwiftUI.View", english: "clipped(antialiased:)", reason: missing-words, fallback: untranslated, words: ["antialiased"]}
-  - {namespace: "SwiftUI.View", english: "contentShape(_:eoFill:)", reason: missing-words, fallback: untranslated, words: ["eo"]}
-  - {namespace: "SwiftUI.View", english: "keyboardShortcut(_:modifiers:)", reason: missing-words, fallback: untranslated, words: ["modifiers"]}
-  - {namespace: "SwiftUI.View", english: "tag(_:includeOptional:)", reason: missing-words, fallback: untranslated, words: ["include"]}
-  - {namespace: "SwiftUI.View", english: "task(name:priority:file:line:_:)", reason: missing-words, fallback: untranslated, words: ["priority"]}

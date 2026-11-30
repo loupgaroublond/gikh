@@ -62,6 +62,22 @@ extension SwiftData::FetchDescriptor {
     }
 }
 
+extension SwiftData::ModelConfiguration {
+    @available(swift 5.9)
+    @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+    @_disfavoredOverload @_transparent public init(_ name: Swift::String? = nil, סכעמע schema: SwiftData::Schema? = nil, איז־געשפּײַכלערט־אין־זכּרון־בלויז isStoredInMemoryOnly: Swift::Bool = false, דערלויבט־אויפֿהיטן allowsSave: Swift::Bool = true, גרופּע־באַהעלטער groupContainer: SwiftData::ModelConfiguration.SwiftData::GroupContainer = .automatic, וואָלקן־כּלים־דאַטנבאַזע cloudKitDatabase: SwiftData::ModelConfiguration.SwiftData::CloudKitDatabase = .automatic) {
+        self.init(name, schema: schema, isStoredInMemoryOnly: isStoredInMemoryOnly, allowsSave: allowsSave, groupContainer: groupContainer, cloudKitDatabase: cloudKitDatabase)
+    }
+}
+
+extension SwiftData::ModelContainer {
+    @available(swift 5.9)
+    @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+    @_transparent public convenience init(פֿאַר givenSchema: SwiftData::Schema, מיגראַציע־פּלאַן migrationPlan: (any SwiftData::SchemaMigrationPlan.Type)? = nil, קאָנפֿיגוראַציעס configurations: [SwiftData::ModelConfiguration]) throws {
+        try self.init(for: givenSchema, migrationPlan: migrationPlan, configurations: configurations)
+    }
+}
+
 extension SwiftData::ModelContainer {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
@@ -141,6 +157,15 @@ extension SwiftData::PersistentModel {
         @_transparent get {
             self.persistentModelID
         }
+    }
+}
+
+extension _SwiftData_SwiftUI::Query {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    @_Concurrency::MainActor
+    @preconcurrency
+    @_disfavoredOverload @_transparent public init(פֿילטרירן filter: Foundation::Predicate<Element>? = nil, סאָרטירן descriptors: [Foundation::SortDescriptor<Element>] = [], טראַנזאַקציע transaction: SwiftUICore::Transaction? = nil) where Result == [Element] {
+        self.init(filter: filter, sort: descriptors, transaction: transaction)
     }
 }
 

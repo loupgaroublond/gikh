@@ -33,10 +33,28 @@ extension ArgumentParser::Argument {
     }
 }
 
+extension ArgumentParser::Argument {
+    @_disfavoredOverload @_transparent public init<T>(צעגלידערונג parsingStrategy: ArgumentParser::ArgumentArrayParsingStrategy = .remaining, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == [T], T : ArgumentParser::ExpressibleByArgument {
+        self.init(parsing: parsingStrategy, help: help, completion: completion)
+    }
+}
+
 extension ArgumentParser::AsyncParsableCommand {
     @available(macOS 10.15, macCatalyst 13, iOS 13, tvOS 13, watchOS 6, *)
     @_transparent public mutating func לויפֿן() async throws {
         try await self.run()
+    }
+}
+
+extension ArgumentParser::CommandConfiguration {
+    @_disfavoredOverload @_transparent public init(באַפֿעל־נאָמען commandName: Swift::String? = nil, תּמצית abstract: Swift::String = "", באַניץ usage: Swift::String? = nil, דיסקוסיע discussion: Swift::String = "", ווערסיע version: Swift::String = "", זאָל־פֿאָרווײַזן shouldDisplay: Swift::Bool = true, אונטערבאַפֿעלן ungroupedSubcommands: [any ArgumentParser::ParsableCommand.Type] = [], גרופּירט־אונטערבאַפֿעלן groupedSubcommands: [ArgumentParser::CommandGroup] = [], געוויינטלעך־אונטערבאַפֿעל defaultSubcommand: (any ArgumentParser::ParsableCommand.Type)? = nil, הילף־נעמען helpNames: ArgumentParser::NameSpecification? = nil, צונעמען aliases: [Swift::String] = []) {
+        self.init(commandName: commandName, abstract: abstract, usage: usage, discussion: discussion, version: version, shouldDisplay: shouldDisplay, subcommands: ungroupedSubcommands, groupedSubcommands: groupedSubcommands, defaultSubcommand: defaultSubcommand, helpNames: helpNames, aliases: aliases)
+    }
+}
+
+extension ArgumentParser::NameSpecification {
+    @_transparent public static func צוגעפּאַסט־לאַנג(_ name: Swift::String, מיט־אײנציק־שטריכל withSingleDash: Swift::Bool = false) -> ArgumentParser::NameSpecification {
+        Self.customLong(name, withSingleDash: withSingleDash)
     }
 }
 
@@ -45,6 +63,24 @@ extension ArgumentParser::NameSpecification {
         @_transparent get {
             Self.shortAndLong
         }
+    }
+}
+
+extension ArgumentParser::Option where Value : ArgumentParser::ExpressibleByArgument {
+    @_disfavoredOverload @_transparent public init(נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::SingleValueParsingStrategy = .next, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) {
+        self.init(name: name, parsing: parsingStrategy, help: help, completion: completion)
+    }
+}
+
+extension ArgumentParser::Option {
+    @_disfavoredOverload @_transparent public init<T>(נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::SingleValueParsingStrategy = .next, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == T?, T : ArgumentParser::ExpressibleByArgument {
+        self.init(name: name, parsing: parsingStrategy, help: help, completion: completion)
+    }
+}
+
+extension ArgumentParser::Option {
+    @_disfavoredOverload @_transparent public init<T>(נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::ArrayParsingStrategy = .singleValue, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == [T], T : ArgumentParser::ExpressibleByArgument {
+        self.init(name: name, parsing: parsingStrategy, help: help, completion: completion)
     }
 }
 
