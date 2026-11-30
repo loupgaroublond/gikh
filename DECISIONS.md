@@ -2021,6 +2021,13 @@ Newest entries are at the bottom. IDs are never reused.
     default volume. None of the five example apps has such a pair.
 - **Tentative because:** the user may prefer a different wording or the looser, exact
   comparison on case-sensitive volumes.
+- **Confirmed reading (2026-11-30):** only the plugin checks sibling files, before it creates
+  any command, for SwiftPM and Xcode alike. `gikh transpile-for-build` takes one input and
+  refuses only the reserved stem, in any case. A sibling check in the tool would never run in
+  a build. The check is one file, byte-identical in `Sources/GikhCore/GikhBaseNames.swift`
+  and `Plugins/GikhPlugin/GikhBaseNames.swift` (a plugin cannot import GikhCore); check
+  W04.10 compares the two. Names are compared by stem after canonical decomposition and
+  Foundation's case folding.
 - **Effect on task 0016:** the acceptance criterion becomes "a target with `A/x.gikh` and
   `B/x.gikh` fails to build with an error naming both files; a target whose files differ in
   base name builds as before".
