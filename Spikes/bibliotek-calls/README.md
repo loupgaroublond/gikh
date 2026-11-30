@@ -18,6 +18,14 @@ the contract between the library and `scripts/checks/W07.8.sh`.
   static members of classes through their Yiddish names (`NSColor`, `Bundle.main`, `FileManager.default`,
   `ProcessInfo.processInfo`, `URLSession.shared`, `NSFont.monospacedSystemFont`). D-0058: with wrappers that
   forward through `Self.<member>` the compiler crashes on these calls; the check reports the crash.
+- `templates/Sendable.swift.in` (task 0108, D-0061 item 1): a View that passes a non-Sendable `() -> Void` value to
+  Button's actions and to `onAppear`, in English and in Yiddish; the check compiles it (`swiftc -c`) against the built
+  library. `templates/Ranking.swift.in` (D-0061 item 2): Label, Toggle, navigationTitle and Button with a literal and
+  with a String value, English and Yiddish; the check compiles it with `-dump-ast` and requires the first parameter
+  type marked on each line (the localized-key overload for a literal, the StringProtocol one for a String).
+- `samples/English/Sample.swift` (D-0061 item 3): ordinary English code, in no target; the check compiles it with
+  `-dump-ast` with and without `import ביבליאָטעק` and requires identical resolved declarations (and does the same
+  for the five apps' Mode A sources when `.mode-a` or `GIKH_MODE_A_DIR` is present).
 - `Sources/calls/main.swift` runs both and fails unless every non-UI value is the same in English and
   Yiddish. It is a command-line program: it opens no window and has no `App`.
 - `Sources/sweep` and `Sources/sweepcontrol` hold placeholders; the check writes the label-free initializer
