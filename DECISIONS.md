@@ -2426,3 +2426,39 @@ Newest entries are at the bottom. IDs are never reused.
 - **Known doubt:** item 1 rests on how Swift 6.4.2's index records property uses; a toolchain
   change could move it. The W08 goldens will show it.
 - **Tentative because:** the independent review has not run yet.
+
+## D-0082 — W09 B→C tests (P7 to P12): nine choices, and D-0071 item 6 amended
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W09/btoc-tests-report.md` §6
+- **Tasks:** the W09 B→C lane (docs/w09-test-plan.md P7 to P12); amends D-0071 item 6
+- **Decision:** the tests author's recommendations are adopted as written.
+  1. When a protocol requirement's parameter has no internal name, B→C inserts the English label
+     (`body(content אינהאלט:)`). **D-0071 item 6 is amended:** an `override` of such a member
+     gets the same insertion and is no longer left Yiddish for the compiler to report. Leaving
+     it would keep the apps uncompilable, or silently pick a default implementation.
+  2. An inserted token is a source-map entry with empty `gikhText`; no new entry kind, the
+     locked source-map tests stand.
+  3. For the protocols it covers, the manifest's signatures beat the derived base-name table;
+     overloads stay Yiddish. Other protocols keep W04's rule.
+  4. The per-target prepass covers properties only. Requirement functions declared in
+     extensions in other files are a later task; W09x.12 catches a silent case.
+  5. Prepass format `gikh-target-facts 1`, API `TargetFacts`; CLI `gikh target-facts <file|dir>…
+     -o <file>` and `--target-facts <file>` on the per-file commands; `gikh compile` with
+     several files computes the facts itself; the plugin runs one prepass per target and every
+     per-file command declares the facts file as an input. Ordering is shown by a check script
+     in SwiftPM and in Xcode, not by a unit test.
+  6. Dictionary 5 gains the sections for attributes, built-in labels, tuple labels and implicit
+     names (implicit names carry no task), in a fixed order. The new classes are report strings;
+     `FallbackClass` is not extended.
+  7. The fallback report gives positions in Mode B (file, line, column in scalars); the Yiddish
+     of an inserted label is the parameter name. The CLI flag is exercised by check W09x.10.
+  8. The real data (`bibliotek/macros-and-selectors.yaml` sections, task files for the three new
+     classes) is added by the implementer's lane. Each Yiddish name there is generated with the
+     compiled lexicon's `NameConverter`, as D-0071 item 5 does for variadics, never kept by hand:
+     a word that drifts from the lexicon would silently disable the rule.
+  9. Suite prefix `W09_`, fixtures in `Tests/Fixtures/W09/`, count file `W09-btoc`, placeholder
+     keyword rows in the test helper.
+- **Also:** the 0104 review's four findings (task 0120, D-0080) are not covered by these tests;
+  a separate author writes them on top of the held `TargetFacts` API.
+- **Tentative because:** the user has not seen it; the implementation may show a choice wrong.
