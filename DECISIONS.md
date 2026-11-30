@@ -1831,3 +1831,52 @@ Newest entries are at the bottom. IDs are never reused.
   does. The reviewer compared 36,507 resolved declarations of the five apps' English sources
   with and without the library (identical) and probed the mirror rule in a separate module.
   Attributes whose names begin with an underscore remain the mechanism; that is for the user.
+
+## D-0062 — Lock change: the mirror rule (D-0061) in one test, two expected wrapper files, a test line pair, and check W07.8
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2); prepared by tests-w07 (claude-opus), the
+  author of all six files
+- **Tasks:** tasks/0108-w07-review-2.md
+- **Reviewed by:** reviewer-d0048 (claude-opus), independent; sign-off in
+  `evidence/W00/review-15-d0062.md` (both parts) for the six files with the SHA-256 values
+  listed there
+- **Locked paths changed:** `Tests/GikhCoreTests/W07_8_Disfavored.swift`,
+  `Tests/Fixtures/W07/expected/״קיט/״קיט.swift`,
+  `Tests/Fixtures/W07/pile/expected/״הויפן/״הויפן.swift`,
+  `Tests/GikhCoreTests/W07_4_Senses.swift`, `scripts/checks/W07.8.sh`,
+  `Spikes/bibliotek-calls/README.md`.
+- **Decision:** D-0061 replaced "every wrapper is disfavored" by the mirror rule one day after
+  D-0059 had locked the first rule in.
+  1. `W07_8_Disfavored.swift`: the three expectations D-0061 contradicts now state the mirror
+     rule; one test is renamed. Nothing else in it changes.
+  2. The two expected wrapper files and the two lines of `W07_4_Senses.swift` return exactly
+     to their bytes before D-0059: none of their wrappers has a disfavored original or can be
+     called without a Yiddish label, so none carries the attribute (the reviewer checked each
+     against the fixtures' interfaces).
+  3. Check W07.8: step 4 asserts the mirror rule over the real generated library with its own
+     scanner, computed properties included: the attribute on exactly the wrappers of
+     disfavored originals (62 required) and the wrappers an English call could reach, on no
+     other; no wrapper of an original that is both. A new step compiles the closure call of
+     the second review (G1) and reads the compiler's own record of which overload fourteen
+     calls took. Another compiles English code with and without the library and requires the
+     same declarations to be picked: a sample committed with the fixture always, the five
+     example apps when their English sources are there (at least 1,000 references each; an
+     evidence run fails without them). The sweep's parameter reader no longer takes the `>` of
+     `->` for a closing bracket (it had counted 65 wrappers where there are 62); a parameter
+     list it cannot read is a failure. Review 14's two open points are closed by this.
+  4. **What the rule's words mean** (asked for by the reviewer): "can be called without
+     writing a Yiddish label" reads a trailing closure as the last parameter only; variadic
+     parameters and Swift's forward scan of several trailing closures are not modelled (no
+     such wrapper exists today; one would fail the check, not pass it). ArgumentParser's
+     interface is in language mode 6, so its wrapper module stays in mode 6 like ObjectiveC's:
+     D-0061's "every framework but ObjectiveC" was loose wording. **Known cost:** in two SwiftUI
+     expressions of the example apps that already contain an error (a member with no wrapper),
+     the compiler now gives up ("unable to type-check in reasonable time") instead of naming
+     the missing member; with the member written in English both type-check.
+- **Alternatives:** keep D-0059's files and make the generator special-case them (forbidden);
+  exact counts of both classes derived from the interfaces (they pick up `#if` duplicates and
+  deprecated overloads; the floor of 62 guards completeness instead).
+- **Why:** a locked file changes only to fix a genuine defect in it; these expectations were
+  right for D-0057 and are wrong for the rule that replaced it. The corrections the reviewer
+  asked for were made before the change was applied, not after.
