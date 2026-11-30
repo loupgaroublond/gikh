@@ -416,7 +416,7 @@ On 2026-11-30 the volume filled up completely with ten agents building (this att
 
 - **Keep a disk guard running:** a background watcher that wakes the orchestrator when free space drops under about 8 GB.
 - **When an agent is retired, delete its build output** (`.build`, DerivedData, module caches in its workspace and scratch). Keep reports, prepared files and goldens.
-- **Agents check `df` before large builds,** delete build directories they no longer need, and report low space instead of working on.
+- **Agents clean up as they go** (the user's instruction). The moment a scratch copy, prototype or build directory has given its result it is deleted; an agent keeps at most one built scratch copy at a time; before its final message it deletes every build directory it created, in scratch and in its workspace, and says in the report what it deleted and what is left. Agents check `df` before large builds and report low space instead of working on. Say all of this in every brief.
 - A failure with "No space left on device", or any odd failure while the disk was full, is the disk. Record it and rerun after space is back.
 
 ### Agents with large contexts
