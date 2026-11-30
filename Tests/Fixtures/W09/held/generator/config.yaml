@@ -1,0 +1,15 @@
+format: 1
+deploymentTarget: "27.0"
+umbrella: ביבליאטעק
+groups:
+  - {english: Kit, modules: [Kit], reexports: []}
+interfaces:
+  - {module: Kit, file: Kit.swiftinterface}
+fallbackTasks:
+  - {class: requirement, task: "0092"}
+  - {class: override, task: "0093"}
+  - {class: enum-case-pattern, task: "0094"}
+  - {class: variadic, task: "0095"}
+  - {class: untranslated, task: "0096"}
+  - {class: unsupported, task: "0097"}
+# W09 held generator fixture (Q9: the manifest records each protocol's parents). Placeholder words.

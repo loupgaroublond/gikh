@@ -1,0 +1,20 @@
+@Model
+class ״בוך {}
+struct ״קארטל: ״מאדיפיקאטאר {
+    func body(content אינהאלט: Int) -> Int { אינהאלט }
+}
+class ״מיין: ״פענצטער {
+    override func draw(_ ר: Int) {}
+}
+func ג(_ ר: [Int], _ ק: Int, _ א: ״אקס, _ פ: @escaping () -> Void) -> Int {
+    switch א {
+    case .horizontal: return ר[keyPath: ק]
+    default: return 0
+    }
+}
+func ה(_ ר: [Int]) -> Int {
+    let פר = #Predicate<״בוך> { $0.id == 1 }
+    let ז = Array(ר.ענומערירט())
+    _ = פר
+    return ז[0].element
+}

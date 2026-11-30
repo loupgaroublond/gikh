@@ -1,0 +1,8 @@
+class ״רעדאקטאר {
+    var אויפהיטן: (Int) -> Void
+    init(אויפהיטן: @escaping (Int) -> Void) {
+        self.אויפהיטן = אויפהיטן
+    }
+    @discardableResult
+    func היט() -> Int { 1 }
+}

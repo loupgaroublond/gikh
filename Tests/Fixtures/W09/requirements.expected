@@ -1,0 +1,28 @@
+struct ״ראם: ״פארעם {
+    func path(in גרענעצן: Int) -> Int { גרענעצן }
+    func וועג(צו ציל: Int) -> Int { ציל }
+}
+struct ״קארטל: ״מאדיפיקאטאר {
+    func body(content אינהאלט: Int) -> Int { אינהאלט }
+}
+struct ״טעקסט־דאקומענט: ״דאקומענט {
+    let טעקסט: Int
+    init(configuration קאנפיגוראציע: Int) throws { self.טעקסט = קאנפיגוראציע }
+    func fileWrapper(configuration קאנפיגוראציע: Int) throws -> Int { קאנפיגוראציע }
+}
+struct ״מאלער: ״פארשטעלבאר {
+    func makeView(context קאנטעקסט: Int) -> Int { קאנטעקסט }
+    func updateView(_ בליק: Int, context קאנטעקסט: Int) {}
+}
+struct ״ציילן: ״אסינכראן־באפעל {
+    static let configuration = 1
+    func validate() {}
+    func run() async {}
+}
+struct ״סינכראן: ״באפעל {
+    static var configuration: Int { 1 }
+    func לויף() {}
+}
+struct ״רעצעפט: ״אידענטיפיצירבאר {
+    let id: Int
+}

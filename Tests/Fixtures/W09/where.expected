@@ -1,0 +1,5 @@
+extension ״פאל־איטערירבאר where Self: ״גלייכבאר, ״אלע־פאלן.Index == Int {
+    var פאזיציע: Int { 0 }
+}
+extension ״פאל־איטערירבאר where Self.AllCases.Index == Int {}
+func ערשט<ז: ״זאמלונג>(_ צ: ז) -> ז.״אינדעקס where ז.Index == Int { צ.אנהייב־אינדעקס }

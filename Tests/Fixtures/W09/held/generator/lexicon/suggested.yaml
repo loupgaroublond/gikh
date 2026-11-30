@@ -1,0 +1,13 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: ארגומענטן, english: arguments, note: placeholder}
+  - {yiddish: באפעל, english: command, note: placeholder}
+  - {yiddish: אסינכראן, english: async, note: placeholder}
+  - {yiddish: פשוט, english: plain, note: placeholder}
+  - {yiddish: געצייג, english: tool, note: placeholder}
+  - {yiddish: באשטעטיק, english: validate, note: placeholder}
+  - {yiddish: קאנפיגוראציע, english: configuration, note: placeholder}
+  - {yiddish: לויף, english: run, note: placeholder}
+# W09 held generator fixture lexicon. Every word is a placeholder for testing only.

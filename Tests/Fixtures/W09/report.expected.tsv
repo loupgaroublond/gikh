@@ -1,0 +1,10 @@
+/fixtures/w09.gikh	1	2	macro	0098	Model	״מאדעל
+/fixtures/w09.gikh	4	13	requirement	0092	body	גוף
+/fixtures/w09.gikh	4	17	requirement	0092	content	אינהאלט
+/fixtures/w09.gikh	7	24	override	0093	draw	צייכן
+/fixtures/w09.gikh	9	50	attribute	9101	escaping	אנטלויפנדיק
+/fixtures/w09.gikh	11	10	enum-case-pattern	0094	horizontal	האריזאנטאל
+/fixtures/w09.gikh	11	30	builtin-label	9102	keyPath	שליסל־וועג
+/fixtures/w09.gikh	16	15	macro	0100	Predicate	״פרעדיקאט
+/fixtures/w09.gikh	16	36	macro-argument	0100	id	איידי
+/fixtures/w09.gikh	19	16	tuple-label	9103	element	עלעמענט

@@ -1,0 +1,7 @@
+gikh-target-facts 1
+property	״רעצעפט	איידי	id
+property	״פונקט	איידי	id
+property	״מיט־אנהייב	איידי	id
+property	״ארבעטס־פלאץ	איידי	id
+memberwise	״רעצעפט
+memberwise	״פונקט

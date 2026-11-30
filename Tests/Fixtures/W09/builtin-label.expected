@@ -1,0 +1,5 @@
+func ג(_ ר: [Int], _ ק: KeyPath<Int, Int>) -> Int {
+    let א = ר[0][keyPath: ק]
+    let ב = ר.סארטירט { $0[keyPath: ק] < $1[keyPath: ק] }
+    return א + ב[0]
+}

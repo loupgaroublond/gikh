@@ -1,0 +1,33 @@
+struct ״רעצעפט: ״אידענטיפיצירבאר {
+    let id: Int
+    var נאמען: Int
+    func גרייס() -> Int { id + נאמען }
+}
+struct ״פונקט {
+    let id: Int
+}
+struct ״מיט־אנהייב: ״אידענטיפיצירבאר {
+    let id: Int
+    init(איידי: Int) { self.id = איידי }
+}
+class ״ארבעטס־פלאץ: ״אידענטיפיצירבאר {
+    let id: Int
+    init(איידי: Int) {
+        self.id = איידי
+    }
+    func ווייזן() -> Int {
+        let איידי = 5
+        return איידי
+    }
+    func צייל() -> Int {
+        let פ = { (איידי: Int) in איידי }
+        return פ(1) + id
+    }
+    struct ״אינעווייניק {
+        let איידי = 0
+        func ק() -> Int { self.איידי + איידי }
+    }
+}
+struct ״אנדער {
+    let איידי: Int
+}

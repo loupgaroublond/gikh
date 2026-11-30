@@ -1,0 +1,11 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Arguments}
+  - {namespace: Kit, english: Command}
+  - {namespace: Kit, english: AsyncCommand}
+  - {namespace: Kit, english: Plain}
+  - {namespace: Kit, english: Tool}
+  - {namespace: Kit.Arguments, english: "validate()"}
+  - {namespace: Kit.Command, english: configuration}
+  - {namespace: Kit.AsyncCommand, english: "run()"}
+# W09 held generator fixture selection.

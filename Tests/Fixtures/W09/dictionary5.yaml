@@ -1,0 +1,19 @@
+format: 1
+macros:
+  - {english: Model, yiddish: ״מאדעל, module: Kit, task: "0098"}
+  - {english: Predicate, yiddish: ״פרעדיקאט, module: Kit, arguments: english, task: "0100"}
+selectors: []
+attributes:
+  - {english: escaping, yiddish: אנטלויפנדיק, task: "9101"}
+  - {english: discardableResult, yiddish: אומגענוצט־רעזולטאט, task: "9101"}
+builtin-labels:
+  - {english: keyPath, yiddish: שליסל־וועג, task: "9102"}
+tuple-labels:
+  - {english: offset, yiddish: פאררוקונג, task: "9103"}
+  - {english: element, yiddish: עלעמענט, task: "9103"}
+implicit-names:
+  - {english: error, yiddish: טעות}
+  - {english: newValue, yiddish: נייע־ווערט}
+  - {english: oldValue, yiddish: אלטע־ווערט}
+# W09 fixture dictionary 5 with the four sections W09 adds (P8–P11). Placeholder words; task
+# ids 9101–9103 stand for the new fallback tasks (attribute, builtin-label, tuple-label).
