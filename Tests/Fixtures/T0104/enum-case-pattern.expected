@@ -1,0 +1,26 @@
+func פ(_ א: ״אקס, _ ב: ״ראנד, _ ג: ״זייט, _ ד: ״אויסגאנג<Int, Int>, _ ה: ״אויסגאנג<״אקס, Int>) {
+    switch א {
+    case .horizontal: break
+    case .vertical: break
+    }
+    switch ב {
+    case ״ראנד.front, .top: break
+    default: break
+    }
+    switch ג {
+    case .פארנט: break
+    case ״זייט.leading: break
+    default: break
+    }
+    if case .success(let ווערט) = ד { }
+    guard case let .failure(ט) = ד else { return }
+    for case .success(let ו) in [ד] { }
+    if case .success(.vertical) = ה { }
+    switch (א, ג) {
+    case (.vertical, .top): break
+    default: break
+    }
+    let ז: ״אקס = .ווערטיקאל
+    if א == .ווערטיקאל { }
+    let ר = ״ראנד.פארנט
+}

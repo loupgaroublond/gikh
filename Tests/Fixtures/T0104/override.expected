@@ -1,0 +1,22 @@
+class ״מיין־בליק: ״בליק {
+    override func draw(_ ר: Int) {}
+    override func move(to ציל: Int) {}
+    override func update() {}
+    override var ראם: Int { 0 }
+    override init(frame ר: Int) {}
+    required init(coder ק: Int) {}
+    func צייכן(_ ר: Int, נאך: Int) {}
+    func רוק(צו ציל: Int, שנעל: Int) {}
+}
+class ״מיין־טעקסט: ״טעקסט־בליק {
+    override var isEditable: Bool { true }
+    override func דערהיינטיק() {}
+    override func draw(_ ר: Int) {}
+}
+class ״מיין־פענצטער: ״פענצטער {
+    override func refresh() {}
+}
+class ״איינער: ״בליק {
+    override func רוק(צו: Int) {}
+    override func ווייז() {}
+}
