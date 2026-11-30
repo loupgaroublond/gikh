@@ -5,11 +5,11 @@ status = "in_progress"
 waypoint = "W08"
 kind = "bug"
 priority = 1
-owner = "tests-0121 (opus)"
+owner = "impl-0121"
 depends_on = ["0116"]
 created = 2026-11-30T17:15:00Z
 updated = 2026-11-30T17:15:00Z
-evidence = ["evidence/W08/0116-review.md"]
+evidence = ["evidence/W08/0116-review.md", "evidence/W08/0121-tests-report.md"]
 closed_reason = ""
 +++
 

@@ -1,0 +1,57 @@
+Mon Nov 30 17:00:34 UTC 2026
+Build complete! (32.72 sec)
+build exit 0
+✘ Test aBodyThatDoesNotReferToTheNameGetsNothing() recorded an issue at W09_2_ImplicitNames.swift:156:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test dictionaryFiveHasTheBuiltinLabel() recorded an issue at W09_3_BuiltinLabel.swift:22:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test otherPlacesOfTheWordStayYiddish() recorded an issue at W09_3_BuiltinLabel.swift:50:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test theFixtureKeepsTheInvariantsAndRoundTrips() recorded an issue at W09_3_BuiltinLabel.swift:44:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test theFixtureGivesTheExpectedModeC() recorded an issue at W09_3_BuiltinLabel.swift:28:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test everyLabelHasOneFallbackEntry() recorded an issue at W09_3_BuiltinLabel.swift:33:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test aFileThatDeclaresSuchASubscriptKeepsTheLabel() recorded an issue at W09_3_BuiltinLabel.swift:79:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test aCycleOfParentsEnds() recorded an issue at W09_1_RequirementContexts.swift:272:6: Caught error: .unknownKey(cyclic.yaml:15, key: "parents")
+✘ Test everyRenamedOrInsertedTokenHasOneFallbackEntry() recorded an issue at W09_1_RequirementContexts.swift:49:6: Caught error: .unknownKey(manifest-refinement.yaml:15, key: "parents")
+✘ Test aCompilerPositionOnAnInsertedLabelMapsToTheParameterName() recorded an issue at W09_1_RequirementContexts.swift:74:6: Caught error: .unknownKey(manifest-refinement.yaml:15, key: "parents")
+✘ Test theRequirementFixturesMapKeepsTheInvariants() recorded an issue at W09_1_RequirementContexts.swift:83:6: Caught error: .unknownKey(manifest-refinement.yaml:15, key: "parents")
+✘ Test cToBGivesBackTheRequirementFixture() recorded an issue at W09_1_RequirementContexts.swift:88:6: Caught error: .unknownKey(manifest-refinement.yaml:15, key: "parents")
+✘ Test theManifestWithParentsLoadsAndKeepsEveryOtherEntry() recorded an issue at W09_1_RequirementContexts.swift:264:6: Caught error: .unknownKey(manifest-refinement.yaml:15, key: "parents")
+✘ Test aRequirementReachedThroughAParentIsRenamedInAnExtensionToo() recorded an issue at W09_1_RequirementContexts.swift:300:6: Caught error: .unknownKey(manifest-refinement.yaml:15, key: "parents")
+✘ Test theRequirementFixtureGivesTheExpectedModeC() recorded an issue at W09_1_RequirementContexts.swift:44:6: Caught error: .unknownKey(manifest-refinement.yaml:15, key: "parents")
+✘ Test theFourSectionsLoadInFileOrderAfterMacrosAndSelectors() recorded an issue at W09_4_Attributes.swift:30:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test theFixtureKeepsTheInvariantsAndRoundTrips() recorded an issue at W09_4_Attributes.swift:104:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test theWordAsANameStaysYiddish() recorded an issue at W09_4_Attributes.swift:110:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test theFixtureGivesTheExpectedModeC() recorded an issue at W09_4_Attributes.swift:89:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test everyAttributeHasOneFallbackEntry() recorded an issue at W09_4_Attributes.swift:94:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Test aFileThatDeclaresATypeOfThatNameKeepsTheAttribute() recorded an issue at W09_4_Attributes.swift:127:6: Caught error: .unknownKey(dictionary5.yaml:6, key: "attributes")
+✘ Suite W09_5_TupleLabels failed after 7.303 seconds with 6 issues.
+✘ Suite W09_2_ImplicitNames failed after 7.303 seconds with 16 issues.
+✘ Suite W07_10_Autoclosure failed after 7.304 seconds with 4 issues.
+✘ Suite W09_3_BuiltinLabel failed after 7.304 seconds with 6 issues.
+✘ Suite W09_1_RequirementContexts failed after 7.304 seconds with 19 issues.
+✘ Suite W07_10_ConstantRange failed after 7.304 seconds with 3 issues.
+✘ Suite W07_10_FormArguments failed after 7.304 seconds with 18 issues.
+✘ Suite W09_4_Attributes failed after 7.304 seconds with 12 issues.
+✘ Test run with 797 tests in 106 suites failed after 8.642 seconds with 84 issues.
+Mon Nov 30 17:01:20 UTC 2026
+TESTS-FINISHED
+== W01.6 Mon Nov 30 17:01:20 UTC 2026 locked=0
+# check.sh 2026-11-30T17:01:20Z commit 39abf6cefb83db53b5238d51ade68e41ab07529a tree DIRTY
+FAIL LOCK Tests/ and scripts/ match Tests/tests.lock — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK.log)
+FAIL LOCK-PINNED the same, judged by the newest waypoint tag's verifier — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK-PINNED.log)
+PASS W01.6 xcodegen SwiftUI app whose only source is one .gikh builds with warnings as errors, launches, stays up 10s, screenshot saved
+FAIL LOCK-AFTER Tests/ and scripts/ still match after every check ran — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK-AFTER.log)
+# 1 passed, 3 failed
+== W01.8 Mon Nov 30 17:07:01 UTC 2026 locked=0
+# check.sh 2026-11-30T17:07:02Z commit 39abf6cefb83db53b5238d51ade68e41ab07529a tree DIRTY
+FAIL LOCK Tests/ and scripts/ match Tests/tests.lock — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK.log)
+FAIL LOCK-PINNED the same, judged by the newest waypoint tag's verifier — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK-PINNED.log)
+PASS W01.8 an Xcode app whose target and product names are Yiddish (leading ״, internal ־) builds as <name>.app and launches
+FAIL LOCK-AFTER Tests/ and scripts/ still match after every check ran — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK-AFTER.log)
+# 1 passed, 3 failed
+== W04.4b Mon Nov 30 17:12:40 UTC 2026 locked=0
+# check.sh 2026-11-30T17:12:41Z commit 39abf6cefb83db53b5238d51ade68e41ab07529a tree DIRTY
+FAIL LOCK Tests/ and scripts/ match Tests/tests.lock — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK.log)
+FAIL LOCK-PINNED the same, judged by the newest waypoint tag's verifier — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK-PINNED.log)
+PASS W04.4b the Mode B SwiftUI hello builds with xcodebuild into a .app that launches and stays up 10s, screenshot saved
+FAIL LOCK-AFTER Tests/ and scripts/ still match after every check ran — lock: 80 problem(s); first: file is not locked: Tests/Fixtures/W09/attribute.expected (full log: .build/check-logs/LOCK-AFTER.log)
+# 1 passed, 3 failed
+FINISHED

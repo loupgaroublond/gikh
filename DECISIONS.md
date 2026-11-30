@@ -2610,3 +2610,27 @@ Newest entries are at the bottom. IDs are never reused.
   sources. An unknown line kind and version `2` stay pinned as malformed. Order of kinds and the
   sort keys are pinned by the T0120 held suite.
 - **Format version:** stays `gikh-target-facts 1`; nothing has shipped with it.
+
+## D-0090 — Task 0121 tests: five choices; `w07-done` waits for every W07 check to pass
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W08/0121-tests-report.md` §5
+- **Tasks:** tasks/0121-0116-review-follow-ups.md; 0106, 0110
+- **Decision:**
+  1. A call through type sugar gets the scan row of the spelled-out form (`?.Array`,
+     `?.Dictionary`, `?.Optional init(…)`), so the manifest lookup matches. Pinned by the tests.
+  2. No extra `? Array type` row for sugar: Mode B never spells those names.
+  3. `lexicon --add` applies the `#`-keyword refusal only to project macro names. It finds them
+     by reading the project's sources for file-scope `macro <name>` declarations, not by a flag
+     the user could forget. A file-scope function named like a `#` keyword's word is accepted,
+     as A→B writes it. If the command has no access to the sources where it runs, the
+     implementer says so and the refusal applies to no name, with the gap documented.
+  4. `[T].init(…)` may count two uses for one call; not pinned, documented as known.
+  5. `T?(…)` records no initializer occurrence in Swift 6.4.2; the audit's handling of it rests
+     on constructed occurrences. Known doubt.
+  6. **`w07-done` is tagged at the first commit where every `W07.*` check passes**, that is
+     after tasks 0106 (W07.10) and 0110 (W07.9) have merged. The non-GUI run at `fe33a75` passed
+     77 of 79 (`evidence/W07/check-non-gui-fe33a75.log`); its two failures are W00.7 and W07.10,
+     both red because tests were locked ahead of their fixes. A waypoint tag with one of its own
+     checks red would be a claim, not evidence.
+- **Tentative because:** the user has not seen it.

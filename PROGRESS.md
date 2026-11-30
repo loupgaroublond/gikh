@@ -158,16 +158,6 @@ fixes the example apps force in W09. The GUI checks that were queued behind the 
 
 ## Running right now
 
-**Stopped on the usage limit, 2026-11-30 ~17:40Z.** Next steps, in order: (1) run
-`python3 -I scripts/testlock.py verify` (the task 0121 tests were just locked, 809 entries; the
-verify had not finished); (2) commit `evidence/W08/0121-tests-report.md` and
-`0121-tests-before-lock.sha256` (in the working copy), record the report's §5 choices C1 to C5 as
-a decision, and start an implementer for task 0121 who must not read the tests author's
-`proto.diff`; (3) read `$CLAUDE_JOB_DIR/tmp/verify-regen-checks.log` and
-`gui-checks-clean.log`, then tag `w07-done` at `fe33a75` if only W00.7 failed; (4) re-arm the
-report watcher for impl-0106, impl-w09-btoc, checks-w09b, checks-w08b, parallel-probe. Open for
-the user: QUESTIONS I6 (screenshot in pushed history), I5, C10, C11.
-
 **If the machine went down (on battery since 2026-11-30 ~17:00Z):** nothing is lost that is on
 disk. Pushed head is `97d6e27`. In the main working copy, uncommitted on purpose: the 42 files of
 the W09 B→C tests (verified against `evidence/W09/btoc-tests-before-lock.sha256`, waiting for a
@@ -184,7 +174,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | orchestrator | verification: build, all tests and every non-GUI check at the head with task 0104 and the regenerated library merged (`fe33a75`), after the 0104 run. Done: the four English original apps build and launch (`evidence/W09/mode-a-launches.md`) | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-0104.log`, `verify-regen.log` | 18:30Z |
-| tests-0121 (opus) | 0121: tests first for the 0116 review's follow-ups (R1 to R4, N2) | `.worktrees/t0121-tests` | `evidence/W08/0121-tests-report.md` | 19:45Z |
+| impl-0121 | 0121: the 0116 review's follow-ups against the locked `T0121_` tests (D-0083, D-0090) | `.worktrees/t0121-impl` | `evidence/W08/0121-implementation-report.md` | 23:30Z |
 | impl-0106 (opus) | 0106: the generator fixes against the tests locked at `951663a` (D-0074), the prepared 18 words merged, everything generated regenerated once more; the reviewed change to `W07.8.sh` (to be D-0075) is applied in the same merge | `.worktrees/t0106-impl` | `evidence/W07/0106-implementation-report.md` (in the workspace) | 21:00Z |
 | impl-w09-btoc | W09 B→C items P7 to P12 against the locked `W09_` tests (61 active, 21 held; D-0082); task 0120 after its tests | `.worktrees/w09-btoc-impl` | `evidence/W09/btoc-implementation-report.md` | 21:00Z |
 | checks-w09b (opus) | W09 lane L1: finishing the W09 check scripts from the braindump `evidence/handoffs/checks-w09.md` | `.worktrees/w09-checks` | `evidence/W09/checks-report.md` (in the workspace) | 21:30Z |

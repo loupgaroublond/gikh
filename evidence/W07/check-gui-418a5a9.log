@@ -1,0 +1,22 @@
+== W01.6 Mon Nov 30 17:19:08 UTC 2026 locked=0
+# check.sh 2026-11-30T17:19:08Z commit 418a5a97bd6b6c149c113b59be10d1c5ecef74c3 tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W01.6 xcodegen SwiftUI app whose only source is one .gikh builds with warnings as errors, launches, stays up 10s, screenshot saved
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed
+== W01.8 Mon Nov 30 17:23:48 UTC 2026 locked=0
+# check.sh 2026-11-30T17:23:49Z commit 418a5a97bd6b6c149c113b59be10d1c5ecef74c3 tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W01.8 an Xcode app whose target and product names are Yiddish (leading ״, internal ־) builds as <name>.app and launches
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed
+== W04.4b Mon Nov 30 17:32:02 UTC 2026 locked=0
+# check.sh 2026-11-30T17:32:02Z commit 418a5a97bd6b6c149c113b59be10d1c5ecef74c3 tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W04.4b the Mode B SwiftUI hello builds with xcodebuild into a .app that launches and stays up 10s, screenshot saved
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed
+FINISHED
