@@ -419,6 +419,12 @@ On 2026-11-30 the volume filled up completely with ten agents building (this att
 - **Agents clean up as they go** (the user's instruction). The moment a scratch copy, prototype or build directory has given its result it is deleted; an agent keeps at most one built scratch copy at a time; before its final message it deletes every build directory it created, in scratch and in its workspace, and says in the report what it deleted and what is left. Agents check `df` before large builds and report low space instead of working on. Say all of this in every brief.
 - A failure with "No space left on device", or any odd failure while the disk was full, is the disk. Record it and rerun after space is back.
 
+A verification workspace is always created on a committed revision (`default@-` or a commit
+id), never on the main working-copy commit: the next commit in the main checkout rebases it, and
+files that were only in the working copy vanish from its disk mid-build (2026-11-30, "No such
+file" for six test files). To verify uncommitted files, copy them into the workspace as plain
+files.
+
 ### Agents with large contexts
 
 The user's rule (2026-11-30), lower priority than the build itself: an agent whose context has passed about 250,000 tokens is retired and replaced.
