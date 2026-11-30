@@ -1,0 +1,11 @@
+--- selection-senses.yaml
++++ gikh scan: NoteTool
++  - {namespace: Foundation, english: "JSONEncoder"}
++  - {namespace: Foundation.Data, english: "write(to:options:)"}
++  - {namespace: Foundation.JSONEncoder, english: "init()"}
+-  - {namespace: Foundation.URL, english: "lastPathComponent"}
++  - {namespace: Swift, english: "Codable"}
++  - {namespace: Swift, english: "CustomStringConvertible"}
++  - {namespace: Swift.Array, english: "count"}
++  - {namespace: Swift.Collection, english: "split(separator:maxSplits:omittingEmptySubsequences:)"}
++  - {namespace: Swift.String, english: "init(_:)"}

@@ -1,0 +1,5 @@
+gikh audit: audit-build: 3 symbols used in English in Mode C: 2 fallback, 0 wrapped, 1 uncovered
+
+uncovered  Foundation.URL  init(fileURLWithPath:)          init  1  Sources/קליענט/main.gikh:2  not-selected
+fallback   Foundation.URL  lastPathComponent               var   1  Sources/קליענט/main.gikh:3  missing-words; fallback: untranslated (task 0903)
+fallback   Swift           print(_:separator:terminator:)  func  1  Sources/קליענט/main.gikh:3  variadic; fallback: variadic (task 0902)

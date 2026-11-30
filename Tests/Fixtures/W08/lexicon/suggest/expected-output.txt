@@ -1,0 +1,5 @@
+suggested: encode = קאדירן (candidates: 2)
+suggested: file = טעקע (candidates: 1)
+known: string
+no proposal: with
+2 suggested, 3 candidates, 1 known, 1 without a proposal

@@ -1,0 +1,11 @@
+# Project dictionary of the W08 fixture project. Every Yiddish word is a placeholder.
+format: 1
+names:
+  - namespace: ReiseApp
+    english: TripStore
+    yiddish: ״רייזע־קראם
+    note: The app's store of trips.
+
+  - namespace: ReiseApp.TripStore
+    english: "add(trip:)"
+    yiddish: "צולייגן(רייזע:)"

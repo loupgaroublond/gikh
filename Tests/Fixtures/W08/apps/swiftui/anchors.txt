@@ -1,0 +1,8 @@
+#macro State()
+Foundation.CGPoint init(x:y:)
+Swift.CaseIterable allCases
+SwiftUI NavigationStack
+SwiftUI withAnimation(_:_:)
+SwiftUI.ForEach init(_:id:content:)
+SwiftUI.View body
+SwiftUI.View padding(_:)

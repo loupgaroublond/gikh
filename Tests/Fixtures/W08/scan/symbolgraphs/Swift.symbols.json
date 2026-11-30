@@ -1,0 +1,207 @@
+{
+ "module": {
+  "name": "Swift"
+ },
+ "relationships": [
+  {
+   "kind": "requirementOf",
+   "source": "s:s23CustomStringConvertibleP11descriptionSSvp",
+   "target": "s:s23CustomStringConvertibleP"
+  }
+ ],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SE"
+   },
+   "kind": {
+    "identifier": "swift.protocol"
+   },
+   "pathComponents": [
+    "Encodable"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "String"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS10uppercasedSSyF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "String",
+    "uppercased()"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SSySSSshcfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "String",
+    "init(_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sa"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Array"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sa12arrayLiteralSayxGxd_tcfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "Array",
+    "init(arrayLiteral:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sa5countSivp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Array",
+    "count"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Se"
+   },
+   "kind": {
+    "identifier": "swift.protocol"
+   },
+   "pathComponents": [
+    "Decodable"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Collection",
+    "map(_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SlsSQ7ElementRpzrlE5split9separator9maxSplits25omittingEmptySubsequencesSay11SubSequenceQzGAB_SiSbtF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Collection",
+    "split(separator:maxSplits:omittingEmptySubsequences:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s23CustomStringConvertibleP"
+   },
+   "kind": {
+    "identifier": "swift.protocol"
+   },
+   "pathComponents": [
+    "CustomStringConvertible"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s23CustomStringConvertibleP11descriptionSSvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "CustomStringConvertible",
+    "description"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s5print_9separator10terminatoryypd_S2StF"
+   },
+   "kind": {
+    "identifier": "swift.func"
+   },
+   "pathComponents": [
+    "print(_:separator:terminator:)"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s7Codablea"
+   },
+   "kind": {
+    "identifier": "swift.typealias"
+   },
+   "pathComponents": [
+    "Codable"
+   ]
+  }
+ ]
+}

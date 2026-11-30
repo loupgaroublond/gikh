@@ -1,0 +1,19 @@
+format: 1
+tier: suggested
+entries:
+  - yiddish: שטריקל
+    english: string
+    note: A sequence of characters. Placeholder.
+
+  - yiddish: צאל
+    english: count
+    note: The number of elements. Placeholder.
+
+  - yiddish: צו
+    english: to
+    note: Direction or destination (argument label `to:`). Placeholder.
+
+  - yiddish: ליידיק
+    english: empty
+    note: Containing nothing. Placeholder.
+# Fixture for the W08 locked tests. Every Yiddish word is a placeholder.

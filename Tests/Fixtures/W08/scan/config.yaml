@@ -1,0 +1,14 @@
+format: 1
+deploymentTarget: "27.0"
+umbrella: ביבליאטעק
+groups:
+  - {english: Swift, modules: [Swift, _Concurrency, _StringProcessing], reexports: []}
+  - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift]}
+interfaces:
+  - {module: Swift, sdk: usr/lib/swift/Swift.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: Foundation, clang: true}
+fallbackTasks:
+  - {class: requirement, task: "0901"}
+  - {class: variadic, task: "0902"}
+  - {class: untranslated, task: "0903"}
+# Fixture for the W08 locked tests. Every Yiddish word is a placeholder.

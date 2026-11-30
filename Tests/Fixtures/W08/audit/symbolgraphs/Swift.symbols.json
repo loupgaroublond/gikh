@@ -1,0 +1,32 @@
+{
+ "module": {
+  "name": "Swift"
+ },
+ "relationships": [],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "String"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s5print_9separator10terminatoryypd_S2StF"
+   },
+   "kind": {
+    "identifier": "swift.func"
+   },
+   "pathComponents": [
+    "print(_:separator:terminator:)"
+   ]
+  }
+ ]
+}

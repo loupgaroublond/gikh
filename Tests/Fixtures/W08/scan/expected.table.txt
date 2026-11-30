@@ -1,0 +1,27 @@
+gikh scan: NoteTool: 22 symbols, 11 covered, 11 untranslated (resolution: index)
+
+Foundation: 7 covered, 5 untranslated
+covered       Foundation                     Date                                                   type  2  wrapped
+covered       Foundation                     FileManager                                            type  1  wrapped
+untranslated  Foundation                     JSONEncoder                                            type  1  not-selected; words: JSON, encoder
+covered       Foundation                     URL                                                    type  1  wrapped
+untranslated  Foundation.Data                write(to:options:)                                     func  1  not-selected; words: write, options
+covered       Foundation.Date                init()                                                 init  1  no-rename-needed
+covered       Foundation.FileManager         default                                                var   1  wrapped
+covered       Foundation.FileManager         fileExists(atPath:)                                    func  1  wrapped
+untranslated  Foundation.JSONEncoder         encode(_:)                                             func  1  missing-words; fallback: untranslated; words: encode
+untranslated  Foundation.JSONEncoder         init()                                                 init  1  not-selected
+untranslated  Foundation.URL                 init(fileURLWithPath:)                                 init  1  missing-words; fallback: untranslated; words: file, with
+covered       Foundation.URL                 path                                                   var   1  wrapped
+
+Swift: 4 covered, 6 untranslated
+untranslated  Swift                          Codable                                                type  1  not-selected; words: codable
+untranslated  Swift                          CustomStringConvertible                                type  1  not-selected; words: custom, convertible
+covered       Swift                          String                                                 type  3  wrapped
+untranslated  Swift                          print(_:separator:terminator:)                         func  1  variadic; fallback: variadic
+untranslated  Swift.Array                    count                                                  var   1  not-selected
+covered       Swift.Collection               map(_:)                                                func  1  wrapped
+untranslated  Swift.Collection               split(separator:maxSplits:omittingEmptySubsequences:)  func  1  not-selected; words: split, separator, max, splits, omitting, subsequences
+covered       Swift.CustomStringConvertible  description                                            var   1  wrapped; fallback: requirement; implements: requirement
+untranslated  Swift.String                   init(_:)                                               init  1  not-selected
+covered       Swift.String                   uppercased()                                           func  1  wrapped

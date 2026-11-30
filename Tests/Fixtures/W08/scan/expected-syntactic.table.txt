@@ -1,0 +1,24 @@
+gikh scan: NoteTool: 21 symbols, 10 covered, 11 untranslated (resolution: syntactic)
+
+?: 10 covered, 11 untranslated
+untranslated  ?              Codable                  type  1  syntactic; words: codable
+untranslated  ?              CustomStringConvertible  type  1  syntactic; words: custom, convertible
+covered       ?              Date                     type  2  syntactic
+covered       ?              FileManager              type  1  syntactic
+untranslated  ?              JSONEncoder              type  1  syntactic; words: JSON, encoder
+covered       ?              String                   type  3  syntactic
+covered       ?              URL                      type  1  syntactic
+untranslated  ?              count                    var   1  syntactic
+untranslated  ?              encode(_:)               func  1  syntactic; words: encode
+covered       ?              fileExists(atPath:)      func  1  syntactic
+covered       ?              map(_:)                  func  1  syntactic
+covered       ?              path                     var   1  syntactic
+untranslated  ?              print(_:_:terminator:)   func  1  syntactic; words: print, terminator
+untranslated  ?              split(separator:)        func  1  syntactic; words: split, separator
+covered       ?              uppercased()             func  1  syntactic
+untranslated  ?              write(to:)               func  1  syntactic; words: write
+covered       ?.Date         init()                   init  1  syntactic
+covered       ?.FileManager  default                  var   1  syntactic
+untranslated  ?.JSONEncoder  init()                   init  1  syntactic
+untranslated  ?.String       init(_:)                 init  1  syntactic
+untranslated  ?.URL          init(fileURLWithPath:)   init  1  syntactic; words: file, URL, with, path

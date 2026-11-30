@@ -1,0 +1,3 @@
+‏⁧אימפּאָרט _פרוב⁩
+‏⁧לאָז אַדרעס = ״אַדרעס(⁦fileURLWithPath⁩: ⁨"/tmp/x"⁩)⁩
+‏⁧⁦print⁩(אַדרעס.וועג, אַדרעס.⁦lastPathComponent⁩)⁩

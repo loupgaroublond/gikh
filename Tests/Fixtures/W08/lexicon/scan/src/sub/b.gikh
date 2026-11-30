@@ -1,0 +1,5 @@
+func main() {
+    לאז x = URL(fileURLWithPath: "/tmp")
+    print(x.path, ״שטריקל(foo־זיצונג)) /* a block comment with Latin */
+    לאז ז = #/[a-z]+/#
+}

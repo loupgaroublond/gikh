@@ -1,0 +1,18 @@
+format: 1
+symbols:
+  - {namespace: Foundation, english: Date, senses: {date: moment}}
+  - {namespace: Foundation, english: FileManager}
+  - {namespace: Foundation, english: URL}
+  - {namespace: Foundation.Date, english: "init()"}
+  - {namespace: Foundation.FileManager, english: default}
+  - {namespace: Foundation.FileManager, english: "fileExists(atPath:)"}
+  - {namespace: Foundation.JSONEncoder, english: "encode(_:)"}
+  - {namespace: Foundation.URL, english: "init(fileURLWithPath:)"}
+  - {namespace: Foundation.URL, english: lastPathComponent, senses: {path: location}}
+  - {namespace: Foundation.URL, english: path}
+  - {namespace: Swift, english: String}
+  - {namespace: Swift, english: "print(_:separator:terminator:)"}
+  - {namespace: Swift.Collection, english: "map(_:)"}
+  - {namespace: Swift.CustomStringConvertible, english: description}
+  - {namespace: Swift.String, english: "uppercased()"}
+# Fixture for the W08 locked tests.

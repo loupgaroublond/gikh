@@ -1,0 +1,29 @@
+format: 1
+words:
+  - english: encode
+    proposals:
+      - yiddish: קאדירן
+        note: To convert into a coded form.
+        origin: loanword
+        register: technical
+        etymology: From German kodieren.
+      - yiddish: פארשליסלען
+        note: To put into a code.
+        origin: germanic
+        register: common
+        etymology: From שליסל, key.
+  - english: file
+    proposals:
+      - yiddish: טעקע
+        note: A named collection of data on a disk.
+        origin: slavic
+        register: common
+        etymology: From Polish teka, a folder.
+  - english: string
+    proposals:
+      - yiddish: שנור
+        note: A sequence of characters.
+        origin: germanic
+        register: common
+        etymology: From German Schnur, a cord.
+# Fixture for the W08 locked tests. Every Yiddish word is a placeholder.

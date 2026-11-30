@@ -1,0 +1,14 @@
+format: 1
+tier: suggested
+entries:
+  - yiddish: שטריקל
+    english: string
+    note: A sequence of characters. Placeholder.
+
+  - yiddish: קאדירן
+    english: encode
+    note: "To convert into a coded form. Proposed by `gikh lexicon --suggest` from the common-words list, for the user to review."
+
+  - yiddish: טעקע
+    english: file
+    note: "A named collection of data on a disk. Proposed by `gikh lexicon --suggest` from the common-words list, for the user to review."
