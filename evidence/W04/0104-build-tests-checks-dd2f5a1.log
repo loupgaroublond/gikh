@@ -1,0 +1,45 @@
+Mon Nov 30 16:34:57 UTC 2026
+Added 42 files, modified 20 files, removed 0 files
+dd2f5a187d7f Task 0104: gikh compile links the library when it is built (D-0071); the override, enum-case-pattern and variadic fallbacks in B→C (tasks 0093 to 0095)
+[877 / 881] GikhCoreTests-product
+[878 / 881] GikhCoreTests-product
+[879 / 881] GikhCoreTests-product
+Build complete! (138.27 sec)
+build exit 0
+✘ Test theSDKsAttributeAloneMakesAnOverloadUnsupported(_:) recorded an issue with 1 argument c → init(_:row:): Range<Int> first, no attribute (fails today: the name rule) at W07_10_ConstantRange.swift
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) with 18 test cases failed after 6.776 seconds with 18 issues.
+✘ Test theDecisionsHoldWithAllCallsInOneFile() failed after 6.776 seconds with 1 issue.
+✘ Test anInitializerCallIsKeptExactlyWhenItSpellsAnEnglishLabel(_:) with 23 test cases failed after 6.776 seconds with 13 issues.
+✘ Test aFieldNamedOnlyAsAnArgumentLabelIsNotUsed() failed after 6.776 seconds with 1 issue.
+✘ Test noFieldUseIsOnALabelLine() failed after 6.776 seconds with 6 issues.
+✘ Test aMemberIsUsedOnlyWhereItIsReadOrWritten(_:_:_:) with 5 test cases failed after 6.776 seconds with 5 issues.
+✘ Test anAutoclosureIsNotATrailingClosure(_:) with 6 test cases failed after 6.801 seconds with 3 issues.
+✘ Test theRunWritesExactlyTheSixWrappers() failed after 6.801 seconds with 1 issue.
+✘ Test aKeywordsWordIsRefusedNamingTheKeywordAndNothingIsWritten(_:) with 7 test cases failed after 6.803 seconds with 41 issues.
+✘ Test compiledNamingTheStoreRootExits2() failed after 6.808 seconds with 4 issues.
+✘ Test aBuildOfPlainSwiftWithNoModeCFileExits2() failed after 6.808 seconds with 4 issues.
+✘ Test compiledNamingTheBuildDirectoryWithTheModeCFileOutsideExits2() failed after 6.808 seconds with 4 issues.
+✘ Test theUnattributedRangeInitializerIsWrittenAsAForwardingWrapper() failed after 6.842 seconds with 1 issue.
+✘ Test theSDKsAttributeAloneMakesAnOverloadUnsupported(_:) with 6 test cases failed after 6.842 seconds with 2 issues.
+✘ Test aSpecializedCallWithATrailingClosure() failed after 6.842 seconds with 2 issues.
+✘ Test aSpecializedStaticMemberCall() failed after 6.842 seconds with 2 issues.
+✘ Test aSpecializedCallWithOneGenericArgument() failed after 6.842 seconds with 2 issues.
+✘ Test aSpecializedCallInsideTryAndParentheses() failed after 6.842 seconds with 2 issues.
+✘ Test aSpecializedCallWithTwoGenericArguments() failed after 6.842 seconds with 2 issues.
+✘ Test aSpecializedExplicitInit() failed after 6.842 seconds with 2 issues.
+✘ Suite W07_10_FormArguments failed after 6.899 seconds with 18 issues.
+✘ Suite W08R_1_AuditInitializers failed after 6.899 seconds with 14 issues.
+✘ Suite W08R_5_ArgumentLabels failed after 6.899 seconds with 12 issues.
+✘ Suite W07_10_Autoclosure failed after 6.899 seconds with 4 issues.
+✘ Suite W08R_3_AddKeywordWords failed after 6.899 seconds with 41 issues.
+✘ Suite W08R_2_AuditNoModeC failed after 6.900 seconds with 12 issues.
+✘ Suite W07_10_ConstantRange failed after 6.900 seconds with 3 issues.
+✘ Suite W08R_4_GenericSpecialization failed after 6.900 seconds with 12 issues.
+✘ Test run with 736 tests in 101 suites failed after 7.929 seconds with 116 issues.
+lock: 727 locked file(s) verified
+W04.11 exit 0 : gikh compile linked ביבליאָטעק next to the tool, through a symlink and with --bibliotek: the program with wrapped names printed expected-output.txt; both hello 
+W04.7 exit 0 : gikh compile with relative -o, -I and -L built hello, which printed exactly expected-output.txt; gikh compile added only out/hello to the working directory and 
+W04.3 exit 0 : source map verified: 65 entries, 10 keyword/module entries exact, every Mode C token mapped, one directive line, 15 lines
+W01.5 exit 0 : gikh compile produced an executable that printed exactly expected-output.txt; nothing left beside the source
+15Gi free
+Mon Nov 30 16:41:20 UTC 2026
