@@ -13,7 +13,7 @@ struct GikhPlugin: BuildToolPlugin {
         guard let target = target as? SourceModuleTarget else { return [] }
         let gikh = try context.tool(named: "gikh").url
         let inputs = target.sourceFiles(withSuffix: "gikh").map(\.url)
-        try Self.rejectReservedName(inputs)
+        try Self.rejectBaseNameProblems(inputs)
         var commands = inputs.map {
             Self.command(gikh: gikh, input: $0, workDirectory: context.pluginWorkDirectoryURL)
         }
@@ -29,15 +29,17 @@ struct GikhPlugin: BuildToolPlugin {
     /// The reserved name of the implicit-imports file (docs/bibliotek-generator.md §16.1 item 3).
     static let implicitImportsName = "_GikhImplicitImports"
 
-    struct ReservedName: Error, CustomStringConvertible {
-        var path: String
-        var description: String { "\(path): the name _GikhImplicitImports is reserved for the file gikh generates" }
+    /// The target's base-name problems (GikhBaseNames.swift, D-0067), one per line.
+    struct BaseNameProblems: Error, CustomStringConvertible {
+        var problems: [GikhBaseNameProblem]
+        var description: String { problems.map(\.description).joined(separator: "\n") }
     }
 
-    static func rejectReservedName(_ inputs: [URL]) throws {
-        if let bad = inputs.first(where: { $0.deletingPathExtension().lastPathComponent == implicitImportsName }) {
-            throw ReservedName(path: bad.path)
-        }
+    /// Refuses the target, before any command exists, when two of its `.gikh` files have one base
+    /// name (after normalization and case folding) or one has the reserved stem in any case.
+    static func rejectBaseNameProblems(_ inputs: [URL]) throws {
+        let problems = GikhBaseNames.problems(inGikhFiles: inputs.map(\.path))
+        if !problems.isEmpty { throw BaseNameProblems(problems: problems) }
     }
 
     /// True when the target depends on the ביבליאָטעק product, directly or through targets.
@@ -106,7 +108,7 @@ extension GikhPlugin: XcodeBuildToolPlugin {
     func createBuildCommands(context: XcodePluginContext, target: XcodeTarget) throws -> [Command] {
         let gikh = try context.tool(named: "gikh").url
         let inputs = target.inputFiles.filter { $0.url.pathExtension == "gikh" }.map(\.url)
-        try Self.rejectReservedName(inputs)
+        try Self.rejectBaseNameProblems(inputs)
         var commands = inputs.map {
             Self.command(gikh: gikh, input: $0, workDirectory: context.pluginWorkDirectoryURL)
         }

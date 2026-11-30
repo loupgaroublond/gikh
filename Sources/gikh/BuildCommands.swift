@@ -115,6 +115,11 @@ func transpileForBuild(_ arguments: [String]) -> Int32 {
         fail("transpile-for-build takes <input.gikh> <output.swift> [--fallbacks <file.yaml>]...\n\(usage)", status: 64)
     }
     let output = absoluteURL(positional[1])
+    // The reserved stem in any case (D-0067). The tool sees one file; the plugin checks siblings.
+    if let problem = GikhBaseNames.problems(inGikhFiles: [absoluteURL(positional[0]).path]).first {
+        printError("gikh: \(problem)")
+        return 1
+    }
     switch modeC(BToCOptions(input: absoluteURL(positional[0]), fallbackFiles: fallbackFiles)) {
     case .failure(let failure):
         printError(failure.line)
@@ -167,8 +172,8 @@ func compile(_ arguments: [String]) -> Int32 {
         fail("compile takes <file.gikh> -o <executable>\n\(usage)", status: 64)
     }
     // The name of the file the build plugin generates (docs/bibliotek-generator.md §16.1 item 3).
-    if absoluteURL(input).deletingPathExtension().lastPathComponent == "_GikhImplicitImports" {
-        printError("gikh: \(input): the name _GikhImplicitImports is reserved for the file gikh generates")
+    if let problem = GikhBaseNames.problems(inGikhFiles: [absoluteURL(input).path]).first {
+        printError("gikh: \(problem)")
         return 1
     }
 

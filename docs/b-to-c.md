@@ -519,7 +519,10 @@ and Xcode show it against the `.gikh` file:
 - a B→C error: `<input>:<line>:<column>: error: <description>` (the `TextPosition` of the error);
 - a fallback file error: `<file>:<line>: error: <description>` (line 1 when there is none; a
   duplicate between two files is reported at the second entry's line);
-- an unreadable or non-UTF-8 input, or an input not ending in `.gikh`: `gikh: <description>`.
+- an unreadable or non-UTF-8 input, or an input not ending in `.gikh`: `gikh: <description>`;
+- an input whose stem is the reserved `_GikhImplicitImports` in any case (§9.1; checked before the
+  input is read): `gikh: <path>: <description>`. The tool sees one file, so files of one target
+  with the same stem are refused by the plugin, not here.
 
 Usage errors exit 64 as now. Descriptions are not asserted by tests; positions are.
 
@@ -584,8 +587,18 @@ The map is rewritten by the same command every time the `.swift` file is, so it 
 
 The same rule serves SwiftPM and Xcode. Verified with Xcode 27.2: an Xcode build-tool plugin can
 find a file in an ancestor of the source directory, the command can read it when it is listed in
-`inputFiles`, and the undeclared side file is written in the work directory. Task 0016 (two `.gikh`
-files with the same stem) is unchanged by W04.
+`inputFiles`, and the undeclared side file is written in the work directory.
+
+Every generated file is named `<stem>.swift` (D-0015 item 3) in one work directory, so the stems
+of a target's `.gikh` files must differ (task 0016, D-0067). Before it creates any command, the
+plugin (SwiftPM and Xcode alike) runs `GikhBaseNames.problems(inGikhFiles:)` on the target's
+`.gikh` paths and, on any problem, throws one error whose lines are the problems' descriptions;
+nothing is generated and the build fails. A problem is either two or more files whose stems are
+equal after canonical decomposition and case folding (macOS volumes are by default insensitive to
+both; `swiftc` likewise refuses one file name used twice), named together in one line, or a file
+whose stem is `_GikhImplicitImports` in any case, the name of the file the plugin generates. The
+check is one file, byte-identical in `Sources/GikhCore/GikhBaseNames.swift` and
+`Plugins/GikhPlugin/GikhBaseNames.swift`, because a plugin cannot import GikhCore (check W04.10).
 
 ### 9.2 Generated files
 
