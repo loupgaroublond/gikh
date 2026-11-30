@@ -125,23 +125,23 @@ public typealias ור״ל־זיצונג = Foundation::URLSession
 public typealias וּוּי״ד = Foundation::UUID
 
 extension Foundation::Bundle {
-    public static var הויפּט: Foundation.Bundle {
+    @_disfavoredOverload public static var הויפּט: Foundation.Bundle {
         @_transparent get {
-            Self.main
+            Foundation.Bundle.main
         }
     }
 }
 
 extension Foundation::Bundle {
     @available(macOS 10.6, *)
-    @_transparent public func ורל(פֿאַר־רעסורס name: Swift.String?, מיט־פֿאַרלענגערונג ext: Swift.String?) -> Foundation.URL? {
+    @_disfavoredOverload @_transparent public func ורל(פֿאַר־רעסורס name: Swift.String?, מיט־פֿאַרלענגערונג ext: Swift.String?) -> Foundation.URL? {
         self.url(forResource: name, withExtension: ext)
     }
 }
 
 extension CoreFoundation::CGFloat {
     @available(macOS 10.0, macCatalyst 13.0, iOS 2.0, watchOS 1.0, tvOS 9.0, *)
-    public static var אומענדלעכקײט: CoreFoundation::CGFloat {
+    @_disfavoredOverload public static var אומענדלעכקײט: CoreFoundation::CGFloat {
         @_transparent get {
             Self.infinity
         }
@@ -149,13 +149,13 @@ extension CoreFoundation::CGFloat {
 }
 
 extension CoreFoundation::CGPoint {
-    @_transparent public init(איקס x: Swift.Double, איגרעק y: Swift.Double) {
+    @_disfavoredOverload @_transparent public init(איקס x: Swift.Double, איגרעק y: Swift.Double) {
         self.init(x: x, y: y)
     }
 }
 
 extension CoreFoundation::CGPoint {
-    public var איקס: Swift.Double {
+    @_disfavoredOverload public var איקס: Swift.Double {
         @_transparent get {
             self.x
         }
@@ -166,7 +166,7 @@ extension CoreFoundation::CGPoint {
 }
 
 extension CoreFoundation::CGRect {
-    public var אורשפּרונג: CoreFoundation.CGPoint {
+    @_disfavoredOverload public var אורשפּרונג: CoreFoundation.CGPoint {
         @_transparent get {
             self.origin
         }
@@ -177,7 +177,7 @@ extension CoreFoundation::CGRect {
 }
 
 extension CoreFoundation::CGSize {
-    public var הײך: Swift.Double {
+    @_disfavoredOverload public var הײך: Swift.Double {
         @_transparent get {
             self.height
         }
@@ -188,13 +188,13 @@ extension CoreFoundation::CGSize {
 }
 
 extension CoreFoundation::CGSize {
-    @_transparent public init(ברײט width: Swift.Double, הײך height: Swift.Double) {
+    @_disfavoredOverload @_transparent public init(ברײט width: Swift.Double, הײך height: Swift.Double) {
         self.init(width: width, height: height)
     }
 }
 
 extension CoreFoundation::CGSize {
-    public var ברײט: Swift.Double {
+    @_disfavoredOverload public var ברײט: Swift.Double {
         @_transparent get {
             self.width
         }
@@ -211,7 +211,7 @@ extension Foundation::Calendar {
 
 extension Foundation::Calendar {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var איצטיק: Foundation::Calendar {
+    @_disfavoredOverload public static var איצטיק: Foundation::Calendar {
         @_transparent get {
             Self.current
         }
@@ -220,7 +220,7 @@ extension Foundation::Calendar {
 
 extension Foundation::Calendar {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func דאַטע(פֿון components: Foundation::DateComponents) -> Foundation::Date? {
+    @_disfavoredOverload @_transparent public func דאַטע(פֿון components: Foundation::DateComponents) -> Foundation::Date? {
         self.date(from: components)
     }
 }
@@ -228,7 +228,7 @@ extension Foundation::Calendar {
 extension Foundation::Calendar {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @available(macOS 10.12, iOS 10.0, tvOS 10.0, watchOS 3.0, *)
-    @_transparent public func דאַטע־משך(פֿונעם component: Foundation::Calendar.Foundation::Component, פֿאַר date: Foundation::Date) -> Foundation::DateInterval? {
+    @_disfavoredOverload @_transparent public func דאַטע־משך(פֿונעם component: Foundation::Calendar.Foundation::Component, פֿאַר date: Foundation::Date) -> Foundation::DateInterval? {
         self.dateInterval(of: component, for: date)
     }
 }
@@ -236,14 +236,14 @@ extension Foundation::Calendar {
 extension Foundation::Calendar {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @available(iOS 8.0, *)
-    @_transparent public func איז־דאַטע(_ date1: Foundation::Date, אין־זעלביק־טאָג־אַלס date2: Foundation::Date) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func איז־דאַטע(_ date1: Foundation::Date, אין־זעלביק־טאָג־אַלס date2: Foundation::Date) -> Swift::Bool {
         self.isDate(date1, inSameDayAs: date2)
     }
 }
 
 extension Foundation::Calendar.Component {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var טאָג: Self {
+    @_disfavoredOverload public static var טאָג: Self {
         @_transparent get {
             .day
         }
@@ -252,7 +252,7 @@ extension Foundation::Calendar.Component {
 
 extension Foundation::Calendar.Component {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var חודש: Self {
+    @_disfavoredOverload public static var חודש: Self {
         @_transparent get {
             .month
         }
@@ -261,7 +261,7 @@ extension Foundation::Calendar.Component {
 
 extension Foundation::CharacterSet {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var שורהבראָכן: Foundation::CharacterSet {
+    @_disfavoredOverload public static var שורהבראָכן: Foundation::CharacterSet {
         @_transparent get {
             Self.newlines
         }
@@ -270,7 +270,7 @@ extension Foundation::CharacterSet {
 
 extension Foundation::CharacterSet {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var פּוסטרוימען: Foundation::CharacterSet {
+    @_disfavoredOverload public static var פּוסטרוימען: Foundation::CharacterSet {
         @_transparent get {
             Self.whitespaces
         }
@@ -284,7 +284,7 @@ extension Foundation::CocoaError {
 
 extension Foundation::CocoaError.Code {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var טעקע־לײענען־צעקאַליעט־טעקע: Foundation::CocoaError.Foundation::Code {
+    @_disfavoredOverload public static var טעקע־לײענען־צעקאַליעט־טעקע: Foundation::CocoaError.Foundation::Code {
         @_transparent get {
             Self.fileReadCorruptFile
         }
@@ -292,7 +292,7 @@ extension Foundation::CocoaError.Code {
 }
 
 extension Foundation::ComparisonResult {
-    public static var געאָרדנט־אַרויפֿגײענדיק: Self {
+    @_disfavoredOverload public static var געאָרדנט־אַרויפֿגײענדיק: Self {
         @_transparent get {
             .orderedAscending
         }
@@ -301,21 +301,14 @@ extension Foundation::ComparisonResult {
 
 extension Foundation::Data {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init(אינהאַלטן־פֿונעם url: __shared Foundation::URL, אָפּציעס options: Foundation::Data.Foundation::ReadingOptions = []) throws {
+    @_disfavoredOverload @_transparent public init(אינהאַלטן־פֿונעם url: __shared Foundation::URL, אָפּציעס options: Foundation::Data.Foundation::ReadingOptions = []) throws {
         try self.init(contentsOf: url, options: options)
     }
 }
 
 extension Foundation::Data {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init(אינהאַלטן־פֿונעם url: Foundation.URL, אָפּציעס options: Foundation.Data.ReadingOptions = []) throws {
-        try self.init(contentsOf: url, options: options)
-    }
-}
-
-extension Foundation::Data {
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func שרײַבן(צו url: Foundation::URL, אָפּציעס options: Foundation::Data.Foundation::WritingOptions = []) throws {
+    @_disfavoredOverload @_transparent public func שרײַבן(צו url: Foundation::URL, אָפּציעס options: Foundation::Data.Foundation::WritingOptions = []) throws {
         try self.write(to: url, options: options)
     }
 }
@@ -332,36 +325,28 @@ extension Foundation::Date {
 
 extension Foundation::Date {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func פֿאָרמאַטירט<F>(_ format: F) -> F.FormatOutput where F : Foundation::FormatStyle, F.FormatInput == Foundation::Date {
+    @_disfavoredOverload @_transparent public func פֿאָרמאַטירט<F>(_ format: F) -> F.FormatOutput where F : Foundation::FormatStyle, F.FormatInput == Foundation::Date {
         self.formatted(format)
     }
 }
 
 extension Foundation::Date {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func פֿאָרמאַטירט(דאַטע date: Foundation::Date.Foundation::FormatStyle.Foundation::DateStyle, צײַט time: Foundation::Date.Foundation::FormatStyle.Foundation::TimeStyle) -> Swift::String {
+    @_disfavoredOverload @_transparent public func פֿאָרמאַטירט(דאַטע date: Foundation::Date.Foundation::FormatStyle.Foundation::DateStyle, צײַט time: Foundation::Date.Foundation::FormatStyle.Foundation::TimeStyle) -> Swift::String {
         self.formatted(date: date, time: time)
     }
 }
 
 extension Foundation::Date {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init<T>(_ value: T.ParseInput, סטראַטעגיע strategy: T) throws where T : Foundation::ParseStrategy, T.ParseOutput == Foundation::Date {
-        try self.init(value, strategy: strategy)
-    }
-}
-
-extension Foundation::Date {
-    @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_disfavoredOverload
-    @_transparent public init<T, Value>(_ value: Value, סטראַטעגיע strategy: T) throws where T : Foundation::ParseStrategy, Value : Swift::StringProtocol, T.ParseInput == Swift::String, T.ParseOutput == Foundation::Date {
+    @_disfavoredOverload @_transparent public init<T>(_ value: T.ParseInput, סטראַטעגיע strategy: T) throws where T : Foundation::ParseStrategy, T.ParseOutput == Foundation::Date {
         try self.init(value, strategy: strategy)
     }
 }
 
 extension Foundation::Date {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var איצט: Foundation::Date {
+    @_disfavoredOverload public static var איצט: Foundation::Date {
         @_transparent get {
             Self.now
         }
@@ -370,7 +355,7 @@ extension Foundation::Date {
 
 extension Foundation::Date {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var צײַט־משך־זינט1970: Foundation::TimeInterval {
+    @_disfavoredOverload public var צײַט־משך־זינט1970: Foundation::TimeInterval {
         @_transparent get {
             self.timeIntervalSince1970
         }
@@ -379,21 +364,21 @@ extension Foundation::Date {
 
 extension Foundation::Date.FormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func חודש(_ format: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Month = .abbreviated) -> Foundation::Date.Foundation::FormatStyle {
+    @_disfavoredOverload @_transparent public func חודש(_ format: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Month = .abbreviated) -> Foundation::Date.Foundation::FormatStyle {
         self.month(format)
     }
 }
 
 extension Foundation::Date.FormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func יאָר(_ format: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Year = .defaultDigits) -> Foundation::Date.Foundation::FormatStyle {
+    @_disfavoredOverload @_transparent public func יאָר(_ format: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Year = .defaultDigits) -> Foundation::Date.Foundation::FormatStyle {
         self.year(format)
     }
 }
 
 extension Foundation::Date.FormatStyle.DateStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var פֿאַרקירצט: Foundation::Date.Foundation::FormatStyle.Foundation::DateStyle {
+    @_disfavoredOverload public static var פֿאַרקירצט: Foundation::Date.Foundation::FormatStyle.Foundation::DateStyle {
         @_transparent get {
             Self.abbreviated
         }
@@ -402,7 +387,7 @@ extension Foundation::Date.FormatStyle.DateStyle {
 
 extension Foundation::Date.FormatStyle.DateStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var לאַנג: Foundation::Date.Foundation::FormatStyle.Foundation::DateStyle {
+    @_disfavoredOverload public static var לאַנג: Foundation::Date.Foundation::FormatStyle.Foundation::DateStyle {
         @_transparent get {
             Self.long
         }
@@ -411,7 +396,7 @@ extension Foundation::Date.FormatStyle.DateStyle {
 
 extension Foundation::Date.FormatStyle.Symbol.Month {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var פֿאַרקירצט: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Month {
+    @_disfavoredOverload public static var פֿאַרקירצט: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Month {
         @_transparent get {
             Self.abbreviated
         }
@@ -420,7 +405,7 @@ extension Foundation::Date.FormatStyle.Symbol.Month {
 
 extension Foundation::Date.FormatStyle.Symbol.Month {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var אויסגעשפּרײט: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Month {
+    @_disfavoredOverload public static var אויסגעשפּרײט: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Month {
         @_transparent get {
             Self.wide
         }
@@ -429,7 +414,7 @@ extension Foundation::Date.FormatStyle.Symbol.Month {
 
 extension Foundation::Date.FormatStyle.TimeStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var אויסגעלאָזט: Foundation::Date.Foundation::FormatStyle.Foundation::TimeStyle {
+    @_disfavoredOverload public static var אויסגעלאָזט: Foundation::Date.Foundation::FormatStyle.Foundation::TimeStyle {
         @_transparent get {
             Self.omitted
         }
@@ -438,28 +423,28 @@ extension Foundation::Date.FormatStyle.TimeStyle {
 
 extension Foundation::Date.ISO8601FormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func טאָג() -> Foundation::Date.Foundation::ISO8601FormatStyle {
+    @_disfavoredOverload @_transparent public func טאָג() -> Foundation::Date.Foundation::ISO8601FormatStyle {
         self.day()
     }
 }
 
 extension Foundation::Date.ISO8601FormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func חודש() -> Foundation::Date.Foundation::ISO8601FormatStyle {
+    @_disfavoredOverload @_transparent public func חודש() -> Foundation::Date.Foundation::ISO8601FormatStyle {
         self.month()
     }
 }
 
 extension Foundation::Date.ISO8601FormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func יאָר() -> Foundation::Date.Foundation::ISO8601FormatStyle {
+    @_disfavoredOverload @_transparent public func יאָר() -> Foundation::Date.Foundation::ISO8601FormatStyle {
         self.year()
     }
 }
 
 extension Foundation::DateComponents {
     @available(macOS 10.9, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var דאַטע: Foundation::Date? {
+    @_disfavoredOverload public var דאַטע: Foundation::Date? {
         @_transparent get {
             self.date
         }
@@ -467,7 +452,7 @@ extension Foundation::DateComponents {
 }
 
 extension Foundation::DateFormatter {
-    public var דאַטע־פֿאָרמאַט: Swift.String! {
+    @_disfavoredOverload public var דאַטע־פֿאָרמאַט: Swift.String! {
         @_transparent get {
             self.dateFormat
         }
@@ -478,7 +463,7 @@ extension Foundation::DateFormatter {
 }
 
 extension Foundation::DateFormatter {
-    public var לאָקאַל: Foundation.Locale! {
+    @_disfavoredOverload public var לאָקאַל: Foundation.Locale! {
         @_transparent get {
             self.locale
         }
@@ -489,13 +474,13 @@ extension Foundation::DateFormatter {
 }
 
 extension Foundation::DateFormatter {
-    @_transparent public func שטריקל(פֿון date: Foundation.Date) -> Swift.String {
+    @_disfavoredOverload @_transparent public func שטריקל(פֿון date: Foundation.Date) -> Swift.String {
         self.string(from: date)
     }
 }
 
 extension Foundation::DateFormatter {
-    public var צײַט־זאָנע: Foundation.TimeZone! {
+    @_disfavoredOverload public var צײַט־זאָנע: Foundation.TimeZone! {
         @_transparent get {
             self.timeZone
         }
@@ -507,7 +492,7 @@ extension Foundation::DateFormatter {
 
 extension Foundation::DateInterval {
     @available(macOS 10.12, iOS 10.0, watchOS 3.0, tvOS 10.0, *)
-    public var אָנהײבן: Foundation::Date {
+    @_disfavoredOverload public var אָנהײבן: Foundation::Date {
         @_transparent get {
             self.start
         }
@@ -528,55 +513,55 @@ extension Foundation::FileManager {
 
 extension Foundation::FileManager {
     @available(macOS 10.6, *)
-    @_transparent public func אינהאַלטן־פֿונעם־אָרדנער(בײַ url: Foundation.URL, אַרײַנגערעכנט־אײגנשאַפֿטן־פֿאַר־שליסלען keys: [Foundation.URLResourceKey]?, אָפּציעס mask: Foundation.FileManager.DirectoryEnumerationOptions = []) throws -> [Foundation.URL] {
+    @_disfavoredOverload @_transparent public func אינהאַלטן־פֿונעם־אָרדנער(בײַ url: Foundation.URL, אַרײַנגערעכנט־אײגנשאַפֿטן־פֿאַר־שליסלען keys: [Foundation.URLResourceKey]?, אָפּציעס mask: Foundation.FileManager.DirectoryEnumerationOptions = []) throws -> [Foundation.URL] {
         try self.contentsOfDirectory(at: url, includingPropertiesForKeys: keys, options: mask)
     }
 }
 
 extension Foundation::FileManager {
     @available(macOS 10.6, *)
-    @_transparent public func קאָפּירן־זאַך(בײַ srcURL: Foundation.URL, צו dstURL: Foundation.URL) throws {
+    @_disfavoredOverload @_transparent public func קאָפּירן־זאַך(בײַ srcURL: Foundation.URL, צו dstURL: Foundation.URL) throws {
         try self.copyItem(at: srcURL, to: dstURL)
     }
 }
 
 extension Foundation::FileManager {
     @available(macOS 10.7, *)
-    @_transparent public func באַשאַפֿן־אָרדנער(בײַ url: Foundation.URL, מיט־צווישנדיק־אָרדנערס createIntermediates: Swift.Bool, אַטריבוטן attributes: [Foundation.FileAttributeKey : Any]? = nil) throws {
+    @_disfavoredOverload @_transparent public func באַשאַפֿן־אָרדנער(בײַ url: Foundation.URL, מיט־צווישנדיק־אָרדנערס createIntermediates: Swift.Bool, אַטריבוטן attributes: [Foundation.FileAttributeKey : Any]? = nil) throws {
         try self.createDirectory(at: url, withIntermediateDirectories: createIntermediates, attributes: attributes)
     }
 }
 
 extension Foundation::FileManager {
-    public static var געוויינטלעך: Foundation.FileManager {
+    @_disfavoredOverload public static var געוויינטלעך: Foundation.FileManager {
         @_transparent get {
-            Self.default
+            Foundation.FileManager.default
         }
     }
 }
 
 extension Foundation::FileManager {
-    @_transparent public func טעקע־עקזיסטירט(בײַ־וועג path: Swift.String) -> Swift.Bool {
+    @_disfavoredOverload @_transparent public func טעקע־עקזיסטירט(בײַ־וועג path: Swift.String) -> Swift.Bool {
         self.fileExists(atPath: path)
     }
 }
 
 extension Foundation::FileManager {
-    @_transparent public func טעקע־עקזיסטירט(בײַ־וועג path: Swift.String, איז־אָרדנער isDirectory: Swift.UnsafeMutablePointer<ObjectiveC.ObjCBool>?) -> Swift.Bool {
+    @_disfavoredOverload @_transparent public func טעקע־עקזיסטירט(בײַ־וועג path: Swift.String, איז־אָרדנער isDirectory: Swift.UnsafeMutablePointer<ObjectiveC.ObjCBool>?) -> Swift.Bool {
         self.fileExists(atPath: path, isDirectory: isDirectory)
     }
 }
 
 extension Foundation::FileManager {
     @available(macOS 10.6, *)
-    @_transparent public func אַוועקנעמען־זאַך(בײַ URL: Foundation.URL) throws {
+    @_disfavoredOverload @_transparent public func אַוועקנעמען־זאַך(בײַ URL: Foundation.URL) throws {
         try self.removeItem(at: URL)
     }
 }
 
 extension Foundation::FileManager {
     @available(macOS 10.12, *)
-    public var צײַטווײַליק־אָרדנער: Foundation.URL {
+    @_disfavoredOverload public var צײַטווײַליק־אָרדנער: Foundation.URL {
         @_transparent get {
             self.temporaryDirectory
         }
@@ -585,7 +570,7 @@ extension Foundation::FileManager {
 
 extension Foundation::FileManager.DirectoryEnumerationOptions {
     @available(macOS 10.6, *)
-    public static var איבערשפּרינגט־פֿאַרבאָרגן־טעקעס: Foundation.FileManager.DirectoryEnumerationOptions {
+    @_disfavoredOverload public static var איבערשפּרינגט־פֿאַרבאָרגן־טעקעס: Foundation.FileManager.DirectoryEnumerationOptions {
         @_transparent get {
             Self.skipsHiddenFiles
         }
@@ -594,14 +579,14 @@ extension Foundation::FileManager.DirectoryEnumerationOptions {
 
 extension Foundation::FileWrapper {
     @available(macOS 10.0, *)
-    @_transparent public convenience init(רעגולער־טעקע־מיט־אינהאַלטן contents: Foundation.Data) {
+    @_disfavoredOverload @_transparent public convenience init(רעגולער־טעקע־מיט־אינהאַלטן contents: Foundation.Data) {
         self.init(regularFileWithContents: contents)
     }
 }
 
 extension Foundation::FileWrapper {
     @available(macOS 10.0, *)
-    public var רעגולער־טעקע־אינהאַלטן: Foundation.Data? {
+    @_disfavoredOverload public var רעגולער־טעקע־אינהאַלטן: Foundation.Data? {
         @_transparent get {
             self.regularFileContents
         }
@@ -610,14 +595,14 @@ extension Foundation::FileWrapper {
 
 extension Foundation::FloatingPointFormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func פּינקטלעכקײט(_ p: Foundation::FloatingPointFormatStyle<Value>.Foundation::Configuration.Foundation::Precision) -> Foundation::FloatingPointFormatStyle<Value> {
+    @_disfavoredOverload @_transparent public func פּינקטלעכקײט(_ p: Foundation::FloatingPointFormatStyle<Value>.Foundation::Configuration.Foundation::Precision) -> Foundation::FloatingPointFormatStyle<Value> {
         self.precision(p)
     }
 }
 
 extension Foundation::FormatStyle where Self == Foundation::Date.Foundation::FormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var דאַטע־צײַט: Foundation::Date.Foundation::FormatStyle {
+    @_disfavoredOverload public static var דאַטע־צײַט: Foundation::Date.Foundation::FormatStyle {
         @_transparent get {
             Self.dateTime
         }
@@ -626,7 +611,7 @@ extension Foundation::FormatStyle where Self == Foundation::Date.Foundation::For
 
 extension Foundation::FormatStyle where Self == Foundation::Date.Foundation::ISO8601FormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var איסאָ8601: Foundation::Date.Foundation::ISO8601FormatStyle {
+    @_disfavoredOverload public static var איסאָ8601: Foundation::Date.Foundation::ISO8601FormatStyle {
         @_transparent get {
             Self.iso8601
         }
@@ -635,7 +620,7 @@ extension Foundation::FormatStyle where Self == Foundation::Date.Foundation::ISO
 
 extension Foundation::FormatStyle where Self == Foundation::DateComponents.Foundation::ISO8601FormatStyle {
     @available(macOS 26, iOS 26, tvOS 26, watchOS 26, visionOS 26, *)
-    public static var איסאָ8601: Foundation::DateComponents.Foundation::ISO8601FormatStyle {
+    @_disfavoredOverload public static var איסאָ8601: Foundation::DateComponents.Foundation::ISO8601FormatStyle {
         @_transparent get {
             Self.iso8601
         }
@@ -644,7 +629,7 @@ extension Foundation::FormatStyle where Self == Foundation::DateComponents.Found
 
 extension Foundation::FormatStyle where Self == Foundation::Decimal.Foundation::FormatStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::Decimal.Foundation::FormatStyle {
+    @_disfavoredOverload public static var נומער: Foundation::Decimal.Foundation::FormatStyle {
         @_transparent get {
             Self.number
         }
@@ -653,7 +638,7 @@ extension Foundation::FormatStyle where Self == Foundation::Decimal.Foundation::
 
 extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatStyle<Swift::Double> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Double> {
+    @_disfavoredOverload public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Double> {
         @_transparent get {
             Self.number
         }
@@ -662,7 +647,7 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
 
 extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatStyle<Swift::Float> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Float> {
+    @_disfavoredOverload public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Float> {
         @_transparent get {
             Self.number
         }
@@ -671,7 +656,7 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
 
 extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatStyle<Swift::Float16> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Float16> {
+    @_disfavoredOverload public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Float16> {
         @_transparent get {
             Self.number
         }
@@ -680,7 +665,7 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::Int> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::Int> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::Int> {
         @_transparent get {
             Self.number
         }
@@ -689,7 +674,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::Int16> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::Int16> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::Int16> {
         @_transparent get {
             Self.number
         }
@@ -698,7 +683,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::Int32> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::Int32> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::Int32> {
         @_transparent get {
             Self.number
         }
@@ -707,7 +692,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::Int64> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::Int64> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::Int64> {
         @_transparent get {
             Self.number
         }
@@ -716,7 +701,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::Int8> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::Int8> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::Int8> {
         @_transparent get {
             Self.number
         }
@@ -725,7 +710,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::UInt> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt> {
         @_transparent get {
             Self.number
         }
@@ -734,7 +719,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::UInt16> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt16> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt16> {
         @_transparent get {
             Self.number
         }
@@ -743,7 +728,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::UInt32> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt32> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt32> {
         @_transparent get {
             Self.number
         }
@@ -752,7 +737,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::UInt64> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt64> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt64> {
         @_transparent get {
             Self.number
         }
@@ -761,7 +746,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<Swift::UInt8> {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt8> {
+    @_disfavoredOverload public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt8> {
         @_transparent get {
             Self.number
         }
@@ -770,7 +755,7 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
 
 extension Foundation::HTTPURLResponse {
     @available(macOS 10.2, *)
-    public var סטאַטוס־קאָד: Swift.Int {
+    @_disfavoredOverload public var סטאַטוס־קאָד: Swift.Int {
         @_transparent get {
             self.statusCode
         }
@@ -779,7 +764,7 @@ extension Foundation::HTTPURLResponse {
 
 extension Foundation::JSONDecoder {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func דעקאָדירן<T>(_ type: T.Type, פֿון data: Foundation::Data) throws -> T where T : Swift::Decodable {
+    @_disfavoredOverload @_transparent public func דעקאָדירן<T>(_ type: T.Type, פֿון data: Foundation::Data) throws -> T where T : Swift::Decodable {
         try self.decode(type, from: data)
     }
 }
@@ -791,14 +776,14 @@ extension Foundation::JSONEncoder {
 
 extension Foundation::JSONEncoder {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func קאָדירן<T>(_ value: T) throws -> Foundation::Data where T : Swift::Encodable {
+    @_disfavoredOverload @_transparent public func קאָדירן<T>(_ value: T) throws -> Foundation::Data where T : Swift::Encodable {
         try self.encode(value)
     }
 }
 
 extension Foundation::JSONEncoder {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var אַרויסגאַב־פֿאָרמאַטירונג: Foundation::JSONEncoder.Foundation::OutputFormatting {
+    @_disfavoredOverload public var אַרויסגאַב־פֿאָרמאַטירונג: Foundation::JSONEncoder.Foundation::OutputFormatting {
         @_transparent get {
             self.outputFormatting
         }
@@ -810,7 +795,7 @@ extension Foundation::JSONEncoder {
 
 extension Foundation::JSONEncoder.OutputFormatting {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var שײן־געדרוקט: Foundation::JSONEncoder.Foundation::OutputFormatting {
+    @_disfavoredOverload public static var שײן־געדרוקט: Foundation::JSONEncoder.Foundation::OutputFormatting {
         @_transparent get {
             Self.prettyPrinted
         }
@@ -820,7 +805,7 @@ extension Foundation::JSONEncoder.OutputFormatting {
 extension Foundation::JSONEncoder.OutputFormatting {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @available(macOS 10.13, iOS 11.0, watchOS 4.0, tvOS 11.0, *)
-    public static var סאָרטירט־שליסלען: Foundation::JSONEncoder.Foundation::OutputFormatting {
+    @_disfavoredOverload public static var סאָרטירט־שליסלען: Foundation::JSONEncoder.Foundation::OutputFormatting {
         @_transparent get {
             Self.sortedKeys
         }
@@ -829,14 +814,14 @@ extension Foundation::JSONEncoder.OutputFormatting {
 
 extension Foundation::Locale {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init(אידענטיפֿיקאַטאָר identifier: Swift::String) {
+    @_disfavoredOverload @_transparent public init(אידענטיפֿיקאַטאָר identifier: Swift::String) {
         self.init(identifier: identifier)
     }
 }
 
 extension Foundation::LocalizedError {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var טעות־באַשרײַבונג: Swift::String? {
+    @_disfavoredOverload public var טעות־באַשרײַבונג: Swift::String? {
         @_transparent get {
             self.errorDescription
         }
@@ -848,25 +833,25 @@ extension Foundation::NSAttributedString {
 }
 
 extension Foundation::NSAttributedString {
-    @_transparent public convenience init(שטריקל str: Swift.String, אַטריבוטן attrs: [Foundation.NSAttributedString.Key : Any]? = nil) {
+    @_disfavoredOverload @_transparent public convenience init(שטריקל str: Swift.String, אַטריבוטן attrs: [Foundation.NSAttributedString.Key : Any]? = nil) {
         self.init(string: str, attributes: attrs)
     }
 }
 
 extension Foundation::NSMutableAttributedString {
-    @_transparent public func צולײגן־אַטריבוט(_ name: Foundation.NSAttributedString.Key, ווערט value: Any, אינטערוואַל range: Foundation.NSRange) {
+    @_disfavoredOverload @_transparent public func צולײגן־אַטריבוט(_ name: Foundation.NSAttributedString.Key, ווערט value: Any, אינטערוואַל range: Foundation.NSRange) {
         self.addAttribute(name, value: value, range: range)
     }
 }
 
 extension Foundation::NSMutableAttributedString {
-    @_transparent public func שטעלן־אַטריבוטירט־שטריקל(_ attrString: Foundation.NSAttributedString) {
+    @_disfavoredOverload @_transparent public func שטעלן־אַטריבוטירט־שטריקל(_ attrString: Foundation.NSAttributedString) {
         self.setAttributedString(attrString)
     }
 }
 
 extension Foundation::NSString.CompareOptions {
-    public static var פֿאַל־אומעמפּפֿינדלעך: Foundation.NSString.CompareOptions {
+    @_disfavoredOverload public static var פֿאַל־אומעמפּפֿינדלעך: Foundation.NSString.CompareOptions {
         @_transparent get {
             Self.caseInsensitive
         }
@@ -875,40 +860,20 @@ extension Foundation::NSString.CompareOptions {
 
 extension Foundation::NumberFormatStyleConfiguration.Precision {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public static func פֿראַקציע־לענג<R>(_ limits: R) -> Foundation::NumberFormatStyleConfiguration.Foundation::Precision where R : Swift::RangeExpression, R.Bound == Swift::Int {
+    @_disfavoredOverload @_transparent public static func פֿראַקציע־לענג<R>(_ limits: R) -> Foundation::NumberFormatStyleConfiguration.Foundation::Precision where R : Swift::RangeExpression, R.Bound == Swift::Int {
         Self.fractionLength(limits)
     }
 }
 
 extension Foundation::NumberFormatStyleConfiguration.Precision {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public static func פֿראַקציע־לענג(_ length: Swift::Int) -> Foundation::NumberFormatStyleConfiguration.Foundation::Precision {
+    @_disfavoredOverload @_transparent public static func פֿראַקציע־לענג(_ length: Swift::Int) -> Foundation::NumberFormatStyleConfiguration.Foundation::Precision {
         Self.fractionLength(length)
     }
 }
 
-extension Foundation::ParseStrategy where Self == Foundation::Date.Foundation::ISO8601FormatStyle {
-    @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_disfavoredOverload
-    public static var איסאָ8601: Foundation::Date.Foundation::ISO8601FormatStyle {
-        @_transparent get {
-            Self.iso8601
-        }
-    }
-}
-
-extension Foundation::ParseStrategy where Self == Foundation::DateComponents.Foundation::ISO8601FormatStyle {
-    @available(macOS 26, iOS 26, tvOS 26, watchOS 26, visionOS 26, *)
-    @_disfavoredOverload
-    public static var איסאָ8601: Foundation::DateComponents.Foundation::ISO8601FormatStyle {
-        @_transparent get {
-            Self.iso8601
-        }
-    }
-}
-
 extension Foundation::ProcessInfo {
-    public var אַרגומענטן: [Swift.String] {
+    @_disfavoredOverload public var אַרגומענטן: [Swift.String] {
         @_transparent get {
             self.arguments
         }
@@ -916,7 +881,7 @@ extension Foundation::ProcessInfo {
 }
 
 extension Foundation::ProcessInfo {
-    public var סביבה: [Swift.String : Swift.String] {
+    @_disfavoredOverload public var סביבה: [Swift.String : Swift.String] {
         @_transparent get {
             self.environment
         }
@@ -924,9 +889,9 @@ extension Foundation::ProcessInfo {
 }
 
 extension Foundation::ProcessInfo {
-    public static var פּראָצעס־אינפֿאָ: Foundation.ProcessInfo {
+    @_disfavoredOverload public static var פּראָצעס־אינפֿאָ: Foundation.ProcessInfo {
         @_transparent get {
-            Self.processInfo
+            Foundation.ProcessInfo.processInfo
         }
     }
 }
@@ -934,7 +899,7 @@ extension Foundation::ProcessInfo {
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public init<Value>(_ keyPath: any Swift::KeyPath<Compared, Value> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Value : Swift::Comparable {
+    @_disfavoredOverload @_transparent public init<Value>(_ keyPath: any Swift::KeyPath<Compared, Value> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Value : Swift::Comparable {
         self.init(keyPath, order: order)
     }
 }
@@ -942,224 +907,224 @@ extension Foundation::SortDescriptor {
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public init<Value>(_ keyPath: any Swift::KeyPath<Compared, Value?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Value : Swift::Comparable {
+    @_disfavoredOverload @_transparent public init<Value>(_ keyPath: any Swift::KeyPath<Compared, Value?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Value : Swift::Comparable {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Bool> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Bool> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Bool?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Bool?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Double> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Double> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Double?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Double?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Float> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Float> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Float?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Float?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int8> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int8> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int8?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int8?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int16> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int16> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int16?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int16?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int32> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int32> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int32?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int32?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int64> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int64> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int64?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int64?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::Int?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt8> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt8> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt8?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt8?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt16> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt16> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt16?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt16?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt32> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt32> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt32?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt32?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt64> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt64> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt64?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt64?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::UInt?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Foundation::Date> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Foundation::Date> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Foundation::Date?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Foundation::Date?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Foundation::UUID> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Foundation::UUID> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Foundation::UUID?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
+    @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Foundation::UUID?> & Swift::Sendable, סדר order: Foundation::SortOrder = .forward) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, order: order)
     }
 }
 
 extension Foundation::SortOrder {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    public static var איבערקערן: Self {
+    @_disfavoredOverload public static var איבערקערן: Self {
         @_transparent get {
             .reverse
         }
@@ -1168,7 +1133,7 @@ extension Foundation::SortOrder {
 
 extension Foundation::TimeZone {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init?(סעקונדעס־פֿון־גמ״ט seconds: Swift::Int) {
+    @_disfavoredOverload @_transparent public init?(סעקונדעס־פֿון־גמ״ט seconds: Swift::Int) {
         self.init(secondsFromGMT: seconds)
     }
 }
@@ -1180,14 +1145,14 @@ extension Foundation::URL {
     @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use appending(path:directoryHint:) instead")
     @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use appending(path:directoryHint:) instead")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use appending(path:directoryHint:) instead")
-    @_transparent public func אָנהענגענדיק־וועג־באַשטאַנדטײל(_ pathComponent: Swift::String) -> Foundation::URL {
+    @_disfavoredOverload @_transparent public func אָנהענגענדיק־וועג־באַשטאַנדטײל(_ pathComponent: Swift::String) -> Foundation::URL {
         self.appendingPathComponent(pathComponent)
     }
 }
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func אויסמעקנדיק־לעצטער־וועג־באַשטאַנדטײל() -> Foundation::URL {
+    @_disfavoredOverload @_transparent public func אויסמעקנדיק־לעצטער־וועג־באַשטאַנדטײל() -> Foundation::URL {
         self.deletingLastPathComponent()
     }
 }
@@ -1199,7 +1164,7 @@ extension Foundation::URL {
     @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
     @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @_transparent public init(טעקע־ור״ל־מיט־וועג path: __shared Swift::String) {
+    @_disfavoredOverload @_transparent public init(טעקע־ור״ל־מיט־וועג path: __shared Swift::String) {
         self.init(fileURLWithPath: path)
     }
 }
@@ -1211,52 +1176,21 @@ extension Foundation::URL {
     @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
     @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @_transparent public init(טעקע־ור״ל־מיט־וועג path: Swift.String) {
-        self.init(fileURLWithPath: path)
-    }
-}
-
-extension Foundation::URL {
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @available(macOS, introduced: 10.10, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @available(iOS, introduced: 8.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @_transparent public init(טעקע־ור״ל־מיט־וועג path: __shared Swift::String, איז־אָרדנער isDirectory: Swift::Bool) {
+    @_disfavoredOverload @_transparent public init(טעקע־ור״ל־מיט־וועג path: __shared Swift::String, איז־אָרדנער isDirectory: Swift::Bool) {
         self.init(fileURLWithPath: path, isDirectory: isDirectory)
     }
 }
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @available(macOS, introduced: 10.10, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @available(iOS, introduced: 8.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @_transparent public init(טעקע־ור״ל־מיט־וועג path: Swift.String, איז־אָרדנער isDirectory: Swift.Bool) {
-        self.init(fileURLWithPath: path, isDirectory: isDirectory)
-    }
-}
-
-extension Foundation::URL {
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init?(שטריקל string: __shared Swift::String) {
+    @_disfavoredOverload @_transparent public init?(שטריקל string: __shared Swift::String) {
         self.init(string: string)
     }
 }
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init?(שטריקל string: Swift.String) {
-        self.init(string: string)
-    }
-}
-
-extension Foundation::URL {
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var לעצטער־וועג־באַשטאַנדטײל: Swift::String {
+    @_disfavoredOverload public var לעצטער־וועג־באַשטאַנדטײל: Swift::String {
         @_transparent get {
             self.lastPathComponent
         }
@@ -1270,7 +1204,7 @@ extension Foundation::URL {
     @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use path(percentEncoded:) instead")
     @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use path(percentEncoded:) instead")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use path(percentEncoded:) instead")
-    public var וועג: Swift::String {
+    @_disfavoredOverload public var וועג: Swift::String {
         @_transparent get {
             self.path
         }
@@ -1279,7 +1213,7 @@ extension Foundation::URL {
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var וועג־פֿאַרלענגערונג: Swift::String {
+    @_disfavoredOverload public var וועג־פֿאַרלענגערונג: Swift::String {
         @_transparent get {
             self.pathExtension
         }
@@ -1288,14 +1222,14 @@ extension Foundation::URL {
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func רעסורס־ווערטן(פֿאַר־שליסלען keys: Swift::Set<Foundation::URLResourceKey>) throws -> Foundation::URLResourceValues {
+    @_disfavoredOverload @_transparent public func רעסורס־ווערטן(פֿאַר־שליסלען keys: Swift::Set<Foundation::URLResourceKey>) throws -> Foundation::URLResourceValues {
         try self.resourceValues(forKeys: keys)
     }
 }
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var שיטה: Swift::String? {
+    @_disfavoredOverload public var שיטה: Swift::String? {
         @_transparent get {
             self.scheme
         }
@@ -1304,7 +1238,7 @@ extension Foundation::URL {
 
 extension Foundation::URLResourceKey {
     @available(macOS 10.6, *)
-    public static var איז־אָרדנער־שליסל: Foundation.URLResourceKey {
+    @_disfavoredOverload public static var איז־אָרדנער־שליסל: Foundation.URLResourceKey {
         @_transparent get {
             Self.isDirectoryKey
         }
@@ -1313,7 +1247,7 @@ extension Foundation::URLResourceKey {
 
 extension Foundation::URLResourceValues {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var איז־אָרדנער: Swift::Bool? {
+    @_disfavoredOverload public var איז־אָרדנער: Swift::Bool? {
         @_transparent get {
             self.isDirectory
         }
@@ -1322,23 +1256,23 @@ extension Foundation::URLResourceValues {
 
 extension Foundation::URLSession {
     @available(macOS 12.0, iOS 15.0, watchOS 8.0, tvOS 15.0, *)
-    @_transparent public func דאַטן(פֿון url: Foundation::URL, שליח delegate: (any Foundation::URLSessionTaskDelegate)? = nil) async throws -> (Foundation::Data, Foundation::URLResponse) {
+    @_disfavoredOverload @_transparent public func דאַטן(פֿון url: Foundation::URL, שליח delegate: (any Foundation::URLSessionTaskDelegate)? = nil) async throws -> (Foundation::Data, Foundation::URLResponse) {
         try await self.data(from: url, delegate: delegate)
     }
 }
 
 extension Foundation::URLSession {
     @available(macOS 10.9, *)
-    public static var געמײנזאַם: Foundation.URLSession {
+    @_disfavoredOverload public static var געמײנזאַם: Foundation.URLSession {
         @_transparent get {
-            Self.shared
+            Foundation.URLSession.shared
         }
     }
 }
 
 extension Foundation::UUID {
     @available(macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, *)
-    public var וּוּיד־שטריקל: Swift::String {
+    @_disfavoredOverload public var וּוּיד־שטריקל: Swift::String {
         @_transparent get {
             self.uuidString
         }
@@ -1347,35 +1281,35 @@ extension Foundation::UUID {
 
 extension Swift::BinaryFloatingPoint {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func פֿאָרמאַטירט() -> Swift::String {
+    @_disfavoredOverload @_transparent public func פֿאָרמאַטירט() -> Swift::String {
         self.formatted()
     }
 }
 
 extension Swift::BinaryFloatingPoint {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func פֿאָרמאַטירט<S>(_ format: S) -> S.FormatOutput where Self == S.FormatInput, S : Foundation::FormatStyle {
+    @_disfavoredOverload @_transparent public func פֿאָרמאַטירט<S>(_ format: S) -> S.FormatOutput where Self == S.FormatInput, S : Foundation::FormatStyle {
         self.formatted(format)
     }
 }
 
 extension Swift::BinaryFloatingPoint {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func פֿאָרמאַטירט<S>(_ format: S) -> S.FormatOutput where S : Foundation::FormatStyle, S.FormatInput : Swift::BinaryFloatingPoint {
+    @_disfavoredOverload @_transparent public func פֿאָרמאַטירט<S>(_ format: S) -> S.FormatOutput where S : Foundation::FormatStyle, S.FormatInput : Swift::BinaryFloatingPoint {
         self.formatted(format)
     }
 }
 
 extension Swift::BinaryInteger {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    @_transparent public func פֿאָרמאַטירט() -> Swift::String {
+    @_disfavoredOverload @_transparent public func פֿאָרמאַטירט() -> Swift::String {
         self.formatted()
     }
 }
 
 extension Swift::Error {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var לאָקאַליזירט־באַשרײַבונג: Swift::String {
+    @_disfavoredOverload public var לאָקאַליזירט־באַשרײַבונג: Swift::String {
         @_transparent get {
             self.localizedDescription
         }
@@ -1394,42 +1328,28 @@ extension Swift::String {
 
 extension Swift::String {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init(אינהאַלטן־פֿונעם url: __shared Foundation::URL, קאָדירונג enc: Swift::String.Foundation::Encoding) throws {
+    @_disfavoredOverload @_transparent public init(אינהאַלטן־פֿונעם url: __shared Foundation::URL, קאָדירונג enc: Swift::String.Foundation::Encoding) throws {
         try self.init(contentsOf: url, encoding: enc)
     }
 }
 
 extension Swift::String {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init(אינהאַלטן־פֿונעם url: Foundation.URL, קאָדירונג enc: Swift.String.Encoding) throws {
-        try self.init(contentsOf: url, encoding: enc)
-    }
-}
-
-extension Swift::String {
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init?(דאַטן data: __shared Foundation::Data, קאָדירונג encoding: Swift::String.Foundation::Encoding) {
-        self.init(data: data, encoding: encoding)
-    }
-}
-
-extension Swift::String {
-    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public init?(דאַטן data: Foundation.Data, קאָדירונג encoding: Swift.String.Encoding) {
+    @_disfavoredOverload @_transparent public init?(דאַטן data: __shared Foundation::Data, קאָדירונג encoding: Swift::String.Foundation::Encoding) {
         self.init(data: data, encoding: encoding)
     }
 }
 
 extension Swift::String {
     @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
-    @_transparent public init(לאָקאַליזירט keyAndValue: Swift::String.Foundation::LocalizationValue, טאַבעלע table: Swift::String? = nil, בינטל bundle: Foundation::Bundle? = nil, לאָקאַל locale: Foundation::Locale = .current, באַמערקונג comment: Swift::StaticString? = nil) {
+    @_disfavoredOverload @_transparent public init(לאָקאַליזירט keyAndValue: Swift::String.Foundation::LocalizationValue, טאַבעלע table: Swift::String? = nil, בינטל bundle: Foundation::Bundle? = nil, לאָקאַל locale: Foundation::Locale = .current, באַמערקונג comment: Swift::StaticString? = nil) {
         self.init(localized: keyAndValue, table: table, bundle: bundle, locale: locale, comment: comment)
     }
 }
 
 extension Swift::String.Encoding {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var וטף8: Swift::String.Foundation::Encoding {
+    @_disfavoredOverload public static var וטף8: Swift::String.Foundation::Encoding {
         @_transparent get {
             Self.utf8
         }
@@ -1439,7 +1359,7 @@ extension Swift::String.Encoding {
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var קאַפּיטאַליזירט: Swift::String {
+    @_disfavoredOverload public var קאַפּיטאַליזירט: Swift::String {
         @_transparent get {
             self.capitalized
         }
@@ -1449,28 +1369,28 @@ extension Swift::StringProtocol {
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func באַשטאַנדטײלן<T>(אָפּגעטײלט־דורך separator: T) -> [Swift::String] where T : Swift::StringProtocol {
+    @_disfavoredOverload @_transparent public func באַשטאַנדטײלן<T>(אָפּגעטײלט־דורך separator: T) -> [Swift::String] where T : Swift::StringProtocol {
         self.components(separatedBy: separator)
     }
 }
 
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func באַשטאַנדטײלן(אָפּגעטײלט־דורך separator: Foundation::CharacterSet) -> [Swift::String] {
+    @_disfavoredOverload @_transparent public func באַשטאַנדטײלן(אָפּגעטײלט־דורך separator: Foundation::CharacterSet) -> [Swift::String] {
         self.components(separatedBy: separator)
     }
 }
 
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func לאָקאַליזירט־פֿאַל־אומעמפּפֿינדלעך־אַנטהאַלט<T>(_ other: T) -> Swift::Bool where T : Swift::StringProtocol {
+    @_disfavoredOverload @_transparent public func לאָקאַליזירט־פֿאַל־אומעמפּפֿינדלעך־אַנטהאַלט<T>(_ other: T) -> Swift::Bool where T : Swift::StringProtocol {
         self.localizedCaseInsensitiveContains(other)
     }
 }
 
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func לאָקאַליזירט־סטאַנדאַרט־פֿאַרגלײַכן<T>(_ string: T) -> Foundation::ComparisonResult where T : Swift::StringProtocol {
+    @_disfavoredOverload @_transparent public func לאָקאַליזירט־סטאַנדאַרט־פֿאַרגלײַכן<T>(_ string: T) -> Foundation::ComparisonResult where T : Swift::StringProtocol {
         self.localizedStandardCompare(string)
     }
 }
@@ -1478,21 +1398,21 @@ extension Swift::StringProtocol {
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @available(macOS 10.11, iOS 9.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func לאָקאַליזירט־סטאַנדאַרט־אַנטהאַלט<T>(_ string: T) -> Swift::Bool where T : Swift::StringProtocol {
+    @_disfavoredOverload @_transparent public func לאָקאַליזירט־סטאַנדאַרט־אַנטהאַלט<T>(_ string: T) -> Swift::Bool where T : Swift::StringProtocol {
         self.localizedStandardContains(string)
     }
 }
 
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func פֿאַרבײַטנדיק־פֿאָרקומענישן<Target, Replacement>(פֿונעם target: Target, מיט replacement: Replacement, אָפּציעס options: Swift::String.Foundation::CompareOptions = [], אינטערוואַל searchRange: Swift::Range<Self.Index>? = nil) -> Swift::String where Target : Swift::StringProtocol, Replacement : Swift::StringProtocol {
+    @_disfavoredOverload @_transparent public func פֿאַרבײַטנדיק־פֿאָרקומענישן<Target, Replacement>(פֿונעם target: Target, מיט replacement: Replacement, אָפּציעס options: Swift::String.Foundation::CompareOptions = [], אינטערוואַל searchRange: Swift::Range<Self.Index>? = nil) -> Swift::String where Target : Swift::StringProtocol, Replacement : Swift::StringProtocol {
         self.replacingOccurrences(of: target, with: replacement, options: options, range: searchRange)
     }
 }
 
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func אָפּשערנדיק־אותיות(אין set: Foundation::CharacterSet) -> Swift::String {
+    @_disfavoredOverload @_transparent public func אָפּשערנדיק־אותיות(אין set: Foundation::CharacterSet) -> Swift::String {
         self.trimmingCharacters(in: set)
     }
 }

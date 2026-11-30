@@ -398,7 +398,9 @@ enum BibliotekEmitter {
             for name in others.keys.sorted(by: BibliotekRules.scalarLess) {
                 text += (others[name]! ? "@preconcurrency " : "") + "import \(name)\n"
             }
-            for block in blocks[gi] { text += "\n" + block + "\n" }
+            // D-0057 item 2: the same wrapper is never written twice.
+            var written: Set<String> = []
+            for block in blocks[gi] where written.insert(block).inserted { text += "\n" + block + "\n" }
             files.append(GeneratedFile(path: "\(module.yiddish)/\(module.yiddish).swift", text: text))
         }
         var umbrella = header + "// \(config.umbrella): every Yiddish wrapper module.\n\n"
@@ -439,7 +441,11 @@ enum BibliotekEmitter {
         }
         let y = yiddish.baseName
         let e = d.declaration.english.baseName
-        let receiver = topLevel ? m + "::" : (d.isStatic ? "Self." : "self.")
+        // D-0058: a static member of a class forwards through the module-qualified type (`Self.`
+        // there crashes Swift 6.4.2); structs, enums and protocols keep `Self`.
+        let isClass = (d.parentKind ?? types[BibliotekGenerating.typeKey(m, d.typePath)]?.kind) == "class"
+        let staticBase = isClass ? m + "." + d.typePath.joined(separator: ".") : "Self"
+        let receiver = topLevel ? m + "::" : (d.isStatic ? staticBase + "." : "self.")
         let mods = d.modifiers.map { $0 + " " }.joined()
         let attributes = d.attributes.map { indent + $0 }
         let callPrefix = (d.isThrowing ? "try " : "") + (d.isAsync ? "await " : "")
@@ -473,7 +479,7 @@ enum BibliotekEmitter {
             open()
             lines += attributes
             let labels = yiddish.argumentLabels ?? []
-            var signature = indent + "@_transparent public \(mods)func \(y)\(d.genericClause ?? "")("
+            var signature = indent + "@_disfavoredOverload @_transparent public \(mods)func \(y)\(d.genericClause ?? "")("
             signature += parameters(d.parameters, yiddishLabels: labels) + ")"
             if let effects = d.effects { signature += " " + effects }
             if let result = d.result { signature += " -> " + result }
@@ -487,7 +493,7 @@ enum BibliotekEmitter {
             lines += attributes
             let parentKind = d.parentKind ?? types[BibliotekGenerating.typeKey(m, d.typePath)]?.kind
             let convenience = parentKind == "class" ? "convenience " : ""
-            var signature = indent + "@_transparent public \(convenience)\(mods)init\(d.failable ?? "")\(d.genericClause ?? "")("
+            var signature = indent + "@_disfavoredOverload @_transparent public \(convenience)\(mods)init\(d.failable ?? "")\(d.genericClause ?? "")("
             signature += parameters(d.parameters, yiddishLabels: yiddish.argumentLabels ?? []) + ")"
             if let effects = d.effects { signature += " " + effects }
             if let whereClause = d.whereClause { signature += " " + whereClause }
@@ -500,15 +506,15 @@ enum BibliotekEmitter {
             lines += attributes
             let access: String
             if d.declaration.kind == .variable {
-                lines.append(indent + "public \(mods)var \(y): \(d.propertyType ?? "") {")
+                lines.append(indent + "@_disfavoredOverload public \(mods)var \(y): \(d.propertyType ?? "") {")
                 access = receiver + e
             } else {
-                var signature = indent + "public \(mods)subscript\(d.genericClause ?? "")("
+                var signature = indent + "@_disfavoredOverload public \(mods)subscript\(d.genericClause ?? "")("
                 signature += parameters(d.parameters, yiddishLabels: yiddish.argumentLabels ?? []) + ")"
                 signature += " -> " + (d.result ?? "")
                 if let whereClause = d.whereClause { signature += " " + whereClause }
                 lines.append(signature + " {")
-                let base = topLevel ? m + "::" : (d.isStatic ? "Self" : "self")
+                let base = topLevel ? m + "::" : (d.isStatic ? staticBase : "self")
                 access = base + "[" + arguments(d.parameters) + "]"
             }
             let getterPrefix = (d.getterThrows ? "try " : "") + (d.getterIsAsync ? "await " : "")
@@ -527,13 +533,13 @@ enum BibliotekEmitter {
             open()
             lines += attributes
             if d.declaration.english.argumentLabels == nil {
-                lines.append(indent + "public static var \(y): Self {")
+                lines.append(indent + "@_disfavoredOverload public static var \(y): Self {")
                 lines.append(indent + "    @_transparent get {")
                 lines.append(indent + "        .\(e)")
                 lines.append(indent + "    }")
                 lines.append(indent + "}")
             } else {
-                lines.append(indent + "@_transparent public static func \(y)("
+                lines.append(indent + "@_disfavoredOverload @_transparent public static func \(y)("
                     + parameters(d.parameters, yiddishLabels: yiddish.argumentLabels ?? []) + ") -> Self {")
                 lines.append(indent + "    .\(e)(" + arguments(d.parameters) + ")")
                 lines.append(indent + "}")

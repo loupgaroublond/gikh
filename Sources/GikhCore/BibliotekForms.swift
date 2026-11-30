@@ -142,6 +142,15 @@ enum BibliotekForms {
     /// `self`, `Self` or nil for an implicit member; `.some(module)` for a module selector.
     static func isReceiver(_ expr: ExprSyntax?) -> Bool {
         guard let expr else { return true }
+        // D-0058: a static member of a class forwards through its module-qualified type
+        // (`Kit.Gadget.make(…)`), allowed only when it names the enclosing extension's type.
+        if let member = expr.as(MemberAccessExprSyntax.self), member.base?.is(DeclReferenceExprSyntax.self) == true {
+            var node = Syntax(expr).parent
+            while let current = node, !current.is(ExtensionDeclSyntax.self) { node = current.parent }
+            guard let ext = node?.as(ExtensionDeclSyntax.self) else { return false }
+            let extended = ext.extendedType.trimmedDescription.replacingOccurrences(of: "::", with: ".")
+            return member.trimmedDescription == extended
+        }
         guard let reference = expr.as(DeclReferenceExprSyntax.self), reference.argumentNames == nil else { return false }
         return reference.baseName.tokenKind == .keyword(.self) || reference.baseName.tokenKind == .keyword(.Self)
     }
@@ -235,6 +244,7 @@ enum BibliotekForms {
             }
         }
 
+        var seenShapes: Set<String> = []
         for (source, tree, converter) in trees {
             func location(_ node: some SyntaxProtocol) -> SourceLocation {
                 SourceLocation(file: source.file, line: converter.location(for: node.positionAfterSkippingLeadingTrivia).line)
@@ -249,6 +259,11 @@ enum BibliotekForms {
                 return english
             }
             func add(_ namespace: String, _ english: Signature, _ yiddish: Signature, _ node: some SyntaxProtocol) throws(BibliotekError) {
+                // D-0057 item 2: the same declaration twice (ownership words, module qualification and
+                // the added attribute aside) is refused.
+                if !seenShapes.insert(namespace + "|" + shape(of: node)).inserted {
+                    throw fail(node, "repeated declaration")
+                }
                 let key = namespace + " " + english.text
                 if let i = index[key] {
                     let first = entries[i].yiddish
@@ -289,6 +304,39 @@ enum BibliotekForms {
             }
         }
         return moduleEntries + entries
+    }
+
+    /// A declaration's text for detecting a repeat: tokens with single spaces, without
+    /// `@available` and `@_disfavoredOverload` attributes, ownership words, or `M::` selectors.
+    static func shape(of node: some SyntaxProtocol) -> String {
+        var words: [String] = []
+        var skipAttribute = false
+        var depth = 0
+        let tokens = Array(node.tokens(viewMode: .sourceAccurate))
+        var i = 0
+        while i < tokens.count {
+            let t = tokens[i].text
+            if skipAttribute {
+                if t == "(" { depth += 1 } else if t == ")" { depth -= 1; if depth == 0 { skipAttribute = false } }
+                i += 1
+                continue
+            }
+            if t == "@", i + 1 < tokens.count, ["available", "_disfavoredOverload"].contains(tokens[i + 1].text) {
+                let hasArguments = i + 2 < tokens.count && tokens[i + 2].text == "(" && tokens[i + 1].text == "available"
+                i += 2
+                if hasArguments { skipAttribute = true }
+                continue
+            }
+            if ["__shared", "__owned", "borrowing", "consuming"].contains(t) { i += 1; continue }
+            if i + 1 < tokens.count, tokens[i + 1].text == "::" { i += 2; continue }
+            words.append(t)
+            i += 1
+        }
+        // Overloads in extensions with different constraints are different declarations.
+        var parent = Syntax(node).parent
+        while let current = parent, !current.is(ExtensionDeclSyntax.self) { parent = current.parent }
+        let constraints = parent?.as(ExtensionDeclSyntax.self)?.genericWhereClause?.trimmedDescription ?? ""
+        return constraints + " | " + words.joined(separator: " ")
     }
 
     /// `M::T[.U…]` (module selector on the first component; later selectors ignored).

@@ -82,19 +82,19 @@ public typealias ״יוניקאָד = Swift::Unicode
 
 public typealias ״תּוהו = Swift::Void
 
-@_transparent public func פֿאַטאַל־טעות(_ message: @autoclosure () -> Swift::String = String(), טעקע file: Swift::StaticString = #file, ליניע line: Swift::UInt = #line) -> Swift::Never {
+@_disfavoredOverload @_transparent public func פֿאַטאַל־טעות(_ message: @autoclosure () -> Swift::String = String(), טעקע file: Swift::StaticString = #file, ליניע line: Swift::UInt = #line) -> Swift::Never {
     Swift::fatalError(message(), file: file, line: line)
 }
 
-@_transparent public func מאַקסימום<T>(_ x: T, _ y: T) -> T where T : Swift::Comparable {
+@_disfavoredOverload @_transparent public func מאַקסימום<T>(_ x: T, _ y: T) -> T where T : Swift::Comparable {
     Swift::max(x, y)
 }
 
-@_transparent public func מינימום<T>(_ x: T, _ y: T) -> T where T : Swift::Comparable {
+@_disfavoredOverload @_transparent public func מינימום<T>(_ x: T, _ y: T) -> T where T : Swift::Comparable {
     Swift::min(x, y)
 }
 
-@_transparent public func פֿאָרבאַדינג־מפּלה(_ message: @autoclosure () -> Swift::String = String(), טעקע file: Swift::StaticString = #file, ליניע line: Swift::UInt = #line) -> Swift::Never {
+@_disfavoredOverload @_transparent public func פֿאָרבאַדינג־מפּלה(_ message: @autoclosure () -> Swift::String = String(), טעקע file: Swift::StaticString = #file, ליניע line: Swift::UInt = #line) -> Swift::Never {
     Swift::preconditionFailure(message(), file: file, line: line)
 }
 
@@ -105,7 +105,7 @@ extension _StringProcessing::AnyRegexOutput {
 
 extension _StringProcessing::AnyRegexOutput.Element {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-    public var אונטערשטריקל: Swift::Substring? {
+    @_disfavoredOverload public var אונטערשטריקל: Swift::Substring? {
         @_transparent get {
             self.substring
         }
@@ -113,13 +113,13 @@ extension _StringProcessing::AnyRegexOutput.Element {
 }
 
 extension Swift::Array {
-    @_transparent public mutating func אָנהענגען(_ newElement: __owned Element) {
+    @_disfavoredOverload @_transparent public mutating func אָנהענגען(_ newElement: __owned Element) {
         self.append(newElement)
     }
 }
 
 extension Swift::Array {
-    public var צאָל: Swift::Int {
+    @_disfavoredOverload public var צאָל: Swift::Int {
         @_transparent get {
             self.count
         }
@@ -127,39 +127,39 @@ extension Swift::Array {
 }
 
 extension Swift::Array {
-    @_transparent public consuming func פֿילטרירן<E>(_ isIncluded: (Self.Element) throws(E) -> Swift::Bool) throws(E) -> [Self.Element] where E : Swift::Error {
+    @_disfavoredOverload @_transparent public consuming func פֿילטרירן<E>(_ isIncluded: (Self.Element) throws(E) -> Swift::Bool) throws(E) -> [Self.Element] where E : Swift::Error {
         try self.filter(isIncluded)
     }
 }
 
 extension Swift::Array {
-    @_transparent public mutating func אַרײַנשטעלן(_ newElement: __owned Element, בײַ i: Swift::Int) {
+    @_disfavoredOverload @_transparent public mutating func אַרײַנשטעלן(_ newElement: __owned Element, בײַ i: Swift::Int) {
         self.insert(newElement, at: i)
     }
 }
 
 extension Swift::Array {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען(בײַ index: Swift::Int) -> Element {
+    @_disfavoredOverload @_transparent public mutating func אַוועקנעמען(בײַ index: Swift::Int) -> Element {
         self.remove(at: index)
     }
 }
 
 extension Swift::BidirectionalCollection where Self.SubSequence == Swift::Substring {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-    @_transparent public func ערשטער־טרעף<Output>(פֿונעם r: some RegexComponent<Output>) -> _StringProcessing::Regex<Output>._StringProcessing::Match? {
+    @_disfavoredOverload @_transparent public func ערשטער־טרעף<Output>(פֿונעם r: some RegexComponent<Output>) -> _StringProcessing::Regex<Output>._StringProcessing::Match? {
         self.firstMatch(of: r)
     }
 }
 
 extension Swift::BidirectionalCollection where Self.Element == Swift::String {
-    @_transparent public func צונויפֿגעבונדן(אָפּטײלער separator: Swift::String = "") -> Swift::String {
+    @_disfavoredOverload @_transparent public func צונויפֿגעבונדן(אָפּטײלער separator: Swift::String = "") -> Swift::String {
         self.joined(separator: separator)
     }
 }
 
 extension Swift::BidirectionalCollection {
-    public var לעצטער: Self.Element? {
+    @_disfavoredOverload public var לעצטער: Self.Element? {
         @_transparent get {
             self.last
         }
@@ -168,19 +168,19 @@ extension Swift::BidirectionalCollection {
 
 extension Swift::BidirectionalCollection where Self.SubSequence == Swift::Substring {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-    @_transparent public func טרעפֿן<Output>(פֿונעם r: some RegexComponent<Output>) -> [_StringProcessing::Regex<Output>._StringProcessing::Match] {
+    @_disfavoredOverload @_transparent public func טרעפֿן<Output>(פֿונעם r: some RegexComponent<Output>) -> [_StringProcessing::Regex<Output>._StringProcessing::Match] {
         self.matches(of: r)
     }
 }
 
 extension Swift::BidirectionalCollection {
-    @_transparent public consuming func פֿאַרקערט() -> Swift::ReversedCollection<Self> {
+    @_disfavoredOverload @_transparent public consuming func פֿאַרקערט() -> Swift::ReversedCollection<Self> {
         self.reversed()
     }
 }
 
 extension Swift::Bool {
-    @_transparent public mutating func שאַלטער() {
+    @_disfavoredOverload @_transparent public mutating func שאַלטער() {
         self.toggle()
     }
 }
@@ -190,7 +190,7 @@ extension Swift::CaseIterable {
 }
 
 extension Swift::CaseIterable {
-    public static var אַלע־פֿאַלן: Self.AllCases {
+    @_disfavoredOverload public static var אַלע־פֿאַלן: Self.AllCases {
         @_transparent get {
             Self.allCases
         }
@@ -198,7 +198,7 @@ extension Swift::CaseIterable {
 }
 
 extension Swift::Character {
-    public var איז־בוכשטאַב: Swift::Bool {
+    @_disfavoredOverload public var איז־בוכשטאַב: Swift::Bool {
         @_transparent get {
             self.isLetter
         }
@@ -206,7 +206,7 @@ extension Swift::Character {
 }
 
 extension Swift::Character {
-    public var איז־שורהבראָך: Swift::Bool {
+    @_disfavoredOverload public var איז־שורהבראָך: Swift::Bool {
         @_transparent get {
             self.isNewline
         }
@@ -214,7 +214,7 @@ extension Swift::Character {
 }
 
 extension Swift::Character {
-    public var איז־נומער: Swift::Bool {
+    @_disfavoredOverload public var איז־נומער: Swift::Bool {
         @_transparent get {
             self.isNumber
         }
@@ -222,7 +222,7 @@ extension Swift::Character {
 }
 
 extension Swift::Character {
-    public var איז־פּוסטרוים: Swift::Bool {
+    @_disfavoredOverload public var איז־פּוסטרוים: Swift::Bool {
         @_transparent get {
             self.isWhitespace
         }
@@ -230,31 +230,31 @@ extension Swift::Character {
 }
 
 extension Swift::Character {
-    @_transparent public func קלײנגעשריבן() -> Swift::String {
+    @_disfavoredOverload @_transparent public func קלײנגעשריבן() -> Swift::String {
         self.lowercased()
     }
 }
 
 extension Swift::Character {
-    @_transparent public func גרויסגעשריבן() -> Swift::String {
+    @_disfavoredOverload @_transparent public func גרויסגעשריבן() -> Swift::String {
         self.uppercased()
     }
 }
 
 extension Swift::ClosedRange {
-    @_transparent public func אַנטהאַלט(_ element: Bound) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(_ element: Bound) -> Swift::Bool {
         self.contains(element)
     }
 }
 
 extension Swift::ClosedRange where Bound : Swift::Strideable, Bound.Stride : Swift::SignedInteger {
-    @_transparent public func אַנטהאַלט(_ other: Swift::Range<Bound>) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(_ other: Swift::Range<Bound>) -> Swift::Bool {
         self.contains(other)
     }
 }
 
 extension Swift::ClosedRange {
-    @_transparent public func אַנטהאַלט(_ other: Swift::ClosedRange<Bound>) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(_ other: Swift::ClosedRange<Bound>) -> Swift::Bool {
         self.contains(other)
     }
 }
@@ -264,7 +264,7 @@ extension Swift::Collection {
 }
 
 extension Swift::Collection {
-    public var צאָל: Swift::Int {
+    @_disfavoredOverload public var צאָל: Swift::Int {
         @_transparent get {
             self.count
         }
@@ -272,7 +272,7 @@ extension Swift::Collection {
 }
 
 extension Swift::Collection {
-    public var ערשטער: Self.Element? {
+    @_disfavoredOverload public var ערשטער: Self.Element? {
         @_transparent get {
             self.first
         }
@@ -280,19 +280,19 @@ extension Swift::Collection {
 }
 
 extension Swift::Collection where Self.Element : Swift::Equatable {
-    @_transparent public func ערשטער־אינדעקס(פֿונעם element: Self.Element) -> Self.Index? {
+    @_disfavoredOverload @_transparent public func ערשטער־אינדעקס(פֿונעם element: Self.Element) -> Self.Index? {
         self.firstIndex(of: element)
     }
 }
 
 extension Swift::Collection {
-    @_transparent public func ערשטער־אינדעקס(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Index? {
+    @_disfavoredOverload @_transparent public func ערשטער־אינדעקס(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Index? {
         try self.firstIndex(where: predicate)
     }
 }
 
 extension Swift::Collection {
-    public var אינדעקסן: Self.Indices {
+    @_disfavoredOverload public var אינדעקסן: Self.Indices {
         @_transparent get {
             self.indices
         }
@@ -300,7 +300,7 @@ extension Swift::Collection {
 }
 
 extension Swift::Collection {
-    public var איז־לײדיק: Swift::Bool {
+    @_disfavoredOverload public var איז־לײדיק: Swift::Bool {
         @_transparent get {
             self.isEmpty
         }
@@ -308,46 +308,49 @@ extension Swift::Collection {
 }
 
 extension Swift::Collection {
-    @_transparent public func מאַפּירן<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Swift::Error {
+    @_disfavoredOverload @_transparent public func מאַפּירן<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Swift::Error {
         try self.map(transform)
     }
 }
 
 extension Swift::Collection {
-    @_transparent public consuming func פּרעפֿיקס(_ maxLength: Swift::Int) -> Self.SubSequence {
+    @_disfavoredOverload @_transparent public consuming func פּרעפֿיקס(_ maxLength: Swift::Int) -> Self.SubSequence {
         self.prefix(maxLength)
     }
 }
 
 extension Swift::Collection where Self.Element : Swift::Equatable {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-    @_transparent public func אינטערוואַלן<C>(פֿונעם other: C) -> [Swift::Range<Self.Index>] where C : Swift::Collection, Self.Element == C.Element {
+    @_disfavoredOverload @_transparent public func אינטערוואַלן<C>(פֿונעם other: C) -> [Swift::Range<Self.Index>] where C : Swift::Collection, Self.Element == C.Element {
         self.ranges(of: other)
     }
 }
 
 extension Swift::Dictionary {
-    @_transparent public init<S, E>(גרופּירונג values: __owned S, דורך keyForValue: (S.Element) throws(E) -> Key) throws(E) where Value == [S.Element], S : Swift::Sequence, E : Swift::Error {
+    @_disfavoredOverload @_transparent public init<S, E>(גרופּירונג values: __owned S, דורך keyForValue: (S.Element) throws(E) -> Key) throws(E) where Value == [S.Element], S : Swift::Sequence, E : Swift::Error {
         try self.init(grouping: values, by: keyForValue)
     }
 }
 
 extension Swift::Dictionary {
-    @_transparent public func מאַפּירן־ווערטן<T, E>(_ transform: (Value) throws(E) -> T) throws(E) -> Swift::Dictionary<Key, T> where E : Swift::Error {
+    @_disfavoredOverload @_transparent public func מאַפּירן־ווערטן<T, E>(_ transform: (Value) throws(E) -> T) throws(E) -> Swift::Dictionary<Key, T> where E : Swift::Error {
         try self.mapValues(transform)
     }
 }
 
 extension Swift::Dictionary {
-    public subscript(_ key: Key, געוויינטלעך defaultValue: @autoclosure () -> Value) -> Value {
+    @_disfavoredOverload public subscript(_ key: Key, געוויינטלעך defaultValue: @autoclosure () -> Value) -> Value {
         @_transparent get {
             self[key, default: defaultValue()]
+        }
+        @_transparent set {
+            self[key, default: defaultValue()] = newValue
         }
     }
 }
 
 extension Swift::Double {
-    public static var פּי: Swift::Double {
+    @_disfavoredOverload public static var פּי: Swift::Double {
         @_transparent get {
             Self.pi
         }
@@ -355,13 +358,13 @@ extension Swift::Double {
 }
 
 extension Swift::FloatingPoint {
-    @_transparent public func אָפּגעקײַלעכט(_ rule: Swift::FloatingPointRoundingRule) -> Self {
+    @_disfavoredOverload @_transparent public func אָפּגעקײַלעכט(_ rule: Swift::FloatingPointRoundingRule) -> Self {
         self.rounded(rule)
     }
 }
 
 extension Swift::FloatingPointRoundingRule {
-    public static var אַראָפּ: Self {
+    @_disfavoredOverload public static var אַראָפּ: Self {
         @_transparent get {
             .down
         }
@@ -369,7 +372,7 @@ extension Swift::FloatingPointRoundingRule {
 }
 
 extension Swift::FloatingPointRoundingRule {
-    public static var אַרויף: Self {
+    @_disfavoredOverload public static var אַרויף: Self {
         @_transparent get {
             .up
         }
@@ -383,7 +386,7 @@ extension Swift::Identifiable {
 
 extension Swift::Identifiable {
     @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
-    public var אײַדי: Self.ID {
+    @_disfavoredOverload public var אײַדי: Self.ID {
         @_transparent get {
             self.id
         }
@@ -391,25 +394,25 @@ extension Swift::Identifiable {
 }
 
 extension Swift::MutableCollection where Self : Swift::RandomAccessCollection {
-    @_transparent public mutating func סאָרטירן(דורך areInIncreasingOrder: (Self.Element, Self.Element) throws -> Swift::Bool) rethrows {
+    @_disfavoredOverload @_transparent public mutating func סאָרטירן(דורך areInIncreasingOrder: (Self.Element, Self.Element) throws -> Swift::Bool) rethrows {
         try self.sort(by: areInIncreasingOrder)
     }
 }
 
 extension Swift::Optional {
-    @_transparent public func פֿלאַך־מאַפּירן<E, U>(_ transform: (Wrapped) throws(E) -> U?) throws(E) -> U? where E : Swift::Error, U : ~Copyable {
+    @_disfavoredOverload @_transparent public func פֿלאַך־מאַפּירן<E, U>(_ transform: (Wrapped) throws(E) -> U?) throws(E) -> U? where E : Swift::Error, U : ~Copyable {
         try self.flatMap(transform)
     }
 }
 
 extension Swift::Optional {
-    @_transparent public func מאַפּירן<E, U>(_ transform: (Wrapped) throws(E) -> U) throws(E) -> U? where E : Swift::Error, U : ~Copyable {
+    @_disfavoredOverload @_transparent public func מאַפּירן<E, U>(_ transform: (Wrapped) throws(E) -> U) throws(E) -> U? where E : Swift::Error, U : ~Copyable {
         try self.map(transform)
     }
 }
 
 extension Swift::Optional {
-    public static var קײנס: Self {
+    @_disfavoredOverload public static var קײנס: Self {
         @_transparent get {
             .none
         }
@@ -417,13 +420,13 @@ extension Swift::Optional {
 }
 
 extension Swift::Optional {
-    @_transparent public static func עפּעס(_ p0: Wrapped) -> Self {
+    @_disfavoredOverload @_transparent public static func עפּעס(_ p0: Wrapped) -> Self {
         .some(p0)
     }
 }
 
 extension Swift::RandomAccessCollection {
-    public var אינדעקסן: Self.Indices {
+    @_disfavoredOverload public var אינדעקסן: Self.Indices {
         @_transparent get {
             self.indices
         }
@@ -431,45 +434,45 @@ extension Swift::RandomAccessCollection {
 }
 
 extension Swift::Range {
-    @_transparent public func אַנטהאַלט(_ element: Bound) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(_ element: Bound) -> Swift::Bool {
         self.contains(element)
     }
 }
 
 extension Swift::Range {
-    @_transparent public func אַנטהאַלט(_ other: Swift::Range<Bound>) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(_ other: Swift::Range<Bound>) -> Swift::Bool {
         self.contains(other)
     }
 }
 
 extension Swift::Range {
-    @_transparent public func אַנטהאַלט(_ other: Swift::ClosedRange<Bound>) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(_ other: Swift::ClosedRange<Bound>) -> Swift::Bool {
         self.contains(other)
     }
 }
 
 extension Swift::RangeReplaceableCollection {
-    @_transparent public mutating func אַוועקנעמען־אַלע(וווּ shouldBeRemoved: (Self.Element) throws -> Swift::Bool) rethrows {
+    @_disfavoredOverload @_transparent public mutating func אַוועקנעמען־אַלע(וווּ shouldBeRemoved: (Self.Element) throws -> Swift::Bool) rethrows {
         try self.removeAll(where: shouldBeRemoved)
     }
 }
 
 extension Swift::RangeReplaceableCollection where Self : Swift::BidirectionalCollection {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען־לעצטער() -> Self.Element {
+    @_disfavoredOverload @_transparent public mutating func אַוועקנעמען־לעצטער() -> Self.Element {
         self.removeLast()
     }
 }
 
 extension Swift::RangeReplaceableCollection where Self : Swift::BidirectionalCollection, Self == Self.SubSequence {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען־לעצטער() -> Self.Element {
+    @_disfavoredOverload @_transparent public mutating func אַוועקנעמען־לעצטער() -> Self.Element {
         self.removeLast()
     }
 }
 
 extension Swift::RawRepresentable {
-    public var רוי־ווערט: Self.RawValue {
+    @_disfavoredOverload public var רוי־ווערט: Self.RawValue {
         @_transparent get {
             self.rawValue
         }
@@ -483,14 +486,14 @@ extension _StringProcessing::Regex {
 
 extension _StringProcessing::Regex {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-    @_transparent public func איגנאָרירט־פֿאַל(_ ignoresCase: Swift::Bool = true) -> _StringProcessing::Regex<Output> {
+    @_disfavoredOverload @_transparent public func איגנאָרירט־פֿאַל(_ ignoresCase: Swift::Bool = true) -> _StringProcessing::Regex<Output> {
         self.ignoresCase(ignoresCase)
     }
 }
 
 extension _StringProcessing::Regex.Match {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-    public var אַרויסגאַב: Output {
+    @_disfavoredOverload public var אַרויסגאַב: Output {
         @_transparent get {
             self.output
         }
@@ -498,7 +501,7 @@ extension _StringProcessing::Regex.Match {
 }
 
 extension Swift::Result {
-    @_transparent public static func הצלחה(_ p0: Success) -> Self {
+    @_disfavoredOverload @_transparent public static func הצלחה(_ p0: Success) -> Self {
         .success(p0)
     }
 }
@@ -508,87 +511,87 @@ extension Swift::Sequence {
 }
 
 extension Swift::Sequence where Self.Element : Swift::Equatable {
-    @_transparent public func אַנטהאַלט(_ element: Self.Element) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(_ element: Self.Element) -> Swift::Bool {
         self.contains(element)
     }
 }
 
 extension Swift::Sequence {
-    @_transparent public func אַנטהאַלט(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Swift::Bool {
         try self.contains(where: predicate)
     }
 }
 
 extension Swift::Sequence {
-    @_transparent public func נומערירט() -> Swift::EnumeratedSequence<Self> {
+    @_disfavoredOverload @_transparent public func נומערירט() -> Swift::EnumeratedSequence<Self> {
         self.enumerated()
     }
 }
 
 extension Swift::Sequence {
-    @_transparent public func ערשטער(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Element? {
+    @_disfavoredOverload @_transparent public func ערשטער(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Element? {
         try self.first(where: predicate)
     }
 }
 
 extension Swift::Sequence where Self.Element : Swift::Sequence {
-    @_transparent public consuming func צונויפֿגעבונדן<Separator>(אָפּטײלער separator: Separator) -> Swift::JoinedSequence<Self> where Separator : Swift::Sequence, Separator.Element == Self.Element.Element {
+    @_disfavoredOverload @_transparent public consuming func צונויפֿגעבונדן<Separator>(אָפּטײלער separator: Separator) -> Swift::JoinedSequence<Self> where Separator : Swift::Sequence, Separator.Element == Self.Element.Element {
         self.joined(separator: separator)
     }
 }
 
 extension Swift::Sequence where Self.Element : Swift::StringProtocol {
-    @_transparent public func צונויפֿגעבונדן(אָפּטײלער separator: Swift::String = "") -> Swift::String {
+    @_disfavoredOverload @_transparent public func צונויפֿגעבונדן(אָפּטײלער separator: Swift::String = "") -> Swift::String {
         self.joined(separator: separator)
     }
 }
 
 extension Swift::Sequence {
-    @_transparent public func מאַפּירן<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Swift::Error {
+    @_disfavoredOverload @_transparent public func מאַפּירן<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Swift::Error {
         try self.map(transform)
     }
 }
 
 extension Swift::Sequence where Self.Element : Swift::Comparable {
     @warn_unqualified_access
-    @_transparent public func מאַקסימום() -> Self.Element? {
+    @_disfavoredOverload @_transparent public func מאַקסימום() -> Self.Element? {
         self.max()
     }
 }
 
 extension Swift::Sequence where Self.Element : Swift::Comparable {
     @warn_unqualified_access
-    @_transparent public func מינימום() -> Self.Element? {
+    @_disfavoredOverload @_transparent public func מינימום() -> Self.Element? {
         self.min()
     }
 }
 
 extension Swift::Sequence {
-    @_transparent public func צונויפֿלײגן<Result>(_ initialResult: Result, _ nextPartialResult: (_ partialResult: Result, Self.Element) throws -> Result) rethrows -> Result {
+    @_disfavoredOverload @_transparent public func צונויפֿלײגן<Result>(_ initialResult: Result, _ nextPartialResult: (_ partialResult: Result, Self.Element) throws -> Result) rethrows -> Result {
         try self.reduce(initialResult, nextPartialResult)
     }
 }
 
 extension Swift::Sequence where Self.Element : Swift::Comparable {
-    @_transparent public func סאָרטירט() -> [Self.Element] {
+    @_disfavoredOverload @_transparent public func סאָרטירט() -> [Self.Element] {
         self.sorted()
     }
 }
 
 extension Swift::Sequence {
-    @_transparent public func סאָרטירט(דורך areInIncreasingOrder: (Self.Element, Self.Element) throws -> Swift::Bool) rethrows -> [Self.Element] {
+    @_disfavoredOverload @_transparent public func סאָרטירט(דורך areInIncreasingOrder: (Self.Element, Self.Element) throws -> Swift::Bool) rethrows -> [Self.Element] {
         try self.sorted(by: areInIncreasingOrder)
     }
 }
 
 extension Swift::Set {
-    @_transparent public func אַנטהאַלט(_ member: Element) -> Swift::Bool {
+    @_disfavoredOverload @_transparent public func אַנטהאַלט(_ member: Element) -> Swift::Bool {
         self.contains(member)
     }
 }
 
 extension Swift::Set {
-    public var צאָל: Swift::Int {
+    @_disfavoredOverload public var צאָל: Swift::Int {
         @_transparent get {
             self.count
         }
@@ -597,28 +600,28 @@ extension Swift::Set {
 
 extension Swift::Set {
     @discardableResult
-    @_transparent public mutating func אַרײַנשטעלן(_ newMember: __owned Element) -> (inserted: Swift::Bool, memberAfterInsert: Element) {
+    @_disfavoredOverload @_transparent public mutating func אַרײַנשטעלן(_ newMember: __owned Element) -> (inserted: Swift::Bool, memberAfterInsert: Element) {
         self.insert(newMember)
     }
 }
 
 extension Swift::Set where Element == Swift::AnyHashable {
     @discardableResult
-    @_transparent public mutating func אַרײַנשטעלן<ConcreteElement>(_ newMember: __owned ConcreteElement) -> (inserted: Swift::Bool, memberAfterInsert: ConcreteElement) where ConcreteElement : Swift::Hashable {
+    @_disfavoredOverload @_transparent public mutating func אַרײַנשטעלן<ConcreteElement>(_ newMember: __owned ConcreteElement) -> (inserted: Swift::Bool, memberAfterInsert: ConcreteElement) where ConcreteElement : Swift::Hashable {
         self.insert(newMember)
     }
 }
 
 extension Swift::Set {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען(_ member: Element) -> Element? {
+    @_disfavoredOverload @_transparent public mutating func אַוועקנעמען(_ member: Element) -> Element? {
         self.remove(member)
     }
 }
 
 extension Swift::Set where Element == Swift::AnyHashable {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען<ConcreteElement>(_ member: ConcreteElement) -> ConcreteElement? where ConcreteElement : Swift::Hashable {
+    @_disfavoredOverload @_transparent public mutating func אַוועקנעמען<ConcreteElement>(_ member: ConcreteElement) -> ConcreteElement? where ConcreteElement : Swift::Hashable {
         self.remove(member)
     }
 }
@@ -636,7 +639,7 @@ extension Swift::String {
 }
 
 extension Swift::String {
-    public var צאָל: Swift::Int {
+    @_disfavoredOverload public var צאָל: Swift::Int {
         @_transparent get {
             self.count
         }
@@ -644,25 +647,25 @@ extension Swift::String {
 }
 
 extension Swift::String {
-    @_transparent public init<C, Encoding>(דעקאָדירונג codeUnits: C, אַלס sourceEncoding: Encoding.Type) where C : Swift::Collection, Encoding : Swift::_UnicodeEncoding, C.Element == Encoding.CodeUnit {
+    @_disfavoredOverload @_transparent public init<C, Encoding>(דעקאָדירונג codeUnits: C, אַלס sourceEncoding: Encoding.Type) where C : Swift::Collection, Encoding : Swift::_UnicodeEncoding, C.Element == Encoding.CodeUnit {
         self.init(decoding: codeUnits, as: sourceEncoding)
     }
 }
 
 extension Swift::String {
-    @_transparent public init(איבערחזרנדיק repeatedValue: Swift::String, צאָל count: Swift::Int) {
+    @_disfavoredOverload @_transparent public init(איבערחזרנדיק repeatedValue: Swift::String, צאָל count: Swift::Int) {
         self.init(repeating: repeatedValue, count: count)
     }
 }
 
 extension Swift::String {
-    @_transparent public init(איבערחזרנדיק repeatedValue: Swift::Character, צאָל count: Swift::Int) {
+    @_disfavoredOverload @_transparent public init(איבערחזרנדיק repeatedValue: Swift::Character, צאָל count: Swift::Int) {
         self.init(repeating: repeatedValue, count: count)
     }
 }
 
 extension Swift::String {
-    public var איז־לײדיק: Swift::Bool {
+    @_disfavoredOverload public var איז־לײדיק: Swift::Bool {
         @_transparent get {
             self.isEmpty
         }
@@ -670,13 +673,13 @@ extension Swift::String {
 }
 
 extension Swift::String {
-    @_transparent public func קלײנגעשריבן() -> Swift::String {
+    @_disfavoredOverload @_transparent public func קלײנגעשריבן() -> Swift::String {
         self.lowercased()
     }
 }
 
 extension Swift::String {
-    public var יוניקאָד־סקאַלאַרן: Swift::String.Swift::UnicodeScalarView {
+    @_disfavoredOverload public var יוניקאָד־סקאַלאַרן: Swift::String.Swift::UnicodeScalarView {
         @_transparent get {
             self.unicodeScalars
         }
@@ -687,13 +690,13 @@ extension Swift::String {
 }
 
 extension Swift::String {
-    @_transparent public func גרויסגעשריבן() -> Swift::String {
+    @_disfavoredOverload @_transparent public func גרויסגעשריבן() -> Swift::String {
         self.uppercased()
     }
 }
 
 extension Swift::String {
-    public var וטף8: Swift::String.Swift::UTF8View {
+    @_disfavoredOverload public var וטף8: Swift::String.Swift::UTF8View {
         @_transparent get {
             self.utf8
         }
@@ -704,7 +707,7 @@ extension Swift::String {
 }
 
 extension Swift::String.UnicodeScalarView {
-    public var סוף־אינדעקס: Swift::String.Swift::UnicodeScalarView.Swift::Index {
+    @_disfavoredOverload public var סוף־אינדעקס: Swift::String.Swift::UnicodeScalarView.Swift::Index {
         @_transparent get {
             self.endIndex
         }
@@ -712,7 +715,7 @@ extension Swift::String.UnicodeScalarView {
 }
 
 extension Swift::Substring {
-    @_transparent public func קלײנגעשריבן() -> Swift::String {
+    @_disfavoredOverload @_transparent public func קלײנגעשריבן() -> Swift::String {
         self.lowercased()
     }
 }
@@ -726,7 +729,7 @@ extension Swift::Unicode.Scalar {
 }
 
 extension Swift::Unicode.Scalar {
-    public var איז־אַסקי״י: Swift::Bool {
+    @_disfavoredOverload public var איז־אַסקי״י: Swift::Bool {
         @_transparent get {
             self.isASCII
         }
@@ -734,7 +737,7 @@ extension Swift::Unicode.Scalar {
 }
 
 extension Swift::Unicode.Scalar {
-    public var אײגנשאַפֿטן: Swift::Unicode.Swift::Scalar.Swift::Properties {
+    @_disfavoredOverload public var אײגנשאַפֿטן: Swift::Unicode.Swift::Scalar.Swift::Properties {
         @_transparent get {
             self.properties
         }
@@ -742,7 +745,7 @@ extension Swift::Unicode.Scalar {
 }
 
 extension Swift::Unicode.Scalar {
-    public var ווערט: Swift::UInt32 {
+    @_disfavoredOverload public var ווערט: Swift::UInt32 {
         @_transparent get {
             self.value
         }
@@ -750,7 +753,7 @@ extension Swift::Unicode.Scalar {
 }
 
 extension Swift::Unicode.Scalar.Properties {
-    public var איז־בידי־קאָנטראָל: Swift::Bool {
+    @_disfavoredOverload public var איז־בידי־קאָנטראָל: Swift::Bool {
         @_transparent get {
             self.isBidiControl
         }
@@ -758,7 +761,7 @@ extension Swift::Unicode.Scalar.Properties {
 }
 
 extension Swift::Unicode.Scalar.Properties {
-    public var איז־געוויינטלעך־איגנאָרירבאַר־קאָד־פּונקט: Swift::Bool {
+    @_disfavoredOverload public var איז־געוויינטלעך־איגנאָרירבאַר־קאָד־פּונקט: Swift::Bool {
         @_transparent get {
             self.isDefaultIgnorableCodePoint
         }
@@ -766,7 +769,7 @@ extension Swift::Unicode.Scalar.Properties {
 }
 
 extension Swift::Unicode.Scalar.Properties {
-    public var איז־פּוסטרוים: Swift::Bool {
+    @_disfavoredOverload public var איז־פּוסטרוים: Swift::Bool {
         @_transparent get {
             self.isWhitespace
         }

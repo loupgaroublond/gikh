@@ -108,7 +108,10 @@ is deterministic (two runs, same SHA-1, E3). It parses with swift-syntax (AppKit
 diagnostics; Foundation with 10 diagnostics from one `@abi(...)` attribute, E2: the reader
 skips the declaration a diagnostic falls in and records it as `unsupported-feature`, §6.3).
 With `-print-fully-qualified-types` types are written `Swift.String`, `Foundation.URLRequest`
-(dot, not `::`).
+(dot, not `::`). The synthesis of a module with a Swift overlay contains the overlay too, so a
+declaration read from both interfaces is kept once: compared by kind, namespace, signature,
+`static`, generic and `where` clauses and parameter and result types, with module qualification
+and the ownership words `__shared`, `__owned`, `borrowing`, `consuming` ignored (§18 items 2, 20).
 
 ### 3.3 Packages: ArgumentParser
 
@@ -377,7 +380,7 @@ classes and for `required` initializers; `enum-case-pattern` for enum cases.
 | `unavailable` | `@available(*, unavailable)`, `@available(macOS, unavailable)`, `obsoleted: V` ≤ target, `@available(swift, obsoleted: V)` with V ≤ 6 |
 | `no-rename-needed` | an `init` or `subscript` whose labels are all `_` (or none): its Yiddish form would be the English form |
 | `variadic` | a parameter type ends in `...` |
-| `unsupported-feature` | an attribute outside §7.2's lists; `@_lifetime`/`@lifetime`; `@_unsafeNonescapableResult`; a type containing `~Escapable` or `@_opaqueReturnTypeOf`; a declaration a parse diagnostic falls in |
+| `unsupported-feature` | the original is itself `@_disfavoredOverload` (D-0057); an attribute outside §7.2's lists; `@_lifetime`/`@lifetime`; `@_unsafeNonescapableResult`; a type containing `~Escapable` or `@_opaqueReturnTypeOf`; a declaration a parse diagnostic falls in |
 
 Each `@available` that applies to the enclosing type or extension applies to the member too.
 `@available(macOS, introduced: 10.0, deprecated: 100000)` (Apple's "to be deprecated") is not
@@ -477,7 +480,9 @@ extension M::Outer[.Mid] {
 }
 ```
 
-(`Kit::Box<Value>.Label` compiles inside `extension Kit::Box`, E20.) An associated type:
+(`Kit::Box<Value>.Label` compiles inside `extension Kit::Box`, E20.) An associated type, and
+a protocol's own member alias (`FileDocument.ReadConfiguration`, `NSViewRepresentable.Context`;
+D-0057 item 4; such an alias is no requirement, so it gets no fallback context):
 `extension M::P {` / `    public typealias Y = Self.E` / `}`.
 
 **Members** all sit alone in an extension of the declaring type, `M::T` without generic
@@ -487,25 +492,40 @@ body get none):
 ```swift
 extension M::T[ where <requirements>] {
     <copied attributes>
-    @_transparent public [static ][mutating ][nonisolated ]func Y<GP>(<params>)<effects>[ -> R][ where …] {
+    @_disfavoredOverload @_transparent public [static ][mutating ][nonisolated ]func Y<GP>(<params>)<effects>[ -> R][ where …] {
         <try ><await >self.E(<args>)
     }
 }
 ```
 
-Receiver: `self` for instance members, `Self` for static ones; top-level functions are emitted
+**`@_disfavoredOverload`** (D-0057 item 1) opens the declaration line of every forwarding
+wrapper (function, initializer, property, subscript, both enum-case forms), once, after the copied
+attribute lines; type aliases and imports never carry it. Where a call fits both the original and
+its wrapper (an initializer whose labelled parameters all have defaults, `Text("a")`), the
+compiler takes the original, so importing ביבליאָטעק changes no existing call; a call that writes a
+Yiddish name or label fits only the wrapper. An original that is itself `@_disfavoredOverload` is
+not wrapped (its wrapper would tie with it: `Button(title) { }`): that overload is skipped as
+`unsupported-feature`, and a symbol all of whose overloads are disfavored is unwrapped with that
+reason.
+
+Receiver: `self` for instance members, `Self` for static ones of structs, enums and protocols,
+and **the module-qualified type** (`AppKit.NSColor.clear`, `Kit.Gadget.make(count: count)`) for
+static members of classes (D-0058: a `@_transparent` wrapper reading `Self.<member>` in a class
+extension crashes Swift 6.4.2 when called); top-level functions are emitted
 at top level with receiver `M::` (`Kit::makeBox(value: value)`). The receiver is always written,
 so a parameter can never shadow the original.
 
-Initializer: `@_transparent public init[?](<params>)<effects> {` / `<try >self.init(<args>)` / `}`;
+Initializer: `@_disfavoredOverload @_transparent public init[?](<params>)<effects> {` / `<try >self.init(<args>)` / `}`;
 in an extension of a class it is `public convenience init` (E8).
 
-Property (`var`, or `let`), settable when the original is a `var` with `set` in its accessor
-list, or a stored `var` with no accessor list in a struct or class:
+Property (`var`, or `let`), settable (a wrapper is as mutable as its original, D-0057 item 3)
+when the original is a `var` whose accessor list has `set`, `_modify`, `modify` (printed `yielding
+mutate`) or `unsafeMutableAddress` (`nonmutating set` when that accessor is `nonmutating`), or a
+stored `var` with no accessor list in a struct or class:
 
 ```swift
 extension M::T {
-    public [static ]var Y: <type> {
+    @_disfavoredOverload public [static ]var Y: <type> {
         @_transparent get[ async][ throws] {
             <try ><await >self.E
         }
@@ -516,13 +536,14 @@ extension M::T {
 }
 ```
 
-Subscript: the same accessors with `self[<args>]`, declared `public subscript(<params>) -> R`.
+Subscript: the same accessors with `self[<args>]`, declared `@_disfavoredOverload public
+subscript(<params>) -> R`.
 
 Enum case without payload, and with payload:
 
 ```swift
 extension M::T {
-    public static var Y: Self {
+    @_disfavoredOverload public static var Y: Self {
         @_transparent get {
             .E
         }
@@ -530,7 +551,7 @@ extension M::T {
 }
 
 extension M::T {
-    @_transparent public static func Y(<params>) -> Self {
+    @_disfavoredOverload @_transparent public static func Y(<params>) -> Self {
         .E(<args>)
     }
 }
@@ -1066,3 +1087,14 @@ Points this document left open, or that the real SDK showed to need a rule, as t
 19. **`--lexicon <dir>` in `to-yiddish`/`to-english`** leaves dictionaries 2 and 5 out: they were
     generated with the compiled lexicon, and mixing them with another vocabulary writes names in
     two vocabularies (W06's fixtures use their own lexicon).
+20. **Task 0105 (D-0057, D-0058), after the independent review.** The forms of §7.3 now carry
+    `@_disfavoredOverload` and the class-static receiver; the 84 disfavored originals of SDK 27.2
+    are no longer wrapped. Cross-interface de-duplication (item 2) also ignores the ownership words
+    `__shared`, `__owned`, `borrowing`, `consuming` (six Foundation initializers were written twice);
+    the emitter never writes the same block twice in a file, and `BibliotekDictionary.derive`
+    refuses a declaration repeated in one namespace (`notAWrapperForm` at the repeat, "repeated
+    declaration"; compared without `@available`, `@_disfavoredOverload`, ownership words and module
+    selectors). The form check and the derivation accept wrappers with and without the attribute,
+    and accept `M.T.<member>` as a receiver only where `M.T` is the enclosing extension's type. An
+    `init`/`subscript` with only `_` labels stays `no-rename-needed` even when disfavored. Check
+    W07.8 compiles and runs real calls through the built library.

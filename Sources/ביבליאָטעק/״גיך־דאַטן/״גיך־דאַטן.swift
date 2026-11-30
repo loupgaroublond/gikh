@@ -44,7 +44,7 @@ public typealias ״סכעמע = SwiftData::Schema
 extension SwiftData::FetchDescriptor {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    public var ברענגען־לימיט: Swift::Int? {
+    @_disfavoredOverload public var ברענגען־לימיט: Swift::Int? {
         @_transparent get {
             self.fetchLimit
         }
@@ -57,7 +57,7 @@ extension SwiftData::FetchDescriptor {
 extension SwiftData::FetchDescriptor {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public init(פּרעדיקאַט predicate: Foundation::Predicate<T>? = nil, סאָרטירן־דורך sortBy: [Foundation::SortDescriptor<T>] = []) {
+    @_disfavoredOverload @_transparent public init(פּרעדיקאַט predicate: Foundation::Predicate<T>? = nil, סאָרטירן־דורך sortBy: [Foundation::SortDescriptor<T>] = []) {
         self.init(predicate: predicate, sortBy: sortBy)
     }
 }
@@ -66,7 +66,7 @@ extension SwiftData::ModelContainer {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
     @_Concurrency::MainActor
-    public var הויפּט־קאָנטעקסט: SwiftData::ModelContext {
+    @_disfavoredOverload public var הויפּט־קאָנטעקסט: SwiftData::ModelContext {
         @_transparent get {
             self.mainContext
         }
@@ -76,7 +76,7 @@ extension SwiftData::ModelContainer {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public func אויסמעקן<T>(_ model: T) where T : SwiftData::PersistentModel {
+    @_disfavoredOverload @_transparent public func אויסמעקן<T>(_ model: T) where T : SwiftData::PersistentModel {
         self.delete(model)
     }
 }
@@ -84,7 +84,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public func ברענגען<T>(_ descriptor: SwiftData::FetchDescriptor<T>) throws -> [T] where T : SwiftData::PersistentModel {
+    @_disfavoredOverload @_transparent public func ברענגען<T>(_ descriptor: SwiftData::FetchDescriptor<T>) throws -> [T] where T : SwiftData::PersistentModel {
         try self.fetch(descriptor)
     }
 }
@@ -92,7 +92,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public func ברענגען־צאָל<T>(_ descriptor: SwiftData::FetchDescriptor<T>) throws -> Swift::Int where T : SwiftData::PersistentModel {
+    @_disfavoredOverload @_transparent public func ברענגען־צאָל<T>(_ descriptor: SwiftData::FetchDescriptor<T>) throws -> Swift::Int where T : SwiftData::PersistentModel {
         try self.fetchCount(descriptor)
     }
 }
@@ -100,7 +100,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public func אַרײַנשטעלן<T>(_ model: T) where T : SwiftData::PersistentModel {
+    @_disfavoredOverload @_transparent public func אַרײַנשטעלן<T>(_ model: T) where T : SwiftData::PersistentModel {
         self.insert(model)
     }
 }
@@ -108,7 +108,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public func צוריקקערן() {
+    @_disfavoredOverload @_transparent public func צוריקקערן() {
         self.rollback()
     }
 }
@@ -116,7 +116,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public func אויפֿהיטן() throws {
+    @_disfavoredOverload @_transparent public func אויפֿהיטן() throws {
         try self.save()
     }
 }
@@ -124,7 +124,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    public var צוריקדרײען־פֿאַרוואַלטער: Foundation::UndoManager? {
+    @_disfavoredOverload public var צוריקדרײען־פֿאַרוואַלטער: Foundation::UndoManager? {
         @_transparent get {
             self.undoManager
         }
@@ -137,7 +137,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::PersistentModel {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    public var בלײַביק־מאָדעל־אי״ד: SwiftData::PersistentIdentifier {
+    @_disfavoredOverload public var בלײַביק־מאָדעל־אי״ד: SwiftData::PersistentIdentifier {
         @_transparent get {
             self.persistentModelID
         }
@@ -159,7 +159,7 @@ extension SwiftData::Schema {
 extension SwiftData::Schema {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public convenience init(_ types: [any SwiftData::PersistentModel.Type], ווערסיע version: SwiftData::Schema.SwiftData::Version = Version(1, 0, 0)) {
+    @_disfavoredOverload @_transparent public convenience init(_ types: [any SwiftData::PersistentModel.Type], ווערסיע version: SwiftData::Schema.SwiftData::Version = Version(1, 0, 0)) {
         self.init(types, version: version)
     }
 }
@@ -177,7 +177,7 @@ extension SwiftData::Schema.Attribute.Option {
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    public static var אײנציקאַרטיק: SwiftData::Schema.SwiftData::Attribute.SwiftData::Option {
+    @_disfavoredOverload public static var אײנציקאַרטיק: SwiftData::Schema.SwiftData::Attribute.SwiftData::Option {
         @_transparent get {
             Self.unique
         }
@@ -197,7 +197,7 @@ extension SwiftData::Schema.Relationship.DeleteRule {
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    public static var קאַסקאַד: Self {
+    @_disfavoredOverload public static var קאַסקאַד: Self {
         @_transparent get {
             .cascade
         }
@@ -209,7 +209,7 @@ extension SwiftData::Schema.Relationship.DeleteRule {
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    public static var אַנולירן: Self {
+    @_disfavoredOverload public static var אַנולירן: Self {
         @_transparent get {
             .nullify
         }
@@ -218,7 +218,7 @@ extension SwiftData::Schema.Relationship.DeleteRule {
 
 extension SwiftUICore::EnvironmentValues {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    public var מאָדעל־קאָנטעקסט: SwiftData::ModelContext {
+    @_disfavoredOverload public var מאָדעל־קאָנטעקסט: SwiftData::ModelContext {
         @_transparent get {
             self.modelContext
         }
@@ -232,7 +232,7 @@ extension SwiftUI::Scene {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
     @_Concurrency::MainActor
     @preconcurrency
-    @_transparent public func מאָדעל־באַהעלטער(_ container: SwiftData::ModelContainer) -> some SwiftUI::Scene {
+    @_disfavoredOverload @_transparent public func מאָדעל־באַהעלטער(_ container: SwiftData::ModelContainer) -> some SwiftUI::Scene {
         self.modelContainer(container)
     }
 }

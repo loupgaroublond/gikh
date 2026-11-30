@@ -14,7 +14,7 @@ public typealias ״סימבאָל־עפֿעקט = Symbols::SymbolEffect
 
 extension Symbols::SymbolEffect where Self == Symbols::BounceSymbolEffect {
     @available(macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0, *)
-    public static var אָפּשפּרונג: Symbols::BounceSymbolEffect {
+    @_disfavoredOverload public static var אָפּשפּרונג: Symbols::BounceSymbolEffect {
         @_transparent get {
             Self.bounce
         }

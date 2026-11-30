@@ -637,6 +637,8 @@ symbols:
   - {namespace: SwiftUI.EnvironmentValues, english: layoutDirection}
   - {namespace: SwiftUI.EnvironmentValues, english: modelContext}
   - {namespace: SwiftUI.EnvironmentValues, english: undoManager}
+  - {namespace: SwiftUI.FileDocument, english: ReadConfiguration}
+  - {namespace: SwiftUI.FileDocument, english: WriteConfiguration}
   - {namespace: SwiftUI.FileDocument, english: "fileWrapper(configuration:)"}
   - {namespace: SwiftUI.FileDocument, english: "init(configuration:)"}
   - {namespace: SwiftUI.FileDocument, english: readableContentTypes}
@@ -684,6 +686,7 @@ symbols:
   - {namespace: SwiftUI.LongPressGesture, english: "init(minimumDuration:maximumDistance:)"}
   - {namespace: SwiftUI.MagnifyGesture, english: "init(minimumScaleDelta:)"}
   - {namespace: SwiftUI.MagnifyGesture.Value, english: magnification}
+  - {namespace: SwiftUI.NSViewRepresentable, english: Context}
   - {namespace: SwiftUI.NSViewRepresentable, english: Coordinator}
   - {namespace: SwiftUI.NSViewRepresentable, english: "makeCoordinator()"}
   - {namespace: SwiftUI.NSViewRepresentable, english: "makeNSView(context:)"}
@@ -834,6 +837,7 @@ symbols:
   - {namespace: SwiftUI.View, english: "toolbar(content:)"}
   - {namespace: SwiftUI.View, english: "transition(_:)"}
   - {namespace: SwiftUI.View, english: "truncationMode(_:)"}
+  - {namespace: SwiftUI.ViewModifier, english: Content}
   - {namespace: SwiftUI.ViewModifier, english: "body(content:)"}
   - {namespace: SwiftUI.Visibility, english: visible}
   - {namespace: SwiftUI.WindowGroup, english: "init(_:makeContent:)"}

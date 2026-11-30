@@ -22,26 +22,26 @@ public typealias ״נאָמען־ספּעציפֿיקאַציע = ArgumentParser
 public typealias ״אָפּציע<Value> = ArgumentParser::Option<Value>
 
 extension ArgumentParser::Argument where Value : ArgumentParser::ExpressibleByArgument {
-    @_transparent public init(הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) {
+    @_disfavoredOverload @_transparent public init(הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) {
         self.init(help: help, completion: completion)
     }
 }
 
 extension ArgumentParser::Argument {
-    @_transparent public init<T>(הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == T?, T : ArgumentParser::ExpressibleByArgument {
+    @_disfavoredOverload @_transparent public init<T>(הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == T?, T : ArgumentParser::ExpressibleByArgument {
         self.init(help: help, completion: completion)
     }
 }
 
 extension ArgumentParser::AsyncParsableCommand {
     @available(macOS 10.15, macCatalyst 13, iOS 13, tvOS 13, watchOS 6, *)
-    @_transparent public mutating func לויפֿן() async throws {
+    @_disfavoredOverload @_transparent public mutating func לויפֿן() async throws {
         try await self.run()
     }
 }
 
 extension ArgumentParser::NameSpecification {
-    public static var קורץ־און־לאַנג: ArgumentParser::NameSpecification {
+    @_disfavoredOverload public static var קורץ־און־לאַנג: ArgumentParser::NameSpecification {
         @_transparent get {
             Self.shortAndLong
         }
@@ -49,7 +49,7 @@ extension ArgumentParser::NameSpecification {
 }
 
 extension ArgumentParser::ParsableCommand {
-    public static var קאָנפֿיגוראַציע: ArgumentParser::CommandConfiguration {
+    @_disfavoredOverload public static var קאָנפֿיגוראַציע: ArgumentParser::CommandConfiguration {
         @_transparent get {
             Self.configuration
         }

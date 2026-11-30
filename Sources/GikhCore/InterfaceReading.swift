@@ -571,6 +571,19 @@ private final class Reader {
     // MARK: Members
 
     func readMember(_ decl: DeclSyntax, context: Context) {
+        // D-0057 item 4: a protocol's member alias (`FileDocument.ReadConfiguration`) is wrapped
+        // like an associated type, `typealias Y = Self.E`; it is no requirement.
+        if context.isProtocolBody, let alias = decl.as(TypeAliasDeclSyntax.self) {
+            let name = InterfaceReading.plain(alias.name)
+            guard !name.hasPrefix("_"), alias.genericParameterClause == nil else { return }
+            var read = base(decl, kind: .type, english: Signature(baseName: name, argumentLabels: nil), context: context,
+                            attributes: alias.attributes, modifiers: alias.modifiers)
+            read.declaration.contexts = []
+            read.isAssociatedType = true
+            read.shapeKey = "type|" + read.declaration.namespace.path + "|" + name
+            append(read)
+            return
+        }
         if let info = TypeInfo(decl) {
             if context.isProtocolBody { return }
             readType(decl, info, context: context)
@@ -650,6 +663,12 @@ private final class Reader {
             {
                 continue
             }
+            // D-0057 item 1: an original that is itself disfavored is not wrapped (its wrapper,
+            // disfavored too, would tie with it).
+            if name == "_disfavoredOverload" {
+                unsupported = true
+                continue
+            }
             if Reader.copiedAttributes.contains(name) || name.hasSuffix("MainActor") {
                 copied.append(InterfaceReading.fragment(attribute))
             } else if !Reader.droppedAttributes.contains(name) {
@@ -686,7 +705,7 @@ private final class Reader {
     }
 
     static let copiedAttributes: Set<String> = [
-        "discardableResult", "_disfavoredOverload", "preconcurrency", "_unavailableFromAsync",
+        "discardableResult", "preconcurrency", "_unavailableFromAsync",
         "warn_unqualified_access",
     ]
     static let droppedAttributes: Set<String> = [
@@ -784,6 +803,13 @@ private final class Reader {
 
     /// Skip reasons that depend on the signature (BG §6.3), applied after availability.
     func finish(_ read: inout ReadDeclaration, types: [String], variadic: Bool = false) {
+        // An `init`/`subscript` with only `_` labels needs no rename whatever else it has (it is
+        // used as is): that also holds for a disfavored one.
+        if read.declaration.skip == .unsupportedFeature, read.declaration.kind == .initializer || read.declaration.kind == .subscript,
+            (read.declaration.english.argumentLabels ?? []).allSatisfy({ $0 == "_" })
+        {
+            read.declaration.skip = .noRenameNeeded
+        }
         if read.declaration.skip == nil {
             let english = read.declaration.english
             let labels = english.argumentLabels ?? []
@@ -836,6 +862,11 @@ private final class Reader {
                 result.last != "."
             {
                 i += 2
+                continue
+            }
+            // D-0057 item 2: ownership words do not make another declaration.
+            if ["__shared", "__owned", "borrowing", "consuming"].contains(tokens[i]) {
+                i += 1
                 continue
             }
             result.append(tokens[i])
@@ -921,7 +952,8 @@ private final class Reader {
             var getter: AccessorDeclSyntax?
             for accessor in list {
                 switch accessor.accessorSpecifier.text {
-                case "set":
+                // D-0057 item 3: an original assignable through any of these forwards `set`.
+                case "set", "_modify", "modify", "mutate", "unsafeMutableAddress", "mutableAddressWithNativeOwner":
                     settable = true
                     if accessor.modifiers.contains(where: { $0.name.text == "nonmutating" }) { nonmutating = true }
                 case "get", "_read", "read":

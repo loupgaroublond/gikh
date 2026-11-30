@@ -216,4 +216,28 @@ changes; diffs in `tmp/w07-impl/lockchange/{plugin-hello,plugin-error,hello-pack
 - **Deterministic:** `Package.resolved` of `Spikes/plugin-hello` deleted and `swift package resolve` run again: identical bytes.
 - Afterwards the originals were restored (byte-identical to the base) and every `.build`/`.swiftpm` under `Tests/`, `scripts/`, `Spikes/` removed.
 
+## 12. Correction after the review (2026-11-29, task 0105)
+
+§5 above is wrong in two ways, found by the independent review (`evidence/W07/review.md`, F1b, F2–F4):
+
+1. **The error counts were measured wrongly.** `typecheck.sh` ran `swift build`, which stops at the first
+   file that fails, so "cli 1, swiftui 1, charts 6, swiftdata 11, viewer 3" counted only one file per app.
+   Type-checking every file as the primary file (the reviewer's `tcpf.sh`) gave **158** errors at the W07
+   head: cli 51, swiftui 29, charts 34, swiftdata 23, viewer 21.
+2. **26 of those 158 were caused by the wrappers themselves** (25 ambiguous initializer calls: label-free
+   wrappers tying with their originals, and six Foundation wrappers written twice; one read-only
+   `Dictionary[_:default:]` wrapper), and three more by the missing `FileDocument.ReadConfiguration`,
+   `WriteConfiguration` and `NSViewRepresentable.Context` wrappers. "No error is caused by a wrapper" was not
+   checked and was not true.
+
+After task 0105 (D-0057, D-0058; `evidence/W07/0105-implementation-report.md`), measured the same way
+(every file type-checked, `tmp/t0105-impl/apps/tcpf.sh`): **152** errors, cli 46, swiftui 31, charts 40,
+swiftdata 19, viewer 16. None is an ambiguity, a duplicate, a lost setter, a missing protocol alias or a
+compiler crash. By cause: 76 missing wrappers (lexicon words or symbols not selected), 19 overloads not
+wrapped because their original is itself `@_disfavoredOverload` (D-0057 item 1), 16 requirement and
+associated-type fallbacks, 15 variadic `print`, 9 implicit names, 6 the compiler's `subscript(keyPath:)` with
+a translated label, 4 Darwin `sin(Double)`, 2 `@escaping` written in Yiddish, 2 type checker gave up, 1
+tuple-element key path, 1 enum-case pattern, 1 `NSRange(_:in:)`. The full list is in
+`0105-implementation-report.md` §5.
+
 VERDICT: DONE — 463 tests pass; remaining: the reviewed lock change of three Package.resolved files (§11, proven), the checks author's fix of W07.2.sh line 259 (proven, tmp/w07-impl/scriptfix/), locking the W07 tests and recording the count (W00.3, W00.7); the five apps' Mode C compile errors (§5) are W09's input
