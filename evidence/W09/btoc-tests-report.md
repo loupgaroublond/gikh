@@ -3,7 +3,8 @@
 Authors: tests-w09-btoc (claude-opus-5-5), who wrote most of the files and handed over on context
 size (`evidence/handoffs/tests-w09-btoc.md`), and tests-w09-btoc-b (claude-opus-5-5), who took
 the job over on 2026-11-30. I reviewed the work and fixed it, wrote P12, built a throwaway prototype
-of P7–P12 and validated every test against it, and wrote this report. Workspace
+of P7–P12 and validated every test against it, and wrote this report. Afterwards the orchestrator
+added task 0120 (the 0104 review's findings F1–F4, D-0080); §7 covers it. Workspace
 `.worktrees/w09-btoc-tests` (commit 880042a). Scratch:
 `/Users/yankee/.claude/jobs/7b2fa5e1/tmp/tests-w09-btoc/`. Brief: `docs/w09-test-plan.md` §1.1
 P7–P12, §2.3, §3 Q5–Q12, §4 R2 and R13; D-0073, D-0071.
@@ -69,7 +70,7 @@ What I added:
 - `Tests/Fixtures/W09/held/W09_6_FallbackReport.swift.txt`;
 - `Tests/Fixtures/W09/report.gikh`, `report.expected` and `report.expected.tsv`;
 - `scripts/test-counts/W09-btoc` (61);
-- `evidence/W09/btoc-tests-before-lock.sha256` (40 files);
+- `evidence/W09/btoc-tests-before-lock.sha256` (59 files, task 0120's included);
 - this report.
 
 Every file under test, by path:
@@ -80,7 +81,7 @@ Every file under test, by path:
 `Tests/Fixtures/W09/held/{W09_1_TargetFacts,W09_1_ManifestParents,W09_6_FallbackReport}.swift.txt`;
 `held/target/{models,uses}.{gikh,expected}`, `held/target/facts.txt`;
 `held/generator/{Kit.swift,Kit.swiftinterface,config.yaml,selection.yaml,lexicon/{canonical,suggested,candidates}.yaml}`;
-`scripts/test-counts/W09-btoc`.
+`scripts/test-counts/W09-btoc`. The task 0120 files are listed in §7.6.
 
 ## 3. The rules the tests pin
 
@@ -421,7 +422,181 @@ This exits 0 for `requirements.expected`, `where.expected`, `implicit.expected`,
    - three placeholder keyword rows in the test helper rather than a fixture lexicon (as
      T0104 did).
 
-## 7. Disk
+## 7. Task 0120: the 0104 review's findings F1–F4 (D-0080)
+
+The orchestrator added this after §1–§6 were done. The four findings come from
+`evidence/W04/0104-review.md` §3; the task is `tasks/0120-0104-review-follow-ups.md`. Task 0104's
+implementation is at the main checkout's head (dd2f5a1, closed in 4cf3fd7), not in this workspace
+(880042a). So I wrote these tests against **head's** API: `ModeCDictionaries.variadics` and the
+T0104 helpers. I validated them in a scratch copy of the main checkout's head. The T0120 suites
+therefore compile only in the merged tree, not at 880042a. The W09 suites compile in both.
+
+### 7.1 Which test covers which finding
+
+| Finding | Test (suite) | Kind |
+|---|---|---|
+| F1: a `דרוקן` declared in another file (a method called from an extension) is not rewritten to `print` | `aMethodNamedLikeTheVariadicInAnotherFileKeepsItsCalls` (`T0120_TargetDeclarations`) | held |
+| F1: the same for a top-level function in another file; a parameter or local of that name there does not count | `aTopLevelFunctionInAnotherFileKeepsItsCallsButParametersDoNotCount` (held) | held |
+| F1 and F3: with `.empty` facts the per-file behaviour the review reproduced is unchanged (guard) | `withEmptyFactsEachFileIsConvertedAsToday` (held) | held |
+| F1 and F3: the prepass's three new lists and their file lines | `theFactsOfTheOverrideTarget`, `theFactsOfTheEnumTarget`, `theNewLinesReadBack`, `malformedDeclarationLinesAreRefused` (held) | held |
+| F2: `״גיך.דרוקן(…)` without an import gives `_גיך.print(…)` | `aQualifiedCallWithoutAnImportIsTheLibrarysAndCompiles` (`T0120_QualifiedVariadic`) | active |
+| F2: with an explicit import, the same (guard; passes today) | `aQualifiedCallWithAnExplicitImportIsTheSame` | active |
+| F2: in a file that declares its own `דרוקן`, the qualified call is still rewritten and the unqualified one is not | `aFileWithItsOwnDruknStillReachesTheLibrarysThroughTheQualifier` | active |
+| F2: guards (an unqualified call, and another module's qualifier without an import) | `anUnqualifiedCallIsUnchanged`, `anotherModulesQualifierWithoutAnImportIsNotRewritten` | active |
+| F2: English `Swift.print` through `gikh to-yiddish` and `gikh compile` runs as in English, alone and next to an own `print` | `scripts/checks/W04.12.sh` section E | check |
+| F3: an own `static` member, same file (probe e3), blocks `.N` in patterns; other cases are still rewritten | `ownStaticMembersStayYiddishInPatternsAndOtherCasesAreRewritten` (`T0120_OwnStaticMembers`) | active |
+| F3: an instance member of that name does not count | `anInstanceMemberOfThatNameDoesNotCount` | active |
+| F3: an own class hierarchy split over files (probe o2) is not rewritten; a real framework override still is | `anOwnClassHierarchySplitOverFilesIsNotRewritten` (held) | held |
+| F3: an own enum (probe e1) and an own static member in another file | `anOwnEnumAndAnOwnStaticMemberInAnotherFileAreNotRewritten` (held) | held |
+| F4: `--bibliotek` naming a directory with only the umbrella's two files is refused with a `gikh:` line, and the implicit file is never named (D1, plus D1b, the review's no-import reproduction) | `W04.12.sh` section D | check |
+| F4: an empty `lib….a` is refused (D2); a lone `gikh` with an incomplete library beside it treats it as not found (D3) | `W04.12.sh` section D | check |
+
+Counts:
+- active: 7, recorded in `scripts/test-counts/T0120-review-follow-ups`;
+- held: 9, in `Tests/Fixtures/T0120/held/T0120_TargetDeclarations.swift.txt`;
+- one check, `W04.12`.
+
+### 7.2 The rules (D-0080; what is not in it is a recommendation)
+
+- **One prepass, one file.**
+  - The target-wide declared names are three more lists in W09's `TargetFacts`, from the same
+    prepass and the same facts file. The new lines `declared`, `own-member` and `own-case` follow
+    the `memberwise` lines.
+  - Each list is unique and sorted by Unicode scalar values; `own-member` is sorted by kind, then
+    signature. Sorting avoids pinning a traversal order. Note that `״` sorts after the letters.
+  - The exact API is in the held file's header.
+  - W09's `held/target/facts.txt` now includes these lines. The W09_1_TargetFacts header says so.
+- **`declaredNames`** collects, in every file:
+  - what is declared at file scope;
+  - what is declared directly in a member block (functions, each identifier binding, enum cases,
+    types, typealiases, associated types).
+
+  It leaves out parameters, locals, closure parameters and generic parameters, which no other
+  file can see.
+- **The variadic rule** skips `N(…)` and `x.N(…)` when N is in `declaredNames`, as it already does
+  for names the file declares.
+- **F2.**
+  - The file-declares-N check applies only to unqualified calls; `״גיך.N(…)` is always matched.
+  - The qualifier naming the manifest's `Swift` group is written as its compiled module name
+    without an import, because the implicit import brings that module in whenever the library is
+    linked.
+  - Other modules' qualifiers still need an import (a test pins this).
+- **`ownMembers`** holds every member without `override` (an `init` also without `required`), in
+  the signature form the override rule already uses. The override rule skips a member found
+  there.
+- **`ownCases`** holds enum case names plus the names of `static`/`class` members (variables and
+  functions). The enum-case-pattern rule skips `.N` and `T.N` when N is there, or when the file
+  has such a case or static member (same file: F3's e3).
+  - The skip is by name, like the existing own-case skip: coarse but loud.
+  - In the active test an own `static func אויבן()` also keeps `.אויבן` over `״ראנד` Yiddish. That
+    is pinned on purpose, as the documented coarse rule.
+- **F4: "found"** means:
+  - `<umbrella>.swiftmodule`;
+  - a non-empty `lib<umbrella>.a`;
+  - the `.swiftmodule` of every module the manifest lists (the wrappers the umbrella re-exports).
+
+  Then:
+  - with `--bibliotek` an incomplete directory exits 1 with the existing message, naming the
+    first missing file;
+  - next to the tool an incomplete library counts as not found (compile without it, plus the
+    note).
+
+### 7.3 Evidence
+
+All of this ran in a scratch copy of the main checkout at head 97d6e27, with my W09 and T0120
+files.
+
+**Prototype** (`scratch/prototype-head.diff`, 1310 lines):
+- my W09 prototype ported onto head;
+- the three lists in `TargetFacts` and their scan;
+- head's `FallbackContextRules` reading them;
+- static members as own cases;
+- the qualified-call and implicit-module fix;
+- the F4 lookup in `BuildCommands.swift`.
+
+```
+$ NO_COLOR=1 swift test --skip-build --filter 'T0120_|ZZDump'   (ZZDump: a temporary facts dump)
+✔ Test run with 17 tests in 4 suites passed
+$ NO_COLOR=1 swift test --skip-build --skip '\.W08_'          (every W09 and T0120 suite, held moved in)
+✘ Test run with 739 tests in 98 suites failed after 13.756 seconds with 25 issues.
+```
+
+All 25 issues are in `W07_10_*`, task 0106's locked tests, which fail at head without the
+prototype too (task 0106 is open). That run included 82 W09, 16 T0120 and 22 T0104 tests, all
+passing.
+
+```
+$ NO_COLOR=1 GIKH_ROOT=$S bash scripts/checks/W04.12.sh
+an incomplete or empty ביבליאָטעק is refused or not found, without naming the implicit file; Swift.print written by A→B compiles and keeps its meaning, also next to an own print
+```
+
+With the prototype, W04.11, W04.3, W04.7 and W01.5 also pass (exit 0), so the F2 and F4 changes
+break no earlier check.
+
+**Head without the prototype** (held suites removed):
+- `swift test --skip '\.W08_'`: 709 tests. The failures are in W07_10 (task 0106), the W09
+  suites (the same 11 guards pass as at 880042a), and T0120.
+- T0120: 4 of 7 pass (the guards, the instance-member case, and the explicit-import case, which
+  already worked per the review). 3 fail: the no-import and own-`דרוקן` qualified calls, and the
+  static-member pattern.
+- `W04.12.sh` fails at D1. Run with D1b first, it reproduces the review's leak exactly:
+  `…/_GikhImplicitImports.swift:2:19: error: no such module '_גיך'` →
+  `d1b: an output line names _GikhImplicitImports`.
+
+### 7.4 What a wrong implementation could still pass
+
+- **F1**
+  - Only one shadowing pattern across files is tested (a parameter and a local in another file).
+  - A `declaredNames` that also held other files' locals would fail the top-level test; one that
+    missed nested types' members is untested.
+- **F2**
+  - The qualifier rule is tested only for the `Swift` group.
+  - An implementation that rewrote every manifest module's qualifier without an import would
+    fail `anotherModulesQualifierWithoutAnImportIsNotRewritten`. One that keyed on the name
+    `״גיך` rather than on the group `Swift` would pass.
+  - W04.12 section E covers only `print`.
+- **F3**
+  - `class` (not `static`) members, and computed static vars, are untested as own cases.
+  - Override across files is tested for `func` and `var`, not `init`/`required`.
+- **F4**
+  - W04.12 does not check that *every* wrapper module is required, only that the Swift group's
+    absence (D1) and an empty archive (D2) are refused. A lookup that checked only `_גיך` would
+    pass.
+
+### 7.5 Choices no decision settles
+
+1. **The prepass format.** The three lists live in W09's `TargetFacts` and file rather than a
+   separate prepass (D-0080 says "the per-target prepass the W09 plan already adds"). They are
+   sorted, as stated above.
+2. **What counts as declared, and which lists each rule reads** (§7.2): variadic reads
+   `declaredNames`, override reads `ownMembers`, enum patterns read `ownCases`.
+3. **Static members are own cases by name**, in the same file and across files.
+4. **The implicitly imported module.** It is the manifest module whose English is `Swift`, the
+   same rule `implicitImportsText()` uses.
+5. **The F4 "found" set and the empty-archive rule**, with the existing message wording.
+6. **The check's name, `W04.12`.** It belongs next to W04.11 (the feature it tests), though the
+   task's waypoint is W09. It fails until task 0120 is implemented, like every tests-first check.
+
+### 7.6 Files (all new except where noted)
+
+- `Tests/GikhCoreTests/T0120Support.swift`
+- `Tests/GikhCoreTests/T0120_QualifiedVariadic.swift`
+- `Tests/GikhCoreTests/T0120_OwnStaticMembers.swift`
+- `Tests/Fixtures/T0120/manifest.yaml`
+- `Tests/Fixtures/T0120/held/T0120_TargetDeclarations.swift.txt`
+- `held/variadic-member/{logger.gikh,main.gikh,main.expected}`
+- `held/variadic-top/{tools.gikh,uses.gikh,uses.expected}`
+- `held/override/{base.gikh,sub.gikh,sub.expected}`
+- `held/enums/{models.gikh,main.gikh,main.expected}`
+- `scripts/checks/W04.12.sh` (executable)
+- `scripts/test-counts/T0120-review-follow-ups` (7)
+- Changed (still my unlocked files): `Tests/Fixtures/W09/held/target/facts.txt` (the three new
+  line kinds) and the header of `Tests/Fixtures/W09/held/W09_1_TargetFacts.swift.txt`.
+
+The orchestrator's main checkout already holds a copy of my earlier W09 files. These two files
+differ from that copy now, and `btoc-tests-before-lock.sha256` has the new hashes.
+
+## 8. Disk
 
 Before this final message I deleted:
 - the scratch prototype copy `scratch/repo` (with its `.build`, about 950 MB);
@@ -429,10 +604,14 @@ Before this final message I deleted:
 - `scratch/sem/lib` and `scratch/gen` (built mock modules);
 - a 12 KB `.build` stub that appeared in the workspace during the lock-verify step.
 
-Kept in scratch: `prototype.diff`, the logs, `sem/*.swift` and `py/`. After cleanup:
+For task 0120 I also deleted the scratch copy of the main checkout's head (`scratch/head`, 1.2 GB
+with its `.build`) and the source copies made next to it.
+
+Kept in scratch: `prototype.diff`, `prototype-head.diff`, the logs, `sem/*.swift` and `py/`.
+After cleanup:
 - `du -sh` of the workspace is 12M;
-- `du -sh` of the scratch directory is 584K;
-- the volume had 15 GB free.
+- `du -sh` of the scratch directory is 1.5M;
+- the volume had 22 GB free.
 
 No spurious build failures occurred, so nothing was written to `evidence/spurious/`.
 

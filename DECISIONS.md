@@ -2541,3 +2541,26 @@ Newest entries are at the bottom. IDs are never reused.
 - **Rule for lanes:** only one lane at a time may write `.mode-a`; the progress map names it
   (today: rtl-probe).
 - **Tentative because:** the user has not seen it.
+
+## D-0088 — Task 0120 tests: the target-wide lists live in the W09 prepass; check W04.12
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W09/btoc-tests-report.md` §7
+- **Tasks:** tasks/0120-0104-review-follow-ups.md; applies D-0080
+- **Decision:**
+  1. The three target-wide lists (`declared` names, `own-member`, `own-case`) are part of W09's
+     `TargetFacts` and its one facts file, sorted; no second prepass.
+  2. The variadic rule reads the declared names, the override rule the own members, the
+     enum-case-pattern rule the own cases.
+  3. Static members count as own cases by name, in the same file and across files.
+  4. The implicitly imported module is the manifest module whose English is `Swift`.
+  5. "The library is found" needs every manifest module's `.swiftmodule` and a non-empty
+     archive; otherwise the existing "not found" wording, never the implicit-imports file.
+  6. The check is `W04.12` (next to W04.11, whose feature it tests), red until 0120 is
+     implemented.
+  7. The two held W09 files that carry the facts format change through lock change D-0087
+     (review 20); the W09 B→C implementer builds against the reviewed versions.
+- **Process note:** the orchestrator had asked the W09 tests author for these tests, misread its
+  first report as "not covered" and started a second author; that lane was stopped after 15
+  minutes with nothing merged from it.
+- **Tentative because:** the user has not seen it.
