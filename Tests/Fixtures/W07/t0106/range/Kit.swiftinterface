@@ -1,0 +1,16 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macos27.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct Grid {
+  @_semantics("swiftui.requires_constant_range") public init(_ data: Swift::Range<Swift::Int>, content: @escaping (Swift::Int) -> Swift::Int)
+  public init(_ data: Swift::Range<Swift::Int>, row: @escaping (Swift::Int) -> Swift::Int)
+  @_semantics("swiftui.requires_constant_range") public init(count: Swift::Int, content: @escaping (Swift::Int) -> Swift::Int)
+  @_semantics("optimize.sil.specialize.generic.never") public init(count: Swift::Int, row: @escaping (Swift::Int) -> Swift::Int)
+  @_semantics("swiftui.requires_constant_range") public func make(_ data: Swift::Range<Swift::Int>) -> Swift::Int
+  public func make(row data: Swift::Range<Swift::Int>) -> Swift::Int
+}

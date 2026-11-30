@@ -1,0 +1,10 @@
+format: 1
+symbols:
+  - {namespace: SwiftUI, english: Grid}
+  - {namespace: SwiftUI.Grid, english: "init(_:content:)"}
+  - {namespace: SwiftUI.Grid, english: "init(_:row:)"}
+  - {namespace: SwiftUI.Grid, english: "init(count:content:)"}
+  - {namespace: SwiftUI.Grid, english: "init(count:row:)"}
+  - {namespace: SwiftUI.Grid, english: "make(_:)"}
+  - {namespace: SwiftUI.Grid, english: "make(row:)"}
+# Task 0106 fixture selection (F9).

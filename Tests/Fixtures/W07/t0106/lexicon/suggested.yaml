@@ -1,0 +1,16 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: גיך, english: swift, note: placeholder}
+  - {yiddish: ו״י, english: UI, note: placeholder}
+  - {yiddish: נעץ, english: grid, note: placeholder}
+  - {yiddish: אינהאלט, english: content, note: placeholder}
+  - {yiddish: שורה, english: row, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}
+  - {yiddish: מאך, english: make, note: placeholder}
+  - {yiddish: טאבעלע, english: table, note: placeholder}
+  - {yiddish: געוויינטלעך, english: default, note: placeholder}
+  - {yiddish: רעזערוו, english: fallback, note: placeholder}
+  - {yiddish: ווערט, english: value, note: placeholder}
+# Task 0106 fixture lexicon. Every word is a placeholder for testing only.

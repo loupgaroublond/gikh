@@ -1,0 +1,10 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Table}
+  - {namespace: Kit.Table, english: "subscript(_:default:)"}
+  - {namespace: Kit.Table, english: "subscript(_:fallback:)"}
+  - {namespace: Kit.Table, english: "init(value:)"}
+  - {namespace: Kit.Table, english: "init(_:make:)"}
+  - {namespace: Kit.Table, english: "init(_:_:fallback:)"}
+  - {namespace: Kit.Table, english: "init(content:)"}
+# Task 0106 fixture selection (H2).
