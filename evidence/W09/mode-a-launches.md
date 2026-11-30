@@ -38,3 +38,13 @@ from the apps' sources.
 4. **swiftdata:** launched without `--in-memory`; the five books are the seed data of a fresh
    store. `launch-app.sh` passes no arguments, so the deterministic launch the app's `SCREENS.md`
    asks for needs the W09 helper.
+
+## Correction, 2026-11-30 (orchestrator)
+
+The viewer's first `launch.png` (commit `5cdf7ff`) showed the system open panel with the user's
+own `~/Documents` folder names. It is replaced at the head by the launch with a document. The old
+image remains in the pushed history until the user decides whether to rewrite it. Rule from now
+on: a screenshot is looked at before it is committed, and none that shows a system file panel or
+anything outside the app's own window goes into the repository. The apps were then changed to lay
+out right to left (task 0119, `evidence/W09/rtl-report.md`), and every `launch.png` here was
+retaken after that change.

@@ -1,11 +1,11 @@
 +++
 id = "0119"
 title = "The example apps lay out right to left"
-status = "in_progress"
+status = "review"
 waypoint = "W09"
 kind = "feature"
 priority = 0
-owner = "rtl-probe (opus)"
+owner = "orchestrator"
 depends_on = []
 created = 2026-11-30T17:00:00Z
 updated = 2026-11-30T17:00:00Z

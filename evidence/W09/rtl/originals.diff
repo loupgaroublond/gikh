@@ -1,0 +1,117 @@
+diff -ru -x * swiftui/Sources/ContentView.swift swiftui/Sources/ContentView.swift
+--- swiftui/Sources/ContentView.swift	2026-11-30 09:08:42
++++ swiftui/Sources/ContentView.swift	2026-11-30 09:08:43
+@@ -64,6 +64,7 @@
+         }
+         .animation(.snappy, value: store.visibleRecipes)
+         .searchable(text: $store.searchText, prompt: "זוכן רעצעפּטן")
++        .navigationSplitViewColumnWidth(min: 200, ideal: 240)
+         .navigationTitle("רעצעפּטן")
+         .safeAreaInset(edge: .bottom) {
+             Toggle("נאָר באַליבטע", isOn: $store.showsFavoritesOnly)
+diff -ru -x * swiftui/Sources/RecipeBookApp.swift swiftui/Sources/RecipeBookApp.swift
+--- swiftui/Sources/RecipeBookApp.swift	2026-11-30 09:08:42
++++ swiftui/Sources/RecipeBookApp.swift	2026-11-30 09:08:43
+@@ -4,6 +4,10 @@
+ struct RecipeBookApp: App {
+     @State private var store = RecipeStore()
+ 
++    init() {
++        UserDefaults.standard.set(true, forKey: "AppleTextDirection")
++    }
++
+     var body: some Scene {
+         WindowGroup("רעצעפּטן־בוך") {
+             ContentView()
+diff -ru -x * swiftui/project.yml swiftui/project.yml
+--- swiftui/project.yml	2026-11-30 09:08:42
++++ swiftui/project.yml	2026-11-30 09:08:43
+@@ -1,5 +1,6 @@
+ name: RecipeBook
+ options:
++  developmentLanguage: yi
+   bundleIdPrefix: org.gikh.example
+   deploymentTarget:
+     macOS: "27.0"
+diff -ru -x * charts/Sources/WeatherChartsApp.swift charts/Sources/WeatherChartsApp.swift
+--- charts/Sources/WeatherChartsApp.swift	2026-11-30 09:08:42
++++ charts/Sources/WeatherChartsApp.swift	2026-11-30 09:08:43
+@@ -4,6 +4,10 @@
+ struct WeatherChartsApp: App {
+     @State private var store = WeatherStore()
+ 
++    init() {
++        UserDefaults.standard.set(true, forKey: "AppleTextDirection")
++    }
++
+     var body: some Scene {
+         WindowGroup("וועטער־דיאַגראַמען") {
+             ContentView()
+diff -ru -x * charts/project.yml charts/project.yml
+--- charts/project.yml	2026-11-30 09:08:42
++++ charts/project.yml	2026-11-30 09:08:43
+@@ -1,5 +1,6 @@
+ name: WeatherCharts
+ options:
++  developmentLanguage: yi
+   bundleIdPrefix: org.gikh.example
+   deploymentTarget:
+     macOS: "27.0"
+diff -ru -x * swiftdata/Sources/LibraryApp.swift swiftdata/Sources/LibraryApp.swift
+--- swiftdata/Sources/LibraryApp.swift	2026-11-30 09:08:42
++++ swiftdata/Sources/LibraryApp.swift	2026-11-30 09:08:43
+@@ -5,6 +5,7 @@
+ struct LibraryApp: App {
+     let container: ModelContainer
+     init() {
++        UserDefaults.standard.set(true, forKey: "AppleTextDirection")
+         container = LibraryStore.makeContainer()
+         LibraryStore.seedIfNeeded(in: container.mainContext)
+     }
+diff -ru -x * swiftdata/project.yml swiftdata/project.yml
+--- swiftdata/project.yml	2026-11-30 09:08:42
++++ swiftdata/project.yml	2026-11-30 09:08:43
+@@ -1,5 +1,6 @@
+ name: Library
+ options:
++  developmentLanguage: yi
+   bundleIdPrefix: org.gikh.example
+   deploymentTarget:
+     macOS: "27.0"
+diff -ru -x * viewer/Sources/CodeViewerApp.swift viewer/Sources/CodeViewerApp.swift
+--- viewer/Sources/CodeViewerApp.swift	2026-11-30 09:08:42
++++ viewer/Sources/CodeViewerApp.swift	2026-11-30 09:08:43
+@@ -4,6 +4,10 @@
+ /// יעדער פֿענצטער האָט אַ זײַטפּאַס מיט אַ טעקע־בוים און שויבן זײַט בײַ זײַט פֿאַר נאָך טעקעס.
+ @main
+ struct CodeViewerApp: App {
++    init() {
++        UserDefaults.standard.set(true, forKey: "AppleTextDirection")
++    }
++
+     var body: some Scene {
+         DocumentGroup(viewing: SourceDocument.self) { file in
+             DocumentWindow(text: file.document.text, fileURL: file.fileURL)
+diff -ru -x * viewer/Sources/PaneViews.swift viewer/Sources/PaneViews.swift
+--- viewer/Sources/PaneViews.swift	2026-11-30 09:08:42
++++ viewer/Sources/PaneViews.swift	2026-11-30 09:08:43
+@@ -6,7 +6,7 @@
+ 
+     var body: some View {
+         HSplitView {
+-            ForEach(workspace.panes.reversed()) { pane in
++            ForEach(workspace.panes) { pane in
+                 PaneView(
+                     pane: pane,
+                     isFocused: pane.id == workspace.focusedPaneID,
+diff -ru -x * viewer/project.yml viewer/project.yml
+--- viewer/project.yml	2026-11-30 09:08:42
++++ viewer/project.yml	2026-11-30 09:08:43
+@@ -2,6 +2,7 @@
+ # Build: xcodegen generate && xcodebuild -scheme GikhViewer -configuration Debug -derivedDataPath .build/dd build
+ name: GikhViewer
+ options:
++  developmentLanguage: yi
+   bundleIdPrefix: org.gikh.example
+   deploymentTarget:
+     macOS: "27.0"

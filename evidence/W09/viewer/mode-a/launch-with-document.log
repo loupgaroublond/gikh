@@ -1,0 +1,3 @@
+# command: plaunch.sh (scratch launcher modelled on scripts/launch-app.sh): open -n -a GikhViewer.app <scratch copy of .mode-a/viewer/Samples/בײַשפּיל>/״ליסטע־אַפּ.gikh, wait 8 s, screenshot the largest layer-0 window, stop the app
+plaunch: saved /Users/yankee/Documents/Projects/gikh/evidence/W09/viewer/mode-a/launch-with-document.png
+plaunch: stopped 17582

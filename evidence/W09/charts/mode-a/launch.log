@@ -1,6 +1,6 @@
-launch-app: started pid 76578 (/Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/charts/dd/Build/Products/Debug/WeatherCharts.app/Contents/MacOS/WeatherCharts)
-launch-app: still running after 10s
-launch-app: window id 15746
-launch-app: screenshot 900x652 distinct=64
-launch-app: saved screenshot /Users/yankee/.claude/jobs/7b2fa5e1/tmp/l0/charts/launch.png
-launch-app: app ran 10s and was stopped
+launch-app: started pid 93561 (/Users/yankee/.claude/jobs/7b2fa5e1/tmp/rtl-probe/dd/Build/Products/Debug/WeatherCharts.app/Contents/MacOS/WeatherCharts)
+launch-app: still running after 8s
+launch-app: window id 16025
+launch-app: screenshot 1800x1304 distinct=64
+launch-app: saved screenshot /Users/yankee/Documents/Projects/gikh/evidence/W09/charts/mode-a/launch.png
+launch-app: app ran 8s and was stopped

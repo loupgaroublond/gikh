@@ -1,4 +1,4 @@
 Details:  No locator class for device extension 'Xcode.Device.CoreDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFramewor
-2026-11-30 08:32:24.993 xcodebuild[65799:27524959]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0)."
-2026-11-30 08:32:50.626 appintentsmetadataprocessor[68243:27530913] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+2026-11-30 09:12:43.867 xcodebuild[96172:28141750]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0)."
+2026-11-30 09:13:18.849 appintentsmetadataprocessor[98352:28150482] warning: Metadata extraction skipped, no AppIntents.framework dependency found
 ** BUILD SUCCEEDED **

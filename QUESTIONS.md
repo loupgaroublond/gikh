@@ -763,3 +763,19 @@ right to left for a user whose system language is Yiddish or Hebrew); the screen
 the machine's setting. The alternative is to force a right-to-left layout in each app
 (`.environment(\.layoutDirection, .rightToLeft)`), which is one line per app in the originals.
 
+### I5. Charts: should time run right to left?
+
+With the apps laid out right to left (D-0089), the charts app's x-axis follows the system: January
+is at the right and time runs leftwards (`evidence/W09/charts/mode-a/launch.png`). That is what
+macOS does for every right-to-left app. Keeping it costs nothing; forcing left-to-right time costs
+one line per chart and one more framework symbol. **Tentative: keep the system's behaviour.**
+
+### I6. A screenshot with your `~/Documents` folder names is in the pushed history
+
+The orchestrator's mistake. Commit `5cdf7ff` (pushed 2026-11-30 to the public repository, branch
+`attempt-003`) contains `evidence/W09/viewer/mode-a/launch.png`, a screenshot of the system open
+panel that lists about fourteen folder names from your `~/Documents`. At the head the file is
+replaced. Removing it from history means rewriting `attempt-003` from that commit on and
+force-pushing, which the project rules forbid without your say. **Your call:** rewrite and
+force-push, or leave it.
+

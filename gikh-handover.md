@@ -425,6 +425,11 @@ files that were only in the working copy vanish from its disk mid-build (2026-11
 file" for six test files). To verify uncommitted files, copy them into the workspace as plain
 files.
 
+Screenshots are looked at before they are committed. One that shows a system file panel, the
+desktop, another app or anything else outside the app's own window does not go into the
+repository: the repository is public (2026-11-30: an open panel listing the user's `~/Documents`
+was pushed).
+
 ### Agents with large contexts
 
 The user's rule (2026-11-30), lower priority than the build itself: an agent whose context has passed about 250,000 tokens is retired and replaced.

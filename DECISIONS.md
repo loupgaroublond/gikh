@@ -2564,3 +2564,29 @@ Newest entries are at the bottom. IDs are never reused.
   first report as "not covered" and started a second author; that lane was stopped after 15
   minutes with nothing merged from it.
 - **Tentative because:** the user has not seen it.
+
+## D-0089 — How the example apps lay out right to left: `AppleTextDirection` set in the app's `init()`
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W09/rtl-report.md` and its screenshots,
+  which the orchestrator looked at; settles the mechanism D-0079 left open
+- **Tasks:** tasks/0119-example-apps-right-to-left.md, 0125
+- **Decision:** each windowed example app declares `developmentLanguage: yi` in `project.yml` and
+  runs `UserDefaults.standard.set(true, forKey: "AppleTextDirection")` in its `App.init()`.
+  Applied to the four English originals in `.mode-a/` (final as of 17:08Z; diff in
+  `evidence/W09/rtl/originals.diff`); the Yiddish builds get it by conversion.
+- **Why this one:** it mirrors the whole window as a native Hebrew app does: sidebar, toolbar,
+  title, lists, sheets, panels, split panes, chart axes; the window buttons stay top left.
+  SwiftUI's `layoutDirection` environment leaves sheets, menus and panels left to right.
+  `NSForceRightToLeftWritingDirection` moves the window buttons to the right, which native
+  right-to-left apps do not do. Localization alone does nothing on this Mac because the
+  machine-wide `AppleTextDirection` is 0; even a Hebrew localization stayed left to right.
+- **Cost:** three framework symbols to select and wrap (`UserDefaults`, `standard`,
+  `set(_:forKey:)`), a word for `Defaults`, a sense choice for `set`; the key string
+  `"AppleTextDirection"` stays English in Mode B, as string contents are data. Task 0125. Side
+  effect: each app stores that default in its own preferences domain.
+- **Also changed:** the recipe app's sidebar gets a minimum width (names were cut off); the
+  viewer's `panes.reversed()` becomes `panes`, because the split view now flips by itself.
+- **Kept as the system does it, for the user to overrule (QUESTIONS I5):** in the charts app time
+  now runs right to left (January at the right).
+- **Tentative because:** the user has seen only the earlier, unmirrored screenshots.

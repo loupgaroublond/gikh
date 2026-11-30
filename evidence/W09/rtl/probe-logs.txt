@@ -1,0 +1,223 @@
+== none
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window האָניק־לעקעך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== devyi
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window רעצעפּטן־בוך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["yi"] localizations=["yi"] dev=yi
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== devyi-forced
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window רעצעפּטן־בוך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["yi"] localizations=["yi"] dev=yi
+PROBE Locale.preferredLanguages=["yi"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== yilproj
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window רעצעפּטן־בוך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["yi"] localizations=["yi"] dev=yi
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== yilproj-forced
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window רעצעפּטן־בוך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["yi"] localizations=["yi"] dev=yi
+PROBE Locale.preferredLanguages=["yi"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== helproj-forced
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window רעצעפּטן־בוך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["he"] localizations=["he"] dev=he
+PROBE Locale.preferredLanguages=["he"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["he"]
+== none-env
+PROBE mode=env
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window האָניק־לעקעך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== none-register
+PROBE mode=register
+PROBE in App.init NSApp is nil
+PROBE registered
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window רעצעפּטן־בוך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=Optional(1)
+PROBE AppKit bundle prefLoc=["en"]
+== none-args
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=RTL
+PROBE window האָניק־לעקעך contentView=RTL frameSuper=RTL
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(YES) NSForceRTL=Optional(YES)
+PROBE AppKit bundle prefLoc=["en"]
+== none-volatile
+PROBE mode=volatile
+PROBE in App.init NSApp is nil
+PROBE set volatile
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window האָניק־לעקעך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(1) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== none-setpersist
+PROBE mode=setpersist
+PROBE in App.init NSApp is nil
+PROBE set persistent
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window האָניק־לעקעך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(1) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== none-textdironly
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=LTR
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window האָניק־לעקעך contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(YES) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== yilproj-yi-textdir
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=RTL
+PROBE window האָניק־לעקעך contentView=RTL frameSuper=RTL
+PROBE preferredLocalizations=["yi"] localizations=["yi"] dev=yi
+PROBE Locale.preferredLanguages=["yi"]
+PROBE AppleTextDirection=Optional(YES) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== yilproj-textdir
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=RTL
+PROBE window האָניק־לעקעך contentView=RTL frameSuper=RTL
+PROBE preferredLocalizations=["yi"] localizations=["yi"] dev=yi
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(YES) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== none-volatile-regforce
+PROBE mode=volatile,regforce
+PROBE in App.init NSApp is nil
+PROBE set volatile
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=RTL
+PROBE window האָניק־לעקעך contentView=RTL frameSuper=RTL
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(1) NSForceRTL=Optional(1)
+PROBE AppKit bundle prefLoc=["en"]
+== none-setpersist-regforce
+PROBE mode=setpersist,regforce
+PROBE in App.init NSApp is nil
+PROBE set persistent
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=RTL
+PROBE window האָניק־לעקעך contentView=RTL frameSuper=RTL
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(1) NSForceRTL=Optional(1)
+PROBE AppKit bundle prefLoc=["en"]
+== devyi-setpersist
+PROBE mode=setpersist
+PROBE in App.init NSApp is nil
+PROBE set persistent
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=RTL
+PROBE window האָניק־לעקעך contentView=RTL frameSuper=RTL
+PROBE preferredLocalizations=["yi"] localizations=["yi"] dev=yi
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(1) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== devyi-setpersist-sheet
+PROBE mode=setpersist
+PROBE in App.init NSApp is nil
+PROBE set persistent
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=RTL
+PROBE window האָניק־לעקעך contentView=RTL frameSuper=RTL
+PROBE window  contentView=RTL frameSuper=RTL
+PROBE window  contentView=RTL frameSuper=RTL
+PROBE preferredLocalizations=["yi"] localizations=["yi"] dev=yi
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(1) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== none-env-sheet
+PROBE mode=env
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=LTR
+PROBE window האָניק־לעקעך contentView=LTR frameSuper=LTR
+PROBE window  contentView=LTR frameSuper=LTR
+PROBE window  contentView=LTR frameSuper=LTR
+PROBE preferredLocalizations=["en"] localizations=["en"] dev=en
+PROBE Locale.preferredLanguages=["en-US"]
+PROBE AppleTextDirection=Optional(0) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["en"]
+== helproj-textdir
+PROBE mode=
+PROBE in App.init NSApp is nil
+PROBE swiftui root layoutDirection=RTL
+PROBE NSApp.userInterfaceLayoutDirection=RTL
+PROBE window האָניק־לעקעך contentView=RTL frameSuper=RTL
+PROBE preferredLocalizations=["he"] localizations=["he"] dev=he
+PROBE Locale.preferredLanguages=["he"]
+PROBE AppleTextDirection=Optional(YES) NSForceRTL=nil
+PROBE AppKit bundle prefLoc=["he"]
+== v-base
+PROBE mode= prefLoc=["en"]
+PROBE NSApp dir=LTR
+== v-yi-set
+PROBE mode=setpersist prefLoc=["yi"]
+PROBE NSApp dir=RTL
+== v-env
+PROBE mode=env prefLoc=["en"]
+PROBE NSApp dir=LTR
+== v-final-twopanes
+PROBE mode=setpersist prefLoc=["yi"]
+PROBE NSApp dir=RTL
