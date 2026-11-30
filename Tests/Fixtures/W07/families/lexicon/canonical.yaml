@@ -1,0 +1,5 @@
+format: 1
+tier: canonical
+entries:
+  - {yiddish: ביבליאטעק, sense: library-name, note: placeholder umbrella word}
+# Task 0110 fixture lexicon. Every word is a placeholder for testing only.

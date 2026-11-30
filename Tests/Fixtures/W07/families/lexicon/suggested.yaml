@@ -1,0 +1,34 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: געוויזן, english: shown, note: placeholder}
+  - {yiddish: טאוול, english: panel, note: placeholder}
+  - {yiddish: לויפער, english: runner, note: placeholder}
+  - {yiddish: דעק, english: cover, note: placeholder}
+  - {yiddish: גלייכונג, english: align, note: placeholder}
+  - {yiddish: ראנדן, english: edges, note: placeholder}
+  - {yiddish: אין, english: in, note: placeholder}
+  - {yiddish: ווייז, english: show, note: placeholder}
+  - {yiddish: אינהאלט, english: content, note: placeholder}
+  - {yiddish: פארב, english: tint, note: placeholder}
+  - {yiddish: פאלסטער, english: pad, note: placeholder}
+  - {yiddish: גרייס, english: size, note: placeholder}
+  - {yiddish: קלייב, english: pick, note: placeholder}
+  - {yiddish: צעטל, english: label, note: placeholder}
+  - {yiddish: צייכן, english: mark, note: placeholder}
+  - {yiddish: ביי, english: at, note: placeholder}
+  - {yiddish: אפשטאנד, english: spacing, note: placeholder}
+  - {yiddish: טואונג, english: action, note: placeholder}
+  - {yiddish: מאך, english: make, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}
+  - {yiddish: שפאלט, english: slot, note: placeholder}
+  - {yiddish: לויף, english: run, note: placeholder}
+  - {yiddish: שריט, english: step, note: placeholder}
+  - {yiddish: מיט, english: by, note: placeholder}
+  - {yiddish: גרענעץ, english: limit, note: placeholder}
+  - {yiddish: האלט, english: hold, note: placeholder}
+  - {yiddish: דערנאך, english: then, note: placeholder}
+  - {yiddish: אנדערש, english: otherwise, note: placeholder}
+  - {yiddish: רעזערוו, english: fallback, note: placeholder}
+# Task 0110 fixture lexicon. Every word is a placeholder for testing only; `zoom` is missing on purpose (case 4).

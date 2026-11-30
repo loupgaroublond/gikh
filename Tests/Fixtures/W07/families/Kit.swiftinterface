@@ -1,0 +1,68 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public protocol Style {
+}
+public struct Paint : Kit::Style, Kit::Shown {
+  public init()
+}
+public protocol Shown {
+}
+public struct Card : Kit::Shown {
+  public init()
+}
+extension Kit::Shown {
+  @_disfavoredOverload public func cover<V>(_ view: V, align: Swift::Int = 0) -> Swift::Int where V : Kit::Shown
+  public func cover<S>(_ style: S, edges: Swift::Int = 0) -> Swift::Int where S : Kit::Style
+  public func cover<S>(_ style: S, in frame: Swift::Int) -> Swift::Int where S : Kit::Style
+  public func show(content: () -> Swift::Int) -> Swift::Int
+  public func show(align: Swift::Int = 0, content: () -> Swift::Int) -> Swift::Int
+  public func tint(_ value: Swift::Int) -> Swift::Int
+  public func tint(_ value: Swift::Int, zoom: Swift::Int = 0) -> Swift::Int
+  public func pad(size: Swift::Int = 0) -> Swift::Int
+  @available(*, deprecated, message: "use pad(size:)")
+  public func pad() -> Swift::Int
+  public func pick(_ items: [Swift::Int], label: Swift::Int = 0) -> Swift::Int
+  public func pick(_ items: Swift::Int..., label: Swift::Int = 0) -> Swift::Int
+  public func mark(_ value: Swift::Int) -> Swift::Int
+  public func mark(at value: Swift::Int) -> Swift::Int
+}
+public struct Panel {
+  public init(_ value: Swift::Int)
+  public init(_ value: Swift::Int, align: Swift::Int = 0)
+  public init(_ value: Swift::Int, align: Swift::Int, edges: Swift::Int = 0)
+  public init(_ value: Swift::Int, spacing: Swift::Int = 0)
+  public init(_ title: Swift::String, action: @escaping () -> Swift::Void)
+  @_disfavoredOverload public init<S>(_ title: S, action: @escaping () -> Swift::Void) where S : Swift::StringProtocol
+  public func make(count: Swift::Int = 0) -> Swift::Int
+  public static func make(count: Swift::Int = 0, size: Swift::Int = 0) -> Kit::Panel
+  public subscript(i: Swift::Int, slot s: Swift::Int) -> Swift::Int {
+    get
+  }
+  public subscript(i: Swift::Int, slot s: Swift::Int, size z: Swift::Int = 0) -> Swift::Int {
+    get
+  }
+}
+public protocol Runner {
+  func run(count: Swift::Int)
+}
+extension Kit::Runner {
+  public func run(count: Swift::Int)
+  public func run(count: Swift::Int, label: Swift::Int = 0)
+}
+public func step(_ value: Swift::Int) -> Swift::Int
+public func step(_ value: Swift::Int, by: Swift::Int = 1) -> Swift::Int
+public func step(_ value: Swift::Int, by: Swift::Int, limit: Swift::Int = 0) -> Swift::Int
+extension Kit::Shown {
+  public func hold(_ value: Swift::Int, then: () -> Swift::Int) -> Swift::Int
+  public func hold(_ value: Swift::Int, otherwise: @autoclosure () -> Swift::Int) -> Swift::Int
+}
+extension Kit::Panel {
+  public init(_ title: Swift::String, fallback: @autoclosure () -> Swift::Int)
+  @_disfavoredOverload public init<S>(_ title: S, fallback: @autoclosure () -> Swift::Int) where S : Swift::StringProtocol
+}

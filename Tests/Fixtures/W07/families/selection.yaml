@@ -1,0 +1,21 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Shown}
+  - {namespace: Kit, english: Panel}
+  - {namespace: Kit, english: Runner}
+  - {namespace: Kit.Shown, english: "cover(_:align:)"}
+  - {namespace: Kit.Shown, english: "show(content:)"}
+  - {namespace: Kit.Shown, english: "tint(_:)"}
+  - {namespace: Kit.Shown, english: "pad(size:)"}
+  - {namespace: Kit.Shown, english: "pick(_:label:)"}
+  - {namespace: Kit.Shown, english: "mark(_:)"}
+  - {namespace: Kit.Panel, english: "init(_:)"}
+  - {namespace: Kit.Panel, english: "init(_:align:)"}
+  - {namespace: Kit.Panel, english: "init(_:action:)"}
+  - {namespace: Kit.Panel, english: "make(count:)"}
+  - {namespace: Kit.Panel, english: "subscript(_:slot:)"}
+  - {namespace: Kit.Runner, english: "run(count:)"}
+  - {namespace: Kit, english: "step(_:)"}
+  - {namespace: Kit.Shown, english: "hold(_:then:)"}
+  - {namespace: Kit.Panel, english: "init(_:fallback:)"}
+# Task 0110 fixture selection (D-0065): one member of each family. Placeholder words and task ids.
