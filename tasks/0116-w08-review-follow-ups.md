@@ -1,16 +1,16 @@
 +++
 id = "0116"
 title = "W08 review: the audit's initializer filter, the vacuous audit, keyword words in --add, generic specializations, argument labels counted as members"
-status = "review"
+status = "done"
 waypoint = "W08"
 kind = "bug"
 priority = 0
-owner = "reviewer-0116 (opus)"
+owner = ""
 depends_on = ["0109"]
 created = 2026-11-30T06:40:00Z
 updated = 2026-11-30T06:40:00Z
 evidence = ["evidence/W08/review.md"]
-closed_reason = ""
+closed_reason = "Implemented (D-0081), verified by the orchestrator (797 tests, all W08R_ pass), independently reviewed: accept with follow-ups (task 0121, D-0083)"
 +++
 
 From the independent W08 review (accept with follow-ups). Rules in D-0072 (tentative). None needs

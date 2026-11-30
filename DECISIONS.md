@@ -2462,3 +2462,28 @@ Newest entries are at the bottom. IDs are never reused.
 - **Also:** the 0104 review's four findings (task 0120, D-0080) are not covered by these tests;
   a separate author writes them on top of the held `TargetFacts` API.
 - **Tentative because:** the user has not seen it; the implementation may show a choice wrong.
+
+## D-0083 — Task 0116 review: D-0081 items 2, 5 and 6 corrected; goldens locked after task 0121
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), on the independent review
+  `evidence/W08/0116-review.md` (accept with follow-ups, no must-fix)
+- **Tasks:** tasks/0121-0116-review-follow-ups.md; corrects D-0081 items 2, 5, 6 and D-0077
+  items 1 and 4
+- **Decision:**
+  1. D-0081 item 5 is withdrawn: a first trailing closure may start on a later line, as Swift
+     parses it. The restriction dropped rows that spell English, the unsafe direction.
+  2. D-0081 item 6 is widened: type sugar as a callee (`[T](…)`, `[K: V](…)`, `T?(…)`) is seen
+     by the audit and by the syntactic scan. A module-qualified specialization stays a known
+     gap.
+  3. D-0081 item 2 is made exact: `--add` applies A→B's exception (a name whose English is the
+     keyword itself is not refused), and A→B's `#`-keyword rule for names that can follow `#`.
+  4. D-0077 item 4 is amended: the W08 check scripts and goldens are locked once, after task
+     0121 merges, not after 0116. Items 1 and 2 can keep more rows in the apps' audit tables, and
+     a golden locked today would need a reviewed lock change tomorrow. `w08-done` follows that
+     lock.
+  5. D-0077 item 1 named the wrong guard: a foreign `--lexicon` is caught at A→B by "not in the
+     lexicon", not by D-0054's merge check. The behaviour is unchanged.
+- **Why:** the audit is W09's evidence that no English is left in an app's Mode C; two ways of
+  silently dropping a row that spells English make that evidence wrong.
+- **Tentative because:** the user has not seen it.

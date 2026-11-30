@@ -174,7 +174,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | orchestrator | verification: build, all tests and every non-GUI check at the head with task 0104 and the regenerated library merged (`fe33a75`), after the 0104 run. Done: the four English original apps build and launch (`evidence/W09/mode-a-launches.md`) | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-0104.log`, `verify-regen.log` | 18:30Z |
-| reviewer-0116 (opus) | 0116: independent review of the implementation merged at `6eaa06a` (D-0081) | `.worktrees/review-0116` | `evidence/W08/0116-review.md` | 19:30Z |
+| tests-0121 (opus) | 0121: tests first for the 0116 review's follow-ups (R1 to R4, N2) | `.worktrees/t0121-tests` | `evidence/W08/0121-tests-report.md` | 19:45Z |
 | impl-0106 (opus) | 0106: the generator fixes against the tests locked at `951663a` (D-0074), the prepared 18 words merged, everything generated regenerated once more; the reviewed change to `W07.8.sh` (to be D-0075) is applied in the same merge | `.worktrees/t0106-impl` | `evidence/W07/0106-implementation-report.md` (in the workspace) | 21:00Z |
 | rtl-probe (opus) | 0119: the mechanism that makes the four windowed apps lay out right to left (the user's decision D-0079), applied to the originals, with new launch screenshots. Uses the screen, one app at a time | scratch, then `.mode-a/` | `evidence/W09/rtl-report.md` | 20:30Z |
 | tests-w09-btoc-b (opus) | W09 lane L2: finishing the transpiler tests for P7 to P12 from the braindump `evidence/handoffs/tests-w09-btoc.md` | `.worktrees/w09-btoc-tests` | `evidence/W09/btoc-tests-report.md` (in the workspace) | 21:30Z |
