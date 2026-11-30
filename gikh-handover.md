@@ -410,6 +410,15 @@ An earlier run of this attempt sat idle for 13 hours because the orchestrator en
 - **Keep the in-flight list in `PROGRESS.md` true:** each agent, its task, its report path, and the time after which it is overdue.
 - **Take timestamps from the clock** (`date -u`), never from an estimate.
 
+### Agents with large contexts
+
+The user's rule (2026-11-30), lower priority than the build itself: an agent whose context has passed about 250,000 tokens is retired and replaced.
+
+- **Measure, do not guess.** The last `usage` record in the agent's transcript (`~/.claude/projects/<project>/<session>/subagents/agent-*.jsonl`) gives input plus cached tokens.
+- **Braindump first.** The agent writes `evidence/handoffs/<agent>.md`: what it was doing and exactly where it stopped, what it learned that is written nowhere else (traps, dead ends, why things are the way they are), the files it owns, what it would do next. Last line `HANDOFF: COMPLETE`.
+- **Then stop the agent, and start a fresh one** whose brief points at the braindump, when there is work for it. An idle agent with nothing queued is only stopped; its braindump waits for whoever takes that area next.
+- Check at each delivery, before giving the same agent another job.
+
 ### Failures that look spurious
 
 Builds running at the same time in different workspaces have failed in ways a rerun did not reproduce (warnings treated as errors that no source explains). The cause is not known. The user wants each one understood, in case something real is hiding there.
