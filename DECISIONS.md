@@ -2634,3 +2634,33 @@ Newest entries are at the bottom. IDs are never reused.
      both red because tests were locked ahead of their fixes. A waypoint tag with one of its own
      checks red would be a claim, not evidence.
 - **Tentative because:** the user has not seen it.
+
+## D-0091 — Parallel lanes: safe for correctness; at most 4 heavy builds and 2 full check runs at once
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W00/parallel-builds-report.md` (task
+  0112), after the user asked that unexplained failures be understood and that nothing block
+  truly parallel work
+- **Findings (measured unless marked):**
+  - No shared state breaks builds: each workspace has its own module caches, index store and
+    DerivedData, temporary paths are unique, and the shared SwiftPM and clang caches held with 6
+    clients. 13 concurrent build and test runs and 4 full check runs, beside 9 to 14 working
+    lanes, gave no unexplained failure.
+  - The failures of 05:48 to 05:58Z (W04.5, W08.3 and others) were the full disk.
+  - The 02:05Z W07.8 "built with a warning" failure is **not determined**: its log was
+    overwritten, and it has not recurred. Hence the rule in the handover to capture a log before
+    any rerun.
+  - The slowdowns were CPU oversubscription: load 230 to 480 on 10 cores. Disk I/O and the
+    editor watching `.worktrees/` are suspected, not measured.
+  - 4 clean builds at once take 1.25 times as long as one; 6 take 1.8 times.
+- **Decision:**
+  1. At most 4 heavy builds at once and at most 2 full check runs at once. Lanes that read,
+     write tests or review do not count until they build; the orchestrator staggers the
+     builders.
+  2. Disk budget per building lane: about 1 GB for the build, up to 4 GB transient during a
+     full check run, 1.85 GB left in `Spikes/*/.build` after one (deleted by whoever ran it).
+  3. Tests and non-GUI checks have no timeouts to raise. The one fixed wait load can trip is
+     `launch-app.sh`'s 15 s for the app process to appear; a GUI check that fails there under
+     load is captured and rerun alone, not counted as a failure of the app.
+  4. The W06 tests leak `gikh-w06*` temporary directories (about 1 MB a run): task 0126.
+- **Tentative because:** the user has not seen it.

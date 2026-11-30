@@ -1,16 +1,16 @@
 +++
 id = "0112"
 title = "Is anything shared between workspaces that makes parallel builds unsafe?"
-status = "in_progress"
+status = "done"
 waypoint = "W00"
 kind = "chore"
 priority = 0
-owner = "parallel-probe (opus)"
+owner = ""
 depends_on = []
 created = 2026-11-30T05:45:00Z
 updated = 2026-11-30T05:45:00Z
 evidence = []
-closed_reason = ""
+closed_reason = "Report evidence/W00/parallel-builds-report.md; caps recorded as D-0091"
 +++
 
 The user's instruction (2026-11-30): do not just understand spurious failures when they happen;
