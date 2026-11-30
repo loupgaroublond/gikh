@@ -1,0 +1,70 @@
+# W04.5 failed in the full check run at 6e4243a (W05), started 05:37:44Z, in .worktrees/checks
+# command: NO_COLOR=1 scripts/check.sh --log evidence/W05/check.log
+# captured Mon Nov 30 06:06:13 UTC 2026; the volume was full (494 MB free) from about 05:44Z to 05:50Z; about ten agents were building
+
+Building for debugging...
+[Computing dependencies]
+[Provisioning 1 / 25]
+[Using on-disk description]
+[1 / 45]
+[1 / 34] SwiftSyntax510
+[1 / 26] SwiftParser
+[2 / 12] GikhCore
+[2 / 13] GikhCore
+[13 / 23] GikhCore
+[17 / 27] gikh-product
+[24 / 34] gikh-product
+[26 / 34] GikhCore
+[28 / 34] GikhCore-product
+[29 / 34] gikh-product
+[31 / 36] GikhCoreTests-product
+[32 / 36] GikhCoreTests-product
+[33 / 36] gikh-product
+[34 / 36] gikh-product
+[36 / 37] GikhCoreTests-product
+[37 / 40] GikhCoreTests-product
+[38 / 40] GikhCoreTests-product
+Build complete! (33.39 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite W04_5_Diagnostics started.
+◇ Test eachLineIsRewrittenWithItsOwnFilesMap() started.
+◇ Test rewriteLine(_:) started.
+◇ Test mapEntriesWinOverTheKeywordTable() started.
+◇ Test rewriteOutputKeepsLineEnds() started.
+◇ Test anEnglishNameWithTwoYiddishNamesIsLeftAlone() started.
+◇ Test case passing 1 argument c → fallback name and column to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → module name to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → keyword in quotes to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → several quoted keywords, a name, Type and #if to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → runs inside quotes to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → unpaired quote to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → inside a token whose texts differ to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → remark after the last entry to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → no entry on the line to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → another file to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → fatal error is not a severity to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → no column to rewriteLine(_:) started.
+◇ Test case passing 1 argument c → a source echo line to rewriteLine(_:) started.
+✔ Test mapEntriesWinOverTheKeywordTable() passed after 0.087 seconds.
+✔ Test anEnglishNameWithTwoYiddishNamesIsLeftAlone() passed after 0.098 seconds.
+✔ Test eachLineIsRewrittenWithItsOwnFilesMap() passed after 0.163 seconds.
+✔ Test rewriteLine(_:) with 13 test cases passed after 0.170 seconds.
+✔ Test rewriteOutputKeepsLineEnds() passed after 0.253 seconds.
+✔ Suite W04_5_Diagnostics passed after 0.254 seconds.
+✔ Test run with 5 tests in 1 suite passed after 0.254 seconds.
+5 W04_5_ tests ran and passed
+gikh compile: /Users/yankee/Documents/Projects/gikh/.worktrees/checks/Tests/Fixtures/W04/builds/error-compile/main.gikh:4:23: error: module '״פרוב־יסוד' has no member named 'ניט־דא'
+the xcodebuild output has no 'error:' line naming error-app/Sources/main.gikh:13: (lines mentioning the file: none)
+
+# Diagnosis (orchestrator, 06:08Z)
+# - The check's log was written at 05:48Z local file time, inside the window in which the volume was
+#   full (six agents reported "No space left on device" between 05:44Z and 05:50Z).
+# - The failing step is the xcodebuild of the error fixture: its output contained no line naming the
+#   file at all, which is what a build that died before compiling looks like. The xcodebuild output
+#   itself is not kept by the check (a weakness: W04.5 should save it on failure), so "disk full" is
+#   the probable cause, not a proven one.
+# - The same check passed at the same commit in the earlier flagged run (05:03Z to 05:16Z, 62 passed)
+#   and at 6ba4e1f (05:17Z to 05:37Z).
+# - Rerun: queued after the W04 run, with nothing else changed. Result is appended below.
