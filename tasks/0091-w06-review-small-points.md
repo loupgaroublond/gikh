@@ -1,7 +1,7 @@
 +++
 id = "0091"
 title = "W06 review: small points (index store missing, empty project dictionary, platform names, hex literals)"
-status = "open"
+status = "in_progress"
 waypoint = "W09"
 kind = "bug"
 priority = 2

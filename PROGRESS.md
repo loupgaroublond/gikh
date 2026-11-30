@@ -174,7 +174,7 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | tests-0110 (opus) | 0110 and the recording half of 0107: tests first (overload families, D-0065), check W07.9 | `.worktrees/t0110` | `evidence/W07/0110-tests-report.md` (in the workspace) | 10:45Z |
 | tests-0106 (opus) | 0106: tests first for F5, F6, F7, F9, H2; the F10 paragraph | `.worktrees/t0106` | `evidence/W07/0106-tests-report.md` (in the workspace) | 10:45Z |
 | tests-0104 (opus) | 0104: a proposal for how `gikh compile` finds the library, then tests first; the three fallback contexts of 0093 to 0095 | `.worktrees/t0104` | `evidence/W04/0104-tests-report.md` (in the workspace) | 10:45Z |
-| tests-0091 (opus) | 0113 and 0091: tests first (full case folding; the W06 small points) | `.worktrees/t0091` | `evidence/W04/0113-tests-report.md`, `evidence/W06/0091-tests-report.md` (in the workspace) | 09:45Z |
+| impl-0091 (opus) | 0091: the fix against the tests locked at `2d261f5` (8 tests, 6 fail until it lands; check W06.9; rules in D-0070). Task 0113's tests are locked and pass (572 without W08's at that point) | `.worktrees/t0091-impl` | `evidence/W06/0091-implementation-report.md` (in the workspace) | 09:30Z |
 
 **The disk filled up on 2026-11-30 at about 05:44Z** (494 MB free) with ten agents building. I deleted the build output of retired agents' workspaces and scratch (reports, goldens and prepared files kept), told every agent, and started a disk guard. Runs that were in flight then (the W05 GUI check run among them) are suspect until looked at.
 

@@ -2101,3 +2101,38 @@ Newest entries are at the bottom. IDs are never reused.
   translated); whether the C math functions get a configured group; the 31 proposed types
   (each needs words).
 - **Tentative because:** the user may want the scan to be the single source of the selection.
+
+## D-0070 — The W06 small points: an unusable index store, an empty project dictionary, platform names, warning positions, numbers in the English scan (tentative)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), on the tests author's recommendations
+  (`evidence/W06/0091-tests-report.md` §2, §5, §6)
+- **Tasks:** tasks/0091-w06-review-small-points.md
+- **Decision:**
+  1. **An unusable `--index-store`** (no store at the path, an unreadable store, or no
+     `libIndexStore.dylib`) gives one line `gikh: to-english: warning: …` before any file is
+     converted, naming the path or the library. The command then converts without the index and
+     exits as it would without the option. Once means once per run.
+  2. **A project dictionary whose `names:` is empty** loads as an empty dictionary. The writer
+     itself produces that text as its skeleton (locked in `W06_0_Parts`). Lexicon tier files keep
+     refusing an empty `entries:`.
+  3. **Platform names in availability arguments are never translated and draw no warning:**
+     inside `@available(…)`, `#available(…)`, `#unavailable(…)` and `@backDeployed(before: …)`.
+     The same identifiers elsewhere are ordinary names. This replaces the `@available` sentence
+     of docs/a-to-b.md §4.5.
+  4. **Every field of a B→A warning's position refers to the input,** not to the text after
+     B→A's own formatting.
+  5. **Numbers never count as English in the scan of Mode B** (hexadecimal, binary, octal,
+     exponents, digit separators): the scan counts Latin letters only in word and `#` keyword
+     tokens. Platform names in availability arguments are exempt too, by position.
+- **Why:**
+  - Item 3: Swift defines the platform names as a closed set. Translated, they reach Mode C
+    as `#available(מעק־אס 27, …)`, which the compiler does not know. It is latent today only
+    because the real lexicon lacks the words; A→B→A round-trips either way, so no W06 check saw it.
+  - Item 5: no lexicon word can be added for `0x00A1`; Swift fixes the prefixes and digit
+    letters, and Mode B has no other way to write them. Rewriting the author's numbers in
+    decimal would make the code worse. An invalid token such as `1abc` cannot hide a name in a
+    program that builds.
+  - Items 1, 2, 4: the readings docs/a-to-b.md already implies (§6.4, §5.3, §7).
+- **Tentative because:** item 5 narrows "Mode B is 100% Yiddish" by two classes of Latin
+  letters (numerals and platform names). The user may want them shown differently.

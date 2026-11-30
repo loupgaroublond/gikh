@@ -1,7 +1,7 @@
 +++
 id = "0113"
 title = "Base-name tests do not pin full case folding"
-status = "open"
+status = "closed"
 waypoint = "W09"
 kind = "test-gap"
 priority = 2
@@ -10,7 +10,7 @@ depends_on = ["0016"]
 created = 2026-11-30T05:45:00Z
 updated = 2026-11-30T05:45:00Z
 evidence = ["evidence/W04/0016-review.md"]
-closed_reason = ""
+closed_reason = "Tests locked at 2d261f5: 32 pairs, each against a fixed answer and against the volume probed at test time; a lowercased() prototype fails 10 pairs (evidence/W04/0113-tests-report.md). The optional plugin constant is left."
 +++
 
 The reviewer of task 0016 found that an implementation comparing with `lowercased()` would pass
