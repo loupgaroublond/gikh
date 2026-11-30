@@ -35,6 +35,12 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT" || exit 2
 export GIKH_ROOT="$ROOT"
+# Task 0111: swift build and swift test (their default SwiftBuild backend) colour compiler
+# diagnostics whenever NO_COLOR is absent from the environment, even into a file, whatever TERM,
+# COLORTERM, CLICOLOR or CLICOLOR_FORCE hold; NO_COLOR with any value turns that off. Checks match
+# "file:line:col: error:" lines, so every check runs with it set. (xcodebuild, and swiftc run
+# directly, never colour into a file.)
+export NO_COLOR=1
 export GIT_NO_REPLACE_OBJECTS=1
 
 SELFTEST_DIR="${GIKH_CHECKS_DIR:-}"

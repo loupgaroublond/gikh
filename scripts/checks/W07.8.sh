@@ -42,6 +42,10 @@
 # directory holding bibliotek-calls, as in W07.2.sh.
 set -u
 fail() { echo "$1"; exit 1; }
+# Task 0111: the SwiftBuild backend of swift build colours compiler diagnostics whenever NO_COLOR is
+# absent, even into a file, and this check matches "file:line:col: error:" lines; set here too so
+# that a direct run does not depend on the caller's environment (scripts/check.sh sets it as well).
+export NO_COLOR=1
 ROOT="${GIKH_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}"
 cd "$ROOT" || fail "cannot enter $ROOT"
 WORK="$(mktemp -d)" || fail "cannot create a temporary directory"
