@@ -410,6 +410,16 @@ An earlier run of this attempt sat idle for 13 hours because the orchestrator en
 - **Keep the in-flight list in `PROGRESS.md` true:** each agent, its task, its report path, and the time after which it is overdue.
 - **Take timestamps from the clock** (`date -u`), never from an estimate.
 
+### Failures that look spurious
+
+Builds running at the same time in different workspaces have failed in ways a rerun did not reproduce (warnings treated as errors that no source explains). The cause is not known. The user wants each one understood, in case something real is hiding there.
+
+- **Capture before rerunning.** Save the full output of the failed command, the exact command, the workspace, the time (`date -u`), and what else was building (`pgrep -fl 'swift-build|xcodebuild|swift-frontend'`) to `evidence/spurious/<UTC time>-<workspace>.log`.
+- **Diagnose from the capture:** which file and which diagnostic, whether that path lies outside the workspace (module cache, DerivedData, a shared temporary directory), and whether the rerun alone reproduces it.
+- **Then rerun, once, with nothing else building,** and record the result in the same file.
+- **Report it.** Agents put it in their report. The orchestrator keeps the list in `PROGRESS.md` and, once a pattern shows, records the cause and the remedy in `DECISIONS.md`.
+- A failure that the rerun does reproduce is a real failure, not a spurious one.
+
 ### GUI checks
 
 Some checks take window screenshots and need an unlocked screen. The user leaves the screen unlocked at some point and keeps the Mac awake themselves.
