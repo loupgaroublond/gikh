@@ -401,6 +401,20 @@ The translator asks:
 | `weekday` | וואָכנטאָג | Also means "a working day, not Shabbos". Is the neutral וואָכטאָג better? |
 | `preset`, `wrapping`, `miter`, `eo` | פֿאָרויסשטעלונג, אַרומדרײענדיק, מיטרע, גראָדאומגראָד | Low confidence: a coinage, a paraphrase, a loan, and "even-odd" spelled out. |
 
+### C8. Seven words for the four newly selected types
+
+Drafted on 2026-11-30 (`evidence/translations/w08-words-report.md`): radians ראַדיאַנען, desired
+געוווּנטשן, fixed פֿיקסירט, pad פּאָלסטערן, boundary תּחום, integer גאַנצצאָל, hasher האַשירער. All
+are suggestions; none is approved. Tentative answer for each question: the suggested word stands
+until you choose.
+
+1. **`boundary` תּחום.** The API means an area (the chart or the plot), not a line. Is תּחום
+   acceptable in a technical sense, or do you prefer a word on the root of `bound` גרענעץ, such as
+   באַגרענעצונג?
+2. **`desired` געוווּנטשן.** Is the strong participle right, or do you prefer געווינטשט?
+3. **`pad` פּאָלסטערן** beside `padding` פּאָלסטער: is a verb made from the noun acceptable, or
+   should `padScale` use a plain verb such as אויספֿילן?
+
 ## D. The framework wrapper library (ביבליאטעק), from the W07 design
 
 Each is explained, with its experiment, in `evidence/W07/design-report.md` (sections 3 to 6).
