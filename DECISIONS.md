@@ -1886,7 +1886,7 @@ Newest entries are at the bottom. IDs are never reused.
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by checks-w07 (claude-sonnet), the
   author of both scripts
-- **Tasks:** tasks/0106-w07-should-fix.md
+- **Tasks:** tasks/0106-w07-review-should-fix.md
 - **Reviewed by:** reviewer-d0048 (claude-opus), independent; `evidence/W00/review-16-d0063.md`
   (three rounds; the last ends `VERDICT: APPLY`)
 - **Locked paths changed:** `scripts/checks/W07.5.sh` (SHA-256 `82c6e1ef…` → `81e3ce8a…`),

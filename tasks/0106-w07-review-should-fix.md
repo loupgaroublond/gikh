@@ -33,3 +33,7 @@ From the independent W07 review (F5, F6, F7, F9, F10).
 - From the third W07 review (H2): a last parameter that is an `@autoclosure` is not a trailing closure; the
   reader of "reachable without a Yiddish label" must exclude it (`Dictionary.subscript(_:default:)` carries
   the attribute without needing it).
+
+## 2026-11-30: the two check corrections are applied
+
+D-0063, reviewed three times (`evidence/W00/review-16-d0063.md`). W07.5 now fails until the selection gains `Angle`, `AxisMarkValues`, `MarkDimension` and `AnnotationOverflowResolution.Strategy` (four, not three). Still open here: F5, F6, F7, F9, F10, H2.
