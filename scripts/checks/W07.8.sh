@@ -19,12 +19,25 @@
 #     The wrappers are found with and without D-0057 item 1's leading `@_disfavoredOverload `; the sweep fails when it
 #     considers fewer than SWEEP_MIN_CONSIDERED wrappers or synthesises fewer than SWEEP_MIN_SYNTHESISED calls, so
 #     that it can never pass by testing nothing (lock change D-0059 review §6);
-#  4. D-0057 item 1 in the real library, by its own scanner (not gikh bridge --forms): every forwarding declaration
-#     line in Sources/<umbrella>/** (every non-alias member of an extension and every top-level function: func,
-#     init, subscript, var) starts, after its indentation, with `@_disfavoredOverload ` and has it exactly once; no
-#     other line has the attribute; and no wrapper forwards to an original that the configured interfaces declare
-#     `@_disfavoredOverload` (same type, name, labels, parameter types, requirements and result), for such a
-#     wrapper must not exist.
+#  4. D-0061 item 2 in the real library (lock change, task 0108; replaces D-0057 item 1), by its own scanner (not
+#     gikh bridge --forms): every forwarding declaration line in Sources/<umbrella>/** (every non-alias member of an
+#     extension and every top-level function: func, init, subscript, computed var) carries `@_disfavoredOverload `,
+#     leading the line and exactly once, EXACTLY when (a) its original is disfavored (found in the configured
+#     interfaces by type, name, labels, parameter types, requirements and result; for a property by type and name)
+#     or (b) an English call can reach it (an init or subscript whose every parameter with a Yiddish label that
+#     differs from the English one has a default or is the last parameter and a function); no wrapper exists of an
+#     original that is both; no other line carries the attribute; with floors on the scanner's own counts
+#     (MIRROR_MIN_*), so that it can never pass by scanning nothing;
+#  5. (review-2 G1, G2) a Yiddish call accepts what its English twin accepts and ranks as it does: templates/Sendable.swift.in
+#     (a View passing a non-Sendable `() -> Void` value to Button's actions and to onAppear, English and Yiddish) is
+#     compiled (swiftc -c) against the built library; templates/Ranking.swift.in is compiled with -dump-ast and every
+#     line marked `// first: T` must resolve to a declaration whose first parameter has type T (a literal takes the
+#     localized-key overload, a String value the StringProtocol one, in English and in Yiddish alike);
+#  6. (review-2 G3, D-0061 item 3) English code resolves to the same declarations with and without the library: the
+#     committed samples/English/*.swift, and the five apps' Mode A sources when GIKH_MODE_A_DIR (default
+#     $ROOT/.mode-a) holds them, each compiled with -dump-ast twice (once with `import ביבליאָטעק` appended to every
+#     file); the sorted `decl=` lists (source locations removed) must be identical, with no error either way and at
+#     least ENGLISH_MIN_DECLS references from the committed sample. The step prints which sources it compared.
 # Every step runs; the check fails at the end with the first failure. GIKH_SPIKES_DIR (default $ROOT/Spikes) names the
 # directory holding bibliotek-calls, as in W07.2.sh.
 set -u
@@ -111,7 +124,8 @@ def resolve(m):
         die("{{%s}}: the entry %s has no label %d" % (m.group(0), yiddish, index))
     return ls[index]
 for name, target in [("Yiddish.swift.in", "Sources/calls/Yiddish.swift"),
-                     ("ClassStatics.swift.in", "Sources/classstatics/ClassStatics.swift")]:
+                     ("ClassStatics.swift.in", "Sources/classstatics/ClassStatics.swift"),
+                     ("Sendable.swift.in", "probes/Sendable.swift"), ("Ranking.swift.in", "probes/Ranking.swift")]:
     template = open(os.path.join(pkg, "templates", name), encoding="utf-8").read()
     missing = []
     resolved = re.sub(r"\{\{([TNL]) ([^{}]*)\}\}", resolve, template)
@@ -121,15 +135,16 @@ for name, target in [("Yiddish.swift.in", "Sources/calls/Yiddish.swift"),
     if "{{" in resolved:
         die("an unresolved {{ token is left in templates/%s" % name)
     tokens = len(re.findall(r"\{\{[TNL] ", template))
+    os.makedirs(os.path.dirname(os.path.join(pkg, target)), exist_ok=True)
     open(os.path.join(pkg, target), "w", encoding="utf-8").write(resolved)
     print("calls: templates/%s: %d tokens resolved from bibliotek/manifest.yaml" % (name, tokens))
 
 # The sweep.
 def split_params(s):
     out, depth, cur = [], 0, ""
-    for ch in s:
+    for i, ch in enumerate(s):
         if ch in "([<{": depth += 1
-        if ch in ")]>}": depth -= 1
+        if ch in ")]}" or (ch == ">" and (i == 0 or s[i - 1] != "-")): depth -= 1
         if ch == "," and depth == 0:
             out.append(cur.strip()); cur = ""
         else:
@@ -373,15 +388,23 @@ if [ "${SYNTHESISED:-0}" -lt "$SWEEP_MIN_SYNTHESISED" ]; then
     note_failure "the sweep synthesised $SYNTHESISED calls, fewer than its floor $SWEEP_MIN_SYNTHESISED"
 fi
 
-# 4. D-0057 item 1 in the real library: every forwarding declaration line carries one leading @_disfavoredOverload,
-# and no wrapper of a disfavored original exists.
+# 4. D-0061 item 2 in the real library: @_disfavoredOverload exactly on the wrappers of disfavored originals and on the
+# wrappers an English call can reach; no wrapper of an original that is both. Floors recorded at the task-0108 lock change:
+# today 629 declarations (243 computed properties), 848 disfavored originals in 17 interfaces, 63 reachable wrappers;
+# with D-0061 (the prototype) 691 (245), 848, 63, and 62 wrappers of disfavored originals. The last floor is the recorded
+# count itself (review 15): D-0061 restores those 62, and a single one going missing fails; a larger selection may add
+# more.
+MIRROR_MIN_DECLARATIONS=550
+MIRROR_MIN_PROPERTIES=200
+MIRROR_MIN_ORIGINALS=700
+MIRROR_MIN_REACHABLE=40
+MIRROR_MIN_OF_DISFAVORED=62
 SDK="$(xcrun --sdk macosx --show-sdk-path 2>/dev/null)" || SDK=""
 [ -n "$SDK" ] || note_failure "cannot find the macOS SDK (xcrun --sdk macosx --show-sdk-path) to read the configured interfaces"
 python3 -I - "$ROOT" "$UMB" "$SDK" "$WORK" <<'PYTHON'
 import os, re, sys, glob
 root, umb, sdk, work = sys.argv[1:5]
 def rel(p): return os.path.relpath(p, root)
-# Module names of the configuration, for normalising qualified types.
 modules, interfaces = set(), []
 for line in open(os.path.join(root, "bibliotek/config.yaml"), encoding="utf-8"):
     m = re.match(r"^\s*- \{english: (\w+), modules: \[([^\]]*)\]", line)
@@ -392,10 +415,11 @@ for line in open(os.path.join(root, "bibliotek/config.yaml"), encoding="utf-8"):
         interfaces.append(os.path.join(sdk, m.group(3).strip()) if m.group(2) == "sdk" else os.path.join(root, m.group(3).strip()))
 modules.update(["Swift", "_Concurrency", "Foundation", "CoreFoundation", "ObjectiveC"])
 def split_top(s):
+    """Top-level comma-separated parts; the `>` of `->` closes nothing (review 15)."""
     out, depth, cur = [], 0, ""
-    for ch in s:
+    for i, ch in enumerate(s):
         if ch in "([<{": depth += 1
-        if ch in ")]>}": depth -= 1
+        if ch in ")]}" or (ch == ">" and (i == 0 or s[i - 1] != "-")): depth -= 1
         if ch == "," and depth == 0:
             out.append(cur.strip()); cur = ""
         else:
@@ -415,82 +439,59 @@ def norm(t):
     t = re.sub(r"\b(?:%s)\." % "|".join(sorted(map(re.escape, modules))), "", t)
     t = re.sub(r"\b(?:__shared|__owned|borrowing|consuming|sending)\s+", "", t)
     return re.sub(r"\s+", "", t)
-def param_types(params, drop_first_two_names):
+def strip_attrs(p):
+    return re.sub(r"^(@[\w.:]+(<[^>]*>)?(\([^)]*\))?\s+)*", "", p)
+def param_types(params):
     types = []
     for p in split_top(params):
-        p2 = re.sub(r"^(@[\w.:]+(<[^>]*>)?(\([^)]*\))?\s+)*", "", p)
+        p2 = strip_attrs(p)
         if ":" not in p2: return None
-        t = p2.split(":", 1)[1].split(" = ")[0]
-        types.append(norm(t))
+        types.append(norm(p2.split(":", 1)[1].split(" = ")[0]))
     return types
 def requirements(text):
-    """The set of normalised requirements of a `where` clause (empty for none)."""
     if not text: return frozenset()
     text = text.strip()
     if text.endswith("{"): text = text[:-1]
     return frozenset(norm(r) for r in split_top(text) if r.strip())
 def where_of(line, after):
-    """The member's own `where` clause after position `after` (the closing parenthesis of its parameters)."""
-    rest = line[after + 1:]
-    m = re.search(r"\bwhere\b(.*)$", rest)
+    m = re.search(r"\bwhere\b(.*)$", line[after + 1:])
     return m.group(1) if m else ""
 def result_of(line, after):
-    """The normalised result type after the parameters' closing parenthesis (empty for none)."""
-    rest = line[after + 1:]
-    m = re.search(r"->\s*(.*?)\s*(?:\bwhere\b.*)?(?:\{\s*)?$", rest)
+    m = re.search(r"->\s*(.*?)\s*(?:\bwhere\b.*)?(?:\{\s*)?$", line[after + 1:])
     return norm(m.group(1)) if m else ""
 def last_component(name):
     name = re.sub(r"<.*$", "", name)
     name = re.sub(r"\b\w+::", "", name)
     return name.split(".")[-1]
+def is_function(t):
+    t = re.sub(r"^(?:@\S+(?:\([^)]*\))?\s+|sending\s+|__owned\s+|__shared\s+)*", "", t.strip())
+    if t.startswith("(") and t.endswith(")?"): t = t[1:-2]
+    if not t.startswith("("): return False
+    depth = 0
+    for i, c in enumerate(t):
+        if c in "(<[": depth += 1
+        if c in ")]" or (c == ">" and (i == 0 or t[i - 1] != "-")): depth -= 1
+        if depth == 0 and c == ")": return "->" in t[i + 1:]
+    return False
+def reachable_params(ps, english):
+    """D-0061 item 2 (b): every parameter whose wrapper label differs from the English one has a default or is the
+    last parameter and has a function type. `ps` are parameter texts; `english` the English labels; the wrapper
+    labels are the first word of each parameter text."""
+    return all(
+        e == "_" or strip_attrs(p).split()[0] == e or re.search(r"\s=\s", strip_attrs(p)) is not None
+        or (k == len(ps) - 1 and ":" in strip_attrs(p) and is_function(strip_attrs(p).split(":", 1)[1].split(" = ")[0]))
+        for k, (p, e) in enumerate(zip(ps, english)))
 
-# 4a. Every forwarding declaration line of the generated library: exactly one leading @_disfavoredOverload.
-decl_re = re.compile(r"^( {0}| {4})((?:@[^\s(]+(?:\([^)]*\))? )*)(?:public|open)\s+((?:[\w()]+\s+)*?)(func |init[?!]?[<(]|subscript[<(]|var )")
-offenders, declarations, stray, wrappers = [], 0, [], []
-for path in sorted(glob.glob(os.path.join(root, "Sources", umb, "**", "*.swift"), recursive=True)):
-    lines = open(path, encoding="utf-8").read().split("\n")
-    ext_type, ext_where = None, ""
-    for n, line in enumerate(lines, 1):
-        em = re.match(r"^extension (\S+)(?: where (.*) \{)?", line)
-        if em: ext_type = em.group(1); ext_where = em.group(2) or ""; continue
-        if line == "}": ext_type, ext_where = None, ""; continue
-        if "_disfavoredOverload" in line and not decl_re.match(line):
-            stray.append("%s:%d" % (rel(path), n))
-        m = decl_re.match(line)
-        if not m or "typealias" in line: continue
-        if m.group(1) == "" and ext_type is not None: continue
-        declarations += 1
-        count = line.count("@_disfavoredOverload")
-        if count != 1 or not line.lstrip(" ").startswith("@_disfavoredOverload "):
-            offenders.append("%s:%d (%d)" % (rel(path), n, count))
-        # For 4b: the English member it forwards to, its labels and parameter types.
-        kind = m.group(4).strip()
-        if kind.startswith("var"): continue
-        body = next((l.strip() for l in lines[n:n + 3] if l.strip() and not l.strip().startswith("@_transparent get")), "")
-        if kind.startswith("subscript"):
-            body = next((l.strip() for l in lines[n:n + 4] if l.strip().startswith(("self[", "Self[", "try self[", "try await self["))), body)
-        i = line.index("(", m.end(4) - 1 if kind.startswith(("init", "subscript")) else line.index(kind) + len(kind))
-        params, close = paren(line, i)
-        if params is None: continue
-        types = param_types(params, True)
-        reqs = requirements(ext_where) | requirements(where_of(line, close))
-        result = result_of(line, close)
-        if kind.startswith("subscript"):
-            cm = re.search(r"\[(.*)\]$", body); name = "subscript"; args = cm.group(1) if cm else None
-        else:
-            cm = re.search(r"(?:\.|::)(\w+)\((.*)\)$", body); name = cm.group(1) if cm else None; args = cm.group(2) if cm else None
-        if args is None or name is None or types is None: continue
-        labels = [a.split(":", 1)[0].strip() if re.match(r"^\w+\s*:", a) else "_" for a in split_top(args)]
-        wrappers.append(((last_component(ext_type) if ext_type else ""), name, tuple(labels), tuple(types), reqs, result, "%s:%d" % (rel(path), n)))
-# 4b. Disfavored originals in the configured interfaces (the Clang parts are synthesised by gikh, not read here).
+# The configured interfaces: every declaration marked @_disfavoredOverload (func, init, subscript, var).
 disfavored, read = set(), 0
+overloads = {}  # (context, name, labels) -> [(disfavored, reachable)] for every func, init and subscript read
 for path in interfaces:
     if not os.path.isfile(path): continue
     read += 1
     pending, context, context_where = [], "", ""
     for line in open(path, encoding="utf-8", errors="replace"):
         s = line.rstrip("\n")
-        cm = re.match(r"^(?:@\S+\s+)*(?:public |open |final |indirect )*(struct|class|enum|protocol|actor|extension) ([\w.:]+)(.*)$", s)
+        cm = re.match(r"^(?:@\S+\s+|(?:public|open|final|indirect|nonisolated|package)\s+)*(struct|class|enum|protocol|actor|extension) ([\w.:]+)(.*)$", s)
         if cm:
             context = last_component(cm.group(2))
             wm = re.search(r"\bwhere\b(.*)$", cm.group(3)) if cm.group(1) == "extension" else None
@@ -500,45 +501,257 @@ for path in interfaces:
         t = s.strip()
         if re.fullmatch(r"(@[^\s(]+(\([^)]*\))?\s*)+", t):
             pending.append(t); continue
+        attrs_and = " ".join(pending) + " " + t
+        vm = re.search(r"\bvar\s+(\w+)\s*:", t)
         dm = re.search(r"\b(func\s+(\w+)\s*(?:<[^()]*>)?\(|init[?!]?\s*(?:<[^()]*>)?\(|subscript\s*(?:<[^()]*>)?\()", t)
-        if dm:
-            attrs = " ".join(pending) + " " + t[:dm.start()]
-            if "@_disfavoredOverload" in attrs:
-                params, close = paren(t, dm.end() - 1)
-                if params is not None:
-                    names = []
-                    for p in split_top(params):
-                        p2 = re.sub(r"^(@[\w.:]+(<[^>]*>)?(\([^)]*\))?\s+)*", "", p)
-                        names.append(p2.split()[0].rstrip(":") if p2 else "_")
-                    name = dm.group(2) if dm.group(2) else ("init" if t[dm.start():].startswith("init") else "subscript")
-                    labels = tuple(names) if name != "subscript" else tuple(x if len(re.sub(r"^(@\S+\s+)*", "", p).split(":")[0].split()) > 1 else "_" for x, p in zip(names, split_top(params)))
-                    types = param_types(params, False)
-                    if types is not None:
-                        disfavored.add((context, name, labels, tuple(types),
-                                        requirements(context_where) | requirements(where_of(t, close)), result_of(t, close)))
+        if vm and not dm and "@_disfavoredOverload" in " ".join(pending) + " " + t[:vm.start()]:
+            disfavored.add(("var", context, vm.group(1)))
+        elif dm and re.search(r"\b(?:public|open)\b", t[:dm.start()] + " ".join(pending)) is not None or (dm and context):
+            is_disfavored = "@_disfavoredOverload" in " ".join(pending) + " " + t[:dm.start()]
+            params, close = paren(t, dm.end() - 1)
+            if params is not None:
+                name = dm.group(2) if dm.group(2) else ("init" if t[dm.start():].startswith("init") else "subscript")
+                names = []
+                for p in split_top(params):
+                    words = strip_attrs(p).split(":")[0].split()
+                    names.append(words[0] if words and (name != "subscript" or len(words) > 1) else "_")
+                # An original's own reachability: its labels are English, so every labelled parameter counts
+                # (`wrappedValue` stays English in the wrapper).
+                ps = split_top(params)
+                own = name in ("init", "subscript") and reachable_params(
+                    ps, ["wrappedValue" if n == "wrappedValue" else ("_" if n == "_" else "\u0000")
+                         for n in names])
+                overloads.setdefault((context, name, tuple(names)), []).append((is_disfavored, own))
+                types = param_types(params)
+                if types is not None and is_disfavored:
+                    disfavored.add((context, name, tuple(names), tuple(types),
+                                    requirements(context_where) | requirements(where_of(t, close)), result_of(t, close)))
         pending = []
-wrapped_disfavored = [w[6] for w in wrappers if w[:6] in disfavored]
-with open(os.path.join(work, "attribute-result.txt"), "w", encoding="utf-8") as f:
-    f.write("%d\n%d\n%d\n" % (len(offenders), len(stray), len(wrapped_disfavored)))
-    f.write("; ".join(offenders[:5]) + "\n" + "; ".join(stray[:5]) + "\n" + "; ".join(wrapped_disfavored[:5]) + "\n")
-print("attribute: %d forwarding declarations in Sources/%s; %d without exactly one leading @_disfavoredOverload; %d stray attribute lines"
-      % (declarations, umb, len(offenders), len(stray)))
-print("attribute: %d disfavored originals in %d interface files read; %d wrappers forward to one of them (D-0057 item 1: none may exist)"
-      % (len(disfavored), read, len(wrapped_disfavored)))
-for o in offenders[:10]: print("  no leading @_disfavoredOverload: %s" % o)
-for o in stray[:10]: print("  @_disfavoredOverload not on a declaration line: %s" % o)
-for o in wrapped_disfavored[:10]: print("  wrapper of a disfavored original: %s" % o)
+
+# The generated library: every forwarding declaration line.
+decl_re = re.compile(r"^( {0}| {4})((?:@[^\s(]+(?:\([^)]*\))? )*)(?:public|open)\s+((?:[\w()]+\s+)*?)(func |init[?!]?[<(]|subscript[<(]|var )")
+counts = {"declarations": 0, "var": 0, "with": 0, "reachable": 0, "of-disfavored": 0}
+offenders = {"cannot read the parameters": [], "attribute misplaced or doubled": [], "attribute missing": [], "attribute without reason": [],
+             "wrapper of a disfavored original reachable without a Yiddish label": []}
+stray = []
+for path in sorted(glob.glob(os.path.join(root, "Sources", umb, "**", "*.swift"), recursive=True)):
+    lines = open(path, encoding="utf-8").read().split("\n")
+    ext_type, ext_where = None, ""
+    for n, line in enumerate(lines, 1):
+        em = re.match(r"^extension (\S+)(?: where (.*) \{)?", line)
+        if em: ext_type = em.group(1); ext_where = em.group(2) or ""; continue
+        if line == "}": ext_type, ext_where = None, ""; continue
+        m = decl_re.match(line)
+        if "_disfavoredOverload" in line and not m: stray.append("%s:%d" % (rel(path), n))
+        if not m or "typealias" in line: continue
+        if m.group(1) == "" and ext_type is not None: continue
+        where = "%s:%d" % (rel(path), n)
+        counts["declarations"] += 1
+        occurrences = line.count("@_disfavoredOverload")
+        has = line.lstrip(" ").startswith("@_disfavoredOverload ") and occurrences == 1
+        if occurrences and not has: offenders["attribute misplaced or doubled"].append(where)
+        kind = m.group(4).strip()
+        context = last_component(ext_type) if ext_type else ""
+        body = [l.strip() for l in lines[n:n + 4]]
+        reachable, original_disfavored = False, False
+        if kind.startswith("var"):
+            counts["var"] += 1
+            name = None
+            for b in body:
+                bm = re.match(r"^(?:try )?(?:await )?(?:self|Self|[\w.:]+)?\.(\w+)$", b)
+                if bm: name = bm.group(1); break
+            if name is None: offenders["cannot read the parameters"].append(where + " (no forwarded property)")
+            original_disfavored = name is not None and ("var", context, name) in disfavored
+        else:
+            i = line.index("(", m.end(4) - 1) if kind.startswith(("init", "subscript")) else line.index("(", line.index(kind) + len(kind))
+            params, close = paren(line, i)
+            call = next((b for b in body if b and not b.startswith("@_transparent get")), "")
+            if kind.startswith("subscript"):
+                call = next((b for b in body if re.match(r"^(?:try )?(?:await )?(?:self|Self|[\w.:]+)\[", b)), call)
+                cm = re.search(r"\[(.*)\]$", call); name = "subscript"; args = cm.group(1) if cm else None
+            else:
+                cm = re.search(r"(?:\.|::)(\w+)\((.*)\)$", call); name = cm.group(1) if cm else None; args = cm.group(2) if cm else None
+            types = param_types(params) if params is not None else None
+            english = [a.split(":", 1)[0].strip() if re.match(r"^\w+\s*:", a) else "_" for a in split_top(args)] if args is not None else None
+            ps = split_top(params) if params is not None else None
+            if args is None or name is None or types is None or len(english) != len(ps):
+                offenders["cannot read the parameters"].append(where)
+            else:
+                if kind.startswith(("init", "subscript")):
+                    reachable = reachable_params(ps, english)
+                key = (context, name, tuple(english), tuple(types),
+                       requirements(ext_where) | requirements(where_of(line, close)), result_of(line, close))
+                original_disfavored = key in disfavored
+        counts["reachable"] += reachable
+        counts["of-disfavored"] += original_disfavored
+        counts["with"] += has
+        if original_disfavored and reachable:
+            offenders["wrapper of a disfavored original reachable without a Yiddish label"].append(where)
+        elif (original_disfavored or reachable) and not has and not occurrences:
+            offenders["attribute missing"].append(where + (" (original disfavored)" if original_disfavored else " (reachable without a Yiddish label)"))
+        elif has and not (original_disfavored or reachable):
+            offenders["attribute without reason"].append(where)
+# The manifest (review 15): an `unsupported-feature` symbol whose interface overloads are all disfavored must have only
+# overloads reachable without a Yiddish label (the 22-class); a selected symbol whose overloads are all disfavored and
+# reachable must be `unsupported-feature`, not wrapped. Only Swift and file interfaces are read (Clang parts are not), so
+# a symbol is judged only when every overload read is disfavored.
+item = re.compile(r'^\s*- \{namespace: "([^"]*)", english: "([^"]*)"(?:, yiddish: "[^"]*")?, (?:kind: (\w+)|reason: ([\w-]+))')
+groups_seen = set()
+for line in open(os.path.join(root, "bibliotek/config.yaml"), encoding="utf-8"):
+    gm = re.match(r"^\s*- \{english: (\w+), modules:", line)
+    if gm: groups_seen.add(gm.group(1))
+def manifest_key(namespace, english):
+    parts = namespace.split(".")
+    context = parts[-1] if len(parts) > 1 else ""
+    sm = re.fullmatch(r"([^()]*)\((.*)\)", english)
+    if not sm: return None
+    return (context, sm.group(1), tuple(x for x in sm.group(2).split(":")[:-1]))
+class22, unsupported_disfavored = 0, 0
+for line in open(os.path.join(root, "bibliotek/manifest.yaml"), encoding="utf-8"):
+    mm = item.match(line)
+    if not mm: continue
+    key = manifest_key(mm.group(1), mm.group(2))
+    if key is None or key not in overloads: continue
+    found = overloads[key]
+    if not all(d for d, _ in found): continue
+    all_reachable = all(r for _, r in found)
+    where = "%s %s" % (mm.group(1), mm.group(2))
+    if mm.group(4) == "unsupported-feature":
+        unsupported_disfavored += 1
+        if not all_reachable:
+            offenders.setdefault("a disfavored original that needs a Yiddish label is listed unsupported-feature", []).append(where)
+        else:
+            class22 += 1
+    elif mm.group(3) is not None and all_reachable:
+        offenders.setdefault("wrapped although every original read is disfavored and reachable without a Yiddish label", []).append(where)
+offenders.setdefault("a disfavored original that needs a Yiddish label is listed unsupported-feature", [])
+offenders.setdefault("wrapped although every original read is disfavored and reachable without a Yiddish label", [])
+print("mirror: manifest: %d unsupported-feature symbols whose every original read is disfavored, %d of them reachable without a Yiddish label (the 22-class, D-0061 item 2)"
+      % (unsupported_disfavored, class22))
+with open(os.path.join(work, "mirror-result.txt"), "w", encoding="utf-8") as f:
+    f.write("%d %d %d %d %d %d %d\n" % (counts["declarations"], counts["var"], counts["with"], counts["reachable"],
+                                        counts["of-disfavored"], len(disfavored), read))
+    for k, v in offenders.items():
+        f.write("%s\t%d\t%s\n" % (k, len(v), "; ".join(v[:5])))
+    f.write("attribute on a line that declares nothing\t%d\t%s\n" % (len(stray), "; ".join(stray[:5])))
+print("mirror: %d forwarding declarations in Sources/%s (%d computed properties); %d carry @_disfavoredOverload; %d reachable without a Yiddish label; %d wrap a disfavored original"
+      % (counts["declarations"], umb, counts["var"], counts["with"], counts["reachable"], counts["of-disfavored"]))
+print("mirror: %d disfavored originals in %d interface files read" % (len(disfavored), read))
+for k, v in list(offenders.items()) + [("attribute on a line that declares nothing", stray)]:
+    print("mirror: %d %s%s" % (len(v), k, (": " + "; ".join(v[:8])) if v else ""))
 PYTHON
-if [ -s "$WORK/attribute-result.txt" ]; then
-    { read -r NOATTR; read -r STRAY; read -r WRAPDIS; read -r NOATTR1; read -r STRAY1; read -r WRAPDIS1; } < "$WORK/attribute-result.txt"
-    [ "$NOATTR" = "0" ] || note_failure "$NOATTR forwarding declarations in Sources/$UMB lack exactly one leading @_disfavoredOverload (D-0057 item 1); first: $NOATTR1"
-    [ "$STRAY" = "0" ] || note_failure "$STRAY lines in Sources/$UMB carry @_disfavoredOverload elsewhere than at the start of a declaration line; first: $STRAY1"
-    [ "$WRAPDIS" = "0" ] || note_failure "$WRAPDIS wrappers in Sources/$UMB forward to an original that is itself @_disfavoredOverload (D-0057 item 1: no such wrapper); first: $WRAPDIS1"
+if [ -s "$WORK/mirror-result.txt" ]; then
+    read -r M_DECL M_VAR M_WITH M_REACH M_OFDIS M_ORIG M_READ < "$WORK/mirror-result.txt"
+    echo "mirror: floors: $M_DECL declarations (at least $MIRROR_MIN_DECLARATIONS), $M_VAR computed properties (at least $MIRROR_MIN_PROPERTIES), $M_ORIG disfavored originals in $M_READ interfaces (at least $MIRROR_MIN_ORIGINALS), $M_REACH reachable wrappers (at least $MIRROR_MIN_REACHABLE), $M_OFDIS wrappers of disfavored originals (at least $MIRROR_MIN_OF_DISFAVORED)"
+    [ "$M_DECL" -ge "$MIRROR_MIN_DECLARATIONS" ] || note_failure "the D-0061 scan found $M_DECL forwarding declarations, fewer than its floor $MIRROR_MIN_DECLARATIONS"
+    [ "$M_VAR" -ge "$MIRROR_MIN_PROPERTIES" ] || note_failure "the D-0061 scan found $M_VAR computed properties, fewer than its floor $MIRROR_MIN_PROPERTIES"
+    [ "$M_ORIG" -ge "$MIRROR_MIN_ORIGINALS" ] || note_failure "the D-0061 scan read $M_ORIG disfavored originals, fewer than its floor $MIRROR_MIN_ORIGINALS"
+    [ "$M_REACH" -ge "$MIRROR_MIN_REACHABLE" ] || note_failure "the D-0061 scan found $M_REACH wrappers an English call can reach, fewer than its floor $MIRROR_MIN_REACHABLE"
+    [ "$M_OFDIS" -ge "$MIRROR_MIN_OF_DISFAVORED" ] || note_failure "only $M_OFDIS wrappers of disfavored originals exist, fewer than $MIRROR_MIN_OF_DISFAVORED (D-0061 item 2: a disfavored original that needs a Yiddish label is wrapped)"
+    while IFS=$'\t' read -r WHAT COUNT FIRST; do
+        [ "$COUNT" = "0" ] || note_failure "D-0061 item 2 in Sources/$UMB and the manifest: $WHAT: $COUNT; first: $FIRST"
+    done < <(tail -n +2 "$WORK/mirror-result.txt")
 else
-    note_failure "the D-0057 item 1 scan of Sources/$UMB did not run"
+    note_failure "the D-0061 scan of Sources/$UMB did not run"
+fi
+
+# 5. A Yiddish call accepts what its English twin accepts (G1) and ranks as it does (G2), compiled against the library
+# the steps above built.
+BINP="$(swift build --package-path "$PKG" --show-bin-path 2>/dev/null)"
+SWIFTC=(xcrun swiftc -swift-version 6 -target arm64-apple-macosx27.0 -I "$BINP")
+if "${SWIFTC[@]}" -parse-as-library -c "$PKG/probes/Sendable.swift" -o "$WORK/Sendable.o" > "$WORK/sendable.log" 2>&1; then
+    echo "calls: a non-Sendable closure value is accepted by the Yiddish Button actions as by the English ones"
+else
+    grep -E '\.swift:[0-9]+:[0-9]+: error:' "$WORK/sendable.log" | sed 's#^.*/probes/#probes/#' | head -n 10
+    FIRST="$(first_error "$WORK/sendable.log")"
+    [ -n "$FIRST" ] || { tail -n 20 "$WORK/sendable.log"; FIRST="(no error line; see the log above)"; }
+    note_failure "a Yiddish call refuses an argument its English twin accepts (D-0061 item 1, language mode): ${FIRST//$PKG\//}"
+fi
+if "${SWIFTC[@]}" -parse-as-library -dump-ast "$PKG/probes/Ranking.swift" > "$WORK/ranking.ast" 2> "$WORK/ranking.log"; then
+    python3 -I - "$PKG/probes/Ranking.swift" "$WORK/ranking.ast" "$WORK" <<'PYTHON'
+import re, sys, os
+src, ast, work = sys.argv[1:4]
+expected = {}
+for n, line in enumerate(open(src, encoding="utf-8"), 1):
+    m = re.search(r"// first: (\w+)\s*$", line)
+    if m: expected[n] = m.group(1)
+found = {}
+for line in open(ast, encoding="utf-8", errors="replace"):
+    m = re.search(r'type="([^"]*)" location=[^ ]*Ranking\.swift:(\d+):', line)
+    if not m or "decl=" not in line: continue
+    t, n = m.group(1), int(m.group(2))
+    fm = re.search(r"\) -> \((LocalizedStringKey|LocalizedStringResource|String|Substring)[,)]", t)
+    if n in expected and fm and n not in found: found[n] = fm.group(1)
+wrong = ["line %d: %s, expected %s" % (n, found.get(n, "nothing found"), e) for n, e in sorted(expected.items()) if found.get(n) != e]
+open(os.path.join(work, "ranking-result.txt"), "w", encoding="utf-8").write("%d %d\n%s\n" % (len(expected), len(wrong), "; ".join(wrong[:4])))
+print("ranking: %d calls, %d resolve as their English twins do%s" % (len(expected), len(expected) - len(wrong), ("; differ: " + "; ".join(wrong)) if wrong else ""))
+PYTHON
+    { read -r R_ALL R_WRONG; read -r R_FIRST; } < "$WORK/ranking-result.txt"
+    [ "${R_ALL:-0}" -ge 14 ] || note_failure "the ranking probe has $R_ALL marked calls, fewer than its 14"
+    [ "${R_WRONG:-1}" = "0" ] || note_failure "$R_WRONG Yiddish or English calls rank differently than expected (D-0061 item 2); first: $R_FIRST"
+else
+    grep -E '\.swift:[0-9]+:[0-9]+: error:' "$WORK/ranking.log" | sed 's#^.*/probes/#probes/#' | head -n 10
+    FIRST="$(first_error "$WORK/ranking.log")"
+    [ -n "$FIRST" ] || { tail -n 20 "$WORK/ranking.log"; FIRST="(no error line; see the log above)"; }
+    note_failure "the ranking probe does not compile (D-0061 item 2: a disfavored original that needs a Yiddish label is wrapped): ${FIRST//$PKG\//}"
+fi
+
+# 6. English code resolves to the same declarations with and without the library (D-0061 item 3).
+ENGLISH_MIN_DECLS=2000
+# Per app (review 15): today cli 2128, viewer 2666, charts 7253, swiftdata 7389, swiftui 11071 references; a crash that
+# prints no error line gives two empty lists, which would compare equal.
+ENGLISH_MIN_APP_DECLS=1000
+ENGLISH_APPS="charts cli swiftdata swiftui viewer"
+MODE_A="${GIKH_MODE_A_DIR:-$ROOT/.mode-a}"
+compare_english() {  # <name> <directory of .swift files>: -dump-ast without and with the library, decl= lists compared
+    local name="$1" dir="$2" w="$WORK/english-$1" lib
+    mkdir -p "$w/without" "$w/with"
+    (cd "$dir" && find . -name '*.swift' -not -path '*/.build/*' -print0 | sort -z | xargs -0 -I{} sh -c 'mkdir -p "$1/$(dirname "$2")" && cp "$2" "$1/$2"' _ "$w/without" {}) \
+        || { note_failure "cannot copy the English sources of $name"; return; }
+    (cd "$w/without" && find . -name '*.swift' -print0 | xargs -0 -I{} sh -c 'mkdir -p "$1/$(dirname "$2")" && { cat "$2"; printf "\nimport %s\n" "$3"; } > "$1/$2"' _ "$w/with" {} "$UMB")
+    lib="-parse-as-library"; [ -n "$(find "$w/without" -name main.swift)" ] && lib=""
+    for v in without with; do
+        # With several files swiftc writes the dumps to standard error, with one to standard output: both are kept.
+        (cd "$w/$v" && find . -name '*.swift' -print0 | sort -z | xargs -0 "${SWIFTC[@]}" $lib -dump-ast -module-name App > "$w/$v.ast" 2>&1)
+        grep -E '\.swift:[0-9]+:[0-9]+: error:' "$w/$v.ast" > "$w/$v.err"
+        grep -o 'decl="[^"]*"' "$w/$v.ast" | sed -E 's/@[^ "]*:[0-9]+:[0-9]+//g' | sort > "$w/$v.decls"
+    done
+    local errors decls
+    errors=$(( $(wc -l < "$w/without.err") + $(wc -l < "$w/with.err") ))
+    decls=$(wc -l < "$w/without.decls" | tr -d ' ')
+    if [ "$errors" -ne 0 ]; then
+        cat "$w/with.err" "$w/without.err" | head -n 5
+        note_failure "the English sources of $name do not compile with -dump-ast ($errors errors)"
+    elif ! cmp -s "$w/without.decls" "$w/with.decls"; then
+        diff "$w/without.decls" "$w/with.decls" | head -n 10
+        note_failure "the English sources of $name resolve to other declarations with import $UMB ($(diff "$w/without.decls" "$w/with.decls" | grep -c '^[<>]') differing references)"
+    fi
+    echo "english: $name: $decls resolved references compared with and without import $UMB"
+    ENGLISH_LAST=$decls
+}
+ENGLISH_LAST=0
+compare_english sample "$PKG/samples/English"
+[ "$ENGLISH_LAST" -ge "$ENGLISH_MIN_DECLS" ] || note_failure "the committed English sample gave $ENGLISH_LAST references, fewer than its floor $ENGLISH_MIN_DECLS"
+APPS_FOUND=0
+for app in $ENGLISH_APPS; do
+    if [ -d "$MODE_A/$app/Sources" ]; then
+        APPS_FOUND=$((APPS_FOUND + 1))
+        compare_english "$app" "$MODE_A/$app/Sources"
+        [ "$ENGLISH_LAST" -ge "$ENGLISH_MIN_APP_DECLS" ] \
+            || note_failure "the English sources of $app gave $ENGLISH_LAST references, fewer than the per-app floor $ENGLISH_MIN_APP_DECLS"
+    elif [ -d "$MODE_A" ]; then
+        note_failure "$MODE_A exists but has no $app/Sources: the five apps' English sources are incomplete"
+    fi
+done
+if [ "$APPS_FOUND" -eq 0 ]; then
+    if [ -n "${GIKH_SAVE_EVIDENCE:-}" ]; then
+        note_failure "GIKH_SAVE_EVIDENCE is set but the five apps' English sources are missing ($MODE_A): an evidence run must compare them"
+    else
+        echo "english: the five apps' Mode A sources were NOT compared ($MODE_A does not exist; set GIKH_MODE_A_DIR); only the committed sample was"
+    fi
 fi
 
 if [ "${#FAILURES[@]}" -gt 0 ]; then
     fail "W07.8 failed (${#FAILURES[@]} failures); first failure: ${FAILURES[0]}"
 fi
-echo "W07.8: English calls compile and resolve to the originals with $UMB imported, the Yiddish calls compile and give the same values, no label-free initializer call becomes ambiguous ($SWEPT wrappers, $SYNTHESISED calls), and every forwarding declaration is @_disfavoredOverload"
+echo "W07.8: English calls compile and resolve to the originals with $UMB imported, the Yiddish calls compile, give the same values and rank as their English twins, no label-free initializer call becomes ambiguous ($SWEPT wrappers, $SYNTHESISED calls), @_disfavoredOverload is exactly where D-0061 puts it, and English code resolves to the same declarations with and without the library"
