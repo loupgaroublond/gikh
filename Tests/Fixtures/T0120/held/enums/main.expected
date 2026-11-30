@@ -1,0 +1,14 @@
+func פ(_ פ: ״פאזע, _ ד: ״ריכטונג, _ ב: ״ראנד) {
+    switch פ {
+    case .האריזאנטאל: break
+    case .ווערטיקאל: break
+    }
+    switch ד {
+    case .אויבן: break
+    default: break
+    }
+    switch ב {
+    case ״ראנד.front: break
+    default: break
+    }
+}

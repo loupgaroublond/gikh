@@ -1,0 +1,5 @@
+class ״אונטער: ״באזיס {
+    override func צייכן(_ ר: Int) {}
+    override var איז־רעדאקטירבאר: Bool { true }
+    override func move(to ציל: Int) {}
+}
