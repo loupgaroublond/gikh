@@ -1,0 +1,56 @@
+Mon Nov 30 06:48:15 UTC 2026
+Added 65 files, modified 15 files, removed 0 files
+045b1bb9fb07 Task 0091: the W06 small points (D-0070 items 1 to 4)
+[870 / 881] GikhCoreTests-product
+[875 / 881] GikhCoreTests-product
+[877 / 881] GikhCoreTests-product
+[878 / 881] GikhCoreTests-product
+[879 / 881] GikhCoreTests-product
+Build complete! (190.53 sec)
+build exit 0
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a getter that passes a closure running a loop (reviewer) at W07_10_FormArguments.swift:77:9: Expectation failed: vi
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a parameter left out at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → an argument added (a literal) at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a parameter passed twice at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → an argument to a function without parameters at W07_10_FormArguments.swift:77:9: Expectation failed: violations.cou
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a member of a parameter at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a closure parameter called (not an autoclosure) at W07_10_FormArguments.swift:77:9: Expectation failed: violations.
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → an autoclosure parameter not called at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a subscript getter passing an expression at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count =
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → an enum-case function passing an expression at W07_10_FormArguments.swift:77:9: Expectation failed: violations.coun
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a top-level function passing a literal at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a class-static function (D-0058 receiver) passing a literal at W07_10_FormArguments.swift:77:9: Expectation failed:
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a property getter passing an argument at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → two parameters swapped at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → an initializer passing an expression at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) recorded an issue with 1 argument c → a subscript setter passing a literal at W07_10_FormArguments.swift:77:9: Expectation failed: violations.count == 1
+✘ Test anAutoclosureIsNotATrailingClosure(_:) recorded an issue with 1 argument c → without: a subscript whose last parameter is an autoclosure (fails today) at W07_10_Autoclosure.swift:58:13: Expectation failed: total =
+✘ Test anAutoclosureIsNotATrailingClosure(_:) recorded an issue with 1 argument c → without: an initializer whose only parameter is an autoclosure (fails today) at W07_10_Autoclosure.swift:58:13: Expectation failed: tota
+✘ Test anAutoclosureIsNotATrailingClosure(_:) recorded an issue with 1 argument c → without: an escaping autoclosure last, after an unlabelled parameter (fails today) at W07_10_Autoclosure.swift:58:13: Expectation failed
+✘ Test theRunWritesExactlyTheSixWrappers() recorded an issue at W07_10_Autoclosure.swift:66:9: Expectation failed: disfavored.count == Self.cases.filter(\.with).count
+✘ Test theFixtureGivesTheExpectedModeC() failed after 14.249 seconds with 9 issues.
+✘ Test aCaseTheFileDeclaresIsTheProgramsOwn() failed after 14.249 seconds with 1 issue.
+✘ Test whileCaseAndLetOutsideThePayloadAreRewritten() failed after 14.249 seconds with 2 issues.
+✘ Test everyRewrittenTokenHasAFallbackEntry() failed after 14.250 seconds with 2 issues.
+✘ Test aSignatureTheFileDeclaresWithoutOverrideIsTheProgramsOwn() failed after 14.262 seconds with 1 issue.
+✘ Test membersInsideIfConfigAreRenamedButNestedTypesAndLocalsAreNot() failed after 14.272 seconds with 1 issue.
+✘ Test anOverrideInAnExtensionUsesTheOnlyEnglishTheCandidatesShare() failed after 14.274 seconds with 1 issue.
+✘ Test theFixtureGivesTheExpectedModeC() failed after 14.274 seconds with 8 issues.
+✘ Test everyRewrittenTokenHasAFallbackEntry() failed after 14.274 seconds with 1 issue.
+✘ Test theSDKsAttributeAloneMakesAnOverloadUnsupported(_:) with 6 test cases failed after 14.277 seconds with 2 issues.
+✘ Test theUnattributedRangeInitializerIsWrittenAsAForwardingWrapper() failed after 14.277 seconds with 1 issue.
+✘ Test aForwardingCallThatDoesNotPassItsOwnParametersIsRefused(_:) with 18 test cases failed after 14.282 seconds with 18 issues.
+✘ Test anAutoclosureIsNotATrailingClosure(_:) with 6 test cases failed after 14.282 seconds with 3 issues.
+✘ Test theRunWritesExactlyTheSixWrappers() failed after 14.282 seconds with 1 issue.
+✘ Suite T0104_EnumCasePatternFallback failed after 14.307 seconds with 14 issues.
+✘ Suite T0104_OverrideFallback failed after 14.307 seconds with 12 issues.
+✘ Suite W07_10_ConstantRange failed after 14.308 seconds with 3 issues.
+✘ Suite W07_10_FormArguments failed after 14.308 seconds with 18 issues.
+✘ Suite W07_10_Autoclosure failed after 14.309 seconds with 4 issues.
+✘ Test run with 697 tests in 93 suites failed after 16.590 seconds with 51 issues.
+lock: 702 locked file(s) verified
+F5b (no libIndexStore.dylib): exit 0, the same files, one warning: gikh: to-english: warning: cannot load libIndexStore (xcrun --find swift gave no toolchain with lib/libIndexStore.dylib); going on without the index
+N4: the empty project dictionary loads; to-yiddish appended the store's entries to it
+W06.9: all steps passed
+/dev/disk3s5   926Gi   873Gi    15Gi    99%    5.6M  153M    4%   /System/Volumes/Data
+Mon Nov 30 06:55:37 UTC 2026
