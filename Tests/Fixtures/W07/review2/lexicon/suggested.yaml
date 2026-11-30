@@ -1,0 +1,24 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: קעסטל, english: box, note: placeholder}
+  - {yiddish: נאמען, english: name, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}
+  - {yiddish: טואונג, english: action, note: placeholder}
+  - {yiddish: ווערט, english: value, note: placeholder}
+  - {yiddish: פארוואנדלונג, english: transform, note: placeholder}
+  - {yiddish: אינהאלט, english: content, note: placeholder}
+  - {yiddish: צעטל, english: label, note: placeholder}
+  - {yiddish: שפאלט, english: slot, note: placeholder}
+  - {yiddish: מאך, english: make, note: placeholder}
+  - {yiddish: טעקסט, english: text, note: placeholder}
+  - {yiddish: גרייס, english: size, note: placeholder}
+  - {yiddish: מאסשטאב, english: scale, note: placeholder}
+  - {yiddish: וויקל, english: wrap, note: placeholder}
+  - {yiddish: זייט, english: side, note: placeholder}
+  - {yiddish: פארנט, english: leading, note: placeholder}
+  - {yiddish: אייגן, english: custom, note: placeholder}
+  - {yiddish: נאכנאמען, english: alias, note: placeholder}
+  - {yiddish: צעל, english: cell, note: placeholder}
+# W07 review-2 fixture lexicon (task 0108). Every word is a placeholder for testing only.

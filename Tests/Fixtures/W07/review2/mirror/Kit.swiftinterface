@@ -1,0 +1,49 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public struct Box {
+  public init()
+  @_disfavoredOverload public init<S>(name: S) where S : Swift::StringProtocol
+  public init(name: Swift::String, count: Swift::Int)
+  @_disfavoredOverload public init<S>(_ title: S, action: @escaping () -> Swift::Void) where S : Swift::StringProtocol
+  public init(_ text: Swift::String, action: @escaping () -> Swift::Void)
+  public init(value: Swift::Int = 0)
+  public init(content: () -> Swift::Int)
+  public init(_ a: Swift::Int, _ b: Swift::Int = 0, label: Swift::Int = 1)
+  public init(count: Swift::Int)
+  public init(_ a: Swift::Int, label: Swift::Int)
+  public init(content: () -> Swift::Int, label: Swift::Int)
+  public init(_ f: () -> Swift::Int, value: Swift::Int = 1)
+  public init(transform: (Swift::Int) -> Swift::Int, value: Swift::Int)
+  public init(make: () -> () -> Swift::Int)
+  public subscript(slot i: Swift::Int) -> Swift::Int {
+    get
+  }
+  public subscript(i: Swift::Int, value d: Swift::Int = 0) -> Swift::Int {
+    get
+  }
+  public func make(value: Swift::Int) -> Swift::Int
+  @_disfavoredOverload public func make(text: Swift::String) -> Swift::Int
+  public var size: Swift::Int {
+    get
+  }
+  @_disfavoredOverload public var label: Swift::Int {
+    get
+  }
+  public static func make(count: Swift::Int) -> Kit::Box
+}
+@propertyWrapper public struct Wrap {
+  public var wrappedValue: Swift::Int
+  public init(wrappedValue: Swift::Int, scale: Swift::Int = 1)
+  public init(wrappedValue: Swift::Int, scale: Swift::Int, name: Swift::String)
+}
+public enum Side {
+  case leading, custom(Swift::Int)
+}
+public typealias Alias = Kit::Box
+public func make(value: Swift::Int) -> Swift::Int

@@ -1,0 +1,32 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Box}
+  - {namespace: Kit.Box, english: "init()"}
+  - {namespace: Kit.Box, english: "init(name:)"}
+  - {namespace: Kit.Box, english: "init(name:count:)"}
+  - {namespace: Kit.Box, english: "init(_:action:)"}
+  - {namespace: Kit.Box, english: "init(value:)"}
+  - {namespace: Kit.Box, english: "init(content:)"}
+  - {namespace: Kit.Box, english: "init(_:_:label:)"}
+  - {namespace: Kit.Box, english: "init(count:)"}
+  - {namespace: Kit.Box, english: "init(_:label:)"}
+  - {namespace: Kit.Box, english: "init(content:label:)"}
+  - {namespace: Kit.Box, english: "init(_:value:)"}
+  - {namespace: Kit.Box, english: "init(transform:value:)"}
+  - {namespace: Kit.Box, english: "init(make:)"}
+  - {namespace: Kit.Box, english: "subscript(slot:)"}
+  - {namespace: Kit.Box, english: "subscript(_:value:)"}
+  - {namespace: Kit.Box, english: "make(value:)"}
+  - {namespace: Kit.Box, english: "make(text:)"}
+  - {namespace: Kit.Box, english: size}
+  - {namespace: Kit.Box, english: label}
+  - {namespace: Kit.Box, english: "make(count:)"}
+  - {namespace: Kit, english: Wrap}
+  - {namespace: Kit.Wrap, english: "init(wrappedValue:scale:)"}
+  - {namespace: Kit.Wrap, english: "init(wrappedValue:scale:name:)"}
+  - {namespace: Kit, english: Side}
+  - {namespace: Kit.Side, english: leading}
+  - {namespace: Kit.Side, english: "custom(_:)"}
+  - {namespace: Kit, english: Alias}
+  - {namespace: Kit, english: "make(value:)"}
+# W07 review-2 fixture selection (D-0061 item 2).

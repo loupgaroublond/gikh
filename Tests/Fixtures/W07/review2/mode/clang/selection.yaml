@@ -1,0 +1,7 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Box}
+  - {namespace: Kit.Box, english: "init(count:)"}
+  - {namespace: Kit, english: Cell}
+  - {namespace: Kit.Cell, english: "init(count:)"}
+# W07 review-2 fixture selection (D-0061 item 1).
