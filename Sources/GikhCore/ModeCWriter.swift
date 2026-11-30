@@ -15,6 +15,9 @@ enum ModeCWriter {
             .merging(
                 Dictionary5Rules.rewrites(tree: tree, tokens: tokens, names: parsed.names, dictionaries: dictionaries)
             ) { _, dictionary5 in dictionary5 }
+            .merging(
+                FallbackContextRules.rewrites(tree: tree, tokens: tokens, names: parsed.names, dictionaries: dictionaries)
+            ) { earlier, _ in earlier }
 
         var namesByOffset: [Int: NameUse] = [:]
         for name in parsed.names { namesByOffset[name.range.start.offset] = name }

@@ -34,9 +34,16 @@ public enum CompiledBibliotek {
         }
     }()
 
-    /// The B→C dictionaries with dictionaries 2 and 5 compiled in.
+    /// The variadic functions of dictionary 2 with their Yiddish names from the compiled lexicon
+    /// (D-0071 item 5): the names A→B writes for them.
+    public static let variadics: [DictionaryEntry] = manifest.variadicEntries(
+        converter: NameConverter(lexicon: CompiledLexicon.lexicon))
+
+    /// The B→C dictionaries with dictionaries 2 and 5 and the variadic table compiled in.
     public static func modeCDictionaries(keywords: KeywordTable, fallbacks: FallbackTable) -> ModeCDictionaries {
-        ModeCDictionaries(keywords: keywords, fallbacks: fallbacks, bibliotek: manifest, macros: macrosAndSelectors)
+        ModeCDictionaries(
+            keywords: keywords, fallbacks: fallbacks, bibliotek: manifest, macros: macrosAndSelectors,
+            variadics: variadics)
     }
 }
 

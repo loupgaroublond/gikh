@@ -14,15 +14,21 @@ public struct ModeCDictionaries: Sendable {
     public var bibliotek: BibliotekManifest?
     /// Dictionary 5, macros and selectors (docs/bibliotek-generator.md §12.3). Empty: none.
     public var macros: [MacroSelectorDictionary.Entry]
+    /// Variadic framework functions written in English (fallback class `variadic`, BG §10; task
+    /// 0095, D-0071 item 5): one entry per function, Yiddish signature ↔ English signature in its
+    /// namespace. The CLI computes it with ``BibliotekManifest/variadicEntries(converter:)`` from
+    /// the compiled lexicon. Empty: none.
+    public var variadics: [DictionaryEntry]
 
     public init(
         keywords: KeywordTable, fallbacks: FallbackTable, bibliotek: BibliotekManifest? = nil,
-        macros: [MacroSelectorDictionary.Entry] = []
+        macros: [MacroSelectorDictionary.Entry] = [], variadics: [DictionaryEntry] = []
     ) {
         self.keywords = keywords
         self.fallbacks = fallbacks
         self.bibliotek = bibliotek
         self.macros = macros
+        self.variadics = variadics
     }
 }
 

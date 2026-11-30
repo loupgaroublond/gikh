@@ -140,10 +140,39 @@ func transpileForBuild(_ arguments: [String]) -> Int32 {
 
 // MARK: compile
 
-/// `gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [-- <swiftc argument>...]`
+/// The built ביבליאָטעק `gikh compile` links (D-0071): the umbrella module's `.swiftmodule` and
+/// static archive in one directory, as `swift build --product ביבליאָטעק` leaves them.
+struct BibliotekLibrary {
+    /// The directory, as given or as found next to the tool.
+    var directory: URL
+
+    /// The umbrella's compiled module name (`ביבליאָטעק`).
+    static var module: String { ModuleName.compiled(CompiledBibliotek.manifest.umbrella) }
+
+    /// The first file of the built library missing from `directory` (its `.swiftmodule`, then its
+    /// `lib….a`), or nil when the library is there.
+    static func missingFile(in directory: URL) -> URL? {
+        [directory.appendingPathComponent(module + ".swiftmodule"), directory.appendingPathComponent("lib" + module + ".a")]
+            .first { !FileManager.default.fileExists(atPath: $0.path) }
+    }
+
+    /// The directory of the running `gikh` executable, symlinks resolved.
+    static var toolDirectory: URL? {
+        guard let executable = Bundle.main.executableURL else { return nil }
+        return executable.resolvingSymlinksInPath().deletingLastPathComponent()
+    }
+
+    /// The swiftc arguments that link it, placed before the caller's `--` arguments.
+    var swiftcArguments: [String] {
+        ["-I", directory.path, "-L", directory.path, "-l" + BibliotekLibrary.module]
+    }
+}
+
+/// `gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]`
 func compile(_ arguments: [String]) -> Int32 {
     var input: String?
     var executable: String?
+    var bibliotekDirectory: URL?
     var fallbackFiles: [URL] = []
     var swiftcArguments: [String] = []
     var i = 0
@@ -153,11 +182,14 @@ func compile(_ arguments: [String]) -> Int32 {
         case "--":
             swiftcArguments = Array(arguments[(i + 1)...])
             i = arguments.count
-        case "-o", "--fallbacks":
+        case "-o", "--fallbacks", "--bibliotek":
             guard i + 1 < arguments.count else { fail("\(argument) needs a value\n\(usage)", status: 64) }
             if argument == "-o" {
                 guard executable == nil else { fail("compile takes one -o\n\(usage)", status: 64) }
                 executable = arguments[i + 1]
+            } else if argument == "--bibliotek" {
+                guard bibliotekDirectory == nil else { fail("compile takes one --bibliotek\n\(usage)", status: 64) }
+                bibliotekDirectory = absoluteURL(arguments[i + 1])
             } else {
                 fallbackFiles.append(absoluteURL(arguments[i + 1]))
             }
@@ -175,6 +207,29 @@ func compile(_ arguments: [String]) -> Int32 {
     if let problem = GikhBaseNames.problems(inGikhFiles: [absoluteURL(input).path]).first {
         printError("gikh: \(problem)")
         return 1
+    }
+
+    // ביבליאָטעק (D-0071): from --bibliotek, which must hold it, or else next to the tool if built there.
+    let library: BibliotekLibrary?
+    var notLinkedNote: String?
+    let remedy = "build it with 'swift build --product \(BibliotekLibrary.module)' in the Gikh package"
+    if let bibliotekDirectory {
+        if let missing = BibliotekLibrary.missingFile(in: bibliotekDirectory) {
+            printError(
+                "gikh: --bibliotek \(bibliotekDirectory.path): no built \(BibliotekLibrary.module) there "
+                    + "(no \(missing.lastPathComponent)); \(remedy) and pass its bin directory "
+                    + "('swift build --show-bin-path')")
+            return 1
+        }
+        library = BibliotekLibrary(directory: bibliotekDirectory)
+    } else if let tool = BibliotekLibrary.toolDirectory, BibliotekLibrary.missingFile(in: tool) == nil {
+        library = BibliotekLibrary(directory: tool)
+    } else {
+        library = nil
+        let place = BibliotekLibrary.toolDirectory.map { " in \($0.path)" } ?? ""
+        notLinkedNote =
+            "gikh: note: \(BibliotekLibrary.module) is not linked: no built library next to gikh\(place); "
+            + "\(remedy), or pass --bibliotek <dir>"
     }
 
     let file: ModeCFile
@@ -196,6 +251,19 @@ func compile(_ arguments: [String]) -> Int32 {
         printError("gikh: cannot write \(swiftFile.path): \(error.localizedDescription)")
         return 1
     }
+    // When the library is linked, the implicit stdlib import comes with it (D-0071 item 2), as one
+    // more file, so no Mode C line moves.
+    var libraryArguments: [String] = []
+    if let library {
+        let implicitFile = temporary.appendingPathComponent("_GikhImplicitImports.swift")
+        do {
+            try writeFile(implicitImportsText(), to: implicitFile)
+        } catch {
+            printError("gikh: cannot write \(implicitFile.path): \(error.localizedDescription)")
+            return 1
+        }
+        libraryArguments = [implicitFile.path] + library.swiftcArguments
+    }
 
     // Linked in the temporary directory and moved to `-o` only on success, creating its directory,
     // so a failed build leaves nothing in the working directory.
@@ -204,7 +272,7 @@ func compile(_ arguments: [String]) -> Int32 {
     swiftc.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
     swiftc.arguments =
         ["swiftc", "-swift-version", "6", "-diagnostic-style=llvm", swiftFile.path, "-o", linked.path]
-        + swiftcArguments
+        + libraryArguments + swiftcArguments
     // In the caller's working directory, so relative paths after `--` mean what the caller wrote
     // (D-0039 item 1); swiftc's own intermediate files go to TMPDIR, not here.
     swiftc.currentDirectoryURL = URL(fileURLWithPath: FileManager.default.currentDirectoryPath, isDirectory: true)
@@ -223,7 +291,10 @@ func compile(_ arguments: [String]) -> Int32 {
     let rewriter = DiagnosticRewriter(sourceMaps: [file.sourceMap], keywords: KeywordTable.compiled)
     let text = String(decoding: output, as: UTF8.self)
     FileHandle.standardError.write(Data(rewriter.rewrite(output: text).utf8))
-    guard swiftc.terminationStatus == 0 else { return swiftc.terminationStatus }
+    guard swiftc.terminationStatus == 0 else {
+        if let notLinkedNote { printError(notLinkedNote) }
+        return swiftc.terminationStatus
+    }
     let destination = absoluteURL(executable)
     do {
         try FileManager.default.createDirectory(

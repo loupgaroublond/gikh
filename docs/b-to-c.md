@@ -339,6 +339,61 @@ the order of checks), with `fallbacks` in the place of `entries` and no `tier`:
 `gikh fallbacks --check` (§8) runs this against `tasks/` for the built-in table and every
 `gikh-fallbacks.yaml` in the repository.
 
+### 4.7 The fallback contexts of dictionary 2 (D-0071 item 6; tasks 0093, 0094, 0095)
+
+Besides the `requirement` table above, B→C applies three contexts recorded in the ביבליאטעק
+manifest (docs/bibliotek-generator.md §10, §16.1 item 4): `override` and `enum-case-pattern` when
+`ModeCDictionaries.bibliotek` is set, `variadic` when `ModeCDictionaries.variadics` is non-empty.
+They work on the syntax tree of the parse text and compare Mode B texts by exact scalars. Every
+rewritten word token is written in English with one `fallback` source-map entry, so C→B restores
+it. Code: `Sources/GikhCore/ModeCFallbackContexts.swift`.
+
+**`override` (task 0093).**
+- Applies to a `func`, an `init`, or each plain-identifier binding of a `var`, declared directly in
+  the member block of a `class` or an `extension` (also inside `#if` clauses at any depth), that
+  carries `override` (an `init`: `override` or `required`).
+- Its Yiddish signature: func `base(l1:l2:)` (each parameter's first name, `_` for none), init
+  `(l1:)`, var the name. The candidates are the manifest entries of the same kind with the
+  `override` context and that Yiddish signature.
+- Choice: if the class's first inherited type is a manifest type (exactly one type entry has that
+  Yiddish name) and candidates exist in its namespace, the English signature they all share;
+  otherwise the English signature every candidate shares (an extension; an inherited chain such
+  as `NSText.alignment` overridden below `NSTextView`); otherwise none.
+- Skipped when the file declares a member of the same kind and signature without
+  `override`/`required` in any member block: that member is the program's own.
+- Rewrite: the base name, and each argument label whose English differs. A differing label is
+  written only where the parameter has a separate internal name. If one has none (or either side
+  is `_`), the whole declaration stays Yiddish and the compiler reports it: writing `label name`
+  would add a token Mode B does not have.
+
+**`enum-case-pattern` (task 0094).**
+- Where: the pattern of each `switch` case item, of an `if`/`guard`/`while case` condition, and of
+  `for case`. Not `catch` clauses, `where` clauses, or the expression after `=`.
+- Inside a pattern, a case reference is `.N` or `T.N`, also as the callee of a payload pattern
+  `.N(…)`, recursively inside tuples, payload arguments and `let`/`var` binding patterns.
+- `T.N` with T a manifest type (unique by Yiddish name): the case entries with the context and
+  base name N in T's namespace. `.N`: all case entries with the context and base name N. Either
+  way the base name is written in English only when every such entry has the same English base
+  name.
+- Skipped when the file declares an enum case named N. Payload labels, generic qualifiers
+  (`T<…>.N`), optional patterns (`.N?`) and case references outside patterns (`== .N`, `= .N`)
+  are left as written.
+
+**`variadic` (task 0095).**
+- The manifest records a variadic function as `unwrapped`, with no Yiddish name. The CLI computes
+  `ModeCDictionaries.variadics` once with `BibliotekManifest.variadicEntries(converter:)` over the
+  compiled lexicon (`CompiledBibliotek.variadics`), the same word lookup A→B uses, so the names
+  agree. An item with a word the lexicon lacks gets no entry.
+- A call `N(…)` matches entries whose namespace is a module (no `.`); `M.N(…)` with M a manifest
+  module's Yiddish name matches that module's entries; any other `x.N(…)` matches entries whose
+  namespace is a type. N must equal the entry's Yiddish base name and every argument label of the
+  call must be one of the entry's Yiddish labels; the first such entry wins.
+- Rewrite: the base name and those labels. Skipped when the file declares a name N anywhere.
+  An unqualified call `N(…)` is also skipped when the file imports a module that is neither a
+  manifest module nor the umbrella (by its Mode B name): that module may declare N itself, as the
+  W04 fixtures' stand-in wrapper `״פרוב־יסוד` declares `דרוקן`. Bare references
+  (`לאָז f = דרוקן`) are not rewritten.
+
 ---
 
 ## 5. The source map
@@ -501,7 +556,7 @@ The CLI stays hand-parsed (D-0015 point 2). New and changed commands:
 
 ```
 gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]...
-gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [-- <swiftc argument>...]
+gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]
 gikh fallbacks --check <tasks-directory> [<file.yaml>...]
 ```
 
@@ -543,12 +598,36 @@ Standalone, for single files (design doc). In W04 it takes one `.gikh` file.
 4. Removes the temporary directory on every exit path, and exits with swiftc's status (1 for a B→C
    or fallback-file error, reported as in §8.1).
 
-**ביבליאטעק and `--`.** The design doc says `gikh compile` links ביבליאטעק. Until W07 there is
-none, so a program that imports a wrapper module gets it through `--`: the caller builds the module
-(for example `swiftc -parse-as-library -emit-library -static -emit-module -module-name _פרוב_יסוד …`)
-and passes `-- -I <dir> -L <dir> -l_פרוב_יסוד`. W07 adds ביבליאטעק's own `-I`/`-L`/`-l` before the
-caller's arguments; the command line stays the same. (Verified with Swift 6.4.2: a static library
-and module named `_פרוב_יסוד` link this way.)
+**ביבליאטעק (D-0071, amending "always links").** `gikh compile` links the built library when it
+finds it:
+
+- **Where.** The directory given with `--bibliotek <dir>` (relative to the working directory);
+  otherwise the directory of the running `gikh` executable, symlinks resolved
+  (`Bundle.main.executableURL`). Nothing else is searched.
+- **Found** means the directory holds `<umbrella>.swiftmodule` and `lib<umbrella>.a`, where
+  `<umbrella>` is the compiled name of the manifest's `umbrella` (`ביבליאָטעק`). An ordinary
+  `swift build` (or `swift build --product ביבליאָטעק`) of the Gikh package puts both next to `gikh`;
+  `swift build --product gikh` alone does not.
+- **When found,** step 1 also writes `_GikhImplicitImports.swift` into the temporary directory (the
+  text `gikh implicit-imports` writes, docs/bibliotek-generator.md §16.1 item 3) and step 2 passes,
+  after `-o <tmp>/executable` and before the caller's `--` arguments,
+  `<tmp>/_GikhImplicitImports.swift -I <dir> -L <dir> -l<umbrella>`. The implicit import is added
+  whenever the library is linked, never by guessing which names the program uses. No Mode C line
+  moves, and the file is never named in diagnostics.
+- **`--bibliotek <dir>` without the library** exits 1 before B→C and before the compiler, with one
+  line: `gikh: --bibliotek <dir>: no built ביבליאָטעק there (no <missing file>); build it with
+  'swift build --product ביבליאָטעק' in the Gikh package and pass its bin directory ('swift build
+  --show-bin-path')`.
+- **Not found and no option:** it compiles as without the library (no implicit file, no `-I`/`-L`).
+  If the compiler then fails, one line follows the rewritten diagnostics: `gikh: note: ביבליאָטעק is
+  not linked: no built library next to gikh in <dir>; build it with 'swift build --product
+  ביבליאָטעק' in the Gikh package, or pass --bibliotek <dir>`. A successful compile prints nothing more.
+- An installed `gikh` needs the library's bin-directory files beside it, or `--bibliotek`. The
+  modules have no `.swiftinterface`, so they work only with the compiler that built them.
+
+A program can still bring its own wrapper modules through `--`: the caller builds the module (for
+example `swiftc -parse-as-library -emit-library -static -emit-module -module-name _פרוב_יסוד …`) and
+passes `-- -I <dir> -L <dir> -l_פרוב_יסוד`, as W04.7 does. They link alongside ביבליאטעק.
 
 Nothing is written next to the source or in the working directory; the executable goes only to
 `-o`.

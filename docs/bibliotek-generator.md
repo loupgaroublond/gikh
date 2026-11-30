@@ -981,8 +981,11 @@ B→C needs only `NameMap`s and two small lookups, all from texts:
    W04's invariant "Mode B line *L* is Mode C line *L* + 1" (docs/b-to-c.md §1.1), its source map
    needs no entry for it, and C→B and `gikh verify` have nothing to undo. The file is written
    only when the manifest has a `Swift` module and the target depends (directly or through
-   another target) on the `ביבליאָטעק` product; `gikh compile` always links ביבליאטעק, so it
-   always adds it. The file name is reserved: a `.gikh` file named `_GikhImplicitImports.gikh`
+   another target) on the `ביבליאָטעק` product. `gikh compile` adds it exactly when it links
+   ביבליאטעק, which it does when the built library is next to the running `gikh` (symlinks
+   resolved) or in the directory given with `--bibliotek` (D-0071, amending "always links";
+   docs/b-to-c.md §8.2). With no library found it compiles without the file and, if the
+   compiler fails, adds a note saying how to build the library. The file name is reserved: a `.gikh` file named `_GikhImplicitImports.gikh`
    is an error in the plugin and in `gikh compile`. Side effect, accepted: the target re-exports
    the stdlib wrapper to modules that import it, which only makes more Yiddish names visible
    there. Rejected placements (E-A2): on the directive line ("extra tokens at the end of

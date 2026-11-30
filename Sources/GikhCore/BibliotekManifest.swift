@@ -163,4 +163,37 @@ public struct BibliotekManifest: Hashable, Sendable {
                     location: nil)
             }
     }
+
+    /// The variadic table for B→C (D-0071 item 5, task 0095): one `.bibliotek` entry per
+    /// ``unwrapped`` item with reason ``UnwrappedReason/variadic``, in manifest order, with the
+    /// namespace and English signature as recorded and the Yiddish base name and each label through
+    /// `converter.toYiddish` (`_` stays `_`). An item any of whose names has a conversion issue is
+    /// left out.
+    public func variadicEntries(converter: NameConverter) -> [DictionaryEntry] {
+        unwrapped.compactMap { item in
+            guard item.reason == .variadic else { return nil }
+            func yiddish(_ english: String) -> String? {
+                let conversion = converter.toYiddish(english)
+                return conversion.issues.isEmpty ? conversion.text : nil
+            }
+            guard let base = yiddish(item.english.baseName) else { return nil }
+            var labels: [String]?
+            if let english = item.english.argumentLabels {
+                var converted: [String] = []
+                for label in english {
+                    if label == "_" {
+                        converted.append(label)
+                    } else if let word = yiddish(label) {
+                        converted.append(word)
+                    } else {
+                        return nil
+                    }
+                }
+                labels = converted
+            }
+            return DictionaryEntry(
+                dictionary: .bibliotek, namespace: item.namespace, english: item.english,
+                yiddish: Signature(baseName: base, argumentLabels: labels), location: nil)
+        }
+    }
 }
