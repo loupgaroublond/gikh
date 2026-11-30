@@ -689,3 +689,30 @@ or let the transpiler write such a call in English after asking the compiler wha
 argument has. **Cost of changing later:** moderate; the generator and, for the second choice,
 B→C.
 
+## I. The example apps (W09)
+
+From the W09 plan (`docs/w09-test-plan.md` §3; D-0073). Each has a tentative answer; none blocks.
+
+### I1. Screenshots of interactive states need Accessibility permission, and one cannot be scripted
+
+The plan takes screenshots of states that need a click, a drag or a typed key with a small helper
+that sends events to the app. macOS requires you to grant Accessibility permission, once, to the
+process that runs the GUI checks. The pinch gesture on the swiftui app's zoom screen has no public
+way to be synthesized: that one screenshot would be taken by you by hand, and the app's tag waits
+for it. **Tentative answer:** as planned; until the permission is granted, the interactive
+screenshots are queued and only the launch screenshots are taken. The alternative (launch
+arguments that put the app into each state) was rejected because it is app code written only for
+the check.
+
+### I2. Should `.gikh` file names be Yiddish?
+
+`ContentView.gikh` keeps its English stem today (the tool writes the stem it was given). The apps
+make this visible. **Tentative answer:** keep English stems; changing later is a renaming in both
+directions.
+
+### I3. Yiddish product names
+
+**Tentative answer:** the built apps and the command-line tool get Yiddish names (target and
+product); bundle identifiers stay ASCII. The cli's `commandName` string in the original changes to
+match before its final conversion.
+

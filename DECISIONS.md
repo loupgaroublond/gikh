@@ -2199,3 +2199,43 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** each closes a way for the tools to report "all Yiddish" when it is not so, which is
   what W09 will use them as evidence for.
 - **Tentative because:** the implementation follows in task 0116, tests first.
+
+## D-0073 — The W09 plan is adopted with its 30 tentative answers
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), on the design agent's plan
+  (`docs/w09-test-plan.md`; report `evidence/W09/design-report.md`; design-w09, claude-opus)
+- **Tasks:** the W09 work items P1 to P15 of the plan, §1.1
+- **Decision:** `docs/w09-test-plan.md` is the plan for W09. Its §3 lists 30 questions the design
+  leaves open, each with an answer and its reason; all 30 answers stand as tentative decisions.
+  The ones that shape the repository or change what the design says:
+  - **Q1, Q2:** the apps live in `Examples/<app>/`. The English originals are not committed (as
+    the design says); a SHA-256 list of them and the English project spec are, so the round
+    trip check works in a fresh clone.
+  - **Q3:** product and target names become Yiddish; bundle identifiers stay ASCII.
+  - **Q4:** the English scan covers comments (except a leading `MARK:` or `TODO:`); string text,
+    numbers and regex literals are not scanned (with D-0070 item 5).
+  - **Q5, Q7, Q8:** three new fallback classes, each with a task: built-in attributes
+    (`@escaping`), the compiler's `subscript(keyPath:)` label, tuple labels declared by
+    frameworks (`offset`, `element`).
+  - **Q6:** for the implicit names `error`, `newValue`, `oldValue`, Mode C writes the binding
+    out with the Yiddish name (`catch let טעות`), so no English is needed; English with a
+    fallback class only if that cannot round-trip.
+  - **Q9, Q10, Q11:** requirement fallbacks follow protocol refinement, rename argument labels,
+    and cover uses of a renamed stored property through a per-target prepass.
+  - **Q13:** Darwin's math functions are wrapped in the Foundation group.
+  - **Q21:** three checks are added to W09's exit checks: W09.0 (every app's Mode C type-checks
+    per file with 0 errors before any final conversion), W09x.11 (each call resolves to the
+    wrapper of the declaration the English call resolves to) and W09x.12 (each protocol
+    requirement is witnessed by the same declaration as in the English build).
+  - **Q22:** after a lexicon or library change the committed `.gikh` files are converted again;
+    the check that catches stale files fails on purpose until then.
+  - **Q24:** GUI checks write evidence outside the tree.
+  - **Q29:** the apps are converted in the order swiftdata, viewer, swiftui, charts, cli, each
+    with its own tag.
+- **Why:** each answer is argued in the plan. Q21 matters most: two defects found while planning
+  compile cleanly and change meaning (requirement labels not renamed; requirements reached
+  through a refined protocol missed, so the cli would silently run with ArgumentParser's default
+  configuration). A green build proves nothing about meaning without the two parity checks.
+- **For the user (QUESTIONS.md I1 to I3):** Q17 needs Accessibility permission granted once and
+  one manual screenshot; Q30 asks again whether `.gikh` file stems should be Yiddish; Q3.
