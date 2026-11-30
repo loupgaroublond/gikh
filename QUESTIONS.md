@@ -734,6 +734,18 @@ Suggested tier, low confidence: `defaults` געוויינטלעכקייטן, der
 2. The געוויינטלעך family: two yuds or the ligature?
 3. As C10.4: align `min`/`max`/`minimum`/`maximum`?
 
+### C12. Three words for the built-in attributes (task 0127)
+
+Suggested tier, prepared by the translator, merged with the other prepared words after task 0106:
+`autoclosure` אויטאָפֿאַרשליסונג (low confidence), `discardable` אַוועקוואַרפֿבאַר (medium),
+`unknown` אומבאַקאַנט (high). So `@discardableResult` reads @אַוועקוואַרפֿבאַר־רעזולטאַט and
+`@unknown default` reads @אומבאַקאַנט געוויינטלעך. Nothing waits on your answer.
+
+1. Which word for `autoclosure`? It has to be one entry, because the English is one lower-case
+   word.
+2. Should פֿאַרשליסונג be the word for `closure` itself? It is not in the lexicon yet.
+3. `discardable`: אַוועקוואַרפֿבאַר or איגנאָרירבאַר?
+
 ## I. The example apps (W09)
 
 From the W09 plan (`docs/w09-test-plan.md` §3; D-0073). Each has a tentative answer; none blocks.

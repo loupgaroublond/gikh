@@ -425,4 +425,154 @@ No build directories were created.
    מאַקסימום, `minimum` is מינדסטער and `maximum` is מאַקסימאַל. Four words for two ideas;
    should they be aligned?
 
+## Words for the built-in attributes (task 0127)
+
+This follows D-0082 items 6 and 8 and task 0127. Dictionary 5's attribute section gets each
+Yiddish attribute name from the compiled lexicon's `NameConverter`, so A→B and B→C agree. Same
+method and rules as above. Nothing in the repository was edited except this report.
+
+### What to merge (replaces the hashes above)
+
+```
+c5aab842268d98e671499280dc17dea99f9d9f4f27b1542fdaca0a4d2ccaf118  /Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/lexicon/suggested.yaml
+4ad0b7f202053f4f61adee6bf6ef4a4c26a93f9670899cbe61ad83893cdfcfa3  /Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/lexicon/candidates.yaml
+```
+
+- **Pure append to the task 0125 version.** Copies of that version are kept as
+  `prev2-suggested.yaml` and `prev2-candidates.yaml`. `new.startswith(old)` is True for both,
+  and the appends are 1249 and 2049 bytes.
+- **One more section at the end of each file:** "Words for the built-in attributes
+  (task 0127)", with 3 suggestions and 3 candidate entries.
+- **How it was generated:** by `gen-0127.py` with the input `data-0127.txt`. Output:
+  `keyword spellings checked against: 165`, `variants left out …: 0 []`,
+  `3 suggestions, 3 candidates`.
+- `canonical.yaml` is still `8fd811ad…c49c6e`.
+
+### Presence before
+
+| English | Before |
+|---|---|
+| autoclosure | absent from all three tiers |
+| auto | absent |
+| closure | absent (`close` → פֿאַרמאַכן, `closed` → פֿאַרמאַכט exist) |
+| discardable | absent |
+| discard | suggested אַוועקוואַרפֿן, `keyword: true` (the contextual keyword `discard`) |
+| result | suggested רעזולטאַט |
+| unknown | absent |
+| escaping | suggested אַנטלויפֿנדיק (so `@escaping` already converts) |
+| default | suggested געוויינטלעך, `keyword: true` |
+
+### `autoclosure` must be one entry
+
+- **Why.** `autoclosure` has no capital letter, so `NameConverter.toYiddish` (§5.1) reads it as
+  one lower-case segment and looks up `english == "autoclosure"`. Entries for `auto` and
+  `closure` would never be used for it.
+- **The probe confirms it.** Before this section, the warning was
+  `no lexicon word for "autoclosure"; it stays English in "autoclosure"`, one word and not two.
+- **One written word.** A word-class entry's `yiddish` cannot contain a maqaf, so the entry is a
+  single word as well.
+- **`discardableResult` needs only `discardable`.** It splits into `discardable` ^ `Result`, and
+  `result` exists. `unknown` is one word.
+
+### The three words
+
+| English | Sense | Yiddish | Origin | Confidence | Alternatives |
+|---|---|---|---|---|---|
+| autoclosure | Noun: the attribute `@autoclosure` (an argument expression wrapped in a closure automatically) | אויטאָפֿאַרשליסונג | germanic | low | אויטאָקלאָזשור, אויטאָבלאָק, זעלבסטפֿאַרשליסונג |
+| discardable | Adjective: `@discardableResult`, a result the caller may ignore | אַוועקוואַרפֿבאַר | germanic | medium | איגנאָרירבאַר, אָפּוואַרפֿבאַר |
+| unknown | Adjective: `@unknown default`, and the ordinary word | אומבאַקאַנט | germanic | high | אומבאַוווּסט |
+
+- **autoclosure.**
+  - Yiddish has no established word for a programming "closure". I built it on a proposed
+    `closure` word, פֿאַרשליסונג ("a closing, enclosure", from פֿאַרשליסן). It is a calque of
+    Russian замыкание and German Abschluss.
+  - I did not use פֿאַרמאַכן, because it is already `close`'s word.
+  - אויטאָ‑ is the usual prefix (as in אויטאָמאַטיש, `automatic`).
+  - I did **not** add `closure` itself (not asked for, and nothing selected uses it yet). If it
+    is added later, it should be פֿאַרשליסונג so the two stay a family (question 9).
+  - Variant: אויטאפארשליסונג.
+- **discardable.**
+  - It follows the lexicon's ‑באַר pattern for ‑able (שיקבאַר `sendable`,
+    איגנאָרירבאַר `ignorable`, ענדערבאַר), on the stem of `discard`'s word אַוועקוואַרפֿן.
+  - Variants: אוועקווארפבאר, אַװעקװאַרפֿבאַר, אװעקװארפבאר.
+- **unknown.**
+  - It is the standard YIVO adjective (אום‑ + באַקאַנט).
+  - Variant: אומבאקאנט.
+
+### Collisions checked
+
+- **Keyword words.** None of the three words or their variants equals any of the 165 keyword
+  spellings (`gen-0127.py`).
+- **The keyword table is unchanged.** `gikh lexicon --keyword-table` gives 115 rows, 0 issues,
+  byte-identical to `Sources/GikhCore/Generated/CompiledKeywordTable.swift`. So no keyword
+  reads differently.
+- **`discard`'s stem.** אַוועקוואַרפֿבאַר contains the stem of the keyword word אַוועקוואַרפֿן,
+  but it is a different token. The keyword table and the parser compare whole tokens.
+- **Existing entries.** No official spelling or variant equals another entry's. The merge check
+  finds 0 hard problems, and `near.py` finds nothing within unpointed edit distance 1 for any of
+  the three.
+
+### Checks (task 0127)
+
+```
+$ gikh lexicon --check /Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/lexicon
+/Users/yankee/.claude/jobs/7b2fa5e1/tmp/translate-d/lexicon: 1042 entries, 1098 candidates, no conflicts
+exit 0
+$ cd translate-d/root && gikh lexicon --keyword-table lexicon > ../kwtable-0127.swift
+keyword table: 115 rows (32 canonical, 83 suggested) of 115 keywords, 0 issues
+$ cmp ../kwtable-0127.swift Sources/GikhCore/Generated/CompiledKeywordTable.swift
+(identical)
+```
+
+`probe-0127/probe.swift` uses `@discardableResult`, `@autoclosure`, `@escaping` and
+`@unknown default`.
+
+- **With the task 0125 lexicon:** `3 names stay English; untranslated words: discardable, autoclosure, unknown`.
+- **With the prepared lexicon:** `to-yiddish: 1 files, 0 names stay English; untranslated words: none`.
+  The output, with bidi marks stripped:
+
+```
+ענומעראַציע ״ריכטונג { פֿאַל לינקס, רעכטס }
+@אַוועקוואַרפֿבאַר־רעזולטאַט
+פֿונקציע קאָנטראָלירן(_ ווערט: @אויטאָפֿאַרשליסונג () -> ״בול, _ פּעולה: @אַנטלויפֿנדיק () -> ״תּוהו) -> ״בול {
+    צוריק ווערט()
+}
+פֿונקציע נאָמען(_ ריכטונג: ״ריכטונג) -> ״גאַנץ {
+    וועקסל ריכטונג {
+    פֿאַל .לינקס: צוריק 1
+    @אומבאַקאַנט געוויינטלעך: צוריק 0
+    }
+}
+```
+
+- **Round trip:** `to-english` back gives `0 ambiguous places`, and the result is identical to the
+  original (`diff` empty).
+- **Not covered:** Mode B → Mode C for these attributes. That is task 0127's dictionary 5 section,
+  which the implementer's lane generates from this lexicon.
+- **Note for that lane:** `@escaping` → `@אַנטלויפֿנדיק` uses the existing `escaping` entry.
+  `@Sendable` will use the existing `sendable` שיקבאַר; it is written ״שיקבאַר, because the
+  capital S gets the leading ״.
+  Checked with `probe-0127s/s.swift`, which converts
+  `func run(_ work: @Sendable () -> Void) {}` to `פֿונקציע לויפֿן(_ work: @״שיקבאַר () -> ״תּוהו) {}`
+  (`work` is only the probe's parameter name).
+
+New scratch files:
+- `gen-0127.py`, `data-0127.txt`, `gen-0127.out`, `rows-0127.json`, `dropped-0127.json`;
+- `prev2-suggested.yaml` and `prev2-candidates.yaml`;
+- `kwtable-0127.swift` and `kwtable-0127.err`;
+- `probe-0127/`, `out-0127-before/`, `out-0127/`, `out-0127-en/`.
+
+No build directories were created.
+
+### Questions for the user (task 0127)
+
+8. **`autoclosure`: which word?**
+   - אויטאָפֿאַרשליסונג (my choice, low confidence);
+   - the loan אויטאָקלאָזשור;
+   - אויטאָבלאָק, built on `block` בלאָק.
+9. **A word for `closure` itself.** I propose פֿאַרשליסונג so that `closure` and `autoclosure`
+   stay a family. Is that the word you want for Swift's closures? It is not added yet.
+10. **`discardable`: אַוועקוואַרפֿבאַר or איגנאָרירבאַר?** The first is built on `discard`'s
+    word; the second is "ignorable".
+
 VERDICT: DONE
