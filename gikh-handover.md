@@ -430,7 +430,8 @@ desktop, another app or anything else outside the app's own window does not go i
 repository: the repository is public (2026-11-30: an open panel listing the user's `~/Documents`
 was pushed).
 
-At most 4 heavy builds and 2 full check runs run at once (D-0091): beyond that the machine only
+About two working lanes run at a time (D-0094, the user's instruction after the usage allowance
+ran out four times in one day). At most 4 heavy builds and 2 full check runs run at once (D-0091): beyond that the machine only
 gets slower (load 230 to 480 on 10 cores was measured with 9 to 14 building lanes). Parallel lanes
 are otherwise safe: nothing shared between workspaces breaks a build.
 

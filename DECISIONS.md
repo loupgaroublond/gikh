@@ -2734,3 +2734,18 @@ Newest entries are at the bottom. IDs are never reused.
 - **Result on the apps:** scan and audit tables of all five apps are byte-identical before and
   after, so the W08 goldens do not move because of this task.
 - **Tentative because:** the independent review has not run yet.
+
+## D-0094 — About two working lanes at a time (the user's instruction to throttle)
+
+- **Date:** 2026-12-01
+- **Decided by:** the user ("When you come back, throttle yourself a bit"), after the usage
+  allowance ran out and cut off every lane for the fourth time in a day; the number is the
+  orchestrator's reading of "a bit"
+- **Replaces:** the earlier "limits removed, go hardcore"; narrows D-0091's cap of four builds
+- **Decision:** about two working lanes run at a time, on the critical path; reviewers and tests
+  authors count. The rest wait in the order written in PROGRESS.md. Briefs ask for economy: no
+  exploratory work beyond the task, one build at a time.
+- **Order now:** (1) the W09 B→C lane finishes its rebase and regeneration, then merges;
+  (2) the W08 goldens' final regeneration, lock and `w08-done`; then (3) the W09 checks' fixes
+  and their re-review; (4) the independent review of tasks 0106 and 0121; (5) the generator lane
+  for tasks 0110 and 0125 with the translator's words, then `w07-done`.

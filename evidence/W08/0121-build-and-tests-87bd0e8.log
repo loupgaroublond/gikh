@@ -1,0 +1,13 @@
+Mon Nov 30 22:43:56 UTC 2026
+lock: 813 locked file(s) verified
+build exit 0
+✘ Suite W09_2_ImplicitNames failed after 5.900 seconds with 16 issues.
+✘ Suite W09_1_RequirementContexts failed after 5.900 seconds with 19 issues.
+✘ Suite T0120_QualifiedVariadic failed after 5.900 seconds with 4 issues.
+✘ Suite W09_5_TupleLabels failed after 5.901 seconds with 6 issues.
+✘ Suite T0120_OwnStaticMembers failed after 5.901 seconds with 3 issues.
+✘ Suite W09_4_Attributes failed after 5.901 seconds with 12 issues.
+✘ Suite W09_3_BuiltinLabel failed after 5.901 seconds with 6 issues.
+✘ Test run with 827 tests in 115 suites failed after 9.726 seconds with 66 issues.
+Mon Nov 30 22:55:04 UTC 2026
+FINISHED
