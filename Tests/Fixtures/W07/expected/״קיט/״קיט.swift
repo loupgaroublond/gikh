@@ -12,7 +12,7 @@ public typealias ״זייט = Kit::Side
 
 public typealias ״קראם = Kit::Store
 
-@_disfavoredOverload @_transparent public func מאך־קעסטל(ווערט value: Swift::Int) -> Kit::Box<Swift::Int> {
+@_transparent public func מאך־קעסטל(ווערט value: Swift::Int) -> Kit::Box<Swift::Int> {
     Kit::makeBox(value: value)
 }
 
@@ -22,31 +22,31 @@ extension Kit::Box {
 
 extension Kit::Box {
     @discardableResult
-    @_disfavoredOverload @_transparent public func צאל(פון item: Swift::Int) -> Swift::Int {
+    @_transparent public func צאל(פון item: Swift::Int) -> Swift::Int {
         self.count(of: item)
     }
 }
 
 extension Kit::Box {
-    @_disfavoredOverload @_transparent public init(ווערט value: Value) {
+    @_transparent public init(ווערט value: Value) {
         self.init(value: value)
     }
 }
 
 extension Kit::Box {
-    @_disfavoredOverload @_transparent public func מאפע<T>(_ transform: (Value) throws -> T) rethrows -> Kit::Box<T> {
+    @_transparent public func מאפע<T>(_ transform: (Value) throws -> T) rethrows -> Kit::Box<T> {
         try self.map(transform)
     }
 }
 
 extension Kit::Box {
-    @_disfavoredOverload @_transparent public mutating func אפשטעל(צו value: Value) {
+    @_transparent public mutating func אפשטעל(צו value: Value) {
         self.reset(to: value)
     }
 }
 
 extension Kit::Box {
-    @_disfavoredOverload public subscript(שפאלט index: Swift::Int) -> Value {
+    public subscript(שפאלט index: Swift::Int) -> Value {
         @_transparent get {
             self[slot: index]
         }
@@ -57,7 +57,7 @@ extension Kit::Box {
 }
 
 extension Kit::Box {
-    @_disfavoredOverload public var ווערט: Value {
+    public var ווערט: Value {
         @_transparent get {
             self.value
         }
@@ -68,7 +68,7 @@ extension Kit::Box {
 }
 
 extension Kit::Shape {
-    @_disfavoredOverload public var שטח: Swift::Double {
+    public var שטח: Swift::Double {
         @_transparent get {
             self.area
         }
@@ -76,19 +76,19 @@ extension Kit::Shape {
 }
 
 extension Kit::Shape {
-    @_disfavoredOverload @_transparent public func באשרייב() -> Swift::String {
+    @_transparent public func באשרייב() -> Swift::String {
         self.describe()
     }
 }
 
 extension Kit::Side {
-    @_disfavoredOverload @_transparent public static func אייגן(_ p0: Swift::Int) -> Self {
+    @_transparent public static func אייגן(_ p0: Swift::Int) -> Self {
         .custom(p0)
     }
 }
 
 extension Kit::Side {
-    @_disfavoredOverload public static var פארנט: Self {
+    public static var פארנט: Self {
         @_transparent get {
             .leading
         }
@@ -96,7 +96,7 @@ extension Kit::Side {
 }
 
 extension Kit::Side {
-    @_disfavoredOverload public static var הינטן: Self {
+    public static var הינטן: Self {
         @_transparent get {
             .trailing
         }
@@ -104,7 +104,7 @@ extension Kit::Side {
 }
 
 extension Kit::Store {
-    @_disfavoredOverload @_transparent public func לאד() async throws -> Swift::Int {
+    @_transparent public func לאד() async throws -> Swift::Int {
         try await self.load()
     }
 }

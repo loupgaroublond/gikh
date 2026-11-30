@@ -29,8 +29,8 @@ import GikhCore
             line11: "  - {namespace: Kit.Box, english: \"reset(to:)\", senses: {reset: restart}}")
         let generation = try W07.generate(selection: selection)
         let wrapper = try W07.replacingLine(
-            "    @_disfavoredOverload @_transparent public mutating func אפשטעל(צו value: Value) {",
-            with: ["    @_disfavoredOverload @_transparent public mutating func נייסטארט(צו value: Value) {"],
+            "    @_transparent public mutating func אפשטעל(צו value: Value) {",
+            with: ["    @_transparent public mutating func נייסטארט(צו value: Value) {"],
             in: try W07.expectedWrapper())
         let manifest = try W07.replacingLine(
             "  - {namespace: \"Kit.Box\", english: \"reset(to:)\", yiddish: \"אפשטעל(צו:)\", kind: func}",
