@@ -158,6 +158,15 @@ fixes the example apps force in W09. The GUI checks that were queued behind the 
 
 ## Running right now
 
+**If the machine went down (on battery since 2026-11-30 ~17:00Z):** nothing is lost that is on
+disk. Pushed head is `97d6e27`. In the main working copy, uncommitted on purpose: the 42 files of
+the W09 B→C tests (verified against `evidence/W09/btoc-tests-before-lock.sha256`, waiting for a
+compile check at the head in `.worktrees/verify2`, then lock: Tests, scripts, manifest, evidence
+as separate commits) and D-0082. Each lane's workspace and report file say where it stood; start a
+fresh agent per lane from its report and `evidence/handoffs/`. Still owed before `w07-done`: every
+non-GUI check at `fe33a75` (log `$CLAUDE_JOB_DIR/tmp/verify-regen-checks.log`) and the three GUI
+checks (W01.6, W01.8, W04.4b; take the screen only under `$CLAUDE_JOB_DIR/tmp/gui.lock`).
+
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
 orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T16:35Z (every agent was cut off by the usage limit from about 07:10Z to 16:25Z; four were resumed, three hand over by braindump for context size):
