@@ -36,3 +36,5 @@ From the W08 implementation report §7 and §9; rule in D-0069 (tentative).
 - From the W05 full check run of 2026-11-30: check W04.5 does not keep the xcodebuild output when
   its xcodebuild step fails, so a failure cannot be diagnosed afterwards (a locked script: a
   reviewed lock change).
+
+- From the regeneration of 2026-11-30: `Foundation.NSRange init(_:in:)` cannot be selected. `gikh bridge` refuses it as "in no interface": `NSRange` is a typealias and the initializer is declared on the underscored `_NSRange`. It needs a generator or selection rule (alias namespaces, or underscored types), not a word. D-0069 item 4 asked for it; until this is settled the apps' use of it stays a fallback.

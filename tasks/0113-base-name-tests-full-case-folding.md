@@ -1,9 +1,9 @@
 +++
 id = "0113"
 title = "Base-name tests do not pin full case folding"
-status = "closed"
+status = "done"
 waypoint = "W09"
-kind = "test-gap"
+kind = "test"
 priority = 2
 owner = ""
 depends_on = ["0016"]

@@ -1,7 +1,7 @@
 +++
 id = "0016"
 title = "Build plugin: two .gikh files with the same base name collide"
-status = "closed"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 0
