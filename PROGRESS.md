@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-30T03:34Z.
+Last updated: 2026-11-30T03:47Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -162,13 +162,13 @@ its GUI check has run.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T03:21Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T03:47Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | reviewer-w07 (opus) | 0066: third review of W07 after task 0108 (D-0061, D-0062) | `.worktrees/w07-review` | `evidence/W07/review-3.md` (in the workspace) | 06:30Z |
-| checks-w07 (sonnet) | 0106: prepare, for review, the corrections of two locked checks: W07.5 step 2 (no false alarm on an app's own types) and W07.2 (compare each wrapper target's language mode with the manifest) | `.worktrees/w07-checks` | `$CLAUDE_JOB_DIR/tmp/t0106/lockchange/README.md` | 05:15Z |
-| tests-w08 (opus) | 0074: bring the 88 held W08 tests up to the head (W06 index layer, the real ביבליאָטעק, the decisions since) before they are locked | `.worktrees/w08-tests` | `evidence/W08/tests-update-report.md` (in the workspace) | 06:45Z |
+| reviewer-d0048 (opus) | Review of the prepared corrections of the locked checks W07.5 and W07.2 (task 0106; to be D-0063) | reads only | `evidence/W00/review-16-d0063.md` | 06:15Z |
+| impl-w08 (opus) | 0109: W08 implementation (`gikh scan`, `gikh audit`, the lexicon subcommands) against the 95 locked tests; the real-app goldens; the first real run of the four held checks | `.worktrees/w08-impl` | `evidence/W08/implementation-report.md` (in the workspace) | 10:45Z |
 
 **W07 is merged and checked; the independent review DISAGREES: W07 is not done.** The ביבליאָטעק generator (`gikh bridge`),
 the generated library, the manifest, dictionaries 2 and 5, the interface diff. Its 67 tests,
@@ -261,8 +261,8 @@ task 0085), and the `private(set)` fix must also cover C→B (task 0075, fixed: 
 **Prepared and waiting** (D-0034: tests join the branch only when their waypoint is next; their
 hashes are recorded on delivery):
 
-- W08: 88 tests and 50 fixtures in `.worktrees/w08-tests` (`evidence/W08/tests-report.md`), and
-  four check scripts with a goldens helper in `.worktrees/w08-checks` (`evidence/W08/checks-report.md`).
+- W08: four check scripts with a goldens helper in `.worktrees/w08-checks` (`evidence/W08/checks-report.md`),
+  locked after their first real run. (The 95 W08 tests are on the branch and locked: D-0064.)
 - Designs accepted for every waypoint through W08: W04 (D-0030), W05 (D-0035), W06 (D-0041),
   W07 (D-0033), W08 (D-0040).
 - The English originals of all five example apps, prepared for conversion: their visible text
