@@ -282,6 +282,15 @@ enum AToBConverter {
             }
         }
 
+        /// True if `token` is the platform of an availability argument: `PlatformVersionSyntax.platform`
+        /// (`macOS 27` in `@available`, `#available`, `#unavailable`, `@backDeployed(before:)`), or an
+        /// availability argument that is a bare token (`macOS` in `@available(macOS, introduced: 27)`,
+        /// `iOSApplicationExtension` in `@available(iOSApplicationExtension, unavailable)`).
+        static func isAvailabilityPlatform(_ token: TokenSyntax) -> Bool {
+            token.keyPathInParent == \PlatformVersionSyntax.platform
+                || token.keyPathInParent == \AvailabilityArgumentSyntax.argument
+        }
+
         private mutating func keyword(_ text: String, range: Range<Int>) {
             if let yiddish = dictionaries.keywords.yiddish(forEnglish: text) {
                 replacements.append(Replacement(range: range, text: yiddish))
@@ -301,7 +310,10 @@ enum AToBConverter {
             let (role, _) = ModeBRoles.role(of: token)
             let at = range.lowerBound
 
-            // 1. Kept names.
+            // 1. Kept names. A platform name in an availability argument (`@available`, `#available`,
+            // `#unavailable`, `@backDeployed(before:)`, …) is one of Swift's closed set, not a name
+            // of the program: written as it is, with no warning (D-0070 item 3, AB §4.5).
+            if Self.isAvailabilityPlatform(token) { return }
             if role == .compilationCondition {
                 warnings.append((at, .compilationCondition(name: bare)))
                 return

@@ -136,7 +136,7 @@ enum YAMLTopLevel {
     /// The file-level rules of docs/lexicon-format.md 6.1, in order. Returns the list items as
     /// entries located at their `-` lines.
     static func read(
-        _ yaml: YAMLFile, knownKeys: [String], tier: Tier?, listKey: String
+        _ yaml: YAMLFile, knownKeys: [String], tier: Tier?, listKey: String, emptyListAllowed: Bool = false
     ) throws(GikhError) -> [YAMLEntry] {
         guard let root = yaml.root, case .mapping(let mapping) = root else {
             throw .notAMapping(yaml.documentLocation)
@@ -170,6 +170,9 @@ enum YAMLTopLevel {
         }
         // the list
         guard let list = lookup(listKey) else { throw .missingKey(yaml.documentLocation, key: listKey) }
+        // An empty list key (`names:` with nothing, or only a comment, after it; or `~`/`null`)
+        // is no entries where the caller allows it (the project dictionary, D-0070 item 2).
+        if emptyListAllowed, isNull(list.value) { return [] }
         guard case .sequence(let sequence) = list.value else {
             throw .wrongType(yaml.location(yaml.line(of: list.key)), key: listKey, expected: .list)
         }
@@ -180,5 +183,12 @@ enum YAMLTopLevel {
             entries.append(YAMLEntry(mapping: itemMapping, location: location))
         }
         return entries
+    }
+
+    /// A plain scalar that YAML reads as null: nothing, `~`, `null`, `Null` or `NULL`. A quoted
+    /// scalar (`""`) is a string, not null.
+    private static func isNull(_ node: Node) -> Bool {
+        guard case .scalar(let scalar) = node, scalar.style == .plain else { return false }
+        return ["", "~", "null", "Null", "NULL"].contains(scalar.string)
     }
 }

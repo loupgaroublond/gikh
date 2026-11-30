@@ -38,8 +38,69 @@ enum BToAConverter {
         }
         // 3. Output.
         let text = converter.run()
-        return BToAResult(
-            text: text, warnings: warnings + converter.warnings, keywordVariants: formatted.keywordVariants)
+        // The converter's positions are in the formatted text; every field of a warning's position
+        // refers to the input (D-0070 item 4, AB §7). `indexNotUsable` is at 1:1 of both.
+        let map = InputPositions(input: modeB, formatted: formatted.text)
+        let converted = converter.warnings.map { ABWarning(kind: $0.kind, position: map.inInput($0.position)) }
+        return BToAResult(text: text, warnings: warnings + converted, keywordVariants: formatted.keywordVariants)
+    }
+
+    /// Maps a position in B→A's formatted text back to the input. fmt changes only the spelling of
+    /// words and the bidi markers in code, never the token structure (ModeBFormatter.emptyKeywords),
+    /// so the tokens of both texts other than markers and whitespace pair one to one. A position at
+    /// or inside such a token maps to the same scalar distance from the start of its partner
+    /// (clamped to the partner's end: a respelled word may be shorter). Every B→A warning is at the
+    /// start of a word token.
+    struct InputPositions {
+        /// (formatted token, input token) pairs, in text order; empty when the texts are equal or
+        /// do not pair (then positions are returned unchanged).
+        private let pairs: [(formatted: ModeBToken, input: ModeBToken)]
+
+        init(input: String, formatted: String) {
+            guard !HebrewText.sameScalars(input, formatted),
+                let a = try? ModeBFormatter.lexer.lex(input).tokens.filter(Self.isPaired),
+                let b = try? ModeBFormatter.lexer.lex(formatted).tokens.filter(Self.isPaired),
+                a.count == b.count, zip(a, b).allSatisfy({ $0.kind == $1.kind })
+            else {
+                pairs = []
+                return
+            }
+            pairs = Array(zip(b, a)).map { (formatted: $0.0, input: $0.1) }
+        }
+
+        private static func isPaired(_ token: ModeBToken) -> Bool {
+            switch token.kind {
+            case .marker, .whitespace: return false
+            default: return true
+            }
+        }
+
+        func inInput(_ position: TextPosition) -> TextPosition {
+            // The last pair whose formatted token starts at or before `position`.
+            var low = 0
+            var high = pairs.count
+            while low < high {
+                let mid = (low + high) / 2
+                if pairs[mid].formatted.range.start.offset <= position.offset { low = mid + 1 } else { high = mid }
+            }
+            guard low > 0 else { return position }
+            let pair = pairs[low - 1]
+            guard position.offset < pair.formatted.range.end.offset || position.offset == pair.formatted.range.start.offset
+            else { return position }
+            let distance = position.offset - pair.formatted.range.start.offset
+            var result = pair.input.range.start
+            for scalar in pair.input.text.unicodeScalars.prefix(distance) {
+                result.offset += 1
+                result.utf8Offset += UTF8.width(scalar)
+                if scalar == "\n" {
+                    result.line += 1
+                    result.column = 1
+                } else {
+                    result.column += 1
+                }
+            }
+            return result
+        }
     }
 
     /// A signature group (§6.2 step 3).

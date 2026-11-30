@@ -77,7 +77,7 @@ enum ProjectDictionaryLoader {
     /// The validated entries of a project dictionary, in file order (docs/lexicon-format.md 8).
     static func entries(_ source: SourceText) throws(GikhError) -> [DictionaryEntry] {
         let yaml = try YAMLFile(source)
-        let items = try YAMLTopLevel.read(yaml, knownKeys: ["format", "names"], tier: nil, listKey: "names")
+        let items = try YAMLTopLevel.read(yaml, knownKeys: ["format", "names"], tier: nil, listKey: "names", emptyListAllowed: true)
         var result: [DictionaryEntry] = []
         for item in items {
             let location = item.location

@@ -376,11 +376,15 @@ func toEnglishCommand(_ arguments: [String]) -> Int32 {
         do {
             index = try CompilerIndex.load(storePath: absoluteURL(store).path)
         } catch {
+            // D-0070 item 1: an unusable store is one warning per run; the files are then
+            // converted without the index, as without the option (AB §6.4).
             switch error {
-            case .libraryNotFound(let detail): printError("gikh: to-english: cannot load libIndexStore: \(detail)")
-            case .storeUnreadable(let path, let message): printError("gikh: to-english: cannot read the index store \(path): \(message)")
+            case .libraryNotFound(let detail):
+                printError("gikh: to-english: warning: cannot load libIndexStore (\(detail)); going on without the index")
+            case .storeUnreadable(let path, let message):
+                printError("gikh: to-english: warning: cannot read the index store \(path) (\(message)); going on without the index")
             }
-            return 1
+            index = nil
         }
     }
     var failed = false

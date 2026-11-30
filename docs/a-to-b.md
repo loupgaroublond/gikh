@@ -208,10 +208,17 @@ with small tables).
 ### 4.5 What A→B never translates
 
 String text (§2), comments (including `MARK:` and `TODO:`, design doc exceptions), regex
-literals, `#if` condition names (§4.2), numbers, `$0`, `_`, operators. Platform names in
-`@available(macOS 27, *)` are `other`-role identifiers and are translated like any name if the
-lexicon has them; none occurs in the apps (they would need dictionary-5 treatment in B→C, as
-`#if` names do; question Q3).
+literals, `#if` condition names (§4.2), numbers, `$0`, `_`, operators, and **platform names in
+availability arguments** (D-0070 item 3): the platform of each `PlatformVersionSyntax` (`macOS` in
+`macOS 27`) and each availability argument that is a bare token (`macOS` in
+`@available(macOS, introduced: 27)`, `iOSApplicationExtension` in
+`@available(iOSApplicationExtension, unavailable)`, `*`), inside `@available(…)`, `#available(…)`,
+`#unavailable(…)`, `@backDeployed(before: …)` and any other attribute whose arguments are
+platform versions (`@_originallyDefinedIn`). They are Swift's closed set, not the program's names:
+A→B writes them as they are, with no warning, even when the lexicon has every word of them, so
+B→A and B→C copy them unchanged and Mode C compiles. The same identifiers elsewhere
+(`let macOS = 1`) are ordinary names. The attribute and `#` keyword words themselves
+(`available`) follow the ordinary rules (§4.4, §4.2).
 
 ### 4.6 Formatting
 
@@ -270,6 +277,11 @@ tables cannot derive, so a lexicon change regenerates everything else.
   English reading."`). It creates the file when there are additions and no file. It never edits or
   removes an existing line. `names` must be the file's last top-level key and must not be written
   `names: []`; otherwise nothing is written and the command fails.
+- **An empty `names:`** (nothing, or only a comment, after the colon; or the plain null `~`/`null`)
+  is an empty dictionary: it loads with no entries (D-0070 item 2). The writer's own skeleton,
+  `format: 1\nnames:\n`, is such a file, and `to-yiddish --project` appends to it. A quoted
+  `names: ""` and any other scalar stay errors (`names` must be a list). Lexicon tier files still
+  refuse an empty `entries:`.
 - Without `--project`, additions cannot be recorded: each is printed as a warning and the command
   exits 1, because B→A of that output would not be exact.
 - `gikh to-english --project <dir>` reads it the same way. It never writes it.
@@ -394,13 +406,24 @@ a partial one (a failed build can still write records, R§2.5; occurrences that 
 are used). Every spot the dictionaries leave ambiguous and the index does not settle gets the first
 candidate and a warning with its position and every candidate's English (W06.4).
 
+`--index-store` that cannot be used (no store at the path, an unreadable store, or no
+`libIndexStore.dylib` in the active toolchain) is the same as no index (D-0070 item 1):
+`gikh to-english` prints one line `gikh: to-english: warning: cannot read the index store <path>
+(<reason>); going on without the index` or `gikh: to-english: warning: cannot load libIndexStore
+(<reason>); going on without the index` before any file is converted, once per run, then converts
+every file without the index and exits as it would without the option.
+
 ---
 
 ## 7. Warnings
 
 Printed by the commands as `<file>:<line>:<column>: warning: <message>` on standard error, where
 `<file>` is the input path as given and the position is the start of the name in the input file
-(1-based; columns in Unicode scalars; in Mode B, markers count, as everywhere in Gikh, B8).
+(1-based; columns in Unicode scalars; in Mode B, markers count, as everywhere in Gikh, B8). For
+B→A, every field of `ABWarning.position` (`line`, `column`, `offset`, `utf8Offset`) refers to the
+input, also when the input is not in fmt form (D-0070 item 4): B→A works on its own fmt of the
+input and maps each position back by pairing the tokens of both texts other than markers and
+whitespace (fmt changes only word spellings and markers in code, never the token structure).
 `ABWarning.message` is exactly:
 
 ### 7.1 A→B
@@ -497,7 +520,8 @@ do not fail it: W06.5 asks that missing words be reported, not refused); 1 on an
 
 Mode B → B→A; Mode C → C→B then B→A; Mode A → copied. Writes `<stem>.swift`. Keyword variants
 (§7.3) are printed with the input path, before the file's `ABWarning` lines.
-`--index-store <dir>`: the store (§6.3), read once with `CompilerIndex.load`. `gikhPath` for each
+`--index-store <dir>`: the store (§6.3), read once with `CompilerIndex.load`; a store that cannot
+be used gives one warning and the run goes on without it (§6.4). `gikhPath` for each
 `.gikh` file is its absolute standardized path, the path the plugin passes to B→C (BC §8.1). Exit
 codes as `to-yiddish`.
 
@@ -619,8 +643,8 @@ Points this document left open or stated slightly differently, as the code does 
    plain or dotted name) gets no entry. Entries with the same namespace and English signature are
    added once.
 4. **`ProjectDictionary.appending([], to: nil)`** returns `format: 1\nnames:\n` without loading
-   it (the loader does not accept an empty `names` value as a list); with entries the result is
-   always loaded and checked.
+   it; with entries the result is always loaded and checked. Since D-0070 item 2 the loader
+   accepts that skeleton as an empty dictionary (§5.3).
 5. **Keyword tokens outside the table's spellings** (`@available` arguments such as `deprecated`,
    `message`, …) are copied as English with no warning; a token whose spelling is one of
    `SwiftKeywords.all` but has no row is copied with an `untranslatedWord` warning.
