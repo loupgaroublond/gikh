@@ -9,7 +9,7 @@ owner = ""
 depends_on = []
 created = 2026-11-30T05:45:00Z
 updated = 2026-11-30T05:45:00Z
-evidence = []
+evidence = ["evidence/W00/parallel-builds-report.md"]
 closed_reason = "Report evidence/W00/parallel-builds-report.md; caps recorded as D-0091"
 +++
 
