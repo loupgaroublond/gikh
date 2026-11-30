@@ -734,7 +734,9 @@ directions.
 product); bundle identifiers stay ASCII. The cli's `commandName` string in the original changes to
 match before its final conversion.
 
-### I4. Should the example apps lay out right to left?
+### I4. Should the example apps lay out right to left? (answered: yes, D-0079)
+
+**Answered by the user on 2026-11-30: yes.** The original entry follows.
 
 The English originals, launched on 2026-11-30, show Yiddish text in a left-to-right window: the
 sidebar on the left, titles at the left edge (`evidence/W09/*/mode-a/launch.png`). macOS chooses

@@ -29,7 +29,7 @@ from the apps' sources.
 1. **Layout direction.** The apps show Yiddish text in a left-to-right layout: the sidebar is on
    the left and titles sit at the leading (left) edge. The system lays windows out by the
    user's language, and these runs used the machine's English setting. Whether the example apps
-   should force a right-to-left layout is not decided anywhere (QUESTIONS.md I4).
+   should force a right-to-left layout was question I4; the user has since decided they lay out right to left (D-0079, task 0119).
 2. **charts:** the chart-type picker reads `Line`, `Area`, `Points` in English. These are the
    enum's case names shown through `rawValue.capitalized`; after conversion the case names are
    Yiddish and so is the picker (plan §1.3). To be confirmed on the Yiddish build's screenshot.

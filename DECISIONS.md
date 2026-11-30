@@ -2357,3 +2357,24 @@ Newest entries are at the bottom. IDs are never reused.
 - **Known gap:** `-I <bin directory>` shows a user program every module in that directory
   (GikhCore, SwiftSyntax, Yams), not only the library's. Task 0118.
 - **Tentative because:** the independent review has not run yet.
+
+## D-0079 — The example apps lay out right to left
+
+- **Date:** 2026-11-30
+- **Decided by:** the user, on seeing the launch screenshots of the English originals ("the
+  apps aren't also RTL, namely the sidebar is still on the left side, and not flipped, which
+  looks weird")
+- **Tasks:** tasks/0119-example-apps-right-to-left.md
+- **Answers:** QUESTIONS.md I4
+- **Decision:** every example app with a window lays out right to left: sidebar on the right,
+  toolbars, lists and controls mirrored, as a Yiddish reader expects. This holds for the
+  English originals too (their visible text is already Yiddish), so the Yiddish builds get it
+  by conversion and not by a hand edit.
+- **Mechanism: not settled.** Two attempts by the orchestrator on the swiftui app did not flip
+  the window on a machine whose system language is English: declaring the app's development
+  language as Yiddish (`CFBundleDevelopmentRegion = yi`), with and without a `yi.lproj` folder,
+  and forcing `AppleLanguages = (yi)` for the app without that folder
+  (`$CLAUDE_JOB_DIR/tmp/rtl/*.png`). Task 0119 finds the mechanism that works for SwiftUI and
+  AppKit content alike and says what it costs in wrappers and words.
+- **Why it matters beyond looks:** the viewer shows right-to-left source text; a left-to-right
+  window around it is the wrong frame for W10's screenshots.
