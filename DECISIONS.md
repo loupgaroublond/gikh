@@ -2239,3 +2239,35 @@ Newest entries are at the bottom. IDs are never reused.
   configuration). A green build proves nothing about meaning without the two parity checks.
 - **For the user (QUESTIONS.md I1 to I3):** Q17 needs Accessibility permission granted once and
   one manual screenshot; Q30 asks again whether `.gikh` file stems should be Yiddish; Q3.
+
+## D-0074 — The W07 review's smaller points: where each rule lives (tentative)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), on the tests author's report
+  (`evidence/W07/0106-tests-report.md`)
+- **Tasks:** tasks/0106-w07-review-should-fix.md
+- **Decision:**
+  1. **F7:** a generated name with a Latin letter is refused by `gikh bridge --lexicon-check`
+     (`LexiconCheck.namesWithLatinLetters(in:)`), not at generation. Only that also catches hand
+     edits and dictionary 5. `subscript` is the one exception.
+  2. **F6:** `gikh bridge --forms` requires a forwarding call's arguments to be exactly the
+     wrapper's own parameters in order; labels are not checked there; property accessors pass none.
+  3. **F9:** the attribute `swiftui.requires_constant_range` is the only marker of a
+     constant-range overload, in every group. No name list.
+  4. **H2:** an `@autoclosure` parameter is never a trailing closure. With a default it is
+     reachable through the default.
+  5. **F5:** the type of a declaration from a Clang-synthesized interface is the compiler's, not
+     the synthesizer's text. `swift-synthesize-interface` prints C `CGFloat` as `Swift.Double` in
+     the CoreFoundation and Foundation syntheses, where real doubles print the same, so the text
+     cannot tell them apart. `gikh bridge` type-checks a probe for each wrapped declaration of
+     such a synthesis whose type text has `Swift.Double` and passes the corrections to the
+     generator; they are recorded in the manifest so `--generate --check` stays reproducible.
+  6. **F10:** `docs/bibliotek-generator.md` gains the tests author's paragraph on the host and
+     SDK the generator assumes and how it fails on another.
+- **Why:** item 5: a hand-kept table of `CGFloat` declarations would drift with the SDK; today
+  three wrapped symbols are wrong (`CGPoint.x`, `CGSize.width`, `CGSize.height`), and the survey
+  found `CGFloat` to be the only typedef affected. The others are the narrowest rules that make
+  the review's reproductions fail.
+- **Follows:** a lock change to `scripts/checks/W07.8.sh` (its reader counts an `@autoclosure`
+  last parameter as a trailing closure, and would fail after the H2 fix); prepared, under
+  review, to be D-0075.
