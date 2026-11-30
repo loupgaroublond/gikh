@@ -105,21 +105,62 @@ public enum ProjectDictionaryEditor {
             addition, existing: existing, fileLabel: fileLabel, lexicon: lexicon, otherDictionaries: otherDictionaries)
     }
 
-    /// D-0072 item 1, D-0077 item 2: refuses ``LexiconAddRejection/invalid(message:)`` when the
-    /// base name of the Yiddish signature, as `fmt` writes it in official spelling (`spellings`),
-    /// is the word of a row of `keywords`. A→B never writes such a name (D-0051 item 1), so the
-    /// entry could never take effect. Argument labels are not checked: a label may be a
-    /// keyword's word (`in:`, `for:`). A compound name that only contains a keyword's word is
-    /// accepted, since A→B compares whole names.
+    /// D-0072 item 1, D-0077 item 2, D-0083 item 3: refuses
+    /// ``LexiconAddRejection/invalid(message:)`` exactly where A→B does not write the name
+    /// (`AToBConverter`, step 4), so the entry could never take effect:
+    ///
+    /// - the base name of the Yiddish signature, as `fmt` writes it in official spelling
+    ///   (`spellings`), is the word of a row of `keywords`, unless that row's English is the
+    ///   English base name itself (`get()` = `קריגן()`: A→B writes a name that is the keyword in
+    ///   English with the keyword's word);
+    /// - with `canFollowPound` (the name is a project macro's, which Mode B writes directly
+    ///   after `#`, D-0049): `#` + that base name is the text of a `#` row of `keywords`, unless
+    ///   the row's English is `#` + the English base name.
+    ///
+    /// Argument labels are not checked: a label may be a keyword's word (`in:`, `for:`). A
+    /// compound name that only contains a keyword's word is accepted, since A→B compares whole
+    /// names.
     public static func refuseKeywordWord(
-        _ addition: ProjectNameAddition, spellings: SpellingTable, keywords: KeywordTable
+        _ addition: ProjectNameAddition, spellings: SpellingTable, keywords: KeywordTable,
+        canFollowPound: Bool = false
     ) throws(LexiconAddRejection) {
         let spelling = ABSpelling(spellings: spellings, keywords: keywords)
-        guard let keyword = spelling.keyword(readingName: addition.yiddish.baseName) else { return }
-        throw .invalid(
-            message: "\(addition.english.text) = \(addition.yiddish.text): Mode B reads \(addition.yiddish.baseName) as "
-                + "the keyword `\(keyword.english)` (its word \(keyword.yiddish)), so A→B never writes it as a name "
-                + "(D-0072)")
+        let english = addition.english.baseName
+        let yiddish = addition.yiddish.baseName
+        // A→B leaves a name it does not translate alone, whatever it reads as.
+        if HebrewText.sameScalars(yiddish, english) { return }
+        if let keyword = spelling.keyword(readingName: yiddish), keyword.english != english {
+            throw .invalid(
+                message: "\(addition.english.text) = \(addition.yiddish.text): Mode B reads \(yiddish) as "
+                    + "the keyword `\(keyword.english)` (its word \(keyword.yiddish)), so A→B never writes it as a name "
+                    + "(D-0072)")
+        }
+        if canFollowPound, let keyword = spelling.keyword(readingName: yiddish, afterPound: true),
+            keyword.english != "#" + english
+        {
+            throw .invalid(
+                message: "\(addition.english.text) = \(addition.yiddish.text): \(english) is a macro of the project, and "
+                    + "after `#` Mode B reads \(yiddish) as the keyword `\(keyword.english)` (its text \(keyword.yiddish)), "
+                    + "so A→B never writes it as the macro's name (D-0083)")
+        }
+    }
+
+    /// True if the project's sources declare a file-scope macro that `addition` names (D-0090
+    /// item 3), which is where A→B writes the name directly after `#`:
+    ///
+    /// - `addition`'s namespace has one component (a macro is declared at file scope only), and
+    /// - a Mode A source (`modeA`, Swift texts) declares `macro <the English base name>` at file
+    ///   scope (also inside `#if` there), or a Mode B source (`modeB`, `.gikh` texts) has, outside
+    ///   every bracket, the keyword `macro` followed by the English base name or by the Yiddish
+    ///   base name (compared in official spelling).
+    ///
+    /// A Mode B text that does not lex declares nothing here. A macro that a Mode B source
+    /// already names with other Yiddish words is not recognized from that source.
+    public static func namesProjectMacro(
+        _ addition: ProjectNameAddition, modeA: [String], modeB: [String], spellings: SpellingTable,
+        keywords: KeywordTable
+    ) -> Bool {
+        LexiconEditing.namesProjectMacro(addition, modeA: modeA, modeB: modeB, spellings: spellings, keywords: keywords)
     }
 }
 

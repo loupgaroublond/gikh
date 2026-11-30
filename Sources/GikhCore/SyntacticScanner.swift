@@ -149,6 +149,102 @@ private final class NameUses: SyntaxVisitor {
         return specialization.expression
     }
 
+    /// Type sugar written as an expression (D-0083 item 2, D-0090 item 1): the type it stands
+    /// for, `Array` for `[T]`, `Dictionary` for `[K: V]`, `Optional` for `T?`, and its first
+    /// token. Nil unless every name inside is spelled like a type, so an array literal of values
+    /// (`[one]`, `[.red]`, `[1]`) is not sugar.
+    private func sugar(_ expression: ExprSyntax?) -> (name: String, token: TokenSyntax)? {
+        guard let expression, let token = expression.firstToken(viewMode: .sourceAccurate) else { return nil }
+        if let type = expression.as(TypeExprSyntax.self) {
+            if type.type.is(ArrayTypeSyntax.self) { return ("Array", token) }
+            if type.type.is(DictionaryTypeSyntax.self) { return ("Dictionary", token) }
+            if type.type.is(OptionalTypeSyntax.self) { return ("Optional", token) }
+            return nil
+        }
+        guard isTypeExpression(expression) else { return nil }
+        if expression.is(ArrayExprSyntax.self) { return ("Array", token) }
+        if expression.is(DictionaryExprSyntax.self) { return ("Dictionary", token) }
+        if expression.is(OptionalChainingExprSyntax.self) { return ("Optional", token) }
+        return nil
+    }
+
+    /// True if `expression` reads as a type: a capitalized name (also specialized, or a member
+    /// of one), or sugar or a tuple of such.
+    private func isTypeExpression(_ expression: ExprSyntax) -> Bool {
+        if let reference = expression.as(DeclReferenceExprSyntax.self) {
+            return reference.argumentNames == nil && SyntacticScanner.isCapitalized(SyntacticScanner.name(reference.baseName))
+        }
+        if expression.is(TypeExprSyntax.self) { return true }
+        if let specialization = expression.as(GenericSpecializationExprSyntax.self) {
+            return isTypeExpression(specialization.expression)
+        }
+        if let access = expression.as(MemberAccessExprSyntax.self) {
+            guard let base = access.base, access.declName.argumentNames == nil else { return false }
+            return SyntacticScanner.isCapitalized(SyntacticScanner.name(access.declName.baseName)) && isTypeExpression(base)
+        }
+        if let array = expression.as(ArrayExprSyntax.self) {
+            return array.elements.count == 1 && isTypeExpression(array.elements.first!.expression)
+        }
+        if let dictionary = expression.as(DictionaryExprSyntax.self) {
+            guard case .elements(let elements) = dictionary.content, elements.count == 1, let element = elements.first else {
+                return false
+            }
+            return isTypeExpression(element.key) && isTypeExpression(element.value)
+        }
+        if let optional = expression.as(OptionalChainingExprSyntax.self) { return isTypeExpression(optional.expression) }
+        if let tuple = expression.as(TupleExprSyntax.self) {
+            return tuple.elements.allSatisfy { isTypeExpression($0.expression) }
+        }
+        return false
+    }
+
+    /// Records the type names inside an expression that ``isTypeExpression(_:)`` accepts, as a
+    /// type position would (`?` `T` `type`; `?.A` `B` `type` for a member).
+    private func recordTypeNames(_ expression: ExprSyntax) {
+        if let reference = expression.as(DeclReferenceExprSyntax.self) {
+            let name = SyntacticScanner.name(reference.baseName)
+            if isUsable(name) { record("?", name, .type, reference.baseName) }
+        } else if let type = expression.as(TypeExprSyntax.self) {
+            walk(type.type)
+        } else if let specialization = expression.as(GenericSpecializationExprSyntax.self) {
+            recordTypeNames(specialization.expression)
+            walk(specialization.genericArgumentClause)
+        } else if let access = expression.as(MemberAccessExprSyntax.self), let base = access.base {
+            var components: [String] = []
+            var current: ExprSyntax? = base
+            while let node = current {
+                if let member = node.as(MemberAccessExprSyntax.self) {
+                    components.insert(SyntacticScanner.name(member.declName.baseName), at: 0)
+                    current = member.base
+                } else if let specialization = node.as(GenericSpecializationExprSyntax.self) {
+                    current = specialization.expression
+                } else if let reference = node.as(DeclReferenceExprSyntax.self) {
+                    components.insert(SyntacticScanner.name(reference.baseName), at: 0)
+                    current = nil
+                } else {
+                    components = []
+                    current = nil
+                }
+            }
+            let name = SyntacticScanner.name(access.declName.baseName)
+            if let first = components.first, isUsable(first), ToolingText.isIdentifier(name) {
+                record("?." + components.joined(separator: "."), name, .type, access.declName.baseName)
+            }
+            recordTypeNames(base)
+        } else if let array = expression.as(ArrayExprSyntax.self) {
+            for element in array.elements { recordTypeNames(element.expression) }
+        } else if let dictionary = expression.as(DictionaryExprSyntax.self), case .elements(let elements) = dictionary.content {
+            for element in elements {
+                recordTypeNames(element.key)
+                recordTypeNames(element.value)
+            }
+        } else if let optional = expression.as(OptionalChainingExprSyntax.self) {
+            recordTypeNames(optional.expression)
+        } else if let tuple = expression.as(TupleExprSyntax.self) {
+            for element in tuple.elements { recordTypeNames(element.expression) }
+        }
+    }
+
     private func signature(_ base: String, _ labels: [String]) -> String {
         base + "(" + labels.map { $0 + ":" }.joined() + ")"
     }
@@ -209,6 +305,18 @@ private final class NameUses: SyntaxVisitor {
             } else if isUsable(name) {
                 record("?", signature(name, callLabels), .function, reference.baseName)
             }
+        } else if let sugared = sugar(callee) {
+            // `[T](…)`, `[K: V](…)`, `T?(…)`: the initializer of the type the sugar stands for,
+            // under its spelled-out name so the manifest lookup matches (D-0090 item 1). No type
+            // row for `Array` itself: Mode B never spells that name (D-0090 item 2).
+            record("?." + sugared.name, signature("init", callLabels), .initializer, sugared.token)
+            recordTypeNames(callee)
+        } else if let access = callee.as(MemberAccessExprSyntax.self), SyntacticScanner.name(access.declName.baseName) == "init",
+            let sugared = sugar(access.base)
+        {
+            // `[T].init(…)`.
+            record("?." + sugared.name, signature("init", callLabels), .initializer, access.declName.baseName)
+            if let base = access.base { recordTypeNames(base) }
         } else if let access = callee.as(MemberAccessExprSyntax.self) {
             let member = SyntacticScanner.name(access.declName.baseName)
             let accessBase = unspecialized(access.base)

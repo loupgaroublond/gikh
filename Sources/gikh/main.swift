@@ -25,8 +25,8 @@ let usage = """
            gikh scan <project> [--built <dir>] [<project> [--built <dir>]]... [--interface <file.swiftinterface>]...
                      [--format table|yaml|diff] [--config <file>] [--manifest <file>] [--macros <file>]
                      [--selection <file>] [--lexicon <dir>] [--cache <dir>] [--dump-index]
-           gikh audit --compiled <build dir> [--project <dir>] [--config <file>] [--manifest <file>] [--macros <file>]
-                      [--cache <dir>]
+           gikh audit --compiled <dir holding the Mode C sources and their index store> [--project <dir>]
+                      [--config <file>] [--manifest <file>] [--macros <file>] [--cache <dir>]
            gikh bridge --generate [--check] | --missing-words | --forms [<dir>] | --verify-dictionary
                        | --lexicon-check | --coverage | --diff <old> <new> [--module <name>]
                        | --package-interface ArgumentParser   [--sdk <path>]

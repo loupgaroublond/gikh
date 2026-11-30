@@ -171,8 +171,10 @@ extension AuditReport {
 enum AuditSpelling {
     /// The English labels an initializer call spells (D-0072 item 2): the `label:` names at depth
     /// 1 of the argument list after the name at (line, column) (1-based, UTF-8 column), and the
-    /// labels of the trailing closures after the first one. Before the argument list it skips the
-    /// name, a generic argument list `<…>` and an explicit `.init`. Comments, string literals
+    /// labels of the trailing closures after the first one, which may start on a later line
+    /// (D-0083 item 1). Before the argument list it skips the callee (a name with a generic
+    /// argument list `<…>`, or type sugar `[T]` / `[K: V]`, then `?`: D-0083 item 2) and an
+    /// explicit `.init`. Comments, string literals
     /// (raw, multi-line, with interpolations) and nested brackets are skipped as units, so a `)`
     /// or `:` inside them is not read as part of the call.
     static func spelledLabels(in lines: [[Unicode.Scalar]], line: Int, utf8Column: Int) -> Set<String> {
@@ -353,14 +355,26 @@ struct CallLexer {
         }
     }
 
-    /// The labels of the call starting at its name (see ``AuditSpelling/spelledLabels``).
+    /// The labels of the call starting at its callee (see ``AuditSpelling/spelledLabels``): a
+    /// name, or type sugar (`[T]`, `[K: V]`), either one possibly followed by `?` (`T?`).
     mutating func callLabels() -> Set<String> {
-        guard identifier() != nil else { return [] }
-        skipTrivia(newlines: false)
-        if at() == "<" {
-            skipGenericArguments()
+        if at() == "[" {
+            // Type sugar (D-0083 item 2): the index records the initializer at the `[`. The
+            // bracket is skipped as a unit, so a tuple type's element labels inside it are not
+            // read as the call's.
+            skipGroup()
+        } else {
+            guard identifier() != nil else { return [] }
             skipTrivia(newlines: false)
+            if at() == "<" {
+                skipGenericArguments()
+            }
         }
+        // Optional sugar: `?` directly after the type (after a space it is the ternary operator).
+        if let previous = at(-1), previous != " ", previous != "\t", previous != "\n", previous != "\r" {
+            while at() == "?" { i += 1 }
+        }
+        skipTrivia(newlines: false)
         if at() == ".", at(1) == "i", at(2) == "n", at(3) == "i", at(4) == "t" {
             i += 1
             _ = identifier()
@@ -369,8 +383,10 @@ struct CallLexer {
         var labels: Set<String> = []
         if at() == "(" {
             labels = argumentLabels()
-            skipTrivia(newlines: false)
         }
+        // The first trailing closure may start on a later line, as Swift parses it (D-0083
+        // item 1). An argument list may not: a `(` on a later line starts another expression.
+        skipTrivia(newlines: true)
         guard at() == "{" else { return labels }
         skipGroup()
         // Further trailing closures: `label: { … }`, each possibly on a new line.

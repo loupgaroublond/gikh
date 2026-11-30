@@ -1,6 +1,8 @@
 // Internal: minimal YAML appends, `gikh lexicon --add`, dictionary 4 and `--suggest`
 // (docs/tooling.md §5, cited as TL §N). The public API is in LexiconTools.swift.
 
+import SwiftParser
+import SwiftSyntax
 import Yams
 
 enum LexiconEditing {
@@ -160,6 +162,83 @@ enum LexiconEditing {
             BibliotekRules.sameScalars(last.yiddish.text, addition.yiddish.text)
         else { throw .cannotAppend(file: fileLabel, key: "names") }
         return newText
+    }
+
+    // MARK: TL §5.2.2 check 3a: project macro names (D-0090 item 3)
+
+    static func namesProjectMacro(
+        _ addition: ProjectNameAddition, modeA: [String], modeB: [String], spellings: SpellingTable,
+        keywords: KeywordTable
+    ) -> Bool {
+        guard !addition.namespace.path.unicodeScalars.contains(".") else { return false }
+        let english = addition.english.baseName
+        for text in modeA where fileScopeMacros(inModeA: text).contains(where: { HebrewText.sameScalars($0, english) }) {
+            return true
+        }
+        let spelling = ABSpelling(spellings: spellings, keywords: keywords)
+        let yiddish = spelling.official(addition.yiddish.baseName)
+        for text in modeB {
+            for name in fileScopeMacros(inModeB: text, keywords: keywords)
+            where HebrewText.sameScalars(name, english) || HebrewText.sameScalars(spelling.official(name), yiddish) {
+                return true
+            }
+        }
+        return false
+    }
+
+    /// The names of the macros a Swift text declares at file scope, also inside `#if` there.
+    static func fileScopeMacros(inModeA text: String) -> [String] {
+        var names: [String] = []
+        func collect(_ items: CodeBlockItemListSyntax) {
+            for item in items {
+                if let macro = item.item.as(MacroDeclSyntax.self) {
+                    names.append(unbackticked(macro.name.text))
+                } else if let conditional = item.item.as(IfConfigDeclSyntax.self) {
+                    for clause in conditional.clauses {
+                        if case .statements(let statements)? = clause.elements { collect(statements) }
+                    }
+                }
+            }
+        }
+        collect(Parser.parse(source: text).statements)
+        return names
+    }
+
+    /// The words that follow the keyword `macro` outside every bracket of a Mode B text; none
+    /// if the text does not lex.
+    static func fileScopeMacros(inModeB text: String, keywords: KeywordTable) -> [String] {
+        guard let lexed = try? ModeBLexer(keywords: keywords).lex(text) else { return [] }
+        var names: [String] = []
+        var depth = 0
+        var afterMacro = false
+        for token in lexed.tokens {
+            switch token.kind {
+            case .whitespace, .newline, .marker, .lineComment, .blockComment: continue
+            case .punctuation:
+                if token.text == "(" || token.text == "[" || token.text == "{" { depth += 1 }
+                if token.text == ")" || token.text == "]" || token.text == "}" { depth -= 1 }
+                afterMacro = false
+            case .interpolationOpen:
+                depth += 1
+                afterMacro = false
+            case .interpolationClose:
+                depth -= 1
+                afterMacro = false
+            case .word:
+                if afterMacro {
+                    names.append(unbackticked(token.text))
+                    afterMacro = false
+                } else {
+                    afterMacro = depth == 0 && token.keywordSpelling == "macro" && !token.text.hasPrefix("`")
+                }
+            default: afterMacro = false
+            }
+        }
+        return names
+    }
+
+    private static func unbackticked(_ text: String) -> String {
+        text.hasPrefix("`") && text.hasSuffix("`") && text.count >= 2 ? String(text.dropFirst().dropLast()) : text
     }
 
     // MARK: TL §5.4.1

@@ -263,6 +263,7 @@ project's own declarations:
 |---|---|
 | a type name in a type position (`: String`, inheritance, generic arguments); each component of a member type `A.B` | `?` `A`, kind `type` (and `?.A` `B`) |
 | a call whose callee is a capitalized name `T(…)` or `T.init(…)`, also through a generic specialization (`T<A, B>(…)`, `T<A>.init(…)`) | `?` `T` `type`, and `?.T` `init(<labels>)` `init` |
+| a call whose callee is type sugar, `[T](…)`, `[K: V](…)`, `T?(…)`, or `.init` on it (`[T].init(…)`) (D-0083 item 2, D-0090 items 1–2) | `?.Array` / `?.Dictionary` / `?.Optional` `init(<labels>)` `init`, and each type name inside the sugar as a type (`?` `T` `type`; `?.A` `B` `type` for a member type `A.B`). No `?` `Array` `type` row: Mode B never spells that name |
 | any other call `f(…)` / `x.f(…)` / `.f(…)` | `?` `f(<labels>)` `func` (a lower-case callee not declared in the project) |
 | a member access that is not called, `x.p` / `.p` | `?` `p` `var` |
 | a member access or call on a capitalized name not declared in the project, `T.p` / `T.f(…)`, also through a generic specialization (`T<A>.f(…)`) | `?` `T` `type`, and `?.T` `p` `var` / `?.T` `f(<labels>)` `func` |
@@ -275,6 +276,13 @@ first trailing closure (`map { }` → `map(_:)`); later trailing closures add th
 out: names declared anywhere in the project (types, functions, properties, cases, parameters,
 locals), keywords, `self`, `Self`, `super`, `$`-names, operators, attributes with a lower-case
 name (`@main`, `@escaping`), `import` lines.
+
+Sugar is read as a type only when every name inside it is spelled like a type (capitalized, also
+specialized, a member of one, or a tuple of such), with one element (`[T]`) or one key and value
+(`[K: V]`): `[one](…)`, `[one, two].count` and `[.red]` are array literals and give no sugar row.
+Not seen: a member other than `.init` on sugar (`[T].self`, `[T].f(…)`), and a module-qualified
+specialization (`Swift.Array<Int>(…)` is read as `?` `Swift` `type` and `?.Swift`
+`Array(<labels>)` `func`; D-0081 item 6).
 
 Known limits, by construction: call-site labels are not declaration labels (`write(to:)` for
 `write(to:options:)`), defaulted arguments disappear, members are not attached to their
@@ -490,20 +498,31 @@ Rejected:
 If no occurrence file inside `<dir>` is a Mode C file, the audit stops with exit 2 (D-0072
 item 3): `gikh: audit: no Mode C file (first line #sourceLocation(file: "…", line: 1)) among the
 files the index records inside <dir>; --compiled must name the directory that holds the Mode C
-sources, not the build directory or the index store`. This happens when `--compiled` names the
-build directory or the store root (the Mode C files lie outside it, so their paths stay
-absolute), or when the build is plain Mode A. A report of "0 symbols" over no file is not a pass.
+sources, not the build directory or the index store`. This happens when `--compiled` names a
+build directory that lies beside the Mode C sources, or the store root (the Mode C files lie
+outside it, so their paths stay absolute; §4.5 says what to name), or when the build is plain Mode A. A report of "0 symbols" over no file is not a pass.
 
 Uses are collected as §3.3 step 1 (a–c) over Mode C files only, and resolved as steps 2–5.
 Initializers whose labels are all `_` (`init()`, `init(_:)`) are left out: Mode C spells only
 the type's Yiddish name for them. So is an initializer call that spells none of the
 initializer's English labels (§9 item 7; D-0072 item 2). A call keeps its row when it spells one
-anywhere: inside its argument list (also after a generic argument list `T<A, B>(…)` or an
-explicit `.init`), or as the label of a trailing closure after the first (`Button { } label: { }`,
-also on a later line). Comments, string literals (raw, multi-line, with interpolations) and
-nested brackets are read as units, so a `)` or a `label:` inside them does not count. A label
-written inside a trailing closure by another call (`VStack { Text("a").frame(alignment: …) }`)
-or by the next statement does not count either.
+in one of these places:
+
+- inside its argument list. The callee before it may be a name, a name with a generic argument
+  list (`T<A, B>(…)`), or type sugar (`[T](…)`, `[K: V](…)`, `T?(…)`, D-0083 item 2; the index
+  records a sugared call at the `[`), each also with an explicit `.init`. The `(` must follow on
+  the callee's line, as in Swift;
+- as the label of a trailing closure after the first (`Button { } label: { }`). The first
+  trailing closure may start on the callee's line or on a later one (`Button` / `{ … }` /
+  `label: { … }`, D-0083 item 1), with comments and blank lines between; so may each labelled
+  closure, and the `{` after its `label:`.
+
+Comments, string literals (raw, multi-line, with interpolations) and nested brackets are read as
+units, so a `)` or a `label:` inside them does not count; neither do a tuple type's element
+labels inside sugar (`[(count: Int, size: Int)](xs)`). A label written inside a trailing closure
+by another call (`VStack { Text("a").frame(alignment: …) }`), by the next statement, or as a
+statement label (`spacing: while …`) does not count either. What the reader does not handle is
+listed in §9 item 7.
 
 ### 4.3 Status, first match
 
@@ -537,9 +556,17 @@ rules as §3.6.1 (widths over all rows). With no row: the first line only, no em
 ### 4.5 Command line
 
 ```
-gikh audit --compiled <build dir> [--project <dir>] [--config <file>] [--manifest <file>]
-           [--macros <file>] [--cache <dir>]
+gikh audit --compiled <dir holding the Mode C sources and their index store> [--project <dir>]
+           [--config <file>] [--manifest <file>] [--macros <file>] [--cache <dir>]
 ```
+
+`--compiled` names a directory that holds both the Mode C sources and, at any depth up to
+§3.2.2's limit, their index store. For a package built through the Gikh plugin the Mode C files
+are plugin outputs inside `.build`, so `.build` or the package directory serves (W08.3 passes
+`.build`). For Mode C written by `gikh to-hybrid -o <dir>`, it is a directory that contains
+`<dir>` and the store. A build directory that lies beside the Mode C sources, or the store root
+itself, does not hold them: the audit then exits 2 with §4.2's message. Without the option:
+`gikh: audit needs --compiled <dir holding the Mode C sources and their index store>` (64).
 
 Defaults as §3.7. Exit 0 if no row is `uncovered`, 1 if one is, 2 if the store or an input
 cannot be read or no Mode C file is found (§4.2), 64 for usage. Writes only the symbol-graph cache.
@@ -598,17 +625,42 @@ The CLI prints `gikh: lexicon --add: <message>` to standard error and exits 1.
 2. the namespace is not valid namespace text (LF §7) → `invalid namespace '<namespace>'`
 3. a signature does not parse, or the two differ in shape → `invalid signature '<text>'` /
    `the signatures differ in shape: <english signature> / <yiddish signature>`
-3a. **the base name is a keyword's word** (D-0072 item 1, D-0077 item 2): the Yiddish base name,
-   whole and in official spelling (every variant the compiled spelling table records rewritten,
-   as A→B checks a name, D-0051 item 1), is the Yiddish word of a row of the compiled keyword
-   table, contextual keywords included (`פֿונקציע` func, `לאָז` let, `אויב` if, `שאַפֿן` and its
-   variant `שאפן` init, `קריגן` get) →
-   `` <english> = <yiddish>: Mode B reads <base name> as the keyword `<keyword>` (its word <keyword's word>), so A→B never writes it as a name (D-0072) ``.
-   Nothing is written. A→B never writes such a name (it keeps the English and warns
-   `keywordCollision`), so the entry could never take effect. Argument labels are not checked:
-   a label may be a keyword's word (`in:`, `for:`, `where:`), and A→B writes labels by another
-   path. A compound that only contains a keyword's word (`פֿונקציע־צאל`) is accepted, since A→B
-   compares whole names.
+3a. **the base name is a keyword's word** (D-0072 item 1, D-0077 item 2, D-0083 item 3): the
+   check is A→B's own (AB step 4), so `--add` refuses exactly the names A→B does not write. Two
+   rules, both on the Yiddish base name, whole and in official spelling (every variant the
+   compiled spelling table records rewritten, as A→B checks a name, D-0051 item 1):
+   - **a keyword's word.** The base name is the Yiddish word of a row of the compiled keyword
+     table, contextual keywords included (`פֿונקציע` func, `לאָז` let, `אויב` if, `שאַפֿן` and its
+     variant `שאפן` init, `קריגן` get), **unless the English base name is that keyword itself**:
+     `get()` = `קריגן()` is accepted, because A→B writes a name that is the keyword in English
+     with the keyword's word; `fetch()` = `קריגן()`, `Get()` = `קריגן()` and `set()` = `קריגן()`
+     are refused (the comparison is exact) →
+     `` <english> = <yiddish>: Mode B reads <base name> as the keyword `<keyword>` (its word <keyword's word>), so A→B never writes it as a name (D-0072) ``.
+   - **a `#` keyword's text, for a project macro's name only** (D-0090 item 3). `#` + the base
+     name is the text of a `#` row of the table (`#פֿאַראַן` is `#available`), unless that row's
+     English is `#` + the English base name →
+     `` <english> = <yiddish>: <english base name> is a macro of the project, and after `#` Mode B reads <base name> as the keyword `<#keyword>` (its text <#keyword's text>), so A→B never writes it as the macro's name (D-0083) ``.
+     Only a macro's name is written directly after `#`, so the rule applies only when the
+     namespace has one component (a macro is declared at file scope) and the project's sources
+     declare a file-scope macro of that name. **The sources read** are the files under
+     `--project` (dot directories and `.xcodeproj` directories skipped, as §3.4 walks a
+     project): every `.swift` file except package manifests, parsed as Mode A, where a
+     file-scope `macro <english base name>` counts, also inside `#if` at file scope; and every
+     `.gikh` file, lexed as Mode B, where the keyword `macro` outside every bracket followed by
+     the English base name, or by the Yiddish base name in official spelling, counts. They are
+     read only when the rule would refuse the name at all. A member (`App.Store.check()`), and
+     a file-scope function or property where no such macro is declared (`App.check()` =
+     `פֿאַראַן()`), are accepted, as A→B writes them.
+     **With no source, the rule refuses nothing**: a project directory that holds only
+     `לעקסיקאן.yaml`, a file that is not UTF-8 and a `.gikh` file that does not lex contribute no
+     macro, and nothing is printed about it. A macro whose declaration a `.gikh` file already
+     names with other Yiddish words is recognized only from its Mode A source. In those cases
+     the entry is written and A→B keeps the English name at each `#` use, with its
+     `keywordCollision` warning.
+
+   Nothing is written on a refusal. Argument labels are not checked: a label may be a keyword's
+   word (`in:`, `for:`, `where:`), and A→B writes labels by another path. A compound that only
+   contains a keyword's word (`פֿונקציע־צאל`) is accepted, since A→B compares whole names.
 4. the existing file does not load → `<the loader error, as gikh lexicon --check prints it>`
 5. the new entry breaks an LF §8 value rule (Latin in the Yiddish, a format character, …) →
    the same loader message
@@ -849,8 +901,16 @@ one is listed here with its reason. Decisions are recorded in `DECISIONS.md`.
    `AuditReport.droppingUnspelledInitializers(_:modeCTexts:)`. Narrowed by D-0072 item 2 (task
    0116): the call is read with a small lexer (comments, strings, interpolations and brackets as
    units) through a generic argument list and `.init`, and the labels of the later trailing
-   closures count. Not handled: a call longer than 20 000 scalars from its name is read only that
-   far.
+   closures count. Widened by D-0083 items 1 and 2 (task 0121): the first trailing closure may
+   start on a later line, and the callee may be type sugar. Not handled:
+   - a call longer than 20 000 scalars from its callee is read only that far;
+   - a regex literal in the argument list (`#/"/#`, `/…/`) is not read as a unit: a `"`, a
+     bracket or a `:` inside it is read as code, which can hide a label written after it on the
+     same call (the row is then dropped);
+   - `[T].init(…)` is recorded twice by the index, at the `[` and at `init`; both are kept, so
+     USES counts that call twice (D-0090 item 4);
+   - `T?(…)` records no initializer occurrence in Swift 6.4.2, so the reader's handling of it is
+     tested only on constructed occurrences (D-0090 item 5).
 8. **Dictionary 4 duplicate word** (§5.4.1): `duplicateSense` with
    `EntryReference(tier: .candidates, …)`, because there is no dictionary-4 tier in
    `EntryReference`.
@@ -864,7 +924,9 @@ one is listed here with its reason. Decisions are recorded in `DECISIONS.md`.
       0116 (D-0077 item 1, §5.2.3).
     - The keyword-word refusal (check 3a, task 0116) runs right after the signatures parse,
       before checks 4–9, and its text is the implementation's
-      (D-0077 item 3 leaves the wording open).
+      (D-0077 item 3 leaves the wording open). Task 0121 added A→B's exception for a name whose
+      English is the keyword itself and the `#` rule for project macro names (D-0083 item 3,
+      D-0090 item 3); the second message's text is the implementation's too.
     - Dictionary 2's source is the literal text `ביבליאטעק (dictionary 2)`, unpointed, as the
       locked test requires.
 11. **Syntactic macros** (`#Predicate`) are covered when dictionary 5 has the base name. The
@@ -882,6 +944,13 @@ one is listed here with its reason. Decisions are recorded in `DECISIONS.md`.
     instance property referenced with neither `read` nor `write` is an argument label, not a use
     (§3.3 step 1b, D-0072 item 4). That last rule is limited to instance properties (kind 19):
     an enum case or a static property is never an argument label of a memberwise initializer.
+16. **Task 0121 (the follow-ups of the review of task 0116).** The audit reads a first trailing
+    closure on a later line and a sugared callee (§4.2, §9 item 7); the syntactic scan reports a
+    sugared callee under the spelled-out type (§3.4); `--add`'s check 3a is A→B's rule with its
+    exception, and its `#` rule finds project macros by reading the sources under `--project`
+    (§5.2.2); `--compiled` is described as what it must name (§4.5). API: the parameter
+    `canFollowPound:` of `ProjectDictionaryEditor.refuseKeywordWord`, and
+    `ProjectDictionaryEditor.namesProjectMacro(_:modeA:modeB:spellings:keywords:)`.
 
 **What `--format yaml` does not do yet.** A merged scan of the five example apps differs from the
 hand-made `bibliotek/selection.yaml`, so the selection cannot yet be regenerated by §3.8 step 1

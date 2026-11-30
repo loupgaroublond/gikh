@@ -585,7 +585,7 @@ func auditCommand(_ arguments: [String]) -> Int32 {
     case .failure(let failure): return usageError(failure.message)
     }
     guard parsed.operands.isEmpty else { return usageError("audit: unexpected operand '\(parsed.operands[0])'") }
-    guard let compiled = parsed.last("--compiled") else { return usageError("audit needs --compiled <build dir>") }
+    guard let compiled = parsed.last("--compiled") else { return usageError("audit needs --compiled <dir holding the Mode C sources and their index store>") }
     let project = parsed.last("--project") ?? "."
     do throws(ToolFailure) {
         let config = try loadConfig(parsed.last("--config") ?? "bibliotek/config.yaml")
@@ -638,6 +638,37 @@ func auditCommand(_ arguments: [String]) -> Int32 {
 
 // MARK: - gikh lexicon --add (TL §5.2.3)
 
+/// The texts of the project's sources, for check 3a's macro names (TL §5.2.2): every `.swift`
+/// file (Mode A; package manifests left out) and every `.gikh` file (Mode B) under `project`,
+/// dot directories and `.xcodeproj` directories skipped, as the syntactic scan walks a project
+/// (TL §3.4). A file that cannot be read as UTF-8 is left out.
+private func projectSourceTexts(in project: String) -> (modeA: [String], modeB: [String]) {
+    let root = absoluteURL(project).path
+    var modeA: [String] = []
+    var modeB: [String] = []
+    func walk(_ directory: String) {
+        let names = ((try? FileManager.default.contentsOfDirectory(atPath: directory)) ?? []).sorted {
+            $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars)
+        }
+        for name in names where !name.hasPrefix(".") {
+            let path = directory + "/" + name
+            var isDirectory: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDirectory) else { continue }
+            if isDirectory.boolValue {
+                if !name.hasSuffix(".xcodeproj") { walk(path) }
+                continue
+            }
+            let isSwift = name.hasSuffix(".swift") && !isPackageManifest(name)
+            guard isSwift || name.hasSuffix(".gikh"), let data = FileManager.default.contents(atPath: path),
+                let text = String(validating: data, as: UTF8.self)
+            else { continue }
+            if isSwift { modeA.append(text) } else { modeB.append(text) }
+        }
+    }
+    walk(root)
+    return (modeA, modeB)
+}
+
 func lexiconAddCommand(_ arguments: [String]) -> Int32 {
     let parsed: ParsedArguments
     switch parse(arguments, command: "lexicon --add", options: ["--note", "--project", "--lexicon", "--manifest", "--macros"]) {
@@ -679,6 +710,20 @@ func lexiconAddCommand(_ arguments: [String]) -> Int32 {
             english: parsed.operands[0], yiddish: parsed.operands[1], note: parsed.last("--note"))
         try ProjectDictionaryEditor.refuseKeywordWord(
             addition, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled)
+        // D-0090 item 3: the `#`-keyword rule applies only to a project macro's name. The
+        // project's sources are read only when the rule would refuse the name at all.
+        do throws(LexiconAddRejection) {
+            try ProjectDictionaryEditor.refuseKeywordWord(
+                addition, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled, canFollowPound: true)
+        } catch {
+            let sources = projectSourceTexts(in: project)
+            if ProjectDictionaryEditor.namesProjectMacro(
+                addition, modeA: sources.modeA, modeB: sources.modeB, spellings: SpellingTable.compiled,
+                keywords: KeywordTable.compiled)
+            {
+                throw error
+            }
+        }
         text = try ProjectDictionaryEditor.add(
             addition, existing: existing, fileLabel: fileLabel, lexicon: lexicon, otherDictionaries: others)
     } catch {

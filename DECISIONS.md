@@ -2706,3 +2706,31 @@ Newest entries are at the bottom. IDs are never reused.
   7. The forwarding-call check compares argument texts after trimming.
   8. `gikh bridge --generate` prints a one-line probe summary to stderr.
 - **Tentative because:** the independent review has not run yet.
+
+## D-0093 — Task 0121 implementation: four choices; count files for activated held suites
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W08/0121-implementation-report.md` §5
+- **Tasks:** tasks/0121-0116-review-follow-ups.md; applies D-0083, D-0090
+- **Decision:**
+  1. `[T].init(…)` keeps both index occurrences, so its uses count twice (D-0090 item 4's safe
+     direction).
+  2. The syntactic scan reads type sugar only as a callee or before `.init`, not in `[T].self` or
+     `[T].f(…)`. Known gap.
+  3. For the `#`-keyword refusal, `lexicon --add` reads every `.swift` file (not package
+     manifests) and every `.gikh` file under `--project`, and only when the rule would refuse
+     the name. With no sources it refuses nothing and prints nothing (the locked test requires
+     an empty stderr).
+  4. New public function `ProjectDictionaryEditor.namesProjectMacro(…)`; the wording of the second
+     refusal message is the implementer's.
+  5. **Bookkeeping rule:** when a held suite is activated, a new count file in
+     `scripts/test-counts/` carries its number of tests (a new locked file, no lock change), so
+     check W00.7's expected total stays right. Done here for `W07_10_LatinLetters` (3, missed
+     at the task 0106 merge) and `T0121_6_AddPoundKeyword` (1).
+- **Doubts kept open:** the `#` rule is not verified end to end against A→B with an index store;
+  A→B's own `#` check may apply to uses and not to the `macro` declaration. `gikh audit`'s exit-2
+  message still says "not the build directory" while W08.3 passes `.build`; the docs explain
+  both cases. Both go to the independent review.
+- **Result on the apps:** scan and audit tables of all five apps are byte-identical before and
+  after, so the W08 goldens do not move because of this task.
+- **Tentative because:** the independent review has not run yet.
