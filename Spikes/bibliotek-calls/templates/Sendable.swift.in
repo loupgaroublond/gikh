@@ -1,0 +1,24 @@
+// W07.8 (task 0108, D-0061 item 1, review-2 G1): a Yiddish call accepts exactly the arguments its English twin
+// accepts. In a View, a closure VALUE that is not Sendable is passed to Button's `@MainActor () -> Void`
+// action, in English and through the wrappers. Built in Swift 6 mode, a wrapper demanded a Sendable closure
+// ("converting non-Sendable function value to '@MainActor @Sendable () -> Void' may introduce data races");
+// built in its framework's language mode it does not. Written by scripts/checks/W07.8.sh from this template
+// (tokens as in Yiddish.swift.in) and compiled (swiftc -c) against the built library.
+import SwiftUI
+import ביבליאָטעק
+
+struct NonSendableActions: View {
+    let action: () -> Void
+    var body: some View {
+        VStack {
+            Button("x", action: action)
+            Button("x", systemImage: "s", action: action)
+            Button("x", role: .destructive, action: action)
+            {{T SwiftUI Button}}("x", {{L SwiftUI.Button init(_:action:) 1}}: action)
+            {{T SwiftUI Button}}("x", {{L SwiftUI.Button init(_:systemImage:action:) 1}}: "s", {{L SwiftUI.Button init(_:systemImage:action:) 2}}: action)
+            {{T SwiftUI Button}}("x", {{L SwiftUI.Button init(_:role:action:) 1}}: .destructive, {{L SwiftUI.Button init(_:role:action:) 2}}: action)
+            Text("y").onAppear(perform: action)
+            Text("y").{{N SwiftUI.View onAppear(perform:)}}({{L SwiftUI.View onAppear(perform:) 0}}: action)
+        }
+    }
+}

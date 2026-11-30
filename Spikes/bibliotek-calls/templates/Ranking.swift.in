@@ -1,0 +1,25 @@
+// W07.8 (task 0108, D-0061 item 2, review-2 G2): among the Yiddish overloads the compiler ranks as among the
+// English ones: a string literal takes the localized-key overload, a String value the StringProtocol one. Written
+// by scripts/checks/W07.8.sh from this template (tokens as in Yiddish.swift.in) and compiled with -dump-ast; the
+// check reads, for every line marked `// first:`, the first parameter type of the declaration the call resolved to.
+import SwiftUI
+import ביבליאָטעק
+
+@MainActor func ranking(_ title: String) -> some View {
+    VStack {
+        Label("lit", systemImage: "star")  // first: LocalizedStringKey
+        Label(title, systemImage: "star")  // first: String
+        {{T SwiftUI Label}}("lit", {{L SwiftUI.Label init(_:systemImage:) 1}}: "star")  // first: LocalizedStringKey
+        {{T SwiftUI Label}}(title, {{L SwiftUI.Label init(_:systemImage:) 1}}: "star")  // first: String
+        Toggle("lit", isOn: .constant(true))  // first: LocalizedStringKey
+        Toggle(title, isOn: .constant(true))  // first: String
+        {{T SwiftUI Toggle}}("lit", {{L SwiftUI.Toggle init(_:isOn:) 1}}: .constant(true))  // first: LocalizedStringKey
+        {{T SwiftUI Toggle}}(title, {{L SwiftUI.Toggle init(_:isOn:) 1}}: .constant(true))  // first: String
+        Text("x").navigationTitle("lit")  // first: LocalizedStringKey
+        Text("x").navigationTitle(title)  // first: String
+        Text("x").{{N SwiftUI.View navigationTitle(_:)}}("lit")  // first: LocalizedStringKey
+        Text("x").{{N SwiftUI.View navigationTitle(_:)}}(title)  // first: String
+        Button("lit") { }  // first: LocalizedStringKey
+        Button(title) { }  // first: String
+    }
+}
