@@ -41,13 +41,21 @@ enum BibliotekManifestText {
             }
             t += line + "}\n"
         }
+        // D-0074 item 5; absent when empty, so a manifest without Clang corrections is unchanged.
+        if !m.typeCorrections.isEmpty {
+            t += "typeCorrections:\n"
+            for c in m.typeCorrections {
+                t += "  - {input: \(quoted(c.input)), namespace: \(quoted(c.namespace.path)), english: \(quoted(c.english.text)), "
+                    + "kind: \(c.kind.rawValue), type: \(quoted(c.type)), cgfloat: [\(c.cgfloat.map(String.init).joined(separator: ", "))]}\n"
+            }
+        }
         return t
     }
 
     static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekManifest {
         let file = try BibliotekYAML(source)
         let keys = ["format", "sdkVersion", "inputs", "modules", "umbrella", "fallbackTasks", "entries", "unwrapped"]
-        let top = try file.topLevel(known: keys, required: keys)
+        let top = try file.topLevel(known: keys + ["typeCorrections"], required: keys)
         let sdkVersion = try file.scalar(top["sdkVersion"]!, key: "sdkVersion")
         let inputs = try file.strings(top["inputs"]!, key: "inputs")
         let umbrella = try file.scalar(top["umbrella"]!, key: "umbrella")
@@ -140,9 +148,30 @@ enum BibliotekManifestText {
                 namespace: try namespace(item), english: try signature(item, "english"), reason: reason,
                 fallback: fallback, words: try item.strings("words") ?? []))
         }
+        var typeCorrections: [BibliotekTypeCorrection] = []
+        if let node = top["typeCorrections"] {
+            for item in try file.items(node, key: "typeCorrections") {
+                let k = ["input", "namespace", "english", "kind", "type", "cgfloat"]
+                try item.checkKeys(known: k, required: k)
+                guard let kind = DeclarationKind(rawValue: try item.string("kind") ?? "") else {
+                    throw .invalidValue(item.location, key: "kind", problem: "unknown kind")
+                }
+                var indices: [Int] = []
+                for text in try item.strings("cgfloat") ?? [] {
+                    guard let index = Int(text), index >= 0, indices.last.map({ $0 < index }) ?? true else {
+                        throw .invalidValue(item.location, key: "cgfloat", problem: "not ascending occurrence indices")
+                    }
+                    indices.append(index)
+                }
+                guard !indices.isEmpty else { throw .invalidValue(item.location, key: "cgfloat", problem: "empty") }
+                typeCorrections.append(BibliotekTypeCorrection(
+                    input: try item.string("input") ?? "", namespace: try namespace(item), kind: kind,
+                    english: try signature(item, "english"), type: try item.string("type") ?? "", cgfloat: indices))
+            }
+        }
         return BibliotekManifest(
             sdkVersion: sdkVersion, inputs: inputs, modules: modules, umbrella: umbrella, fallbackTasks: fallbackTasks,
-            entries: entries, unwrapped: unwrapped)
+            entries: entries, unwrapped: unwrapped, typeCorrections: typeCorrections)
     }
 
     /// `Sources/GikhCore/Generated/CompiledBibliotek.swift` (BG §8.4).

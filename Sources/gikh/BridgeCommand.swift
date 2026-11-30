@@ -128,9 +128,12 @@ private func loadInputs() throws -> BridgeInputs {
 /// What `--generate` writes, path → text (paths relative to the repository root).
 private func generatedFiles(_ inputs: BridgeInputs, sdk: String) throws -> (files: [(String, String)], summary: String, missing: [BibliotekMissingWord]) {
     let interfaces = try interfaceTexts(inputs.config, sdk: sdk)
+    let probes = try BibliotekGenerator.typeProbes(
+        interfaces: interfaces, config: inputs.config, selection: inputs.selection, lexicon: inputs.lexicon)
+    let corrections = try typeCorrections(probes, config: inputs.config, sdk: sdk)
     let generation = try BibliotekGenerator.generate(
         interfaces: interfaces, config: inputs.config, selection: inputs.selection, lexicon: inputs.lexicon,
-        sdkVersion: try sdkVersion(sdk))
+        sdkVersion: try sdkVersion(sdk), typeCorrections: corrections)
     let missing = try BibliotekGenerator.missingWords(
         interfaces: interfaces, config: inputs.config, selection: inputs.selection, lexicon: inputs.lexicon)
     let root = "Sources/" + inputs.config.umbrella
@@ -149,6 +152,95 @@ private func generatedFiles(_ inputs: BridgeInputs, sdk: String) throws -> (file
         + (reasons.isEmpty ? "" : " (" + reasons.joined(separator: ", ") + ")")
         + "; \(generation.manifest.modules.count) modules, \(interfaces.count) interfaces"
     return (files, summary, missing)
+}
+
+/// D-0074 item 5: type-checks every assignment of every probe in one `swiftc -typecheck` run
+/// against `sdk` (language mode 5, so isolation never decides), one probe function per line, and
+/// returns the corrections. A probe that cannot be formed is reported on standard error and left
+/// as synthesized; a probe that no assignment, or more than one other, satisfies stops the run.
+///
+/// The probe file imports every SDK module of the configuration (the context of a program that
+/// imports ביבליאָטעק): the Clang importer types a C `CGFloat` field as `Double` when only
+/// Foundation is loaded and as `CGFloat` once CoreGraphics is (`CGPoint.x`, SDK 27.2), so the
+/// answer depends on the imports. Underscored modules and SwiftUICore (importable only as SwiftUI)
+/// are left out.
+private func typeCorrections(_ probes: [BibliotekTypeProbe], config: BibliotekConfig, sdk: String) throws
+    -> [BibliotekTypeCorrection]
+{
+    let deploymentTarget = config.deploymentTarget
+    var lines: [String] = []
+    var imports: [String] = []
+    for location in config.interfaces where !location.module.hasPrefix("_") && location.module != "SwiftUICore" {
+        if case .file = location.source { continue }
+        if !imports.contains(location.module) { imports.append(location.module) }
+    }
+    var lineOf: [(probe: Int, assignment: [Int])] = []
+    for (index, probe) in probes.enumerated() {
+        if let why = probe.notFormable {
+            printError("gikh: bridge: type not probed (\(why)): \(probe.input) \(probe.namespace.path) \(probe.english.text): \(probe.type)")
+            continue
+        }
+        guard probe.occurrences <= 8 else {
+            throw BridgeFailure(message: "\(probe.namespace.path) \(probe.english.text): \(probe.occurrences) Swift.Double occurrences to probe (at most 8)")
+        }
+        for module in probe.imports where !imports.contains(module) { imports.append(module) }
+        for assignment in probe.assignments {
+            guard let line = probe.line(name: "probe\(lineOf.count)", cgfloat: assignment) else { continue }
+            lines.append(line)
+            lineOf.append((index, assignment))
+        }
+    }
+    guard !lines.isEmpty else { return [] }
+    let header = imports.map { "import " + $0 }
+    let text = (header + lines).joined(separator: "\n") + "\n"
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent("gikh-bridge-probe-\(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let file = directory.appendingPathComponent("probe.swift")
+    try text.write(to: file, atomically: true, encoding: .utf8)
+    let process = Process()
+    process.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+    process.arguments = [
+        "swiftc", "-typecheck", "-sdk", sdk, "-target", "arm64-apple-macos\(deploymentTarget)", "-swift-version", "5", file.path,
+    ]
+    var environment = ProcessInfo.processInfo.environment
+    environment["NO_COLOR"] = "1"
+    process.environment = environment
+    let errorFile = directory.appendingPathComponent("errors.txt")
+    FileManager.default.createFile(atPath: errorFile.path, contents: nil)
+    process.standardOutput = FileHandle.nullDevice
+    process.standardError = try FileHandle(forWritingTo: errorFile)
+    try process.run()
+    process.waitUntilExit()
+    let output = (try? String(contentsOf: errorFile, encoding: .utf8)) ?? ""
+    // Errors name the probe file and a line; the import lines must have none.
+    var failing: Set<Int> = []
+    for line in output.split(separator: "\n") {
+        guard line.hasPrefix(file.path + ":") else { continue }
+        let rest = line.dropFirst(file.path.count + 1)
+        let fields = rest.split(separator: ":", maxSplits: 3)
+        guard fields.count >= 3, let number = Int(fields[0]), fields[2].trimmingCharacters(in: .whitespaces) == "error" else { continue }
+        let index = number - 1 - header.count
+        guard index >= 0, index < lines.count else {
+            throw BridgeFailure(message: "the type probe fails outside its probes: \(line)")
+        }
+        failing.insert(index)
+    }
+    if process.terminationStatus != 0, failing.isEmpty {
+        throw BridgeFailure(message: "swiftc failed on the type probe without an error on a probe line:\n" + output.suffix(2000))
+    }
+    var corrections: [BibliotekTypeCorrection] = []
+    for (index, probe) in probes.enumerated() where probe.notFormable == nil {
+        let compiling = lineOf.indices.filter { lineOf[$0].probe == index && !failing.contains($0) }.map { lineOf[$0].assignment }
+        switch probe.correction(compiling: compiling) {
+        case .success(let correction?): corrections.append(correction)
+        case .success(nil): break
+        case .failure(let failure): throw BridgeFailure(message: "type probe: " + failure.message)
+        }
+    }
+    printError("gikh: bridge: type probes: \(probes.count) declarations, \(lines.count) probe lines, "
+        + "\(corrections.count) corrected: " + corrections.map { "\($0.namespace.path) \($0.english.text)" }.joined(separator: "; "))
+    return corrections
 }
 
 private func missingWordLine(_ word: BibliotekMissingWord) -> String {
@@ -373,8 +465,14 @@ private func lexiconCheck() throws -> Int32 {
         let users = word.usedBy.map { "\($0.namespace.path) \($0.english.text)" }.joined(separator: "; ")
         print("missing: \(word.word)\t\(users)")
     }
-    print("\(words.count) distinct Yiddish words checked in \(entries.count) entries of dictionaries 2 and 5; \(missing.count) missing")
-    return missing.isEmpty ? 0 : 1
+    // D-0074 item 1: Mode B is 100% Yiddish; a Latin letter in a name is refused, whatever its origin.
+    let latin = LexiconCheck.namesWithLatinLetters(in: entries)
+    for entry in latin {
+        print("latin: \(entry.namespace.path) \(entry.english.text) -> \(entry.yiddish.text)")
+    }
+    print("\(words.count) distinct Yiddish words checked in \(entries.count) entries of dictionaries 2 and 5; \(missing.count) missing"
+        + (latin.isEmpty ? "" : "; \(latin.count) with Latin letters"))
+    return missing.isEmpty && latin.isEmpty ? 0 : 1
 }
 
 private func coverage() throws -> Int32 {

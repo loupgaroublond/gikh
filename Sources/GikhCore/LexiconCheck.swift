@@ -112,3 +112,41 @@ extension LexiconCheck {
         return merges
     }
 }
+
+// MARK: Task 0106 (D-0074 item 1): a generated name with a Latin letter
+
+extension LexiconCheck {
+
+    /// Every entry whose `yiddish` signature contains a Latin letter, in input order, each entry
+    /// once. The base name and every argument label are read; `_` and digits are not letters. The
+    /// base name `subscript` of an entry whose English base name is also `subscript` is Swift's
+    /// keyword and is not read (its labels are). A Latin letter is a scalar in U+0041–005A,
+    /// U+0061–007A, U+00AA, U+00BA, U+00C0–024F except U+00D7 and U+00F7, U+0250–02AF,
+    /// U+1D00–1DBF, U+1E00–1EFF, U+2C60–2C7F, U+A720–A7FF, U+AB30–AB6F, U+FB00–FB06,
+    /// U+FF21–FF3A, U+FF41–FF5A.
+    ///
+    /// Separate from ``missingWords(in:lexicon:)``, which skips Latin letters by design: Mode B is
+    /// 100% Yiddish, so a Latin letter in a generated name is refused wherever it came from
+    /// (a lexicon word, the generator, a hand edit, dictionary 5).
+    public static func namesWithLatinLetters(in entries: [DictionaryEntry]) -> [DictionaryEntry] {
+        entries.filter { entry in
+            var names = entry.yiddish.argumentLabels ?? []
+            if !(entry.yiddish.baseName == "subscript" && entry.english.baseName == "subscript") {
+                names.append(entry.yiddish.baseName)
+            }
+            return names.contains { $0.unicodeScalars.contains(where: isLatinLetter) }
+        }
+    }
+
+    /// The Latin-letter ranges of ``namesWithLatinLetters(in:)``.
+    static func isLatinLetter(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.value {
+        case 0x41...0x5A, 0x61...0x7A, 0xAA, 0xBA: return true
+        case 0xD7, 0xF7: return false
+        case 0xC0...0x24F, 0x250...0x2AF, 0x1D00...0x1DBF, 0x1E00...0x1EFF, 0x2C60...0x2C7F,
+            0xA720...0xA7FF, 0xAB30...0xAB6F, 0xFB00...0xFB06, 0xFF21...0xFF3A, 0xFF41...0xFF5A:
+            return true
+        default: return false
+        }
+    }
+}

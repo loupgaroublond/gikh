@@ -7871,3 +7871,149 @@ entries:
     register: technical
     etymology: "האַשירן (to hash) + -ער, agent noun; beside the suggested hashable האַשירבאַר."
     alternatives: [האַשער]
+
+  # ---- Words for the W09 harness and ArgumentParser (drafted 2026-11-30): the option placed in suggested.yaml, with the
+  # alternatives considered listed in `alternatives`.
+
+  - yiddish: באַשרײַבן
+    english: describe
+    note: "Candidate placed in suggested.yaml. Verbs are infinitives; same root as `description` באַשרײַבונג, so the pair stays one family."
+    origin: germanic
+    register: common
+    etymology: "YIVO באַשרײַבן (to describe), the verb of the suggested description באַשרײַבונג."
+    alternatives: [שילדערן, דערציילן]
+
+  - yiddish: דערוואַרטן
+    english: expect
+    note: "Candidate placed in suggested.yaml. Infinitive; the suggested `expected` דערוואַרט is its participle, so `expect`/`expected` read as one verb."
+    origin: germanic
+    register: common
+    etymology: "YIVO דערוואַרטן (to expect), the verb of the suggested expected דערוואַרט."
+    alternatives: [רעכענען, האָפֿן]
+
+  - yiddish: פֿאַקטיש
+    english: actual
+    note: "Candidate placed in suggested.yaml. The usual Yiddish opposite of דערוואַרט in 'expected vs actual'; ווירקלעך leans to 'real' (as against imagined)."
+    origin: loanword
+    register: common
+    etymology: "YIVO פֿאַקטיש (actual, in fact), from פֿאַקט (Latin factum)."
+    alternatives: [ווירקלעך, אמתדיק, טאַקעדיק]
+
+  - yiddish: מפּלות
+    english: failures
+    note: Candidate placed in suggested.yaml. Plurals are separate entries; Hebrew-origin nouns take the Hebrew plural -ות.
+    origin: hebrew
+    register: common
+    etymology: "Hebrew plural of מפּלה (defeat, failure), the suggested failure."
+    alternatives: [דורכפֿאַלן, פֿעלערן]
+
+  - yiddish: פּראָבשטיקער
+    english: samples
+    note: Candidate placed in suggested.yaml. Follows the suggested singular; שטיק makes its plural in -ער.
+    origin: germanic
+    register: common
+    etymology: "Plural of the suggested sample פּראָבשטיק, with the plural of שטיק (שטיקער)."
+    alternatives: [פּראָבעס, מוסטערן]
+
+  - yiddish: באַדעקט
+    english: covered
+    note: "Candidate placed in suggested.yaml. Participle convention (גע-/באַ- …ט); באַדעקן is the plain verb 'to cover' (also 'cover a topic')."
+    origin: germanic
+    register: common
+    etymology: Participle of YIVO באַדעקן (to cover).
+    alternatives: [צוגעדעקט, געדעקט]
+
+  - yiddish: לוקעס
+    english: gaps
+    note: "Candidate placed in suggested.yaml. The plain word for a gap between things; plural in -ס as for other Slavic nouns in -ע. `gapsAreBlank` reads לוקעס־זענען־פּוסט."
+    origin: slavic
+    register: common
+    etymology: "Plural of לוקע (gap, hole, lacuna; Slavic luka), YIVO."
+    alternatives: [שפּאַלטן, ריסן, צווישנרוימען]
+
+  - yiddish: זענען
+    english: are
+    note: "Candidate placed in suggested.yaml. The plural partner of the suggested `is` איז. YIVO allows both זענען and זײַנען; זענען is the commoner spoken form and has no point."
+    origin: germanic
+    register: common
+    etymology: "YIVO זײַנען/זענען, 1st and 3rd person plural of זײַן (to be)."
+    alternatives: [זײַנען]
+
+  - yiddish: רלם
+    english: rlm
+    note: "Candidate placed in suggested.yaml. Follows the lexicon's lower-case abbreviations written letter for letter without ״ (url ורל, utf וטף, uuid וּוּיד); the upper-case acronym would be רל״ם (A5). The choice of scheme is a question for the user."
+    origin: loanword
+    register: technical
+    etymology: "Unicode abbreviation RLM (RIGHT-TO-LEFT MARK, U+200F), written letter for letter in Hebrew script: R ר, L ל, M ם."
+    alternatives: [רל״ם, רעכטסלינקסצײכן]
+
+  - yiddish: לרי
+    english: lri
+    note: "Candidate placed in suggested.yaml. Same scheme as rlm; a final I is written י, as in UUID וּוּי״ד. Upper case would be לר״י."
+    origin: loanword
+    register: technical
+    etymology: "Unicode abbreviation LRI (LEFT-TO-RIGHT ISOLATE, U+2066), letter for letter: L ל, R ר, I י."
+    alternatives: [לר״י, לינקסרעכטסאיזאָלירונג]
+
+  - yiddish: רלי
+    english: rli
+    note: "Candidate placed in suggested.yaml. Same scheme as rlm; the mirror of lri לרי, as RLI is the mirror of LRI. Upper case would be רל״י."
+    origin: loanword
+    register: technical
+    etymology: "Unicode abbreviation RLI (RIGHT-TO-LEFT ISOLATE, U+2067), letter for letter: R ר, L ל, I י."
+    alternatives: [רל״י, רעכטסלינקסאיזאָלירונג]
+
+  - yiddish: פֿסי
+    english: fsi
+    note: "Candidate placed in suggested.yaml. Same scheme as rlm; F is פֿ as in the lexicon's loans (the bare final ף only at the end, as in UTF וט״ף). Upper case would be פֿס״י."
+    origin: loanword
+    register: technical
+    etymology: "Unicode abbreviation FSI (FIRST STRONG ISOLATE, U+2068), letter for letter: F פֿ, S ס, I י."
+    alternatives: [פֿס״י, ערשטשטאַרקאיזאָלירונג]
+
+  - yiddish: פּדי
+    english: pdi
+    note: Candidate placed in suggested.yaml. Same scheme as rlm; P is פּ. Upper case would be פּד״י.
+    origin: loanword
+    register: technical
+    etymology: "Unicode abbreviation PDI (POP DIRECTIONAL ISOLATE, U+2069), letter for letter: P פּ, D ד, I י."
+    alternatives: [פּד״י, איזאָלירונגסוף]
+
+  - yiddish: טראַנספֿאָרמירן
+    english: transform
+    note: "Candidate placed in suggested.yaml. פֿאַרוואַנדלען is already the suggested `convert`, and one Yiddish word may not serve two English words; the -ירן loan is the usual technical verb."
+    origin: loanword
+    register: technical
+    etymology: "YIVO טראַנספֿאָרמירן (Latin transformare), loan verb in -ירן."
+    alternatives: [איבערמאַכן, איבערפֿורעמען]
+
+  - yiddish: אומקערונג
+    english: inversion
+    note: "Candidate placed in suggested.yaml. Same root as `inverse` אומגעקערט; -ונג for a noun of action."
+    origin: germanic
+    register: common
+    etymology: "Noun in -ונג from אומקערן (to turn round, reverse), the root of the suggested inverse אומגעקערט."
+    alternatives: [אינווערסיע, איבערקערונג]
+
+  - yiddish: אויסשליסלעכקײט
+    english: exclusivity
+    note: "Candidate placed in suggested.yaml. Native derivation, transparent to a Yiddish reader; the loan עקסקלוסיוויטעט is the alternative."
+    origin: germanic
+    register: common
+    etymology: "אויסשליסלעך (exclusive) + -קײט, YIVO pattern for abstract nouns."
+    alternatives: [עקסקלוסיוויטעט, אויסשליסיקײט]
+
+  - yiddish: דערלויבנדיק
+    english: allowing
+    note: "Candidate placed in suggested.yaml. The -ing label convention (-נדיק, like פֿאַרבײַטנדיק for replacing); same root as `allows`."
+    origin: germanic
+    register: common
+    etymology: "-נדיק participle of דערלויבן (to allow), the root of the suggested allows דערלויבט."
+    alternatives: [צולאָזנדיק]
+
+  - yiddish: עלעמענטן
+    english: elements
+    note: Candidate placed in suggested.yaml. Plurals are separate entries; עלעמענט makes עלעמענטן.
+    origin: loanword
+    register: common
+    etymology: "Plural of the suggested element עלעמענט, plural in -ן."

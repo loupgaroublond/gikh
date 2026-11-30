@@ -4942,4 +4942,91 @@ entries:
     english: hasher
     note: "Noun: the hasher a Hashable type feeds (`Angle.hash(into hasher:)`). Suggested, for the user to review."
     variants: [האשירער]
+
+  # ---- Words for the W09 harness and ArgumentParser (drafted 2026-11-30; suggestions for the user's review) ----
+  # Words for the W09 plan: the 13 words of the viewer's highlighter harness (plan E3) and the
+  # labels of the ArgumentParser Option/Flag/Argument initializer families and NameSpecification
+  # (plan P4). Report: translate-c/report.md. Not approved.
+
+  - yiddish: באַשרײַבן
+    english: describe
+    note: "Verb: render a text's tokens as a printable description (`describe(_:)` in the viewer's highlighter harness). Suggested, for the user to review."
+    variants: [באשרײבן, באַשרייַבן, באשרייבן]
+
+  - yiddish: דערוואַרטן
+    english: expect
+    note: "Verb: check that a text yields the expected tokens (`expect(_:_:)` in the harness). Suggested, for the user to review."
+    variants: [דערווארטן, דערװאַרטן, דערװארטן]
+
+  - yiddish: פֿאַקטיש
+    english: actual
+    note: "Adjective used as a name: the tokens actually produced, compared with the expected ones (`let actual` in the harness). Suggested, for the user to review."
+    variants: [פאקטיש]
+
+  - yiddish: מפּלות
+    english: failures
+    note: "Noun plural: the number of failed checks (`var failures` in the harness). Suggested, for the user to review."
+    variants: [מפלות]
+
+  - yiddish: פּראָבשטיקער
+    english: samples
+    note: "Noun plural: the folder of sample files (`samplesURL` in the harness). Suggested, for the user to review."
+    variants: [פראבשטיקער]
+
+  - yiddish: באַדעקט
+    english: covered
+    note: "Participle used as a name: the position up to which the tokens cover the text (`var covered` in the harness). Suggested, for the user to review."
+    variants: [באדעקט]
+
+  - yiddish: לוקעס
+    english: gaps
+    note: "Noun plural: the stretches of text between tokens (`gapsAreBlank` in the harness). Suggested, for the user to review."
+
+  - yiddish: זענען
+    english: are
+    note: "Verb, 3rd person plural: 'are' in the Boolean name `gapsAreBlank`. Suggested, for the user to review."
+
+  - yiddish: רלם
+    english: rlm
+    note: "Abbreviation used as a name: the right-to-left mark character (`let rlm` in the harness). Suggested, for the user to review."
+
+  - yiddish: לרי
+    english: lri
+    note: "Abbreviation used as a name: the left-to-right isolate character (`let lri` in the harness). Suggested, for the user to review."
+
+  - yiddish: רלי
+    english: rli
+    note: "Abbreviation used as a name: the right-to-left isolate character (`let rli` in the harness). Suggested, for the user to review."
+
+  - yiddish: פֿסי
+    english: fsi
+    note: "Abbreviation used as a name: the first-strong isolate character (`let fsi` in the harness). Suggested, for the user to review."
+    variants: [פסי]
+
+  - yiddish: פּדי
+    english: pdi
+    note: "Abbreviation used as a name: the character that closes an isolate (`let pdi` in the harness). Suggested, for the user to review."
+    variants: [פדי]
+
+  - yiddish: טראַנספֿאָרמירן
+    english: transform
+    note: "Verb used as a label: the closure that turns the argument text into a value (`Option`/`Argument` `init(…transform:)`). Suggested, for the user to review."
+    variants: [טראנספארמירן]
+
+  - yiddish: אומקערונג
+    english: inversion
+    note: "Noun used as a label: how the negated form of a flag is spelled (`Flag` `init(…inversion:…)`, the type `FlagInversion`). Suggested, for the user to review."
+
+  - yiddish: אויסשליסלעכקײט
+    english: exclusivity
+    note: "Noun used as a label: how mutually exclusive flags resolve (`Flag` `init(…exclusivity:…)`, the type `FlagExclusivity`). Suggested, for the user to review."
+    variants: [אויסשליסלעכקייט]
+
+  - yiddish: דערלויבנדיק
+    english: allowing
+    note: "Participle used as a label: `customShort(_:allowingJoined:)` in `NameSpecification`. Suggested, for the user to review."
+
+  - yiddish: עלעמענטן
+    english: elements
+    note: "Noun plural: the elements of an array literal (`NameSpecification.init(arrayLiteral elements:)`). Suggested, for the user to review."
 """#

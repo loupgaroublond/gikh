@@ -155,7 +155,7 @@ extension CoreFoundation::CGPoint {
 }
 
 extension CoreFoundation::CGPoint {
-    public var איקס: Swift.Double {
+    public var איקס: CoreFoundation.CGFloat {
         @_transparent get {
             self.x
         }
@@ -166,7 +166,7 @@ extension CoreFoundation::CGPoint {
 }
 
 extension CoreFoundation::CGPoint {
-    public var איגרעק: Swift.Double {
+    public var איגרעק: CoreFoundation.CGFloat {
         @_transparent get {
             self.y
         }
@@ -188,7 +188,7 @@ extension CoreFoundation::CGRect {
 }
 
 extension CoreFoundation::CGSize {
-    public var הײך: Swift.Double {
+    public var הײך: CoreFoundation.CGFloat {
         @_transparent get {
             self.height
         }
@@ -205,7 +205,7 @@ extension CoreFoundation::CGSize {
 }
 
 extension CoreFoundation::CGSize {
-    public var ברײט: Swift.Double {
+    public var ברײט: CoreFoundation.CGFloat {
         @_transparent get {
             self.width
         }

@@ -83,11 +83,17 @@ public struct BibliotekManifest: Hashable, Sendable {
     public var fallbackTasks: [FallbackClass: String]
     public var entries: [ManifestEntry]
     public var unwrapped: [UnwrappedSymbol]
+    /// D-0074 item 5: the compiler's types the generator was given for Clang-synthesized
+    /// declarations, in the order they were applied (§7.4 order of the wrapped entries). Written
+    /// only when non-empty.
+    public var typeCorrections: [BibliotekTypeCorrection]
 
     public init(
         sdkVersion: String, inputs: [String], modules: [WrapperModule], umbrella: String,
-        fallbackTasks: [FallbackClass: String], entries: [ManifestEntry], unwrapped: [UnwrappedSymbol]
+        fallbackTasks: [FallbackClass: String], entries: [ManifestEntry], unwrapped: [UnwrappedSymbol],
+        typeCorrections: [BibliotekTypeCorrection] = []
     ) {
+        self.typeCorrections = typeCorrections
         self.sdkVersion = sdkVersion
         self.inputs = inputs
         self.modules = modules

@@ -59,7 +59,9 @@ enum BibliotekForms {
         }
         if let function = decl.as(FunctionDeclSyntax.self) {
             guard isPublic(function.modifiers) else { return .other }
-            guard isTransparent(function.attributes), let body = function.body, forwardingRead(body) != nil else {
+            guard isTransparent(function.attributes), let body = function.body,
+                let read = forwardingRead(body), read.values == ownValues(function.signature.parameterClause, isSubscript: false)
+            else {
                 return .notForwarding
             }
             return nil
@@ -67,7 +69,8 @@ enum BibliotekForms {
         if let initializer = decl.as(InitializerDeclSyntax.self), !topLevel {
             guard isPublic(initializer.modifiers) else { return .other }
             guard isTransparent(initializer.attributes), let body = initializer.body,
-                let read = forwardingRead(body), read.isInit
+                let read = forwardingRead(body), read.isInit,
+                read.values == ownValues(initializer.signature.parameterClause, isSubscript: false)
             else { return .notForwarding }
             return nil
         }
@@ -75,12 +78,13 @@ enum BibliotekForms {
             if variable.bindingSpecifier.text == "let" { return .storage }
             if variable.bindings.contains(where: { $0.accessorBlock == nil }) { return .storage }
             guard isPublic(variable.modifiers) else { return .other }
-            for binding in variable.bindings where !accessorsForward(binding.accessorBlock) { return .notForwarding }
+            for binding in variable.bindings where !accessorsForward(binding.accessorBlock, values: nil) { return .notForwarding }
             return nil
         }
         if let subscriptDecl = decl.as(SubscriptDeclSyntax.self), !topLevel {
             guard isPublic(subscriptDecl.modifiers) else { return .other }
-            return accessorsForward(subscriptDecl.accessorBlock) ? nil : .notForwarding
+            let values = ownValues(subscriptDecl.parameterClause, isSubscript: true)
+            return accessorsForward(subscriptDecl.accessorBlock, values: values) ? nil : .notForwarding
         }
         return .other
     }
@@ -93,16 +97,17 @@ enum BibliotekForms {
         attributes.contains { $0.as(AttributeSyntax.self).map { InterfaceReading.fragment($0.attributeName) == "_transparent" } ?? false }
     }
 
-    /// Every accessor is `get` or `set`, `@_transparent`, and forwards.
-    static func accessorsForward(_ block: AccessorBlockSyntax?) -> Bool {
+    /// Every accessor is `get` or `set`, `@_transparent`, and forwards, its call passing exactly
+    /// `values` (nil: a property's accessor, which passes no argument).
+    static func accessorsForward(_ block: AccessorBlockSyntax?, values: [String]?) -> Bool {
         guard let block, case .accessors(let list) = block.accessors, !list.isEmpty else { return false }
         for accessor in list {
             guard isTransparent(accessor.attributes), let body = accessor.body else { return false }
             switch accessor.accessorSpecifier.text {
             case "get":
-                guard forwardingRead(body) != nil else { return false }
+                guard let read = forwardingRead(body), read.values == values else { return false }
             case "set":
-                guard forwardingWrite(body) != nil else { return false }
+                guard let write = forwardingWrite(body), write.values == values else { return false }
             default:
                 return false
             }
@@ -119,6 +124,8 @@ enum BibliotekForms {
         /// The call's labels; nil for a property or a case without payload.
         var labels: [String]?
         var isInit = false
+        /// Each argument's value as written (trimmed); nil when nothing is called.
+        var values: [String]?
         var english: Signature { Signature(baseName: name, argumentLabels: labels) }
     }
 
@@ -137,6 +144,30 @@ enum BibliotekForms {
 
     static func labels(_ arguments: LabeledExprListSyntax) -> [String] {
         arguments.map { $0.label.map { InterfaceReading.plain($0) } ?? "_" }
+    }
+
+    static func values(_ arguments: LabeledExprListSyntax) -> [String] {
+        arguments.map { $0.expression.trimmedDescription }
+    }
+
+    /// D-0074 item 2: the argument values a forwarding call passes, from the wrapper's own
+    /// parameter clause, as the generator writes them (`BibliotekEmitter.arguments`): the internal
+    /// name (`p<i>` for `_`, backticks kept), `&` before an `inout` one, `repeat each ` before a pack
+    /// expansion, `()` after an `@autoclosure`.
+    static func ownValues(_ clause: FunctionParameterClauseSyntax, isSubscript: Bool) -> [String] {
+        clause.parameters.enumerated().map { index, p in
+            var name = (isSubscript && p.secondName == nil ? p.firstName : (p.secondName ?? p.firstName)).text
+            if name == "_" || name.isEmpty { name = "p\(index)" }
+            let type = InterfaceReading.fragment(p.type)
+            return (type.hasPrefix("inout ") ? "&" : "") + (isPackExpansion(p.type) ? "repeat each " : "") + name
+                + (type.contains("@autoclosure") ? "()" : "")
+        }
+    }
+
+    static func isPackExpansion(_ type: TypeSyntax) -> Bool {
+        if type.is(PackExpansionTypeSyntax.self) { return true }
+        if let attributed = type.as(AttributedTypeSyntax.self) { return isPackExpansion(attributed.baseType) }
+        return false
     }
 
     /// `self`, `Self` or nil for an implicit member; `.some(module)` for a module selector.
@@ -166,11 +197,13 @@ enum BibliotekForms {
         {
             guard var callee = access(call.calledExpression) else { return nil }
             callee.labels = labels(call.arguments)
+            callee.values = values(call.arguments)
             return callee
         }
         if let subscriptCall = expr.as(SubscriptCallExprSyntax.self) {
             guard isReceiver(subscriptCall.calledExpression) else { return nil }
-            return Forward(module: nil, name: "subscript", labels: labels(subscriptCall.arguments))
+            return Forward(module: nil, name: "subscript", labels: labels(subscriptCall.arguments),
+                           values: values(subscriptCall.arguments))
         }
         return access(expr)
     }

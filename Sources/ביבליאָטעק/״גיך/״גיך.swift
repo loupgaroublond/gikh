@@ -347,7 +347,7 @@ extension Swift::Dictionary {
 }
 
 extension Swift::Dictionary {
-    @_disfavoredOverload public subscript(_ key: Key, געוויינטלעך defaultValue: @autoclosure () -> Value) -> Value {
+    public subscript(_ key: Key, געוויינטלעך defaultValue: @autoclosure () -> Value) -> Value {
         @_transparent get {
             self[key, default: defaultValue()]
         }

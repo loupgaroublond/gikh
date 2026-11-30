@@ -659,8 +659,9 @@ private final class Reader {
             }
             let name = Reader.attributeName(attribute)
             if name == "available" { continue }
-            // A call that must pass a literal (`ForEach(0..<n)`) cannot be forwarded.
-            if name == "_semantics", InterfaceReading.fragment(attribute).contains("requires_constant") {
+            // A call that must pass a literal (`ForEach(0..<n)`) cannot be forwarded. D-0074 item 3:
+            // the SDK's attribute is the only marker of such an overload.
+            if name == "_semantics", Reader.semanticsValue(attribute) == "swiftui.requires_constant_range" {
                 unsupported = true
                 continue
             }
@@ -811,6 +812,19 @@ private final class Reader {
         return result
     }
 
+    /// The string argument of `@_semantics("…")`, or nil when it has not exactly one string literal.
+    static func semanticsValue(_ attribute: AttributeSyntax) -> String? {
+        guard case .argumentList(let list)? = attribute.arguments, list.count == 1,
+            let literal = list.first?.expression.as(StringLiteralExprSyntax.self)
+        else { return nil }
+        var value = ""
+        for segment in literal.segments {
+            guard let text = segment.as(StringSegmentSyntax.self) else { return nil }
+            value += text.content.text
+        }
+        return value
+    }
+
     static func isPack(_ type: TypeSyntax) -> Bool {
         if type.is(PackExpansionTypeSyntax.self) { return true }
         if let attributed = type.as(AttributedTypeSyntax.self) { return isPack(attributed.baseType) }
@@ -852,7 +866,9 @@ private final class Reader {
                 if p.label == "wrappedValue", read.declaration.kind == .initializer, read.parentIsPropertyWrapper {
                     return true
                 }
-                return p.defaultValue != nil || (i == parameters.count - 1 && Reader.isFunctionType(p.type))
+                // D-0074 item 4: an `@autoclosure` parameter is never a trailing closure.
+                return p.defaultValue != nil
+                    || (i == parameters.count - 1 && Reader.isFunctionType(p.type) && !p.isAutoclosure)
             }
         }
         // An `init`/`subscript` with only `_` labels needs no rename whatever else it has (it is
@@ -988,13 +1004,8 @@ private final class Reader {
         }
         finish(&read, types: parameters.map(\.type) + [read.failable ?? ""],
                variadic: initializer.signature.parameterClause.parameters.contains { $0.ellipsis != nil })
-        // SwiftUI's initializers over `Range<Int>` (`ForEach(0..<n)`, `List(0..<n)`) require a
-        // literal range at the call; a forwarded parameter is not one ("non-constant range").
-        if read.declaration.skip == nil, config.group(ofModule: context.module)?.english == "SwiftUI",
-            let first = parameters.first, normalize(first.type) == "Range < Int >"
-        {
-            read.declaration.skip = .unsupportedFeature
-        }
+        // (D-0074 item 3: an initializer over `Range<Int>` that needs a literal range is marked by
+        // `@_semantics("swiftui.requires_constant_range")`, read in `base`; no rule by type.)
         append(read)
     }
 

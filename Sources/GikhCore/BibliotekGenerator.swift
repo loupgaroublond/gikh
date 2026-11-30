@@ -160,12 +160,28 @@ public enum BibliotekGenerator {
     /// a collision of two Yiddish signatures in one namespace. Missing words are **not**
     /// errors: the symbol goes to ``BibliotekManifest/unwrapped`` with the words.
     /// `sdkVersion` is copied into the manifest as given.
+    ///
+    /// `typeCorrections` (D-0074 item 5) are the compiler's types of Clang-synthesized
+    /// declarations, from ``typeProbes(interfaces:config:selection:lexicon:)`` type-checked by the
+    /// caller; each one that matches a wrapped declaration is applied to its wrapper and recorded
+    /// in ``BibliotekManifest/typeCorrections``.
     public static func generate(
         interfaces: [InterfaceText], config: BibliotekConfig, selection: [SelectedSymbol], lexicon: Lexicon,
-        sdkVersion: String
+        sdkVersion: String, typeCorrections: [BibliotekTypeCorrection] = []
     ) throws(BibliotekError) -> BibliotekGeneration {
         try BibliotekGenerating.generate(
-            interfaces: interfaces, config: config, selection: selection, lexicon: lexicon, sdkVersion: sdkVersion)
+            interfaces: interfaces, config: config, selection: selection, lexicon: lexicon, sdkVersion: sdkVersion,
+            typeCorrections: typeCorrections)
+    }
+
+    /// D-0074 item 5: a probe for each wrapped declaration of a Clang synthesis (an interface
+    /// labelled `clang:<Module>`) whose type text has `Swift.Double`. The caller type-checks each
+    /// probe's ``BibliotekTypeProbe/assignments`` and passes the corrections to
+    /// ``generate(interfaces:config:selection:lexicon:sdkVersion:typeCorrections:)``.
+    public static func typeProbes(
+        interfaces: [InterfaceText], config: BibliotekConfig, selection: [SelectedSymbol], lexicon: Lexicon
+    ) throws(BibliotekError) -> [BibliotekTypeProbe] {
+        try BibliotekGenerating.typeProbes(interfaces: interfaces, config: config, selection: selection, lexicon: lexicon)
     }
 
     /// Every lexicon word the generator would need and does not have: for each group name and

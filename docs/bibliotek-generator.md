@@ -113,6 +113,30 @@ declaration read from both interfaces is kept once: compared by kind, namespace,
 `static`, generic and `where` clauses and parameter and result types, with module qualification
 and the ownership words `__shared`, `__owned`, `borrowing`, `consuming` ignored (§18 items 2, 20).
 
+**`CGFloat` printed as `Double` (D-0074 item 5, task 0106 F5).** In the syntheses of
+CoreFoundation and Foundation, `swift-synthesize-interface` prints a C `CGFloat` as
+`Swift.Double`, while Swift imports it as `CoreFoundation.CGFloat` (`CGPoint.x`, `CGSize.width`);
+a real C `double` prints the same, so the text cannot tell them apart. The type of such a
+declaration is therefore the compiler's: `gikh bridge` lists, through
+`BibliotekGenerator.typeProbes`, every *wrapped* declaration read from an interface labelled
+`clang:<Module>` whose type text has `Swift.Double`, and type-checks one probe line per
+assignment of `CoreFoundation.CGFloat` to those occurrences (all of them in one
+`swiftc -typecheck -swift-version 5` run against the same SDK and target, with every SDK module
+of the configuration imported, underscored modules and SwiftUICore aside, as a program importing
+ביבליאָטעק sees them: the importer types `CGPoint.x` as `Double` when only Foundation is loaded
+and as `CGFloat` once CoreGraphics is, so the answer depends on the imports): a property as
+`let _: (T).Type = type(of: v.x)`, a function or initializer as its unapplied reference with the
+function type written out (`let _: (CoreFoundation::CGPoint) -> (P) -> R = CoreFoundation::CGPoint.f(l:)`).
+Metatypes and function types are compared exactly: the implicit `Double`↔`CGFloat` conversion of
+values does not apply to them. If the text as synthesized type-checks, nothing changes (the
+memberwise `CGPoint(x:y:)` printed `Double` resolves to the overlay's real `Double` overload). If
+exactly one other assignment type-checks, it is the correction; none or several stop the run. A
+generic, mutating, effectful-getter, operator or subscript declaration cannot be named by such a
+probe: it is reported on standard error (`type not probed (<why>): …`) and left as synthesized.
+The corrections are passed to `BibliotekGenerator.generate(…, typeCorrections:)`, applied to the
+wrappers, and recorded in the manifest's `typeCorrections` (§9.1). `--generate --check` probes again
+and compares, so a changed SDK shows as a differing manifest and library.
+
 ### 3.3 Packages: ArgumentParser
 
 A package ships no interface. ArgumentParser's is produced once, from the version pinned in
@@ -503,8 +527,10 @@ wrapper"). It opens a forwarding wrapper's declaration line, once, after the cop
 lines, **exactly when** (a) the original is `@_disfavoredOverload`, or (b) an English call could
 reach the wrapper: an initializer or subscript (the same base name as the original) callable
 without writing a Yiddish label, that is, every labelled parameter has a default, stays English
-(`wrappedValue` of a property wrapper), or is the last parameter and of a function type (a
-trailing closure; only the last parameter counts). Every other wrapper (and every enum-case form,
+(`wrappedValue` of a property wrapper), or is the last parameter and of a function type that is
+not `@autoclosure` (a trailing closure; only the last parameter counts; D-0074 item 4: a call cannot
+pass a closure to an autoclosure, so `Dictionary.subscript(_:default:)` is not reachable without
+its Yiddish label). Every other wrapper (and every enum-case form,
 type alias and import) carries no such attribute, so among Yiddish overloads the compiler ranks as
 among the English ones (a string literal takes the `LocalizedStringKey` overload, a `String` value
 the `StringProtocol` one). Where a call fits both an original and its wrapper (`Text("a")`), the
@@ -709,7 +735,14 @@ path or version can contain `"` or `\`); the enum-like values `kind`, `class`, `
 `fallback` only when non-empty (in `FallbackClass` declaration order); `words` only for
 `missing-words`/`ambiguous-words`. An empty list is `[]` on the key's line (`unwrapped: []`).
 `inputs` are the interface labels: the SDK-relative path, `clang:<Module>`, or the repository
-path. `sdkVersion` is the SDK's `SDKSettings.json` `Version` (`27.2`). `fallbackTasks` lists only
+path. `sdkVersion` is the SDK's `SDKSettings.json` `Version` (`27.2`). A last key
+`typeCorrections` (D-0074 item 5, §3.2) is written only when the generator applied a
+correction, one item per corrected declaration in the order of the wrapped entries:
+`- {input: "clang:Foundation", namespace: "Foundation.CGPoint", english: "x", kind: var, type: "Swift.Double", cgfloat: [0]}`,
+where `type` is the declaration's type text as synthesized (a property's type, or
+`(P1, P2) -> R`, `-> Self` for an initializer) and `cgfloat` the 0-based, ascending indices of its
+`Swift.Double` occurrences that are `CoreFoundation.CGFloat`. Items never start with
+`{namespace:`, so readers of `entries` lines are not confused. `fallbackTasks` lists only
 the classes used in `entries` or `unwrapped`, in `FallbackClass` order. `entries` and
 `unwrapped` are each in the §7.4 order. The text ends with `\n`.
 
@@ -790,6 +823,13 @@ inside `#Predicate` / `#Expression`). Their tasks are named per entry in diction
   that is **one** expression statement of the forms `[try ][await ]<receiver>.<name>[(…)]`,
   `[try ][await ]self.init(…)`, `<receiver>[…]`, `<receiver>.<name> = newValue`,
   `<receiver>[…] = newValue`, `.<case>[(…)]`, with receiver `self`, `Self` or `<Module>::`.
+- the call of a function, initializer, subscript accessor (get and set) or enum-case function
+  passes exactly the wrapper's own parameters, in order (D-0074 item 2, task 0106 F6): one
+  argument per parameter, whose value is written as the generator writes it (§7.3,
+  `BibliotekEmitter.arguments`): the internal name (`p<i>` for `_`, backticks kept), `&name` for an
+  `inout` parameter, `repeat each name` for a pack expansion, `name()` for an `@autoclosure`. A
+  property's accessors pass no argument. Labels are not checked (they are English; the compiler
+  checks them). Anything else is `not-forwarding`.
 
 Kinds: `type-declaration` (any `struct`, `class`, `enum`, `actor` — the W07.1 list — and also
 `protocol`, `macro`); `storage` (a stored property: a `var`/`let` without accessors, `deinit`,
@@ -922,10 +962,34 @@ All paths are relative to the repository root (the current directory).
 | `gikh bridge --missing-words [--sdk <path>]` | `BibliotekGenerator.missingWords` as one `english<TAB>usedBy…` line per word, for the translator; an ambiguous word's line ends with `<TAB>senses: <tag>, <tag>` (§5.1) | 0 |
 | `gikh bridge --forms [<dir>]` | W07.1 form check over every `.swift` file under `<dir>` (default `Sources/ביבליאָטעק`) | 0 if no violation; prints `<file>:<line>: <kind>: <excerpt>` |
 | `gikh bridge --verify-dictionary` | W07.3: derive from `Sources/ביבליאָטעק`, compare with `bibliotek/manifest.yaml`, build the `NameMap` | 0 if equal and no duplicate; prints the first difference |
-| `gikh bridge --lexicon-check` | W07.4: `LexiconCheck.missingWords` over the manifest's dictionary entries and dictionary 5 with `lexicon/` | 0 if none |
+| `gikh bridge --lexicon-check` | W07.4: `LexiconCheck.missingWords` over the manifest's dictionary entries and dictionary 5 with `lexicon/`; and `LexiconCheck.namesWithLatinLetters` (D-0074 item 1): a name with a Latin letter, printed `latin: <namespace> <english> -> <yiddish>` (the keyword `subscript` of a subscript is the one exception) | 0 if no word is missing and no name has a Latin letter |
 | `gikh bridge --coverage` | W07.5: §15.2 | 0 if every selected symbol is covered |
 | `gikh bridge --diff <old> <new> [--module M]` | §13 | 0 |
 | `gikh bridge --package-interface ArgumentParser` | rebuilds `bibliotek/interfaces/ArgumentParser.swiftinterface` (§3.3) in `.build/` scratch space | 0 |
+
+`--generate` (with or without `--check`) also type-checks the probes of §3.2 with
+`xcrun swiftc` in a temporary directory, which it removes.
+
+**Host and SDK.** `gikh bridge` reads one SDK: the one `--sdk <path>` names, or else the selected
+Xcode's macOS SDK (`xcrun --sdk macosx --show-sdk-path`), and records its `Version` from
+`SDKSettings.json` as the manifest's `sdkVersion` (`"27.2"` today, Xcode 27.2). Whatever the host,
+it reads the `arm64e-apple-macos` interface files that `bibliotek/config.yaml` names, and it
+synthesizes the Clang modules and type-checks the `CGFloat` probes (§3.2) with
+`-target arm64-apple-macos<deploymentTarget>`, so the generated files are the arm64 view of the SDK
+on any Mac. On an Intel Mac they are the same bytes, but the library is then compiled against the
+`x86_64-apple-macos` interfaces; in SDK 27.2 those differ from arm64e in one declaration (Charts
+declares `Float16: PrimitivePlottableProtocol` only for arm64), which nothing wraps, and a wrapper
+of such a declaration would fail to build there with the compiler's error on its line. With
+another SDK the generator never succeeds silently: an interface the SDK lacks stops it with an
+error naming the missing file's path (inside Foundation's error text), and a different version or
+API makes `gikh bridge --generate --check` print `differs: <path>` for each generated file that
+would change (always `bibliotek/manifest.yaml` and
+`Sources/GikhCore/Generated/CompiledBibliotek.swift`, which carry `sdkVersion`) and exit 1. A
+`CGFloat` probe that no assignment satisfies on that SDK also stops the run, naming the
+declaration. To move to a new SDK, run `gikh bridge --generate` with it and review the change
+(`gikh bridge --diff`, §13, lists added and removed symbols). Nothing else depends on the host:
+every order is by Unicode scalars, no locale and no file-system order is read, and two runs on one
+SDK are byte-identical (§17).
 
 ---
 
@@ -1063,10 +1127,13 @@ Points this document left open, or that the real SDK showed to need a rule, as t
    public name is not `@_exported import`ed (the group's first module re-exports it), and an
    "other module" (§7.4) that belongs to some group is imported as that group's first module
    (`SwiftUICore` → `SwiftUI`, `CoreFoundation` → `Foundation`).
-8. **Two kinds of overloads cannot be forwarded and are `unsupported-feature`:** an attribute
-   `@_semantics("…requires_constant…")`, and a SwiftUI initializer whose first parameter is
-   `Range<Int>` (`ForEach(0..<n)`, `List(0..<n)`): the compiler requires a literal range at the
-   call ("non-constant range: not an integer range"), which a forwarded parameter is not.
+8. **Overloads that need a literal range cannot be forwarded and are `unsupported-feature`:**
+   exactly those with the attribute `@_semantics("swiftui.requires_constant_range")`
+   (`ForEach(0..<n)`, `List(0..<n)`): the compiler requires a literal range at the call
+   ("non-constant range: not an integer range"), which a forwarded parameter is not. The
+   attribute is the only marker, in every group (D-0074 item 3, task 0106 F9): an initializer
+   over `Range<Int>` without it (the slider-tick and table-row `ForEach`) forwards its range like
+   any other parameter.
 9. **A keyword as a parameter's only name** (`as: P.Type`) is a label; as the wrapper's internal
    name it is written in backticks (`` אַלס `as`: P.Type ``).
 10. **Wrapper names are never another keyword's word.** If the Yiddish of a symbol's base name or
@@ -1123,3 +1190,9 @@ Points this document left open, or that the real SDK showed to need a rule, as t
     Yiddish label are wrapped again, and only those that are also label-free reachable stay
     unwrapped. Check W07.8 compares the resolved declarations of English code with and without the
     library and the ranking of 14 Yiddish calls with their English twins.
+22. **Task 0106 (D-0074), after the W07 reviews.** `--forms` compares a forwarding call's arguments
+    with the wrapper's own parameters (§11); `--lexicon-check` refuses a Latin letter in a name of
+    dictionaries 2 and 5 (§14); the constant-range rule is the SDK's attribute alone (item 8); an
+    `@autoclosure` last parameter is not a trailing closure (§7.3); the types of Clang-synthesized
+    declarations are the compiler's, probed by `gikh bridge` and recorded in the manifest's
+    `typeCorrections` (§3.2, §9.1); the host and SDK the generator assumes are stated in §14.

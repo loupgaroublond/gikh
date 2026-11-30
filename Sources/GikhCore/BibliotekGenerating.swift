@@ -246,7 +246,7 @@ enum BibliotekGenerating {
 
     static func generate(
         interfaces: [InterfaceText], config: BibliotekConfig, selection: [SelectedSymbol], lexicon: Lexicon,
-        sdkVersion: String
+        sdkVersion: String, typeCorrections: [BibliotekTypeCorrection] = []
     ) throws(BibliotekError) -> BibliotekGeneration {
         let prepared = try prepare(interfaces, config: config)
         let translator = BibliotekTranslator(lexicon: lexicon)
@@ -274,6 +274,20 @@ enum BibliotekGenerating {
 
         var wrapped = outcomes.filter { $0.entry != nil }
         wrapped.sort { less(($0.entry!.namespace, $0.entry!.english), ($1.entry!.namespace, $1.entry!.english)) }
+        // D-0074 item 5: the compiler's types of Clang-synthesized declarations.
+        var appliedCorrections: [BibliotekTypeCorrection] = []
+        if !typeCorrections.isEmpty {
+            for w in wrapped.indices {
+                for i in wrapped[w].declarations.indices {
+                    let input = interfaces[wrapped[w].declarations[i].interfaceIndex].source.file
+                    if let applied = BibliotekTypeProbes.apply(typeCorrections, to: &wrapped[w].declarations[i], input: input),
+                        !appliedCorrections.contains(applied)
+                    {
+                        appliedCorrections.append(applied)
+                    }
+                }
+            }
+        }
         let entries = wrapped.map { $0.entry! }
         let unwrapped = outcomes.compactMap(\.unwrapped).sorted { less(($0.namespace, $0.english), ($1.namespace, $1.english)) }
 
@@ -308,9 +322,32 @@ enum BibliotekGenerating {
 
         let manifest = BibliotekManifest(
             sdkVersion: sdkVersion, inputs: interfaces.map(\.source.file), modules: modules, umbrella: config.umbrella,
-            fallbackTasks: fallbackTasks, entries: entries, unwrapped: unwrapped)
+            fallbackTasks: fallbackTasks, entries: entries, unwrapped: unwrapped, typeCorrections: appliedCorrections)
         let files = BibliotekEmitter.files(prepared, modules: modules, wrapped: wrapped)
         return BibliotekGeneration(files: files, manifest: manifest)
+    }
+
+    /// D-0074 item 5: one probe per wrapped declaration of a Clang synthesis whose type text has
+    /// `Swift.Double`, in the order of the wrapped entries (BG §7.4), then of their declarations.
+    static func typeProbes(
+        interfaces: [InterfaceText], config: BibliotekConfig, selection: [SelectedSymbol], lexicon: Lexicon
+    ) throws(BibliotekError) -> [BibliotekTypeProbe] {
+        let prepared = try prepare(interfaces, config: config)
+        let translator = BibliotekTranslator(lexicon: lexicon)
+        try checkSenses(selection, translator: translator)
+        var wrapped = try outcomes(prepared, selection: selection, translator: translator).filter { $0.entry != nil }
+        wrapped.sort { less(($0.entry!.namespace, $0.entry!.english), ($1.entry!.namespace, $1.entry!.english)) }
+        var probes: [BibliotekTypeProbe] = []
+        for outcome in wrapped {
+            for d in outcome.declarations {
+                if let probe = BibliotekTypeProbes.probe(d, input: interfaces[d.interfaceIndex].source.file, types: prepared.types),
+                    !probes.contains(probe)
+                {
+                    probes.append(probe)
+                }
+            }
+        }
+        return probes
     }
 
     static func missingWords(

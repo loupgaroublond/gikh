@@ -2664,3 +2664,45 @@ Newest entries are at the bottom. IDs are never reused.
      load is captured and rerun alone, not counted as a failure of the app.
   4. The W06 tests leak `gikh-w06*` temporary directories (about 1 MB a run): task 0126.
 - **Tentative because:** the user has not seen it.
+
+## D-0075 — Lock change: W07.8 does not treat an `@autoclosure` last parameter as a trailing closure
+
+- **Date:** 2026-11-30 (number reserved earlier; applied with the task 0106 merge)
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-17-d0075.md`
+  (verdict: APPLY)
+- **Tasks:** tasks/0106-w07-review-should-fix.md (finding H2); D-0074 item 4
+- **File:** `scripts/checks/W07.8.sh`, three lines of its embedded reachability rule (SHA-256
+  after the change `754980ce…`).
+- **Why:** an autoclosure takes no trailing closure, so D-0061's rule "an English call could
+  reach this wrapper through a trailing closure" does not apply to it. The generator now
+  follows that (`Dictionary.subscript(_:default:)` loses `@_disfavoredOverload`), and the check
+  that says where the attribute belongs has to say the same, in the same merge: the old script
+  fails at `״גיך.swift:350` against the corrected library.
+- **What the review established:** the change narrows what the check demands only for that one
+  shape; `W07_9_Mirror` needs no change.
+
+## D-0092 — Task 0106 implementation: eight choices; the CGFloat finding
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (tentative), from `evidence/W07/0106-implementation-report.md`
+- **Tasks:** tasks/0106-w07-review-should-fix.md; applies D-0074
+- **Finding:** in SDK 27.2 `CGPoint.x` is `Double` with only Foundation imported and `CGFloat`
+  once CoreGraphics is loaded. A wrapper must have the type a program importing the whole
+  library sees.
+- **Decision:**
+  1. The type probe imports every SDK module of the configuration (not `_`-prefixed ones, not
+     SwiftUICore), as a program importing the umbrella would. Four wrappers change from
+     `Double` to `CGFloat`: `CGPoint.x`, `CGPoint.y`, `CGSize.width`, `CGSize.height`; the two
+     initializers keep `Double`, their real overlay overloads.
+  2. The manifest gains an optional last key `typeCorrections`, written only when non-empty;
+     `format` stays 1.
+  3. `gikh bridge --check` probes again and does not trust the record, so a changed SDK shows.
+  4. A probe with no answer or more than one stops the run; more than 8 `Double` occurrences in
+     one declaration stops it; a declaration no probe can name is reported and left as
+     synthesized (none today); probes run in language mode 5.
+  5. Only `CoreFoundation.CGFloat` is tried as the alternative.
+  6. `--lexicon-check` reports names with Latin letters as `latin: …` lines and a count.
+  7. The forwarding-call check compares argument texts after trimming.
+  8. `gikh bridge --generate` prints a one-line probe summary to stderr.
+- **Tentative because:** the independent review has not run yet.
