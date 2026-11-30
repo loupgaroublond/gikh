@@ -73,10 +73,12 @@ echo "swift build -Xswiftc -warnings-as-errors: the root package, with every wra
 BIN="$GBIN"
 swift package describe --type json > "$WORK/describe.json" 2> "$WORK/describe.err" \
     || { cat "$WORK/describe.err"; fail "swift package describe failed in the root package"; }
+swift package dump-package > "$WORK/dump.json" 2> "$WORK/dump.err" \
+    || { cat "$WORK/dump.err"; fail "swift package dump-package failed in the root package"; }
 
 # 2. Names, targets, build products, sources.
 SDK="$(xcrun --sdk macosx --show-sdk-path 2>/dev/null)" || SDK=""
-python3 -I - bibliotek/manifest.yaml bibliotek/config.yaml "$WORK/describe.json" "$BIN" "$SDK" <<'PYTHON' || exit 1
+python3 -I - bibliotek/manifest.yaml bibliotek/config.yaml "$WORK/describe.json" "$BIN" "$SDK" "$WORK/dump.json" <<'PYTHON' || exit 1
 import re, sys, os, glob, unicodedata
 def die(msg):
     print(msg); sys.exit(1)
@@ -200,6 +202,7 @@ config = load_config(sys.argv[2])
 describe = json.load(open(sys.argv[3], encoding="utf-8"))
 bin_dir = sys.argv[4]
 sdk = sys.argv[5]
+dump = json.load(open(sys.argv[6], encoding="utf-8"))
 umb = manifest["umbrella"]
 if umb != config["umbrella"]:
     die("the manifest's umbrella %r differs from bibliotek/config.yaml's %r" % (umb, config["umbrella"]))
@@ -268,6 +271,49 @@ def public_module_names(group):
                         die("module %s declares -public-module-name %s, which is not a module of the group %s" % (x, m.group(1), group["english"]))
                     out[x] = m.group(1)
     return out
+def interface_language_mode(group):
+    """The language mode of the framework a group wraps (D-0061 item 1; Tests/GikhCoreTests/W07_9_LanguageMode.swift):
+    the lowest `-language-mode N` (or the older `-swift-version N`, major version) on the `// swift-module-flags:` line of
+    the interfaces read for the group (config items `sdk:` and `file:` of its modules); an interface with no such line
+    and a `clang:` item state none; with none stated the mode is 6, the root package's own."""
+    modes = []
+    for x in group["modules"]:
+        for it in config["interfaces"]:
+            if it.get("module") != x or "clang" in it:
+                continue
+            if "sdk" in it:
+                if not sdk or not os.path.isdir(sdk):
+                    die("cannot read SDK interfaces: xcrun --sdk macosx --show-sdk-path gave %r (needed for the group %s)" % (sdk, group["english"]))
+                path = os.path.join(sdk, it["sdk"])
+            elif "file" in it:
+                path = it["file"]
+            else:
+                die("the interface item of module %s has no sdk, file or clang key" % x)
+            try:
+                with open(path, encoding="utf-8") as f:
+                    head = []
+                    for line in f:
+                        if not line.startswith("//"):
+                            break
+                        head.append(line)
+            except OSError as ex:
+                die("cannot read the interface %s of module %s (%s)" % (path, x, ex))
+            for line in head:
+                if not line.startswith("// swift-module-flags:"):
+                    continue
+                m = re.search(r"(?:^|\s)-language-mode (\d+)", line) or re.search(r"(?:^|\s)-swift-version (\d+)", line)
+                if m:
+                    modes.append(int(m.group(1)))
+    return min(modes) if modes else 6
+def package_language_mode(target_name):
+    for t in dump["targets"]:
+        if t["name"] == target_name:
+            found = [int(s["kind"]["swiftLanguageMode"]["_0"]) for s in t.get("settings", [])
+                     if s.get("tool") == "swift" and "swiftLanguageMode" in s.get("kind", {})]
+            if len(found) > 1:
+                die("Package.swift sets the language mode of the target %s more than once" % target_name)
+            return found[0] if found else 6
+    die("swift package dump-package lists no target named %r" % target_name)
 def code_lines(path):
     out = []
     for raw in open(path, encoding="utf-8").read().split("\n"):
@@ -309,6 +355,13 @@ for m in modules:
         die("%s: the first code lines are [%s] but config.yaml requires [%s]" % (src, "; ".join(lines[:len(expect)]), "; ".join(expect)))
     if list(m["reexports"]) != list(g["reexports"]):
         die("the manifest's re-exports of %s %s differ from config.yaml's %s" % (e, m["reexports"], g["reexports"]))
+    # D-0061 item 1: the wrapper is built in the language mode of its framework; manifest, Package.swift, interfaces agree.
+    mode_manifest = int(m.get("languageMode", "6"))
+    mode_package = package_language_mode(y)
+    mode_framework = interface_language_mode(g)
+    if not (mode_manifest == mode_package == mode_framework):
+        die("the target %s: language mode in bibliotek/manifest.yaml is %d, in Package.swift %d, in the interfaces of its framework %d; "
+            "the three must be equal (D-0061 item 1)" % (y, mode_manifest, mode_package, mode_framework))
     rows.append((e, y, c))
 # the umbrella
 ut = targets.get(umb)
@@ -337,6 +390,7 @@ print("%-24s %-28s %s" % ("english", "yiddish", "compiled"))
 for r in rows:
     print("%-24s %-28s %s" % r)
 print("umbrella: %s" % umb)
+print("language modes (manifest = Package.swift = interfaces): " + ", ".join("%s %d" % (r[1], package_language_mode(r[1])) for r in rows))
 print("%d wrapper modules: each has a Yiddish target, a built module, and @_exported imports of its framework modules; the umbrella re-exports all" % len(rows))
 PYTHON
 
