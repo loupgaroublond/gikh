@@ -410,6 +410,15 @@ An earlier run of this attempt sat idle for 13 hours because the orchestrator en
 - **Keep the in-flight list in `PROGRESS.md` true:** each agent, its task, its report path, and the time after which it is overdue.
 - **Take timestamps from the clock** (`date -u`), never from an estimate.
 
+### Disk space
+
+On 2026-11-30 the volume filled up completely with ten agents building (this attempt's own files were about 60 GB: 40 GB of agents' scratch, 20 GB of `.build` directories in workspaces). Nothing reports that politely: commands simply fail.
+
+- **Keep a disk guard running:** a background watcher that wakes the orchestrator when free space drops under about 8 GB.
+- **When an agent is retired, delete its build output** (`.build`, DerivedData, module caches in its workspace and scratch). Keep reports, prepared files and goldens.
+- **Agents check `df` before large builds,** delete build directories they no longer need, and report low space instead of working on.
+- A failure with "No space left on device", or any odd failure while the disk was full, is the disk. Record it and rerun after space is back.
+
 ### Agents with large contexts
 
 The user's rule (2026-11-30), lower priority than the build itself: an agent whose context has passed about 250,000 tokens is retired and replaced.

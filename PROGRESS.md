@@ -176,6 +176,8 @@ orchestrator when the file gets its final verdict line or the deadline passes. A
 | tests-0104 (opus) | 0104: a proposal for how `gikh compile` finds the library, then tests first; the three fallback contexts of 0093 to 0095 | `.worktrees/t0104` | `evidence/W04/0104-tests-report.md` (in the workspace) | 10:45Z |
 | tests-0091 (opus) | 0113 and 0091: tests first (full case folding; the W06 small points) | `.worktrees/t0091` | `evidence/W04/0113-tests-report.md`, `evidence/W06/0091-tests-report.md` (in the workspace) | 09:45Z |
 
+**The disk filled up on 2026-11-30 at about 05:44Z** (494 MB free) with ten agents building. I deleted the build output of retired agents' workspaces and scratch (reports, goldens and prepared files kept), told every agent, and started a disk guard. Runs that were in flight then (the W05 GUI check run among them) are suspect until looked at.
+
 **Check W07.5 fails at the head on purpose (D-0063, applied 2026-11-30).** The corrected check reads names it used to skip and finds four framework types the apps use that `bibliotek/selection.yaml` lacks: `Angle`, `AxisMarkValues`, `MarkDimension`, `AnnotationOverflowResolution.Strategy`. They are added, and the library regenerated, together with the translator's words once W08 delivers. `w07-done` waits for that.
 
 **W07 is implemented, checked and reviewed three times; it is tagged after W06.** The ביבליאָטעק generator (`gikh bridge`),
