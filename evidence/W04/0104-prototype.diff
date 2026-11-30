@@ -1,0 +1,432 @@
+diff -ruN repo3/Sources/GikhCore/CompiledBibliotekData.swift repo/Sources/GikhCore/CompiledBibliotekData.swift
+--- repo3/Sources/GikhCore/CompiledBibliotekData.swift	2026-11-29 21:42:36
++++ repo/Sources/GikhCore/CompiledBibliotekData.swift	2026-11-29 22:03:55
+@@ -34,9 +34,11 @@
+         }
+     }()
+ 
++    public static let variadics: [DictionaryEntry] = manifest.variadicEntries(converter: NameConverter(lexicon: CompiledLexicon.lexicon))
++
+     /// The B→C dictionaries with dictionaries 2 and 5 compiled in.
+     public static func modeCDictionaries(keywords: KeywordTable, fallbacks: FallbackTable) -> ModeCDictionaries {
+-        ModeCDictionaries(keywords: keywords, fallbacks: fallbacks, bibliotek: manifest, macros: macrosAndSelectors)
++        ModeCDictionaries(keywords: keywords, fallbacks: fallbacks, bibliotek: manifest, macros: macrosAndSelectors, variadics: variadics)
+     }
+ }
+ 
+diff -ruN repo3/Sources/GikhCore/ModeC.swift repo/Sources/GikhCore/ModeC.swift
+--- repo3/Sources/GikhCore/ModeC.swift	2026-11-29 21:42:36
++++ repo/Sources/GikhCore/ModeC.swift	2026-11-29 22:03:55
+@@ -14,11 +14,13 @@
+     public var bibliotek: BibliotekManifest?
+     /// Dictionary 5, macros and selectors (docs/bibliotek-generator.md §12.3). Empty: none.
+     public var macros: [MacroSelectorDictionary.Entry]
++    public var variadics: [DictionaryEntry]
+ 
+     public init(
+         keywords: KeywordTable, fallbacks: FallbackTable, bibliotek: BibliotekManifest? = nil,
+-        macros: [MacroSelectorDictionary.Entry] = []
++        macros: [MacroSelectorDictionary.Entry] = [], variadics: [DictionaryEntry] = []
+     ) {
++        self.variadics = variadics
+         self.keywords = keywords
+         self.fallbacks = fallbacks
+         self.bibliotek = bibliotek
+diff -ruN repo3/Sources/GikhCore/ModeCFallbackContexts.swift repo/Sources/GikhCore/ModeCFallbackContexts.swift
+--- repo3/Sources/GikhCore/ModeCFallbackContexts.swift	1969-12-31 16:00:00
++++ repo/Sources/GikhCore/ModeCFallbackContexts.swift	2026-11-29 22:04:15
+@@ -0,0 +1,262 @@
++// PROTOTYPE (tests-0104 scratch only): override, enum-case-pattern and variadic fallbacks.
++
++import SwiftSyntax
++
++extension BibliotekManifest {
++    public func variadicEntries(converter: NameConverter) -> [DictionaryEntry] {
++        unwrapped.compactMap { item in
++            guard item.reason == .variadic else { return nil }
++            let base = converter.toYiddish(item.english.baseName)
++            guard base.issues.isEmpty else { return nil }
++            var labels: [String]? = nil
++            if let english = item.english.argumentLabels {
++                var out: [String] = []
++                for label in english {
++                    if label == "_" { out.append("_"); continue }
++                    let c = converter.toYiddish(label)
++                    guard c.issues.isEmpty else { return nil }
++                    out.append(c.text)
++                }
++                labels = out
++            }
++            return DictionaryEntry(
++                dictionary: .bibliotek, namespace: item.namespace, english: item.english,
++                yiddish: Signature(baseName: base.text, argumentLabels: labels), location: nil)
++        }
++    }
++}
++
++enum FallbackContextRules {
++    static func rewrites(tree: SourceFileSyntax, tokens: [ModeBToken], dictionaries: ModeCDictionaries) -> [Int: TreeRules.Rewrite] {
++        guard dictionaries.bibliotek != nil || !dictionaries.variadics.isEmpty else { return [:] }
++        var wordAtOutputStart: [Int: Int] = [:]
++        for (index, token) in tokens.enumerated() where token.kind == .word {
++            wordAtOutputStart[token.outputUTF8Range.lowerBound] = index
++        }
++        let pre = Prepass(tokens: tokens, map: wordAtOutputStart)
++        pre.walk(tree)
++        let v = Visitor(tokens: tokens, map: wordAtOutputStart, dictionaries: dictionaries, pre: pre)
++        v.walk(tree)
++        return v.rewrites
++    }
++
++    static func key(_ s: String) -> [Unicode.Scalar] { Array(s.unicodeScalars) }
++
++    /// Names declared in the file: enum cases; signatures without override; all declared names.
++    final class Prepass: SyntaxVisitor {
++        let tokens: [ModeBToken]
++        let map: [Int: Int]
++        var enumCases: Set<[Unicode.Scalar]> = []
++        var plainSignatures: Set<[Unicode.Scalar]> = []
++        var declaredNames: Set<[Unicode.Scalar]> = []
++        init(tokens: [ModeBToken], map: [Int: Int]) {
++            self.tokens = tokens; self.map = map
++            super.init(viewMode: .sourceAccurate)
++        }
++        func text(_ t: TokenSyntax) -> String { map[t.positionAfterSkippingLeadingTrivia.utf8Offset].map { tokens[$0].text } ?? t.text }
++        override func visit(_ node: EnumCaseElementSyntax) -> SyntaxVisitorContinueKind {
++            enumCases.insert(key(text(node.name))); declaredNames.insert(key(text(node.name)))
++            return .visitChildren
++        }
++        override func visit(_ node: FunctionDeclSyntax) -> SyntaxVisitorContinueKind {
++            declaredNames.insert(key(text(node.name)))
++            if !hasModifier(node.modifiers, "override") {
++                plainSignatures.insert(key("func " + signature(node, text)))
++            }
++            return .visitChildren
++        }
++        override func visit(_ node: VariableDeclSyntax) -> SyntaxVisitorContinueKind {
++            for b in node.bindings {
++                if let p = b.pattern.as(IdentifierPatternSyntax.self) {
++                    declaredNames.insert(key(text(p.identifier)))
++                    if !hasModifier(node.modifiers, "override") { plainSignatures.insert(key("var " + text(p.identifier))) }
++                }
++            }
++            return .visitChildren
++        }
++        override func visit(_ node: InitializerDeclSyntax) -> SyntaxVisitorContinueKind {
++            if !hasModifier(node.modifiers, "override") && !hasModifier(node.modifiers, "required") {
++                plainSignatures.insert(key("init " + initSignature(node, text)))
++            }
++            return .visitChildren
++        }
++    }
++
++    static func hasModifier(_ m: DeclModifierListSyntax, _ name: String) -> Bool {
++        m.contains { $0.name.text == name }
++    }
++
++    static func signature(_ f: FunctionDeclSyntax, _ text: (TokenSyntax) -> String) -> String {
++        text(f.name) + "(" + f.signature.parameterClause.parameters.map { text($0.firstName) + ":" }.joined() + ")"
++    }
++    static func initSignature(_ f: InitializerDeclSyntax, _ text: (TokenSyntax) -> String) -> String {
++        "(" + f.signature.parameterClause.parameters.map { text($0.firstName) + ":" }.joined() + ")"
++    }
++
++    final class Visitor: SyntaxVisitor {
++        let tokens: [ModeBToken]
++        let map: [Int: Int]
++        let manifest: BibliotekManifest?
++        let variadics: [DictionaryEntry]
++        let pre: Prepass
++        var rewrites: [Int: TreeRules.Rewrite] = [:]
++        /// Plain Yiddish type name → namespace path.
++        var types: [[Unicode.Scalar]: [String]] = [:]
++
++        init(tokens: [ModeBToken], map: [Int: Int], dictionaries: ModeCDictionaries, pre: Prepass) {
++            self.tokens = tokens; self.map = map; self.manifest = dictionaries.bibliotek
++            self.variadics = dictionaries.variadics; self.pre = pre
++            for e in dictionaries.bibliotek?.entries ?? [] where e.kind == .type && e.yiddish.argumentLabels == nil {
++                types[key(e.yiddish.baseName), default: []].append(e.namespace.path + "." + e.english.baseName)
++            }
++            super.init(viewMode: .sourceAccurate)
++        }
++
++        func index(_ t: TokenSyntax) -> Int? { map[t.positionAfterSkippingLeadingTrivia.utf8Offset] }
++        func text(_ t: TokenSyntax) -> String { index(t).map { tokens[$0].text } ?? t.text }
++        func rewrite(_ t: TokenSyntax, _ english: String) {
++            guard let i = index(t), !HebrewText.sameScalars(tokens[i].text, english) else { return }
++            rewrites[i] = TreeRules.Rewrite(text: english, kind: .fallback)
++        }
++        func namespace(ofType t: TokenSyntax) -> String? {
++            guard let n = types[key(text(t))], n.count == 1 else { return nil }
++            return n[0]
++        }
++
++        // MARK: override
++
++        override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind {
++            var superNS: String?
++            if let first = node.inheritanceClause?.inheritedTypes.first {
++                if let id = first.type.as(IdentifierTypeSyntax.self) { superNS = namespace(ofType: id.name) }
++                else if let m = first.type.as(MemberTypeSyntax.self) { superNS = namespace(ofType: m.name) }
++            }
++            overrides(in: node.memberBlock.members, superNS)
++            return .visitChildren
++        }
++        override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
++            overrides(in: node.memberBlock.members, nil)
++            return .visitChildren
++        }
++
++        func choose(_ kind: DeclarationKind, _ yiddish: String, _ superNS: String?) -> ManifestEntry? {
++            let c = (manifest?.entries ?? []).filter {
++                $0.kind == kind && $0.fallback.contains(.override) && HebrewText.sameScalars($0.yiddish.text, yiddish)
++            }
++            if let ns = superNS, let e = c.first(where: { $0.namespace.path == ns }) { return e }
++            guard let first = c.first, c.allSatisfy({ $0.english.text == first.english.text }) else { return nil }
++            return first
++        }
++
++        func overrides(in members: MemberBlockItemListSyntax, _ superNS: String?) {
++            for item in members {
++                if let f = item.decl.as(FunctionDeclSyntax.self), hasModifier(f.modifiers, "override") {
++                    let sig = signature(f, text)
++                    guard !pre.plainSignatures.contains(key("func " + sig)), let e = choose(.function, sig, superNS) else { continue }
++                    apply(base: f.name, params: f.signature.parameterClause.parameters, e)
++                } else if let v = item.decl.as(VariableDeclSyntax.self), hasModifier(v.modifiers, "override") {
++                    for b in v.bindings {
++                        guard let p = b.pattern.as(IdentifierPatternSyntax.self) else { continue }
++                        let n = text(p.identifier)
++                        guard !pre.plainSignatures.contains(key("var " + n)), let e = choose(.variable, n, superNS) else { continue }
++                        rewrite(p.identifier, e.english.baseName)
++                    }
++                } else if let i = item.decl.as(InitializerDeclSyntax.self),
++                    hasModifier(i.modifiers, "override") || hasModifier(i.modifiers, "required")
++                {
++                    let sig = initSignature(i, text)
++                    guard !pre.plainSignatures.contains(key("init " + sig)), let e = choose(.initializer, sig, superNS) else { continue }
++                    apply(base: nil, params: i.signature.parameterClause.parameters, e)
++                } else if let ifc = item.decl.as(IfConfigDeclSyntax.self) {
++                    for clause in ifc.clauses { if case .decls(let d)? = clause.elements { overrides(in: d, superNS) } }
++                }
++            }
++        }
++
++        func apply(base: TokenSyntax?, params: FunctionParameterListSyntax, _ e: ManifestEntry) {
++            let english = e.english.argumentLabels ?? []
++            var labelRewrites: [(TokenSyntax, String)] = []
++            for (p, label) in zip(params, english) where !HebrewText.sameScalars(text(p.firstName), label) {
++                guard p.secondName != nil else { return }
++                labelRewrites.append((p.firstName, label))
++            }
++            if let base { rewrite(base, e.english.baseName) }
++            for (t, l) in labelRewrites { rewrite(t, l) }
++        }
++
++        // MARK: enum-case-pattern
++
++        override func visit(_ node: SwitchCaseItemSyntax) -> SyntaxVisitorContinueKind {
++            pattern(node.pattern); return .visitChildren
++        }
++        override func visit(_ node: MatchingPatternConditionSyntax) -> SyntaxVisitorContinueKind {
++            pattern(node.pattern); return .visitChildren
++        }
++        override func visit(_ node: ForStmtSyntax) -> SyntaxVisitorContinueKind {
++            if node.caseKeyword != nil { pattern(node.pattern) }
++            return .visitChildren
++        }
++
++        func pattern(_ p: PatternSyntax) {
++            if let e = p.as(ExpressionPatternSyntax.self) { expr(e.expression) }
++            else if let b = p.as(ValueBindingPatternSyntax.self) { pattern(b.pattern) }
++            else if let t = p.as(TuplePatternSyntax.self) { for el in t.elements { pattern(el.pattern) } }
++        }
++
++        func expr(_ e: ExprSyntax) {
++            if let m = e.as(MemberAccessExprSyntax.self) { caseName(m) }
++            else if let c = e.as(FunctionCallExprSyntax.self) {
++                if let m = c.calledExpression.as(MemberAccessExprSyntax.self) { caseName(m) }
++                for a in c.arguments { expr(a.expression) }
++            } else if let t = e.as(TupleExprSyntax.self) { for el in t.elements { expr(el.expression) } }
++            else if let p = e.as(PatternExprSyntax.self) { pattern(p.pattern) }
++        }
++
++        func caseName(_ m: MemberAccessExprSyntax) {
++            let name = m.declName.baseName
++            let n = text(name)
++            guard !pre.enumCases.contains(key(n)) else { return }
++            let entries = (manifest?.entries ?? []).filter {
++                $0.kind == .enumCase && $0.fallback.contains(.enumCasePattern) && HebrewText.sameScalars($0.yiddish.baseName, n)
++            }
++            if let base = m.base {
++                guard let ref = base.as(DeclReferenceExprSyntax.self), let ns = namespace(ofType: ref.baseName),
++                    let e = entries.first(where: { $0.namespace.path == ns })
++                else { return }
++                rewrite(name, e.english.baseName)
++            } else {
++                guard let first = entries.first, entries.allSatisfy({ $0.english.baseName == first.english.baseName }) else { return }
++                rewrite(name, first.english.baseName)
++            }
++        }
++
++        // MARK: variadic
++
++        override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {
++            guard !variadics.isEmpty else { return .visitChildren }
++            let nameToken: TokenSyntax
++            let member: Bool
++            if let r = node.calledExpression.as(DeclReferenceExprSyntax.self) { nameToken = r.baseName; member = false }
++            else if let m = node.calledExpression.as(MemberAccessExprSyntax.self), m.base != nil { nameToken = m.declName.baseName; member = true }
++            else { return .visitChildren }
++            let n = text(nameToken)
++            guard !pre.declaredNames.contains(key(n)) else { return .visitChildren }
++            for e in variadics where e.namespace.path.contains(".") == member && HebrewText.sameScalars(e.yiddish.baseName, n) {
++                let yl = e.yiddish.argumentLabels ?? []
++                let el = e.english.argumentLabels ?? []
++                var plan: [(TokenSyntax, String)] = []
++                var ok = true
++                for a in node.arguments {
++                    guard let label = a.label else { continue }
++                    guard let i = yl.firstIndex(where: { $0 != "_" && HebrewText.sameScalars($0, text(label)) }) else { ok = false; break }
++                    plan.append((label, el[i]))
++                }
++                guard ok else { continue }
++                rewrite(nameToken, e.english.baseName)
++                for (t, l) in plan { rewrite(t, l) }
++                break
++            }
++            return .visitChildren
++        }
++    }
++}
+diff -ruN repo3/Sources/GikhCore/ModeCWriter.swift repo/Sources/GikhCore/ModeCWriter.swift
+--- repo3/Sources/GikhCore/ModeCWriter.swift	2026-11-29 21:42:36
++++ repo/Sources/GikhCore/ModeCWriter.swift	2026-11-29 22:03:55
+@@ -15,6 +15,7 @@
+             .merging(
+                 Dictionary5Rules.rewrites(tree: tree, tokens: tokens, names: parsed.names, dictionaries: dictionaries)
+             ) { _, dictionary5 in dictionary5 }
++            .merging(FallbackContextRules.rewrites(tree: tree, tokens: tokens, dictionaries: dictionaries)) { old, _ in old }
+ 
+         var namesByOffset: [Int: NameUse] = [:]
+         for name in parsed.names { namesByOffset[name.range.start.offset] = name }
+diff -ruN repo3/Sources/gikh/BridgeCommand.swift repo/Sources/gikh/BridgeCommand.swift
+--- repo3/Sources/gikh/BridgeCommand.swift	2026-11-29 21:42:36
++++ repo/Sources/gikh/BridgeCommand.swift	2026-11-29 22:07:36
+@@ -498,15 +498,19 @@
+ /// wrapper, by the compiled manifest.
+ func implicitImportsCommand(_ arguments: [String]) -> Int32 {
+     guard arguments.count == 1 else { fail("implicit-imports takes <output.swift>\n\(usage)", status: 64) }
+-    var text = "// GENERATED by gikh. Do not edit.\n"
+-    if let swift = CompiledBibliotek.manifest.modules.first(where: { $0.english == "Swift" }) {
+-        text += "@_exported import \(swift.compiled)\n"
+-    }
+     do {
+-        try writeFile(text, to: absoluteURL(arguments[0]))
++        try writeFile(implicitImportsText(), to: absoluteURL(arguments[0]))
+     } catch {
+         printError("gikh: cannot write \(arguments[0]): \(error.localizedDescription)")
+         return 1
+     }
+     return 0
++}
++
++func implicitImportsText() -> String {
++    var text = "// GENERATED by gikh. Do not edit.\n"
++    if let swift = CompiledBibliotek.manifest.modules.first(where: { $0.english == "Swift" }) {
++        text += "@_exported import \(swift.compiled)\n"
++    }
++    return text
+ }
+diff -ruN repo3/Sources/gikh/BuildCommands.swift repo/Sources/gikh/BuildCommands.swift
+--- repo3/Sources/gikh/BuildCommands.swift	2026-11-29 21:42:36
++++ repo/Sources/gikh/BuildCommands.swift	2026-11-29 22:07:36
+@@ -146,6 +146,7 @@
+     var executable: String?
+     var fallbackFiles: [URL] = []
+     var swiftcArguments: [String] = []
++    var bibliotekOption: URL?
+     var i = 0
+     while i < arguments.count {
+         let argument = arguments[i]
+@@ -153,9 +154,11 @@
+         case "--":
+             swiftcArguments = Array(arguments[(i + 1)...])
+             i = arguments.count
+-        case "-o", "--fallbacks":
++        case "-o", "--fallbacks", "--bibliotek":
+             guard i + 1 < arguments.count else { fail("\(argument) needs a value\n\(usage)", status: 64) }
+-            if argument == "-o" {
++            if argument == "--bibliotek" {
++                bibliotekOption = absoluteURL(arguments[i + 1])
++            } else if argument == "-o" {
+                 guard executable == nil else { fail("compile takes one -o\n\(usage)", status: 64) }
+                 executable = arguments[i + 1]
+             } else {
+@@ -177,6 +180,26 @@
+         return 1
+     }
+ 
++    // PROTOTYPE: where the built library is.
++    let umbrella = CompiledBibliotek.manifest.umbrella
++    func missing(in dir: URL) -> String? {
++        for name in ["\(umbrella).swiftmodule", "lib\(umbrella).a"] {
++            if !FileManager.default.fileExists(atPath: dir.appendingPathComponent(name).path) { return name }
++        }
++        return nil
++    }
++    let toolDirectory = Bundle.main.executableURL!.resolvingSymlinksInPath().deletingLastPathComponent()
++    var bibliotek: URL?
++    if let option = bibliotekOption {
++        if let name = missing(in: option) {
++            printError("gikh: --bibliotek \(option.path): no built \(umbrella) there (no \(name)); build it with 'swift build --product \(umbrella)' in the Gikh package and pass the directory 'swift build --show-bin-path' prints")
++            return 1
++        }
++        bibliotek = option
++    } else if missing(in: toolDirectory) == nil {
++        bibliotek = toolDirectory
++    }
++
+     let file: ModeCFile
+     switch modeC(BToCOptions(input: absoluteURL(input), fallbackFiles: fallbackFiles)) {
+     case .failure(let failure):
+@@ -197,13 +220,25 @@
+         return 1
+     }
+ 
++    var sources = [swiftFile.path]
++    var libraryArguments: [String] = []
++    if let bibliotek {
++        let implicit = temporary.appendingPathComponent("_GikhImplicitImports.swift")
++        do { try writeFile(implicitImportsText(), to: implicit) } catch {
++            printError("gikh: cannot write \(implicit.path): \(error.localizedDescription)")
++            return 1
++        }
++        sources.append(implicit.path)
++        libraryArguments = ["-I", bibliotek.path, "-L", bibliotek.path, "-l\(umbrella)"]
++    }
++
+     // Linked in the temporary directory and moved to `-o` only on success, creating its directory,
+     // so a failed build leaves nothing in the working directory.
+     let linked = temporary.appendingPathComponent("executable")
+     let swiftc = Process()
+     swiftc.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
+     swiftc.arguments =
+-        ["swiftc", "-swift-version", "6", "-diagnostic-style=llvm", swiftFile.path, "-o", linked.path]
++        ["swiftc", "-swift-version", "6", "-diagnostic-style=llvm"] + sources + libraryArguments + ["-o", linked.path]
+         + swiftcArguments
+     // In the caller's working directory, so relative paths after `--` mean what the caller wrote
+     // (D-0039 item 1); swiftc's own intermediate files go to TMPDIR, not here.
+@@ -223,7 +258,12 @@
+     let rewriter = DiagnosticRewriter(sourceMaps: [file.sourceMap], keywords: KeywordTable.compiled)
+     let text = String(decoding: output, as: UTF8.self)
+     FileHandle.standardError.write(Data(rewriter.rewrite(output: text).utf8))
+-    guard swiftc.terminationStatus == 0 else { return swiftc.terminationStatus }
++    guard swiftc.terminationStatus == 0 else {
++        if bibliotek == nil {
++            printError("gikh: note: \(umbrella) is not linked: no built library next to gikh in \(toolDirectory.path); build it with 'swift build --product \(umbrella)' in the Gikh package, or pass --bibliotek <dir>")
++        }
++        return swiftc.terminationStatus
++    }
+     let destination = absoluteURL(executable)
+     do {
+         try FileManager.default.createDirectory(
