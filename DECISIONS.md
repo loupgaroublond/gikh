@@ -1937,3 +1937,24 @@ Newest entries are at the bottom. IDs are never reused.
 - **Why:** a Yiddish call must mean what its English twin means. Not held against W07: its
   exit checks are met and the example apps do not reach such a call; it must be closed before
   the apps are converted for good, so the task is in W09.
+
+## D-0066 — The build plugin names a generated file after its path within the target (tentative in its details)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2); the exact encoding is fixed by the tests of
+  task 0016
+- **Tasks:** tasks/0016-plugin-output-name-collisions.md
+- **Decision:** the plugin writes each `.gikh` file's Mode C as `<base name>.swift` in its work
+  directory (D-0015 item 3), so `A/x.gikh` and `B/x.gikh` in one target overwrite each other.
+  The generated file's name is now derived from the `.gikh` file's path relative to the
+  target's directory, by an encoding that gives two different paths two different names
+  whatever characters the folder names hold, and is the same on every build. A file directly
+  in the target's directory keeps `<base name>.swift`, as the locked W04 tests and fixtures
+  expect. The source map sits beside it under the same name. Diagnostics are unaffected:
+  they name the `.gikh` file through the line directive. `gikh transpile-for-build` given an
+  output directory follows the same rule; given an output file it writes that file.
+- **Alternatives:** a hash of the path (unique, unreadable in build logs); mirroring the folder
+  tree in the work directory (SwiftPM build-tool plugins must declare flat output files per
+  command; nested outputs are possible but two targets' conventions differ between SwiftPM
+  and Xcode).
+- **Why:** the example apps keep their sources in folders, and W09 converts them.
