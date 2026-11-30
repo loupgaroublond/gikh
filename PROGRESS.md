@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-11-30T04:25Z.
+Last updated: 2026-11-30T04:50Z.
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -154,18 +154,17 @@ roughly:
 
 **About 14 to 24 hours of wall-clock time; confidence: low.** The largest unknowns are how much
 of the real framework surface W07 can wrap by renames alone, and how many transpiler and lexicon
-fixes the example apps force in W09. This excludes anything that needs the screen: every GUI
-check waits for the hold to lift (task 0056), and no waypoint from W04 on can be tagged before
-its GUI check has run.
+fixes the example apps force in W09. The GUI checks that were queued behind the user's hold are running since 2026-11-30T04:50Z.
 
 ## Running right now
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T04:21Z:
+orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T04:50Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
+| orchestrator | 0056: the full `check.sh --log` with the GUI checks at `f018fdd` (W04), `6e4243a` (W05), `6ba4e1f` (W06), in turn; then the tags | `.worktrees/checks` | `$CLAUDE_JOB_DIR/tmp/gui/run.log` | 06:45Z |
 | checks-w07 (sonnet) | 0106: third correction of the prepared check W07.5 (qualified names were pooled; the reviewer disagreed), then the reviewer again; W07.2 is accepted (to be D-0063) | scratch only | `$CLAUDE_JOB_DIR/tmp/t0106/lockchange/README.md` | 06:10Z |
 | tests-w04 (opus) | 0016: tests before the fix for the build plugin's output names (D-0066), a build fixture with two files of one name, check W04.10 | `.worktrees/t0016` | `evidence/W04/0016-tests-report.md` (in the workspace) | 07:25Z |
 | impl-w08 (opus) | 0109: W08 implementation (`gikh scan`, `gikh audit`, the lexicon subcommands) against the 95 locked tests; the real-app goldens; the first real run of the four held checks | `.worktrees/w08-impl` | `evidence/W08/implementation-report.md` (in the workspace) | 10:45Z |
@@ -283,13 +282,12 @@ hashes are recorded on delivery):
   and comments are Yiddish drafts (`evidence/W09/string-translations-report.md`), each rebuilt
   with zero warnings; every word they use has a suggested Yiddish word.
 
-**GUI checks are on hold** (the user's instruction, 2026-11-28T20:37Z: "hold off on the gui testing
-for now, so i can use the machine too"). Nothing launches an app or takes a screenshot until the
-user says so. The queue is task 0056: the full post-tag `check.sh` run, W04.4b, then launching
-and screenshotting the English originals of the GUI examples. When the hold lifts, the screen
-must also be unlocked; the orchestrator tests for that first, never works around a lock, and
-does not run `caffeinate`. **No waypoint from W04 on can be tagged before its GUI check has
-run**, so tags will lag the work until then.
+**GUI checks are allowed again** (the user, 2026-11-30T04:50Z: "you can run gui tests now"; the hold of
+2026-11-28T20:37Z is lifted). The screen was unlocked when tested. The queue of task 0056 is
+running: the full `check.sh --log` at the W04, W05 and W06 tag commits, then the tags; then the
+English originals of the GUI examples and the W05.7 screenshots; `w07-done` after the three
+types check W07.5 was missing are in the selection. Still: never work around a locked screen,
+and no `caffeinate`.
 
 **Interruptions so far**, none of which lost work:
 
