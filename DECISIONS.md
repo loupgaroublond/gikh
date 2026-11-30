@@ -2175,3 +2175,27 @@ Newest entries are at the bottom. IDs are never reused.
     byte for byte; A→B wrote the name from the same lexicon, so the two agree by construction.
 - **Tentative because:** it softens the design's "always links" to "links when built"; an
   installed `gikh` needs the library files beside it (a packaging task later).
+
+## D-0072 — From the W08 review: `lexicon --add` refuses a keyword's word; the audit's initializer filter keeps spelled labels; an audit over no Mode C fails (tentative)
+
+- **Date:** 2026-11-30
+- **Decided by:** orchestrator (claude-fable-5-2), on the independent review
+  (`evidence/W08/review.md` F1, F2, F3, F5)
+- **Tasks:** tasks/0116-w08-review-follow-ups.md
+- **Decision:**
+  1. `gikh lexicon --add` refuses a Yiddish name that is a keyword's word in any of its
+     spellings (`func`, `let`, `if`, …), with a message naming the keyword. A→B never writes
+     such a name (D-0051), so the entry could never be used.
+  2. D-0068 item 7 is narrowed. `gikh audit` drops an initializer call only when the call
+     spells no English at all: a trailing-closure label (`Button { } label: { }`) or a label
+     after a generic argument list (`Dictionary<String, Int>(uniqueKeysWithValues:)`) keeps the
+     row.
+  3. `gikh audit` that finds no Mode C file under `--compiled` exits 2 with a message. A report
+     of "0 symbols" over nothing is not a pass.
+  4. D-0069 item 4 is corrected: the scan's `Foundation.CGPoint y` is not a member use. The
+     scan counted the `y:` argument label of the C initializer `CGPoint(x:y:)`. The wrapper
+     added for it in the regeneration of 2026-11-30 is harmless and stays; the scan's
+     attribution of argument labels is to be fixed.
+- **Why:** each closes a way for the tools to report "all Yiddish" when it is not so, which is
+  what W09 will use them as evidence for.
+- **Tentative because:** the implementation follows in task 0116, tests first.
