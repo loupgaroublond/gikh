@@ -165,16 +165,17 @@ report file say where it stood.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). About two agent lanes work at a time (D-0094); every lane has a report file and a
-background watcher that wakes the orchestrator. As of 2026-12-01T03:35Z:
+background watcher that wakes the orchestrator. As of 2026-12-01T03:40Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| orchestrator | GUI checks W01.6, W01.8, W04.4b at `7fe6a9c` under the GUI lock (the user opened GUI time on 2026-12-01: "go full on with those, until those are caught up") | `.worktrees/verify2` | `$CLAUDE_JOB_DIR/tmp/gui-7fe6a9c.log` | 04:30Z |
-| checks-w09b | W09 checks: fix R1 of the re-review (D-0095), then on screen: confirm M5, M6, M7, S5, the file-panel test, the step loop on the sheet rows; produce the English originals' final evidence set outside the tree (`$CLAUDE_JOB_DIR/tmp/l0-final/`). Then lock the 89 files | `.worktrees/w09-checks` | `evidence/W09/checks-report.md` ("On-screen verification") | 07:00Z |
-| gen-0110 | generator lane: the prepared words, tasks 0110 (held suite `W07_11_Families`), 0125, 0127, regeneration; then `w07-done`, the W08 goldens' lock change, `w08-done` | `.worktrees/gen-0110` | `evidence/W07/0110-0125-implementation-report.md` | 08:30Z |
-| reviewer-0106-0121 | independent review of tasks 0106 and 0121 | `.worktrees/review-0106-0121` | `evidence/W07/0106-review.md`, `evidence/W08/0121-review.md` (main checkout) | 06:30Z |
-| orchestrator | own run of every non-GUI check at `d493d5d`; then the same at the head with the W09 B→C merge (`e2d6680`: merged, D-0085 applied, five held suites active, 859 tests pass in my run, 883 locked files) | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-w08.log` | 05:00Z |
-| (queued) | independent review of the W09 B→C merge (D-0096; tasks 0120, 0124 are in review) | — | — | next free lane |
+| checks-w09b | W09 checks, on screen (GUI time open since 2026-12-01): R1 fixed and the fixes confirmed on screen except the open-panel test, which the permission system refused (QUESTIONS.md I7). Now: the English originals' final evidence set into `$CLAUDE_JOB_DIR/tmp/l0-final/`. Then: re-review by reviewer-w09-checks, merge and lock 90 files | `.worktrees/w09-checks` | `evidence/W09/checks-report.md` §11 | 06:30Z |
+| gen-0110 | generator lane: the prepared words (with `damping`), tasks 0110 (held suite `W07_11_Families`), 0125, 0127, regeneration; then `w07-done` (D-0097), the W08 goldens' lock change, `w08-done` | `.worktrees/gen-0110` | `evidence/W07/0110-0125-implementation-report.md` | 08:30Z |
+| tests-0134 | tests first for task 0134 (the B→C review's three must-fix findings, D-0098) and task 0135's first point; then an implementer, then the lock | `.worktrees/t0134-tests` | `evidence/W09/0134-tests-report.md` | 07:30Z |
+| orchestrator | every non-GUI check at `d493d5d` (so far the expected failures only: W00.7, W04.12, W07.9) and at the merged head `911ef06` (W09 B→C in) | `.worktrees/verify`, `.worktrees/verify2` | `$CLAUDE_JOB_DIR/tmp/verify-w08.log`, `verify-btoc-checks.log` | 05:30Z |
+| (queued) | task 0131 (rule H2: tests first, lock change of W07.8); task 0130 F2 (scan counts an app's own extension method); the `Examples/` skeletons (L6); P4 ArgumentParser wrappers | — | — | as lanes free up |
+
+Done since the last table: W09 B→C merged at `e2d6680` and independently reviewed (D-0096, D-0098; tasks 0120, 0124 done); tasks 0106 and 0121 reviewed and closed (D-0097); the three existing GUI checks pass at `7fe6a9c` (`evidence/W07/check-gui-7fe6a9c.log`).
 
 **W09 is planned (`docs/w09-test-plan.md`, D-0073).** Measured at the head by the design agent: the five apps go to Yiddish and back byte for byte (42 of 42 files); their Mode C has 134 per-file compile errors, 65 once the prepared words and the four types are in; the plan maps each of the 65 to a work item (P1 to P15). No app is converted for good until check W09.0 shows 0 errors. Lanes L1 and L2 are running, L5 has delivered; L6 (the `Examples/` skeletons) starts when disk allows; L0 (launching the English originals) follows the W05 rerun.
 
