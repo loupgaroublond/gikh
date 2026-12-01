@@ -746,6 +746,15 @@ Suggested tier, prepared by the translator, merged with the other prepared words
 2. Should פֿאַרשליסונג be the word for `closure` itself? It is not in the lexicon yet.
 3. `discardable`: אַוועקוואַרפֿבאַר or איגנאָרירבאַר?
 
+### C13. `damping`, for the spring animation's sibling overload (task 0110)
+
+Suggested tier, prepared by the translator on 2026-12-01: `damping` דעמפֿונג (medium confidence;
+like German Dämpfung). It is needed because the overload-family rule (D-0084) adds
+`spring(response:dampingFraction:blendDuration:)` next to the `spring(duration:…)` the swiftui
+app uses, and a family with a missing word is withheld whole. Nothing waits on your answer.
+
+1. דעמפֿונג, or the more everyday אָפּשוואַכונג ("weakening")?
+
 ## I. The example apps (W09)
 
 From the W09 plan (`docs/w09-test-plan.md` §3; D-0073). Each has a tentative answer; none blocks.

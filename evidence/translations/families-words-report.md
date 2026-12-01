@@ -575,4 +575,16 @@ No build directories were created.
 10. **`discardable`: אַוועקוואַרפֿבאַר or איגנאָרירבאַר?** The first is built on `discard`'s
     word; the second is "ignorable".
 
+### Addition of 2026-12-01: `damping` (recorded by the orchestrator from translate-d's message)
+
+- `damping` → דעמפֿונג (suggested; candidates: אָפּשוואַכונג, פֿאַרדעמפֿונג), for
+  `Animation.spring(response:dampingFraction:blendDuration:)`, which D-0084 adds as a sibling of
+  the selected `spring(duration:bounce:blendDuration:)`; without the word the family is withheld
+  and the swiftui app loses its `.spring(duration:)`. The signature's other words already
+  existed: fraction פֿראַקציע, response ענטפֿער, blend פֿאַרמישונג, duration געדויער.
+- Prepared files: suggested `9e796818…0d69`, candidates `14e3a8ae…13d0`, a pure append to the
+  task 0127 pair. `gikh lexicon --check`: no conflicts; merge check: 0 hard problems; the probe
+  converts the signature with no name left in English.
+- Question for the user (QUESTIONS.md C13): דעמפֿונג, or the more everyday אָפּשוואַכונג?
+
 VERDICT: DONE
