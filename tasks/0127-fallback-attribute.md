@@ -8,8 +8,8 @@ priority = 2
 owner = ""
 depends_on = []
 created = 2026-11-30T21:50:00Z
-updated = 2026-11-30T21:50:00Z
-evidence = []
+updated = 2026-12-01T09:40:00Z
+evidence = ["evidence/W07/0110-0125-implementation-report.md", "evidence/W07/build-tests-and-W07.9-9bc1e0a.log"]
 closed_reason = ""
 +++
 
@@ -29,3 +29,7 @@ Words for `autoclosure`, `discardable` and `unknown` are prepared in
 `$CLAUDE_JOB_DIR/tmp/translate-d/lexicon/{suggested,candidates}.yaml` (SHA-256 `c5aab842…`,
 `4ad0b7f2…`; these replace the hashes named in tasks 0123 and 0125 and contain those words too).
 `evidence/translations/families-words-report.md`; QUESTIONS C12.
+
+## 2026-12-01
+
+The attribute words the lexicon now has are in dictionary 5 (merged at `6a1ae4c`). The task stays open as the fallback task of the `attribute` class.

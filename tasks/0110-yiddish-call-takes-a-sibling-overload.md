@@ -1,15 +1,15 @@
 +++
 id = "0110"
 title = "A Yiddish call can silently take a sibling overload when the one English would choose is not wrapped"
-status = "open"
+status = "review"
 waypoint = "W09"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "orchestrator"
 depends_on = ["0108"]
 created = 2026-11-30T04:01:23Z
-updated = 2026-11-30T04:01:23Z
-evidence = ["evidence/W07/review-3.md"]
+updated = 2026-12-01T09:40:00Z
+evidence = ["evidence/W07/review-3.md", "evidence/W07/0110-0125-implementation-report.md", "evidence/W07/build-tests-and-W07.9-9bc1e0a.log"]
 closed_reason = ""
 +++
 
@@ -28,3 +28,7 @@ reviewer names ten more families where it can happen (`fill`, `badge`, `help`, `
   selection and names the missing overloads (D-0065); a check compiles the reviewer's pair and requires
   the Yiddish call to resolve to the wrapper of the declaration the English call resolves to.
 - `gikh scan` or `gikh bridge` lists the families that are incomplete.
+
+## 2026-12-01
+
+Implemented by gen-0110 and merged at `6a1ae4c` with the regenerated library (`81e37b2`); the held suite `W07_11_Families` is active. The orchestrator's run at `9bc1e0a`: 941 tests pass; W07.9 passes with the reviewed lock change D-0105. Choices: D-0106. Waits for the independent review.

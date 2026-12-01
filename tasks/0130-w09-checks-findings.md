@@ -8,8 +8,8 @@ priority = 1
 owner = ""
 depends_on = []
 created = 2026-11-30T22:15:00Z
-updated = 2026-12-01T08:40:00Z
-evidence = ["evidence/W09/checks-report.md", "evidence/W08/0130-tests-report.md"]
+updated = 2026-12-01T09:40:00Z
+evidence = ["evidence/W09/checks-report.md", "evidence/W08/0130-tests-report.md", "evidence/W08/0130-implementation-report.md", "evidence/W00/review-21-d0104.md"]
 closed_reason = ""
 +++
 
@@ -41,3 +41,7 @@ The tests author found that F2 is not a defect of the scan on a complete index s
 - `scripts/examples/w09-0.sh` lines 66 to 67 are replaced by a reviewed lock change (the lines are in the tests report §2) so its store has a unit per source file.
 - The implementer runs the real W08.1 and W08.3 with the refusal in place.
 - With complete stores the five apps show six real missing symbols (`UserDefaults`, `UserDefaults.set(_:forKey:)`, `UserDefaults.standard`: task 0125; `NSRange.init(_:in:)`, `App.init()`, `DismissAction.callAsFunction()`: the next generator round).
+
+## 2026-12-01
+
+F2 is done: the scan and the audit refuse an incomplete index store and the syntactic path knows own static members and initializers (merged at `9bc1e0a`; 941 tests pass in the orchestrator's run; D-0103, D-0107); check W09.0's script indexes every source file (lock change D-0104). The two real gaps F2 named are selected (task 0125). F3 (`@main` in the fallback report) and F5 (stale checklist entries; the skeleton lane fixed 37 against a trial conversion, to be regenerated at the final conversion) remain.
