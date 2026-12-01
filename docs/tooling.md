@@ -323,10 +323,21 @@ name (`@main`, `@escaping`), `import` lines.
 **The program's own members of a framework type** (task 0130, D-0103 item 4) are left out too,
 although the type's name is not declared in the project:
 
-- `T.f(…)` and `T.p` (also `T<A>.…`) give no `?.T` member row when the project declares a name
-  `f` or `p` anywhere. This is by name, as for `x.f()`: syntax cannot tell which extension a
-  member comes from, so an own static member of an extension of a protocol reached through a
-  conforming type is covered (`extension Collection { static var kind }`, `Array<Int>.kind`).
+- `T.f(…)` and `T.p` (also `T<A>.…`) give no `?.T` member row when the project declares a
+  **static member** `f` or `p` (`static` or `class`, a function or a property) directly in an
+  `extension` (also inside `#if`) of a type that is not a struct, enum, class or actor of the
+  project: a framework type, or a protocol a framework type may be reached through (task 0141,
+  D-0109 F1). A stored property, a local, a parameter, an instance member, a member of a type
+  nested in the extension or a static member of one of the project's own types with the same
+  name hides nothing: a model with `var title` leaves `Font.title` its row.
+- **What the syntactic path cannot tell** (D-0110): the match is by name across such extensions,
+  because syntax cannot say which type an extension reaches. An own static member of an
+  extension of a protocol is found through a conforming type (`extension Collection { static
+  var kind }` hides `Array<Int>.kind`, as it must), and for the same reason an own static member
+  of an extension of one framework type hides a framework member of the same name on another
+  framework type (`extension Color { static let title }` hides `Font.title`). The index path
+  (§3.3) resolves every use to its declaration and has neither limit; use `gikh scan --built`
+  when the count matters.
 - `T(<labels>)`, `T.init(<labels>)` and the sugared forms give no `?.T` `init(<labels>)` row when
   an extension of `T` in the project declares an initializer with exactly those labels. This is
   by type and labels, since every type has initializers: `extension Array { init(minimumCapacity:) }`

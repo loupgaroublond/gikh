@@ -13,7 +13,8 @@ enum SyntacticScanner {
         var order: [String] = []
         for item in trees {
             let collector = NameUses(
-                declared: declarations.names, ownInitializers: declarations.initializers,
+                declared: declarations.names, ownStatics: declarations.ownStatics,
+                ownInitializers: declarations.initializers,
                 converter: SourceLocationConverter(fileName: item.source.file, tree: item.tree))
             collector.walk(item.tree)
             for use in collector.uses {
@@ -69,6 +70,52 @@ private final class DeclaredNames: SyntaxVisitor {
         return .visitChildren
     }
 
+    /// The static members declared directly in extensions (also inside `#if`): the extended type
+    /// (nil when it has no plain name) and the member's name.
+    private var extensionStatics: [(type: String?, name: String)] = []
+    /// The structs, enums, classes and actors the project declares.
+    private var concreteTypes: Set<String> = []
+
+    /// The names that hide `T.name` on a framework type `T` (task 0141): the `static` or `class`
+    /// functions and properties of extensions of anything but the project's own concrete types,
+    /// that is, of a framework type or of a protocol a framework type may be reached through.
+    /// By name: syntax cannot tell which framework type an extension of another one, or of a
+    /// protocol, reaches (D-0110).
+    var ownStatics: Set<String> {
+        Set(extensionStatics.filter { item in item.type.map { !concreteTypes.contains($0) } ?? true }.map(\.name))
+    }
+
+    private func addStatics(_ node: some SyntaxProtocol, _ modifiers: DeclModifierListSyntax, _ names: [TokenSyntax]) {
+        guard modifiers.contains(where: { $0.name.tokenKind == .keyword(.static) || $0.name.tokenKind == .keyword(.class) })
+        else { return }
+        var parent = node.parent
+        while let current = parent {
+            if let owner = current.as(ExtensionDeclSyntax.self) {
+                let type = Self.extendedName(owner.extendedType)
+                for name in names { extensionStatics.append((type, SyntacticScanner.name(name))) }
+                return
+            }
+            // A member of a type nested in the extension, or a local, is not the extension's.
+            if current.is(StructDeclSyntax.self) || current.is(ClassDeclSyntax.self) || current.is(EnumDeclSyntax.self)
+                || current.is(ActorDeclSyntax.self) || current.is(ProtocolDeclSyntax.self)
+                || current.is(CodeBlockSyntax.self) || current.is(ClosureExprSyntax.self)
+            {
+                return
+            }
+            parent = current.parent
+        }
+    }
+
+    private func addType(_ token: TokenSyntax) {
+        add(token)
+        concreteTypes.insert(SyntacticScanner.name(token))
+    }
+
+    override func visit(_ node: VariableDeclSyntax) -> SyntaxVisitorContinueKind {
+        addStatics(node, node.modifiers, node.bindings.compactMap { $0.pattern.as(IdentifierPatternSyntax.self)?.identifier })
+        return .visitChildren
+    }
+
     private static func extendedName(_ type: TypeSyntax) -> String? {
         if let identifier = type.as(IdentifierTypeSyntax.self) { return SyntacticScanner.name(identifier.name) }
         if let member = type.as(MemberTypeSyntax.self) { return SyntacticScanner.name(member.name) }
@@ -84,18 +131,22 @@ private final class DeclaredNames: SyntaxVisitor {
         if text != "_" { names.insert(text) }
     }
 
-    override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
+    override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind { addType(node.name); return .visitChildren }
+    override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind { addType(node.name); return .visitChildren }
+    override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { addType(node.name); return .visitChildren }
     override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
+    override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { addType(node.name); return .visitChildren }
     override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
     override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind {
         add(node.name)
         return .visitChildren
     }
     override func visit(_ node: MacroDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
-    override func visit(_ node: FunctionDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
+    override func visit(_ node: FunctionDeclSyntax) -> SyntaxVisitorContinueKind {
+        add(node.name)
+        addStatics(node, node.modifiers, [node.name])
+        return .visitChildren
+    }
     override func visit(_ node: EnumCaseElementSyntax) -> SyntaxVisitorContinueKind {
         add(node.name)
         return .visitChildren
@@ -136,14 +187,16 @@ private final class NameUses: SyntaxVisitor {
     }
 
     let declared: Set<String>
+    let ownStatics: Set<String>
     let ownInitializers: Set<String>
     let converter: SourceLocationConverter
     var uses: [Use] = []
 
     private static let excluded: Set<String> = ["self", "Self", "super", "init", "Type", "Protocol", "_"]
 
-    init(declared: Set<String>, ownInitializers: Set<String>, converter: SourceLocationConverter) {
+    init(declared: Set<String>, ownStatics: Set<String>, ownInitializers: Set<String>, converter: SourceLocationConverter) {
         self.declared = declared
+        self.ownStatics = ownStatics
         self.ownInitializers = ownInitializers
         self.converter = converter
         super.init(viewMode: .sourceAccurate)
@@ -283,10 +336,11 @@ private final class NameUses: SyntaxVisitor {
         record("?." + type, signature("init", labels), .initializer, token)
     }
 
-    /// True if a member `name` of a framework type gets a row: not when the project declares
-    /// the name (an own static member in an extension; by name, as for `x.f()`; task 0130).
+    /// True if a member `name` of a framework type gets a row: not when the project declares a
+    /// static member of that name in an extension of a type that is not its own (tasks 0130 and
+    /// 0141). A stored property, local or parameter of the same name hides nothing.
     private func isFrameworkMember(_ name: String) -> Bool {
-        ToolingText.isIdentifier(name) && !name.hasPrefix("$") && !declared.contains(name)
+        ToolingText.isIdentifier(name) && !name.hasPrefix("$") && !ownStatics.contains(name)
     }
 
     private func signature(_ base: String, _ labels: [String]) -> String {
