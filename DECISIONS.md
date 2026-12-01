@@ -2897,3 +2897,30 @@ Newest entries are at the bottom. IDs are never reused.
   covers `Harness/`; `make-keywords.py --check` must exit 0 and `--stdout` must equal
   `Resources/Keywords.txt` (the interface the skeleton lane implements); swiftdata is launched
   with `--in-memory`.
+
+## D-0100 — Task 0134 tests: five choices; two new target-facts line kinds
+
+- **Date:** 2026-12-01
+- **Decided by:** the tests author (tests-0134), accepted by the orchestrator;
+  `evidence/W09/0134-tests-report.md` §4 and §5
+- **Tasks:** 0134, 0135 (first point); new task 0137
+- **Choices:**
+  1. The target facts gain two line kinds after `own-case`: `own-subscript⟶<label>` (the first
+     parameter labels of the program's own subscripts) and `extension-init⟶<type>⟶<signature>`.
+     The header stays `gikh-target-facts 1`: a target with neither writes today's bytes, so no
+     locked facts fixture changes. The held suite `T0134_5_FactsFormat` (9 tests) pins the format
+     and the API (`ownSubscriptLabels`, `extensionInitializers`). The two alternatives are ruled
+     out by locked tests (an `own-member⟶subscript` line is refused as malformed; a rule over
+     any own `init` with those labels contradicts `W09_1_TargetFacts`).
+  2. An `init` in an extension whose labels could also be a memberwise call (told apart by
+     argument type only) is left out of the facts: the call keeps the English label, so it is
+     the memberwise call or a compile error, never silently the other initializer.
+  3. The attribute rule consults every declared name of the target, not only types.
+  4. A subscript whose first parameter is `_` records nothing; only the first label counts.
+  5. Fallback entries are pinned by line and English text, not by column.
+- **State at the lock:** 23 active tests in four suites, of which 14 fail until the fix (so
+  check W00.7 is red until task 0134 is implemented) and 9 pass as regression pins; with the
+  author's prototype all 891 pass. `held/meaning.sh` (five programs, the English against the
+  Yiddish source through the real tool) becomes a check when the fix is merged.
+- **Consequence for the tags:** `w07-done` and `w08-done` need W00.7 green, so they follow the
+  merge of both the generator lane and task 0134.

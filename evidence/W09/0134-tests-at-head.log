@@ -1,0 +1,42 @@
+Tue Dec  1 03:48:23 UTC 2026
+Added 102 files, modified 12 files, removed 0 files
+0
+^ files not OK
+47
+Working copy changes:
+Working copy  (@) : nzmoooml 2953d34c (no description set)
+Parent commit (@-): vpltvpom 84c5f1a1 attempt-003 | D-0099: the W09 checks are locked; task 0136 for the reviewer's last points
+[19 / 21] GikhCoreTests-product
+[21 / 21] GikhCoreTests-product
+Build complete! (9.64 sec)
+✘ Test anOwnTypeNamedLikeAnAttributeInAnotherFileKeepsTheAttribute() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:56:25: Expectation failed: a == e
+✘ Test anOwnTypeNamedLikeAnAttributeInAnotherFileKeepsTheAttribute() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:57:9: Expectation failed: T0134.fallbacks(file) == ["2 element", "2 offset", "3 keyPath", "3 keyPath", "4 element"]
+✘ Test aProtocolDeclaredInAnotherFileIsTheProgramsOwn() failed
+✘ Test aProtocolDeclaredInAnotherFileIsTheProgramsOwn() recorded an issue at T0134_2_OwnProtocolAcrossFiles.swift:22:28: Expectation failed: a == e
+✘ Test aProtocolDeclaredInAnotherFileIsTheProgramsOwn() recorded an issue at T0134_2_OwnProtocolAcrossFiles.swift:23:9: Expectation failed: T0134.fallbacks(file) == ["12 id", "13 id"]
+✘ Test aProtocolDeclaredInAnotherFileIsTheProgramsOwn() recorded an issue at T0134_2_OwnProtocolAcrossFiles.swift:24:9: Expectation failed: T0134.inserted(file) == []
+✘ Test aTargetThatDeclaresAllOfItKeepsEveryName() failed
+✘ Test aTargetThatDeclaresAllOfItKeepsEveryName() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:70:28: Expectation failed: a == e
+✘ Test aTargetThatDeclaresAllOfItKeepsEveryName() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:71:28: Expectation failed: fallbackRows(file) == []
+✘ Test eachTupleLabelIsDecidedForItself() failed
+✘ Test eachTupleLabelIsDecidedForItself() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:49:25: Expectation failed: a == e
+✘ Test eachTupleLabelIsDecidedForItself() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:50:25: Expectation failed: a == e
+✘ Test eachTupleLabelIsDecidedForItself() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:51:9: Expectation failed: T0134.fallbacks(file) == ["2 offset", "3 keyPath", "3 keyPath", "7 escaping"]
+✘ Test everyUnshadowedUseHasOneFallbackEntryAndNoOther() failed
+✘ Test everyUnshadowedUseHasOneFallbackEntryAndNoOther() recorded an issue at T0134_1_Shadowing.swift:35:9: Expectation failed: T0134.fallbacks(file) == [
+✘ Test onlyTheReferencedImplicitNamesAreInserted() failed
+✘ Test onlyTheReferencedImplicitNamesAreInserted() recorded an issue at T0134_1_Shadowing.swift:85:9: Expectation failed: T0134.inserted(file) == [
+✘ Test ownPropertiesInAnotherFileKeepTheirNames() failed
+✘ Test ownPropertiesInAnotherFileKeepTheirNames() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:42:25: Expectation failed: a == e
+✘ Test ownPropertiesInAnotherFileKeepTheirNames() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:43:25: Expectation failed: a == e
+✘ Test ownPropertiesInAnotherFileKeepTheirNames() recorded an issue at T0134_3_BuiltinsAcrossFiles.swift:44:9: Expectation failed: T0134.fallbacks(file) == ["3 keyPath", "3 keyPath", "7 escaping"]
+◇ Test run started.
+✘ Test run with 882 tests in 124 suites failed
+✘ Test theBaseNameRuleOfTheFallbackTableStandsBackToo() failed
+✘ Test theBaseNameRuleOfTheFallbackTableStandsBackToo() recorded an issue at T0134_2_OwnProtocolAcrossFiles.swift:59:25: Expectation failed: a == e
+✘ Test theBaseNameRuleOfTheFallbackTableStandsBackToo() recorded an issue at T0134_2_OwnProtocolAcrossFiles.swift:60:28: Expectation failed: fallbackRows(file) == []
+✘ Test theReviewsTwoFunctions() failed
+✘ Test theReviewsTwoFunctions() recorded an issue at T0134_1_Shadowing.swift:69:25: Expectation failed: a == e
+✘ Test theReviewsTwoFunctions() recorded an issue at T0134_1_Shadowing.swift:70:25: Expectation failed: a == e
+✘ Test theReviewsTwoFunctions() recorded an issue at T0134_1_Shadowing.swift:71:9: Expectation failed: T0134.fallbacks(file) == ["2 id"]
+Tue Dec  1 03:48:48 UTC 2026
