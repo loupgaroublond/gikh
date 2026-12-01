@@ -2852,3 +2852,26 @@ Newest entries are at the bottom. IDs are never reused.
   adversarial inputs for 0121 (economy, D-0094).
 - **Process note:** the reviewer removed its own workspace (`jj workspace forget`), a jj write
   the common rules forbid for agents; nothing was lost.
+
+## D-0098 — Review of the W09 B→C merge: three must-fix findings; no app is converted before they are fixed
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator, on the independent review (reviewer-btoc;
+  `evidence/W09/btoc-review.md`, AGREES WITH FOLLOW-UPS)
+- **Tasks:** 0120 and 0124 are done (the review: both meet their criteria); new tasks 0134
+  (must-fix, priority 1) and 0135
+- **The must-fix findings**, each a silent change of meaning reproduced against `swiftc` on the
+  English: (1) a binding does not shadow the rest of its own condition list or a `where`
+  clause; (2) the program's own protocol declared in another file is taken for the framework's
+  (the implementer's first doubt in D-0096, now shown to be a defect); (3) P9 to P11 look only
+  at the current file for the program's own declarations.
+- **Decision:** D-0096's choices stand except choice 5 as implemented (shadowing by scope is the
+  right rule; the implementation misses two scopes) and the per-file reading in P9 to P11. Task
+  0134 goes tests first, then to an implementer, then a lock of the new tests. No example app is
+  converted for good until it is merged: a converted app that silently means something else is
+  worse than one that does not compile. Work that does not depend on it (the generator lane,
+  the W09 checks, the `Examples/` skeletons) goes on.
+- **What the review confirmed:** the generator diff is exactly 17 `parents:` lines plus
+  dictionary 5; C→B was byte-exact on every probe; every English token these rules write has a
+  report row with a task. The build plugin was reviewed by reading only; the ordering check
+  (plan R13) is still owed (task 0135).

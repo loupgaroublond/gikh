@@ -1,15 +1,15 @@
 +++
 id = "0124"
 title = "Lock change: an override whose label has no internal name gets the English label inserted"
-status = "review"
+status = "done"
 waypoint = "W09"
 kind = "test"
 priority = 2
 owner = "orchestrator"
 depends_on = []
 created = 2026-11-30T17:40:00Z
-updated = 2026-12-01T03:25:00Z
-evidence = ["evidence/W09/btoc-tests-report.md", "evidence/W00/review-19-d0085.md", "evidence/W09/btoc-build-and-tests-4e2b43f.log"]
+updated = 2026-12-01T04:00:00Z
+evidence = ["evidence/W09/btoc-tests-report.md", "evidence/W00/review-19-d0085.md", "evidence/W09/btoc-build-and-tests-4e2b43f.log", "evidence/W09/btoc-review.md"]
 closed_reason = ""
 +++
 
@@ -27,3 +27,7 @@ closed_reason = ""
 ## 2026-12-01: merged, waiting for the independent review
 
 Merged with the W09 B→C work at `4e2b43f` (D-0085 applied, D-0096). The orchestrator's own run there: 859 tests in 120 suites pass, the held suites of this task among them.
+
+## 2026-12-01: closed
+
+Independent review (`evidence/W09/btoc-review.md`, AGREES WITH FOLLOW-UPS): this task meets its criteria. The review's must-fix findings about the wider B→C work are task 0134, the rest task 0135.
