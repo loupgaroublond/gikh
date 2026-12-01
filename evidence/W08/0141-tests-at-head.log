@@ -1,0 +1,13 @@
+Added 47 files, modified 75 files, removed 0 files
+0
+Tests/Fixtures/T0141/Review/a.swift
+Tests/Fixtures/T0141/Review/expected-rows.txt
+Tests/Fixtures/T0141/TwoFiles/Model.swift
+Tests/Fixtures/T0141/TwoFiles/Views.swift
+Tests/GikhCoreTests/T0141_OwnNameSyntactic.swift
+scripts/test-counts/T0141
+Build complete! (20.09 sec)
+◇ Test run started.
+✘ Test run with 955 tests in 133 suites failed after 8.510 seconds with 42 issues.
+failing tests:       18
+issues outside T0141: 0

@@ -3201,3 +3201,27 @@ Newest entries are at the bottom. IDs are never reused.
   build gets.
 - **D-0106 stands:** choice 2 gave no wrong answer in the manifest or in constructed attempts;
   choice 1 skips exactly the three `Slider` initializers. D-0107 stands except choice 6.
+
+## D-0110 — One agent lane at a time; the W07 and W08 tags wait for the screen; task 0141 tests
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator
+- **One lane:** the usage allowance ran out again at 10:14Z, under three hours after the reset,
+  with two to three lanes working (D-0094's "about two"). From now on one agent lane works at a
+  time on the critical path; a reviewer or a tests author counts. The orchestrator's own check
+  runs cost no allowance and go on beside it. Briefs keep asking for a report written early.
+  (Narrows D-0094.)
+- **The tags:** at `486d64c` every non-GUI check through W08 passes in the orchestrator's run
+  (`evidence/W08/check-non-gui-486d64c.log`, 85 lines pass; the W09.0 line could not start
+  from the copied checks directory and is not counted, D-0099). `w07-done` and `w08-done` also
+  need the three GUI checks (W01.6, W01.8, W04.4b) at that commit, as every earlier tag had
+  them: W04.4b builds against the library, which was regenerated after the last GUI pass
+  (`7fe6a9c`). The screen is locked, and a lock is never worked around, so both tags wait
+  for the next time the screen is free. Work on W09 does not wait for the tags.
+- **Task 0141 tests (the author's choice, accepted):** an own static member in an extension of
+  one framework type still hides a framework member of the same name on another framework
+  type (`extension Color { static let title }` hides `Font.title`): the locked T0130_3 test
+  needs `extension Collection { static var kind }` to hide `Array<Int>.kind`, and syntax
+  cannot tell the two apart. The A-against-B case is pinned only where A is a type the project
+  declares. docs/tooling.md says so with the fix. 14 tests, 10 fail until the fix, so check
+  W00.7 is red until task 0141 is implemented; the tags' commit `486d64c` is before them.
