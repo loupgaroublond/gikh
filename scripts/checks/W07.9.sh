@@ -18,8 +18,11 @@
 #     a template symbol neither wrapped nor withheld fails; at least SDK_MIN_COMPARED pairs are compared;
 #  3. D-0061's 22 (task 0107): the labelled Yiddish form of Button, Section and LabeledContent with a `String`
 #     value either does not compile or resolves as English does (never silently to a sibling);
-#  4. the manifest: `unwrappedOverloads` holds exactly the 22 `disfavored-original` overloads by type (Button 2,
-#     LabeledContent 2, Section 5, WindowGroup 3, ForEach 5, Group 5; SDK 27.2), every one also in
+#  4. the manifest: every `disfavored-original` overload of `unwrappedOverloads` is a declaration that the SDK
+#     interface it names marks `@_disfavoredOverload` and not `swiftui.requires_constant_range` (D-0061 item 2,
+#     D-0074 item 3), and there are at least the 25 of SDK 27.2 by type (Button 2, DragGesture 1, ForEach 6,
+#     Group 5, LabeledContent 2, Section 5, SpatialTapGesture 1, WindowGroup 3): a floor, not an exact count,
+#     because a new word or selection item adds records (D-0105); every one is also in
 #     `incompleteFamilies`; a word gap's siblings are all unwrapped (R2), any other gap's are all wrapped (R3);
 #     `gikh bridge --families` prints one line per gap and the count line.
 # Every step runs; the check fails at the end with the first failure. GIKH_W079_LOGS, when set, receives the
@@ -394,9 +397,11 @@ done
 
 # ---------------------------------------------------------------------------------------------------------------
 # 4. The manifest's records and `gikh bridge --families`.
-python3 -I - bibliotek/manifest.yaml "$WORK/manifest-result.txt" <<'PYTHON'
+SDK_PATH="$(xcrun --sdk macosx --show-sdk-path 2>/dev/null)"
+[ -d "$SDK_PATH" ] || note_failure "xcrun cannot find the macOS SDK (step 4 reads its interfaces)"
+python3 -I - bibliotek/manifest.yaml "$WORK/manifest-result.txt" "$SDK_PATH" <<'PYTHON'
 import re, sys, collections
-path, out = sys.argv[1:3]
+path, out, sdk = sys.argv[1:4]
 section, entries, uo, gaps = None, set(), [], []
 for line in open(path, encoding="utf-8"):
     if re.match(r"^\w", line): section = line.split(":")[0]; continue
@@ -408,9 +413,31 @@ for line in open(path, encoding="utf-8"):
         sib = re.findall(r'"([^"]*)"', re.search(r"siblings: \[([^\]]*)\]", line).group(1))
         gaps.append((m.group(1), m.group(2), re.search(r"gap: ([\w-]+)", line).group(1), sib, re.search(r"interface: \"([^\"]*)\", line: (\d+)", line).groups()))
 problems = []
-want = {"SwiftUI.Button": 2, "SwiftUI.LabeledContent": 2, "SwiftUI.Section": 5, "SwiftUI.WindowGroup": 3, "SwiftUI.ForEach": 5, "SwiftUI.Group": 5}
+# Floors (the 25 of SDK 27.2, D-0105): none of these may disappear; more, and other types, may come.
+floor = {"SwiftUI.Button": 2, "SwiftUI.DragGesture": 1, "SwiftUI.ForEach": 6, "SwiftUI.Group": 5, "SwiftUI.LabeledContent": 2, "SwiftUI.Section": 5, "SwiftUI.SpatialTapGesture": 1, "SwiftUI.WindowGroup": 3}
 got = collections.Counter(ns for ns, _, gap, _ in uo if gap == "disfavored-original")
-if dict(got) != want: problems.append("unwrappedOverloads disfavored-original by type %s, expected %s" % (dict(sorted(got.items())), want))
+for ns, n in sorted(floor.items()):
+    if got[ns] < n: problems.append("unwrappedOverloads disfavored-original: %s has %d, at least %d expected (by type %s)" % (ns, got[ns], n, dict(sorted(got.items()))))
+# What the record means: the declaration at interface:line (its `@available` lines, then the line that declares
+# it) carries `@_disfavoredOverload`, and is not a constant-range overload (those are `unsupported-feature`).
+interfaces = {}
+def declaration(itf, number):
+    if itf not in interfaces:
+        try: interfaces[itf] = open(sdk + "/" + itf, encoding="utf-8").read().split("\n")
+        except OSError: interfaces[itf] = None
+    lines = interfaces[itf]
+    if lines is None or not 1 <= number <= len(lines): return None
+    i, text = number - 1, []
+    while i < len(lines) and lines[i].lstrip().startswith(("@available(", "#if ", "#else", "#endif")): text.append(lines[i]); i += 1
+    if i < len(lines): text.append(lines[i])
+    return " ".join(text)
+for ns, en, gap, line in uo:
+    if gap != "disfavored-original": continue
+    itf, number = re.search(r"interface: \"([^\"]*)\", line: (\d+)", line).groups()
+    text = declaration(itf, int(number))
+    if text is None: problems.append("unwrappedOverloads %s %s: %s:%s cannot be read in the SDK" % (ns, en, itf, number))
+    elif "@_disfavoredOverload" not in text or not re.search(r"\b(init|subscript|func)\b", text): problems.append("unwrappedOverloads %s %s (%s:%s) is recorded disfavored-original but the interface does not mark it @_disfavoredOverload" % (ns, en, itf, number))
+    elif "swiftui.requires_constant_range" in text: problems.append("unwrappedOverloads %s %s (%s:%s) is a constant-range overload, not disfavored-original (D-0074 item 3)" % (ns, en, itf, number))
 gapkeys = {(ns, en, at) for ns, en, gap, sib, at in gaps}
 for ns, en, gap, line in uo:
     at = re.search(r"interface: \"([^\"]*)\", line: (\d+)", line).groups()
