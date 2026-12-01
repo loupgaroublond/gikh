@@ -57,7 +57,7 @@ symbols:
   - {namespace: Swift.Sequence, english: "sorted(by:)"}  # covered: func, uses: 1; wrapped
   - {namespace: Swift.String, english: "isEmpty"}  # covered: var, uses: 2; wrapped
   - {namespace: Swift.StringProtocol, english: "localizedCaseInsensitiveContains(_:)"}  # covered: func, uses: 1; wrapped
-  # SwiftUI: 217 covered, 1 untranslated
+  # SwiftUI: 218 covered, 0 untranslated
   # covered: #macro State(): macro, uses: 13; dictionary 5
   - {namespace: SwiftUI, english: "AngularGradient"}  # covered: type, uses: 1; wrapped
   - {namespace: SwiftUI, english: "App"}  # covered: type, uses: 1; wrapped
@@ -121,7 +121,7 @@ symbols:
   - {namespace: SwiftUI.Animation, english: "spring"}  # covered: var, uses: 1; wrapped
   - {namespace: SwiftUI.Animation, english: "spring(duration:bounce:blendDuration:)"}  # covered: func, uses: 2; wrapped
   - {namespace: SwiftUI.App, english: "body"}  # covered: var, uses: 1; wrapped; fallback: requirement; implements: requirement
-  - {namespace: SwiftUI.App, english: "init()"}  # untranslated: init, uses: 1; not-selected; implements: requirement
+  - {namespace: SwiftUI.App, english: "init()"}  # covered: init, uses: 1; no-rename-needed; implements: requirement
   - {namespace: SwiftUI.Axis, english: "vertical"}  # covered: case, uses: 1; wrapped; fallback: enum-case-pattern
   - {namespace: SwiftUI.Binding, english: "animation(_:)"}  # covered: func, uses: 1; wrapped
   - {namespace: SwiftUI.Binding, english: "subscript(_:)"}  # covered: subscript, uses: 1; no-rename-needed

@@ -41,6 +41,8 @@
 -  - {namespace: AppKit.NSTextView, english: "usesFindBar"}
 -  - {namespace: AppKit.NSWritingDirection, english: "rightToLeft"}
 -  - {namespace: ArgumentParser, english: "NameSpecification"}
+-  - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+-  - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
 -  - {namespace: Charts, english: "AnnotationOverflowResolution"}
 -  - {namespace: Charts, english: "AnnotationPosition"}
 -  - {namespace: Charts, english: "AreaMark"}
@@ -143,6 +145,7 @@
 -  - {namespace: Foundation, english: "URLResourceValues"}
 -  - {namespace: Foundation, english: "URLResponse"}
 -  - {namespace: Foundation, english: "UserDefaults"}
+-  - {namespace: Foundation, english: "sin(_:)"}
 -  - {namespace: Foundation.Bundle, english: "main"}
 -  - {namespace: Foundation.Bundle, english: "url(forResource:withExtension:)"}
 -  - {namespace: Foundation.CGFloat, english: "infinity"}
@@ -202,6 +205,7 @@
 -  - {namespace: Foundation.NSAttributedString.Key, english: "paragraphStyle"}
 -  - {namespace: Foundation.NSMutableAttributedString, english: "addAttribute(_:value:range:)"}
 -  - {namespace: Foundation.NSMutableAttributedString, english: "setAttributedString(_:)"}
+-  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
 -  - {namespace: Foundation.NumberFormatStyleConfiguration.Precision, english: "fractionLength(_:)"}
 -  - {namespace: Foundation.ProcessInfo, english: "arguments"}
 -  - {namespace: Foundation.ProcessInfo, english: "environment"}
@@ -448,6 +452,7 @@
 -  - {namespace: SwiftUI.Animation, english: "spring"}
 -  - {namespace: SwiftUI.Animation, english: "spring(duration:bounce:blendDuration:)"}
 -  - {namespace: SwiftUI.App, english: "body"}
+-  - {namespace: SwiftUI.App, english: "init()"}
 -  - {namespace: SwiftUI.Axis, english: "Set"}
 -  - {namespace: SwiftUI.Axis, english: "vertical"}
 -  - {namespace: SwiftUI.Axis.Set, english: "horizontal"}

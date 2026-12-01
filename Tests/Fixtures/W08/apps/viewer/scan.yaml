@@ -38,7 +38,7 @@ symbols:
   - {namespace: AppKit.NSTextView, english: "textStorage"}  # covered: var, uses: 1; wrapped; fallback: override
   - {namespace: AppKit.NSTextView, english: "usesFindBar"}  # covered: var, uses: 1; wrapped; fallback: override
   - {namespace: AppKit.NSWritingDirection, english: "rightToLeft"}  # covered: case, uses: 2; wrapped; fallback: enum-case-pattern
-  # Foundation: 42 covered, 1 untranslated
+  # Foundation: 43 covered, 0 untranslated
   - {namespace: Foundation, english: "Bundle"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation, english: "CGFloat"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation, english: "CocoaError"}  # covered: type, uses: 1; wrapped
@@ -72,7 +72,7 @@ symbols:
   - {namespace: Foundation.NSAttributedString.Key, english: "paragraphStyle"}  # covered: var, uses: 1; wrapped
   - {namespace: Foundation.NSMutableAttributedString, english: "addAttribute(_:value:range:)"}  # covered: func, uses: 2; wrapped; fallback: override
   - {namespace: Foundation.NSMutableAttributedString, english: "setAttributedString(_:)", senses: {set: assign}}  # covered: func, uses: 1; wrapped; fallback: override
-  - {namespace: Foundation.NSRange, english: "init(_:in:)"}  # untranslated: init, uses: 1; not-selected
+  - {namespace: Foundation.NSRange, english: "init(_:in:)"}  # covered: init, uses: 1; wrapped
   - {namespace: Foundation.URL, english: "deletingLastPathComponent()"}  # covered: func, uses: 1; wrapped
   - {namespace: Foundation.URL, english: "lastPathComponent"}  # covered: var, uses: 5; wrapped
   - {namespace: Foundation.URL, english: "pathExtension"}  # covered: var, uses: 2; wrapped
@@ -150,7 +150,7 @@ symbols:
   - {namespace: Swift.Unicode.Scalar.Properties, english: "isBidiControl"}  # covered: var, uses: 1; wrapped
   - {namespace: Swift.Unicode.Scalar.Properties, english: "isDefaultIgnorableCodePoint"}  # covered: var, uses: 1; wrapped
   - {namespace: Swift.Unicode.Scalar.Properties, english: "isWhitespace"}  # covered: var, uses: 1; wrapped
-  # SwiftUI: 95 covered, 1 untranslated
+  # SwiftUI: 96 covered, 0 untranslated
   # covered: #macro State(): macro, uses: 2; dictionary 5
   - {namespace: SwiftUI, english: "App"}  # covered: type, uses: 1; wrapped
   - {namespace: SwiftUI, english: "Bindable"}  # covered: type, uses: 1; wrapped
@@ -179,7 +179,7 @@ symbols:
   - {namespace: SwiftUI, english: "View"}  # covered: type, uses: 10; wrapped
   - {namespace: SwiftUI, english: "ViewBuilder"}  # covered: type, uses: 1; wrapped
   - {namespace: SwiftUI.App, english: "body"}  # covered: var, uses: 1; wrapped; fallback: requirement; implements: requirement
-  - {namespace: SwiftUI.App, english: "init()"}  # untranslated: init, uses: 1; not-selected; implements: requirement
+  - {namespace: SwiftUI.App, english: "init()"}  # covered: init, uses: 1; no-rename-needed; implements: requirement
   - {namespace: SwiftUI.Button, english: "init(_:systemImage:action:)"}  # covered: init, uses: 3; wrapped
   - {namespace: SwiftUI.Color, english: "accentColor"}  # covered: var, uses: 3; wrapped
   - {namespace: SwiftUI.Color, english: "clear"}  # covered: var, uses: 2; wrapped

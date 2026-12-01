@@ -98,7 +98,7 @@ symbols:
   - {namespace: SwiftData.Schema.Attribute.Option, english: "unique"}  # covered: var, uses: 2; wrapped
   - {namespace: SwiftData.Schema.Relationship.DeleteRule, english: "cascade"}  # covered: case, uses: 1; wrapped; fallback: enum-case-pattern
   - {namespace: SwiftData.Schema.Relationship.DeleteRule, english: "nullify"}  # covered: case, uses: 1; wrapped; fallback: enum-case-pattern
-  # SwiftUI: 118 covered, 1 untranslated
+  # SwiftUI: 119 covered, 0 untranslated
   # covered: #macro State(): macro, uses: 12; dictionary 5
   - {namespace: SwiftUI, english: "App"}  # covered: type, uses: 1; wrapped
   - {namespace: SwiftUI, english: "Bindable"}  # covered: type, uses: 1; wrapped
@@ -133,7 +133,7 @@ symbols:
   - {namespace: SwiftUI, english: "WindowGroup"}  # covered: type, uses: 1; wrapped
   - {namespace: SwiftUI.Alignment, english: "trailing"}  # covered: var, uses: 1; wrapped
   - {namespace: SwiftUI.App, english: "body"}  # covered: var, uses: 1; wrapped; fallback: requirement; implements: requirement
-  - {namespace: SwiftUI.App, english: "init()"}  # untranslated: init, uses: 1; not-selected; implements: requirement
+  - {namespace: SwiftUI.App, english: "init()"}  # covered: init, uses: 1; no-rename-needed; implements: requirement
   - {namespace: SwiftUI.Axis, english: "vertical"}  # covered: case, uses: 1; wrapped; fallback: enum-case-pattern
   - {namespace: SwiftUI.Binding, english: "init(get:set:)", senses: {set: assign}}  # covered: init, uses: 1; wrapped
   - {namespace: SwiftUI.Button, english: "init(_:action:)"}  # covered: init, uses: 3; wrapped

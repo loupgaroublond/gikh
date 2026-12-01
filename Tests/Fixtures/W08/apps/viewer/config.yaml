@@ -4,7 +4,7 @@ umbrella: ביבליאָטעק
 groups:
   - {english: Swift, modules: [Swift, _Concurrency, _StringProcessing], reexports: []}
   - {english: ObjectiveC, modules: [ObjectiveC], reexports: [Swift]}
-  - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
+  - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
   - {english: Observation, modules: [Observation], reexports: [Swift]}
   - {english: CoreGraphics, modules: [CoreGraphics], reexports: [Foundation]}
   - {english: UniformTypeIdentifiers, modules: [UniformTypeIdentifiers], reexports: [Foundation]}
@@ -24,6 +24,7 @@ interfaces:
   - {module: Foundation, clang: true}
   - {module: CoreFoundation, sdk: usr/lib/swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreFoundation, clang: true}
+  - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: Observation, sdk: usr/lib/swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreGraphics, sdk: System/Library/Frameworks/CoreGraphics.framework/Versions/A/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreGraphics, clang: true}

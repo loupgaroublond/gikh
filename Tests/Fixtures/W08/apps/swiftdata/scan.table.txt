@@ -1,4 +1,4 @@
-gikh scan: swiftdata: 213 symbols, 211 covered, 2 untranslated (resolution: index)
+gikh scan: swiftdata: 213 symbols, 212 covered, 1 untranslated (resolution: index)
 
 Foundation: 27 covered, 0 untranslated
 covered       #macro                                    Predicate(_:)                                                                                                                                      macro      7   dictionary 5
@@ -100,7 +100,7 @@ covered       SwiftData.Schema.Attribute.Option         unique                  
 covered       SwiftData.Schema.Relationship.DeleteRule  cascade                                                                                                                                            case       1   wrapped; fallback: enum-case-pattern
 covered       SwiftData.Schema.Relationship.DeleteRule  nullify                                                                                                                                            case       1   wrapped; fallback: enum-case-pattern
 
-SwiftUI: 118 covered, 1 untranslated
+SwiftUI: 119 covered, 0 untranslated
 covered       #macro                                    State()                                                                                                                                            macro      12  dictionary 5
 covered       SwiftUI                                   App                                                                                                                                                type       1   wrapped
 covered       SwiftUI                                   Bindable                                                                                                                                           type       1   wrapped
@@ -135,7 +135,7 @@ covered       SwiftUI                                   View                    
 covered       SwiftUI                                   WindowGroup                                                                                                                                        type       1   wrapped
 covered       SwiftUI.Alignment                         trailing                                                                                                                                           var        1   wrapped
 covered       SwiftUI.App                               body                                                                                                                                               var        1   wrapped; fallback: requirement; implements: requirement
-untranslated  SwiftUI.App                               init()                                                                                                                                             init       1   not-selected; implements: requirement
+covered       SwiftUI.App                               init()                                                                                                                                             init       1   no-rename-needed; implements: requirement
 covered       SwiftUI.Axis                              vertical                                                                                                                                           case       1   wrapped; fallback: enum-case-pattern
 covered       SwiftUI.Binding                           init(get:set:)                                                                                                                                     init       1   wrapped
 covered       SwiftUI.Button                            init(_:action:)                                                                                                                                    init       3   wrapped

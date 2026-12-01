@@ -51,9 +51,11 @@
 -  - {namespace: ArgumentParser.Argument, english: "init(parsing:help:completion:)"}
 -  - {namespace: ArgumentParser.AsyncParsableCommand, english: "run()"}
 -  - {namespace: ArgumentParser.CommandConfiguration, english: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)"}
+-  - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
 -  - {namespace: ArgumentParser.NameSpecification, english: "customLong(_:withSingleDash:)"}
 -  - {namespace: ArgumentParser.NameSpecification, english: "shortAndLong"}
 -  - {namespace: ArgumentParser.Option, english: "init(name:parsing:help:completion:)"}
+-  - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
 -  - {namespace: ArgumentParser.ParsableCommand, english: "configuration"}
 -  - {namespace: Charts, english: "AnnotationOverflowResolution"}
 -  - {namespace: Charts, english: "AnnotationPosition"}
@@ -176,6 +178,7 @@
 -  - {namespace: Foundation.NSAttributedString.Key, english: "paragraphStyle"}
 -  - {namespace: Foundation.NSMutableAttributedString, english: "addAttribute(_:value:range:)"}
 -  - {namespace: Foundation.NSMutableAttributedString, english: "setAttributedString(_:)"}
+-  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
 -  - {namespace: Foundation.NSString.CompareOptions, english: "caseInsensitive"}
 -  - {namespace: Foundation.ParseStrategy, english: "iso8601"}
 -  - {namespace: Foundation.ProcessInfo, english: "arguments"}
@@ -422,7 +425,6 @@
 -  - {namespace: SwiftUI.Animatable, english: "animatableData"}
 -  - {namespace: SwiftUI.Animation, english: "spring"}
 -  - {namespace: SwiftUI.Animation, english: "spring(duration:bounce:blendDuration:)"}
-+  - {namespace: SwiftUI.App, english: "init()"}
 -  - {namespace: SwiftUI.Axis, english: "Set"}
 -  - {namespace: SwiftUI.Axis, english: "vertical"}
 -  - {namespace: SwiftUI.Binding, english: "subscript(_:)"}

@@ -1,259 +1,259 @@
-gikh scan: viewer: 244 symbols, 242 covered, 2 untranslated (resolution: index)
+gikh scan: viewer: 244 symbols, 244 covered, 0 untranslated (resolution: index)
 
 AppKit: 36 covered, 0 untranslated
-covered       AppKit                                              NSColor                                                                         type       2   wrapped
-covered       AppKit                                              NSFont                                                                          type       2   wrapped
-covered       AppKit                                              NSMutableParagraphStyle                                                         type       1   wrapped
-covered       AppKit                                              NSScrollView                                                                    type       2   wrapped
-covered       AppKit                                              NSTextView                                                                      type       3   wrapped
-covered       AppKit.NSColor                                      clear                                                                           var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      labelColor                                                                      var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      secondaryLabelColor                                                             var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      systemGreen                                                                     var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      systemOrange                                                                    var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      systemPink                                                                      var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      systemPurple                                                                    var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      systemRed                                                                       var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      systemTeal                                                                      var        1   wrapped; fallback: override
-covered       AppKit.NSColor                                      textBackgroundColor                                                             var        1   wrapped; fallback: override
-covered       AppKit.NSFont                                       monospacedSystemFont(ofSize:weight:)                                            func       2   wrapped; fallback: override
-covered       AppKit.NSFont.Weight                                regular                                                                         var        1   wrapped
-covered       AppKit.NSFont.Weight                                semibold                                                                        var        1   wrapped
-covered       AppKit.NSMutableParagraphStyle                      alignment                                                                       var        1   wrapped; fallback: override
-covered       AppKit.NSMutableParagraphStyle                      baseWritingDirection                                                            var        1   wrapped; fallback: override
-covered       AppKit.NSMutableParagraphStyle                      lineSpacing                                                                     var        1   wrapped; fallback: override
-covered       AppKit.NSScrollView                                 autohidesScrollers                                                              var        1   wrapped; fallback: override
-covered       AppKit.NSScrollView                                 documentView                                                                    var        2   wrapped; fallback: override
-covered       AppKit.NSScrollView                                 hasVerticalScroller                                                             var        1   wrapped; fallback: override
-covered       AppKit.NSText                                       alignment                                                                       var        1   wrapped; fallback: override
-covered       AppKit.NSText                                       baseWritingDirection                                                            var        1   wrapped; fallback: override
-covered       AppKit.NSTextAlignment                              right                                                                           case       2   wrapped; fallback: enum-case-pattern
-covered       AppKit.NSTextView                                   backgroundColor                                                                 var        1   wrapped; fallback: override
-covered       AppKit.NSTextView                                   isAutomaticLinkDetectionEnabled                                                 var        1   wrapped; fallback: override
-covered       AppKit.NSTextView                                   isEditable                                                                      var        1   wrapped; fallback: override
-covered       AppKit.NSTextView                                   isSelectable                                                                    var        1   wrapped; fallback: override
-covered       AppKit.NSTextView                                   scrollableTextView()                                                            func       1   wrapped; fallback: override
-covered       AppKit.NSTextView                                   textContainerInset                                                              var        1   wrapped; fallback: override
-covered       AppKit.NSTextView                                   textStorage                                                                     var        1   wrapped; fallback: override
-covered       AppKit.NSTextView                                   usesFindBar                                                                     var        1   wrapped; fallback: override
-covered       AppKit.NSWritingDirection                           rightToLeft                                                                     case       2   wrapped; fallback: enum-case-pattern
+covered  AppKit                                              NSColor                                                                         type       2   wrapped
+covered  AppKit                                              NSFont                                                                          type       2   wrapped
+covered  AppKit                                              NSMutableParagraphStyle                                                         type       1   wrapped
+covered  AppKit                                              NSScrollView                                                                    type       2   wrapped
+covered  AppKit                                              NSTextView                                                                      type       3   wrapped
+covered  AppKit.NSColor                                      clear                                                                           var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      labelColor                                                                      var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      secondaryLabelColor                                                             var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      systemGreen                                                                     var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      systemOrange                                                                    var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      systemPink                                                                      var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      systemPurple                                                                    var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      systemRed                                                                       var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      systemTeal                                                                      var        1   wrapped; fallback: override
+covered  AppKit.NSColor                                      textBackgroundColor                                                             var        1   wrapped; fallback: override
+covered  AppKit.NSFont                                       monospacedSystemFont(ofSize:weight:)                                            func       2   wrapped; fallback: override
+covered  AppKit.NSFont.Weight                                regular                                                                         var        1   wrapped
+covered  AppKit.NSFont.Weight                                semibold                                                                        var        1   wrapped
+covered  AppKit.NSMutableParagraphStyle                      alignment                                                                       var        1   wrapped; fallback: override
+covered  AppKit.NSMutableParagraphStyle                      baseWritingDirection                                                            var        1   wrapped; fallback: override
+covered  AppKit.NSMutableParagraphStyle                      lineSpacing                                                                     var        1   wrapped; fallback: override
+covered  AppKit.NSScrollView                                 autohidesScrollers                                                              var        1   wrapped; fallback: override
+covered  AppKit.NSScrollView                                 documentView                                                                    var        2   wrapped; fallback: override
+covered  AppKit.NSScrollView                                 hasVerticalScroller                                                             var        1   wrapped; fallback: override
+covered  AppKit.NSText                                       alignment                                                                       var        1   wrapped; fallback: override
+covered  AppKit.NSText                                       baseWritingDirection                                                            var        1   wrapped; fallback: override
+covered  AppKit.NSTextAlignment                              right                                                                           case       2   wrapped; fallback: enum-case-pattern
+covered  AppKit.NSTextView                                   backgroundColor                                                                 var        1   wrapped; fallback: override
+covered  AppKit.NSTextView                                   isAutomaticLinkDetectionEnabled                                                 var        1   wrapped; fallback: override
+covered  AppKit.NSTextView                                   isEditable                                                                      var        1   wrapped; fallback: override
+covered  AppKit.NSTextView                                   isSelectable                                                                    var        1   wrapped; fallback: override
+covered  AppKit.NSTextView                                   scrollableTextView()                                                            func       1   wrapped; fallback: override
+covered  AppKit.NSTextView                                   textContainerInset                                                              var        1   wrapped; fallback: override
+covered  AppKit.NSTextView                                   textStorage                                                                     var        1   wrapped; fallback: override
+covered  AppKit.NSTextView                                   usesFindBar                                                                     var        1   wrapped; fallback: override
+covered  AppKit.NSWritingDirection                           rightToLeft                                                                     case       2   wrapped; fallback: enum-case-pattern
 
-Foundation: 42 covered, 1 untranslated
-covered       Foundation                                          Bundle                                                                          type       1   wrapped
-covered       Foundation                                          CGFloat                                                                         type       1   wrapped
-covered       Foundation                                          CocoaError                                                                      type       1   wrapped
-covered       Foundation                                          Data                                                                            type       1   wrapped
-covered       Foundation                                          FileManager                                                                     type       1   wrapped
-covered       Foundation                                          FileWrapper                                                                     type       2   wrapped
-covered       Foundation                                          NSAttributedString                                                              type       1   wrapped
-covered       Foundation                                          NSMutableAttributedString                                                       type       1   wrapped
-covered       Foundation                                          NSRange                                                                         type       1   wrapped
-covered       Foundation                                          NSSize                                                                          type       1   wrapped
-covered       Foundation                                          URL                                                                             type       11  wrapped
-covered       Foundation                                          UUID                                                                            type       3   wrapped
-covered       Foundation                                          UserDefaults                                                                    type       1   wrapped
-covered       Foundation.Bundle                                   main                                                                            var        1   wrapped; fallback: override
-covered       Foundation.Bundle                                   url(forResource:withExtension:)                                                 func       1   wrapped; fallback: override
-covered       Foundation.CGFloat                                  infinity                                                                        var        2   wrapped
-covered       Foundation.CGSize                                   init(width:height:)                                                             init       1   wrapped
-covered       Foundation.CharacterSet                             whitespaces                                                                     var        1   wrapped
-covered       Foundation.CocoaError                               init(_:userInfo:)                                                               init       1   wrapped
-covered       Foundation.CocoaError.Code                          fileReadCorruptFile                                                             var        1   wrapped
-covered       Foundation.ComparisonResult                         orderedAscending                                                                case       1   wrapped; fallback: enum-case-pattern
-covered       Foundation.Data                                     init(_:)                                                                        init       1   no-rename-needed
-covered       Foundation.FileManager                              contentsOfDirectory(at:includingPropertiesForKeys:options:)                     func       1   wrapped; fallback: override
-covered       Foundation.FileManager                              default                                                                         var        1   wrapped; fallback: override
-covered       Foundation.FileManager.DirectoryEnumerationOptions  skipsHiddenFiles                                                                var        1   wrapped
-covered       Foundation.FileWrapper                              init(regularFileWithContents:)                                                  init       1   wrapped
-covered       Foundation.FileWrapper                              regularFileContents                                                             var        1   wrapped; fallback: override
-covered       Foundation.NSAttributedString                       init(string:attributes:)                                                        init       1   wrapped
-covered       Foundation.NSAttributedString.Key                   font                                                                            var        2   wrapped
-covered       Foundation.NSAttributedString.Key                   foregroundColor                                                                 var        2   wrapped
-covered       Foundation.NSAttributedString.Key                   paragraphStyle                                                                  var        1   wrapped
-covered       Foundation.NSMutableAttributedString                addAttribute(_:value:range:)                                                    func       2   wrapped; fallback: override
-covered       Foundation.NSMutableAttributedString                setAttributedString(_:)                                                         func       1   wrapped; fallback: override
-untranslated  Foundation.NSRange                                  init(_:in:)                                                                     init       1   not-selected
-covered       Foundation.URL                                      deletingLastPathComponent()                                                     func       1   wrapped
-covered       Foundation.URL                                      lastPathComponent                                                               var        5   wrapped
-covered       Foundation.URL                                      pathExtension                                                                   var        2   wrapped
-covered       Foundation.URL                                      resourceValues(forKeys:)                                                        func       1   wrapped
-covered       Foundation.URLResourceKey                           isDirectoryKey                                                                  var        2   wrapped
-covered       Foundation.URLResourceValues                        isDirectory                                                                     var        1   wrapped
-covered       Foundation.UUID                                     init()                                                                          init       1   no-rename-needed
-covered       Foundation.UserDefaults                             set(_:forKey:)                                                                  func       1   wrapped; fallback: override
-covered       Foundation.UserDefaults                             standard                                                                        var        1   wrapped; fallback: override
+Foundation: 43 covered, 0 untranslated
+covered  Foundation                                          Bundle                                                                          type       1   wrapped
+covered  Foundation                                          CGFloat                                                                         type       1   wrapped
+covered  Foundation                                          CocoaError                                                                      type       1   wrapped
+covered  Foundation                                          Data                                                                            type       1   wrapped
+covered  Foundation                                          FileManager                                                                     type       1   wrapped
+covered  Foundation                                          FileWrapper                                                                     type       2   wrapped
+covered  Foundation                                          NSAttributedString                                                              type       1   wrapped
+covered  Foundation                                          NSMutableAttributedString                                                       type       1   wrapped
+covered  Foundation                                          NSRange                                                                         type       1   wrapped
+covered  Foundation                                          NSSize                                                                          type       1   wrapped
+covered  Foundation                                          URL                                                                             type       11  wrapped
+covered  Foundation                                          UUID                                                                            type       3   wrapped
+covered  Foundation                                          UserDefaults                                                                    type       1   wrapped
+covered  Foundation.Bundle                                   main                                                                            var        1   wrapped; fallback: override
+covered  Foundation.Bundle                                   url(forResource:withExtension:)                                                 func       1   wrapped; fallback: override
+covered  Foundation.CGFloat                                  infinity                                                                        var        2   wrapped
+covered  Foundation.CGSize                                   init(width:height:)                                                             init       1   wrapped
+covered  Foundation.CharacterSet                             whitespaces                                                                     var        1   wrapped
+covered  Foundation.CocoaError                               init(_:userInfo:)                                                               init       1   wrapped
+covered  Foundation.CocoaError.Code                          fileReadCorruptFile                                                             var        1   wrapped
+covered  Foundation.ComparisonResult                         orderedAscending                                                                case       1   wrapped; fallback: enum-case-pattern
+covered  Foundation.Data                                     init(_:)                                                                        init       1   no-rename-needed
+covered  Foundation.FileManager                              contentsOfDirectory(at:includingPropertiesForKeys:options:)                     func       1   wrapped; fallback: override
+covered  Foundation.FileManager                              default                                                                         var        1   wrapped; fallback: override
+covered  Foundation.FileManager.DirectoryEnumerationOptions  skipsHiddenFiles                                                                var        1   wrapped
+covered  Foundation.FileWrapper                              init(regularFileWithContents:)                                                  init       1   wrapped
+covered  Foundation.FileWrapper                              regularFileContents                                                             var        1   wrapped; fallback: override
+covered  Foundation.NSAttributedString                       init(string:attributes:)                                                        init       1   wrapped
+covered  Foundation.NSAttributedString.Key                   font                                                                            var        2   wrapped
+covered  Foundation.NSAttributedString.Key                   foregroundColor                                                                 var        2   wrapped
+covered  Foundation.NSAttributedString.Key                   paragraphStyle                                                                  var        1   wrapped
+covered  Foundation.NSMutableAttributedString                addAttribute(_:value:range:)                                                    func       2   wrapped; fallback: override
+covered  Foundation.NSMutableAttributedString                setAttributedString(_:)                                                         func       1   wrapped; fallback: override
+covered  Foundation.NSRange                                  init(_:in:)                                                                     init       1   wrapped
+covered  Foundation.URL                                      deletingLastPathComponent()                                                     func       1   wrapped
+covered  Foundation.URL                                      lastPathComponent                                                               var        5   wrapped
+covered  Foundation.URL                                      pathExtension                                                                   var        2   wrapped
+covered  Foundation.URL                                      resourceValues(forKeys:)                                                        func       1   wrapped
+covered  Foundation.URLResourceKey                           isDirectoryKey                                                                  var        2   wrapped
+covered  Foundation.URLResourceValues                        isDirectory                                                                     var        1   wrapped
+covered  Foundation.UUID                                     init()                                                                          init       1   no-rename-needed
+covered  Foundation.UserDefaults                             set(_:forKey:)                                                                  func       1   wrapped; fallback: override
+covered  Foundation.UserDefaults                             standard                                                                        var        1   wrapped; fallback: override
 
 ObjectiveC: 1 covered, 0 untranslated
-covered       ObjectiveC.NSObject                                 init()                                                                          init       1   no-rename-needed
+covered  ObjectiveC.NSObject                                 init()                                                                          init       1   no-rename-needed
 
 Observation: 1 covered, 0 untranslated
-covered       #macro                                              Observable()                                                                    macro      1   dictionary 5
+covered  #macro                                              Observable()                                                                    macro      1   dictionary 5
 
 Swift: 63 covered, 0 untranslated
-covered       Swift                                               Array                                                                           type       5   wrapped
-covered       Swift                                               Bool                                                                            type       15  wrapped
-covered       Swift                                               CaseIterable                                                                    type       1   wrapped
-covered       Swift                                               ClosedRange                                                                     type       1   wrapped
-covered       Swift                                               Equatable                                                                       type       3   wrapped
-covered       Swift                                               Hashable                                                                        type       1   wrapped
-covered       Swift                                               Identifiable                                                                    type       2   wrapped
-covered       Swift                                               Int                                                                             type       8   wrapped
-covered       Swift                                               MainActor                                                                       type       1   wrapped
-covered       Swift                                               Range                                                                           type       1   wrapped
-covered       Swift                                               Sendable                                                                        type       4   wrapped
-covered       Swift                                               Sequence                                                                        type       1   wrapped
-covered       Swift                                               Set                                                                             type       5   wrapped
-covered       Swift                                               String                                                                          type       27  wrapped
-covered       Swift                                               UInt32                                                                          type       1   wrapped
-covered       Swift                                               Unicode                                                                         type       14  wrapped
-covered       Swift                                               Void                                                                            type       2   wrapped
-covered       Swift                                               min(_:_:)                                                                       func       3   wrapped
-covered       Swift.Array                                         append(_:)                                                                      func       3   wrapped
-covered       Swift.Array                                         count                                                                           var        6   wrapped
-covered       Swift.Array                                         filter(_:)                                                                      func       1   wrapped
-covered       Swift.Array                                         init(_:)                                                                        init       5   no-rename-needed
-covered       Swift.Array                                         insert(_:at:)                                                                   func       1   wrapped
-covered       Swift.Array                                         remove(at:)                                                                     func       1   wrapped
-covered       Swift.Array                                         subscript(_:)                                                                   subscript  9   no-rename-needed
-covered       Swift.Character                                     isNewline                                                                       var        1   wrapped
-covered       Swift.ClosedRange                                   contains(_:)                                                                    func       5   wrapped
-covered       Swift.Collection                                    first                                                                           var        1   wrapped
-covered       Swift.Collection                                    firstIndex(where:)                                                              func       3   wrapped
-covered       Swift.Collection                                    indices                                                                         var        1   wrapped; fallback: requirement
-covered       Swift.Collection                                    isEmpty                                                                         var        2   wrapped; fallback: requirement
-covered       Swift.Collection                                    map(_:)                                                                         func       1   wrapped
-covered       Swift.Collection                                    split(maxSplits:omittingEmptySubsequences:whereSeparator:)                      func       1   wrapped
-covered       Swift.Error                                         localizedDescription                                                            var        1   wrapped
-covered       Swift.Identifiable                                  id                                                                              var        2   wrapped; fallback: requirement; implements: requirement
-covered       Swift.Optional                                      map(_:)                                                                         func       2   wrapped
-covered       Swift.Result                                        success(_:)                                                                     case       1   wrapped; fallback: enum-case-pattern
-covered       Swift.Sequence                                      contains(_:)                                                                    func       2   wrapped
-covered       Swift.Sequence                                      contains(where:)                                                                func       1   wrapped
-covered       Swift.Sequence                                      first(where:)                                                                   func       1   wrapped
-covered       Swift.Sequence                                      map(_:)                                                                         func       1   wrapped
-covered       Swift.Sequence                                      sorted(by:)                                                                     func       1   wrapped
-covered       Swift.Set                                           contains(_:)                                                                    func       3   wrapped
-covered       Swift.Set                                           init(_:)                                                                        init       1   no-rename-needed
-covered       Swift.String                                        Index                                                                           type       2   wrapped
-covered       Swift.String                                        init(contentsOf:encoding:)                                                      init       2   wrapped
-covered       Swift.String                                        init(data:encoding:)                                                            init       1   wrapped
-covered       Swift.String                                        init(localized:table:bundle:locale:comment:)                                    init       1   wrapped
-covered       Swift.String                                        init(repeating:count:)                                                          init       1   wrapped
-covered       Swift.String                                        isEmpty                                                                         var        1   wrapped
-covered       Swift.String                                        unicodeScalars                                                                  var        6   wrapped
-covered       Swift.String                                        utf8                                                                            var        1   wrapped
-covered       Swift.String.Encoding                               utf8                                                                            var        3   wrapped
-covered       Swift.String.UnicodeScalarView                      endIndex                                                                        var        1   wrapped
-covered       Swift.StringProtocol                                localizedStandardCompare(_:)                                                    func       1   wrapped
-covered       Swift.StringProtocol                                trimmingCharacters(in:)                                                         func       1   wrapped
-covered       Swift.Unicode                                       Scalar                                                                          type       14  wrapped
-covered       Swift.Unicode.Scalar                                isASCII                                                                         var        2   wrapped
-covered       Swift.Unicode.Scalar                                properties                                                                      var        3   wrapped
-covered       Swift.Unicode.Scalar                                value                                                                           var        1   wrapped
-covered       Swift.Unicode.Scalar.Properties                     isBidiControl                                                                   var        1   wrapped
-covered       Swift.Unicode.Scalar.Properties                     isDefaultIgnorableCodePoint                                                     var        1   wrapped
-covered       Swift.Unicode.Scalar.Properties                     isWhitespace                                                                    var        1   wrapped
+covered  Swift                                               Array                                                                           type       5   wrapped
+covered  Swift                                               Bool                                                                            type       15  wrapped
+covered  Swift                                               CaseIterable                                                                    type       1   wrapped
+covered  Swift                                               ClosedRange                                                                     type       1   wrapped
+covered  Swift                                               Equatable                                                                       type       3   wrapped
+covered  Swift                                               Hashable                                                                        type       1   wrapped
+covered  Swift                                               Identifiable                                                                    type       2   wrapped
+covered  Swift                                               Int                                                                             type       8   wrapped
+covered  Swift                                               MainActor                                                                       type       1   wrapped
+covered  Swift                                               Range                                                                           type       1   wrapped
+covered  Swift                                               Sendable                                                                        type       4   wrapped
+covered  Swift                                               Sequence                                                                        type       1   wrapped
+covered  Swift                                               Set                                                                             type       5   wrapped
+covered  Swift                                               String                                                                          type       27  wrapped
+covered  Swift                                               UInt32                                                                          type       1   wrapped
+covered  Swift                                               Unicode                                                                         type       14  wrapped
+covered  Swift                                               Void                                                                            type       2   wrapped
+covered  Swift                                               min(_:_:)                                                                       func       3   wrapped
+covered  Swift.Array                                         append(_:)                                                                      func       3   wrapped
+covered  Swift.Array                                         count                                                                           var        6   wrapped
+covered  Swift.Array                                         filter(_:)                                                                      func       1   wrapped
+covered  Swift.Array                                         init(_:)                                                                        init       5   no-rename-needed
+covered  Swift.Array                                         insert(_:at:)                                                                   func       1   wrapped
+covered  Swift.Array                                         remove(at:)                                                                     func       1   wrapped
+covered  Swift.Array                                         subscript(_:)                                                                   subscript  9   no-rename-needed
+covered  Swift.Character                                     isNewline                                                                       var        1   wrapped
+covered  Swift.ClosedRange                                   contains(_:)                                                                    func       5   wrapped
+covered  Swift.Collection                                    first                                                                           var        1   wrapped
+covered  Swift.Collection                                    firstIndex(where:)                                                              func       3   wrapped
+covered  Swift.Collection                                    indices                                                                         var        1   wrapped; fallback: requirement
+covered  Swift.Collection                                    isEmpty                                                                         var        2   wrapped; fallback: requirement
+covered  Swift.Collection                                    map(_:)                                                                         func       1   wrapped
+covered  Swift.Collection                                    split(maxSplits:omittingEmptySubsequences:whereSeparator:)                      func       1   wrapped
+covered  Swift.Error                                         localizedDescription                                                            var        1   wrapped
+covered  Swift.Identifiable                                  id                                                                              var        2   wrapped; fallback: requirement; implements: requirement
+covered  Swift.Optional                                      map(_:)                                                                         func       2   wrapped
+covered  Swift.Result                                        success(_:)                                                                     case       1   wrapped; fallback: enum-case-pattern
+covered  Swift.Sequence                                      contains(_:)                                                                    func       2   wrapped
+covered  Swift.Sequence                                      contains(where:)                                                                func       1   wrapped
+covered  Swift.Sequence                                      first(where:)                                                                   func       1   wrapped
+covered  Swift.Sequence                                      map(_:)                                                                         func       1   wrapped
+covered  Swift.Sequence                                      sorted(by:)                                                                     func       1   wrapped
+covered  Swift.Set                                           contains(_:)                                                                    func       3   wrapped
+covered  Swift.Set                                           init(_:)                                                                        init       1   no-rename-needed
+covered  Swift.String                                        Index                                                                           type       2   wrapped
+covered  Swift.String                                        init(contentsOf:encoding:)                                                      init       2   wrapped
+covered  Swift.String                                        init(data:encoding:)                                                            init       1   wrapped
+covered  Swift.String                                        init(localized:table:bundle:locale:comment:)                                    init       1   wrapped
+covered  Swift.String                                        init(repeating:count:)                                                          init       1   wrapped
+covered  Swift.String                                        isEmpty                                                                         var        1   wrapped
+covered  Swift.String                                        unicodeScalars                                                                  var        6   wrapped
+covered  Swift.String                                        utf8                                                                            var        1   wrapped
+covered  Swift.String.Encoding                               utf8                                                                            var        3   wrapped
+covered  Swift.String.UnicodeScalarView                      endIndex                                                                        var        1   wrapped
+covered  Swift.StringProtocol                                localizedStandardCompare(_:)                                                    func       1   wrapped
+covered  Swift.StringProtocol                                trimmingCharacters(in:)                                                         func       1   wrapped
+covered  Swift.Unicode                                       Scalar                                                                          type       14  wrapped
+covered  Swift.Unicode.Scalar                                isASCII                                                                         var        2   wrapped
+covered  Swift.Unicode.Scalar                                properties                                                                      var        3   wrapped
+covered  Swift.Unicode.Scalar                                value                                                                           var        1   wrapped
+covered  Swift.Unicode.Scalar.Properties                     isBidiControl                                                                   var        1   wrapped
+covered  Swift.Unicode.Scalar.Properties                     isDefaultIgnorableCodePoint                                                     var        1   wrapped
+covered  Swift.Unicode.Scalar.Properties                     isWhitespace                                                                    var        1   wrapped
 
-SwiftUI: 95 covered, 1 untranslated
-covered       #macro                                              State()                                                                         macro      2   dictionary 5
-covered       SwiftUI                                             App                                                                             type       1   wrapped
-covered       SwiftUI                                             Bindable                                                                        type       1   wrapped
-covered       SwiftUI                                             Button                                                                          type       3   wrapped
-covered       SwiftUI                                             Color                                                                           type       6   wrapped
-covered       SwiftUI                                             ContentUnavailableView                                                          type       3   wrapped
-covered       SwiftUI                                             Divider                                                                         type       1   wrapped
-covered       SwiftUI                                             DocumentGroup                                                                   type       1   wrapped
-covered       SwiftUI                                             FileDocument                                                                    type       1   wrapped
-covered       SwiftUI                                             ForEach                                                                         type       1   wrapped
-covered       SwiftUI                                             Group                                                                           type       1   wrapped
-covered       SwiftUI                                             HSplitView                                                                      type       1   wrapped
-covered       SwiftUI                                             HStack                                                                          type       1   wrapped
-covered       SwiftUI                                             Image                                                                           type       1   wrapped
-covered       SwiftUI                                             Label                                                                           type       1   wrapped
-covered       SwiftUI                                             List                                                                            type       1   wrapped
-covered       SwiftUI                                             NSViewRepresentable                                                             type       1   wrapped
-covered       SwiftUI                                             NavigationSplitView                                                             type       1   wrapped
-covered       SwiftUI                                             Rectangle                                                                       type       2   wrapped
-covered       SwiftUI                                             Scene                                                                           type       1   wrapped
-covered       SwiftUI                                             Spacer                                                                          type       1   wrapped
-covered       SwiftUI                                             State                                                                           type       1   wrapped
-covered       SwiftUI                                             Text                                                                            type       4   wrapped
-covered       SwiftUI                                             ToolbarItemGroup                                                                type       1   wrapped
-covered       SwiftUI                                             VStack                                                                          type       1   wrapped
-covered       SwiftUI                                             View                                                                            type       10  wrapped
-covered       SwiftUI                                             ViewBuilder                                                                     type       1   wrapped
-covered       SwiftUI.App                                         body                                                                            var        1   wrapped; fallback: requirement; implements: requirement
-untranslated  SwiftUI.App                                         init()                                                                          init       1   not-selected; implements: requirement
-covered       SwiftUI.Button                                      init(_:systemImage:action:)                                                     init       3   wrapped
-covered       SwiftUI.Color                                       accentColor                                                                     var        3   wrapped
-covered       SwiftUI.Color                                       clear                                                                           var        2   wrapped
-covered       SwiftUI.Color                                       opacity(_:)                                                                     func       1   wrapped
-covered       SwiftUI.Color                                       secondary                                                                       var        1   wrapped
-covered       SwiftUI.ContentUnavailableView                      init(_:systemImage:description:)                                                init       3   wrapped
-covered       SwiftUI.Divider                                     init()                                                                          init       1   no-rename-needed
-covered       SwiftUI.DocumentGroup                               init(viewing:viewer:)                                                           init       1   wrapped
-covered       SwiftUI.Edge.Set                                    horizontal                                                                      var        1   wrapped
-covered       SwiftUI.Edge.Set                                    vertical                                                                        var        1   wrapped
-covered       SwiftUI.EnvironmentValues                           layoutDirection                                                                 var        2   wrapped
-covered       SwiftUI.FileDocument                                ReadConfiguration                                                               type       1   wrapped
-covered       SwiftUI.FileDocument                                WriteConfiguration                                                              type       1   wrapped
-covered       SwiftUI.FileDocument                                fileWrapper(configuration:)                                                     func       1   wrapped; fallback: requirement; implements: requirement
-covered       SwiftUI.FileDocument                                init(configuration:)                                                            init       1   wrapped; fallback: requirement; implements: requirement
-covered       SwiftUI.FileDocument                                readableContentTypes                                                            var        1   wrapped; fallback: requirement; implements: requirement
-covered       SwiftUI.FileDocumentConfiguration                   document                                                                        var        1   wrapped
-covered       SwiftUI.FileDocumentConfiguration                   fileURL                                                                         var        1   wrapped
-covered       SwiftUI.FileDocumentReadConfiguration               file                                                                            var        1   wrapped
-covered       SwiftUI.ForEach                                     init(_:content:)                                                                init       1   wrapped
-covered       SwiftUI.Group                                       init(content:)                                                                  init       1   wrapped
-covered       SwiftUI.HSplitView                                  init(content:)                                                                  init       1   wrapped
-covered       SwiftUI.HStack                                      init(alignment:spacing:content:)                                                init       1   wrapped
-covered       SwiftUI.Image                                       init(systemName:)                                                               init       1   wrapped
-covered       SwiftUI.InsettableShape                             strokeBorder(_:lineWidth:antialiased:)                                          func       1   wrapped
-covered       SwiftUI.Label                                       init(_:systemImage:)                                                            init       1   wrapped
-covered       SwiftUI.LabelStyle                                  iconOnly                                                                        var        1   wrapped
-covered       SwiftUI.LayoutDirection                             rightToLeft                                                                     case       2   wrapped; fallback: enum-case-pattern
-covered       SwiftUI.List                                        init(_:children:selection:rowContent:)                                          init       1   wrapped
-covered       SwiftUI.NSViewRepresentable                         Context                                                                         type       2   wrapped
-covered       SwiftUI.NSViewRepresentable                         Coordinator                                                                     type       1   wrapped; fallback: requirement; implements: requirement
-covered       SwiftUI.NSViewRepresentable                         makeCoordinator()                                                               func       1   wrapped; fallback: requirement; implements: requirement
-covered       SwiftUI.NSViewRepresentable                         makeNSView(context:)                                                            func       1   wrapped; fallback: requirement; implements: requirement
-covered       SwiftUI.NSViewRepresentable                         updateNSView(_:context:)                                                        func       1   wrapped; fallback: requirement; implements: requirement
-covered       SwiftUI.NSViewRepresentableContext                  coordinator                                                                     var        2   wrapped
-covered       SwiftUI.NavigationSplitView                         init(sidebar:detail:)                                                           init       1   wrapped
-covered       SwiftUI.PrimitiveButtonStyle                        borderless                                                                      var        1   wrapped
-covered       SwiftUI.Rectangle                                   init()                                                                          init       2   no-rename-needed
-covered       SwiftUI.Spacer                                      init(minLength:)                                                                init       1   wrapped
-covered       SwiftUI.State                                       init(initialValue:)                                                             init       1   wrapped
-covered       SwiftUI.Text                                        init(_:)                                                                        init       2   no-rename-needed
-covered       SwiftUI.Text                                        init(_:tableName:bundle:comment:)                                               init       2   wrapped
-covered       SwiftUI.Text.TruncationMode                         middle                                                                          case       1   wrapped; fallback: enum-case-pattern
-covered       SwiftUI.ToolbarItemGroup                            init(placement:content:)                                                        init       1   wrapped
-covered       SwiftUI.ToolbarItemPlacement                        primaryAction                                                                   var        1   wrapped
-covered       SwiftUI.VStack                                      init(alignment:spacing:content:)                                                init       1   wrapped
-covered       SwiftUI.View                                        allowsHitTesting(_:)                                                            func       1   wrapped
-covered       SwiftUI.View                                        background(_:ignoresSafeAreaEdges:)                                             func       1   wrapped
-covered       SwiftUI.View                                        body                                                                            var        4   wrapped; fallback: requirement; implements: requirement
-covered       SwiftUI.View                                        buttonStyle(_:)                                                                 func       1   wrapped
-covered       SwiftUI.View                                        contentShape(_:eoFill:)                                                         func       1   wrapped
-covered       SwiftUI.View                                        disabled(_:)                                                                    func       2   wrapped
-covered       SwiftUI.View                                        environment(_:_:)                                                               func       2   wrapped
-covered       SwiftUI.View                                        fileImporter(isPresented:allowedContentTypes:onCompletion:)                     func       1   wrapped
-covered       SwiftUI.View                                        foregroundStyle(_:)                                                             func       1   wrapped
-covered       SwiftUI.View                                        frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)  func       2   wrapped
-covered       SwiftUI.View                                        help(_:)                                                                        func       3   wrapped
-covered       SwiftUI.View                                        labelStyle(_:)                                                                  func       1   wrapped
-covered       SwiftUI.View                                        lineLimit(_:)                                                                   func       1   wrapped
-covered       SwiftUI.View                                        navigationSplitViewColumnWidth(min:ideal:max:)                                  func       1   wrapped
-covered       SwiftUI.View                                        navigationTitle(_:)                                                             func       1   wrapped
-covered       SwiftUI.View                                        onChange(of:initial:_:)                                                         func       1   wrapped
-covered       SwiftUI.View                                        onTapGesture(count:perform:)                                                    func       1   wrapped
-covered       SwiftUI.View                                        overlay(alignment:content:)                                                     func       1   wrapped
-covered       SwiftUI.View                                        padding(_:_:)                                                                   func       2   wrapped
-covered       SwiftUI.View                                        toolbar(content:)                                                               func       1   wrapped
-covered       SwiftUI.View                                        truncationMode(_:)                                                              func       1   wrapped
+SwiftUI: 96 covered, 0 untranslated
+covered  #macro                                              State()                                                                         macro      2   dictionary 5
+covered  SwiftUI                                             App                                                                             type       1   wrapped
+covered  SwiftUI                                             Bindable                                                                        type       1   wrapped
+covered  SwiftUI                                             Button                                                                          type       3   wrapped
+covered  SwiftUI                                             Color                                                                           type       6   wrapped
+covered  SwiftUI                                             ContentUnavailableView                                                          type       3   wrapped
+covered  SwiftUI                                             Divider                                                                         type       1   wrapped
+covered  SwiftUI                                             DocumentGroup                                                                   type       1   wrapped
+covered  SwiftUI                                             FileDocument                                                                    type       1   wrapped
+covered  SwiftUI                                             ForEach                                                                         type       1   wrapped
+covered  SwiftUI                                             Group                                                                           type       1   wrapped
+covered  SwiftUI                                             HSplitView                                                                      type       1   wrapped
+covered  SwiftUI                                             HStack                                                                          type       1   wrapped
+covered  SwiftUI                                             Image                                                                           type       1   wrapped
+covered  SwiftUI                                             Label                                                                           type       1   wrapped
+covered  SwiftUI                                             List                                                                            type       1   wrapped
+covered  SwiftUI                                             NSViewRepresentable                                                             type       1   wrapped
+covered  SwiftUI                                             NavigationSplitView                                                             type       1   wrapped
+covered  SwiftUI                                             Rectangle                                                                       type       2   wrapped
+covered  SwiftUI                                             Scene                                                                           type       1   wrapped
+covered  SwiftUI                                             Spacer                                                                          type       1   wrapped
+covered  SwiftUI                                             State                                                                           type       1   wrapped
+covered  SwiftUI                                             Text                                                                            type       4   wrapped
+covered  SwiftUI                                             ToolbarItemGroup                                                                type       1   wrapped
+covered  SwiftUI                                             VStack                                                                          type       1   wrapped
+covered  SwiftUI                                             View                                                                            type       10  wrapped
+covered  SwiftUI                                             ViewBuilder                                                                     type       1   wrapped
+covered  SwiftUI.App                                         body                                                                            var        1   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.App                                         init()                                                                          init       1   no-rename-needed; implements: requirement
+covered  SwiftUI.Button                                      init(_:systemImage:action:)                                                     init       3   wrapped
+covered  SwiftUI.Color                                       accentColor                                                                     var        3   wrapped
+covered  SwiftUI.Color                                       clear                                                                           var        2   wrapped
+covered  SwiftUI.Color                                       opacity(_:)                                                                     func       1   wrapped
+covered  SwiftUI.Color                                       secondary                                                                       var        1   wrapped
+covered  SwiftUI.ContentUnavailableView                      init(_:systemImage:description:)                                                init       3   wrapped
+covered  SwiftUI.Divider                                     init()                                                                          init       1   no-rename-needed
+covered  SwiftUI.DocumentGroup                               init(viewing:viewer:)                                                           init       1   wrapped
+covered  SwiftUI.Edge.Set                                    horizontal                                                                      var        1   wrapped
+covered  SwiftUI.Edge.Set                                    vertical                                                                        var        1   wrapped
+covered  SwiftUI.EnvironmentValues                           layoutDirection                                                                 var        2   wrapped
+covered  SwiftUI.FileDocument                                ReadConfiguration                                                               type       1   wrapped
+covered  SwiftUI.FileDocument                                WriteConfiguration                                                              type       1   wrapped
+covered  SwiftUI.FileDocument                                fileWrapper(configuration:)                                                     func       1   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.FileDocument                                init(configuration:)                                                            init       1   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.FileDocument                                readableContentTypes                                                            var        1   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.FileDocumentConfiguration                   document                                                                        var        1   wrapped
+covered  SwiftUI.FileDocumentConfiguration                   fileURL                                                                         var        1   wrapped
+covered  SwiftUI.FileDocumentReadConfiguration               file                                                                            var        1   wrapped
+covered  SwiftUI.ForEach                                     init(_:content:)                                                                init       1   wrapped
+covered  SwiftUI.Group                                       init(content:)                                                                  init       1   wrapped
+covered  SwiftUI.HSplitView                                  init(content:)                                                                  init       1   wrapped
+covered  SwiftUI.HStack                                      init(alignment:spacing:content:)                                                init       1   wrapped
+covered  SwiftUI.Image                                       init(systemName:)                                                               init       1   wrapped
+covered  SwiftUI.InsettableShape                             strokeBorder(_:lineWidth:antialiased:)                                          func       1   wrapped
+covered  SwiftUI.Label                                       init(_:systemImage:)                                                            init       1   wrapped
+covered  SwiftUI.LabelStyle                                  iconOnly                                                                        var        1   wrapped
+covered  SwiftUI.LayoutDirection                             rightToLeft                                                                     case       2   wrapped; fallback: enum-case-pattern
+covered  SwiftUI.List                                        init(_:children:selection:rowContent:)                                          init       1   wrapped
+covered  SwiftUI.NSViewRepresentable                         Context                                                                         type       2   wrapped
+covered  SwiftUI.NSViewRepresentable                         Coordinator                                                                     type       1   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.NSViewRepresentable                         makeCoordinator()                                                               func       1   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.NSViewRepresentable                         makeNSView(context:)                                                            func       1   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.NSViewRepresentable                         updateNSView(_:context:)                                                        func       1   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.NSViewRepresentableContext                  coordinator                                                                     var        2   wrapped
+covered  SwiftUI.NavigationSplitView                         init(sidebar:detail:)                                                           init       1   wrapped
+covered  SwiftUI.PrimitiveButtonStyle                        borderless                                                                      var        1   wrapped
+covered  SwiftUI.Rectangle                                   init()                                                                          init       2   no-rename-needed
+covered  SwiftUI.Spacer                                      init(minLength:)                                                                init       1   wrapped
+covered  SwiftUI.State                                       init(initialValue:)                                                             init       1   wrapped
+covered  SwiftUI.Text                                        init(_:)                                                                        init       2   no-rename-needed
+covered  SwiftUI.Text                                        init(_:tableName:bundle:comment:)                                               init       2   wrapped
+covered  SwiftUI.Text.TruncationMode                         middle                                                                          case       1   wrapped; fallback: enum-case-pattern
+covered  SwiftUI.ToolbarItemGroup                            init(placement:content:)                                                        init       1   wrapped
+covered  SwiftUI.ToolbarItemPlacement                        primaryAction                                                                   var        1   wrapped
+covered  SwiftUI.VStack                                      init(alignment:spacing:content:)                                                init       1   wrapped
+covered  SwiftUI.View                                        allowsHitTesting(_:)                                                            func       1   wrapped
+covered  SwiftUI.View                                        background(_:ignoresSafeAreaEdges:)                                             func       1   wrapped
+covered  SwiftUI.View                                        body                                                                            var        4   wrapped; fallback: requirement; implements: requirement
+covered  SwiftUI.View                                        buttonStyle(_:)                                                                 func       1   wrapped
+covered  SwiftUI.View                                        contentShape(_:eoFill:)                                                         func       1   wrapped
+covered  SwiftUI.View                                        disabled(_:)                                                                    func       2   wrapped
+covered  SwiftUI.View                                        environment(_:_:)                                                               func       2   wrapped
+covered  SwiftUI.View                                        fileImporter(isPresented:allowedContentTypes:onCompletion:)                     func       1   wrapped
+covered  SwiftUI.View                                        foregroundStyle(_:)                                                             func       1   wrapped
+covered  SwiftUI.View                                        frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)  func       2   wrapped
+covered  SwiftUI.View                                        help(_:)                                                                        func       3   wrapped
+covered  SwiftUI.View                                        labelStyle(_:)                                                                  func       1   wrapped
+covered  SwiftUI.View                                        lineLimit(_:)                                                                   func       1   wrapped
+covered  SwiftUI.View                                        navigationSplitViewColumnWidth(min:ideal:max:)                                  func       1   wrapped
+covered  SwiftUI.View                                        navigationTitle(_:)                                                             func       1   wrapped
+covered  SwiftUI.View                                        onChange(of:initial:_:)                                                         func       1   wrapped
+covered  SwiftUI.View                                        onTapGesture(count:perform:)                                                    func       1   wrapped
+covered  SwiftUI.View                                        overlay(alignment:content:)                                                     func       1   wrapped
+covered  SwiftUI.View                                        padding(_:_:)                                                                   func       2   wrapped
+covered  SwiftUI.View                                        toolbar(content:)                                                               func       1   wrapped
+covered  SwiftUI.View                                        truncationMode(_:)                                                              func       1   wrapped
 
 UniformTypeIdentifiers: 4 covered, 0 untranslated
-covered       UniformTypeIdentifiers                              UTType                                                                          type       3   wrapped
-covered       UniformTypeIdentifiers.UTType                       folder                                                                          var        1   wrapped
-covered       UniformTypeIdentifiers.UTType                       init(exportedAs:conformingTo:)                                                  init       1   wrapped
-covered       UniformTypeIdentifiers.UTType                       sourceCode                                                                      var        1   wrapped
+covered  UniformTypeIdentifiers                              UTType                                                                          type       3   wrapped
+covered  UniformTypeIdentifiers.UTType                       folder                                                                          var        1   wrapped
+covered  UniformTypeIdentifiers.UTType                       init(exportedAs:conformingTo:)                                                  init       1   wrapped
+covered  UniformTypeIdentifiers.UTType                       sourceCode                                                                      var        1   wrapped
