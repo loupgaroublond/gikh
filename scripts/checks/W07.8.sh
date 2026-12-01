@@ -481,9 +481,10 @@ def reachable_params(ps, english):
     """D-0061 item 2 (b): every parameter whose wrapper label differs from the English one has a default or is the
     last parameter and has a function type that is not an @autoclosure (task 0106, H2: an autoclosure takes no
     trailing closure). `ps` are parameter texts; `english` the English labels; the wrapper
-    labels are the first word of each parameter text."""
+    labels are the first word of each parameter text, without the colon of a parameter written with one name
+    (`wrappedValue: Value`, D-0112)."""
     return all(
-        e == "_" or strip_attrs(p).split()[0] == e or re.search(r"\s=\s", strip_attrs(p)) is not None
+        e == "_" or strip_attrs(p).split()[0].rstrip(":") == e or re.search(r"\s=\s", strip_attrs(p)) is not None
         or (k == len(ps) - 1 and ":" in strip_attrs(p) and is_function(strip_attrs(p).split(":", 1)[1].split(" = ")[0])
             and "@autoclosure" not in strip_attrs(p).split(":", 1)[1])
         for k, (p, e) in enumerate(zip(ps, english)))
