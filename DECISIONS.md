@@ -2880,3 +2880,20 @@ Newest entries are at the bottom. IDs are never reused.
   dictionary 5; C→B was byte-exact on every probe; every English token these rules write has a
   report row with a task. The build plugin was reviewed by reading only; the ordering check
   (plan R13) is still owed (task 0135).
+
+## D-0099 — The W09 checks are locked before any app is converted; what that does to check runs
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator; reviewed three times by reviewer-w09-checks
+  (`evidence/W09/checks-prelock-review.md`, `evidence/W09/checks-rereview.md`: VERDICT: LOCK)
+- **Decision:** the 61 W09 check scripts and their 29 helpers are locked (973 locked files) with
+  the open-panel test still open (QUESTIONS.md I7, D-0095) and the reviewer's last three points
+  as task 0136. From now on a full `scripts/check.sh` run includes the W09 checks, which fail
+  with `NOT CONVERTED` until each app is converted; that is their designed state, not a
+  regression. The rule for `w07-done` and `w08-done` is unchanged (every check of that waypoint
+  and of the earlier ones passes at one commit; D-0090): W09 lines are not counted for them.
+- **Choices of the checks' author accepted with the lock:** the GUI checks refuse to run without
+  `GIKH_GUI_LOCK`; the UI helper sends nothing unless the app under test is frontmost; W09e.3
+  covers `Harness/`; `make-keywords.py --check` must exit 0 and `--stdout` must equal
+  `Resources/Keywords.txt` (the interface the skeleton lane implements); swiftdata is launched
+  with `--in-memory`.
