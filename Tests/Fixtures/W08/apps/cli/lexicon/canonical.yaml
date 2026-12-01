@@ -1,0 +1,167 @@
+# Gikh lexicon — CANONICAL tier.
+#
+# Only the user puts words into this file. Agents never write here.
+#
+# Status: every entry below is "canonical pending the user's spelling review" under the v5
+# orthography (maqaf, pointing only where needed). The keyword entries are transcribed exactly as
+# spelled in gikh-design_5.md, "The lexicon -> Keywords" (the v4.1 list; `property` is dropped
+# because it is not a Swift keyword). ביבליאָטעק and יסוד are the two translations the design doc
+# records as explicitly approved by the user; they too await the spelling review.
+#
+# Format: docs/lexicon-format.md.
+
+format: 1
+tier: canonical
+entries:
+  - yiddish: פֿונקציע
+    english: func
+    keyword: true
+    note: Swift keyword `func`.
+
+  - yiddish: לאָז
+    english: let
+    keyword: true
+    note: Swift keyword `let`.
+
+  - yiddish: באַשטימען
+    english: var
+    keyword: true
+    note: Swift keyword `var`.
+
+  - yiddish: צוריק
+    english: return
+    keyword: true
+    note: Swift keyword `return`.
+
+  - yiddish: אויב
+    english: if
+    keyword: true
+    note: Swift keyword `if`.
+
+  - yiddish: אַנדערש
+    english: else
+    keyword: true
+    note: Swift keyword `else`.
+
+  - yiddish: פֿאַר
+    english: for
+    keyword: true
+    note: Swift keyword `for`.
+
+  - yiddish: אין
+    english: in
+    keyword: true
+    note: Swift keyword `in`.
+
+  - yiddish: בשעת
+    english: while
+    keyword: true
+    note: Swift keyword `while`.
+
+  - yiddish: סטרוקטור
+    english: struct
+    keyword: true
+    note: Swift keyword `struct`.
+
+  - yiddish: קלאַס
+    english: class
+    keyword: true
+    note: Swift keyword `class`.
+
+  - yiddish: פּראָטאָקאָל
+    english: protocol
+    keyword: true
+    note: Swift keyword `protocol`.
+
+  - yiddish: היטער
+    english: guard
+    keyword: true
+    note: Swift keyword `guard`.
+
+  - yiddish: וועקסל
+    english: switch
+    keyword: true
+    note: Swift keyword `switch`.
+
+  - yiddish: פֿאַל
+    english: case
+    keyword: true
+    note: Swift keyword `case`.
+
+  - yiddish: ברעכן
+    english: break
+    keyword: true
+    note: Swift keyword `break`.
+
+  - yiddish: ממשיכן
+    english: continue
+    keyword: true
+    note: Swift keyword `continue`.
+
+  - yiddish: טאָן
+    english: do
+    keyword: true
+    note: Swift keyword `do`.
+
+  - yiddish: כאַפּן
+    english: catch
+    keyword: true
+    note: Swift keyword `catch`.
+
+  - yiddish: וואַרפֿן
+    english: throw
+    keyword: true
+    note: Swift keyword `throw`.
+
+  - yiddish: וואַרפֿט
+    english: throws
+    keyword: true
+    note: Swift keyword `throws`.
+
+  - yiddish: אַסינכראָן
+    english: async
+    keyword: true
+    note: Swift keyword `async`.
+
+  - yiddish: וואַרטן
+    english: await
+    keyword: true
+    note: Swift keyword `await`.
+
+  - yiddish: סטאַטיש
+    english: static
+    keyword: true
+    note: Swift keyword `static`.
+
+  - yiddish: פּריוואַט
+    english: private
+    keyword: true
+    note: Swift keyword `private`.
+
+  - yiddish: עפֿנטלעך
+    english: public
+    keyword: true
+    note: Swift keyword `public`.
+
+  - yiddish: אינערלעך
+    english: internal
+    keyword: true
+    note: Swift keyword `internal`.
+
+  - yiddish: פֿאַרלענגערונג
+    english: extension
+    keyword: true
+    note: Swift keyword `extension`.
+
+  - yiddish: אימפּאָרט
+    english: import
+    keyword: true
+    note: Swift keyword `import`.
+
+  - yiddish: ביבליאָטעק
+    sense: library-name
+    note: Name of Gikh's framework wrapper library (approved over ביבליאָטעקן).
+
+  - yiddish: יסוד
+    english: foundation
+    note: Foundation, as the name of the Yiddish-named wrapper module for Apple's Foundation framework.

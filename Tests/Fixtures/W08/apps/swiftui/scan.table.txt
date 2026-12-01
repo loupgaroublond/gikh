@@ -1,0 +1,284 @@
+gikh scan: swiftui: 271 symbols, 266 covered, 5 untranslated (resolution: index)
+
+CoreGraphics: 1 covered, 0 untranslated
+covered       CoreGraphics.CGLineCap            round                                                                           case       1   wrapped; fallback: enum-case-pattern
+
+Foundation: 16 covered, 3 untranslated
+covered       Foundation                        CGPoint                                                                         type       5   wrapped
+covered       Foundation                        CGRect                                                                          type       1   wrapped
+covered       Foundation                        CGSize                                                                          type       3   wrapped
+covered       Foundation                        UUID                                                                            type       7   wrapped
+untranslated  Foundation                        UserDefaults                                                                    type       1   not-selected; words: defaults
+covered       Foundation.CGFloat                infinity                                                                        var        4   wrapped
+covered       Foundation.CGPoint                init(x:y:)                                                                      init       5   wrapped
+covered       Foundation.CGRect                 maxY                                                                            var        1   wrapped
+covered       Foundation.CGRect                 midX                                                                            var        5   wrapped
+covered       Foundation.CGRect                 midY                                                                            var        2   wrapped
+covered       Foundation.CGRect                 minY                                                                            var        2   wrapped
+covered       Foundation.CGRect                 width                                                                           var        1   wrapped
+covered       Foundation.CGSize                 height                                                                          var        2   wrapped
+covered       Foundation.CGSize                 init(width:height:)                                                             init       1   wrapped
+covered       Foundation.CGSize                 width                                                                           var        2   wrapped
+covered       Foundation.CGSize                 zero                                                                            var        2   wrapped
+covered       Foundation.UUID                   init()                                                                          init       4   no-rename-needed
+untranslated  Foundation.UserDefaults           set(_:forKey:)                                                                  func       1   not-selected
+untranslated  Foundation.UserDefaults           standard                                                                        var        1   not-selected
+
+Observation: 1 covered, 0 untranslated
+covered       #macro                            Observable()                                                                    macro      1   dictionary 5
+
+Swift: 31 covered, 0 untranslated
+covered       Swift                             Array                                                                           type       2   wrapped
+covered       Swift                             Bool                                                                            type       1   wrapped
+covered       Swift                             CaseIterable                                                                    type       1   wrapped
+covered       Swift                             Comparable                                                                      type       1   wrapped
+covered       Swift                             Double                                                                          type       8   wrapped
+covered       Swift                             Hashable                                                                        type       4   wrapped
+covered       Swift                             Identifiable                                                                    type       4   wrapped
+covered       Swift                             Int                                                                             type       3   wrapped
+covered       Swift                             KeyPath                                                                         type       1   wrapped
+covered       Swift                             MainActor                                                                       type       1   wrapped
+covered       Swift                             String                                                                          type       11  wrapped
+covered       Swift                             Void                                                                            type       2   wrapped
+covered       Swift                             max(_:_:)                                                                       func       1   wrapped
+covered       Swift                             min(_:_:)                                                                       func       2   wrapped
+covered       Swift.Array                       append(_:)                                                                      func       2   wrapped
+covered       Swift.Array                       filter(_:)                                                                      func       1   wrapped
+covered       Swift.Array                       init(_:)                                                                        init       1   no-rename-needed
+covered       Swift.Array                       subscript(_:)                                                                   subscript  2   no-rename-needed
+covered       Swift.BinaryFloatingPoint         formatted()                                                                     func       3   wrapped
+covered       Swift.Bool                        toggle()                                                                        func       2   wrapped
+covered       Swift.CaseIterable                allCases                                                                        var        1   wrapped; fallback: requirement; implements: requirement
+covered       Swift.Collection                  firstIndex(where:)                                                              func       2   wrapped
+covered       Swift.Identifiable                id                                                                              var        4   wrapped; fallback: requirement; implements: requirement
+covered       Swift.RandomAccessCollection      indices                                                                         var        1   wrapped; fallback: requirement
+covered       Swift.RangeReplaceableCollection  removeAll(where:)                                                               func       1   wrapped; fallback: requirement
+covered       Swift.RawRepresentable            rawValue                                                                        var        1   wrapped; fallback: requirement; implements: requirement
+covered       Swift.Sequence                    enumerated()                                                                    func       1   wrapped
+covered       Swift.Sequence                    first(where:)                                                                   func       1   wrapped
+covered       Swift.Sequence                    sorted(by:)                                                                     func       1   wrapped
+covered       Swift.String                      isEmpty                                                                         var        2   wrapped
+covered       Swift.StringProtocol              localizedCaseInsensitiveContains(_:)                                            func       1   wrapped
+
+SwiftUI: 216 covered, 2 untranslated
+covered       #macro                            State()                                                                         macro      13  dictionary 5
+covered       SwiftUI                           AngularGradient                                                                 type       1   wrapped
+covered       SwiftUI                           App                                                                             type       1   wrapped
+covered       SwiftUI                           Bindable                                                                        type       1   wrapped
+covered       SwiftUI                           Binding                                                                         type       4   wrapped
+covered       SwiftUI                           Button                                                                          type       6   wrapped
+covered       SwiftUI                           Capsule                                                                         type       2   wrapped
+covered       SwiftUI                           Circle                                                                          type       9   wrapped
+covered       SwiftUI                           Color                                                                           type       19  wrapped
+covered       SwiftUI                           ContentUnavailableView                                                          type       2   wrapped
+covered       SwiftUI                           DragGesture                                                                     type       1   wrapped
+covered       SwiftUI                           Environment                                                                     type       4   wrapped
+covered       SwiftUI                           ForEach                                                                         type       7   wrapped
+covered       SwiftUI                           Form                                                                            type       2   wrapped
+covered       SwiftUI                           Gesture                                                                         type       2   wrapped
+covered       SwiftUI                           GestureState                                                                    type       1   wrapped
+covered       SwiftUI                           HStack                                                                          type       6   wrapped
+covered       SwiftUI                           Image                                                                           type       3   wrapped
+covered       SwiftUI                           Label                                                                           type       5   wrapped
+covered       SwiftUI                           LabeledContent                                                                  type       1   wrapped
+covered       SwiftUI                           LinearGradient                                                                  type       1   wrapped
+covered       SwiftUI                           List                                                                            type       1   wrapped
+covered       SwiftUI                           LongPressGesture                                                                type       1   wrapped
+covered       SwiftUI                           MagnifyGesture                                                                  type       1   wrapped
+covered       SwiftUI                           Namespace                                                                       type       1   wrapped
+covered       SwiftUI                           NavigationLink                                                                  type       1   wrapped
+covered       SwiftUI                           NavigationSplitView                                                             type       1   wrapped
+covered       SwiftUI                           NavigationStack                                                                 type       2   wrapped
+covered       SwiftUI                           Path                                                                            type       2   wrapped
+covered       SwiftUI                           Picker                                                                          type       1   wrapped
+covered       SwiftUI                           RadialGradient                                                                  type       1   wrapped
+covered       SwiftUI                           Rectangle                                                                       type       1   wrapped
+covered       SwiftUI                           RoundedRectangle                                                                type       2   wrapped
+covered       SwiftUI                           Scene                                                                           type       1   wrapped
+covered       SwiftUI                           ScrollView                                                                      type       1   wrapped
+covered       SwiftUI                           Section                                                                         type       6   wrapped
+covered       SwiftUI                           Shape                                                                           type       1   wrapped
+covered       SwiftUI                           Slider                                                                          type       3   wrapped
+covered       SwiftUI                           Spacer                                                                          type       3   wrapped
+covered       SwiftUI                           State                                                                           type       1   wrapped
+covered       SwiftUI                           Stepper                                                                         type       1   wrapped
+covered       SwiftUI                           StrokeStyle                                                                     type       1   wrapped
+covered       SwiftUI                           Text                                                                            type       13  wrapped
+covered       SwiftUI                           TextField                                                                       type       4   wrapped
+covered       SwiftUI                           Toggle                                                                          type       3   wrapped
+covered       SwiftUI                           ToolbarItem                                                                     type       2   wrapped
+covered       SwiftUI                           VStack                                                                          type       6   wrapped
+covered       SwiftUI                           View                                                                            type       33  wrapped
+covered       SwiftUI                           ViewBuilder                                                                     type       2   wrapped
+covered       SwiftUI                           ViewModifier                                                                    type       1   wrapped
+covered       SwiftUI                           WindowGroup                                                                     type       1   wrapped
+covered       SwiftUI                           ZStack                                                                          type       4   wrapped
+covered       SwiftUI                           withAnimation(_:_:)                                                             func       3   wrapped
+covered       SwiftUI.Alignment                 leading                                                                         var        1   wrapped
+covered       SwiftUI.Alignment                 trailing                                                                        var        1   wrapped
+covered       SwiftUI.Angle                     degrees(_:)                                                                     func       3   wrapped
+covered       SwiftUI.AngularGradient           init(colors:center:angle:)                                                      init       1   wrapped
+covered       SwiftUI.Animatable                animatableData                                                                  var        1   wrapped; fallback: requirement; implements: requirement
+covered       SwiftUI.Animation                 easeInOut(duration:)                                                            func       3   wrapped
+covered       SwiftUI.Animation                 snappy                                                                          var        1   wrapped
+covered       SwiftUI.Animation                 spring                                                                          var        1   wrapped
+covered       SwiftUI.Animation                 spring(duration:bounce:blendDuration:)                                          func       2   wrapped
+covered       SwiftUI.App                       body                                                                            var        1   wrapped; fallback: requirement; implements: requirement
+untranslated  SwiftUI.App                       init()                                                                          init       1   not-selected; implements: requirement
+covered       SwiftUI.Axis                      vertical                                                                        case       1   wrapped; fallback: enum-case-pattern
+covered       SwiftUI.Binding                   animation(_:)                                                                   func       1   wrapped
+covered       SwiftUI.Binding                   subscript(_:)                                                                   subscript  1   no-rename-needed
+covered       SwiftUI.Button                    init(_:action:)                                                                 init       2   wrapped
+covered       SwiftUI.Button                    init(_:systemImage:action:)                                                     init       3   wrapped
+covered       SwiftUI.Button                    init(_:systemImage:role:action:)                                                init       1   wrapped
+covered       SwiftUI.ButtonRole                destructive                                                                     var        1   wrapped
+covered       SwiftUI.Capsule                   init(style:)                                                                    init       2   wrapped
+covered       SwiftUI.Circle                    init()                                                                          init       9   no-rename-needed
+covered       SwiftUI.Color                     accentColor                                                                     var        1   wrapped
+covered       SwiftUI.Color                     black                                                                           var        2   wrapped
+covered       SwiftUI.Color                     clear                                                                           var        1   wrapped
+covered       SwiftUI.Color                     gradient                                                                        var        2   wrapped
+covered       SwiftUI.Color                     green                                                                           var        2   wrapped
+covered       SwiftUI.Color                     init(_:white:opacity:)                                                          init       1   wrapped
+covered       SwiftUI.Color                     init(hue:saturation:brightness:opacity:)                                        init       1   wrapped
+covered       SwiftUI.Color                     opacity(_:)                                                                     func       8   wrapped
+covered       SwiftUI.Color                     orange                                                                          var        1   wrapped
+covered       SwiftUI.Color                     primary                                                                         var        1   wrapped
+covered       SwiftUI.Color                     red                                                                             var        1   wrapped
+covered       SwiftUI.Color                     secondary                                                                       var        1   wrapped
+covered       SwiftUI.Color                     white                                                                           var        2   wrapped
+covered       SwiftUI.Color                     yellow                                                                          var        1   wrapped
+covered       SwiftUI.ContentUnavailableView    init(_:systemImage:description:)                                                init       2   wrapped
+untranslated  SwiftUI.DismissAction             callAsFunction()                                                                func       2   not-selected
+covered       SwiftUI.DragGesture               init(minimumDistance:coordinateSpace:)                                          init       1   wrapped
+covered       SwiftUI.DragGesture.Value         translation                                                                     var        2   wrapped
+covered       SwiftUI.Edge.Set                  horizontal                                                                      var        1   wrapped
+covered       SwiftUI.Edge.Set                  vertical                                                                        var        1   wrapped
+covered       SwiftUI.Environment               init(_:)                                                                        init       4   no-rename-needed
+covered       SwiftUI.EnvironmentValues         dismiss                                                                         var        1   wrapped
+covered       SwiftUI.Font                      bold()                                                                          func       3   wrapped
+covered       SwiftUI.Font                      caption                                                                         var        1   wrapped
+covered       SwiftUI.Font                      headline                                                                        var        2   wrapped
+covered       SwiftUI.Font                      largeTitle                                                                      var        2   wrapped
+covered       SwiftUI.Font                      system(size:weight:design:)                                                     func       1   wrapped
+covered       SwiftUI.Font                      title                                                                           var        1   wrapped
+covered       SwiftUI.Font                      title2                                                                          var        1   wrapped
+covered       SwiftUI.Font                      weight(_:)                                                                      func       1   wrapped
+covered       SwiftUI.Font.Weight               semibold                                                                        var        1   wrapped
+covered       SwiftUI.ForEach                   init(_:content:)                                                                init       3   wrapped
+covered       SwiftUI.ForEach                   init(_:id:content:)                                                             init       4   wrapped
+covered       SwiftUI.Form                      init(content:)                                                                  init       2   wrapped
+covered       SwiftUI.FormStyle                 grouped                                                                         var        2   wrapped
+covered       SwiftUI.Gesture                   onChanged(_:)                                                                   func       2   wrapped
+covered       SwiftUI.Gesture                   onEnded(_:)                                                                     func       3   wrapped
+covered       SwiftUI.Gesture                   updating(_:body:)                                                               func       1   wrapped
+covered       SwiftUI.HStack                    init(alignment:spacing:content:)                                                init       6   wrapped
+covered       SwiftUI.HorizontalAlignment       leading                                                                         var        4   wrapped
+covered       SwiftUI.Image                     init(systemName:)                                                               init       3   wrapped
+covered       SwiftUI.InsettableShape           strokeBorder(_:lineWidth:antialiased:)                                          func       2   wrapped
+covered       SwiftUI.Label                     init(_:systemImage:)                                                            init       5   wrapped
+covered       SwiftUI.LabeledContent            init(_:content:)                                                                init       1   wrapped
+covered       SwiftUI.LinearGradient            init(colors:startPoint:endPoint:)                                               init       1   wrapped
+covered       SwiftUI.List                      init(selection:content:)                                                        init       1   wrapped
+covered       SwiftUI.LongPressGesture          init(minimumDuration:maximumDistance:)                                          init       1   wrapped
+covered       SwiftUI.MagnifyGesture            init(minimumScaleDelta:)                                                        init       1   wrapped
+covered       SwiftUI.MagnifyGesture.Value      magnification                                                                   var        1   wrapped
+covered       SwiftUI.NavigationLink            init(value:label:)                                                              init       1   wrapped
+covered       SwiftUI.NavigationSplitView       init(sidebar:detail:)                                                           init       1   wrapped
+covered       SwiftUI.NavigationStack           init(root:)                                                                     init       2   wrapped
+covered       SwiftUI.Path                      addQuadCurve(to:control:)                                                       func       2   wrapped
+covered       SwiftUI.Path                      closeSubpath()                                                                  func       1   wrapped
+covered       SwiftUI.Path                      init()                                                                          init       1   no-rename-needed
+covered       SwiftUI.Path                      move(to:)                                                                       func       1   wrapped
+covered       SwiftUI.Picker                    init(_:selection:content:)                                                      init       1   wrapped
+covered       SwiftUI.PrimitiveButtonStyle      plain                                                                           var        1   wrapped
+covered       SwiftUI.RadialGradient            init(colors:center:startRadius:endRadius:)                                      init       1   wrapped
+covered       SwiftUI.Rectangle                 init()                                                                          init       1   no-rename-needed
+covered       SwiftUI.RoundedRectangle          init(cornerRadius:style:)                                                       init       2   wrapped
+covered       SwiftUI.ScrollView                init(_:content:)                                                                init       1   wrapped
+covered       SwiftUI.Section                   init(_:content:)                                                                init       6   wrapped
+covered       SwiftUI.Shape                     fill(_:style:)                                                                  func       6   wrapped
+covered       SwiftUI.Shape                     path(in:)                                                                       func       1   wrapped; fallback: requirement; implements: requirement
+covered       SwiftUI.Shape                     stroke(_:lineWidth:antialiased:)                                                func       1   wrapped
+covered       SwiftUI.Shape                     stroke(_:style:antialiased:)                                                    func       1   wrapped
+covered       SwiftUI.Shape                     trim(from:to:)                                                                  func       1   wrapped
+covered       SwiftUI.ShapeStyle                background                                                                      var        1   wrapped
+covered       SwiftUI.ShapeStyle                bar                                                                             var        1   wrapped
+covered       SwiftUI.ShapeStyle                secondary                                                                       var        3   wrapped
+covered       SwiftUI.ShapeStyle                white                                                                           var        2   wrapped
+covered       SwiftUI.ShapeStyle                yellow                                                                          var        1   wrapped
+covered       SwiftUI.Slider                    init(value:in:label:onEditingChanged:)                                          init       2   wrapped
+covered       SwiftUI.Slider                    init(value:in:step:onEditingChanged:)                                           init       1   wrapped
+covered       SwiftUI.Spacer                    init(minLength:)                                                                init       3   wrapped
+covered       SwiftUI.State                     init(initialValue:)                                                             init       1   wrapped
+covered       SwiftUI.Stepper                   init(_:value:in:step:onEditingChanged:)                                         init       1   wrapped
+covered       SwiftUI.StrokeStyle               init(lineWidth:lineCap:lineJoin:miterLimit:dash:dashPhase:)                     init       1   wrapped
+covered       SwiftUI.Text                      font(_:)                                                                        func       4   wrapped
+covered       SwiftUI.Text                      foregroundStyle(_:)                                                             func       3   wrapped
+covered       SwiftUI.Text                      init(_:)                                                                        init       10  no-rename-needed
+covered       SwiftUI.Text                      init(_:tableName:bundle:comment:)                                               init       3   wrapped
+covered       SwiftUI.Text                      monospacedDigit()                                                               func       1   wrapped
+covered       SwiftUI.TextField                 init(_:text:)                                                                   init       3   wrapped
+covered       SwiftUI.TextField                 init(_:text:axis:)                                                              init       1   wrapped
+covered       SwiftUI.Toggle                    init(_:isOn:)                                                                   init       3   wrapped
+covered       SwiftUI.ToolbarItem               init(placement:content:)                                                        init       2   wrapped
+covered       SwiftUI.ToolbarItemPlacement      cancellationAction                                                              var        1   wrapped
+covered       SwiftUI.ToolbarItemPlacement      confirmationAction                                                              var        1   wrapped
+covered       SwiftUI.Transition                combined(with:)                                                                 func       1   wrapped
+covered       SwiftUI.Transition                opacity                                                                         var        1   wrapped
+covered       SwiftUI.Transition                scale                                                                           var        2   wrapped
+covered       SwiftUI.UnitPoint                 center                                                                          var        3   wrapped
+covered       SwiftUI.UnitPoint                 top                                                                             var        1   wrapped
+covered       SwiftUI.VStack                    init(alignment:spacing:content:)                                                init       6   wrapped
+covered       SwiftUI.VerticalEdge              bottom                                                                          case       1   wrapped; fallback: enum-case-pattern
+covered       SwiftUI.View                      animation(_:value:)                                                             func       4   wrapped
+covered       SwiftUI.View                      background(_:ignoresSafeAreaEdges:)                                             func       3   wrapped
+covered       SwiftUI.View                      background(_:in:fillStyle:)                                                     func       2   wrapped
+covered       SwiftUI.View                      body                                                                            var        11  wrapped; fallback: requirement; implements: requirement
+covered       SwiftUI.View                      buttonStyle(_:)                                                                 func       1   wrapped
+covered       SwiftUI.View                      clipShape(_:style:)                                                             func       1   wrapped
+covered       SwiftUI.View                      clipped(antialiased:)                                                           func       1   wrapped
+covered       SwiftUI.View                      contentShape(_:eoFill:)                                                         func       2   wrapped
+covered       SwiftUI.View                      contextMenu(menuItems:)                                                         func       1   wrapped
+covered       SwiftUI.View                      disabled(_:)                                                                    func       1   wrapped
+covered       SwiftUI.View                      environment(_:)                                                                 func       1   wrapped
+covered       SwiftUI.View                      font(_:)                                                                        func       4   wrapped
+covered       SwiftUI.View                      foregroundStyle(_:)                                                             func       4   wrapped
+covered       SwiftUI.View                      formStyle(_:)                                                                   func       2   wrapped
+covered       SwiftUI.View                      frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)  func       5   wrapped
+covered       SwiftUI.View                      frame(width:height:alignment:)                                                  func       12  wrapped
+covered       SwiftUI.View                      gesture(_:including:)                                                           func       3   wrapped
+covered       SwiftUI.View                      id(_:)                                                                          func       1   wrapped
+covered       SwiftUI.View                      keyboardShortcut(_:modifiers:)                                                  func       1   wrapped
+covered       SwiftUI.View                      labelsHidden()                                                                  func       1   wrapped
+covered       SwiftUI.View                      matchedGeometryEffect(id:in:properties:anchor:isSource:)                        func       1   wrapped
+covered       SwiftUI.View                      modifier(_:)                                                                    func       1   wrapped
+covered       SwiftUI.View                      navigationDestination(for:destination:)                                         func       1   wrapped
+covered       SwiftUI.View                      navigationSplitViewColumnWidth(min:ideal:max:)                                  func       1   wrapped
+covered       SwiftUI.View                      navigationTitle(_:)                                                             func       5   wrapped
+covered       SwiftUI.View                      offset(_:)                                                                      func       1   wrapped
+covered       SwiftUI.View                      offset(x:y:)                                                                    func       1   wrapped
+covered       SwiftUI.View                      onChange(of:initial:_:)                                                         func       1   wrapped
+covered       SwiftUI.View                      onTapGesture(count:perform:)                                                    func       2   wrapped
+covered       SwiftUI.View                      opacity(_:)                                                                     func       1   wrapped
+covered       SwiftUI.View                      overlay(_:alignment:)                                                           func       1   wrapped
+covered       SwiftUI.View                      padding(_:)                                                                     func       3   wrapped
+covered       SwiftUI.View                      padding(_:_:)                                                                   func       2   wrapped
+covered       SwiftUI.View                      phaseAnimator(_:content:animation:)                                             func       1   wrapped
+covered       SwiftUI.View                      rotationEffect(_:anchor:)                                                       func       3   wrapped
+covered       SwiftUI.View                      safeAreaInset(edge:alignment:spacing:content:)                                  func       1   wrapped
+covered       SwiftUI.View                      scaleEffect(_:anchor:)                                                          func       2   wrapped
+covered       SwiftUI.View                      searchable(text:placement:prompt:)                                              func       1   wrapped
+covered       SwiftUI.View                      shadow(color:radius:x:y:)                                                       func       3   wrapped
+covered       SwiftUI.View                      sheet(item:onDismiss:content:)                                                  func       1   wrapped
+covered       SwiftUI.View                      symbolEffect(_:options:value:)                                                  func       1   wrapped
+covered       SwiftUI.View                      tag(_:includeOptional:)                                                         func       3   wrapped
+covered       SwiftUI.View                      toolbar(content:)                                                               func       3   wrapped
+covered       SwiftUI.View                      transition(_:)                                                                  func       2   wrapped
+covered       SwiftUI.ViewModifier              Content                                                                         type       1   wrapped
+covered       SwiftUI.ViewModifier              body(content:)                                                                  func       1   wrapped; fallback: requirement; implements: requirement
+covered       SwiftUI.WindowGroup               init(_:makeContent:)                                                            init       1   wrapped
+covered       SwiftUI.ZStack                    init(alignment:content:)                                                        init       4   wrapped
+
+Symbols: 1 covered, 0 untranslated
+covered       Symbols.SymbolEffect              bounce                                                                          var        1   wrapped

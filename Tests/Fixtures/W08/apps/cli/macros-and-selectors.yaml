@@ -1,0 +1,17 @@
+format: 1
+macros:
+  - {english: "Attribute(_:)", yiddish: "״אַטריבוט(_:)", module: SwiftData, arguments: english, task: "0098"}
+  - {english: main, yiddish: הויפּט, module: Swift, task: "0098"}
+  - {english: Model, yiddish: ״מאָדעל, module: SwiftData, task: "0098"}
+  - {english: Observable, yiddish: ״באַאָבאַכטבאַר, module: Observation, task: "0098"}
+  - {english: Predicate, yiddish: ״פּרעדיקאַט, module: Foundation, arguments: english, task: "0100"}
+  - {english: Query, yiddish: ״אָנפֿרעג, module: SwiftData, task: "0098"}
+  - {english: "Query(sort:)", yiddish: "״אָנפֿרעג(סאָרטירן:)", module: SwiftData, arguments: english, task: "0098"}
+  - {english: "Relationship(deleteRule:inverse:)", yiddish: "״באַציִונג(אויסמעקן־כּלל:אומגעקערט:)", module: SwiftData, arguments: english, task: "0098"}
+  - {english: State, yiddish: ״צושטאַנד, module: SwiftUI, task: "0098"}
+  - {english: Transient, yiddish: ״דורכגײענדיק, module: SwiftData, task: "0098"}
+selectors: []
+# Dictionary 5 (docs/bibliotek-generator.md §12): the macros the example apps use. Every entry is a
+# fallback: B→C writes the English name. Yiddish names are the words of the lexicon (canonical or
+# suggested), as the generator converts the same English names. Tasks: 0098 (macro),
+# 0100 (macro-argument).
