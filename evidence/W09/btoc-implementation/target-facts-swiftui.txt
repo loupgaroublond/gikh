@@ -1,0 +1,201 @@
+gikh-target-facts 1
+property	״אינהאַלט־בליק	גוף	body
+property	״זײַטפּאַס־בליק	גוף	body
+property	״זײַטפּאַס־שורה	גוף	body
+property	״שוועריקײט	אײַדי	id
+property	״אינגרעדיענט	אײַדי	id
+property	״רעצעפּט	אײַדי	id
+property	״רעדאַקטאָר־מאָדוס	אײַדי	id
+property	״טעלער־סטודיע־בליק	גוף	body
+property	״רעצעפּט־בוך־אַפּ	גוף	body
+property	״רעצעפּט־פּרט־בליק	גוף	body
+property	״אינגרעדיענט־בליק	גוף	body
+property	״רעצעפּט־רעדאַקטאָר־בליק	גוף	body
+property	״אינגרעדיענט־שורה	גוף	body
+property	״אָפּטײל־קאַרטל	גוף	body
+property	״שוועריקײט־אָפּצײכן	גוף	body
+property	״צײַט־רינג	גוף	body
+property	״בלעטל	אַנימירבאַר־דאַטן	animatableData
+memberwise	״אינהאַלט־בליק
+memberwise	״זײַטפּאַס־בליק
+memberwise	״זײַטפּאַס־שורה
+memberwise	״אינגרעדיענט
+memberwise	״רעצעפּט
+memberwise	״טעלער־סטודיע־בליק
+memberwise	״רעצעפּט־פּרט־בליק
+memberwise	״אינגרעדיענט־בליק
+memberwise	״אינגרעדיענט־שורה
+memberwise	״אָפּטײל־קאַרטל
+memberwise	״שוועריקײט־אָפּצײכן
+memberwise	״צײַט־רינג
+memberwise	״בלעטל
+declared	אַוועקשיקן
+declared	אַנימירבאַר־דאַטן
+declared	אָנהײבנדיק־רעצעפּט
+declared	אָנוואַרף
+declared	אָפּצײכן־קאָליר
+declared	אויסגעקליבן־שאַטירונג
+declared	אויסוואַל
+declared	אויסמעקן
+declared	אויפֿהיטן
+declared	איז־באַליבט
+declared	איז־דרײענדיק
+declared	איז־שלעפּנדיק
+declared	אינגרעדיענט
+declared	אינגרעדיענטן
+declared	אינהאַלט
+declared	אײַדי
+declared	באַפּוצונג־אַנקער
+declared	באַפּוצונג־פֿאַררוקונג
+declared	באַפֿאַרבונג
+declared	באַרויִקט־מאַסשטאַב
+declared	באַשאַפֿן
+declared	בינע
+declared	בלעטל־בײג
+declared	בײג
+declared	גוף
+declared	געאָרדנט
+declared	געמאָסטן
+declared	גרינג
+declared	וועג
+declared	ווײַזט־באַליבטע־בלויז
+declared	ווײַזט־בלעטל
+declared	זוכן־טעקסט
+declared	זעבאַר־רעצעפּטן
+declared	טיטל
+declared	טעלער
+declared	טעלער־מאַסשטאַב
+declared	טראָט־ליסטע
+declared	טריט
+declared	מאָדוס
+declared	מוסטערל
+declared	מוסטערל־רוים
+declared	מוסטערל־שאַטירונגען
+declared	מיטלמעסיק
+declared	מינוטן
+declared	נאָמען
+declared	נומער
+declared	סטודיע
+declared	סימבאָל־נאָמען
+declared	פּוסט
+declared	פּראָבשטיק־רעצעפּטן
+declared	פּרט־אינהאַלט
+declared	פֿאַרגרעסערן־זשעסט
+declared	צאָל
+declared	קאַרטל־סטיל
+declared	קאָנטראָלן
+declared	קאָפּ
+declared	קוואַנטיטעט
+declared	קניפּ
+declared	רעדאַקטאָר־מאָדוס
+declared	רעדאַקטירן
+declared	רעזומע
+declared	רעצעפּט
+declared	רעצעפּט־קאָליר
+declared	רעצעפּטן
+declared	שאַטירונג
+declared	שאַלטער־באַליבט
+declared	שווער
+declared	שוועריקײט
+declared	שלעפּן־זשעסט
+declared	שפּײַכלער
+declared	״אָפּטײל־קאַרטל
+declared	״אינגרעדיענט
+declared	״אינגרעדיענט־בליק
+declared	״אינגרעדיענט־שורה
+declared	״אינהאַלט־בליק
+declared	״בלעטל
+declared	״זײַטפּאַס־בליק
+declared	״זײַטפּאַס־שורה
+declared	״טעלער־סטודיע־בליק
+declared	״ציל
+declared	״צײַט־רינג
+declared	״קאַרטל־סטיל
+declared	״קוואַנטיטעט
+declared	״רעדאַקטאָר־מאָדוס
+declared	״רעצעפּט
+declared	״רעצעפּט־בוך־אַפּ
+declared	״רעצעפּט־פּרט־בליק
+declared	״רעצעפּט־רעדאַקטאָר־בליק
+declared	״רעצעפּט־שפּײַכלער
+declared	״שוועריקײט
+declared	״שוועריקײט־אָפּצײכן
+own-member	func	אויסמעקן(_:)
+own-member	func	אויפֿהיטן(_:)
+own-member	func	גוף(אינהאַלט:)
+own-member	func	געאָרדנט(דורך:)
+own-member	func	וועג(אין:)
+own-member	func	מוסטערל(שאַטירונג:)
+own-member	func	פּוסט()
+own-member	func	קאַרטל־סטיל(באַפֿאַרבונג:)
+own-member	func	רעצעפּט(מיט־אי״ד:)
+own-member	func	רעצעפּט־קאָליר(שאַטירונג:)
+own-member	func	שאַלטער־באַליבט(_:)
+own-member	init	()
+own-member	init	(מאָדוס:אויפֿהיטן:)
+own-member	var	אַוועקשיקן
+own-member	var	אַנימירבאַר־דאַטן
+own-member	var	אָנהײבנדיק־רעצעפּט
+own-member	var	אָנוואַרף
+own-member	var	אָפּצײכן־קאָליר
+own-member	var	אויסגעקליבן־שאַטירונג
+own-member	var	אויסוואַל
+own-member	var	אויפֿהיטן
+own-member	var	איז־באַליבט
+own-member	var	איז־דרײענדיק
+own-member	var	איז־שלעפּנדיק
+own-member	var	אינגרעדיענט
+own-member	var	אינגרעדיענטן
+own-member	var	אינהאַלט
+own-member	var	אײַדי
+own-member	var	באַפּוצונג־אַנקער
+own-member	var	באַפּוצונג־פֿאַררוקונג
+own-member	var	באַפֿאַרבונג
+own-member	var	באַרויִקט־מאַסשטאַב
+own-member	var	בינע
+own-member	var	בלעטל־בײג
+own-member	var	בײג
+own-member	var	גוף
+own-member	var	ווײַזט־באַליבטע־בלויז
+own-member	var	ווײַזט־בלעטל
+own-member	var	זוכן־טעקסט
+own-member	var	זעבאַר־רעצעפּטן
+own-member	var	טיטל
+own-member	var	טעלער
+own-member	var	טעלער־מאַסשטאַב
+own-member	var	טראָט־ליסטע
+own-member	var	טריט
+own-member	var	מאָדוס
+own-member	var	מוסטערל־רוים
+own-member	var	מוסטערל־שאַטירונגען
+own-member	var	מינוטן
+own-member	var	נאָמען
+own-member	var	נומער
+own-member	var	סימבאָל־נאָמען
+own-member	var	פּראָבשטיק־רעצעפּטן
+own-member	var	פּרט־אינהאַלט
+own-member	var	פֿאַרגרעסערן־זשעסט
+own-member	var	קאָנטראָלן
+own-member	var	קאָפּ
+own-member	var	קוואַנטיטעט
+own-member	var	רעדאַקטאָר־מאָדוס
+own-member	var	רעזומע
+own-member	var	רעצעפּט
+own-member	var	רעצעפּטן
+own-member	var	שאַטירונג
+own-member	var	שוועריקײט
+own-member	var	שלעפּן־זשעסט
+own-member	var	שפּײַכלער
+own-case	באַשאַפֿן
+own-case	געמאָסטן
+own-case	גרינג
+own-case	מיטלמעסיק
+own-case	סטודיע
+own-case	פּוסט
+own-case	פּראָבשטיק־רעצעפּטן
+own-case	צאָל
+own-case	קניפּ
+own-case	רעדאַקטירן
+own-case	רעצעפּט
+own-case	רעצעפּט־קאָליר
+own-case	שווער

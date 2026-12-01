@@ -1,0 +1,12 @@
+Models.gikh:59:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:', expected 'id:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:')
+RecipeBookApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope
+RecipeDetailView.gikh:74:104: error: value of tuple type 'EnumeratedSequence<[״שטריקל]>.Element' (aka '(offset: Int, element: String)') has no member 'פֿאַררוקונג'
+RecipeEditorView.gikh:11:33: error: assigning non-escaping parameter 'אויפֿהיטן' to an '@escaping' closure
+RecipeEditorView.gikh:9:82: error: unknown attribute 'אַנטלויפֿנדיק'
+RecipeStore.gikh:45:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:', expected 'id:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:')
+RecipeStore.gikh:56:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:', expected 'id:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:')
+Styling.gikh:29:30: error: value of type 'Element' has no subscripts
+Styling.gikh:29:79: error: value of type 'Element' has no subscripts
+Styling.gikh:3:8: error: type '״קאַרטל־סטיל' does not conform to protocol 'ViewModifier'
+Styling.gikh:95:24: error: cannot find 'נײַ־ווערט' in scope
+Styling.gikh:98:10: error: instance method 'path(אין:)' has different argument labels from those required by protocol 'Shape' ('path(in:)')

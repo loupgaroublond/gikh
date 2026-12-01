@@ -1,0 +1,7 @@
+CodeViewerApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope
+SourceDocument.gikh:20:5: error: initializer 'init(קאָנפֿיגוראַציע:)' has different argument labels from those required by protocol 'FileDocument' ('init(configuration:)')
+SourceDocument.gikh:28:10: error: instance method 'fileWrapper(קאָנפֿיגוראַציע:)' has different argument labels from those required by protocol 'FileDocument' ('fileWrapper(configuration:)')
+SourceTextView.gikh:10:8: error: type '״מקור־טעקסט־בליק' does not conform to protocol 'NSViewRepresentable'
+SourceTextView.gikh:78:72: error: incorrect argument label in call (have '_:אין:', expected '_:in:')
+Workspace.gikh:19:14: error: cannot assign to property: 'אײַדי' is a get-only property
+Workspace.gikh:80:44: error: cannot find 'טעות' in scope

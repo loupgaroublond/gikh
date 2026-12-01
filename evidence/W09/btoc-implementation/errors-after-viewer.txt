@@ -1,0 +1,2 @@
+CodeViewerApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope
+SourceTextView.gikh:78:72: error: incorrect argument label in call (have '_:אין:', expected '_:in:')

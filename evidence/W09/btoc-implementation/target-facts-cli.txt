@@ -1,0 +1,173 @@
+gikh-target-facts 1
+property	״צאָל־באַפֿעל	קאָנפֿיגוראַציע	configuration
+property	״פֿאַרבײַטן־באַפֿעל	קאָנפֿיגוראַציע	configuration
+property	״ברענגען־באַפֿעל	קאָנפֿיגוראַציע	configuration
+property	״פֿאַרוואַנדלען־באַפֿעל	קאָנפֿיגוראַציע	configuration
+property	״באַריכט־באַפֿעל	קאָנפֿיגוראַציע	configuration
+property	״טאָטאַל־באַפֿעל	קאָנפֿיגוראַציע	configuration
+property	״געצײַג־טעות	טעות־באַשרײַבונג	errorDescription
+property	״טעקסט־געצײַג	קאָנפֿיגוראַציע	configuration
+memberwise	״צאָל־באַפֿעל
+memberwise	״פֿאַרבײַטן־באַפֿעל
+memberwise	״ברענגען־באַפֿעל
+memberwise	״פֿאַרוואַנדלען־באַפֿעל
+memberwise	״באַריכט־באַפֿעל
+memberwise	״טאָטאַל־באַפֿעל
+memberwise	״טעקסט־געצײַג
+declared	אַדרעס
+declared	אַלס־דזשסאָ״ן
+declared	אַרויסציִען־ווערטער
+declared	אָנווענדן
+declared	אָנווענדן־אויסדרוק
+declared	אָפֿט־וואָרט־לימיט
+declared	אָפֿט־ווערטער
+declared	אויבערשט
+declared	אויסדרוק
+declared	אויסצוג
+declared	אויסצוג־לענג
+declared	אויפֿהיטן
+declared	אומגילטיק־אַדרעס
+declared	אומגילטיק־אויסדרוק
+declared	אומגילטיק־באַריכט
+declared	אומגילטיק־דאַטע
+declared	אומלײענבאַר־טעקסט
+declared	אות־צאָל
+declared	איגנאָרירט־פֿאַל
+declared	איגנאָרירן־פֿאַל
+declared	ברענגען
+declared	געפֿינען־טיטל
+declared	דאַטע
+declared	העכסטער־וואָרט־צאָל
+declared	וואָרט
+declared	וואָרט־צאָל
+declared	זאַץ
+declared	זאַץ־געשריבן
+declared	זוכן־טעקסט
+declared	זיצונג
+declared	זעבאַר־טעקסט
+declared	טיטל
+declared	טעות־באַשרײַבונג
+declared	טעקסט
+declared	טעקסט־טעקעס
+declared	טעקע
+declared	טעקע־נישט־געפֿונען
+declared	טעקע־פֿאַרוואַלטער
+declared	טעקעס
+declared	לאָדן
+declared	לויפֿן
+declared	ליניע־צאָל
+declared	לענגסטער־וואָרט
+declared	מעסטן
+declared	נאָמען
+declared	נידעריקער
+declared	ניצט־אויסדרוק
+declared	סטאַטיסטיק
+declared	סטיל
+declared	ענדערן־צאָל
+declared	פּאַפּקע
+declared	פֿאַרבײַטונג
+declared	פֿאַרבײַטונג־צאָל
+declared	צאָל
+declared	צאָל־ליניעס
+declared	צאָל־פֿאָרקומענישן
+declared	צוזאַמענדריקנדיק־פּוסטרוים
+declared	צולײגן
+declared	צעגלידערן־דאַטע
+declared	קאָנפֿיגוראַציע
+declared	רעזומירן
+declared	שלעכט־ענטפֿער
+declared	שפּיץ
+declared	שרײַבן
+declared	״באַריכט־באַפֿעל
+declared	״ברענגען־באַפֿעל
+declared	״געצײַג־טעות
+declared	״וואָרט־אָפֿטקײט
+declared	״זײַט־ברענגער
+declared	״זײַט־רעזומע
+declared	״טאָטאַל־באַפֿעל
+declared	״טעקסט־אַנאַליזירער
+declared	״טעקסט־געצײַג
+declared	״טעקסט־מעסטנדיק
+declared	״טעקסט־סטאַטיסטיק
+declared	״טעקסט־פֿאַרבײַטער
+declared	״טעקע־באַריכט
+declared	״טעקע־לאָדער
+declared	״לויפֿנדיק־טאָטאַל
+declared	״פֿאַל־סטיל
+declared	״פֿאַרבײַטונג־אויסגאַנג
+declared	״פֿאַרבײַטן־באַפֿעל
+declared	״פֿאַרוואַנדלען־באַפֿעל
+declared	״צאָל־באַפֿעל
+own-member	func	אַרויסציִען־ווערטער(פֿון:)
+own-member	func	אָנווענדן(צו:)
+own-member	func	אָנווענדן־אויסדרוק(צו:)
+own-member	func	אויפֿהיטן(_:וועג:)
+own-member	func	ברענגען(אַדרעס:)
+own-member	func	געפֿינען־טיטל(אין:)
+own-member	func	זאַץ־געשריבן()
+own-member	func	זעבאַר־טעקסט(אין:)
+own-member	func	טעקסט־טעקעס(אין־פּאַפּקע:)
+own-member	func	לאָדן(וועג:)
+own-member	func	לויפֿן()
+own-member	func	מעסטן(_:)
+own-member	func	צאָל־ליניעס(אין:)
+own-member	func	צאָל־פֿאָרקומענישן(אין:)
+own-member	func	צולײגן(_:)
+own-member	func	צעגלידערן־דאַטע()
+own-member	func	רעזומירן(מאַרקירונג:)
+own-member	init	(זיצונג:אויסצוג־לענג:)
+own-member	init	(טעקע־פֿאַרוואַלטער:)
+own-member	var	אַדרעס
+own-member	var	אַלס־דזשסאָ״ן
+own-member	var	אָפֿט־וואָרט־לימיט
+own-member	var	אָפֿט־ווערטער
+own-member	var	אויסדרוק
+own-member	var	אויסצוג
+own-member	var	אויסצוג־לענג
+own-member	var	אות־צאָל
+own-member	var	איגנאָרירט־פֿאַל
+own-member	var	איגנאָרירן־פֿאַל
+own-member	var	דאַטע
+own-member	var	העכסטער־וואָרט־צאָל
+own-member	var	וואָרט
+own-member	var	וואָרט־צאָל
+own-member	var	זוכן־טעקסט
+own-member	var	זיצונג
+own-member	var	טיטל
+own-member	var	טעות־באַשרײַבונג
+own-member	var	טעקסט
+own-member	var	טעקע
+own-member	var	טעקע־פֿאַרוואַלטער
+own-member	var	טעקעס
+own-member	var	ליניע־צאָל
+own-member	var	לענגסטער־וואָרט
+own-member	var	נאָמען
+own-member	var	ניצט־אויסדרוק
+own-member	var	סטאַטיסטיק
+own-member	var	סטיל
+own-member	var	ענדערן־צאָל
+own-member	var	פּאַפּקע
+own-member	var	פֿאַרבײַטונג
+own-member	var	פֿאַרבײַטונג־צאָל
+own-member	var	צאָל
+own-member	var	צוזאַמענדריקנדיק־פּוסטרוים
+own-member	var	קאָנפֿיגוראַציע
+own-member	var	שפּיץ
+own-member	var	שרײַבן
+own-case	אַרויסציִען־ווערטער
+own-case	אויבערשט
+own-case	אומגילטיק־אַדרעס
+own-case	אומגילטיק־אויסדרוק
+own-case	אומגילטיק־באַריכט
+own-case	אומגילטיק־דאַטע
+own-case	אומלײענבאַר־טעקסט
+own-case	געפֿינען־טיטל
+own-case	זאַץ
+own-case	זעבאַר־טעקסט
+own-case	טיטל
+own-case	טעקע־נישט־געפֿונען
+own-case	נידעריקער
+own-case	צאָל־ליניעס
+own-case	צאָל־פֿאָרקומענישן
+own-case	קאָנפֿיגוראַציע
+own-case	שלעכט־ענטפֿער

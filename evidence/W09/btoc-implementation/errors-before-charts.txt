@@ -1,0 +1,14 @@
+ExplorerScreen.gikh:33:17: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+Models.gikh:5:107: error: '״אינדעקס' was defined in extension of protocol 'Collection' and cannot be referenced from a 'where' clause
+Models.gikh:6:72: error: cannot convert value of type 'Self.AllCases.Index?' to expected argument type '״גאַנץ?' (aka 'Optional<Int>')
+Models.gikh:96:55: error: value of type 'Self.Element' has no subscripts
+TrendsScreen.gikh:69:48: error: value of type '״וועטער־אָפּלײענונג' has no subscripts
+TrendsScreen.gikh:92:56: error: value of type '״וועטער־אָפּלײענונג' has no subscripts
+WeatherChartsApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope
+WeatherStore.gikh:30:40: error: cannot find 'סינוס' in scope
+WeatherStore.gikh:31:36: error: cannot find 'סינוס' in scope
+WeatherStore.gikh:32:100: error: cannot find 'סינוס' in scope
+WeatherStore.gikh:34:38: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+WeatherStore.gikh:34:83: error: cannot find 'סינוס' in scope
+WeatherStore.gikh:36:93: error: incorrect argument label in call (have 'אײַדי:שטאָט:דאַטע:טעמפּעראַטור:רעגנפֿאַל:זונשײַן־שעהען:', expected 'id:שטאָט:דאַטע:טעמפּעראַטור:רעגנפֿאַל:זונשײַן־שעהען:')
+WeatherStore.gikh:48:90: error: value of type '״וועטער־אָפּלײענונג' has no subscripts

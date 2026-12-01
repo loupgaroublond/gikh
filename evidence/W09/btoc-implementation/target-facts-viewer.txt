@@ -1,0 +1,249 @@
+gikh-target-facts 1
+property	״קאָד־קוקער־אַפּ	גוף	body
+property	״דאָקומענט־פֿענצטער	גוף	body
+property	״טעקע־בוים־זײַטפּאַס	גוף	body
+property	״טעקע־קנופּ	אײַדי	id
+property	״שויב־צעשפּאַלטן־בליק	גוף	body
+property	״שויב־בליק	גוף	body
+property	״מקור־דאָקומענט	לײענבאַר־אינהאַלט־טיפּן	readableContentTypes
+property	״שויב	אײַדי	id
+memberwise	״טעקע־בוים־זײַטפּאַס
+memberwise	״טעקע־קנופּ
+memberwise	״שויב־צעשפּאַלטן־בליק
+memberwise	״שויב־בליק
+declared	אַטריבוטירט־טעקסט
+declared	אַרבעטפּלאַץ
+declared	אַרויסגעבן
+declared	אָנהײבט
+declared	אָפּעראַטאָר־אינטערוואַלן
+declared	אויסגעקליבן־טעקע־ור״ל
+declared	אויסהײבער
+declared	איבערשפּרינגען־וואָרט־סקאַלאַרן
+declared	איבערשפּרינגען־נומער־סקאַלאַרן
+declared	איבערשפּרינגען־צו־ליניע־סוף
+declared	איז־אָפּעראַטאָר
+declared	איז־אומזעבאַר
+declared	איז־וואָרט־אָנהײבן
+declared	איז־וואָרט־סקאַלאַר
+declared	איז־לאַטײַניש־בוכשטאַב
+declared	איז־ליניע־סוף
+declared	איז־פּאַפּקע
+declared	איז־פּוסטרוים
+declared	איז־פֿאָקוסירט
+declared	איז־ציפֿער
+declared	איז־קלײַבנדיק־פּאַפּקע
+declared	אינהאַלט
+declared	אינטערוואַל
+declared	אינטערפּונקציע
+declared	אײַדי
+declared	אײַנגעבינטלט־אויסהײבער
+declared	אײַנגעבינטלט־ווערטער
+declared	באַוויזן־טעקסט
+declared	באַמערקונג
+declared	בוים
+declared	גוף
+declared	דורכקוקן־אַנטלאָפֿן־נאָמען
+declared	דורכקוקן־אינטערפּונקציע
+declared	דורכקוקן־בלאָק־באַמערקונג
+declared	דורכקוקן־נומער
+declared	דורכקוקן־פֿונט־וואָרט
+declared	דורכקוקן־קאָד
+declared	דורכקוקן־רעגולער־אויסדרוק
+declared	דורכקוקן־שטריקל
+declared	דערהײַנטיקן־נ״ס־בליק
+declared	האַש־צאָל
+declared	וואָרצל־פּאַפּקע
+declared	ווערטער
+declared	ווײַזן־פּאַפּקע
+declared	ורל
+declared	טאָקענס
+declared	טיטל
+declared	טיפּ־נאָמען
+declared	טיפֿסטער־מדרגה
+declared	טעקסט
+declared	טעקע־אײַנוויקל
+declared	טעקע־ור״ל
+declared	טעקע־פֿאַרלענגערונג
+declared	ייִדיש־מקור
+declared	לײדיק
+declared	לײענבאַר־אינהאַלט־טיפּן
+declared	מאַכן־נ״ס־בליק
+declared	מאַכן־קאָאָרדינאַטאָר
+declared	מאַרקער
+declared	מערסט־שויבן
+declared	מפּלה
+declared	נאָמען
+declared	נומער
+declared	סאָרט
+declared	סאָרט־פֿונעם־וואָרט
+declared	סאָרטירט־דורך־נאָמען
+declared	סקאַלאַר
+declared	סקאַלאַרן
+declared	עפֿענען
+declared	עפֿענען־אויסוואַל
+declared	פּאָזיציע
+declared	פּאָזיציעס
+declared	פֿאַרמאַכן־פּעולה
+declared	פֿאַרמאַכן־שויב
+declared	פֿאָקוס
+declared	פֿאָקוס־פּעולה
+declared	פֿאָקוסירט־שויב
+declared	פֿאָקוסירט־שויב־אי״ד
+declared	צולײגן־שויב
+declared	קאָליר
+declared	קאָפּ
+declared	קינדער
+declared	קנופּן
+declared	קען־פֿאַרמאַכן
+declared	קען־פֿאַרמאַכן־שויב
+declared	קען־צולײגן־שויב
+declared	שויב
+declared	שויבן
+declared	שטריקל
+declared	שליסלוואָרט
+declared	שליסלווערטער
+declared	שריפֿט־גרײס
+declared	״אַרבעטפּלאַץ
+declared	״אויסהײבן־טאָקען
+declared	״אות־קלאַס
+declared	״דאָקומענט־פֿענצטער
+declared	״טאָקען־דורכקוקער
+declared	״טאָקען־סאָרט
+declared	״טעקע־בוים
+declared	״טעקע־בוים־זײַטפּאַס
+declared	״טעקע־קנופּ
+declared	״מקור־דאָקומענט
+declared	״מקור־טעקסט־בליק
+declared	״מקור־סטיל
+declared	״סינטאַקס־אויסהײבער
+declared	״קאָאָרדינאַטאָר
+declared	״קאָד־קוקער־אַפּ
+declared	״שויב
+declared	״שויב־אינהאַלט
+declared	״שויב־בליק
+declared	״שויב־צעשפּאַלטן־בליק
+declared	״שליסלוואָרט־ליסטע
+own-member	func	אַטריבוטירט־טעקסט(פֿאַר:אויסהײבער:)
+own-member	func	אַרויסגעבן(_:פֿון:צו:)
+own-member	func	אָנהײבט(מיט:בײַ:)
+own-member	func	איבערשפּרינגען־וואָרט־סקאַלאַרן()
+own-member	func	איבערשפּרינגען־נומער־סקאַלאַרן()
+own-member	func	איבערשפּרינגען־צו־ליניע־סוף()
+own-member	func	איז־אָפּעראַטאָר(_:)
+own-member	func	איז־אומזעבאַר(_:)
+own-member	func	איז־וואָרט־אָנהײבן(_:)
+own-member	func	איז־וואָרט־סקאַלאַר(_:)
+own-member	func	איז־לאַטײַניש־בוכשטאַב(_:)
+own-member	func	איז־ליניע־סוף(_:)
+own-member	func	איז־פּוסטרוים(_:)
+own-member	func	איז־ציפֿער(_:)
+own-member	func	אײַנגעבינטלט־ווערטער(אין:)
+own-member	func	דורכקוקן־אַנטלאָפֿן־נאָמען()
+own-member	func	דורכקוקן־אינטערפּונקציע()
+own-member	func	דורכקוקן־בלאָק־באַמערקונג()
+own-member	func	דורכקוקן־נומער()
+own-member	func	דורכקוקן־פֿונט־וואָרט()
+own-member	func	דורכקוקן־קאָד(דרינען־אינטערפּאָלאַציע:)
+own-member	func	דורכקוקן־רעגולער־אויסדרוק()
+own-member	func	דורכקוקן־שטריקל()
+own-member	func	דערהײַנטיקן־נ״ס־בליק(_:קאָנטעקסט:)
+own-member	func	האַש־צאָל(בײַ:)
+own-member	func	ווערטער(אין:)
+own-member	func	ווײַזן־פּאַפּקע(_:)
+own-member	func	טאָקענס(אין:)
+own-member	func	טעקע־אײַנוויקל(קאָנפֿיגוראַציע:)
+own-member	func	מאַכן־נ״ס־בליק(קאָנטעקסט:)
+own-member	func	מאַכן־קאָאָרדינאַטאָר()
+own-member	func	סאָרט־פֿונעם־וואָרט(פֿון:)
+own-member	func	סאָרטירט־דורך־נאָמען(_:)
+own-member	func	סקאַלאַר(בײַ:)
+own-member	func	עפֿענען(_:)
+own-member	func	עפֿענען־אויסוואַל()
+own-member	func	פֿאַרמאַכן־שויב(_:)
+own-member	func	פֿאָקוס(_:)
+own-member	func	צולײגן־שויב()
+own-member	func	קאָליר(פֿאַר:)
+own-member	func	קנופּן(אין:מדרגה:)
+own-member	init	()
+own-member	init	(אײַדי:טעקע־ור״ל:טיטל:אינהאַלט:)
+own-member	init	(טעקסט:)
+own-member	init	(טעקסט:טעקע־ור״ל:)
+own-member	init	(טעקסט:שליסלווערטער:)
+own-member	init	(קאָנפֿיגוראַציע:)
+own-member	init	(שליסלווערטער:)
+own-member	var	אַרבעטפּלאַץ
+own-member	var	אָפּעראַטאָר־אינטערוואַלן
+own-member	var	אויסגעקליבן־טעקע־ור״ל
+own-member	var	אויסהײבער
+own-member	var	איז־פּאַפּקע
+own-member	var	איז־פֿאָקוסירט
+own-member	var	איז־קלײַבנדיק־פּאַפּקע
+own-member	var	אינהאַלט
+own-member	var	אינטערוואַל
+own-member	var	אײַדי
+own-member	var	אײַנגעבינטלט־אויסהײבער
+own-member	var	באַוויזן־טעקסט
+own-member	var	בוים
+own-member	var	גוף
+own-member	var	וואָרצל־פּאַפּקע
+own-member	var	ורל
+own-member	var	טאָקענס
+own-member	var	טיטל
+own-member	var	טיפֿסטער־מדרגה
+own-member	var	טעקסט
+own-member	var	טעקע־ור״ל
+own-member	var	טעקע־פֿאַרלענגערונג
+own-member	var	ייִדיש־מקור
+own-member	var	לײענבאַר־אינהאַלט־טיפּן
+own-member	var	מערסט־שויבן
+own-member	var	נאָמען
+own-member	var	סאָרט
+own-member	var	סקאַלאַרן
+own-member	var	פּאָזיציע
+own-member	var	פּאָזיציעס
+own-member	var	פֿאַרמאַכן־פּעולה
+own-member	var	פֿאָקוס־פּעולה
+own-member	var	פֿאָקוסירט־שויב
+own-member	var	פֿאָקוסירט־שויב־אי״ד
+own-member	var	קאָפּ
+own-member	var	קינדער
+own-member	var	קען־פֿאַרמאַכן
+own-member	var	קען־פֿאַרמאַכן־שויב
+own-member	var	קען־צולײגן־שויב
+own-member	var	שויב
+own-member	var	שויבן
+own-member	var	שליסלווערטער
+own-member	var	שריפֿט־גרײס
+own-case	אַטריבוטירט־טעקסט
+own-case	אָפּעראַטאָר־אינטערוואַלן
+own-case	איז־אָפּעראַטאָר
+own-case	איז־אומזעבאַר
+own-case	איז־וואָרט־אָנהײבן
+own-case	איז־וואָרט־סקאַלאַר
+own-case	איז־לאַטײַניש־בוכשטאַב
+own-case	איז־ליניע־סוף
+own-case	איז־פּוסטרוים
+own-case	איז־ציפֿער
+own-case	אינטערפּונקציע
+own-case	אײַנגעבינטלט־אויסהײבער
+own-case	אײַנגעבינטלט־ווערטער
+own-case	באַמערקונג
+own-case	ווערטער
+own-case	טיפּ־נאָמען
+own-case	טיפֿסטער־מדרגה
+own-case	טעקסט
+own-case	טעקע־פֿאַרלענגערונג
+own-case	ייִדיש־מקור
+own-case	לײדיק
+own-case	לײענבאַר־אינהאַלט־טיפּן
+own-case	מאַרקער
+own-case	מערסט־שויבן
+own-case	מפּלה
+own-case	נאָמען
+own-case	נומער
+own-case	סאָרטירט־דורך־נאָמען
+own-case	קאָליר
+own-case	קנופּן
+own-case	שטריקל
+own-case	שליסלוואָרט
+own-case	שריפֿט־גרײס

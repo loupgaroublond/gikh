@@ -1,0 +1,2 @@
+/Users/yankee/.claude/jobs/7b2fa5e1/tmp/impl-w09-btoc/full-B2.log:✘ Test run with 827 tests in 115 suites failed after 9.071 seconds with 2 issues.
+/Users/yankee/.claude/jobs/7b2fa5e1/tmp/impl-w09-btoc/full-A2.log:✔ Test run with 859 tests in 120 suites passed after 10.239 seconds.

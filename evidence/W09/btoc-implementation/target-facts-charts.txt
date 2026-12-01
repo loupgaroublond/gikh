@@ -1,0 +1,209 @@
+gikh-target-facts 1
+property	״פֿאַרגלײַך־עקראַן	גוף	body
+property	״באַדינגען־עקראַן	גוף	body
+property	״פֿאָרשער־עקראַן	גוף	body
+property	״היץ־מאַפּירן־עקראַן	גוף	body
+property	״שטאָט	אײַדי	id
+property	״באַדינג	אײַדי	id
+property	״מעטריק	אײַדי	id
+property	״דיאַגראַם־סאָרט	אײַדי	id
+property	״פּאַס־אויסלײג	אײַדי	id
+property	״עקראַן	אײַדי	id
+property	״וועטער־אָפּלײענונג	אײַדי	id
+property	״חודשלעך־דורכשניט	אײַדי	id
+property	״באַדינג־צאָל	אײַדי	id
+property	״טענדענצן־עקראַן	גוף	body
+property	״וועטער־דיאַגראַמען־אַפּ	גוף	body
+property	״אינהאַלט־בליק	גוף	body
+memberwise	״פֿאַרגלײַך־עקראַן
+memberwise	״באַדינגען־עקראַן
+memberwise	״פֿאָרשער־עקראַן
+memberwise	״היץ־מאַפּירן־עקראַן
+memberwise	״וועטער־אָפּלײענונג
+memberwise	״חודשלעך־דורכשניט
+memberwise	״באַדינג־צאָל
+memberwise	״טענדענצן־עקראַן
+memberwise	״אינהאַלט־בליק
+declared	אָנגעהויפֿט
+declared	אָנהײבן־פֿונעם־חודש
+declared	אָפּלײענונגען
+declared	אויסגעקליבן־באַדינג
+declared	אויסגעקליבן־דאַטע
+declared	אויסגעקליבן־ווינקלמאָס
+declared	אויסגעקליבן־שטעט
+declared	אויסוואַל־קאַרטל
+declared	אויסלײג
+declared	איז־בײגל
+declared	אינגאַנצן־דורכשניט
+declared	אײַדי
+declared	אײנהײט
+declared	באַדינג
+declared	באַדינג־צאָלן
+declared	באַדינג־קאָליר־מאַסשטאַב
+declared	באַדינגען
+declared	באַזיס־טעמפּעראַטור
+declared	באַרג
+declared	בלעטערן־פּאָזיציע
+declared	גוף
+declared	געביט
+declared	גרופּירט
+declared	דאַטע
+declared	דאַטע־אינטערוואַל
+declared	דורכשניט
+declared	דיאַגראַם
+declared	האַוון
+declared	היץ־מאַפּירן
+declared	וואַלד
+declared	זאָמען
+declared	זוניק
+declared	זונשײַן־שעהען
+declared	זעבאַר־אָפּלײענונגען
+declared	חודש
+declared	חודשלעך־דורכשניטן
+declared	טאָג־צאָל
+declared	טאָטאַל
+declared	טיטל
+declared	טעמפּעראַטור
+declared	טענדענצן
+declared	ליניע
+declared	מאַכן־אָפּלײענונגען
+declared	מדבר
+declared	מישן
+declared	מעטריק
+declared	נאַסקײט
+declared	נאָמען
+declared	סאָרט
+declared	סדר
+declared	סימבאָל־נאָמען
+declared	סעזאָנעל־שוואַנק
+declared	עקראַן
+declared	ערשטער־טאָג
+declared	פּאָזיציע
+declared	פּונקטן
+declared	פּרט
+declared	פֿאַרגלײַך
+declared	פֿאַרוואָלקנט
+declared	פֿאָרמאַטירט־ווערט
+declared	פֿאָרשער
+declared	צאָל
+declared	צאָלן
+declared	צולײגנדיק
+declared	צײכנס
+declared	קאָליר
+declared	קורץ־באַשרײַבונג
+declared	רעגנדיק
+declared	רעגנפֿאַל
+declared	שטאָט
+declared	שטאָט־פֿילטרירן
+declared	שטאָט־קאָליר־מאַסשטאַב
+declared	שטורעמדיק
+declared	שטח
+declared	שטעלן־שטאָט
+declared	שליסל־וועג
+declared	שפּײַכלער
+declared	״אינהאַלט־בליק
+declared	״באַדינג
+declared	״באַדינג־צאָל
+declared	״באַדינגען־עקראַן
+declared	״דיאַגראַם־סאָרט
+declared	״היץ־מאַפּירן־עקראַן
+declared	״וועטער־אָפּלײענונג
+declared	״וועטער־דיאַגראַמען־אַפּ
+declared	״וועטער־שפּײַכלער
+declared	״חודש־שליסל
+declared	״חודשלעך־דורכשניט
+declared	״טענדענצן־עקראַן
+declared	״מעטריק
+declared	״עקראַן
+declared	״פּאַס־אויסלײג
+declared	״פֿאַרגלײַך־עקראַן
+declared	״פֿאָרשער־עקראַן
+declared	״שטאָט
+own-member	func	אָפּלײענונגען(אויף:)
+own-member	func	אָפּלײענונגען(פֿאַר:)
+own-member	func	אויסוואַל־קאַרטל(פֿאַר:)
+own-member	func	באַדינג(בײַ־ווינקלמאָס:אין:)
+own-member	func	באַדינג־צאָלן(פֿאַר:)
+own-member	func	באַדינג־קאָליר־מאַסשטאַב()
+own-member	func	דורכשניט(פֿונעם:)
+own-member	func	חודשלעך־דורכשניטן()
+own-member	func	מאַכן־אָפּלײענונגען(זאָמען:)
+own-member	func	מישן()
+own-member	func	פּרט(פֿאַר:)
+own-member	func	פֿאָרמאַטירט־ווערט(אײנהײט:)
+own-member	func	צולײגנדיק(טעג:)
+own-member	func	צײכנס(פֿאַר:)
+own-member	func	שטאָט־קאָליר־מאַסשטאַב()
+own-member	func	שטעלן־שטאָט(_:אײַנגעשאַלטן:)
+own-member	init	()
+own-member	var	אָנהײבן־פֿונעם־חודש
+own-member	var	אָפּלײענונגען
+own-member	var	אויסגעקליבן־באַדינג
+own-member	var	אויסגעקליבן־דאַטע
+own-member	var	אויסגעקליבן־ווינקלמאָס
+own-member	var	אויסגעקליבן־שטעט
+own-member	var	אויסלײג
+own-member	var	איז־בײגל
+own-member	var	אינגאַנצן־דורכשניט
+own-member	var	אײַדי
+own-member	var	אײנהײט
+own-member	var	באַדינג
+own-member	var	באַזיס־טעמפּעראַטור
+own-member	var	בלעטערן־פּאָזיציע
+own-member	var	גוף
+own-member	var	געביט
+own-member	var	דאַטע
+own-member	var	דאַטע־אינטערוואַל
+own-member	var	דורכשניט
+own-member	var	דיאַגראַם
+own-member	var	זאָמען
+own-member	var	זונשײַן־שעהען
+own-member	var	זעבאַר־אָפּלײענונגען
+own-member	var	חודש
+own-member	var	טאָג־צאָל
+own-member	var	טאָטאַל
+own-member	var	טיטל
+own-member	var	טעמפּעראַטור
+own-member	var	מעטריק
+own-member	var	נאַסקײט
+own-member	var	נאָמען
+own-member	var	סאָרט
+own-member	var	סדר
+own-member	var	סימבאָל־נאָמען
+own-member	var	סעזאָנעל־שוואַנק
+own-member	var	עקראַן
+own-member	var	ערשטער־טאָג
+own-member	var	פּאָזיציע
+own-member	var	צאָל
+own-member	var	צאָלן
+own-member	var	קאָליר
+own-member	var	קורץ־באַשרײַבונג
+own-member	var	רעגנפֿאַל
+own-member	var	שטאָט
+own-member	var	שטאָט־פֿילטרירן
+own-member	var	שליסל־וועג
+own-member	var	שפּײַכלער
+own-case	אָנגעהויפֿט
+own-case	באַדינגען
+own-case	באַרג
+own-case	גרופּירט
+own-case	האַוון
+own-case	היץ־מאַפּירן
+own-case	וואַלד
+own-case	זוניק
+own-case	זונשײַן־שעהען
+own-case	טאָג־צאָל
+own-case	טעמפּעראַטור
+own-case	טענדענצן
+own-case	ליניע
+own-case	מאַכן־אָפּלײענונגען
+own-case	מדבר
+own-case	ערשטער־טאָג
+own-case	פּונקטן
+own-case	פֿאַרגלײַך
+own-case	פֿאַרוואָלקנט
+own-case	פֿאָרשער
+own-case	רעגנדיק
+own-case	רעגנפֿאַל
+own-case	שטורעמדיק
+own-case	שטח

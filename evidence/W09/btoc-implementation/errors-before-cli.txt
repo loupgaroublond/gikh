@@ -1,0 +1,13 @@
+Commands.gikh:100:33: error: extra argument 'הילף' in call
+Commands.gikh:13:6: error: generic parameter 'Value' could not be inferred
+Commands.gikh:14:22: error: extra argument 'wrappedValue' in call
+Commands.gikh:16:36: error: cannot infer contextual base in reference to member 'צוגעפּאַסט־לאַנג'
+Commands.gikh:16:6: error: extra arguments at positions #2, #3 in call
+Commands.gikh:4:8: error: type '״צאָל־באַפֿעל' does not conform to protocol 'Decodable'
+Commands.gikh:48:8: error: type '״פֿאַרבײַטן־באַפֿעל' does not conform to protocol 'Decodable'
+Commands.gikh:63:31: error: extra argument 'הילף' in call
+Commands.gikh:66:31: error: extra argument 'הילף' in call
+Commands.gikh:69:31: error: extra argument 'הילף' in call
+Commands.gikh:91:8: error: type '״ברענגען־באַפֿעל' does not conform to protocol 'Decodable'
+TextStatistics.gikh:88:16: error: cannot find 'נײַ־ווערט' in scope
+TextStatistics.gikh:93:138: error: cannot find 'אַלט־ווערט' in scope

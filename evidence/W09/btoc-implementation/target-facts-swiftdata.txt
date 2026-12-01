@@ -1,0 +1,178 @@
+gikh-target-facts 1
+property	״בוך־פּרט־בליק	גוף	body
+property	״בוך־פּרט־אינהאַלט	גוף	body
+property	״בוך־רעדאַקטאָר־בליק	גוף	body
+property	״בוך־ליסטע־בליק	גוף	body
+property	״בוך־שורה	גוף	body
+property	״אינהאַלט־בליק	גוף	body
+property	״ביכערײַ־אַפּ	גוף	body
+property	״בוך־סאָרטירן־סדר	אײַדי	id
+property	״לײענונג־סטאַטוס	אײַדי	id
+property	״רעזומע־בליק	גוף	body
+memberwise	״בוך־פּרט־אינהאַלט
+memberwise	״בוך־רעדאַקטאָר־בליק
+memberwise	״בוך־שורה
+memberwise	״אינהאַלט־בליק
+memberwise	״רעזומע־בליק
+declared	אַוועקשיקן
+declared	אַלע־ביכער
+declared	אַלע־עטיקעטן
+declared	אַרײַנשטעלן־אַלע
+declared	אָפּזאָגן
+declared	אָפּשאַצונג
+declared	אָפּשאַצונג־באַשרײַבונג
+declared	אויסגעקליבן־בוך־אי״ד
+declared	אויסוואַל
+declared	אויסמעקן־אַלע
+declared	אויסמעקן־בוך
+declared	אויפֿהיטן
+declared	איז־אויסגעהויבן
+declared	איז־באַליבט
+declared	איז־באַשטעטיקנדיק־אויסמעקן
+declared	איז־ווײַזנדיק־רעזומע
+declared	איז־זכּרון־בלויז
+declared	איז־נײַ
+declared	איז־רעדאַקטירנדיק
+declared	אײַדי
+declared	אײַנטראָגן
+declared	באַהעלטער
+declared	באַליבטע
+declared	באַשרײַבערס
+declared	בוך
+declared	בוך־צאָל
+declared	ביכער
+declared	גוף
+declared	געבורט־יאָר
+declared	וועלן־צו־לײענען
+declared	זאָמען־אויב־נײטיק
+declared	זוכן־טעקסט
+declared	זײַט־צאָל
+declared	טאָטאַל־זײַט־צאָל
+declared	טיטל
+declared	טעות־אָנזאָג
+declared	טרעפֿן
+declared	לאַנג־בוך־זײַט־צאָל
+declared	לאַנג־בוך־צאָל
+declared	לאַנג־ביכער
+declared	לאָדן
+declared	לײענונג
+declared	לײענונג־רעזומע
+declared	מאַכן־באַהעלטער
+declared	מאָדעל־קאָנטעקסט
+declared	מחבר
+declared	מחברים
+declared	נאָמען
+declared	נײַ־בוך
+declared	סאָרטירן־סדר
+declared	סטאַטוס
+declared	סימבאָל־נאָמען
+declared	עטיקעט־בינדונג
+declared	עטיקעטירט־מיט
+declared	עטיקעטן
+declared	פּובליקאַציע־דאַטע
+declared	פּרעדיקאַט
+declared	פֿאַרלאָזט
+declared	פֿאַרענדיקט
+declared	פֿילטרירן
+declared	צולײגן־בוך
+declared	צוריקדרײען־פֿאַרוואַלטער
+declared	רעזומע
+declared	שורה
+declared	שפּיץ־אָפּגעשאַצט־ביכער
+declared	״אינהאַלט־בליק
+declared	״אײַנטראָג
+declared	״בוך
+declared	״בוך־ליסטע־בליק
+declared	״בוך־סאָרטירן־סדר
+declared	״בוך־פּרט־אינהאַלט
+declared	״בוך־פּרט־בליק
+declared	״בוך־רעדאַקטאָר־בליק
+declared	״בוך־שורה
+declared	״ביכערײַ־אַפּ
+declared	״ביכערײַ־פֿילטרירן
+declared	״ביכערײַ־רעזומע
+declared	״ביכערײַ־שפּײַכלער
+declared	״לײענונג־סטאַטוס
+declared	״מחבר
+declared	״עטיקעט
+declared	״פּראָבשטיק־דאַטן
+declared	״רעזומע־בליק
+own-member	func	אַרײַנשטעלן־אַלע(אַרײַן:)
+own-member	func	אָפּזאָגן()
+own-member	func	אויסמעקן־בוך()
+own-member	func	אויפֿהיטן()
+own-member	func	זאָמען־אויב־נײטיק(אין:)
+own-member	func	לאָדן(פֿון:)
+own-member	func	מאַכן־באַהעלטער()
+own-member	func	עטיקעט־בינדונג(פֿאַר:)
+own-member	func	פּרעדיקאַט(זוכן־טעקסט:)
+own-member	func	צולײגן־בוך()
+own-member	func	שורה(פֿאַר:)
+own-member	init	()
+own-member	init	(בוך־אי״ד:אויסוואַל:)
+own-member	init	(טיטל:רעזומע:זײַט־צאָל:פּובליקאַציע־דאַטע:סטאַטוס:אָפּשאַצונג:איז־באַליבט:)
+own-member	init	(נאָמען:)
+own-member	init	(נאָמען:געבורט־יאָר:)
+own-member	init	(פֿילטרירן:זוכן־טעקסט:סאָרטירן־סדר:אויסוואַל:)
+own-member	var	אַוועקשיקן
+own-member	var	אַלע־עטיקעטן
+own-member	var	אָפּשאַצונג
+own-member	var	אָפּשאַצונג־באַשרײַבונג
+own-member	var	אויסגעקליבן־בוך־אי״ד
+own-member	var	אויסוואַל
+own-member	var	איז־אויסגעהויבן
+own-member	var	איז־באַליבט
+own-member	var	איז־באַשטעטיקנדיק־אויסמעקן
+own-member	var	איז־ווײַזנדיק־רעזומע
+own-member	var	איז־זכּרון־בלויז
+own-member	var	איז־נײַ
+own-member	var	איז־רעדאַקטירנדיק
+own-member	var	אײַדי
+own-member	var	אײַנטראָגן
+own-member	var	באַהעלטער
+own-member	var	באַשרײַבערס
+own-member	var	בוך
+own-member	var	בוך־צאָל
+own-member	var	ביכער
+own-member	var	גוף
+own-member	var	געבורט־יאָר
+own-member	var	זוכן־טעקסט
+own-member	var	זײַט־צאָל
+own-member	var	טאָטאַל־זײַט־צאָל
+own-member	var	טיטל
+own-member	var	טעות־אָנזאָג
+own-member	var	טרעפֿן
+own-member	var	לאַנג־בוך־זײַט־צאָל
+own-member	var	לאַנג־בוך־צאָל
+own-member	var	לײענונג־רעזומע
+own-member	var	מאָדעל־קאָנטעקסט
+own-member	var	מחבר
+own-member	var	מחברים
+own-member	var	נאָמען
+own-member	var	נײַ־בוך
+own-member	var	סאָרטירן־סדר
+own-member	var	סטאַטוס
+own-member	var	סימבאָל־נאָמען
+own-member	var	עטיקעטן
+own-member	var	פּובליקאַציע־דאַטע
+own-member	var	פֿילטרירן
+own-member	var	צוריקדרײען־פֿאַרוואַלטער
+own-member	var	רעזומע
+own-member	var	שפּיץ־אָפּגעשאַצט־ביכער
+own-case	אַלע־ביכער
+own-case	אַרײַנשטעלן־אַלע
+own-case	איז־זכּרון־בלויז
+own-case	אײַנטראָגן
+own-case	באַליבטע
+own-case	וועלן־צו־לײענען
+own-case	זאָמען־אויב־נײטיק
+own-case	זײַט־צאָל
+own-case	טיטל
+own-case	לאַנג־בוך־זײַט־צאָל
+own-case	לאַנג־ביכער
+own-case	לאָדן
+own-case	לײענונג
+own-case	מאַכן־באַהעלטער
+own-case	עטיקעטירט־מיט
+own-case	פֿאַרלאָזט
+own-case	פֿאַרענדיקט

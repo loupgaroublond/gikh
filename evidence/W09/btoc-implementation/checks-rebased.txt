@@ -1,0 +1,18 @@
+W04.12 exit=0 an incomplete or empty ביבליאָטעק is refused or not found, without naming the implicit file; Swift.print writt
+W01.4 exit=0 plugin-hello built from one .gikh, printed exactly expected-output.txt, and left the tree unchanged
+W04.4 exit=0 the Mode B hello printed exactly expected-output.txt through swift build (no new warnings) and gikh compile; n
+W04.5 exit=0 gikh reported the error at .gikh:4:23 with the Yiddish names; xcodebuild reported it at main.gikh:13
+W04.6 exit=0 all five fixture builds behaved as required and left every file outside .build/ unchanged
+W04.10 exit=0 task 0016: same base names are refused through swift build, xcodebuild and transpile-for-build; nested folders
+W04.11 exit=0 gikh compile linked ביבליאָטעק next to the tool, through a symlink and with --bibliotek: the program with wrap
+W05.6 exit=0 the unformatted file was rejected by swift build, transpile-for-build and compile with the fmt message; the re
+W07.1 exit=0 W07.1: every configured interface was read; 13 generated files hold only typealiases and forwarding members, a
+W07.2 exit=0 W07.2: the library builds warning-free, every module has a Yiddish name and @_exported imports its frameworks,
+W07.3 exit=0 W07.3: dictionary 2 derived from Sources/ביבליאָטעק equals the manifest, with no duplicates; the command rejec
+W07.4 exit=0 W07.4: gikh bridge --lexicon-check: every Yiddish word of the manifest and of dictionary 5 is in canonical or 
+W07.6 exit=0 W07.6: dictionary 5 is documented, loads, and its fallback tasks exist; the locked W07_6_ suite applies it in 
+W07.7 exit=0 W07.7: gikh bridge --diff lists exactly the 5 added and 3 removed symbols; the reverse diff and the self diff 
+W07.5 exit=0 W07.5: every selected symbol is wrapped, needs no rename, or has a fallback task; gikh bridge --coverage agree
+W07.8 exit=0 W07.8: English calls compile and resolve to the originals with ביבליאָטעק imported, the Yiddish calls compile,
+W07.10 exit=0 W07.10: wrappers keep their originals' types; --forms checks forwarding arguments; --lexicon-check refuses Lat
+measured

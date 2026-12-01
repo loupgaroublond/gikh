@@ -1,0 +1,7 @@
+BookDetailView.gikh:71:40: error: cannot find 'טעות' in scope
+BookEditorView.gikh:82:40: error: cannot find 'טעות' in scope
+LibraryApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope
+LibraryStore.gikh:37:117: error: cannot convert value of type '״מאָדעל־קאָנפֿיגוראַציע' (aka 'ModelConfiguration') to expected argument type '[ModelConfiguration]'
+LibraryStore.gikh:39:148: error: cannot find 'טעות' in scope
+LibraryStore.gikh:49:120: error: cannot find 'טעות' in scope
+SummaryView.gikh:35:111: error: cannot find 'טעות' in scope

@@ -1,0 +1,2 @@
+LibraryApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope
+LibraryStore.gikh:37:117: error: cannot convert value of type '״מאָדעל־קאָנפֿיגוראַציע' (aka 'ModelConfiguration') to expected argument type '[ModelConfiguration]'
