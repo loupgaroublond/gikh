@@ -59,16 +59,18 @@ for app in $W09_APPS; do
         note_failure "$APP: $n type-check errors in Mode C (first: $(head -n 1 "$W/errors.txt"))"
     fi
     cat "$W/errors.txt" "$W/classified.tsv" > "$EVID/w09.0-$APP.txt" 2>/dev/null
-    # The index store of the original, for the scan: swiftc -typecheck with indexing (no build output).
+    # The index store of the original, for the scan: swiftc -c with indexing, one unit per source file
+    # (D-0103); the object files go to $W/objects, inside the work directory.
     mkdir -p "$W/built"
     [ "$APP" = "cli" ] && cp -R "$GBIN/ArgumentParser.swiftmodule" "$W/built/"
     LIB=(-parse-as-library)   # every original uses @main (a lone file would otherwise be a main file)
-    if (cd "$ORIG" && find . -name '*.swift' -print0 | sort -z | xargs -0 xcrun swiftc -typecheck "${LIB[@]}" "${SWIFT_FLAGS[@]}" \
+    mkdir -p "$W/objects"; ORIG_ABS="$(cd "$ORIG" && pwd)"
+    if (cd "$W/objects" && find "$ORIG_ABS" -name '*.swift' -print0 | sort -z | xargs -0 xcrun swiftc -c "${LIB[@]}" "${SWIFT_FLAGS[@]}" \
             -module-name "$MODULE" -index-store-path "$W/built/index") > "$W/index.log" 2>&1; then
         SCAN_ARGS+=("${ORIG%/Sources}" --built "$W/built")
     else
         grep -E 'error:' "$W/index.log" | head -n 3
-        note_failure "$APP: the original does not type-check, so it has no index store for the scan"
+        note_failure "$APP: the original does not compile, so it has no index store for the scan"
     fi
 done
 
