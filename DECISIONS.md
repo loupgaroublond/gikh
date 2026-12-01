@@ -3044,3 +3044,73 @@ Newest entries are at the bottom. IDs are never reused.
 - **Not verified by the review:** `gikh scan`'s own counts on the new stores (one false `+` line
   before, six real ones after, by the tests author); the implementer of task 0130 and the
   orchestrator's next W09.0 run show them.
+
+## D-0105 — Lock change: check W07.9 holds floors and tests each record against the SDK, not an exact count of 22
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-22-d0105.md`
+  (verdict: APPLY WITH CHANGES; the reviewer's corrected file is the one applied)
+- **Tasks:** tasks/0110; D-0061, D-0074 item 3, D-0084
+- **Files:** `scripts/checks/W07.9.sh`, step 4 and its header comment.
+- **Why:** the step required `unwrappedOverloads` to hold exactly 22 `disfavored-original`
+  overloads by type. After task 0110 the rules give 25: two gesture initializers taking a
+  `CoordinateSpace`, which were not recorded before only because the word `coordinate` was
+  missing, and the table-row `ForEach.init(_:content:)` over `Range<Int>`, which D-0074 item 3
+  stopped classing by type. The number was a snapshot.
+- **What changes:** a floor per type at today's 25 (none may disappear; more may come), and
+  every `disfavored-original` record is checked against the SDK interface it names: the
+  declaration is marked `@_disfavoredOverload` and is not a constant-range overload.
+- **What the review established:** each of the three is `@_disfavoredOverload` in the SDK 27.2
+  SwiftUI interface and reachable without a label; no generator defect was hidden by the old
+  number; the 25 pin no less than the 22 did.
+- **What the floor form no longer catches (accepted):** a new record that is truly disfavored
+  but should have been wrapped because it cannot be reached without a Yiddish label. Check
+  W07.8's reachability test covers the wrapped side; the exact count would have forced a lock
+  change at every new word or selection item.
+- **Verified before the lock:** one full run of the corrected script at `9bc1e0a` passes
+  (`evidence/W07/W07.9-corrected-9bc1e0a.log`: 36 unwrapped overloads, 25 of them
+  disfavored-original, 44 family items, 0 problems).
+
+## D-0106 — Generator round of tasks 0110, 0125 and 0127: six choices (tentative until reviewed)
+
+- **Date:** 2026-12-01
+- **Decided by:** the implementer (gen-0110), accepted by the orchestrator;
+  `evidence/W07/0110-0125-implementation-report.md` §6 and §7
+- **Choices:**
+  1. A new skip rule (`unsupported-feature`): a parameter with a closure-literal default whose
+     function type returns a bare name that another parameter's type also names. Three `Slider`
+     initializers are recorded in `incompleteFamilies` and not wrapped, because a wrapper in
+     source cannot use that default for inference. It is a rule by text.
+  2. D-0084 item 5 is applied more narrowly: another wrapper of the shape is disfavored only if
+     it could take the same call (not when a written parameter has a different concrete
+     outermost type). As decided it marked two `SwiftData.Query` wrappers and locked check
+     W07.8 failed on them.
+  3. An added overload inherits the sense choices of the selected overloads it is confusable
+     with.
+  4. An added overload's location is its interface label and line.
+  5. The two new manifest sections' items start with `{namespace:`.
+  6. `gikh bridge --families` reads the manifest on disk, like `--coverage`.
+- **Doubts kept open:** choice 2 judges by outermost types (`Int` and `Double` both fit `2`; no
+  such family exists today); choice 1 may skip a declaration whose default would type-check;
+  rule H2 (task 0131) changes `shapeParameters` and `head` when it is corrected.
+- **Result:** in the orchestrator's runs at `ba05314` and `9bc1e0a`: 941 tests pass; W07.1 to
+  W07.8, W07.10, W04.11, W04.12 and W06.6 pass; W07.9 passes with D-0105. The five apps' Mode C
+  compile errors go from 22 to 18 (swiftui 0, charts 5, swiftdata 1, viewer 1, cli 11); the
+  rest are tasks 0138 to 0140.
+
+## D-0107 — Task 0130 implementation: seven choices
+
+- **Date:** 2026-12-01
+- **Decided by:** the implementer (impl-0130), accepted by the orchestrator;
+  `evidence/W08/0130-implementation-report.md` §6
+- **Choices:** (1) the message's wording, with three files named and then "and N more";
+  (2) the scan checks every project's store before building the symbol table;
+  (3) `--dump-index` does not check; (4) in the audit only Mode C files count, and the walk
+  under `--compiled` skips dot directories, `.xcodeproj` directories and package manifests, so
+  other checkouts under `.worktrees/` are not refused by mistake; the cost is that
+  `--compiled <package>` does not check plugin outputs in `.build`, while `--compiled .build`
+  does; (5) and (6) how the syntactic path reads an extended type and matches own static
+  members; (7) `IndexStoreCompleteness` is public in GikhCore.
+- **Known limit (D-0103):** two targets under one top-level directory of which only one was
+  built are refused.

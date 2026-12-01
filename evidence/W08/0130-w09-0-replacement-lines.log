@@ -1,0 +1,34 @@
+cli: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/cli: 11 errors in the per-file type check
+  cli: 8 P4 ArgumentParser property wrappers
+  cli: 3 P7 requirement fallbacks
+FAILED: cli: 11 type-check errors in Mode C (first: Commands.gikh:14:22: error: extra argument 'wrappedValue' in call)
+swiftui: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/swiftui: 4 errors in the per-file type check
+  swiftui: 3 P1 missing wrapper (words or selection)
+  swiftui: 1 P7 requirement fallbacks
+FAILED: swiftui: 4 type-check errors in Mode C (first: Models.gikh:59:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:', expected 'id:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:'))
+charts: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/charts: 7 errors in the per-file type check
+  charts: 1 P1 missing wrapper (words or selection)
+  charts: 1 P13 the type checker gave up
+  charts: 4 P3 Darwin sin(_:)
+  charts: 1 P7 requirement fallbacks
+FAILED: charts: 7 type-check errors in Mode C (first: WeatherChartsApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope)
+swiftdata: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/swiftdata: 2 errors in the per-file type check
+  swiftdata: 1 P1 missing wrapper (words or selection)
+  swiftdata: 1 P5 overload families (ModelContainer)
+FAILED: swiftdata: 2 type-check errors in Mode C (first: LibraryApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope)
+viewer: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/viewer: 3 errors in the per-file type check
+  viewer: 1 P1 missing wrapper (words or selection)
+  viewer: 1 P3 NSRange(_:in:)
+  viewer: 1 P7 requirement fallbacks
+FAILED: viewer: 3 type-check errors in Mode C (first: CodeViewerApp.gikh:8:9: error: cannot find '״באַניצער־Defaults' in scope)
+every app: 27 type-check errors in Mode C
+gikh bridge --missing-words: nothing missing
++  - {namespace: Foundation, english: "UserDefaults"}
++  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
++  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}
++  - {namespace: Foundation.UserDefaults, english: "standard"}
++  - {namespace: SwiftUI.App, english: "init()"}
++  - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}
+FAILED: gikh scan --format diff of the five apps has 6 '+' lines (symbols the apps use that bibliotek/selection.yaml lacks)
+evidence: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/impl-0130/evid-replaced
+W09.0 failed (6 failures; 27 type-check errors in all); first: cli: 11 type-check errors in Mode C (first: Commands.gikh:14:22: error: extra argument 'wrappedValue' in call)

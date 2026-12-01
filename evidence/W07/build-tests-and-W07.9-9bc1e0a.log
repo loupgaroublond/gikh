@@ -1,0 +1,16 @@
+Tue Dec  1 09:25:55 UTC 2026
+Added 235 files, modified 43 files, removed 0 files
+lock: 1040 locked file(s) verified
+[247 / 249] GikhCoreTests-product
+Build complete! (38.62 sec)
+◇ Test run started.
+✔ Test run with 941 tests in 132 suites passed after 17.964 seconds.
+--- W07.9 with the reviewed corrected script (GIKH_ROOT run, the file is not in the tree)
+exit 0
+d0061: Button(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+d0061: Section(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+d0061: LabeledContent(s, …: …) with a String is a compile error in Yiddish only (no silent sibling)
+manifest: 36 unwrappedOverloads ({'variadic': 5, 'disfavored-original': 25, 'unsupported-feature': 6}), 44 incompleteFamilies items ({'deprecated': 4, 'variadic': 6, 'disfavored-original': 25, 'unsupported-feature': 9}), 0 problems
+bridge --families: 44 overloads in incomplete families: disfavored-original 25, variadic 6, unsupported-feature 9, deprecated 4
+W07.9 passed: Yiddish calls resolve to the wrappers of their English twins' declarations; families are whole or withheld; gaps recorded
+Tue Dec  1 09:28:50 UTC 2026

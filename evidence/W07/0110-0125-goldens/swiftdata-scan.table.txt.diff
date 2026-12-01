@@ -1,0 +1,26 @@
+1c1
+< gikh scan: swiftdata: 213 symbols, 207 covered, 6 untranslated (resolution: index)
+---
+> gikh scan: swiftdata: 213 symbols, 211 covered, 2 untranslated (resolution: index)
+3c3
+< Foundation: 24 covered, 3 untranslated
+---
+> Foundation: 27 covered, 0 untranslated
+10c10
+< untranslated  Foundation                                UserDefaults                                                                                                                                       type       1   not-selected; words: defaults
+---
+> covered       Foundation                                UserDefaults                                                                                                                                       type       1   wrapped
+29,30c29,30
+< untranslated  Foundation.UserDefaults                   set(_:forKey:)                                                                                                                                     func       1   not-selected
+< untranslated  Foundation.UserDefaults                   standard                                                                                                                                           var        1   not-selected
+---
+> covered       Foundation.UserDefaults                   set(_:forKey:)                                                                                                                                     func       1   wrapped; fallback: override
+> covered       Foundation.UserDefaults                   standard                                                                                                                                           var        1   wrapped; fallback: override
+103c103
+< SwiftUI: 117 covered, 2 untranslated
+---
+> SwiftUI: 118 covered, 1 untranslated
+151c151
+< untranslated  SwiftUI.DismissAction                     callAsFunction()                                                                                                                                   func       3   not-selected
+---
+> covered       SwiftUI.DismissAction                     callAsFunction()                                                                                                                                   func       3   wrapped

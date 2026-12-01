@@ -1,0 +1,22 @@
+6c6
+<   # Foundation: 16 covered, 3 untranslated
+---
+>   # Foundation: 19 covered, 0 untranslated
+11c11
+<   - {namespace: Foundation, english: "UserDefaults"}  # untranslated: type, uses: 1; not-selected; words: defaults
+---
+>   - {namespace: Foundation, english: "UserDefaults"}  # covered: type, uses: 1; wrapped
+24,25c24,25
+<   - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}  # untranslated: func, uses: 1; not-selected
+<   - {namespace: Foundation.UserDefaults, english: "standard"}  # untranslated: var, uses: 1; not-selected
+---
+>   - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)", senses: {set: assign}}  # covered: func, uses: 1; wrapped; fallback: override
+>   - {namespace: Foundation.UserDefaults, english: "standard"}  # covered: var, uses: 1; wrapped; fallback: override
+60c60
+<   # SwiftUI: 216 covered, 2 untranslated
+---
+>   # SwiftUI: 217 covered, 1 untranslated
+149c149
+<   - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}  # untranslated: func, uses: 2; not-selected
+---
+>   - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}  # covered: func, uses: 2; wrapped

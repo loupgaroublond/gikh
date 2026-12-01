@@ -1,0 +1,11 @@
+1c1
+< --- Tests/Fixtures/W08/apps/viewer/selection.yaml
+---
+> --- ../../../../../.claude/jobs/7b2fa5e1/tmp/gen-0110/goldens/apps/viewer/selection.yaml
+124d123
+< +  - {namespace: Foundation, english: "UserDefaults"}
+219,220d217
+< +  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}
+< +  - {namespace: Foundation.UserDefaults, english: "standard"}
+464a462
+> -  - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}

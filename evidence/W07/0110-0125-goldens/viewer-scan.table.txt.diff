@@ -1,0 +1,18 @@
+1c1
+< gikh scan: viewer: 244 symbols, 239 covered, 5 untranslated (resolution: index)
+---
+> gikh scan: viewer: 244 symbols, 242 covered, 2 untranslated (resolution: index)
+41c41
+< Foundation: 39 covered, 4 untranslated
+---
+> Foundation: 42 covered, 1 untranslated
+54c54
+< untranslated  Foundation                                          UserDefaults                                                                    type       1   not-selected; words: defaults
+---
+> covered       Foundation                                          UserDefaults                                                                    type       1   wrapped
+83,84c83,84
+< untranslated  Foundation.UserDefaults                             set(_:forKey:)                                                                  func       1   not-selected
+< untranslated  Foundation.UserDefaults                             standard                                                                        var        1   not-selected
+---
+> covered       Foundation.UserDefaults                             set(_:forKey:)                                                                  func       1   wrapped; fallback: override
+> covered       Foundation.UserDefaults                             standard                                                                        var        1   wrapped; fallback: override
