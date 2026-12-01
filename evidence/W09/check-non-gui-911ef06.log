@@ -1,0 +1,92 @@
+Tue Dec  1 03:21:53 UTC 2026
+Added 44 files, modified 30 files, removed 0 files
+lock: 883 locked file(s) verified
+# check.sh 2026-12-01T03:22:22Z commit 911ef0625963d60a88b630e2adce4c0720225e5b tree clean
+PASS W00.1 swift build (with tests), warnings as errors
+PASS W00.2 check.sh prints PASS/FAIL per check and fails on any FAIL
+PASS W00.3 lock verifier rejects edited, unlocked, missing and symlinked files
+PASS W00.4 task files are valid
+PASS W00.5 PROGRESS.md ladder and DECISIONS.md template
+PASS W00.6 working branch pushed and w00-done tagged
+PASS W00.7 swift test runs exactly the expected number of tests and they pass
+PASS W01.1 a SwiftPM target named with Hebrew letters, leading ״ and internal ־ builds, and another target imports it
+PASS W01.2 a Yiddish-named module holding only "@_exported import Foundation" gives an importer Foundation's Date
+PASS W01.3 type ״דאטן and local דאטן coexist in one scope, and the Yiddish-named program runs with the expected output
+PASS W01.3b declared names with a leading ״ and an internal ־ compile and run (W01.3, first sentence)
+PASS W01.4 a package whose only source is one .gikh file builds through the plugin, runs, and leaves no new files
+PASS W01.5 gikh compile hello.gikh -o <path> produces an executable that prints the expected output, leaving nothing next to the source
+PASS W01.7 a deliberate error in a .gikh file is reported as <file>.gikh:N in both swift build and xcodebuild output
+PASS W01.tag w01-done tagged and contained in the pushed branch
+PASS W02.0 lexicon files load and every validation rule rejects what it should
+PASS W02.1 every allowed pointed letter normalizes to the stored form; normalizing is idempotent
+PASS W02.10 the real lexicon passes the lexicon check, and its keyword entries build a table with no collision and no word missing from canonical and suggested
+PASS W02.11 names reject every bidi control and default-ignorable character (task 0026)
+PASS W02.12 a project dictionary entry with Latin letters in its Yiddish fails loading (task 0027)
+PASS W02.13 a lower-case lexicon word may not contain a gershayim (task 0028)
+PASS W02.14 lexicon word lookup compares Unicode scalars (task 0029)
+PASS W02.2 a name containing a format character is rejected with its position
+PASS W02.3 final forms at the end of every word, including before a maqaf; non-final elsewhere
+PASS W02.4 English → Yiddish → English is identical for the fixture names, acronyms included
+PASS W02.5 known spelling variants rewrite to the official spelling; unknown words are untouched
+PASS W02.6 duplicate Yiddish form or signature in one namespace fails loading, naming both entries
+PASS W02.7 canonical wins over suggested, and the conflict is reported
+PASS W02.8 the lexicon check reports exactly the words missing from canonical and suggested
+PASS W02.9 the real lexicon/ loads cleanly and no suggested entry conflicts with canonical
+PASS W02.tag w02-done tagged and contained in the pushed branch
+PASS W03.0 the Mode B lexer accounts for every input scalar, reports exact positions and rejects malformed input
+PASS W03.1 every keyword converts Yiddish → English and back; the table is generated from the lexicon
+PASS W03.2 bidi markers between tokens are removed; a marker inside a name is an error
+PASS W03.3 division, key paths and the interpolation backslash flip; string text, comments and regex literals do not
+PASS W03.4 every string-literal form round-trips exactly
+PASS W03.5 swift-syntax parses the converted corpus with no errors and every name has its expected role
+PASS W03.6 contextual keywords used as names are handled as Swift handles them
+PASS W03.7 the compiled keyword table is exactly what the real lexicon/ generates
+PASS W03.tag w03-done tagged and contained in the pushed branch
+PASS W04.0 a $ inside an identifier keeps the name whole (task 0041)
+PASS W04.1 B→C on the fixture corpus matches the locked golden Mode C files, and every golden type-checks
+PASS W04.10 two .gikh files of one target with the same base name (any case, any normalization) or the reserved name are refused with one error naming them, through swift build and xcodebuild; nested folders with different base names build and run (task 0016)
+PASS W04.11 gikh compile links the built ביבליאָטעק (found next to the tool or given with --bibliotek) and adds the implicit stdlib import; a one-file program with wrapped names runs, programs without them behave as before, a missing library is reported with its remedy (task 0104)
+PASS W04.12 gikh compile finds ביבליאָטעק only when every wrapper module is there (an incomplete or empty library is refused, or treated as not found, and never leaks the implicit-imports file name); a Swift.print written by A→B as ״גיך.דרוקן compiles and means Swift's, also next to an own print (task 0120, F2 and F4)
+PASS W04.2 the body fallback applies only in conformance context, and every fallback-table entry references a task file of kind fallback
+PASS W04.3 Mode C maps every line with #sourceLocation, and the source map in .build/ maps every Mode C token back to its .gikh position and Yiddish word
+PASS W04.4 a Mode B hello (Yiddish keywords, ״ and ־ in names, a Yiddish-named module) builds and runs through swift build and gikh compile
+PASS W04.5 a deliberate error at line N, column M is reported as <file>.gikh:N:M with the Yiddish name through gikh, and as <file>.gikh:N through xcodebuild
+PASS W04.6 no generated file exists outside .build/ after swift build, gikh compile or xcodebuild of the W04 fixtures
+PASS W04.7 gikh compile resolves relative -o, -I and -L against the caller's directory and leaves nothing in it except what -o names (D-0039, task 0072)
+PASS W04.8 a diagnostic's quoted keyword word is left alone only where the file uses it as a name and never as a keyword (the W04_7_ rewriter tests; D-0039, task 0073)
+PASS W04.9 the detail of a declaration modifier (private(set), unowned(safe), nonisolated(unsafe)) is written in English in Mode C and restored by C to B; a program using it compiles, runs and verifies (D-0041, task 0075)
+PASS W05.1 gikh fmt is idempotent: running it twice gives the same bytes as running it once, on the whole corpus
+PASS W05.10 every real keyword row round-trips through the real tool, gikh fmt cannot make a keyword's text out of a spelling variant (including after a #), and the new W05_10_ suites pass
+PASS W05.2 bidi markers follow the design rule for every line kind; none inside a name, string text or comment
+PASS W05.3 B→C→B reproduces fmt output byte for byte, raw bytes, nothing stripped
+PASS W05.4 gikh verify fails on an unformatted file, a misplaced marker, a non-official spelling and a presentation-form letter, naming each; it passes on fmt output
+PASS W05.5 gikh fmt never changes ״ into " or the reverse; a mixed fixture comes out unchanged apart from markers
+PASS W05.6 the build plugin rejects an unformatted .gikh with a message that names the file and says to run gikh fmt
+PASS W05.8 the compiled spelling table is generated from the current lexicon
+PASS W05.9 gikh fmt never turns a name into a keyword through a spelling variant, verify reports the word with both remedies, and a backticked word is left alone
+PASS W06.1 A→B of the W06 corpus equals the golden Mode B byte for byte, in fmt form, with the exact warnings (W06_1_ suite, with the W06_0_ parts)
+PASS W06.2 A→B→A is byte-exact on the covered corpus: to-yiddish, verify, to-english reproduce names, syntax, senses and missing exactly
+PASS W06.3 B→A with a project that builds resolves a Yiddish word shared by two declarations through the compiler's index (SwiftPM build, --index-store)
+PASS W06.4 B→A with a project that does not build still produces output, and every ambiguous spot is warned with file:line and the candidate English names
+PASS W06.5 English words with no lexicon entry stay English in A→B and each one is reported (warnings with file:line:column, the untranslated-words summary)
+PASS W06.6 the compiled lexicon is generated from the current lexicon
+PASS W06.7 A↔B never makes or reads a keyword through a spelling change, and gikh to-yiddish asks for no project dictionary entry for an operator or a name it left as written
+PASS W06.8 a --lexicon whose words the compiled spelling table makes one word is refused before any output, and a compound holding a keyword's variant is written in official spelling, passes verify and round-trips
+PASS W06.9 to-english with an unusable --index-store warns once and goes on without the index, an empty project dictionary loads and can be appended to, and the W06_11_ small points pass
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor)
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS W07.3 dictionary 2 derived from the generated sources equals the manifest, with no duplicates per namespace or signature
+PASS W07.4 every Yiddish word in the generated names and in dictionary 5 is in canonical or suggested
+PASS W07.5 every symbol the examples use is wrapped or has a fallback task
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures
+PASS W07.7 the SDK diff of two fixture versions of an interface lists exactly the added and removed symbols
+PASS W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous
+FAIL W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded — W07.9 FAILED: fixture: the probe's Yiddish names are not all wrapped (R1: cover(_:edges:), show(align:content:), init(_:align:edges:), subscript(_:slot:size:), step(_:by:), step(_:by:limit:) are added) (full log: .build/check-logs/W07.9.log)
+PASS W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture
+PASS W08.4 gikh bridge --generate --check finds the committed ביבליאטעק byte-identical to what the generator makes, also under another locale, time zone and checkout path, and writes nothing
+# 84 passed, 1 failed
+check exit 1
+Tue Dec  1 04:07:51 UTC 2026
