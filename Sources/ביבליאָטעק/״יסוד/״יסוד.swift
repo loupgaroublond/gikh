@@ -3,6 +3,7 @@
 
 @_exported import Foundation
 @_exported import CoreFoundation
+@_exported import _DarwinFoundation1
 @_exported import _גיך
 @_exported import _אָביעקטיוו_צע
 @_exported import _באַאָבאַכטונג
@@ -125,6 +126,16 @@ public typealias ור״ל־זיצונג = Foundation::URLSession
 public typealias וּוּי״ד = Foundation::UUID
 
 public typealias ״באַניצער־געוויינטלעכקייטן = Foundation::UserDefaults
+
+@available(macOS 10.9, iOS 7.0, watchOS 2.0, tvOS 9.0, visionOS 1.0, *)
+@_transparent public func סינוס(_ x: Swift::Float) -> Swift::Float {
+    _DarwinFoundation1::sin(x)
+}
+
+@available(macOS 10.9, iOS 7.0, watchOS 2.0, tvOS 9.0, visionOS 1.0, *)
+@_transparent public func סינוס(_ x: Swift::Double) -> Swift::Double {
+    _DarwinFoundation1::sin(x)
+}
 
 extension Foundation::Bundle {
     public static var הויפּט: Foundation.Bundle {
@@ -904,6 +915,28 @@ extension Foundation::NSMutableAttributedString {
 extension Foundation::NSMutableAttributedString {
     @_transparent public func שטעלן־אַטריבוטירט־שטריקל(_ attrString: Foundation.NSAttributedString) {
         self.setAttributedString(attrString)
+    }
+}
+
+extension Foundation::NSRange {
+    @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
+    @_transparent public init<R, S>(_ region: R, אין target: S) where R : Swift.RangeExpression, S : Foundation.AttributedStringProtocol, R.Bound == Foundation.AttributedString.Index {
+        self.init(region, in: target)
+    }
+}
+
+extension Foundation::NSRange {
+    @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
+    @available(macOS 13, iOS 16, tvOS 16, watchOS 9, *)
+    @_transparent public init?<S>(_ markdownSourcePosition: Foundation.AttributedString.MarkdownSourcePosition, אין target: S) where S : Swift.StringProtocol {
+        self.init(markdownSourcePosition, in: target)
+    }
+}
+
+extension Foundation::NSRange {
+    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @_transparent public init<R, S>(_ region: R, אין target: S) where R : Swift.RangeExpression, S : Swift.StringProtocol, R.Bound == Swift.String.Index {
+        self.init(region, in: target)
     }
 }
 

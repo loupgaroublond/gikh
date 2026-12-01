@@ -52,6 +52,24 @@ extension ArgumentParser::CommandConfiguration {
     }
 }
 
+extension ArgumentParser::Flag where Value : ArgumentParser::EnumerableFlag {
+    @_disfavoredOverload @_transparent public init(wrappedValue: Value, אויסשליסלעכקײט exclusivity: ArgumentParser::FlagExclusivity = .exclusive, הילף help: ArgumentParser::ArgumentHelp? = nil) {
+        self.init(wrappedValue: wrappedValue, exclusivity: exclusivity, help: help)
+    }
+}
+
+extension ArgumentParser::Flag {
+    @_disfavoredOverload @_transparent public init<Element>(wrappedValue: [Element], הילף help: ArgumentParser::ArgumentHelp? = nil) where Value == [Element], Element : ArgumentParser::EnumerableFlag {
+        self.init(wrappedValue: wrappedValue, help: help)
+    }
+}
+
+extension ArgumentParser::Flag where Value == Swift::Bool {
+    @_disfavoredOverload @_transparent public init(wrappedValue: Swift::Bool, נאָמען name: ArgumentParser::NameSpecification = .long, הילף help: ArgumentParser::ArgumentHelp? = nil) {
+        self.init(wrappedValue: wrappedValue, name: name, help: help)
+    }
+}
+
 extension ArgumentParser::NameSpecification {
     @_transparent public static func צוגעפּאַסט־לאַנג(_ name: Swift::String, מיט־אײנציק־שטריכל withSingleDash: Swift::Bool = false) -> ArgumentParser::NameSpecification {
         Self.customLong(name, withSingleDash: withSingleDash)
@@ -81,6 +99,24 @@ extension ArgumentParser::Option {
 extension ArgumentParser::Option {
     @_disfavoredOverload @_transparent public init<T>(נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::ArrayParsingStrategy = .singleValue, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == [T], T : ArgumentParser::ExpressibleByArgument {
         self.init(name: name, parsing: parsingStrategy, help: help, completion: completion)
+    }
+}
+
+extension ArgumentParser::Option where Value : ArgumentParser::ExpressibleByArgument {
+    @_disfavoredOverload @_transparent public init(wrappedValue: Value, נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::SingleValueParsingStrategy = .next, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) {
+        self.init(wrappedValue: wrappedValue, name: name, parsing: parsingStrategy, help: help, completion: completion)
+    }
+}
+
+extension ArgumentParser::Option {
+    @_disfavoredOverload @_transparent public init<T>(wrappedValue: Swift::_OptionalNilComparisonType, נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::SingleValueParsingStrategy = .next, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == T?, T : ArgumentParser::ExpressibleByArgument {
+        self.init(wrappedValue: wrappedValue, name: name, parsing: parsingStrategy, help: help, completion: completion)
+    }
+}
+
+extension ArgumentParser::Option {
+    @_disfavoredOverload @_transparent public init<T>(wrappedValue: [T], נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::ArrayParsingStrategy = .singleValue, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == [T], T : ArgumentParser::ExpressibleByArgument {
+        self.init(wrappedValue: wrappedValue, name: name, parsing: parsingStrategy, help: help, completion: completion)
     }
 }
 

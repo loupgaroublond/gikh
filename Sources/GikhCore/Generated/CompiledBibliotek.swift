@@ -14,6 +14,7 @@ inputs:
   - "clang:Foundation"
   - "usr/lib/swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface"
   - "clang:CoreFoundation"
+  - "usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface"
   - "usr/lib/swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface"
   - "System/Library/Frameworks/CoreGraphics.framework/Versions/A/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface"
   - "clang:CoreGraphics"
@@ -100,9 +101,13 @@ entries:
   - {namespace: "ArgumentParser.Argument", english: "init(parsing:help:completion:)", yiddish: "(צעגלידערונג:הילף:פֿאַרענדיקונג:)", kind: init}
   - {namespace: "ArgumentParser.AsyncParsableCommand", english: "run()", yiddish: "לויפֿן()", kind: func, fallback: [requirement]}
   - {namespace: "ArgumentParser.CommandConfiguration", english: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)", yiddish: "(באַפֿעל־נאָמען:תּמצית:באַניץ:דיסקוסיע:ווערסיע:זאָל־פֿאָרווײַזן:אונטערבאַפֿעלן:גרופּירט־אונטערבאַפֿעלן:געוויינטלעך־אונטערבאַפֿעל:הילף־נעמען:צונעמען:)", kind: init}
+  - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:exclusivity:help:)", yiddish: "(wrappedValue:אויסשליסלעכקײט:הילף:)", kind: init}
+  - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:help:)", yiddish: "(wrappedValue:הילף:)", kind: init}
+  - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:name:help:)", yiddish: "(wrappedValue:נאָמען:הילף:)", kind: init}
   - {namespace: "ArgumentParser.NameSpecification", english: "customLong(_:withSingleDash:)", yiddish: "צוגעפּאַסט־לאַנג(_:מיט־אײנציק־שטריכל:)", kind: func}
   - {namespace: "ArgumentParser.NameSpecification", english: "shortAndLong", yiddish: "קורץ־און־לאַנג", kind: var}
   - {namespace: "ArgumentParser.Option", english: "init(name:parsing:help:completion:)", yiddish: "(נאָמען:צעגלידערונג:הילף:פֿאַרענדיקונג:)", kind: init}
+  - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", yiddish: "(wrappedValue:נאָמען:צעגלידערונג:הילף:פֿאַרענדיקונג:)", kind: init}
   - {namespace: "ArgumentParser.ParsableCommand", english: "configuration", yiddish: "קאָנפֿיגוראַציע", kind: var, fallback: [requirement]}
   - {namespace: "Charts", english: "AnnotationOverflowResolution", yiddish: "״אָנמערקונג־איבערפֿלוס־לײזונג", kind: type, generic: false}
   - {namespace: "Charts", english: "AnnotationPosition", yiddish: "״אָנמערקונג־פּאָזיציע", kind: type, generic: false}
@@ -220,6 +225,7 @@ entries:
   - {namespace: "Foundation", english: "URLSession", yiddish: "ור״ל־זיצונג", kind: type, generic: false}
   - {namespace: "Foundation", english: "UUID", yiddish: "וּוּי״ד", kind: type, generic: false}
   - {namespace: "Foundation", english: "UserDefaults", yiddish: "״באַניצער־געוויינטלעכקייטן", kind: type, generic: false}
+  - {namespace: "Foundation", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
   - {namespace: "Foundation.Bundle", english: "main", yiddish: "הויפּט", kind: var, fallback: [override]}
   - {namespace: "Foundation.Bundle", english: "url(forResource:withExtension:)", yiddish: "ורל(פֿאַר־רעסורס:מיט־פֿאַרלענגערונג:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.CGFloat", english: "infinity", yiddish: "אומענדלעכקײט", kind: var}
@@ -311,6 +317,7 @@ entries:
   - {namespace: "Foundation.NSAttributedString.Key", english: "paragraphStyle", yiddish: "פּאַראַגראַף־סטיל", kind: var}
   - {namespace: "Foundation.NSMutableAttributedString", english: "addAttribute(_:value:range:)", yiddish: "צולײגן־אַטריבוט(_:ווערט:אינטערוואַל:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.NSMutableAttributedString", english: "setAttributedString(_:)", yiddish: "שטעלן־אַטריבוטירט־שטריקל(_:)", kind: func, fallback: [override]}
+  - {namespace: "Foundation.NSRange", english: "init(_:in:)", yiddish: "(_:אין:)", kind: init}
   - {namespace: "Foundation.NSString.CompareOptions", english: "caseInsensitive", yiddish: "פֿאַל־אומעמפּפֿינדלעך", kind: var}
   - {namespace: "Foundation.NumberFormatStyleConfiguration.Precision", english: "fractionLength(_:)", yiddish: "פֿראַקציע־לענג(_:)", kind: func}
   - {namespace: "Foundation.ParseStrategy", english: "iso8601", yiddish: "איסאָ8601", kind: var}
@@ -930,6 +937,7 @@ unwrapped:
   - {namespace: "Swift.Regex", english: "init(_:)", reason: no-rename-needed}
   - {namespace: "Swift.Set", english: "init(_:)", reason: no-rename-needed}
   - {namespace: "Swift.String", english: "init(_:)", reason: no-rename-needed}
+  - {namespace: "SwiftUI.App", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.Binding", english: "subscript(_:)", reason: no-rename-needed}
   - {namespace: "SwiftUI.Circle", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.Divider", english: "init()", reason: no-rename-needed}
@@ -940,6 +948,7 @@ unwrapped:
   - {namespace: "SwiftUI.Rectangle", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.Text", english: "init(_:)", reason: no-rename-needed}
 unwrappedOverloads:
+  - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, interface: "bibliotek/interfaces/ArgumentParser.swiftinterface", line: 398}
   - {namespace: "SwiftData.ModelContainer", english: "init(for:configurations:)", gap: variadic, interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 183}
   - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", gap: variadic, interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 180}
   - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", gap: variadic, interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 181}
@@ -979,6 +988,7 @@ unwrappedOverloads:
 incompleteFamilies:
   - {namespace: "ArgumentParser.CommandConfiguration", english: "init(commandName:abstract:discussion:version:shouldDisplay:subcommands:defaultSubcommand:helpNames:)", gap: deprecated, siblings: ["init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)"], shape: "init(commandName:abstract:discussion:version:shouldDisplay:subcommands:defaultSubcommand:helpNames:)", interface: "bibliotek/interfaces/ArgumentParser.swiftinterface", line: 503}
   - {namespace: "ArgumentParser.CommandConfiguration", english: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:defaultSubcommand:helpNames:)", gap: deprecated, siblings: ["init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)"], shape: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:defaultSubcommand:helpNames:)", interface: "bibliotek/interfaces/ArgumentParser.swiftinterface", line: 501}
+  - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, siblings: ["init(wrappedValue:name:parsing:help:completion:)"], shape: "init(wrappedValue:completion:)", interface: "bibliotek/interfaces/ArgumentParser.swiftinterface", line: 398}
   - {namespace: "SwiftData.ModelConfiguration", english: "init(for:isStoredInMemoryOnly:)", gap: variadic, siblings: ["init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)", "init(isStoredInMemoryOnly:)"], shape: "init(isStoredInMemoryOnly:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 46}
   - {namespace: "SwiftData.ModelContainer", english: "init(for:configurations:)", gap: variadic, siblings: ["init(for:configurations:)", "init(for:migrationPlan:configurations:)"], shape: "init(for:configurations:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 183}
   - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", gap: variadic, siblings: ["init(for:configurations:)", "init(for:migrationPlan:configurations:)"], shape: "init(for:configurations:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 180}
