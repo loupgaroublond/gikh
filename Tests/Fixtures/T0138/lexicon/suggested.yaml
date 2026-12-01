@@ -1,0 +1,22 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: באזע, english: base, note: placeholder}
+  - {yiddish: גראפיק, english: graphics, note: placeholder}
+  - {yiddish: שפאן, english: span, note: placeholder}
+  - {yiddish: אין, english: in, note: placeholder}
+  - {yiddish: פאראיין, english: union, note: placeholder}
+  - {yiddish: גאנץ, english: whole, note: placeholder}
+  - {yiddish: פון, english: of, note: placeholder}
+  - {yiddish: אויבן, english: upper, note: placeholder}
+  - {yiddish: פשוט, english: plain, note: placeholder}
+  - {yiddish: ריר, english: touch, note: placeholder}
+  - {yiddish: ביי, english: at, note: placeholder}
+  - {yiddish: אנדער, english: other, note: placeholder}
+  - {yiddish: זאך, english: thing, note: placeholder}
+  - {yiddish: כוואליע, english: wave, note: placeholder}
+  - {yiddish: פיין, english: fine, note: placeholder}
+  - {yiddish: פראגראם, english: app, note: placeholder}
+  - {yiddish: גוף, english: body, note: placeholder}
+# Task 0138 fixture lexicon. Every word is a placeholder for testing only.

@@ -1,0 +1,13 @@
+# file	line	base name	how the Mode C call must reach the declaration the English call reaches
+# wrapper: through a wrapper of ביבליאָטעק whose body forwards to it; direct: the Mode C call names it itself.
+Math.swift	5	sin	wrapper
+Range.swift	4	init	wrapper
+Wrappers.swift	4	init	wrapper
+Wrappers.swift	7	init	wrapper
+Wrappers.swift	10	init	wrapper
+Wrappers.swift	13	init	wrapper
+Wrappers.swift	16	init	wrapper
+Wrappers.swift	19	init	wrapper
+Wrappers.swift	22	init	wrapper
+Container.swift	5	init	direct
+Container.swift	9	init	any

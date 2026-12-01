@@ -1,0 +1,12 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Box}
+  - {namespace: Kit, english: Flag}
+  - {namespace: Kit, english: Option}
+  - {namespace: Kit.Box, english: "init(wrappedValue:name:)"}
+  - {namespace: Kit.Flag, english: "init(wrappedValue:name:help:)"}
+  - {namespace: Kit.Option, english: "init(name:help:)"}
+  - {namespace: Kit.Option, english: "init(wrappedValue:name:help:)"}
+  - {namespace: Kit.Option, english: "init(wrappedValue:scale:)"}
+# Task 0139 fixture selection. Kit.Flag init(wrappedValue:help:) is not selected: completion (D-0084 item 1) adds it,
+# because a call `@Flag(help: …) var x = …` reaches it and the selected init(wrappedValue:name:help:) alike.

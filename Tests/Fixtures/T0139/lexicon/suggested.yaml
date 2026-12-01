@@ -1,0 +1,14 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: אפציע, english: option, note: placeholder}
+  - {yiddish: פענדל, english: flag, note: placeholder}
+  - {yiddish: קעסטל, english: box, note: placeholder}
+  - {yiddish: נאמען, english: name, note: placeholder}
+  - {yiddish: הילף, english: help, note: placeholder}
+  - {yiddish: מאס, english: scale, note: placeholder}
+  - {yiddish: איינגעוויקלט, english: wrapped, note: placeholder}
+  - {yiddish: ווערט, english: value, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}
+# Task 0139 fixture lexicon. Every word is a placeholder for testing only.

@@ -1,0 +1,40 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macos27.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+import Swift
+public struct _Span {
+  public init()
+  public init(location: Swift::Int, length: Swift::Int)
+  public var location: Swift::Int
+}
+public typealias Span = Kit::_Span
+public struct _Hidden {
+  public init()
+}
+public struct Plain {
+  public init()
+}
+public typealias Other = Kit::Plain
+public protocol App {
+  init()
+  var body: Swift::Int { get }
+}
+@available(macOS 10.10, *)
+extension Kit::_Span {
+  public init<S>(_ region: Swift::Int, in target: S) where S : Swift::StringProtocol
+  public init(_ region: Swift::Int, in target: Swift::Int)
+  public init?(_ text: Swift::String)
+  public func union(_ other: Kit::Span) -> Kit::Span
+  public static func whole(of text: Swift::String) -> Kit::Span
+}
+extension Kit._Span {
+  public var upper: Swift::Int {
+    get
+  }
+}
+extension Kit::_Hidden {
+  public func touch(at index: Swift::Int) -> Swift::Int
+}
+extension Kit::Plain {
+  public func touch(at index: Swift::Int) -> Swift::Int
+}

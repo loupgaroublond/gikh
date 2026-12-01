@@ -1,0 +1,9 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: פאר, english: for, note: placeholder}
+  - {yiddish: בלויז, english: only, note: placeholder}
+  - {yiddish: לאג, english: log, note: placeholder}
+# Task 0140 fixture lexicon. Every word is a placeholder for testing only. `configurations` and `plan` have no
+# word here on purpose: the entries of wrapped signatures take their Yiddish from the manifest, not the lexicon.

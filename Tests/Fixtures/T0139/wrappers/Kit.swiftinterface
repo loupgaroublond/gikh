@@ -1,0 +1,37 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macos27.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+import Swift
+@propertyWrapper public struct Option<Value> {
+  public var wrappedValue: Value {
+    get
+    set
+  }
+}
+@propertyWrapper public struct Flag<Value> {
+  public var wrappedValue: Value {
+    get
+    set
+  }
+}
+public struct Box {
+  public var wrappedValue: Swift::Int
+}
+extension Kit::Option where Value : Swift::Hashable {
+  public init(wrappedValue: Value, name: Swift::String = "", help: Swift::String? = nil)
+  public init(name: Swift::String = "", help: Swift::String? = nil)
+}
+extension Kit::Option {
+  public init<T>(wrappedValue _wrappedValue: T?, name: Swift::String = "", help: Swift::String? = nil) where Value == T?, T : Swift::Hashable
+  public init(wrappedValue: Value, scale: Swift::Int)
+}
+extension Kit::Flag where Value == Swift::Bool {
+  public init(wrappedValue: Swift::Bool, name: Swift::String = "", help: Swift::String? = nil)
+}
+extension Kit::Flag {
+  public init<Element>(wrappedValue: [Element], help: Swift::String? = nil) where Value == [Element], Element : Swift::Hashable
+  public init(count: Swift::Int)
+}
+extension Kit::Box {
+  public init(wrappedValue: Swift::Int, name: Swift::String = "")
+}

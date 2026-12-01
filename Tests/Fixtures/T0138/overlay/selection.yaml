@@ -1,0 +1,7 @@
+format: 1
+symbols:
+  - {namespace: Base, english: Thing}
+  - {namespace: Base, english: "wave(_:)"}
+  - {namespace: Graphics, english: Fine}
+  - {namespace: Graphics, english: "wave(_:)"}
+# Task 0138 fixture selection.

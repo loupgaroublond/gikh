@@ -1,0 +1,14 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: App}
+  - {namespace: Kit, english: Plain}
+  - {namespace: Kit, english: Span}
+  - {namespace: Kit.App, english: body}
+  - {namespace: Kit.App, english: "init()"}
+  - {namespace: Kit.Plain, english: "touch(at:)"}
+  - {namespace: Kit.Span, english: "init(_:)"}
+  - {namespace: Kit.Span, english: "init(_:in:)"}
+  - {namespace: Kit.Span, english: "union(_:)"}
+  - {namespace: Kit.Span, english: upper}
+  - {namespace: Kit.Span, english: "whole(of:)"}
+# Task 0138 fixture selection.

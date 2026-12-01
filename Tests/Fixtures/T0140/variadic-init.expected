@@ -1,0 +1,8 @@
+let א = ״קעסטל(for: 1, configurations: 2)
+let ב = try ״קעסטל(for: 1, plan: 2, configurations: 3, 4)
+let ג = ״קעסטל(נאמען: "א")
+let ד = ״פלאן(פאר: 1)
+let ה = ״קעסטל(for: 1, only: 2)
+let ו = ״קעסטל(נאמען: "א", בלויז: 2)
+let ז = ״קעסטל(only: 2)
+let ח = קעסטל(פאר: 1, קאנפיגוראציעס: 2)

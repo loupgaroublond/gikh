@@ -1,0 +1,5 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Plain}
+  - {namespace: Kit.Hidden, english: "touch(at:)"}
+# Task 0138 fixture selection: a member that must stay in no namespace but its own.

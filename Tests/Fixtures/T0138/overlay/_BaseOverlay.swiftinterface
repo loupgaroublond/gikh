@@ -1,0 +1,12 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macos27.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -O -module-abi-name Base -module-name _BaseOverlay
+import Swift
+@available(macOS 10.9, *)
+@_transparent public func wave(_ x: Swift::Float) -> Swift::Float {
+  return x
+}
+@available(macOS 10.9, *)
+@_transparent public func wave(_ x: Swift::Double) -> Swift::Double {
+  return x
+}
