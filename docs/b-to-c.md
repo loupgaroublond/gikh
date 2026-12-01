@@ -394,11 +394,32 @@ it. Code: `Sources/GikhCore/ModeCFallbackContexts.swift`.
   (`T<…>.N`), optional patterns (`.N?`) and case references outside patterns (`== .N`, `= .N`)
   are left as written.
 
-**`variadic` (task 0095).**
+**`variadic` (task 0095; task 0140, D-0111 item 3).**
 - The manifest records a variadic function as `unwrapped`, with no Yiddish name. The CLI computes
   `ModeCDictionaries.variadics` once with `BibliotekManifest.variadicEntries(converter:)` over the
   compiled lexicon (`CompiledBibliotek.variadics`), the same word lookup A→B uses, so the names
   agree. An item with a word the lexicon lacks gets no entry.
+- The table has three parts, in this order: (1) the `unwrapped` items with reason `variadic`;
+  (2) one entry per distinct (namespace, English signature) of the manifest's
+  `unwrappedOverloads` items with `gap: variadic`: a variadic overload that has no wrapper beside
+  wrapped overloads of the same signature; (3) one per `incompleteFamilies` item with `gap:
+  variadic` not yet listed (a variadic overload of a signature that has no wrapped overload but
+  shares a call shape with one). For (2) and (3) the Yiddish signature is that of the wrapped
+  manifest entry of the same namespace and English signature when there is one (the labels A→B
+  wrote, sense choices included), else the names go through the converter as for (1). An
+  initializer's Yiddish base name is empty, as in the manifest.
+- **Initializers** (an entry whose English base name is `init`): a call `״ט(l1: …)` whose callee is
+  the plain Yiddish name of exactly one manifest type, namely the entry's namespace, that writes
+  at least one argument label and all of whose labels are Yiddish labels of the entry, has those
+  labels written in English; the type name stays Yiddish. The first entry in order wins; a call
+  with a label no single entry has is left alone entirely (a half-English call would reach no
+  declaration). Skipped when the program declares the callee's name (as below). Why every call
+  with those labels and not only the variadic ones: B→C has no types. With English labels the call
+  reaches every original overload, variadic or not, so it resolves exactly as its English twin
+  (`ModelContainer(for: schema, configurations: configuration)` reaches the variadic initializer;
+  check W07.11). The cost: such calls show English labels in Mode C and in the fallback report,
+  also where a wrapper would have served. Not covered: `״ט.init(…)`, a specialized `״ט<A>(…)` and
+  an implicit `.init(…)`.
 - A call `N(…)` matches entries whose namespace is a module (no `.`); `M.N(…)` with M a manifest
   module's Yiddish name matches that module's entries; any other `x.N(…)` matches entries whose
   namespace is a type. N must equal the entry's Yiddish base name and every argument label of the

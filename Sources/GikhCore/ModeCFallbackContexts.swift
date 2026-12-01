@@ -412,6 +412,7 @@ enum FallbackContextRules {
 
         override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {
             guard !tables.variadics.isEmpty else { return .visitChildren }
+            if variadicInitializer(node) { return .visitChildren }
             let nameToken: TokenSyntax
             /// Which entries the call can match: module-level ones (of one module, or of any).
             let moduleLevel: Bool
@@ -447,26 +448,48 @@ enum FallbackContextRules {
                 guard isModule == moduleLevel, module == nil || entry.namespace.path == module!,
                     entry.yiddish.baseName.unicodeScalars.elementsEqual(name)
                 else { continue }
-                let yiddishLabels = entry.yiddish.argumentLabels ?? []
-                let englishLabels = entry.english.argumentLabels ?? []
-                var labelRewrites: [(TokenSyntax, String)] = []
-                var matches = true
-                for token in labels {
-                    guard let text = modeB(token),
-                        let index = yiddishLabels.firstIndex(where: { HebrewText.sameScalars($0, text) }),
-                        index < englishLabels.count
-                    else {
-                        matches = false
-                        break
-                    }
-                    labelRewrites.append((token, englishLabels[index]))
-                }
-                guard matches else { continue }
+                guard let labelRewrites = englishLabels(of: entry, for: labels) else { continue }
                 rewrite(nameToken, to: entry.english.baseName, class: .variadic)
                 for (token, label) in labelRewrites { rewrite(token, to: label, class: .variadic) }
                 break
             }
             return .visitChildren
+        }
+
+        /// The English label per label token of a call, when every one is a Yiddish label of `entry`.
+        private func englishLabels(of entry: DictionaryEntry, for labels: [TokenSyntax]) -> [(TokenSyntax, String)]? {
+            let yiddishLabels = entry.yiddish.argumentLabels ?? []
+            let englishLabels = entry.english.argumentLabels ?? []
+            var result: [(TokenSyntax, String)] = []
+            for token in labels {
+                guard let text = modeB(token),
+                    let index = yiddishLabels.firstIndex(where: { HebrewText.sameScalars($0, text) }),
+                    index < englishLabels.count
+                else { return nil }
+                result.append((token, englishLabels[index]))
+            }
+            return result
+        }
+
+        /// `״ט(l1: …)` (task 0140, D-0111 item 3): a call whose callee is the Yiddish name of exactly
+        /// one library type, that writes at least one label, and all of whose labels are those of a
+        /// variadic entry of that type's initializer. The labels are written in English and the type
+        /// name stays, so the call reaches the type's original initializers, the variadic one
+        /// included, as its English twin does. The first entry in order wins. True when applied.
+        private func variadicInitializer(_ node: FunctionCallExprSyntax) -> Bool {
+            guard let reference = node.calledExpression.as(DeclReferenceExprSyntax.self), reference.argumentNames == nil,
+                let name = scalars(reference.baseName), !declared.contains(name),
+                let namespace = tables.uniqueTypeNamespace(name)
+            else { return false }
+            let labels: [TokenSyntax] = node.arguments.compactMap { $0.label }
+            guard !labels.isEmpty else { return false }
+            for entry in tables.variadics
+            where entry.english.baseName == "init" && HebrewText.sameScalars(entry.namespace.path, namespace) {
+                guard let labelRewrites = englishLabels(of: entry, for: labels) else { continue }
+                for (token, label) in labelRewrites { rewrite(token, to: label, class: .variadic) }
+                return true
+            }
+            return false
         }
     }
 }

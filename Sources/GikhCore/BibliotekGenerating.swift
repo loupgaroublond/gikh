@@ -476,7 +476,10 @@ enum BibliotekEmitter {
     static func parameters(_ parameters: [ReadParameter], yiddishLabels: [String]) -> String {
         zip(parameters, yiddishLabels).map { p, label in
             var text = p.attributes.map { $0 + " " } ?? ""
-            text += (p.label == "_" ? "_" : label) + " " + p.internalName + ": " + p.type
+            // A label that is also the internal name is written once (`wrappedValue: Value`): the
+            // compiler warns about `wrappedValue wrappedValue` (D-0111 item 2).
+            let first = p.label == "_" ? "_" : label
+            text += (first == p.internalName ? first : first + " " + p.internalName) + ": " + p.type
             if let value = p.defaultValue { text += " = " + value }
             return text
         }.joined(separator: ", ")

@@ -179,6 +179,12 @@ final class Reader {
     /// conformers (type paths in order of appearance).
     var hiddenProtocols: Set<String> = []
     var conformers: [String: [[String]]] = [:]
+    /// Hidden (underscored) top-level types of this interface that a public, non-generic top-level
+    /// `typealias A = M._T` of the same interface names: `_T` → the alias names in order of
+    /// appearance (BG §6.1a, D-0111 item 1).
+    var hiddenTypeAliases: [String: [String]] = [:]
+    /// Paths of the types this interface declares `@propertyWrapper`, hidden ones included.
+    var propertyWrapperTypes: Set<String> = []
     /// Types declared in this interface: path → kind.
     var declaredTypes: [String: String] = [:]
     /// Module names used when normalizing types for the shape key.
@@ -373,6 +379,7 @@ final class Reader {
             guard let info = TypeInfo(decl) else { return }
             let full = path + [info.name]
             declaredTypes[full.joined(separator: ".")] = info.kind
+            if Reader.isPropertyWrapper(info.attributes) { propertyWrapperTypes.insert(full.joined(separator: ".")) }
             if info.kind == "protocol", path.isEmpty, !(Reader.isPublic(info.modifiers) && !info.name.hasPrefix("_")) {
                 hiddenProtocols.insert(info.name)
             }
@@ -381,6 +388,19 @@ final class Reader {
             }
         }
         for decl in top { visitType(decl, path: []) }
+        // Public aliases of hidden types, in order of appearance (BG §6.1a).
+        for decl in top {
+            guard let alias = decl.as(TypeAliasDeclSyntax.self), Reader.isPublic(alias.modifiers),
+                !Reader.hasSPI(alias.attributes), alias.genericParameterClause == nil,
+                let (m, path) = resolve(alias.initializer.value), m == module, path.count == 1,
+                isHiddenType(path[0])
+            else { continue }
+            let name = InterfaceReading.plain(alias.name)
+            guard !name.hasPrefix("_") else { continue }
+            var list = hiddenTypeAliases[path[0], default: []]
+            if !list.contains(name) { list.append(name) }
+            hiddenTypeAliases[path[0]] = list
+        }
         // Conformances, in order of appearance.
         func addConformances(_ clause: InheritanceClauseSyntax?, conformer: [String]) {
             guard let clause else { return }
@@ -411,6 +431,12 @@ final class Reader {
             }
         }
         for decl in top { visitConformances(decl, path: [], counted: true) }
+    }
+
+    /// `name` is an underscored top-level struct, class, enum or actor this interface declares.
+    func isHiddenType(_ name: String) -> Bool {
+        guard name.hasPrefix("_"), let kind = declaredTypes[name] else { return false }
+        return kind != "protocol" && kind != "typealias"
     }
 
     /// The module and type path an extended or inherited type names (BG §6.2), or nil.
@@ -506,6 +532,10 @@ final class Reader {
         attributes.contains { $0.as(AttributeSyntax.self).map { attributeName($0) == "_spi" } ?? false }
     }
 
+    static func isPropertyWrapper(_ attributes: AttributeListSyntax) -> Bool {
+        attributes.contains { $0.as(AttributeSyntax.self).map { attributeName($0) == "propertyWrapper" } ?? false }
+    }
+
     static func availabilityAttributes(_ attributes: AttributeListSyntax) -> [AttributeSyntax] {
         attributes.compactMap { $0.as(AttributeSyntax.self) }.filter { attributeName($0) == "available" }
     }
@@ -517,9 +547,7 @@ final class Reader {
             !Reader.hasSPI(info.attributes), let group = groupName(of: context.module)
         else { return }
         let path = context.path + [info.name]
-        let isPropertyWrapper = info.attributes.contains {
-            $0.as(AttributeSyntax.self).map { Reader.attributeName($0) == "propertyWrapper" } ?? false
-        }
+        let isPropertyWrapper = Reader.isPropertyWrapper(info.attributes)
         let genericParameters = info.genericClause?.parameters.map { parameter in
             (parameter.specifier.map { $0.text + " " } ?? "") + InterfaceReading.plain(parameter.name)
         } ?? []
@@ -578,6 +606,18 @@ final class Reader {
         else { return }
         let extensionWhere = ext.genericWhereClause.map { InterfaceReading.fragment($0) }
         let availability = Reader.availabilityAttributes(ext.attributes)
+        // Members of an extension of a hidden type, counted under each public alias of it (BG §6.1a).
+        if m == module, path.count == 1, let aliases = hiddenTypeAliases[path[0]] {
+            for member in activeMembers(ext.memberBlock.members) {
+                for alias in aliases {
+                    readMember(member, context: Context(
+                        namespace: [group, alias], module: m, path: [alias], availability: availability,
+                        extensionWhere: extensionWhere, isProtocolBody: false, parentKind: declaredTypes[path[0]],
+                        parentIsPropertyWrapper: propertyWrapperTypes.contains(path[0]), parentIsOpenClass: false))
+                }
+            }
+            return
+        }
         // Members of a hidden protocol, projected onto each conformer (BG §6.1).
         if m == module, path.count == 1, hiddenProtocols.contains(path[0]) || path[0].hasPrefix("_") {
             let conformerPaths = conformers[path[0]] ?? []
@@ -596,7 +636,10 @@ final class Reader {
         let kind = m == module ? declaredTypes[path.joined(separator: ".")] : nil
         let context = Context(
             namespace: [group] + path, module: m, path: path, availability: availability,
-            extensionWhere: extensionWhere, isProtocolBody: false, parentKind: kind, parentIsPropertyWrapper: false,
+            extensionWhere: extensionWhere, isProtocolBody: false, parentKind: kind,
+            // BG §7.1: `wrappedValue` stays English also for an initializer in an extension, when this
+            // interface declares the extended type `@propertyWrapper` (D-0111 item 2).
+            parentIsPropertyWrapper: m == module && propertyWrapperTypes.contains(path.joined(separator: ".")),
             parentIsOpenClass: false)
         for member in activeMembers(ext.memberBlock.members) { readMember(member, context: context) }
     }

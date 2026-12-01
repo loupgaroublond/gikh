@@ -181,36 +181,60 @@ public struct BibliotekManifest: Hashable, Sendable {
             }
     }
 
-    /// The variadic table for B→C (D-0071 item 5, task 0095): one `.bibliotek` entry per
-    /// ``unwrapped`` item with reason ``UnwrappedReason/variadic``, in manifest order, with the
-    /// namespace and English signature as recorded and the Yiddish base name and each label through
-    /// `converter.toYiddish` (`_` stays `_`). An item any of whose names has a conversion issue is
-    /// left out.
+    /// The variadic table for B→C (D-0071 item 5, task 0095; D-0111 item 3, task 0140), all
+    /// `.bibliotek` entries with the namespace and English signature as recorded:
+    /// 1. one per ``unwrapped`` item with reason ``UnwrappedReason/variadic``, in manifest order;
+    /// 2. one per distinct (namespace, English signature) of the ``unwrappedOverloads`` items with gap
+    ///    ``OverloadGap/variadic``, in manifest order;
+    /// 3. one per ``incompleteFamilies`` item with that gap whose signature is not yet listed.
+    ///
+    /// The Yiddish signature is that of the wrapped entry of the same namespace and English
+    /// signature when there is one (the labels A→B wrote); otherwise the base name and each label
+    /// go through `converter.toYiddish` (`_` stays `_`; an initializer's base name is empty, as in
+    /// the manifest), and an item any of whose names has a conversion issue is left out.
     public func variadicEntries(converter: NameConverter) -> [DictionaryEntry] {
-        unwrapped.compactMap { item in
-            guard item.reason == .variadic else { return nil }
-            func yiddish(_ english: String) -> String? {
-                let conversion = converter.toYiddish(english)
-                return conversion.issues.isEmpty ? conversion.text : nil
-            }
-            guard let base = yiddish(item.english.baseName) else { return nil }
-            var labels: [String]?
-            if let english = item.english.argumentLabels {
-                var converted: [String] = []
-                for label in english {
-                    if label == "_" {
-                        converted.append(label)
-                    } else if let word = yiddish(label) {
-                        converted.append(word)
-                    } else {
-                        return nil
-                    }
-                }
-                labels = converted
-            }
-            return DictionaryEntry(
-                dictionary: .bibliotek, namespace: item.namespace, english: item.english,
-                yiddish: Signature(baseName: base, argumentLabels: labels), location: nil)
+        func yiddish(_ english: String) -> String? {
+            let conversion = converter.toYiddish(english)
+            return conversion.issues.isEmpty ? conversion.text : nil
         }
+        func converted(_ signature: Signature) -> Signature? {
+            let isInitializer = signature.baseName == "init"
+            guard let base = isInitializer ? "" : yiddish(signature.baseName) else { return nil }
+            var labels: [String]?
+            if let english = signature.argumentLabels {
+                var words: [String] = []
+                for label in english {
+                    guard let word = label == "_" ? label : yiddish(label) else { return nil }
+                    words.append(word)
+                }
+                labels = words
+            }
+            return Signature(baseName: base, argumentLabels: labels)
+        }
+        var result: [DictionaryEntry] = []
+        var listed: Set<String> = []
+        func add(_ namespace: Namespace, _ english: Signature, wrappedFirst: Bool) {
+            let key = namespace.path + " " + english.text
+            guard !listed.contains(key) else { return }
+            let wrapped = wrappedFirst
+                ? entries.first(where: { $0.namespace == namespace && $0.english == english })?.yiddish : nil
+            guard let signature = wrapped ?? converted(english) else { return }
+            listed.insert(key)
+            result.append(DictionaryEntry(
+                dictionary: .bibliotek, namespace: namespace, english: english, yiddish: signature, location: nil))
+        }
+        for item in unwrapped where item.reason == .variadic {
+            guard let signature = converted(item.english) else { continue }
+            result.append(DictionaryEntry(
+                dictionary: .bibliotek, namespace: item.namespace, english: item.english, yiddish: signature,
+                location: nil))
+        }
+        for item in unwrappedOverloads where item.gap == .variadic {
+            add(item.namespace, item.english, wrappedFirst: true)
+        }
+        for item in incompleteFamilies where item.gap == .variadic {
+            add(item.namespace, item.english, wrappedFirst: true)
+        }
+        return result
     }
 }

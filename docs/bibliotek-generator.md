@@ -167,7 +167,7 @@ umbrella: ביבליאָטעק
 groups:
   - {english: Swift, modules: [Swift, _Concurrency, _StringProcessing], reexports: []}
   - {english: ObjectiveC, modules: [ObjectiveC], reexports: [Swift]}
-  - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
+  - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
   - {english: Observation, modules: [Observation], reexports: [Swift]}
   - {english: CoreGraphics, modules: [CoreGraphics], reexports: [Foundation]}
   - {english: UniformTypeIdentifiers, modules: [UniformTypeIdentifiers], reexports: [Foundation]}
@@ -187,6 +187,7 @@ interfaces:
   - {module: Foundation, clang: true}
   - {module: CoreFoundation, sdk: usr/lib/swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreFoundation, clang: true}
+  - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: Observation, sdk: usr/lib/swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreGraphics, sdk: System/Library/Frameworks/CoreGraphics.framework/Versions/A/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreGraphics, clang: true}
@@ -367,6 +368,22 @@ wrapper is emitted in `extension Swift::Array` with the protocol extension's `wh
 types copied verbatim (`Self.Element` works there, E-A1). Not counted when the conformance is
 itself in another interface.
 
+**Members of an underscored type under its public alias** (§6.1a; task 0138, D-0111 item 1). When
+an interface declares a top-level `public typealias A = M._T` without generic parameters, where
+`A` is not underscored and `_T` is an underscored struct, class, enum or actor that the **same
+interface** declares at top level in its own module `M`, each member declared in an
+`extension _T` of that interface (written `M::_T`, `M._T` or `_T`) is counted once in the
+namespace of `A`, once per such alias in order of appearance, exactly as any member of an
+extension of `A` would be. Foundation's Clang-side text has `public typealias NSRange =
+Foundation._NSRange` and `extension Foundation::_NSRange { init(_:in:) … }`: the three overloads
+are `Foundation.NSRange init(_:in:)`, and the wrappers are emitted in `extension
+Foundation::NSRange`; the underscored name is written nowhere. The limits are deliberate:
+members of the hidden type's **body** are not counted (`location`, `length`); an alias in
+another interface than the extension does not count (the result would depend on interface
+order); a generic alias, an alias of a public type, and an underscored type without a public
+alias change nothing. An extension of a `@propertyWrapper` hidden type keeps §7.1's
+`wrappedValue` rule.
+
 Not counted: anything else whose base name or any enclosing type name starts with `_`; `deinit`;
 operator functions (a name that is not an identifier); `precedencegroup`, `operator` and
 `macro` declarations (macros are dictionary 5, §12); `@_spi` declarations;
@@ -431,7 +448,11 @@ Then, in this order, the first that applies decides:
    the base name with `NameConverter.toYiddish`'s algorithm (`init` → empty base;
    `subscript` stays `subscript`), each label likewise (`_` stays `_`; the label `wrappedValue` of
    an initializer of a `@propertyWrapper` type stays `wrappedValue`, which the compiler
-   requires). Any `untranslated` issue → unwrapped `missing-words` (fallback `untranslated`,
+   requires: it calls `init(wrappedValue:…)` by that name for `@Option var top = 3`. The rule
+   holds for an initializer in the type's body and, since task 0139 (D-0111 item 2), for one in
+   an `extension` of a type that the **same interface** declares `@propertyWrapper`, which is
+   where every ArgumentParser initializer is declared; a property wrapper declared in another
+   interface than the extension is not recognized). Any `untranslated` issue → unwrapped `missing-words` (fallback `untranslated`,
    `words` = the missing lookup keys); else any `ambiguous` issue → `ambiguous-words`;
 3. otherwise **wrapped**: one manifest entry, and one Swift declaration per remaining overload.
 
@@ -562,6 +583,11 @@ extension M::T[ where <requirements>] {
     }
 }
 ```
+
+**A parameter whose label is its internal name is written once** (task 0139, D-0111 item 2):
+`init(wrappedValue: Value, נאָמען name: …)`, not `wrappedValue wrappedValue: Value`, which the
+compiler warns about ("extraneous duplicate parameter name"), an error in this package's build.
+A different internal name is kept and forwarded (`wrappedValue _wrappedValue: T?`).
 
 **`@_disfavoredOverload` mirrors the original** (D-0061 item 2, replacing D-0057 item 1's "every
 wrapper"). It opens a forwarding wrapper's declaration line, once, after the copied attribute
@@ -865,7 +891,7 @@ them one at a time). Minimal reproducers and compiler errors are in the design r
 | `requirement` | write the English name where a conforming type **declares** a requirement (`var body`, `var id`, `func run()`, `init(from:)`, `CodingKeys`, `makeNSView(context:)`, associated types) | a forwarding member does not satisfy a requirement: "type 'V' does not conform to protocol 'View'" (E11); worse, a requirement with a default implementation compiles silently with the Yiddish name and is never used: a Yiddish `CodingKeys` enum is ignored by `Codable` synthesis (E16), and `ParsableCommand` has a default `run()` that prints help (its interface, E4) |
 | `override` | write the English name in an `override` of an `open` member (`loadView()`), and in `required init` | "method does not override any method from its superclass" (E16) |
 | `enum-case-pattern` | write the English case in `case` patterns and in `switch` over the enum | static-var forwarding matches through `~=` only for `Equatable` enums and loses exhaustiveness: "switch must be exhaustive" (E8); a payload cannot be bound: "'let' binding pattern cannot appear in an expression" (E7) |
-| `variadic` | write the English name of a variadic function (`print(_:separator:terminator:)`) | Swift cannot forward a variadic argument list; the wrapper compiles but prints `[1, 2]` for `print(1, 2)` (E15) |
+| `variadic` | write the English name of a variadic function (`print(_:separator:terminator:)`); write the English labels of an initializer call when a variadic overload has no wrapper beside wrapped ones (`ModelContainer(for:configurations:)`; task 0140, D-0111 item 3, docs/b-to-c.md §4.7) | Swift cannot forward a variadic argument list; the wrapper compiles but prints `[1, 2]` for `print(1, 2)` (E15); the Yiddish call finds only the array overloads' wrappers: "no exact matches in call to initializer" |
 | `untranslated` | (A→B leaves the English name; B→C passes it through) | a word is missing from the lexicon; cleared by a translation, not by code |
 | `unsupported` | write the English name | the declaration uses a feature the generator does not copy (§6.3) |
 
@@ -1054,7 +1080,7 @@ All paths are relative to the repository root (the current directory).
 | `gikh bridge --forms [<dir>]` | W07.1 form check over every `.swift` file under `<dir>` (default `Sources/ביבליאָטעק`) | 0 if no violation; prints `<file>:<line>: <kind>: <excerpt>` |
 | `gikh bridge --families` | D-0084 item 4: one line per `incompleteFamilies` item of `bibliotek/manifest.yaml` (`<namespace> <english>: <gap>[ (<words>)]; shares <shape> with <siblings>`), then `<n> overloads in incomplete families[: <gap> <count>, …]` | 0 |
 | `gikh bridge --verify-dictionary` | W07.3: derive from `Sources/ביבליאָטעק`, compare with `bibliotek/manifest.yaml`, build the `NameMap` | 0 if equal and no duplicate; prints the first difference |
-| `gikh bridge --lexicon-check` | W07.4: `LexiconCheck.missingWords` over the manifest's dictionary entries and dictionary 5 with `lexicon/`; and `LexiconCheck.namesWithLatinLetters` (D-0074 item 1): a name with a Latin letter, printed `latin: <namespace> <english> -> <yiddish>` (the keyword `subscript` of a subscript is the one exception) | 0 if no word is missing and no name has a Latin letter |
+| `gikh bridge --lexicon-check` | W07.4: `LexiconCheck.missingWords` over the manifest's dictionary entries and dictionary 5 with `lexicon/`; and `LexiconCheck.namesWithLatinLetters` (D-0074 item 1): a name with a Latin letter, printed `latin: <namespace> <english> -> <yiddish>` (two exceptions, neither a generated Yiddish name: the keyword `subscript` of a subscript, and the label `wrappedValue` of an initializer whose English label at that position is `wrappedValue`, which §7.1 keeps for a property wrapper because the compiler writes it; `LexiconCheck.withoutCompilerNamedLabels`, task 0139) | 0 if no word is missing and no name has a Latin letter |
 | `gikh bridge --coverage` | W07.5: §15.2 | 0 if every selected symbol is covered |
 | `gikh bridge --diff <old> <new> [--module M]` | §13 | 0 |
 | `gikh bridge --package-interface ArgumentParser` | rebuilds `bibliotek/interfaces/ArgumentParser.swiftinterface` (§3.3) in `.build/` scratch space | 0 |
@@ -1288,3 +1314,12 @@ Points this document left open, or that the real SDK showed to need a rule, as t
     `@autoclosure` last parameter is not a trailing closure (§7.3); the types of Clang-synthesized
     declarations are the compiler's, probed by `gikh bridge` and recorded in the manifest's
     `typeCorrections` (§3.2, §9.1); the host and SDK the generator assumes are stated in §14.
+23. **Tasks 0138 to 0140 (D-0111).** The overlay module `_DarwinFoundation1` (ABI name `Darwin`,
+    where `sin(Double)` is declared) is in the Foundation group (§4); members of an extension of
+    an underscored type count under its public alias of the same interface (§6.1,
+    `NSRange(_:in:)`); `wrappedValue` stays English also for an initializer in an extension of a
+    property wrapper, the parameter is written once when its label is its internal name, and
+    `--lexicon-check` does not read that label for Latin letters (§7.1, §7.3, §14); the `variadic`
+    fallback class also covers an initializer whose variadic overload has no wrapper beside
+    wrapped ones (§10, docs/b-to-c.md §4.7). The run reads 25 interfaces and gives 871 wrapped
+    and 25 unwrapped symbols.

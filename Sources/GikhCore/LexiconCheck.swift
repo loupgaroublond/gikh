@@ -138,6 +138,23 @@ extension LexiconCheck {
         }
     }
 
+    /// `entry` with every label the compiler itself names written as `_`: the label `wrappedValue`
+    /// of an initializer entry whose English label at the same position is `wrappedValue` too. The
+    /// generator keeps that label in English for a property wrapper (BG §7.1, D-0111 item 2), because
+    /// the compiler calls `init(wrappedValue:…)` by that name; it is no generated Yiddish name, and
+    /// `gikh bridge --lexicon-check` does not read it for Latin letters. Any other entry is returned
+    /// as it is.
+    public static func withoutCompilerNamedLabels(_ entry: DictionaryEntry) -> DictionaryEntry {
+        guard entry.english.baseName == "init", let english = entry.english.argumentLabels,
+            let yiddish = entry.yiddish.argumentLabels, english.count == yiddish.count
+        else { return entry }
+        var result = entry
+        result.yiddish.argumentLabels = zip(english, yiddish).map { e, y in
+            e == "wrappedValue" && y == "wrappedValue" ? "_" : y
+        }
+        return result
+    }
+
     /// The Latin-letter ranges of ``namesWithLatinLetters(in:)``.
     static func isLatinLetter(_ scalar: Unicode.Scalar) -> Bool {
         switch scalar.value {

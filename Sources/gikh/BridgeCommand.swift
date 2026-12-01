@@ -473,7 +473,10 @@ private func lexiconCheck() throws -> Int32 {
         print("missing: \(word.word)\t\(users)")
     }
     // D-0074 item 1: Mode B is 100% Yiddish; a Latin letter in a name is refused, whatever its origin.
-    let latin = LexiconCheck.namesWithLatinLetters(in: entries)
+    // The one exception is a label the compiler names itself, `wrappedValue` (D-0111 item 2).
+    let latin = entries.filter {
+        !LexiconCheck.namesWithLatinLetters(in: [LexiconCheck.withoutCompilerNamedLabels($0)]).isEmpty
+    }
     for entry in latin {
         print("latin: \(entry.namespace.path) \(entry.english.text) -> \(entry.yiddish.text)")
     }
