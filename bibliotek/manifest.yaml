@@ -87,9 +87,9 @@ entries:
   - {namespace: "AppKit.NSTextView", english: "usesFindBar", yiddish: "ניצט־געפֿינען־פּאַס", kind: var, fallback: [override]}
   - {namespace: "AppKit.NSWritingDirection", english: "rightToLeft", yiddish: "רעכטס־צו־לינקס", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "ArgumentParser", english: "Argument", yiddish: "״אַרגומענט", kind: type, generic: true}
-  - {namespace: "ArgumentParser", english: "AsyncParsableCommand", yiddish: "״אַסינכראָן־צעגלידערבאַר־באַפֿעל", kind: type, generic: false}
+  - {namespace: "ArgumentParser", english: "AsyncParsableCommand", yiddish: "״אַסינכראָן־צעגלידערבאַר־באַפֿעל", kind: type, generic: false, parents: ["ArgumentParser.ParsableCommand"]}
   - {namespace: "ArgumentParser", english: "CommandConfiguration", yiddish: "״באַפֿעל־קאָנפֿיגוראַציע", kind: type, generic: false}
-  - {namespace: "ArgumentParser", english: "ExpressibleByArgument", yiddish: "״אויסדריקבאַר־דורך־אַרגומענט", kind: type, generic: false}
+  - {namespace: "ArgumentParser", english: "ExpressibleByArgument", yiddish: "״אויסדריקבאַר־דורך־אַרגומענט", kind: type, generic: false, parents: ["ArgumentParser._SendableMetatype"]}
   - {namespace: "ArgumentParser", english: "Flag", yiddish: "״פֿענדל", kind: type, generic: true}
   - {namespace: "ArgumentParser", english: "NameSpecification", yiddish: "״נאָמען־ספּעציפֿיקאַציע", kind: type, generic: false}
   - {namespace: "ArgumentParser", english: "Option", yiddish: "״אָפּציע", kind: type, generic: true}
@@ -193,13 +193,13 @@ entries:
   - {namespace: "Foundation", english: "FileHandle", yiddish: "״טעקע־הענטל", kind: type, generic: false}
   - {namespace: "Foundation", english: "FileManager", yiddish: "״טעקע־פֿאַרוואַלטער", kind: type, generic: false}
   - {namespace: "Foundation", english: "FileWrapper", yiddish: "״טעקע־אײַנוויקל", kind: type, generic: false}
-  - {namespace: "Foundation", english: "FormatStyle", yiddish: "״פֿאָרמאַט־סטיל", kind: type, generic: false}
+  - {namespace: "Foundation", english: "FormatStyle", yiddish: "״פֿאָרמאַט־סטיל", kind: type, generic: false, parents: ["Swift.Decodable", "Swift.Encodable", "Swift.Hashable"]}
   - {namespace: "Foundation", english: "HTTPURLResponse", yiddish: "הטטפור״ל־ענטפֿער", kind: type, generic: false}
   - {namespace: "Foundation", english: "IndexSet", yiddish: "״אינדעקס־מענגע", kind: type, generic: false}
   - {namespace: "Foundation", english: "JSONDecoder", yiddish: "דזשסאָ״ן־דעקאָדירער", kind: type, generic: false}
   - {namespace: "Foundation", english: "JSONEncoder", yiddish: "דזשסאָ״ן־קאָדירער", kind: type, generic: false}
   - {namespace: "Foundation", english: "Locale", yiddish: "״לאָקאַל", kind: type, generic: false}
-  - {namespace: "Foundation", english: "LocalizedError", yiddish: "״לאָקאַליזירט־טעות", kind: type, generic: false}
+  - {namespace: "Foundation", english: "LocalizedError", yiddish: "״לאָקאַליזירט־טעות", kind: type, generic: false, parents: ["Swift.Error"]}
   - {namespace: "Foundation", english: "NSAttributedString", yiddish: "נ״ס־אַטריבוטירט־שטריקל", kind: type, generic: false}
   - {namespace: "Foundation", english: "NSMutableAttributedString", yiddish: "נ״ס־ענדערבאַר־אַטריבוטירט־שטריקל", kind: type, generic: false}
   - {namespace: "Foundation", english: "NSRange", yiddish: "נ״ס־אינטערוואַל", kind: type, generic: false}
@@ -342,16 +342,16 @@ entries:
   - {namespace: "Swift", english: "Character", yiddish: "״אות", kind: type, generic: false}
   - {namespace: "Swift", english: "ClosedRange", yiddish: "״פֿאַרמאַכט־אינטערוואַל", kind: type, generic: true}
   - {namespace: "Swift", english: "Codable", yiddish: "״קאָדירבאַר", kind: type, generic: false}
-  - {namespace: "Swift", english: "CodingKey", yiddish: "״קאָדירנדיק־שליסל", kind: type, generic: false}
-  - {namespace: "Swift", english: "Collection", yiddish: "״זאַמלונג", kind: type, generic: false}
+  - {namespace: "Swift", english: "CodingKey", yiddish: "״קאָדירנדיק־שליסל", kind: type, generic: false, parents: ["Swift.CustomDebugStringConvertible", "Swift.CustomStringConvertible", "Swift.Sendable"]}
+  - {namespace: "Swift", english: "Collection", yiddish: "״זאַמלונג", kind: type, generic: false, parents: ["Swift.Sequence"]}
   - {namespace: "Swift", english: "CommandLine", yiddish: "״באַפֿעל־ליניע", kind: type, generic: false}
-  - {namespace: "Swift", english: "Comparable", yiddish: "״פֿאַרגלײַכבאַר", kind: type, generic: false}
+  - {namespace: "Swift", english: "Comparable", yiddish: "״פֿאַרגלײַכבאַר", kind: type, generic: false, parents: ["Swift.Equatable"]}
   - {namespace: "Swift", english: "Dictionary", yiddish: "״ווערטערבוך", kind: type, generic: true}
   - {namespace: "Swift", english: "Double", yiddish: "״טאָפּל", kind: type, generic: false}
   - {namespace: "Swift", english: "Equatable", yiddish: "״גלײַכבאַר", kind: type, generic: false}
-  - {namespace: "Swift", english: "Error", yiddish: "״טעות", kind: type, generic: false}
+  - {namespace: "Swift", english: "Error", yiddish: "״טעות", kind: type, generic: false, parents: ["Swift.Sendable"]}
   - {namespace: "Swift", english: "FloatingPointRoundingRule", yiddish: "״שוועבנדיק־פּונקט־אָפּקײַלעכונג־כּלל", kind: type, generic: false}
-  - {namespace: "Swift", english: "Hashable", yiddish: "״האַשירבאַר", kind: type, generic: false}
+  - {namespace: "Swift", english: "Hashable", yiddish: "״האַשירבאַר", kind: type, generic: false, parents: ["Swift.Equatable"]}
   - {namespace: "Swift", english: "Identifiable", yiddish: "״אידענטיפֿיצירבאַר", kind: type, generic: false}
   - {namespace: "Swift", english: "Int", yiddish: "״גאַנץ", kind: type, generic: false}
   - {namespace: "Swift", english: "KeyPath", yiddish: "״שליסל־וועג", kind: type, generic: true}
@@ -361,11 +361,11 @@ entries:
   - {namespace: "Swift", english: "RawRepresentable", yiddish: "״רוי־פֿאָרשטעלבאַר", kind: type, generic: false}
   - {namespace: "Swift", english: "Regex", yiddish: "״רעגעקס", kind: type, generic: true}
   - {namespace: "Swift", english: "Result", yiddish: "״רעזולטאַט", kind: type, generic: true}
-  - {namespace: "Swift", english: "Sendable", yiddish: "״שיקבאַר", kind: type, generic: false}
+  - {namespace: "Swift", english: "Sendable", yiddish: "״שיקבאַר", kind: type, generic: false, parents: ["Swift.SendableMetatype"]}
   - {namespace: "Swift", english: "Sequence", yiddish: "״סדרה", kind: type, generic: false}
   - {namespace: "Swift", english: "Set", yiddish: "״מענגע", kind: type, generic: true}
   - {namespace: "Swift", english: "String", yiddish: "״שטריקל", kind: type, generic: false}
-  - {namespace: "Swift", english: "StringProtocol", yiddish: "״שטריקל־פּראָטאָקאָל", kind: type, generic: false}
+  - {namespace: "Swift", english: "StringProtocol", yiddish: "״שטריקל־פּראָטאָקאָל", kind: type, generic: false, parents: ["Swift.BidirectionalCollection", "Swift.Comparable", "Swift.ExpressibleByStringInterpolation", "Swift.Hashable", "Swift.LosslessStringConvertible", "Swift.TextOutputStream", "Swift.TextOutputStreamable"]}
   - {namespace: "Swift", english: "Substring", yiddish: "״אונטערשטריקל", kind: type, generic: false}
   - {namespace: "Swift", english: "UInt32", yiddish: "״אוּ־גאַנץ32", kind: type, generic: false}
   - {namespace: "Swift", english: "UTF8", yiddish: "וט״ף8", kind: type, generic: false}
@@ -491,7 +491,7 @@ entries:
   - {namespace: "SwiftData", english: "ModelContainer", yiddish: "״מאָדעל־באַהעלטער", kind: type, generic: false}
   - {namespace: "SwiftData", english: "ModelContext", yiddish: "״מאָדעל־קאָנטעקסט", kind: type, generic: false}
   - {namespace: "SwiftData", english: "PersistentIdentifier", yiddish: "״בלײַביק־אידענטיפֿיקאַטאָר", kind: type, generic: false}
-  - {namespace: "SwiftData", english: "PersistentModel", yiddish: "״בלײַביק־מאָדעל", kind: type, generic: false}
+  - {namespace: "SwiftData", english: "PersistentModel", yiddish: "״בלײַביק־מאָדעל", kind: type, generic: false, parents: ["Observation.Observable", "Swift.Hashable", "Swift.Identifiable", "Swift.SendableMetatype"]}
   - {namespace: "SwiftData", english: "Query", yiddish: "״אָנפֿרעג", kind: type, generic: true}
   - {namespace: "SwiftData", english: "Schema", yiddish: "״סכעמע", kind: type, generic: false}
   - {namespace: "SwiftData.FetchDescriptor", english: "fetchLimit", yiddish: "ברענגען־לימיט", kind: var}
@@ -541,7 +541,7 @@ entries:
   - {namespace: "SwiftUI", english: "Edge", yiddish: "״קאַנט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "Environment", yiddish: "״סביבה", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "EnvironmentValues", yiddish: "״סביבה־ווערטן", kind: type, generic: false}
-  - {namespace: "SwiftUI", english: "FileDocument", yiddish: "״טעקע־דאָקומענט", kind: type, generic: false}
+  - {namespace: "SwiftUI", english: "FileDocument", yiddish: "״טעקע־דאָקומענט", kind: type, generic: false, parents: ["Swift.Sendable"]}
   - {namespace: "SwiftUI", english: "FileDocumentConfiguration", yiddish: "״טעקע־דאָקומענט־קאָנפֿיגוראַציע", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "FileDocumentReadConfiguration", yiddish: "״טעקע־דאָקומענט־לײענען־קאָנפֿיגוראַציע", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "FileDocumentWriteConfiguration", yiddish: "״טעקע־דאָקומענט־שרײַבן־קאָנפֿיגוראַציע", kind: type, generic: false}
@@ -570,7 +570,7 @@ entries:
   - {namespace: "SwiftUI", english: "LongPressGesture", yiddish: "״לאַנג־דריק־זשעסט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "MagnifyGesture", yiddish: "״פֿאַרגרעסערן־זשעסט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "Material", yiddish: "״מאַטעריאַל", kind: type, generic: false}
-  - {namespace: "SwiftUI", english: "NSViewRepresentable", yiddish: "נ״ס־בליק־פֿאָרשטעלבאַר", kind: type, generic: false}
+  - {namespace: "SwiftUI", english: "NSViewRepresentable", yiddish: "נ״ס־בליק־פֿאָרשטעלבאַר", kind: type, generic: false, parents: ["SwiftUI.View"]}
   - {namespace: "SwiftUI", english: "NSViewRepresentableContext", yiddish: "נ״ס־בליק־פֿאָרשטעלבאַר־קאָנטעקסט", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "Namespace", yiddish: "״נאָמענגעביט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "NavigationLink", yiddish: "״נאַוויגאַציע־פֿאַרבינדער", kind: type, generic: true}
@@ -587,8 +587,8 @@ entries:
   - {namespace: "SwiftUI", english: "Scene", yiddish: "״סצענע", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "ScrollView", yiddish: "״בלעטערן־בליק", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "Section", yiddish: "״אָפּטײל", kind: type, generic: true}
-  - {namespace: "SwiftUI", english: "Shape", yiddish: "״פֿאָרעם", kind: type, generic: false}
-  - {namespace: "SwiftUI", english: "ShapeStyle", yiddish: "״פֿאָרעם־סטיל", kind: type, generic: false}
+  - {namespace: "SwiftUI", english: "Shape", yiddish: "״פֿאָרעם", kind: type, generic: false, parents: ["Swift.Sendable", "SwiftUI.Animatable", "SwiftUI.View"]}
+  - {namespace: "SwiftUI", english: "ShapeStyle", yiddish: "״פֿאָרעם־סטיל", kind: type, generic: false, parents: ["Swift.Sendable"]}
   - {namespace: "SwiftUI", english: "Slider", yiddish: "״רוקער", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "Spacer", yiddish: "״צווישנרוים", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "SpatialTapGesture", yiddish: "״רוימלעך־קלאַפּ־זשעסט", kind: type, generic: false}
@@ -870,7 +870,7 @@ entries:
   - {namespace: "SwiftUI.WindowGroup", english: "init(_:makeContent:)", yiddish: "(_:מאַכן־אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.ZStack", english: "init(alignment:content:)", yiddish: "(אויסגלײַכונג:אינהאַלט:)", kind: init}
   - {namespace: "Symbols", english: "BounceSymbolEffect", yiddish: "״אָפּשפּרונג־סימבאָל־עפֿעקט", kind: type, generic: false}
-  - {namespace: "Symbols", english: "SymbolEffect", yiddish: "״סימבאָל־עפֿעקט", kind: type, generic: false}
+  - {namespace: "Symbols", english: "SymbolEffect", yiddish: "״סימבאָל־עפֿעקט", kind: type, generic: false, parents: ["Swift.Hashable", "Swift.Sendable"]}
   - {namespace: "Symbols.SymbolEffect", english: "bounce", yiddish: "אָפּשפּרונג", kind: var}
   - {namespace: "UniformTypeIdentifiers", english: "UTType", yiddish: "ו״ט־טיפּ", kind: type, generic: false}
   - {namespace: "UniformTypeIdentifiers.UTType", english: "folder", yiddish: "פּאַפּקע", kind: var}
