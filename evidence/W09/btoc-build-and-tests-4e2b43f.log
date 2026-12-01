@@ -1,0 +1,26 @@
+Tue Dec  1 03:18:02 UTC 2026
+Added 388 files, modified 62 files, removed 0 files
+The working copy has no changes.
+Working copy  (@) : twomzutr 1b31b5a0 (empty) (no description set)
+Parent commit (@-): zvzqovkv 4e2b43f3 Lock the five activated suites and their count files
+[864 / 875] GikhCoreTests-product
+[869 / 875] GikhCoreTests-product
+[871 / 875] GikhCoreTests-product
+[873 / 875] GikhCoreTests-product
+Build complete! (44.78 sec)
+✔ Test theGeneratorRecordsTheParentsFromTheInterface() passed after 0.153 seconds.
+✔ Suite W02_1_Normalizer passed after 5.010 seconds.
+✔ Suite W07_8_Ownership passed after 5.012 seconds.
+✔ Test parentsOnlyOnTypeEntriesAndOnlyAsNamespaces() passed after 0.155 seconds.
+✔ Test theWriterWritesTheFixtureByteForByte() passed after 0.157 seconds.
+✔ Suite W09_1_ManifestParents passed after 5.015 seconds.
+✔ Test sweepOfAllUnicodeScalars() passed after 5.089 seconds.
+✔ Suite W02_2_FormatCharacters passed after 5.102 seconds.
+✔ Test withAStaleIndexTheIndexIsNotUsedAndThatIsReported() passed after 5.274 seconds.
+✔ Suite W06_4_BestEffort passed after 5.285 seconds.
+✔ Test theRealLexiconStillLoads() passed after 5.781 seconds.
+✔ Suite W02_13_GershayimInLowercaseWord passed after 5.793 seconds.
+✔ Test theNextLineClosureAndTheSugaredCallsKeepTheirRowsAndTheUnlabelledCallDoesNot() passed after 9.478 seconds.
+✔ Suite T0121_3_AuditEndToEnd passed after 9.486 seconds.
+✔ Test run with 859 tests in 120 suites passed after 9.487 seconds.
+Tue Dec  1 03:19:09 UTC 2026
