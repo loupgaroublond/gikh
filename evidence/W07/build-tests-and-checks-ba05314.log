@@ -1,0 +1,24 @@
+Tue Dec  1 08:42:45 UTC 2026
+Added 278 files, modified 48 files, removed 0 files
+lock: 1040 locked file(s) verified
+[252 / 254] GikhCoreTests-product
+Build complete! (37.95 sec)
+◇ Test run started.
+✘ Test run with 941 tests in 132 suites failed after 12.335 seconds with 57 issues.
+issues outside T0130 files: 0
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor)
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS W07.3 dictionary 2 derived from the generated sources equals the manifest, with no duplicates per namespace or signature
+PASS W07.4 every Yiddish word in the generated names and in dictionary 5 is in canonical or suggested
+PASS W07.5 every symbol the examples use is wrapped or has a fallback task
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures
+PASS W07.7 the SDK diff of two fixture versions of an interface lists exactly the added and removed symbols
+PASS W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous
+FAIL W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded — W07.9 FAILED: manifest: 1 problems; first: unwrappedOverloads disfavored-original by type {'SwiftUI.Button': 2, 'SwiftUI.DragGesture': 1, 'SwiftUI.ForEach': 6, 'SwiftUI.Group': 5, 'SwiftUI.LabeledContent': 2, 'SwiftUI.Se
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W04.11 gikh compile links the built ביבליאָטעק (found next to the tool or given with --bibliotek) and adds the implicit stdlib import; a one-file program with wrapped names runs, programs without them behave as before, a missing library is reported with its remedy (task 0104)
+PASS W04.12 gikh compile finds ביבליאָטעק only when every wrapper module is there (an incomplete or empty library is refused, or treated as not found, and never leaks the implicit-imports file name); a Swift.print written by A→B as ״גיך.דרוקן compiles and means Swift's, also next to an own print (task 0120, F2 and F4)
+PASS W06.6 the compiled lexicon is generated from the current lexicon
+PASS W08.4 gikh bridge --generate --check finds the committed ביבליאטעק byte-identical to what the generator makes, also under another locale, time zone and checkout path, and writes nothing
+Tue Dec  1 09:33:02 UTC 2026
