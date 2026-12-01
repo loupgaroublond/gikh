@@ -826,3 +826,21 @@ the app's own process and has a role the apps' real sheets use; anything else is
 system file panel is drawn by another process, so it should be refused, but that is not shown
 on a screen. **Your call:** approve the one read-only look at the panel, run it yourself, or
 leave the two tests open.
+
+### I8. May the English originals' final evidence (logs and four screenshots) go into the public repository?
+
+The set is ready outside the tree (`$CLAUDE_JOB_DIR/tmp/l0-final/<app>/`): five full build logs,
+four launch logs, source hash lists, the cli transcript, and one screenshot of each GUI app. The
+checks' author and I each looked at the four screenshots: each shows only the app's own window
+(Yiddish text, right to left), no file panel, no desktop, no other app. The logs contain
+absolute scratch paths, which include the account name, as logs already in the repository do.
+My command to copy the set in, commit and push it was refused by the permission system
+("Sensitive Information Leakage") on 2026-12-01; I did not work around it.
+
+Check W09x.2 reads these files as committed evidence, so it cannot pass until they are in.
+Nothing else waits. **Your call:** approve the commit as it is; have the home-directory prefix
+in the logs replaced first; or commit it yourself.
+
+Two notes from that run for the cli lane: `run-transcript.sh` fails in a fresh copy (it writes
+`.build/build.log` before `.build` exists), and it builds the tool itself while W09x.2's rebuild
+path calls it with the executable as its argument.
