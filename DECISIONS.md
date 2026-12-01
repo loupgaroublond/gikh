@@ -3181,3 +3181,23 @@ Newest entries are at the bottom. IDs are never reused.
   same row counts, no symbol becomes untranslated).
 - **Verified before the lock:** W08.1, W08.2 and W08.3 pass against the new goldens in the
   orchestrator's run (`evidence/W08/goldens-d0108-run.log`).
+
+## D-0109 — Review of the generator round and the scan fix: closed with follow-ups
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator, on the independent review (reviewer-gen;
+  `evidence/W07/gen-round-review.md`, AGREES WITH FOLLOW-UPS, no must-fix)
+- **Tasks:** 0110 and 0125 are done; new tasks 0141 (priority 1), 0142, 0143; task 0122 grows
+- **Should-fix findings:** (F1) the syntactic scan hides `T.member` on a framework type when
+  the project declares that name anywhere, even as a property or a local: a regression of
+  task 0130's D-0107 choice 6, which is withdrawn; the index path, which the W08 and W09 checks
+  use, is not affected. (F2) D-0084 item 5's "fewest parameters" is wrong for a concrete
+  all-defaulted overload beside a generic one with fewer parameters; no such family is in the
+  library today. (F3) D-0103's rule refuses some complete stores, and the scan has no way to
+  leave a path out.
+- **Decision on the tags:** none of the three touches a W07 or W08 check or changes a result
+  the apps depend on today, so `w07-done` and `w08-done` do not wait for them (as D-0097 for
+  task 0131). Task 0141 is done before `w09-done`; the syntactic path is what a user without a
+  build gets.
+- **D-0106 stands:** choice 2 gave no wrong answer in the manifest or in constructed attempts;
+  choice 1 skips exactly the three `Slider` initializers. D-0107 stands except choice 6.

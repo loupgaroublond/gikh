@@ -1,15 +1,15 @@
 +++
 id = "0125"
 title = "Select and wrap UserDefaults for the apps' right-to-left line; words for Defaults and set"
-status = "review"
+status = "done"
 waypoint = "W09"
 kind = "feature"
 priority = 1
 owner = "orchestrator"
 depends_on = ["0106"]
 created = 2026-11-30T17:50:00Z
-updated = 2026-12-01T09:40:00Z
-evidence = ["evidence/W09/rtl-report.md", "evidence/W07/0110-0125-implementation-report.md", "evidence/W07/build-tests-and-W07.9-9bc1e0a.log"]
+updated = 2026-12-01T10:00:00Z
+evidence = ["evidence/W09/rtl-report.md", "evidence/W07/0110-0125-implementation-report.md", "evidence/W07/build-tests-and-W07.9-9bc1e0a.log", "evidence/W07/gen-round-review.md"]
 closed_reason = ""
 +++
 
@@ -43,3 +43,7 @@ reports it, and `DismissAction.callAsFunction()`.
 ## 2026-12-01
 
 `UserDefaults`, `UserDefaults.standard`, `set(_:forKey:)` and `DismissAction.callAsFunction()` are selected and wrapped (merged at `6a1ae4c`, `81e37b2`); the four `UserDefaults` compile errors of the apps are gone. The W08 goldens change with it under a reviewed lock change. Waits for the independent review.
+
+## 2026-12-01: after the independent review
+
+Independent review (`evidence/W07/gen-round-review.md`): AGREES WITH FOLLOW-UPS, no finding against this task. The goldens follow under lock change D-0108.

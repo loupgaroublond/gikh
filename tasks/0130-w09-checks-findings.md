@@ -8,8 +8,8 @@ priority = 1
 owner = ""
 depends_on = []
 created = 2026-11-30T22:15:00Z
-updated = 2026-12-01T09:40:00Z
-evidence = ["evidence/W09/checks-report.md", "evidence/W08/0130-tests-report.md", "evidence/W08/0130-implementation-report.md", "evidence/W00/review-21-d0104.md"]
+updated = 2026-12-01T10:00:00Z
+evidence = ["evidence/W09/checks-report.md", "evidence/W08/0130-tests-report.md", "evidence/W08/0130-implementation-report.md", "evidence/W00/review-21-d0104.md", "evidence/W07/gen-round-review.md"]
 closed_reason = ""
 +++
 
@@ -45,3 +45,7 @@ The tests author found that F2 is not a defect of the scan on a complete index s
 ## 2026-12-01
 
 F2 is done: the scan and the audit refuse an incomplete index store and the syntactic path knows own static members and initializers (merged at `9bc1e0a`; 941 tests pass in the orchestrator's run; D-0103, D-0107); check W09.0's script indexes every source file (lock change D-0104). The two real gaps F2 named are selected (task 0125). F3 (`@main` in the fallback report) and F5 (stale checklist entries; the skeleton lane fixed 37 against a trial conversion, to be regenerated at the final conversion) remain.
+
+## 2026-12-01: after the independent review
+
+The independent review found one regression of F2's syntactic part (task 0141) and three kinds of complete store that are refused (task 0143). F3 and F5 remain open here.

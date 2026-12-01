@@ -8,8 +8,8 @@ priority = 2
 owner = ""
 depends_on = []
 created = 2026-11-30T17:30:00Z
-updated = 2026-11-30T17:30:00Z
-evidence = ["evidence/W07/0110-tests-report.md"]
+updated = 2026-12-01T10:00:00Z
+evidence = ["evidence/W07/0110-tests-report.md", "evidence/W07/gen-round-review.md"]
 closed_reason = ""
 +++
 
@@ -20,3 +20,7 @@ closed_reason = ""
   their originals are `@_disfavoredOverload` (finding F-A of the 0110 tests report).
 - A check compares every wrapper's forwarded declaration with its own original (by USR or
   interface position), for the whole library, not only this pair. Tests first.
+
+## 2026-12-01: after the independent review
+
+The review of the generator round (`evidence/W07/gen-round-review.md` F4, F5) found 14 more wrappers of this class (they forward to a sibling of the declaration they name; no call changes meaning today), and one silent flip among 34 probed SDK pairs: `frame()` takes the deprecated overload in English and the wrapper another, with the same effect. Both belong to this task.

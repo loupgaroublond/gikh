@@ -1,15 +1,15 @@
 +++
 id = "0110"
 title = "A Yiddish call can silently take a sibling overload when the one English would choose is not wrapped"
-status = "review"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = "orchestrator"
 depends_on = ["0108"]
 created = 2026-11-30T04:01:23Z
-updated = 2026-12-01T09:40:00Z
-evidence = ["evidence/W07/review-3.md", "evidence/W07/0110-0125-implementation-report.md", "evidence/W07/build-tests-and-W07.9-9bc1e0a.log"]
+updated = 2026-12-01T10:00:00Z
+evidence = ["evidence/W07/review-3.md", "evidence/W07/0110-0125-implementation-report.md", "evidence/W07/build-tests-and-W07.9-9bc1e0a.log", "evidence/W07/gen-round-review.md"]
 closed_reason = ""
 +++
 
@@ -32,3 +32,7 @@ reviewer names ten more families where it can happen (`fill`, `badge`, `help`, `
 ## 2026-12-01
 
 Implemented by gen-0110 and merged at `6a1ae4c` with the regenerated library (`81e37b2`); the held suite `W07_11_Families` is active. The orchestrator's run at `9bc1e0a`: 941 tests pass; W07.9 passes with the reviewed lock change D-0105. Choices: D-0106. Waits for the independent review.
+
+## 2026-12-01: after the independent review
+
+Independent review (`evidence/W07/gen-round-review.md`): AGREES WITH FOLLOW-UPS, no must-fix. D-0106 choice 2 gave no wrong answer in the manifest or in three constructed attempts; choice 1 skips exactly the three `Slider` initializers. The follow-up is task 0142.
