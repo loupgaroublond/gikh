@@ -29,6 +29,7 @@ enum BibliotekManifestText {
                 + "yiddish: \(quoted(e.yiddish.text)), kind: \(e.kind.rawValue)"
             if let generic = e.generic { line += ", generic: \(generic)" }
             if !e.fallback.isEmpty { line += ", fallback: [" + e.fallback.map(\.rawValue).joined(separator: ", ") + "]" }
+            if !e.parents.isEmpty { line += ", parents: \(list(e.parents.map(\.path)))" }
             t += line + "}\n"
         }
         t += m.unwrapped.isEmpty ? "unwrapped: []\n" : "unwrapped:\n"
@@ -113,7 +114,7 @@ enum BibliotekManifestText {
         var entries: [ManifestEntry] = []
         for item in try file.items(top["entries"]!, key: "entries") {
             try item.checkKeys(
-                known: ["namespace", "english", "yiddish", "kind", "generic", "fallback"],
+                known: ["namespace", "english", "yiddish", "kind", "generic", "fallback", "parents"],
                 required: ["namespace", "english", "yiddish", "kind"])
             guard let kind = DeclarationKind(rawValue: try item.string("kind") ?? "") else {
                 throw .invalidValue(item.location, key: "kind", problem: "unknown kind")
@@ -125,10 +126,20 @@ enum BibliotekManifestText {
                 }
                 generic = text == "true"
             }
+            var parents: [Namespace] = []
+            if let texts = try item.strings("parents") {
+                guard kind == .type else { throw .invalidValue(item.location, key: "parents", problem: "not a type entry") }
+                for text in texts {
+                    guard SignatureGrammar.isValidNamespace(text) else {
+                        throw .invalidValue(item.location, key: "parents", problem: "not a namespace")
+                    }
+                    parents.append(Namespace(text))
+                }
+            }
             entries.append(ManifestEntry(
                 namespace: try namespace(item), english: try signature(item, "english"),
                 yiddish: try signature(item, "yiddish"), kind: kind, generic: generic,
-                fallback: try fallbacks(try item.strings("fallback") ?? [], item)))
+                fallback: try fallbacks(try item.strings("fallback") ?? [], item), parents: parents))
         }
         var unwrapped: [UnwrappedSymbol] = []
         for item in try file.items(top["unwrapped"]!, key: "unwrapped") {

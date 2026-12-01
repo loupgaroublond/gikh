@@ -36,10 +36,14 @@ public struct ManifestEntry: Hashable, Sendable {
     public var generic: Bool?
     /// Contexts where Mode C must still write `english` (BG §10), in ``FallbackClass`` order.
     public var fallback: [FallbackClass]
+    /// Type entries of protocols only: the protocols the interface declaration inherits from, as
+    /// type namespaces (`ArgumentParser.ParsableCommand`), in interface order (BG §9.2a; W09 Q9).
+    /// B→C reaches a refined protocol's requirements through them. Empty otherwise.
+    public var parents: [Namespace]
 
     public init(
         namespace: Namespace, english: Signature, yiddish: Signature, kind: DeclarationKind, generic: Bool?,
-        fallback: [FallbackClass]
+        fallback: [FallbackClass], parents: [Namespace] = []
     ) {
         self.namespace = namespace
         self.english = english
@@ -47,6 +51,7 @@ public struct ManifestEntry: Hashable, Sendable {
         self.kind = kind
         self.generic = generic
         self.fallback = fallback
+        self.parents = parents
     }
 }
 

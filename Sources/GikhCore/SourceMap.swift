@@ -198,7 +198,7 @@ public struct SourceMap: Hashable, Sendable {
     }
 
     /// `\` as `\\`, tab as `\t`, line feed as `\n`, carriage return as `\r`.
-    private static func escaped(_ text: String) -> String {
+    static func escaped(_ text: String) -> String {
         var result = String.UnicodeScalarView()
         for scalar in text.unicodeScalars {
             switch scalar {
@@ -213,7 +213,7 @@ public struct SourceMap: Hashable, Sendable {
     }
 
     /// The inverse of ``escaped(_:)``; nil for an unknown escape or a lone `\`.
-    private static func unescaped<S: Collection>(_ field: S) -> String? where S.Element == Unicode.Scalar {
+    static func unescaped<S: Collection>(_ field: S) -> String? where S.Element == Unicode.Scalar {
         var result = String.UnicodeScalarView()
         var iterator = field.makeIterator()
         while let scalar = iterator.next() {

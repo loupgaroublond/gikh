@@ -156,6 +156,11 @@ The rule rewrites, with kind `module`, only where the result differs from the Mo
    expression (`״פרוב.דרוקן(…)`, the base being a plain declaration reference with no argument
    names) or the base identifier of a member type (`״פרוב.״צאל`, with no generic arguments), whose
    Mode B text equals (exact scalars) the first path component of an `import` in the same file.
+   **2a (D-0080 item 3, task 0120 F2).** With a manifest (`ModeCDictionaries.bibliotek`), the
+   Yiddish name of the module whose English group is `Swift` (`״גיך`) counts as imported in every
+   file: the implicit-imports file brings that module in wherever the library is linked, so
+   `״גיך.דרוקן(…)` becomes `_גיך.print(…)` with no `import`. Other modules' qualifiers still need
+   their `import`.
 
 Not rewritten: a name after a dot (`ק.״פרוב`), names in `#if canImport(…)` (dictionary 5 and later
 waypoints), and a local declaration that shadows a module name (Swift's own rule is that the local
@@ -248,6 +253,9 @@ for the same member, the first protocol in the inheritance clause wins (then tab
 binding whose pattern is a plain identifier, or a `func` name, that is an item of the member block
 itself or of an `#if`/`#else` clause in it (at any depth of `#if` nesting). Comparison is by exact
 scalars.
+
+With a manifest, dictionary 2 decides for its own protocols by whole signature (§4.8), and this
+base-name rule applies only to the table entries §4.8 leaves to it.
 
 Not renamed (W04.2's "the same Yiddish word used elsewhere is unaffected"):
 
@@ -360,11 +368,15 @@ it. Code: `Sources/GikhCore/ModeCFallbackContexts.swift`.
   otherwise the English signature every candidate shares (an extension; an inherited chain such
   as `NSText.alignment` overridden below `NSTextView`); otherwise none.
 - Skipped when the file declares a member of the same kind and signature without
-  `override`/`required` in any member block: that member is the program's own.
-- Rewrite: the base name, and each argument label whose English differs. A differing label is
-  written only where the parameter has a separate internal name. If one has none (or either side
-  is `_`), the whole declaration stays Yiddish and the compiler reports it: writing `label name`
-  would add a token Mode B does not have.
+  `override`/`required` in any member block: that member is the program's own. With the prepass
+  (§4.9a) the same holds for a member any file of the target declares (`TargetFacts.ownMembers`;
+  D-0080, task 0120 F3).
+- Rewrite: the base name, and each argument label whose English differs. Where the parameter has
+  a separate internal name the label is replaced. Where it has none, the English label is
+  **inserted** before it with one space, and the Yiddish word stays as the internal name:
+  `איבערשרייב אנהייב(ראם: Int)` → `override init(frame ראם: Int)` (D-0082 item 1, D-0085; the
+  inserted token is §5.1a). If either side of a differing label is `_`, the whole declaration
+  stays Yiddish and the compiler reports it.
 
 **`enum-case-pattern` (task 0094).**
 - Where: the pattern of each `switch` case item, of an `if`/`guard`/`while case` condition, and of
@@ -375,7 +387,10 @@ it. Code: `Sources/GikhCore/ModeCFallbackContexts.swift`.
   base name N in T's namespace. `.N`: all case entries with the context and base name N. Either
   way the base name is written in English only when every such entry has the same English base
   name.
-- Skipped when the file declares an enum case named N. Payload labels, generic qualifiers
+- Skipped when the file declares an enum case named N, or a `static`/`class` variable or function
+  named N in a member block (`.N` may be that member; an instance member does not count), or, with
+  the prepass, when any file of the target does (`TargetFacts.ownCases`; D-0080, task 0120 F3).
+  The skip is by name, whatever type the pattern is over. Payload labels, generic qualifiers
   (`T<…>.N`), optional patterns (`.N?`) and case references outside patterns (`== .N`, `= .N`)
   are left as written.
 
@@ -388,11 +403,203 @@ it. Code: `Sources/GikhCore/ModeCFallbackContexts.swift`.
   module's Yiddish name matches that module's entries; any other `x.N(…)` matches entries whose
   namespace is a type. N must equal the entry's Yiddish base name and every argument label of the
   call must be one of the entry's Yiddish labels; the first such entry wins.
-- Rewrite: the base name and those labels. Skipped when the file declares a name N anywhere.
+- Rewrite: the base name and those labels. Skipped when the file declares a name N anywhere, or,
+  with the prepass, when any file of the target declares N at file scope or in a member block
+  (`TargetFacts.declaredNames`; D-0080 item 1, task 0120 F1). A module-qualified call `M.N(…)` is
+  never skipped for that reason: it always means the library's (D-0080 item 3).
   An unqualified call `N(…)` is also skipped when the file imports a module that is neither a
   manifest module nor the umbrella (by its Mode B name): that module may declare N itself, as the
   W04 fixtures' stand-in wrapper `״פרוב־יסוד` declares `דרוקן`. Bare references
   (`לאָז f = דרוקן`) are not rewritten.
+
+### 4.8 Requirements decided by dictionary 2: whole signatures, labels, refinement (W09 P7 a to c; task 0092; D-0082 items 1 and 3)
+
+With a manifest, a member that witnesses a protocol requirement is found by its **whole Yiddish
+signature**, not by its base name. Code: `Sources/GikhCore/ModeCRequirements.swift`.
+
+- **Which protocols.** For a struct, class, enum, actor or extension, the names its inheritance
+  clause lists (an identifier type; a member type by its last component; each part of a
+  composition `A & B`; attributes such as `@unchecked` ignored). Each name that is the Yiddish name
+  of a manifest type gives that type's namespace (`SwiftUI.Shape`). From there the manifest's
+  **`parents:`** (BG §9.2a) are followed, transitively, each namespace once (so a cycle ends):
+  `״אַסינכראָן־צעגלידערלעך־באַפֿעל` reaches the requirements of `ParsableCommand`. A conformer of a
+  parent does not get a child's requirements. A name the file declares itself (any type
+  declaration) is the program's own protocol and reaches nothing.
+- **Which members.** Those declared directly in the member block (also inside `#if`), as §4.7
+  forms them: func `base(l1:l2:)`, init `(l1:)`, each identifier binding of a `var` or `let`
+  (`static` or not). A member matches when a reached namespace has an entry with the `requirement`
+  context, the same kind and exactly that Yiddish signature, and all such entries have one English
+  signature. A function whose base name is a requirement's but whose labels are not is an
+  overload and stays Yiddish.
+- **What is written.** The base name in English, and each label that differs: replaced where the
+  parameter has a separate internal name (`וועג(אין גרענעצן:)` → `path(in גרענעצן:)`), otherwise
+  the English label is inserted before it with one space (`גוף(אינהאַלט:)` →
+  `body(content אינהאַלט:)`; §5.1a), so the body's uses of the Yiddish name stay valid. When a
+  differing label is `_` on either side nothing of the declaration is written in English.
+- **The fallback table next to it.** The table derived from the manifest
+  (`requirementFallbacks`, §4.4) holds base names only. For a listed protocol that is a manifest
+  type, a table entry is not applied when the file declares that protocol itself, or when
+  dictionary 2 records a requirement with that Yiddish base name in the protocol's namespace:
+  the signature decides. Every other table entry (a project's `gikh-fallbacks.yaml` for a protocol
+  or member the manifest does not record; any table without a manifest) keeps §4.2.
+- **Not handled:** subscript requirements; an associated type witnessed by a `typealias` in the
+  conforming type (the declaration stays Yiddish); a requirement function declared in an extension
+  that does not itself list the protocol (D-0082 item 4).
+
+### 4.9 The per-target prepass: uses of a renamed property (W09 P7 d; plan Q10; D-0082 items 4 and 5)
+
+B→C converts one file at a time, but a memberwise initializer and its callers, or a conformance
+and the property it concerns, can sit in different files. `TargetFacts.scan(files, dictionaries:)`
+reads every `.gikh` file of a target once and records what the per-file conversion needs
+(`ModeCDictionaries.targetFacts`; `.empty` means "this file alone", and B→C then behaves as
+without the prepass). Code: `Sources/GikhCore/ModeCTargetFacts.swift`.
+
+What the scan records:
+
+- **`properties`**: each `let`/`var` binding with an identifier pattern declared directly in the
+  body of a project struct, class, enum or actor T, or of an extension of T (T as written; a nested
+  type as its path joined with `.`), whose name is a requirement member of a protocol reached
+  (§4.8, with parents) from the conformances T lists in its declaration or in any of its
+  extensions, in any file. Requirement members are dictionary 2's `var` requirements and the table
+  entries §4.8 leaves to the table. A protocol any file of the target declares is the program's.
+  In declaration order.
+- **`memberwiseTypes`**: the structs among those types with no `init` in the struct's own body.
+
+What the per-file conversion writes in English with them (class `requirement`):
+
+1. the declaration of a recorded property, also when the conformance is in another file;
+2. inside the members of T and of T's extensions (nested and local types apart): `self.X`, and a
+   bare reference `X` unless something nearer declares X: a parameter of an enclosing function,
+   initializer, subscript, closure or accessor; a closure capture; a binding of an enclosing `if`,
+   `while`, `for`, `case` or `catch`; a `let`, `var` or `guard` binding or a local function
+   anywhere in an enclosing block (not the statement the reference itself is in, so
+   `let X = X` reads the property); or the implicit name of an enclosing `catch`, `set`, `willSet`
+   or `didSet` (§4.13);
+3. the argument label X of a call whose callee names a memberwise type T: `T(…)`, `T<…>(…)`,
+   `T.init(…)`, and `Self(…)` inside T.
+
+Reads through other values (`x.X`) stay Yiddish: they compile through the wrapper. So do calls of
+a type that declares its own `init`.
+
+### 4.9a The prepass: what the target declares (task 0120; D-0080 item 1; D-0088)
+
+The same scan records three sorted, duplicate-free lists (by Unicode scalar values) that the
+contexts of §4.7 consult, so that a name the program declares in another file is not taken for
+the library's:
+
+- **`declaredNames`** (the `variadic` rule): every name declared at file scope or directly in a
+  member block of any type, extension or nested type (also inside `#if` there): functions, each
+  identifier binding of a `var`/`let`, enum cases, types, typealiases, associated types. Not
+  parameters, locals, closure parameters or generic parameters.
+- **`ownMembers`** (the `override` rule): each member without `override` (an `init`: without
+  `override`/`required`), as kind (`func`, `init`, `var`) and the Yiddish signature of §4.7;
+  sorted by kind, then signature.
+- **`ownCases`** (the `enum-case-pattern` rule): the names of enum cases and of `static`/`class`
+  variables and functions in member blocks.
+
+**The facts file.** `TargetFacts.text`: UTF-8, `\n` line ends; the line `gikh-target-facts 1`;
+then, in this order, one line each: `property⟶type⟶yiddish⟶english`, `memberwise⟶type`,
+`declared⟶name`, `own-member⟶kind⟶signature`, `own-case⟶name` (`⟶` is a tab; fields escaped as in
+the source map, §5.2). `TargetFacts.parse` reads it back and refuses anything else with
+`.malformed(line:)`: an unknown line, a wrong number of fields, an empty field, a kind out of
+order, an `own-member` kind other than `func`, `init`, `var`, a last line without its line feed
+(an empty text is line 1).
+
+### 4.10 Associated types in `where` clauses (W09 P7 e; plan Q11)
+
+Swift refuses a protocol-extension typealias in a `where` clause (`'״אינדעקס' was defined in
+extension of protocol 'Collection' and cannot be referenced from a 'where' clause`). In a generic
+`where` clause, a member-type component is written in English (class `requirement`) when
+
+- its Mode B name is the Yiddish of dictionary-2 type entries with the `requirement` context
+  (associated types) that all have one English name,
+- the file does not declare that name, and
+- its base is `Self`, a generic parameter of an enclosing declaration, or itself such an
+  associated type (a bare one, or a component that qualifies in turn).
+
+`וווּ ״אַלע־פֿאַלן.״אינדעקס == ״גאַנץ` → `where ״אַלע־פֿאַלן.Index == ״גאַנץ`;
+`״זיך.״אַלע־פֿאַלן.״אינדעקס` → `Self.AllCases.Index`; `ז.״אינדעקס` → `ז.Index` for a generic parameter
+`ז`. A bare first component stays Yiddish (the compiler accepts it), as do components outside
+`where` clauses and components over a project type. Not handled: a constrained extension of a
+generic framework type, whose generic parameters are not visible in the file.
+
+### 4.11 The fallback report (W09 P12; D-0082 item 7)
+
+`ModeCFile.fallbacks` holds one `FallbackUse` per `fallback` source-map entry, in the same order:
+the Mode B line and column (scalars), the class, the task, `english` (the Mode C text) and
+`yiddish` (the Mode B text; for an inserted label, the parameter name it stands before).
+
+| Class | Written by | Task |
+|---|---|---|
+| `requirement` | §4.2 | the table entry's `task` |
+| `requirement` | §4.8, §4.9, §4.10 | the manifest's `fallbackTasks` for `requirement` (for a §4.9 property without a manifest: the table entry's) |
+| `override`, `enum-case-pattern`, `variadic` | §4.7 | the manifest's `fallbackTasks` for the class |
+| `macro`, `selector` | dictionary 5 (BG §12.3) | the entry's `task` |
+| `macro-argument` | members inside an `arguments: english` macro | the macro's `task` |
+| `attribute`, `builtin-label`, `tuple-label` | §4.14 to §4.16 | the entry's `task` |
+
+The spelled-out bindings of §4.13 are not fallbacks and have no row. `module` entries are not
+fallbacks either.
+
+`FallbackReport.render(files)` gives the TSV: one line per use,
+`file⟶line⟶column⟶class⟶task⟶english⟶yiddish`, no header, sorted by the path's UTF-8 bytes, then
+line, then column; fields escaped as in the source map; the empty text when there is no use.
+`gikh to-hybrid … --fallback-report <file.tsv>` writes it (§8.5).
+
+### 4.12 Order of the rules
+
+A word token is written by the first rule that claims it: dictionary 5's macros and selectors;
+then the fallback table (§4.2) and module names (§3.3); then the contexts of §4.7; then §4.8 to
+§4.10; then §4.13 to §4.16. In practice they do not meet (an attribute that is a macro entry is a
+macro, not a built-in attribute).
+
+### 4.13 Implicit names (W09 P8; plan Q6)
+
+Swift binds `error` in a `catch` clause without a pattern, `newValue` in `set` and `willSet`,
+`oldValue` in `didSet`. A→B translates those names like any other, so Mode B says `טעות`, which
+Swift does not know. Mode C **spells the binding out** with the Yiddish name; it means the same
+and needs no English. The names come from dictionary 5's `implicit-names:` (BG §12.1a).
+
+- A `catch` with no catch item gets ` let <error>` directly after the keyword:
+  `} כאַפּן {` → `} catch let טעות {`.
+- A `set` or `willSet` without a parameter gets `(<newValue>)`, a `didSet` without one
+  `(<oldValue>)`, directly after the keyword: `שטעלן {` → `set(נײַ־ווערט) {`. A `get` gets nothing.
+- Only when the body refers to the name: a bare reference (not after a dot, not a label; inside
+  closures and string interpolations too) that nothing between it and the body declares, by the
+  scope rule of §4.9 item 2. So a body that declares the name itself, or uses it only inside a
+  nested clause that binds its own, gets nothing; an unused binding would be a warning, and the
+  builds use warnings as errors.
+- The inserted tokens are §5.1a entries of kind `keyword` (`let`), `name` and `text` (the
+  parentheses), at the Mode B position just after the keyword. None is a `fallback`.
+- A binding written out in Mode B is ordinary text and stays as written.
+
+Code for §4.13 to §4.16: `Sources/GikhCore/ModeCBuiltins.swift`.
+
+### 4.14 Built-in attributes (W09 P10; plan Q5; class `attribute`)
+
+An attribute (on a declaration or in a type) whose name is a plain identifier equal to the Yiddish
+of an `attributes:` entry of dictionary 5 is written in English: `@אַנטלויפֿנדיק` → `@escaping`.
+Not in a file that declares a type of that name (a project property wrapper), and not the same
+word anywhere else.
+
+### 4.15 The compiler's `subscript(keyPath:)` (W09 P9; plan Q7; class `builtin-label`)
+
+A subscript call with exactly one argument (and no trailing closure) whose label is the Yiddish
+of a `builtin-labels:` entry gets the English label: `ר[שליסל־וועג: ק]` → `ר[keyPath: ק]`. Not in a
+file that declares a subscript whose first parameter has that label. Other subscripts, function
+call labels, members and key-path components with that word are unchanged.
+
+### 4.16 Tuple labels declared by frameworks (W09 P11; plan Q8; class `tuple-label`)
+
+A typealias cannot rename a tuple label (`offset` and `element` of `enumerated()`). The Yiddish of
+a `tuple-labels:` entry is written in English as a key-path property component (`/.פֿאַררוקונג` →
+`\.offset`) and as the name of a member access that has a base and is not called
+(`ז[0].עלעמענט` → `ז[0].element`). Calls (`פ.פֿאַררוקונג(x: 1)`, the wrapped modifier) and implicit
+members (`.עלעמענט`) stay. Nothing is written
+
+- in a file that declares the name (any declaration, or a label of a tuple type or tuple literal);
+- for a word that is also the Yiddish base name of a dictionary-2 `var`, `case` or type entry:
+  the access could be that member.
 
 ---
 
@@ -416,6 +623,21 @@ Invariants, for every Mode C file (tested on every corpus fixture):
 3. Each `swiftText` is the Mode C text at (`swiftLine`, `swiftColumn`); each `gikhText` is the
    Mode B text at (`gikhLine`, `gikhColumn`).
 4. `gikhLine + 1 == swiftLine` (§1.1).
+
+### 5.1a Inserted tokens (W09; D-0082 item 2)
+
+B→C inserts tokens in three places: the English label of §4.7 and §4.8, and the bindings of
+§4.13. Each inserted token is one ordinary entry with an **empty `gikhText`**, at a Mode B
+position: an inserted label at the start of the parameter name it precedes, a binding just after
+its keyword. There is no new kind and the file format is unchanged (an empty last field). B→C
+writes one space after an inserted label, one space before an inserted `let` and before the name
+after it, and none beside `(` and `)`; those spaces belong to no entry.
+
+Invariant 3 holds trivially for an empty `gikhText`. `SourceMap.gikhPosition` maps a compiler
+position on an inserted token to its entry's Mode B position (rule 1, since the texts differ).
+C→B removes each inserted token with the one space B→C wrote beside it (after a `fallback`
+entry's token, before a `keyword` or `name` entry's token), so B→C→B stays byte-exact. The
+diagnostic rewriter and B→A's map check ignore entries with an empty `gikhText`.
 
 ### 5.2 The source map file
 
@@ -555,8 +777,10 @@ extensible kinds; `ModeCDictionaries` gets new stored properties with defaults.
 The CLI stays hand-parsed (D-0015 point 2). New and changed commands:
 
 ```
-gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]...
-gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]
+gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]... [--target-facts <file>]
+gikh target-facts <file.gikh|dir>... -o <file> [--stamp <file.swift>] [--fallbacks <file.yaml>]...
+gikh compile <file.gikh|dir>... -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]
+gikh to-hybrid <path>... -o <dir> … [--target-facts <file>] [--fallback-report <file.tsv>]
 gikh fallbacks --check <tasks-directory> [<file.yaml>...]
 ```
 
@@ -581,11 +805,21 @@ and Xcode show it against the `.gikh` file:
 
 Usage errors exit 64 as now. Descriptions are not asserted by tests; positions are.
 
+`--target-facts <file>` (W09): the facts file of §4.9a, read into `ModeCDictionaries.targetFacts`.
+Without the option the facts are empty and the file is converted on its own. A file that
+`TargetFacts.parse` refuses is `<file>:<line>: error: …`, exit 1.
+
 ### 8.2 `gikh compile`
 
-Standalone, for single files (design doc). In W04 it takes one `.gikh` file.
+Standalone, for single files and small folders (design doc; W09 plan P14). It takes one or more
+`.gikh` files or directories (searched recursively for `.gikh` files, skipping directories whose
+name starts with `.`; all inputs in scalar order of their paths, each once). All of them are one
+program: `GikhBaseNames.problems` is run over them (§9.1), the prepass of §4.9 runs over them
+(also for one file, so a one-file program gets its memberwise labels), and each is converted with
+those facts. One file becomes `main.swift` whatever its name; several become `<stem>.swift` each,
+so top-level code belongs in `main.gikh`.
 
-1. B→C as in §8.1, into a new temporary directory (`main.swift`; the source map stays in memory).
+1. B→C as in §8.1, into a new temporary directory (the source maps stay in memory).
 2. Runs `xcrun swiftc -swift-version 6 -diagnostic-style=llvm <tmp>/main.swift -o <tmp>/executable`
    followed by every argument after `--`, verbatim, **in the caller's working directory**, so
    relative paths after `--` mean what the caller wrote (D-0039 item 1). On success the executable
@@ -604,8 +838,12 @@ finds it:
 - **Where.** The directory given with `--bibliotek <dir>` (relative to the working directory);
   otherwise the directory of the running `gikh` executable, symlinks resolved
   (`Bundle.main.executableURL`). Nothing else is searched.
-- **Found** means the directory holds `<umbrella>.swiftmodule` and `lib<umbrella>.a`, where
-  `<umbrella>` is the compiled name of the manifest's `umbrella` (`ביבליאָטעק`). An ordinary
+- **Found** (D-0080 item 4, task 0120 F4) means the directory holds `<umbrella>.swiftmodule`, a
+  non-empty `lib<umbrella>.a`, and `<compiled>.swiftmodule` for every module the manifest lists
+  (the wrappers the umbrella re-exports), where
+  `<umbrella>` is the compiled name of the manifest's `umbrella` (`ביבליאָטעק`). The first of these
+  that is missing, in that order, is the `<missing file>` of the message below. Next to the tool
+  an incomplete library counts as not found. An ordinary
   `swift build` (or `swift build --product ביבליאָטעק`) of the Gikh package puts both next to `gikh`;
   `swift build --product gikh` alone does not.
 - **When found,** step 1 also writes `_GikhImplicitImports.swift` into the temporary directory (the
@@ -643,6 +881,24 @@ that does not exist is an error (exit 1). With no problem its last line is exact
 exits 0; otherwise it exits 1. Usage errors exit 64. W04.2's script runs it on every tracked
 `gikh-fallbacks.yaml`.
 
+### 8.4 `gikh target-facts` (W09; D-0082 item 5)
+
+`gikh target-facts <file.gikh|dir>... -o <file> [--stamp <file.swift>] [--fallbacks <file.yaml>]...`
+runs the prepass (§4.9, §4.9a) over the inputs (collected as for `gikh compile`) with the compiled
+dictionaries and the fallback table of the `--fallbacks` files, and writes `TargetFacts.text` to
+`-o`. With `--stamp` it also writes a Swift file that holds the same lines as comments. Both files
+are written only when their content changes, so a build system sees a change exactly when the
+facts change. A lexer error in an input is `<input>:<line>:<column>: error: …`, exit 1 (the input
+need not be in build form here; the per-file command checks that). Usage errors exit 64.
+
+### 8.5 `gikh to-hybrid`: `--target-facts` and `--fallback-report`
+
+`--target-facts <file>` is as in §8.1; `to-hybrid` never runs the prepass itself, because the
+paths it is given need not be one target. `--fallback-report <file.tsv>` writes
+`FallbackReport.render` (§4.11) of every Mode B input it converted (and every Mode A input, after
+A→B), with `file` = the `gikhPath` of that file's source map. A Mode C input copied through has no
+rows. No fallback at all gives an empty file.
+
 ---
 
 ## 9. The build plugin
@@ -659,6 +915,23 @@ target, one build command:
   there is none;
 - `inputFiles`: the `.gikh` file and, when present, the fallback file;
 - `outputFiles`: `<workdir>/<stem>.swift` only.
+
+**9.1a The prepass (W09; plan R13; D-0082 item 5).** Before those, one command per target:
+
+- arguments: `target-facts <every .gikh file of the target> -o <workdir>/.GikhTargetFacts.txt
+  --stamp <workdir>/.GikhTargetFacts.swift [--fallbacks <file>]...` (each fallback file some
+  per-file command uses, once);
+- `inputFiles`: every `.gikh` file and those fallback files;
+- `outputFiles`: `<workdir>/.GikhTargetFacts.swift` only.
+
+Every per-file command gets `--target-facts <workdir>/.GikhTargetFacts.txt` and lists
+`.GikhTargetFacts.swift` among its `inputFiles`. So the build system runs the prepass first, and
+runs the per-file commands again exactly when the facts change (§8.4 writes the files only on a
+change). The facts file itself is undeclared for the same reason as the source map; the declared
+stamp is a Swift file of comments, compiled into the target like `_GikhImplicitImports.swift`.
+Both names start with a dot: the work directory otherwise holds exactly `<stem>.swift` and
+`<stem>.gikhmap` per `.gikh` file (D-0015 item 3; the locked check W04.10 lists it, ignoring dot
+files), and no `.gikh` stem needs to be reserved for them.
 
 The command also writes `<workdir>/<stem>.gikhmap`, **undeclared**: SwiftPM treats a build-tool
 output that is not a source file as a resource, which would give the target a resource bundle.

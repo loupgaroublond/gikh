@@ -11,7 +11,23 @@ macros:
   - {english: State, yiddish: ״צושטאַנד, module: SwiftUI, task: "0098"}
   - {english: Transient, yiddish: ״דורכגײענדיק, module: SwiftData, task: "0098"}
 selectors: []
+attributes:
+  - {english: escaping, yiddish: אַנטלויפֿנדיק, task: "0127"}
+  - {english: Sendable, yiddish: ״שיקבאַר, task: "0127"}
+builtin-labels:
+  - {english: keyPath, yiddish: שליסל־וועג, task: "0128"}
+tuple-labels:
+  - {english: offset, yiddish: פֿאַררוקונג, task: "0129"}
+  - {english: element, yiddish: עלעמענט, task: "0129"}
+implicit-names:
+  - {english: error, yiddish: טעות}
+  - {english: newValue, yiddish: נײַ־ווערט}
+  - {english: oldValue, yiddish: אַלט־ווערט}
 # Dictionary 5 (docs/bibliotek-generator.md §12): the macros the example apps use. Every entry is a
 # fallback: B→C writes the English name. Yiddish names are the words of the lexicon (canonical or
 # suggested), as the generator converts the same English names. Tasks: 0098 (macro),
 # 0100 (macro-argument).
+# The sections attributes, builtin-labels, tuple-labels and implicit-names (W09, D-0082 items 6 and 8;
+# docs/b-to-c.md §4.13 to §4.16) are generated: `python3 -I evidence/W09/btoc-dictionary5-gen.py <gikh>
+# <task> <task> <task>` prints them with the names A→B writes from the compiled lexicon. Not there
+# until the lexicon has the words: autoclosure, discardableResult, unknown.

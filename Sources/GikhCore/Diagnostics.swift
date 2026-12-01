@@ -24,7 +24,8 @@ public struct DiagnosticRewriter: Sendable {
         files = sourceMaps.map { map in
             // Every Yiddish text each English text stands for in this map.
             var seen: [[Unicode.Scalar]: [String]] = [:]
-            for entry in map.entries where entry.kind == .fallback || entry.kind == .module {
+            // An inserted label (an empty `gikhText`, docs/b-to-c.md §5.1a) stands for no Mode B text.
+            for entry in map.entries where (entry.kind == .fallback || entry.kind == .module) && !entry.gikhText.isEmpty {
                 let key = Array(entry.swiftText.unicodeScalars)
                 if !(seen[key] ?? []).contains(where: { HebrewText.sameScalars($0, entry.gikhText) }) {
                     seen[key, default: []].append(entry.gikhText)

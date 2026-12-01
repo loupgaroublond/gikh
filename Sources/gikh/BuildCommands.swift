@@ -1,8 +1,8 @@
 import Foundation
 import GikhCore
 
-// The build commands (docs/b-to-c.md §8): `transpile-for-build` (what GikhPlugin runs),
-// `compile` (standalone, one file) and `fallbacks --check`.
+// The build commands (docs/b-to-c.md §8): `transpile-for-build` and `target-facts` (what
+// GikhPlugin runs), `compile` (standalone, one or several files) and `fallbacks --check`.
 
 /// A failure already written as the one line to print (docs/b-to-c.md §8.1).
 struct CommandFailure: Error {
@@ -19,6 +19,96 @@ func printError(_ line: String) {
 struct BToCOptions {
     var input: URL
     var fallbackFiles: [URL] = []
+    /// What the per-target prepass found (docs/b-to-c.md §4.9); empty: this file alone.
+    var targetFacts = TargetFacts.empty
+}
+
+/// Reads a facts file written by `gikh target-facts` (docs/b-to-c.md §8.4).
+func loadTargetFacts(_ file: URL) -> Result<TargetFacts, CommandFailure> {
+    guard let text = readText(file) else {
+        return .failure(CommandFailure(line: "\(file.path):1: error: cannot read the target facts as UTF-8"))
+    }
+    do {
+        return .success(try TargetFacts.parse(text))
+    } catch {
+        guard case .malformed(let line) = error else { return .failure(CommandFailure(line: "\(file.path):1: error: \(error)")) }
+        return .failure(
+            CommandFailure(
+                line: "\(file.path):\(line): error: not a line of a '\(TargetFacts.header)' file; "
+                    + "write it with 'gikh target-facts'"))
+    }
+}
+
+/// The `.gikh` files named by `paths`: a file as given, a directory searched recursively
+/// (skipping `.build` and directories whose name starts with `.`), in Unicode scalar order of the
+/// path, each once. Nil after printing the error for a path that is neither.
+func gikhInputs(_ paths: [String], command: String) -> [URL]? {
+    var result: [URL] = []
+    func collect(_ directory: URL) {
+        for name in (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? [] {
+            let url = directory.appendingPathComponent(name)
+            var isDirectory: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) else { continue }
+            if isDirectory.boolValue {
+                if !name.hasPrefix(".") { collect(url) }
+            } else if url.pathExtension == "gikh" {
+                result.append(url)
+            }
+        }
+    }
+    for path in paths {
+        let url = absoluteURL(path)
+        var isDirectory: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) else {
+            printError("gikh: \(command): no such file or directory: \(path)")
+            return nil
+        }
+        if isDirectory.boolValue {
+            collect(url)
+        } else if url.pathExtension == "gikh" {
+            result.append(url)
+        } else {
+            printError("gikh: not a .gikh file: \(url.path)")
+            return nil
+        }
+    }
+    result.sort { $0.path.unicodeScalars.lexicographicallyPrecedes($1.path.unicodeScalars) }
+    var seen = Set<[Unicode.Scalar]>()
+    return result.filter { seen.insert(Array($0.path.unicodeScalars)).inserted }
+}
+
+/// The prepass over `inputs` (docs/b-to-c.md §4.9), with the fallback table of `fallbackFiles`.
+func scanTargetFacts(_ inputs: [URL], fallbackFiles: [URL]) -> Result<TargetFacts, CommandFailure> {
+    let fallbacks: FallbackTable
+    switch loadFallbacks(fallbackFiles) {
+    case .success(let table): fallbacks = table
+    case .failure(let failure): return .failure(failure)
+    }
+    var files: [(path: String, text: String)] = []
+    for input in inputs {
+        guard let text = readText(input) else {
+            return .failure(CommandFailure(line: "gikh: cannot read \(input.path) as UTF-8"))
+        }
+        files.append((input.path, text))
+    }
+    let dictionaries = CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)
+    // One file at a time, so that an error names its file.
+    var facts: [(path: String, text: String)] = []
+    for file in files {
+        do {
+            _ = try TargetFacts.scan([file], dictionaries: dictionaries)
+            facts.append(file)
+        } catch {
+            let position = error.position
+            return .failure(
+                CommandFailure(line: "\(file.path):\(position.line):\(position.column): error: \(error.message)"))
+        }
+    }
+    do {
+        return .success(try TargetFacts.scan(facts, dictionaries: dictionaries))
+    } catch {
+        return .failure(CommandFailure(line: "gikh: \(error.message)"))
+    }
 }
 
 /// Built-in table merged with each fallback file in order (docs/b-to-c.md §4.4).
@@ -76,11 +166,10 @@ func modeC(_ options: BToCOptions) -> Result<ModeCFile, CommandFailure> {
     case .success(let table): fallbacks = table
     case .failure(let failure): return .failure(failure)
     }
+    var dictionaries = CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)
+    dictionaries.targetFacts = options.targetFacts
     do {
-        return .success(
-            try BToC.transpile(
-                source, gikhPath: input.path,
-                dictionaries: CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)))
+        return .success(try BToC.transpile(source, gikhPath: input.path, dictionaries: dictionaries))
     } catch {
         let position = error.position
         return .failure(
@@ -96,15 +185,21 @@ func writeFile(_ text: String, to url: URL) throws {
 
 // MARK: transpile-for-build
 
-/// `gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]...`
+/// `gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]... [--target-facts <file>]`
 func transpileForBuild(_ arguments: [String]) -> Int32 {
     var positional: [String] = []
     var fallbackFiles: [URL] = []
+    var factsFile: URL?
     var i = 0
     while i < arguments.count {
         if arguments[i] == "--fallbacks" {
             guard i + 1 < arguments.count else { fail("--fallbacks needs a file\n\(usage)", status: 64) }
             fallbackFiles.append(absoluteURL(arguments[i + 1]))
+            i += 2
+        } else if arguments[i] == "--target-facts" {
+            guard i + 1 < arguments.count else { fail("--target-facts needs a file\n\(usage)", status: 64) }
+            guard factsFile == nil else { fail("transpile-for-build takes one --target-facts\n\(usage)", status: 64) }
+            factsFile = absoluteURL(arguments[i + 1])
             i += 2
         } else {
             positional.append(arguments[i])
@@ -112,7 +207,18 @@ func transpileForBuild(_ arguments: [String]) -> Int32 {
         }
     }
     guard positional.count == 2 else {
-        fail("transpile-for-build takes <input.gikh> <output.swift> [--fallbacks <file.yaml>]...\n\(usage)", status: 64)
+        fail(
+            "transpile-for-build takes <input.gikh> <output.swift> [--fallbacks <file.yaml>]... [--target-facts <file>]\n\(usage)",
+            status: 64)
+    }
+    var facts = TargetFacts.empty
+    if let factsFile {
+        switch loadTargetFacts(factsFile) {
+        case .success(let loaded): facts = loaded
+        case .failure(let failure):
+            printError(failure.line)
+            return 1
+        }
     }
     let output = absoluteURL(positional[1])
     // The reserved stem in any case (D-0067). The tool sees one file; the plugin checks siblings.
@@ -120,7 +226,7 @@ func transpileForBuild(_ arguments: [String]) -> Int32 {
         printError("gikh: \(problem)")
         return 1
     }
-    switch modeC(BToCOptions(input: absoluteURL(positional[0]), fallbackFiles: fallbackFiles)) {
+    switch modeC(BToCOptions(input: absoluteURL(positional[0]), fallbackFiles: fallbackFiles, targetFacts: facts)) {
     case .failure(let failure):
         printError(failure.line)
         return 1
@@ -138,6 +244,73 @@ func transpileForBuild(_ arguments: [String]) -> Int32 {
     }
 }
 
+// MARK: target-facts
+
+/// The Swift file `gikh target-facts --stamp` writes: the facts as comment lines, so that the file
+/// changes exactly when the facts do. The build plugin declares it as the prepass's output and as
+/// an input of every per-file command (docs/b-to-c.md §9.1a).
+func targetFactsStamp(_ facts: TargetFacts) -> String {
+    var text = "// GENERATED by gikh target-facts. Do not edit. The facts of this target:\n"
+    for line in facts.text.split(separator: "\n", omittingEmptySubsequences: true) { text += "// " + line + "\n" }
+    return text
+}
+
+/// Writes `text` to `url` unless the file already holds exactly that, so that a build system sees
+/// a change only when there is one.
+func writeFileIfChanged(_ text: String, to url: URL) throws {
+    if let old = FileManager.default.contents(atPath: url.path), old == Data(text.utf8) { return }
+    try writeFile(text, to: url)
+}
+
+/// `gikh target-facts <file.gikh|dir>... -o <file> [--stamp <file.swift>] [--fallbacks <file.yaml>]...`
+/// (docs/b-to-c.md §8.4): the per-target prepass.
+func targetFactsCommand(_ arguments: [String]) -> Int32 {
+    var paths: [String] = []
+    var output: String?
+    var stamp: String?
+    var fallbackFiles: [URL] = []
+    var i = 0
+    while i < arguments.count {
+        let argument = arguments[i]
+        switch argument {
+        case "-o", "--stamp", "--fallbacks":
+            guard i + 1 < arguments.count else { fail("target-facts: \(argument) needs a value\n\(usage)", status: 64) }
+            if argument == "-o" {
+                guard output == nil else { fail("target-facts takes one -o\n\(usage)", status: 64) }
+                output = arguments[i + 1]
+            } else if argument == "--stamp" {
+                guard stamp == nil else { fail("target-facts takes one --stamp\n\(usage)", status: 64) }
+                stamp = arguments[i + 1]
+            } else {
+                fallbackFiles.append(absoluteURL(arguments[i + 1]))
+            }
+            i += 2
+        default:
+            if argument.hasPrefix("-") { fail("target-facts: unknown option '\(argument)'\n\(usage)", status: 64) }
+            paths.append(argument)
+            i += 1
+        }
+    }
+    guard !paths.isEmpty, let output else {
+        fail("target-facts takes <file.gikh|dir>... -o <file>\n\(usage)", status: 64)
+    }
+    guard let inputs = gikhInputs(paths, command: "target-facts") else { return 1 }
+    switch scanTargetFacts(inputs, fallbackFiles: fallbackFiles) {
+    case .failure(let failure):
+        printError(failure.line)
+        return 1
+    case .success(let facts):
+        do {
+            try writeFileIfChanged(facts.text, to: absoluteURL(output))
+            if let stamp { try writeFileIfChanged(targetFactsStamp(facts), to: absoluteURL(stamp)) }
+        } catch {
+            printError("gikh: cannot write \(output): \(error.localizedDescription)")
+            return 1
+        }
+        return 0
+    }
+}
+
 // MARK: compile
 
 /// The built ביבליאָטעק `gikh compile` links (D-0071): the umbrella module's `.swiftmodule` and
@@ -149,10 +322,17 @@ struct BibliotekLibrary {
     /// The umbrella's compiled module name (`ביבליאָטעק`).
     static var module: String { ModuleName.compiled(CompiledBibliotek.manifest.umbrella) }
 
-    /// The first file of the built library missing from `directory` (its `.swiftmodule`, then its
-    /// `lib….a`), or nil when the library is there.
+    /// The first file of the built library missing from `directory`, or nil when the library is
+    /// there (D-0080 item 4): the umbrella's `.swiftmodule`, its `lib….a` (an empty archive counts
+    /// as missing), then the `.swiftmodule` of every wrapper module the manifest lists.
     static func missingFile(in directory: URL) -> URL? {
-        [directory.appendingPathComponent(module + ".swiftmodule"), directory.appendingPathComponent("lib" + module + ".a")]
+        let umbrella = directory.appendingPathComponent(module + ".swiftmodule")
+        if !FileManager.default.fileExists(atPath: umbrella.path) { return umbrella }
+        let archive = directory.appendingPathComponent("lib" + module + ".a")
+        let size = (try? FileManager.default.attributesOfItem(atPath: archive.path)[.size] as? NSNumber)?.intValue ?? 0
+        if size == 0 { return archive }
+        return CompiledBibliotek.manifest.modules
+            .map { directory.appendingPathComponent($0.compiled + ".swiftmodule") }
             .first { !FileManager.default.fileExists(atPath: $0.path) }
     }
 
@@ -168,9 +348,12 @@ struct BibliotekLibrary {
     }
 }
 
-/// `gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]`
+/// `gikh compile <file.gikh|dir>... -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]`
+///
+/// Several files (or a directory of them) are one program: the prepass runs over all of them
+/// (docs/b-to-c.md §4.9), each becomes `<stem>.swift`, and top-level code belongs in `main.gikh`.
 func compile(_ arguments: [String]) -> Int32 {
-    var input: String?
+    var inputPaths: [String] = []
     var executable: String?
     var bibliotekDirectory: URL?
     var fallbackFiles: [URL] = []
@@ -195,17 +378,23 @@ func compile(_ arguments: [String]) -> Int32 {
             }
             i += 2
         default:
-            guard input == nil else { fail("compile takes one .gikh file\n\(usage)", status: 64) }
-            input = argument
+            inputPaths.append(argument)
             i += 1
         }
     }
-    guard let input, let executable else {
-        fail("compile takes <file.gikh> -o <executable>\n\(usage)", status: 64)
+    guard !inputPaths.isEmpty, let executable else {
+        fail("compile takes <file.gikh|dir>... -o <executable>\n\(usage)", status: 64)
     }
-    // The name of the file the build plugin generates (docs/bibliotek-generator.md §16.1 item 3).
-    if let problem = GikhBaseNames.problems(inGikhFiles: [absoluteURL(input).path]).first {
-        printError("gikh: \(problem)")
+    guard let inputs = gikhInputs(inputPaths, command: "compile") else { return 1 }
+    guard !inputs.isEmpty else {
+        printError("gikh: compile: no .gikh file in \(inputPaths.joined(separator: " "))")
+        return 1
+    }
+    // The name of the file the build plugin generates (docs/bibliotek-generator.md §16.1 item 3),
+    // and, for several files, base names that would give one generated file (D-0067).
+    let baseNameProblems = GikhBaseNames.problems(inGikhFiles: inputs.map(\.path))
+    if !baseNameProblems.isEmpty {
+        for problem in baseNameProblems { printError("gikh: \(problem)") }
         return 1
     }
 
@@ -232,24 +421,48 @@ func compile(_ arguments: [String]) -> Int32 {
             + "\(remedy), or pass --bibliotek <dir>"
     }
 
-    let file: ModeCFile
-    switch modeC(BToCOptions(input: absoluteURL(input), fallbackFiles: fallbackFiles)) {
+    // Only files in build form are built; then the prepass over all of them, then each file.
+    for input in inputs {
+        guard let source = readText(input) else {
+            printError("gikh: cannot read \(input.path) as UTF-8")
+            return 1
+        }
+        requireBuildForm(source, input: input)
+    }
+    let facts: TargetFacts
+    switch scanTargetFacts(inputs, fallbackFiles: fallbackFiles) {
     case .failure(let failure):
         printError(failure.line)
         return 1
-    case .success(let result): file = result
+    case .success(let scanned): facts = scanned
+    }
+    var files: [(name: String, file: ModeCFile)] = []
+    for input in inputs {
+        switch modeC(BToCOptions(input: input, fallbackFiles: fallbackFiles, targetFacts: facts)) {
+        case .failure(let failure):
+            printError(failure.line)
+            return 1
+        case .success(let result):
+            // One file is the whole program and may hold top-level code whatever its name.
+            let name = inputs.count == 1 ? "main" : input.deletingPathExtension().lastPathComponent
+            files.append((name + ".swift", result))
+        }
     }
 
     // Intermediate files go to a private temporary directory, removed on every exit path.
     let temporary = FileManager.default.temporaryDirectory
         .appendingPathComponent("gikh-compile-\(UUID().uuidString)", isDirectory: true)
     defer { try? FileManager.default.removeItem(at: temporary) }
-    let swiftFile = temporary.appendingPathComponent("main.swift")
-    do {
-        try writeFile(file.text, to: swiftFile)
-    } catch {
-        printError("gikh: cannot write \(swiftFile.path): \(error.localizedDescription)")
-        return 1
+    var swiftFiles: [String] = []
+    for (name, file) in files {
+        let swiftFile = temporary.appendingPathComponent(name)
+        do {
+            try writeFile(file.text, to: swiftFile)
+        } catch {
+            printError("gikh: cannot write \(swiftFile.path): \(error.localizedDescription)")
+            return 1
+        }
+        swiftFiles.append(swiftFile.path)
     }
     // When the library is linked, the implicit stdlib import comes with it (D-0071 item 2), as one
     // more file, so no Mode C line moves.
@@ -271,7 +484,7 @@ func compile(_ arguments: [String]) -> Int32 {
     let swiftc = Process()
     swiftc.executableURL = URL(fileURLWithPath: "/usr/bin/xcrun")
     swiftc.arguments =
-        ["swiftc", "-swift-version", "6", "-diagnostic-style=llvm", swiftFile.path, "-o", linked.path]
+        ["swiftc", "-swift-version", "6", "-diagnostic-style=llvm"] + swiftFiles + ["-o", linked.path]
         + libraryArguments + swiftcArguments
     // In the caller's working directory, so relative paths after `--` mean what the caller wrote
     // (D-0039 item 1); swiftc's own intermediate files go to TMPDIR, not here.
@@ -288,7 +501,7 @@ func compile(_ arguments: [String]) -> Int32 {
     let output = pipe.fileHandleForReading.readDataToEndOfFile()
     swiftc.waitUntilExit()
 
-    let rewriter = DiagnosticRewriter(sourceMaps: [file.sourceMap], keywords: KeywordTable.compiled)
+    let rewriter = DiagnosticRewriter(sourceMaps: files.map(\.file.sourceMap), keywords: KeywordTable.compiled)
     let text = String(decoding: output, as: UTF8.self)
     FileHandle.standardError.write(Data(rewriter.rewrite(output: text).utf8))
     guard swiftc.terminationStatus == 0 else {

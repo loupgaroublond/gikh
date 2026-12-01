@@ -18,10 +18,31 @@ public enum MacroSelectorDictionary {
         Namespace("#selector." + type.path)
     }
 
+    /// Built-in attributes B→C writes in English (`@escaping`): section `attributes:` (W09 P10).
+    public static let attributeNamespace = Namespace("#attribute")
+    /// Argument labels of declarations the compiler supplies (`subscript(keyPath:)`): section
+    /// `builtin-labels:` (W09 P9).
+    public static let builtinLabelNamespace = Namespace("#builtin-label")
+    /// Tuple labels declared by frameworks (`offset`, `element`): section `tuple-labels:` (W09 P11).
+    public static let tupleLabelNamespace = Namespace("#tuple-label")
+    /// The names Swift binds implicitly (`error`, `newValue`, `oldValue`): section
+    /// `implicit-names:` (W09 P8). Not fallbacks: Mode C writes the binding out in Yiddish, so
+    /// these entries carry no task.
+    public static let implicitNameNamespace = Namespace("#implicit-name")
+
+    /// The only English names an `implicit-names:` entry may have.
+    public static let implicitNames = ["error", "newValue", "oldValue"]
+
+    /// The optional sections after `macros` and `selectors`, in loading order.
+    static let nameSections: [(key: String, namespace: Namespace)] = [
+        ("attributes", attributeNamespace), ("builtin-labels", builtinLabelNamespace),
+        ("tuple-labels", tupleLabelNamespace), ("implicit-names", implicitNameNamespace),
+    ]
+
     /// One loaded entry: the dictionary entry and the task that tracks it.
     public struct Entry: Hashable, Sendable {
         public var entry: DictionaryEntry
-        /// The task file id, `"0052"`.
+        /// The task file id, `"0052"`; empty for an implicit name.
         public var task: String
         /// `arguments: english`: inside this macro's arguments, members of ביבליאטעק types are
         /// written in English (BG §12.3). Always false for selectors.
@@ -34,8 +55,9 @@ public enum MacroSelectorDictionary {
         }
     }
 
-    /// Loads and validates dictionary 5 (BG §12.1): `macros` entries first, then `selectors`,
-    /// each in file order, with `dictionary: .macrosAndSelectors` and the `-` line as location.
+    /// Loads and validates dictionary 5 (BG §12.1): `macros` entries first, then `selectors`, then
+    /// the optional `attributes`, `builtin-labels`, `tuple-labels` and `implicit-names`, each in
+    /// file order, with `dictionary: .macrosAndSelectors` and the `-` line as location.
     /// Then the entries go through ``NameMap/init(entries:)`` (a failure is
     /// ``BibliotekError/nameMap(_:)``); callers merge them with dictionaries 1–3 in one ``NameMap``.
     public static func load(_ source: SourceText) throws(BibliotekError) -> [Entry] {

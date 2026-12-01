@@ -63,6 +63,9 @@ struct ReadDeclaration {
     // Types.
     var genericArguments: String?
     var isProtocol = false
+    /// A protocol: the protocols it inherits from that belong to a configured group, as type
+    /// namespaces (`Kit.Command`), in interface order (BG §9.2a; W09 Q9).
+    var parents: [Namespace] = []
     var isAssociatedType = false
     /// The kind of the type `T` (`class`, `struct`, `enum`, `protocol`, `actor`) when known here.
     var parentKind: String?
@@ -527,6 +530,14 @@ private final class Reader {
             declaringModule: context.module, typePath: context.path, extensionWhere: nil)
         read.attributes = availability.map { InterfaceReading.fragment($0) }
         read.isProtocol = info.kind == "protocol"
+        if info.kind == "protocol" {
+            for inherited in info.inheritance?.inheritedTypes ?? [] {
+                guard let (parentModule, parentPath) = resolve(inherited.type), let parentGroup = groupName(of: parentModule)
+                else { continue }
+                let parent = Namespace(([parentGroup] + parentPath).joined(separator: "."))
+                if !read.parents.contains(parent) { read.parents.append(parent) }
+            }
+        }
         read.parentKind = context.parentKind
         if info.kind != "protocol" {
             read.genericClause = info.genericClause.map { InterfaceReading.fragment($0) }

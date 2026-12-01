@@ -19,16 +19,21 @@ public struct ModeCDictionaries: Sendable {
     /// namespace. The CLI computes it with ``BibliotekManifest/variadicEntries(converter:)`` from
     /// the compiled lexicon. Empty: none.
     public var variadics: [DictionaryEntry]
+    /// What the per-target prepass found in all the `.gikh` files of the target (docs/b-to-c.md
+    /// §4.9; W09 P7(d)). ``TargetFacts/empty``: B→C knows only the file it converts.
+    public var targetFacts: TargetFacts
 
     public init(
         keywords: KeywordTable, fallbacks: FallbackTable, bibliotek: BibliotekManifest? = nil,
-        macros: [MacroSelectorDictionary.Entry] = [], variadics: [DictionaryEntry] = []
+        macros: [MacroSelectorDictionary.Entry] = [], variadics: [DictionaryEntry] = [],
+        targetFacts: TargetFacts = .empty
     ) {
         self.keywords = keywords
         self.fallbacks = fallbacks
         self.bibliotek = bibliotek
         self.macros = macros
         self.variadics = variadics
+        self.targetFacts = targetFacts
     }
 }
 
@@ -49,10 +54,72 @@ public struct ModeCFile: Sendable {
     public let text: String
     /// One entry per Mode C token (docs/b-to-c.md, "The source map").
     public let sourceMap: SourceMap
+    /// One per `fallback` entry of ``sourceMap``, in the same order (docs/b-to-c.md §4.11).
+    public let fallbacks: [FallbackUse]
 
-    public init(text: String, sourceMap: SourceMap) {
+    public init(text: String, sourceMap: SourceMap, fallbacks: [FallbackUse] = []) {
         self.text = text
         self.sourceMap = sourceMap
+        self.fallbacks = fallbacks
+    }
+}
+
+/// One English fallback token B→C wrote: one per `fallback` source-map entry, in the same order
+/// (docs/b-to-c.md §4.11; W09 P12).
+public struct FallbackUse: Hashable, Sendable {
+    /// The Mode B position of the token (`SourceMapEntry.gikhLine`/`gikhColumn`: 1-based, the
+    /// column in Unicode scalars). An inserted label (empty `gikhText`) has the position of the
+    /// parameter name it was inserted before.
+    public var line: Int
+    public var column: Int
+    /// `requirement`, `override`, `enum-case-pattern`, `variadic`, `macro`, `macro-argument`,
+    /// `selector`, `attribute`, `builtin-label` or `tuple-label`.
+    public var fallbackClass: String
+    /// The id of the task that tracks it; empty when no table names one.
+    public var task: String
+    /// The Mode C text (`SourceMapEntry.swiftText`).
+    public var english: String
+    /// The Mode B text (`gikhText`); for an inserted label, the Mode B parameter name it stands
+    /// before.
+    public var yiddish: String
+
+    public init(line: Int, column: Int, fallbackClass: String, task: String, english: String, yiddish: String) {
+        self.line = line
+        self.column = column
+        self.fallbackClass = fallbackClass
+        self.task = task
+        self.english = english
+        self.yiddish = yiddish
+    }
+}
+
+/// The fallback report of `gikh to-hybrid … --fallback-report <file.tsv>` (docs/b-to-c.md §4.11).
+public enum FallbackReport {
+
+    /// One line per use, `file⟶line⟶column⟶class⟶task⟶english⟶yiddish` + `\n`, no header. Rows
+    /// are sorted by the file path's UTF-8 bytes, then line, then column (otherwise the order
+    /// given is kept); every field is escaped as in the source map. No uses: the empty text.
+    public static func render(_ files: [(path: String, fallbacks: [FallbackUse])]) -> String {
+        var rows: [(path: String, use: FallbackUse)] = []
+        for file in files {
+            for use in file.fallbacks { rows.append((file.path, use)) }
+        }
+        let sorted = rows.enumerated().sorted { a, b in
+            let (x, y) = (a.element, b.element)
+            if !x.path.utf8.elementsEqual(y.path.utf8) { return x.path.utf8.lexicographicallyPrecedes(y.path.utf8) }
+            if x.use.line != y.use.line { return x.use.line < y.use.line }
+            if x.use.column != y.use.column { return x.use.column < y.use.column }
+            return a.offset < b.offset
+        }
+        var text = ""
+        for (_, row) in sorted {
+            let fields = [
+                row.path, String(row.use.line), String(row.use.column), row.use.fallbackClass, row.use.task,
+                row.use.english, row.use.yiddish,
+            ]
+            text += fields.map(SourceMap.escaped).joined(separator: "\t") + "\n"
+        }
+        return text
     }
 }
 

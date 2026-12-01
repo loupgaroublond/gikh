@@ -9,8 +9,8 @@ public enum CToBError: Error, Hashable, Sendable {
     case headerMismatch
     /// `SlashFlip.toModeB` refused the body.
     case slashes(ModeBError)
-    /// A `module` or `fallback` entry whose position holds no Mode C token with its `swiftText`,
-    /// or that no token used.
+    /// A `module` or `fallback` entry, or the entry of an inserted token, whose position holds no
+    /// Mode C token with its `swiftText`, or that no token used.
     case sourceMapMismatch(SourceMapEntry)
 }
 
@@ -21,7 +21,8 @@ public enum CToB {
     /// 1. drop the header line (it must match the map's `gikhPath`);
     /// 2. `SlashFlip.toModeB` on the rest;
     /// 3. with swift-syntax (internally): a token at the position of a `module` or `fallback` map
-    ///    entry is written as its `gikhText`; a keyword token whose text is a row's `english` as
+    ///    entry is written as its `gikhText`; a token at the position of an entry with an empty
+    ///    `gikhText` (a token B→C inserted) is removed with the one space B→C wrote beside it; a keyword token whose text is a row's `english` as
     ///    that row's `yiddish`; an identifier `Type`/`Protocol` that is a member access's name as
     ///    the table's Yiddish for it; an identifier that is a declaration modifier's detail
     ///    (`private(set)`) and is a row's `english`, as that row's `yiddish`; every other token as
@@ -91,7 +92,11 @@ public enum CToB {
             if position.column == 1, lineStartUTF8[position.line] == nil { lineStartUTF8[position.line] = position.utf8Offset }
         }
 
-        let restored = sourceMap.entries.enumerated().filter { $0.element.kind == .module || $0.element.kind == .fallback }
+        // Restored: `module` and `fallback` entries, and every token B→C inserted (an entry of any
+        // kind with an empty `gikhText`, docs/b-to-c.md §5.1a).
+        let restored = sourceMap.entries.enumerated().filter {
+            $0.element.kind == .module || $0.element.kind == .fallback || $0.element.gikhText.isEmpty
+        }
         var entryAt: [LineColumn: Int] = [:]
         for (index, entry) in restored where entryAt[LineColumn(line: entry.swiftLine, column: entry.swiftColumn)] == nil {
             entryAt[LineColumn(line: entry.swiftLine, column: entry.swiftColumn)] = index
@@ -116,7 +121,21 @@ public enum CToB {
                 let entry = sourceMap.entries[index]
                 guard HebrewText.sameScalars(entry.swiftText, text) else { throw .sourceMapMismatch(entry) }
                 used.insert(index)
-                result.append(Replacement(range: start..<end, text: entry.gikhText))
+                var range = start..<end
+                if entry.gikhText.isEmpty {
+                    // An inserted token goes with the one space B→C wrote beside it: after an
+                    // inserted label, before an inserted keyword or name; none beside `(` and `)`.
+                    switch entry.kind {
+                    case .fallback:
+                        if end < scalars.count, scalars[end] == " " { range = start..<(end + 1) }
+                    case .keyword, .name:
+                        let floor = result.last?.range.upperBound ?? 0
+                        if start > floor, scalars[start - 1] == " " { range = (start - 1)..<end }
+                    case .module, .text:
+                        break
+                    }
+                }
+                result.append(Replacement(range: range, text: entry.gikhText))
                 continue
             }
 

@@ -15,6 +15,8 @@ private struct TranspileOptions {
     var lexicon: String?
     var indexStore: String?
     var fallbacks: [String] = []
+    var targetFacts: String?
+    var fallbackReport: String?
 }
 
 /// Parses the options a command accepts; nil after printing a usage error.
@@ -40,6 +42,8 @@ private func parseOptions(_ arguments: [String], command: String, accepts: Set<S
             case "--lexicon": options.lexicon = value
             case "--index-store": options.indexStore = value
             case "--fallbacks": options.fallbacks.append(value)
+            case "--target-facts": options.targetFacts = value
+            case "--fallback-report": options.fallbackReport = value
             default: break
             }
             i += 2
@@ -454,7 +458,8 @@ func toEnglishCommand(_ arguments: [String]) -> Int32 {
 // MARK: gikh to-hybrid
 
 /// `gikh to-hybrid <path>... [-o <dir>] [--fallbacks <file.yaml>]... [--project <dir>] [--module <name>]
-/// [--lexicon <dir>]` (AB §8.4). Returns the exit status.
+/// [--lexicon <dir>] [--target-facts <file>] [--fallback-report <file.tsv>]` (AB §8.4; docs/b-to-c.md
+/// §8.5). Returns the exit status.
 func toHybridCommand(_ arguments: [String]) -> Int32 {
     // docs/tooling.md §6: `gikh to-hybrid <file>` writes the Mode C reader's copy of one file to
     // standard output, without the `#sourceLocation` line (and without a source map).
@@ -465,7 +470,8 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
     }
     guard
         let options = parseOptions(
-            arguments, command: "to-hybrid", accepts: ["-o", "--project", "--module", "--lexicon", "--fallbacks"])
+            arguments, command: "to-hybrid",
+            accepts: ["-o", "--project", "--module", "--lexicon", "--fallbacks", "--target-facts", "--fallback-report"])
     else { return 64 }
     let (files, missing) = inputFiles(options.paths)
     guard let output = options.output else {
@@ -480,7 +486,17 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
         printError(failure.line)
         return 1
     }
+    var dictionaries = CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)
+    if let path = options.targetFacts {
+        switch loadTargetFacts(absoluteURL(path)) {
+        case .success(let facts): dictionaries.targetFacts = facts
+        case .failure(let failure):
+            printError(failure.line)
+            return 1
+        }
+    }
     var failed = false
+    var report: [(path: String, fallbacks: [FallbackUse])] = []
     for path in missing {
         printError("\(path):1:1: error: no such file or directory")
         failed = true
@@ -524,15 +540,16 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
             continue
         }
         do {
-            let modeC = try BToC.transpile(
-                modeB, gikhPath: gikhPath,
-                dictionaries: CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks))
+            let modeC = try BToC.transpile(modeB, gikhPath: gikhPath, dictionaries: dictionaries)
             if !emit(modeC.text, to: swiftURL) || !emit(modeC.sourceMap.serialized(), to: mapURL) { failed = true }
+            report.append((gikhPath, modeC.fallbacks))
         } catch {
             printError("\(file.display):\(error.position.line):\(error.position.column): error: \(error.message)")
             failed = true
         }
     }
+    // One row per English fallback token of every converted Mode B input (docs/b-to-c.md §4.11).
+    if let path = options.fallbackReport, !emit(FallbackReport.render(report), to: absoluteURL(path)) { failed = true }
     return failed ? 1 : 0
 }
 

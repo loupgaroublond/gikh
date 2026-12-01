@@ -4,7 +4,9 @@ enum MacroSelectorLoader {
 
     static func load(_ source: SourceText) throws(BibliotekError) -> [MacroSelectorDictionary.Entry] {
         let file = try BibliotekYAML(source)
-        let top = try file.topLevel(known: ["format", "macros", "selectors"], required: ["macros", "selectors"])
+        let top = try file.topLevel(
+            known: ["format", "macros", "selectors"] + MacroSelectorDictionary.nameSections.map(\.key),
+            required: ["macros", "selectors"])
         var result: [MacroSelectorDictionary.Entry] = []
         for item in try file.items(top["macros"]!, key: "macros") {
             try item.checkKeys(
@@ -41,6 +43,29 @@ enum MacroSelectorLoader {
                     namespace: MacroSelectorDictionary.selectorNamespace(of: Namespace(type)), english: english,
                     yiddish: yiddish, location: item.location),
                 task: task, argumentsInEnglish: false))
+        }
+        // The sections W09 added (BG §12.1a): optional, in this fixed order, each in file order.
+        for section in MacroSelectorDictionary.nameSections {
+            guard let node = top[section.key] else { continue }
+            let hasTask = section.namespace != MacroSelectorDictionary.implicitNameNamespace
+            for item in try file.items(node, key: section.key) {
+                try item.checkKeys(
+                    known: hasTask ? ["english", "yiddish", "task"] : ["english", "yiddish"],
+                    required: hasTask ? ["english", "yiddish", "task"] : ["english", "yiddish"])
+                let englishText = try item.string("english") ?? ""
+                guard SignatureGrammar.isASCIIIdentifier(englishText) else {
+                    throw .invalidValue(item.location, key: "english", problem: "not an identifier")
+                }
+                if !hasTask, !MacroSelectorDictionary.implicitNames.contains(englishText) {
+                    throw .invalidValue(item.location, key: "english", problem: "not an implicit name")
+                }
+                let (english, yiddish) = try names(item)
+                result.append(MacroSelectorDictionary.Entry(
+                    entry: DictionaryEntry(
+                        dictionary: .macrosAndSelectors, namespace: section.namespace, english: english,
+                        yiddish: yiddish, location: item.location),
+                    task: hasTask ? try task(item) : "", argumentsInEnglish: false))
+            }
         }
         do {
             _ = try NameMap(entries: result.map(\.entry))

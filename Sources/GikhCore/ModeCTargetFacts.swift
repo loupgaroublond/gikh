@@ -1,0 +1,324 @@
+// The per-target prepass of B→C (docs/b-to-c.md §4.9; W09 P7(d), plan Q10; D-0082 items 4 and 5):
+// what converting one `.gikh` file needs to know about the other files of its target.
+
+import SwiftParser
+import SwiftSyntax
+
+/// Why a facts file was refused: the 1-based number of the first bad line. A last line without its
+/// line feed is bad; an empty text is line 1.
+public enum TargetFactsError: Error, Hashable, Sendable {
+    case malformed(line: Int)
+}
+
+/// What per-file B→C needs to know about the whole target (the per-target prepass).
+public struct TargetFacts: Hashable, Sendable {
+
+    /// A property of a project type that B→C writes in English (a requirement fallback).
+    public struct RenamedProperty: Hashable, Sendable {
+        /// The type as written in Mode B; a nested type as its path joined with `.`.
+        public var type: String
+        public var yiddish: String
+        public var english: String
+
+        public init(type: String, yiddish: String, english: String) {
+            self.type = type
+            self.yiddish = yiddish
+            self.english = english
+        }
+    }
+
+    public var properties: [RenamedProperty]
+    /// The structs among `properties`' types that have a synthesized memberwise initializer (no
+    /// `init` declared in the struct's own body), in declaration order.
+    public var memberwiseTypes: [String]
+
+    /// A member declaration of the program (D-0080; task 0120).
+    public struct OwnMember: Hashable, Sendable {
+        /// `func`, `init` or `var`.
+        public var kind: String
+        /// The Yiddish signature as the `override` rule forms it (docs/b-to-c.md §4.7):
+        /// `צייכן(_:)`, `(ראם:)`, a variable's name.
+        public var signature: String
+
+        public init(kind: String, signature: String) {
+            self.kind = kind
+            self.signature = signature
+        }
+    }
+
+    /// Every name declared at file scope or directly in a member block (of any type, extension or
+    /// nested type), in any file of the target: functions, each identifier binding of a
+    /// `var`/`let`, enum cases, types, typealiases, associated types. Not parameters, locals,
+    /// closure parameters or generic parameters. Unique, sorted by Unicode scalar values.
+    public var declaredNames: [String]
+    /// Member declarations without `override` (an `init`: without `override`/`required`), in any
+    /// file. Unique, sorted by kind, then signature, by scalar values.
+    public var ownMembers: [OwnMember]
+    /// The names of enum cases and of `static`/`class` members (variables and functions) declared
+    /// in member blocks, in any file. Unique, sorted by scalar values.
+    public var ownCases: [String]
+
+    public init(
+        properties: [RenamedProperty] = [], memberwiseTypes: [String] = [], declaredNames: [String] = [],
+        ownMembers: [OwnMember] = [], ownCases: [String] = []
+    ) {
+        self.properties = properties
+        self.memberwiseTypes = memberwiseTypes
+        self.declaredNames = declaredNames
+        self.ownMembers = ownMembers
+        self.ownCases = ownCases
+    }
+
+    public static let empty = TargetFacts()
+
+    /// The first line of a facts file.
+    public static let header = "gikh-target-facts 1"
+
+    /// The prepass over every `.gikh` file of one target, `files` as (gikh path, Mode B text) in
+    /// the order given. Throws the first file's B→C error.
+    ///
+    /// A renamed property is a `let`/`var` binding with an identifier pattern, declared directly
+    /// in the body of a project struct, class, enum or actor T or of an extension of T, whose
+    /// name is a requirement member (a dictionary-2 `var` requirement, or a fallback-table entry)
+    /// of a protocol reached, with the manifest's parents, from the conformances T lists in its
+    /// declaration or in any of its extensions, in any file. A protocol that a file of the target
+    /// declares is the program's own and gives nothing.
+    public static func scan(
+        _ files: [(path: String, text: String)], dictionaries: ModeCDictionaries
+    ) throws(BToCError) -> TargetFacts {
+        typealias Scalars = [Unicode.Scalar]
+        struct Declared {
+            var type: String
+            var names: [String]
+        }
+        var declaredTypes = Set<Scalars>()
+        var inherited: [Scalars: [Scalars]] = [:]
+        var declared: [Declared] = []
+        var structsWithoutInitializer: [String] = []
+        var declaredNames = Set<Scalars>()
+        var ownMembers = Set<[Scalars]>()
+        var ownCases = Set<Scalars>()
+
+        for file in files {
+            let lexed: LexedModeB
+            do {
+                lexed = try ModeBLexer(keywords: dictionaries.keywords).lex(file.text)
+            } catch {
+                throw .modeB(error)
+            }
+            let tree = Parser.parse(source: lexed.output)
+            let rules = ModeCRuleFile(tree: tree, tokens: lexed.tokens, names: ModeBRoles.parse(lexed, tree: tree).names)
+            declaredTypes.formUnion(rules.declaredTypes)
+            let shared = SharedDeclarations(file: rules)
+            shared.walk(tree)
+            declaredNames.formUnion(shared.names)
+            ownMembers.formUnion(shared.members)
+            ownCases.formUnion(shared.cases)
+            for block in ModeCTypeBlock.all(in: rules) {
+                inherited[Array(block.path.unicodeScalars), default: []] += block.inherited
+                declared.append(Declared(type: block.path, names: block.properties.map { rules.modeB($0) ?? $0.text }))
+                if block.isStruct, !block.declaresInitializer { structsWithoutInitializer.append(block.path) }
+            }
+        }
+
+        let index = RequirementIndex(dictionaries: dictionaries)
+        var facts = TargetFacts()
+        var renamedTypes = Set<Scalars>()
+        for item in declared {
+            let type = Array(item.type.unicodeScalars)
+            guard let listed = inherited[type], !listed.isEmpty else { continue }
+            let names = index.properties(inherited: listed, declaredTypes: declaredTypes)
+            for name in item.names {
+                guard let english = names[Array(name.unicodeScalars)], !HebrewText.sameScalars(english, name) else {
+                    continue
+                }
+                let property = RenamedProperty(type: item.type, yiddish: name, english: english)
+                if !facts.properties.contains(where: { $0.sameScalars(as: property) }) {
+                    facts.properties.append(property)
+                    renamedTypes.insert(type)
+                }
+            }
+        }
+        var seen = Set<Scalars>()
+        for type in structsWithoutInitializer {
+            let key = Array(type.unicodeScalars)
+            if renamedTypes.contains(key), seen.insert(key).inserted { facts.memberwiseTypes.append(type) }
+        }
+        func text(_ scalars: Scalars) -> String { String(String.UnicodeScalarView(scalars)) }
+        func sorted(_ set: Set<Scalars>) -> [String] {
+            set.sorted { $0.lexicographicallyPrecedes($1) }.map(text)
+        }
+        facts.declaredNames = sorted(declaredNames)
+        facts.ownCases = sorted(ownCases)
+        facts.ownMembers = ownMembers
+            .sorted { a, b in
+                a[0] == b[0] ? a[1].lexicographicallyPrecedes(b[1]) : a[0].lexicographicallyPrecedes(b[0])
+            }
+            .map { OwnMember(kind: text($0[0]), signature: text($0[1])) }
+        return facts
+    }
+
+    /// The file the build plugin writes and passes to every per-file command: UTF-8, `\n` line
+    /// ends; the line `gikh-target-facts 1`; one line `property⟶type⟶yiddish⟶english` per renamed
+    /// property; one line `memberwise⟶type` per memberwise type; then one line `declared⟶name`,
+    /// `own-member⟶kind⟶signature` and `own-case⟶name` per item of the three lists. Fields are
+    /// escaped as in the source map (`\\`, `\t`, `\n`, `\r`).
+    public var text: String {
+        var text = Self.header + "\n"
+        for property in properties {
+            text += ["property", property.type, property.yiddish, property.english].map(SourceMap.escaped)
+                .joined(separator: "\t") + "\n"
+        }
+        for type in memberwiseTypes { text += "memberwise\t" + SourceMap.escaped(type) + "\n" }
+        for name in declaredNames { text += "declared\t" + SourceMap.escaped(name) + "\n" }
+        for member in ownMembers {
+            text += "own-member\t" + SourceMap.escaped(member.kind) + "\t" + SourceMap.escaped(member.signature) + "\n"
+        }
+        for name in ownCases { text += "own-case\t" + SourceMap.escaped(name) + "\n" }
+        return text
+    }
+
+    /// The line kinds in the order they are written, with their number of fields.
+    private static let lineKinds: [(name: String, fields: Int)] = [
+        ("property", 3), ("memberwise", 1), ("declared", 1), ("own-member", 2), ("own-case", 1),
+    ]
+
+    /// Reads ``text`` back. Anything else is refused: an unknown line, a wrong number of fields, an
+    /// empty field, a kind out of order, an `own-member` that is no `func`, `init` or `var`.
+    public static func parse(_ text: String) throws(TargetFactsError) -> TargetFacts {
+        var lines: [[Unicode.Scalar]] = [[]]
+        for scalar in text.unicodeScalars {
+            if scalar == "\n" { lines.append([]) } else { lines[lines.count - 1].append(scalar) }
+        }
+        // `lines.last` is what follows the last line feed: empty in a well-formed file.
+        guard lines.count >= 2, lines[0].elementsEqual(header.unicodeScalars) else {
+            throw .malformed(line: 1)
+        }
+        var facts = TargetFacts()
+        var section = 0
+        for number in 1..<(lines.count - 1) {
+            let fields = lines[number].split(separator: "\t", omittingEmptySubsequences: false)
+            var values: [String] = []
+            for field in fields.dropFirst() {
+                guard let value = SourceMap.unescaped(field), !value.isEmpty else { throw .malformed(line: number + 1) }
+                values.append(value)
+            }
+            let kind = String(String.UnicodeScalarView(fields[0]))
+            guard let index = lineKinds.firstIndex(where: { $0.name == kind }), index >= section,
+                values.count == lineKinds[index].fields
+            else { throw .malformed(line: number + 1) }
+            section = index
+            switch index {
+            case 0: facts.properties.append(RenamedProperty(type: values[0], yiddish: values[1], english: values[2]))
+            case 1: facts.memberwiseTypes.append(values[0])
+            case 2: facts.declaredNames.append(values[0])
+            case 3:
+                guard ["func", "init", "var"].contains(values[0]) else { throw .malformed(line: number + 1) }
+                facts.ownMembers.append(OwnMember(kind: values[0], signature: values[1]))
+            default: facts.ownCases.append(values[0])
+            }
+        }
+        guard lines[lines.count - 1].isEmpty else { throw .malformed(line: lines.count) }
+        return facts
+    }
+}
+
+extension TargetFacts.RenamedProperty {
+    fileprivate func sameScalars(as other: TargetFacts.RenamedProperty) -> Bool {
+        HebrewText.sameScalars(type, other.type) && HebrewText.sameScalars(yiddish, other.yiddish)
+            && HebrewText.sameScalars(english, other.english)
+    }
+}
+
+/// What one file declares that other files of its target can refer to (D-0080 item 1).
+private final class SharedDeclarations: SyntaxVisitor {
+    typealias Scalars = [Unicode.Scalar]
+    let file: ModeCRuleFile
+    var names = Set<Scalars>()
+    /// `[kind, signature]` pairs.
+    var members = Set<[Scalars]>()
+    var cases = Set<Scalars>()
+
+    init(file: ModeCRuleFile) {
+        self.file = file
+        super.init(viewMode: .sourceAccurate)
+    }
+
+    /// Declared at file scope or directly in a member block (also inside `#if` there).
+    private func isShared(_ node: some SyntaxProtocol) -> Bool {
+        var current = Syntax(node)
+        while let parent = current.parent {
+            if parent.is(SourceFileSyntax.self) || parent.is(MemberBlockSyntax.self) { return true }
+            guard parent.is(CodeBlockItemSyntax.self) || parent.is(CodeBlockItemListSyntax.self)
+                || parent.is(MemberBlockItemSyntax.self) || parent.is(MemberBlockItemListSyntax.self)
+                || parent.is(IfConfigDeclSyntax.self) || parent.is(IfConfigClauseListSyntax.self)
+                || parent.is(IfConfigClauseSyntax.self)
+            else { return false }
+            current = parent
+        }
+        return false
+    }
+
+    private func declare(_ token: TokenSyntax, in node: some SyntaxProtocol) {
+        if isShared(node) { names.insert(file.name(token)) }
+    }
+
+    override func visit(_ node: FunctionDeclSyntax) -> SyntaxVisitorContinueKind {
+        declare(node.name, in: node)
+        return .visitChildren
+    }
+    override func visit(_ node: VariableDeclSyntax) -> SyntaxVisitorContinueKind {
+        if isShared(node) {
+            for binding in node.bindings {
+                for token in binding.pattern.tokens(viewMode: .sourceAccurate)
+                where token.keyPathInParent == \IdentifierPatternSyntax.identifier {
+                    names.insert(file.name(token))
+                }
+            }
+        }
+        return .visitChildren
+    }
+    override func visit(_ node: EnumCaseElementSyntax) -> SyntaxVisitorContinueKind {
+        names.insert(file.name(node.name))
+        cases.insert(file.name(node.name))
+        return .visitChildren
+    }
+    override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind {
+        declare(node.name, in: node)
+        return .visitChildren
+    }
+    override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind {
+        declare(node.name, in: node)
+        return .visitChildren
+    }
+    override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind {
+        declare(node.name, in: node)
+        return .visitChildren
+    }
+    override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind {
+        declare(node.name, in: node)
+        return .visitChildren
+    }
+    override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind {
+        declare(node.name, in: node)
+        return .visitChildren
+    }
+    override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind {
+        declare(node.name, in: node)
+        return .visitChildren
+    }
+    override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind {
+        declare(node.name, in: node)
+        return .visitChildren
+    }
+
+    override func visit(_ node: MemberBlockSyntax) -> SyntaxVisitorContinueKind {
+        for member in FallbackContextRules.members(of: node, modeB: file.modeB) {
+            if !member.overrides {
+                members.insert([Array(member.kind.rawValue.unicodeScalars), member.signature])
+            }
+            if member.isStatic, let name = member.name { cases.insert(file.name(name)) }
+        }
+        return .visitChildren
+    }
+}

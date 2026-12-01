@@ -168,7 +168,8 @@ enum BToAConverter {
             for token in lexed.tokens where token.kind == .word || token.kind == .poundKeyword {
                 tokens[LineColumn(line: token.range.start.line, column: token.range.start.column)] = token.text
             }
-            let mapped = map.entries.filter { $0.kind != .text }
+            // Tokens B→C inserted (an empty `gikhText`, docs/b-to-c.md §5.1a) stand for no Mode B token.
+            let mapped = map.entries.filter { $0.kind != .text && !$0.gikhText.isEmpty }
             guard mapped.count == tokens.count else { return false }
             return mapped.allSatisfy { entry in
                 guard let text = tokens[LineColumn(line: entry.gikhLine, column: entry.gikhColumn)] else { return false }

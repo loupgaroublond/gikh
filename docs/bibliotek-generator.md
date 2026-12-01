@@ -754,6 +754,21 @@ the classes used in `entries` or `unwrapped`, in `FallbackClass` order. `entries
 One entry per wrapped (namespace, English signature), whatever the number of overloads; this
 is what `NameMap` needs (it rejects two entries with one English signature in a namespace).
 
+### 9.2a `parents:` on protocol entries (W09 P7 b; plan Q9; D-0082)
+
+The type entry of a protocol records the protocols its interface declaration inherits from, so
+that B→C reaches a refined protocol's requirements (docs/b-to-c.md §4.8):
+`…, kind: type, generic: false, parents: ["ArgumentParser.ParsableCommand"]}`.
+
+- **Generator.** For each inherited type of the protocol's declaration that resolves (as extended
+  and inherited types do, BG §6.2) to a module of a configured group: `<group>.<type path>`, in
+  interface order, each once. Types outside every group and `AnyObject` are left out. Whether the
+  parent is itself selected does not matter. Other kinds of type record none.
+- **Text.** `parents: [...]` is the last key of the entry and is written only when the list is
+  not empty, so a manifest without refinement is byte for byte what it was.
+- **Reader.** The key is accepted on `kind: type` entries only; each item must be a namespace.
+  `ManifestEntry.parents` is `[]` otherwise.
+
 ### 9.3 Dictionary 2 as `DictionaryEntry` values
 
 `BibliotekManifest.dictionaryEntries`: first one entry per module, namespace `#module`, english
@@ -874,6 +889,31 @@ strict-map rules within the file (`NameMap(entries:)`; a failure is
 `#selector` writes the member: `load` for a method with no parameters, `terminate(_:)` otherwise.
 The same Yiddish word may be a macro and a type (`״צושטאַנד` is `State` the macro and `State` the struct): different namespaces. Every Yiddish word must be in
 canonical or suggested (W07.4's check includes dictionary 5).
+
+### 12.1a The sections W09 added (D-0073 Q5 to Q8; D-0082 items 6 and 8)
+
+Four optional top-level lists after `selectors`, loaded in this fixed order after the macros and
+selectors, each in file order, into the entry list `MacroSelectorDictionary.load` returns:
+
+| Section | Namespace | Entry | B→C (docs/b-to-c.md) |
+|---|---|---|---|
+| `attributes:` | `#attribute` | `{english, yiddish, task}` | §4.14 |
+| `builtin-labels:` | `#builtin-label` | `{english, yiddish, task}` | §4.15 |
+| `tuple-labels:` | `#tuple-label` | `{english, yiddish, task}` | §4.16 |
+| `implicit-names:` | `#implicit-name` | `{english, yiddish}` | §4.13 |
+
+`english` must be a plain identifier (`not an identifier`), and `yiddish` a plain name in stored
+form. `task` is required in the first three and refused in `implicit-names:` (those entries are
+not fallbacks; they load with task `""`), whose `english` may only be `error`, `newValue` or
+`oldValue` (`not an implicit name`). The strict name map applies per namespace. A file without
+these sections loads as before.
+
+The real file's entries are **generated, not typed**: each Yiddish name is what A→B writes for the
+English name in that role with the compiled lexicon (`evidence/W09/btoc-dictionary5-gen.py`), so a
+word that changes in the lexicon cannot silently disable a rule. A name the lexicon cannot convert
+has no entry until it can. Today that is `autoclosure` and `unknown` (A→B leaves them English, so
+Mode C is right without an entry) and `discardableResult` (A→B writes it half translated because
+`discardable` has no word; such an attribute does not compile until the word exists).
 
 ### 12.2 Why these are dictionary 5 and not wrappers
 

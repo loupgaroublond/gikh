@@ -4,8 +4,9 @@ import GikhCore
 // The gikh CLI. Hand-parsed for now (swift-argument-parser comes in a later waypoint).
 
 let usage = """
-    usage: gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]...
-           gikh compile <file.gikh> -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]
+    usage: gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]... [--target-facts <file>]
+           gikh target-facts <file.gikh|dir>... -o <file> [--stamp <file.swift>] [--fallbacks <file.yaml>]...
+           gikh compile <file.gikh|dir>... -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]
            gikh fmt <path>...
            gikh fmt -
            gikh verify <path>...
@@ -13,6 +14,7 @@ let usage = """
            gikh to-english <path>... [-o <dir>] [--project <dir> --module <name>] [--lexicon <dir>] [--index-store <dir>]
            gikh to-hybrid <file>
            gikh to-hybrid <path>... -o <dir> [--fallbacks <file.yaml>]... [--project <dir> --module <name>] [--lexicon <dir>]
+                          [--target-facts <file>] [--fallback-report <file.tsv>]
            gikh fallbacks --check <tasks-directory> [<file.yaml>...]
            gikh lexicon --check <directory>
            gikh lexicon --keyword-table <directory>
@@ -50,6 +52,8 @@ case nil, "--version":
     print("gikh \(GikhCore.version)")
 case "transpile-for-build":
     exit(transpileForBuild(Array(arguments.dropFirst())))
+case "target-facts":
+    exit(targetFactsCommand(Array(arguments.dropFirst())))
 case "compile":
     exit(compile(Array(arguments.dropFirst())))
 case "fmt":

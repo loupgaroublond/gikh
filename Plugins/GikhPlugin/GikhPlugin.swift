@@ -2,11 +2,13 @@ import Foundation
 import PackagePlugin
 
 /// Build-tool plugin (docs/b-to-c.md §9): for every `.gikh` file in a target, runs
-/// `gikh transpile-for-build <file.gikh> <workdir>/<stem>.swift [--fallbacks <dir>/gikh-fallbacks.yaml]`
-/// and hands the generated Swift to the compiler. The command also writes `<workdir>/<stem>.gikhmap`
-/// (the source map), deliberately undeclared: SwiftPM would treat a non-source output as a resource.
-/// Generated files live only in the plugin work directory (under `.build/` or Xcode's DerivedData),
-/// never in the source tree.
+/// `gikh transpile-for-build <file.gikh> <workdir>/<stem>.swift [--fallbacks <dir>/gikh-fallbacks.yaml]
+/// --target-facts <workdir>/.GikhTargetFacts.txt` and hands the generated Swift to the compiler. The
+/// command also writes `<workdir>/<stem>.gikhmap` (the source map), deliberately undeclared: SwiftPM
+/// would treat a non-source output as a resource. Before them, one command per target runs the
+/// prepass `gikh target-facts` over all the target's `.gikh` files (§9.1a). Generated files live
+/// only in the plugin work directory (under `.build/` or Xcode's DerivedData), never in the source
+/// tree.
 @main
 struct GikhPlugin: BuildToolPlugin {
     func createBuildCommands(context: PluginContext, target: Target) throws -> [Command] {
@@ -14,9 +16,7 @@ struct GikhPlugin: BuildToolPlugin {
         let gikh = try context.tool(named: "gikh").url
         let inputs = target.sourceFiles(withSuffix: "gikh").map(\.url)
         try Self.rejectBaseNameProblems(inputs)
-        var commands = inputs.map {
-            Self.command(gikh: gikh, input: $0, workDirectory: context.pluginWorkDirectoryURL)
-        }
+        var commands = Self.commands(gikh: gikh, inputs: inputs, workDirectory: context.pluginWorkDirectoryURL)
         if !inputs.isEmpty, Self.dependsOnBibliotek(target.dependencies) {
             commands.append(Self.implicitImportsCommand(gikh: gikh, workDirectory: context.pluginWorkDirectoryURL))
         }
@@ -82,7 +82,44 @@ struct GikhPlugin: BuildToolPlugin {
         }
     }
 
-    static func command(gikh: URL, input: URL, workDirectory: URL) -> Command {
+    /// The name (without extension) of the two files the prepass writes (docs/b-to-c.md §9.1a):
+    /// `.GikhTargetFacts.txt`, the facts every per-file command reads, and `.GikhTargetFacts.swift`,
+    /// the same facts as comment lines. Only the Swift file is declared: a build system orders and
+    /// reruns commands by declared files, and a declared output that is no source file would be
+    /// taken for a resource. The names start with a dot because the work directory otherwise holds
+    /// exactly `<stem>.swift` and `<stem>.gikhmap` per `.gikh` file (D-0015 item 3; check W04.10),
+    /// and no `.gikh` file's stem can then clash with them.
+    static let targetFactsName = ".GikhTargetFacts"
+
+    /// The prepass, then one command per file. No `.gikh` file: no command.
+    static func commands(gikh: URL, inputs: [URL], workDirectory: URL) -> [Command] {
+        guard !inputs.isEmpty else { return [] }
+        let facts = workDirectory.appendingPathComponent(targetFactsName + ".txt")
+        let stamp = workDirectory.appendingPathComponent(targetFactsName + ".swift")
+        return [targetFactsCommand(gikh: gikh, inputs: inputs, facts: facts, stamp: stamp)]
+            + inputs.map { command(gikh: gikh, input: $0, workDirectory: workDirectory, facts: facts, stamp: stamp) }
+    }
+
+    /// `gikh target-facts <every .gikh file of the target> -o <facts> --stamp <stamp>
+    /// [--fallbacks <file>]...`, with each fallback file a per-file command uses, once.
+    static func targetFactsCommand(gikh: URL, inputs: [URL], facts: URL, stamp: URL) -> Command {
+        var fallbackFiles: [URL] = []
+        for input in inputs {
+            if let file = fallbackFile(for: input), !fallbackFiles.contains(where: { $0.path == file.path }) {
+                fallbackFiles.append(file)
+            }
+        }
+        return .buildCommand(
+            displayName: "gikh target-facts",
+            executable: gikh,
+            arguments: ["target-facts"] + inputs.map(\.path) + ["-o", facts.path, "--stamp", stamp.path]
+                + fallbackFiles.flatMap { ["--fallbacks", $0.path] },
+            inputFiles: inputs + fallbackFiles,
+            outputFiles: [stamp]
+        )
+    }
+
+    static func command(gikh: URL, input: URL, workDirectory: URL, facts: URL, stamp: URL) -> Command {
         let output = workDirectory.appendingPathComponent(
             input.deletingPathExtension().lastPathComponent + ".swift")
         var arguments = ["transpile-for-build", input.path, output.path]
@@ -91,6 +128,10 @@ struct GikhPlugin: BuildToolPlugin {
             arguments += ["--fallbacks", fallbacks.path]
             inputFiles.append(fallbacks)
         }
+        // The prepass's declared output is an input here, so the prepass runs first and this
+        // command runs again when the facts change.
+        arguments += ["--target-facts", facts.path]
+        inputFiles.append(stamp)
         return .buildCommand(
             displayName: "gikh transpile-for-build \(input.lastPathComponent)",
             executable: gikh,
@@ -109,9 +150,7 @@ extension GikhPlugin: XcodeBuildToolPlugin {
         let gikh = try context.tool(named: "gikh").url
         let inputs = target.inputFiles.filter { $0.url.pathExtension == "gikh" }.map(\.url)
         try Self.rejectBaseNameProblems(inputs)
-        var commands = inputs.map {
-            Self.command(gikh: gikh, input: $0, workDirectory: context.pluginWorkDirectoryURL)
-        }
+        var commands = Self.commands(gikh: gikh, inputs: inputs, workDirectory: context.pluginWorkDirectoryURL)
         if !inputs.isEmpty, Self.xcodeDependsOnBibliotek(target.dependencies) {
             commands.append(Self.implicitImportsCommand(gikh: gikh, workDirectory: context.pluginWorkDirectoryURL))
         }

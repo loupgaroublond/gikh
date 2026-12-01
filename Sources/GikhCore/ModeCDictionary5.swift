@@ -29,7 +29,7 @@ enum Dictionary5Rules {
         /// `#macro` entries by Yiddish signature text (exact scalars).
         var macros: [[Unicode.Scalar]: MacroSelectorDictionary.Entry] = [:]
         /// Selector entries: `#selector.<N>` namespace path → Yiddish signature → English.
-        var selectors: [String: [[Unicode.Scalar]: Signature]] = [:]
+        var selectors: [String: [[Unicode.Scalar]: MacroSelectorDictionary.Entry]] = [:]
         /// Dictionary-2 types: Yiddish plain name → the type's namespace (`Kit.Store`).
         var typeNamespaces: [[Unicode.Scalar]: [String]] = [:]
         /// Dictionary-2 members: Yiddish base name → the English base names it has.
@@ -49,7 +49,7 @@ enum Dictionary5Rules {
                     macros[Array(e.yiddish.text.unicodeScalars)] = entry
                 } else if e.namespace.path.hasPrefix("#selector.") {
                     let type = String(e.namespace.path.dropFirst("#selector.".count))
-                    selectors[type, default: [:]][Array(e.yiddish.text.unicodeScalars)] = e.english
+                    selectors[type, default: [:]][Array(e.yiddish.text.unicodeScalars)] = entry
                 }
             }
             for entry in dictionaries.bibliotek?.entries ?? [] {
@@ -71,9 +71,9 @@ enum Dictionary5Rules {
         func modeB(_ token: TokenSyntax) -> String? { index(of: token).map { tokens[$0].text } }
 
         /// Writes `english` for the word token, unless it already reads so.
-        func rewrite(_ token: TokenSyntax, to english: String) {
+        func rewrite(_ token: TokenSyntax, to english: String, class fallbackClass: String, task: String) {
             guard let i = index(of: token), !HebrewText.sameScalars(tokens[i].text, english) else { return }
-            rewrites[i] = TreeRules.Rewrite(text: english, kind: .fallback)
+            rewrites[i] = TreeRules.Rewrite(text: english, kind: .fallback, fallbackClass: fallbackClass, task: task)
         }
 
         /// The macro entry for a use with this name token and (optional) argument labels.
@@ -87,10 +87,10 @@ enum Dictionary5Rules {
         }
 
         func apply(_ entry: MacroSelectorDictionary.Entry, name: TokenSyntax, labels: [TokenSyntax?]?) {
-            rewrite(name, to: entry.entry.english.baseName)
+            rewrite(name, to: entry.entry.english.baseName, class: "macro", task: entry.task)
             if let labels, let english = entry.entry.english.argumentLabels {
                 for (token, label) in zip(labels, english) {
-                    if let token { rewrite(token, to: label) }
+                    if let token { rewrite(token, to: label, class: "macro", task: entry.task) }
                 }
             }
         }
@@ -108,7 +108,7 @@ enum Dictionary5Rules {
             }
             guard let entry = entry(name: name, labels: labels) else { return .visitChildren }
             apply(entry, name: name, labels: labels)
-            if entry.argumentsInEnglish, let list { englishMembers(in: Syntax(list)) }
+            if entry.argumentsInEnglish, let list { englishMembers(in: Syntax(list), task: entry.task) }
             return .visitChildren
         }
 
@@ -122,9 +122,9 @@ enum Dictionary5Rules {
             if let entry = entry(name: node.macroName, labels: labels) {
                 apply(entry, name: node.macroName, labels: labels)
                 if entry.argumentsInEnglish {
-                    englishMembers(in: Syntax(node.arguments))
-                    if let closure = node.trailingClosure { englishMembers(in: Syntax(closure)) }
-                    for closure in node.additionalTrailingClosures { englishMembers(in: Syntax(closure)) }
+                    englishMembers(in: Syntax(node.arguments), task: entry.task)
+                    if let closure = node.trailingClosure { englishMembers(in: Syntax(closure), task: entry.task) }
+                    for closure in node.additionalTrailingClosures { englishMembers(in: Syntax(closure), task: entry.task) }
                 }
             }
             return .visitChildren
@@ -135,8 +135,8 @@ enum Dictionary5Rules {
             if let entry = entry(name: node.macroName, labels: labels) {
                 apply(entry, name: node.macroName, labels: labels)
                 if entry.argumentsInEnglish {
-                    englishMembers(in: Syntax(node.arguments))
-                    if let closure = node.trailingClosure { englishMembers(in: Syntax(closure)) }
+                    englishMembers(in: Syntax(node.arguments), task: entry.task)
+                    if let closure = node.trailingClosure { englishMembers(in: Syntax(closure), task: entry.task) }
                 }
             }
             return .visitChildren
@@ -144,7 +144,7 @@ enum Dictionary5Rules {
 
         /// `arguments: english`: member names not declared in this file whose Yiddish base has
         /// exactly one English base among the dictionary-2 entries.
-        func englishMembers(in node: Syntax) {
+        func englishMembers(in node: Syntax, task: String) {
             for token in node.tokens(viewMode: .sourceAccurate) {
                 guard let parent = token.parent?.as(DeclReferenceExprSyntax.self), token.keyPathInParent == \DeclReferenceExprSyntax.baseName,
                     parent.keyPathInParent == \MemberAccessExprSyntax.declName
@@ -153,7 +153,7 @@ enum Dictionary5Rules {
                 else { continue }
                 let scalars = Array(text.unicodeScalars)
                 guard !declared.contains(scalars), let english = englishBases[scalars], english.count == 1 else { continue }
-                rewrite(token, to: english.first!)
+                rewrite(token, to: english.first!, class: "macro-argument", task: task)
             }
         }
 
@@ -171,10 +171,11 @@ enum Dictionary5Rules {
                 labelTokens = names.arguments.map(\.name)
                 text += "(" + labelTokens.map { (modeB($0) ?? $0.text) + ":" }.joined() + ")"
             }
-            guard let english = table[Array(text.unicodeScalars)] else { return }
-            rewrite(access.declName.baseName, to: english.baseName)
+            guard let entry = table[Array(text.unicodeScalars)] else { return }
+            let english = entry.entry.english
+            rewrite(access.declName.baseName, to: english.baseName, class: "selector", task: entry.task)
             for (token, label) in zip(labelTokens, english.argumentLabels ?? []) where label != "_" {
-                rewrite(token, to: label)
+                rewrite(token, to: label, class: "selector", task: entry.task)
             }
         }
     }

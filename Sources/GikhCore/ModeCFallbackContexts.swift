@@ -7,24 +7,37 @@ import SwiftSyntax
 
 enum FallbackContextRules {
 
-    /// The rewrites of the three contexts in one file: word token index → English text.
-    static func rewrites(
+    /// What the three contexts decide in one file: word tokens written in English, and the
+    /// English labels inserted before a parameter name (D-0082 item 1, D-0085).
+    static func plan(
         tree: SourceFileSyntax, tokens: [ModeBToken], names: [NameUse], dictionaries: ModeCDictionaries
-    ) -> [Int: TreeRules.Rewrite] {
-        guard dictionaries.bibliotek != nil || !dictionaries.variadics.isEmpty else { return [:] }
+    ) -> ModeCPlan {
+        guard dictionaries.bibliotek != nil || !dictionaries.variadics.isEmpty else { return ModeCPlan() }
         var wordAtOutputStart: [Int: Int] = [:]
         for (index, token) in tokens.enumerated() where token.kind == .word {
             wordAtOutputStart[token.outputUTF8Range.lowerBound] = index
         }
-        let declared = Set(names.filter { $0.occurrence == .declaration }.map { Array($0.text.unicodeScalars) })
+        // What the file declares, and what the other files of the target declare (the prepass,
+        // docs/b-to-c.md §4.9a; D-0080 item 1).
+        let facts = dictionaries.targetFacts
+        var declared = Set(names.filter { $0.occurrence == .declaration }.map { Array($0.text.unicodeScalars) })
+        declared.formUnion(facts.declaredNames.map { Array($0.unicodeScalars) })
         let tables = Tables(dictionaries: dictionaries)
 
         let own = OwnDeclarations(tokens: tokens, wordAtOutputStart: wordAtOutputStart, tables: tables)
         own.walk(tree)
+        for member in facts.ownMembers {
+            guard let kind = DeclarationKind(rawValue: member.kind) else { continue }
+            own.memberSignatures.insert(Tables.OverrideKey(kind: kind, signature: Array(member.signature.unicodeScalars)))
+        }
+        own.caseNames.formUnion(facts.ownCases.map { Array($0.unicodeScalars) })
         let visitor = Visitor(
             tokens: tokens, wordAtOutputStart: wordAtOutputStart, tables: tables, own: own, declared: declared)
         visitor.walk(tree)
-        return visitor.rewrites
+        var plan = ModeCPlan()
+        plan.rewrites = visitor.rewrites
+        plan.before = visitor.insertions
+        return plan
     }
 
     typealias Scalars = [Unicode.Scalar]
@@ -42,6 +55,8 @@ enum FallbackContextRules {
         /// Case entries with the `enum-case-pattern` context, by Yiddish base name.
         var cases: [Scalars: [ManifestEntry]] = [:]
         var variadics: [DictionaryEntry] = []
+        /// The manifest's task per fallback class (for the fallback report, docs/b-to-c.md §4.11).
+        var tasks: [FallbackClass: String] = [:]
 
         struct OverrideKey: Hashable {
             var kind: DeclarationKind
@@ -52,6 +67,7 @@ enum FallbackContextRules {
             variadics = dictionaries.variadics
             guard let manifest = dictionaries.bibliotek else { return }
             umbrella = Array(manifest.umbrella.unicodeScalars)
+            tasks = manifest.fallbackTasks
             for module in manifest.modules {
                 modules[Array(module.yiddish.unicodeScalars)] = module.english
             }
@@ -88,6 +104,8 @@ enum FallbackContextRules {
         var parameters: [(first: TokenSyntax?, hasSecondName: Bool)]
         /// Carries `override` (or, for an init, `required`).
         var overrides: Bool
+        /// A `func` or `var` carrying `static` or `class`.
+        var isStatic = false
     }
 
     /// The member declarations of a member block, also inside `#if` clauses at any depth.
@@ -138,7 +156,8 @@ enum FallbackContextRules {
                 MemberDeclaration(
                     kind: .function, signature: Array(base.unicodeScalars) + labels, name: function.name,
                     parameters: params.map { (first: $0.0, hasSecondName: $0.1) },
-                    overrides: hasModifier(function.modifiers, [.override]))
+                    overrides: hasModifier(function.modifiers, [.override]),
+                    isStatic: hasModifier(function.modifiers, [.static, .class]))
             ]
         }
         if let initializer = decl.as(InitializerDeclSyntax.self) {
@@ -152,20 +171,22 @@ enum FallbackContextRules {
         }
         if let variable = decl.as(VariableDeclSyntax.self) {
             let overrides = hasModifier(variable.modifiers, [.override])
+            let isStatic = hasModifier(variable.modifiers, [.static, .class])
             return variable.bindings.compactMap { binding in
                 guard let pattern = binding.pattern.as(IdentifierPatternSyntax.self),
                     let text = modeB(pattern.identifier)
                 else { return nil }
                 return MemberDeclaration(
                     kind: .variable, signature: Array(text.unicodeScalars), name: pattern.identifier, parameters: [],
-                    overrides: overrides)
+                    overrides: overrides, isStatic: isStatic)
             }
         }
         return []
     }
 
     /// What the file declares itself: member signatures without `override`/`required` (the
-    /// `override` rule skips those) and enum case names (the `enum-case-pattern` rule skips those);
+    /// `override` rule skips those) and the names of enum cases and of `static`/`class` members (the
+    /// `enum-case-pattern` rule skips those; D-0080, task 0120 F3);
     /// and whether it imports a module that is not a ביבליאָטעק module (its names may be the
     /// file's unqualified variadic call, so the `variadic` rule skips those calls).
     private final class OwnDeclarations: SyntaxVisitor {
@@ -196,8 +217,13 @@ enum FallbackContextRules {
         }
 
         override func visit(_ node: MemberBlockSyntax) -> SyntaxVisitorContinueKind {
-            for member in FallbackContextRules.members(of: node, modeB: modeB) where !member.overrides {
-                memberSignatures.insert(Tables.OverrideKey(kind: member.kind, signature: member.signature))
+            for member in FallbackContextRules.members(of: node, modeB: modeB) {
+                if !member.overrides {
+                    memberSignatures.insert(Tables.OverrideKey(kind: member.kind, signature: member.signature))
+                }
+                if member.isStatic, let name = member.name, let text = modeB(name) {
+                    caseNames.insert(Array(text.unicodeScalars))
+                }
             }
             return .visitChildren
         }
@@ -216,6 +242,8 @@ enum FallbackContextRules {
         /// Every name the file declares (for the `variadic` rule).
         let declared: Set<Scalars>
         var rewrites: [Int: TreeRules.Rewrite] = [:]
+        /// Word token index → the English label inserted before it.
+        var insertions: [Int: [ModeCPlan.Insertion]] = [:]
 
         init(
             tokens: [ModeBToken], wordAtOutputStart: [Int: Int], tables: Tables, own: OwnDeclarations,
@@ -236,11 +264,12 @@ enum FallbackContextRules {
         func scalars(_ token: TokenSyntax) -> Scalars? { modeB(token).map { Array($0.unicodeScalars) } }
 
         /// Writes `english` for the word token, unless it already reads so.
-        func rewrite(_ token: TokenSyntax, to english: String) {
+        func rewrite(_ token: TokenSyntax, to english: String, class fallbackClass: FallbackClass) {
             guard let i = wordAtOutputStart[token.positionAfterSkippingLeadingTrivia.utf8Offset],
                 !HebrewText.sameScalars(tokens[i].text, english)
             else { return }
-            rewrites[i] = TreeRules.Rewrite(text: english, kind: .fallback)
+            rewrites[i] = TreeRules.Rewrite(
+                text: english, kind: .fallback, fallbackClass: fallbackClass.rawValue, task: tables.tasks[fallbackClass] ?? "")
         }
 
         // MARK: override (task 0093)
@@ -289,19 +318,35 @@ enum FallbackContextRules {
 
         private func apply(_ english: Signature, to member: MemberDeclaration) {
             var labelRewrites: [(TokenSyntax, String)] = []
+            var labelInsertions: [(Int, String)] = []
             if member.kind != .variable {
                 guard let labels = english.argumentLabels, labels.count == member.parameters.count else { return }
                 for (parameter, label) in zip(member.parameters, labels) {
                     let yiddish = parameter.first.flatMap(modeB) ?? "_"
                     if HebrewText.sameScalars(yiddish, label) { continue }
-                    // Writing the English label needs a separate internal name; `_` cannot become a
-                    // word. Otherwise the whole declaration stays Yiddish and the compiler reports it.
-                    guard let token = parameter.first, parameter.hasSecondName, label != "_" else { return }
-                    labelRewrites.append((token, label))
+                    // `_` cannot become a word, nor a word `_`: then the whole declaration stays
+                    // Yiddish and the compiler reports it.
+                    guard let token = parameter.first, label != "_",
+                        let index = wordAtOutputStart[token.positionAfterSkippingLeadingTrivia.utf8Offset]
+                    else { return }
+                    // With a separate internal name the label is replaced; without one the English
+                    // label is inserted and the Yiddish word stays as the internal name (D-0085).
+                    if parameter.hasSecondName {
+                        labelRewrites.append((token, label))
+                    } else {
+                        labelInsertions.append((index, label))
+                    }
                 }
             }
-            if let name = member.name { rewrite(name, to: english.baseName) }
-            for (token, label) in labelRewrites { rewrite(token, to: label) }
+            if let name = member.name { rewrite(name, to: english.baseName, class: .override) }
+            for (token, label) in labelRewrites { rewrite(token, to: label, class: .override) }
+            for (index, label) in labelInsertions {
+                insertions[index] = [
+                    ModeCPlan.Insertion(
+                        text: label, kind: .fallback, trailing: " ", fallbackClass: FallbackClass.override.rawValue,
+                        task: tables.tasks[.override] ?? "")
+                ]
+            }
         }
 
         // MARK: enum-case-pattern (task 0094)
@@ -360,7 +405,7 @@ enum FallbackContextRules {
             guard let first = entries.first,
                 entries.allSatisfy({ HebrewText.sameScalars($0.english.baseName, first.english.baseName) })
             else { return }
-            rewrite(token, to: first.english.baseName)
+            rewrite(token, to: first.english.baseName, class: .enumCasePattern)
         }
 
         // MARK: variadic (task 0095)
@@ -392,7 +437,10 @@ enum FallbackContextRules {
             } else {
                 return .visitChildren
             }
-            guard let name = scalars(nameToken), !declared.contains(name) else { return .visitChildren }
+            // A name the program declares (in this file or, with the prepass, anywhere in the
+            // target) is the program's; a module-qualified call always means the library's (D-0080
+            // items 1 and 3).
+            guard let name = scalars(nameToken), module != nil || !declared.contains(name) else { return .visitChildren }
             let labels: [TokenSyntax] = node.arguments.compactMap { $0.label }
             for entry in tables.variadics {
                 let isModule = !entry.namespace.path.contains(".")
@@ -414,8 +462,8 @@ enum FallbackContextRules {
                     labelRewrites.append((token, englishLabels[index]))
                 }
                 guard matches else { continue }
-                rewrite(nameToken, to: entry.english.baseName)
-                for (token, label) in labelRewrites { rewrite(token, to: label) }
+                rewrite(nameToken, to: entry.english.baseName, class: .variadic)
+                for (token, label) in labelRewrites { rewrite(token, to: label, class: .variadic) }
                 break
             }
             return .visitChildren

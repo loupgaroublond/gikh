@@ -216,7 +216,8 @@ enum BibliotekGenerating {
         outcome.entry = ManifestEntry(
             namespace: symbol.namespace, english: english, yiddish: yiddish, kind: kind,
             generic: kind == .type ? (first.genericClause != nil && !first.isProtocol) : nil,
-            fallback: FallbackClass.allCases.filter(contexts.contains))
+            fallback: FallbackClass.allCases.filter(contexts.contains),
+            parents: kind == .type ? first.parents : [])
         outcome.declarations = kind == .type ? [first] : remaining
         return outcome
     }
