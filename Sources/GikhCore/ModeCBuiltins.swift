@@ -32,8 +32,14 @@ enum BuiltinRules {
             tupleLabels[Array(entry.yiddish.baseName.unicodeScalars)] = nil
         }
 
+        // The program's own declarations: the file's, and those of the other files of the target
+        // through the facts (task 0134).
+        let facts = dictionaries.targetFacts
         let own = OwnDeclarations(file: file)
         own.walk(file.tree)
+        own.subscriptLabels.formUnion(facts.ownSubscriptLabels.map { Array($0.unicodeScalars) })
+        own.names = file.declared.union(facts.declaredNameSet)
+        own.attributeNames = file.declaredTypes.union(facts.declaredNameSet)
         let visitor = Visitor(
             file: file, implicit: implicit, attributes: attributes, labels: labels, tupleLabels: tupleLabels, own: own)
         visitor.walk(file.tree)
@@ -46,6 +52,10 @@ enum BuiltinRules {
         let file: ModeCRuleFile
         var subscriptLabels: Set<Scalars> = []
         var tupleLabels: Set<Scalars> = []
+        /// Every name the file or the target declares (a tuple label stands back for it).
+        var names: Set<Scalars> = []
+        /// The file's types and every name the target declares (an attribute stands back for it).
+        var attributeNames: Set<Scalars> = []
 
         init(file: ModeCRuleFile) {
             self.file = file
@@ -142,7 +152,7 @@ enum BuiltinRules {
 
         override func visit(_ node: AttributeSyntax) -> SyntaxVisitorContinueKind {
             if let type = node.attributeName.as(IdentifierTypeSyntax.self), type.genericArgumentClause == nil,
-                let name = file.scalars(type.name), !file.declaredTypes.contains(name)
+                let name = file.scalars(type.name), !own.attributeNames.contains(name)
             {
                 rewrite(type.name, in: attributes, class: "attribute")
             }
@@ -163,7 +173,7 @@ enum BuiltinRules {
         // MARK: P11, tuple labels declared by frameworks (§4.16)
 
         private func tupleLabel(_ token: TokenSyntax) {
-            guard let name = file.scalars(token), !file.declared.contains(name), !own.tupleLabels.contains(name) else {
+            guard let name = file.scalars(token), !own.names.contains(name), !own.tupleLabels.contains(name) else {
                 return
             }
             rewrite(token, in: tupleLabels, class: "tuple-label")

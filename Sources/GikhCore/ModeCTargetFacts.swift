@@ -58,16 +58,44 @@ public struct TargetFacts: Hashable, Sendable {
     /// in member blocks, in any file. Unique, sorted by scalar values.
     public var ownCases: [String]
 
+    /// The label of the first parameter of every `subscript` declared in any file of the target,
+    /// when it has one (`subscript(_ i: Int)` and `subscript(i: Int)` give nothing). Unique, sorted
+    /// by Unicode scalar values (task 0134; D-0100 items 1 and 4).
+    public var ownSubscriptLabels: [String]
+
+    /// An `init` declared in an extension of a memberwise type, in any file, whose labels cannot
+    /// be a call of the memberwise initializer (task 0135; D-0100 items 1 and 2).
+    public struct ExtensionInitializer: Hashable, Sendable {
+        /// The type as in ``RenamedProperty/type``.
+        public var type: String
+        /// The Yiddish signature as the `override` rule forms it: `(איידי:)`, `(_:איידי:)`.
+        public var signature: String
+
+        public init(type: String, signature: String) {
+            self.type = type
+            self.signature = signature
+        }
+    }
+
+    /// Unique, sorted by type, then signature, by scalar values.
+    public var extensionInitializers: [ExtensionInitializer]
+
     public init(
         properties: [RenamedProperty] = [], memberwiseTypes: [String] = [], declaredNames: [String] = [],
-        ownMembers: [OwnMember] = [], ownCases: [String] = []
+        ownMembers: [OwnMember] = [], ownCases: [String] = [], ownSubscriptLabels: [String] = [],
+        extensionInitializers: [ExtensionInitializer] = []
     ) {
         self.properties = properties
         self.memberwiseTypes = memberwiseTypes
         self.declaredNames = declaredNames
         self.ownMembers = ownMembers
         self.ownCases = ownCases
+        self.ownSubscriptLabels = ownSubscriptLabels
+        self.extensionInitializers = extensionInitializers
     }
+
+    /// ``declaredNames`` as exact scalars.
+    var declaredNameSet: Set<[Unicode.Scalar]> { Set(declaredNames.map { Array($0.unicodeScalars) }) }
 
     public static let empty = TargetFacts()
 
@@ -98,6 +126,11 @@ public struct TargetFacts: Hashable, Sendable {
         var declaredNames = Set<Scalars>()
         var ownMembers = Set<[Scalars]>()
         var ownCases = Set<Scalars>()
+        var subscriptLabels = Set<Scalars>()
+        /// A struct's stored properties that its memberwise initializer takes, in order.
+        var storedProperties: [Scalars: [StoredProperty]] = [:]
+        /// `[type, signature]` of every `init` in an extension, with its labels (nil for `_`).
+        var extensionInitializers: [(key: [Scalars], labels: [Scalars?])] = []
 
         for file in files {
             let lexed: LexedModeB
@@ -114,7 +147,18 @@ public struct TargetFacts: Hashable, Sendable {
             declaredNames.formUnion(shared.names)
             ownMembers.formUnion(shared.members)
             ownCases.formUnion(shared.cases)
+            subscriptLabels.formUnion(shared.subscriptLabels)
             for block in ModeCTypeBlock.all(in: rules) {
+                let path = Array(block.path.unicodeScalars)
+                if block.isExtension {
+                    for member in FallbackContextRules.members(of: block.block, modeB: rules.modeB)
+                    where member.kind == .initializer {
+                        extensionInitializers.append(
+                            ([path, member.signature], member.parameters.map { $0.first.map(rules.name) }))
+                    }
+                } else if block.isStruct, storedProperties[path] == nil {
+                    storedProperties[path] = StoredProperty.all(in: block, file: rules)
+                }
                 inherited[Array(block.path.unicodeScalars), default: []] += block.inherited
                 declared.append(Declared(type: block.path, names: block.properties.map { rules.modeB($0) ?? $0.text }))
                 if block.isStruct, !block.declaresInitializer { structsWithoutInitializer.append(block.path) }
@@ -150,6 +194,19 @@ public struct TargetFacts: Hashable, Sendable {
         }
         facts.declaredNames = sorted(declaredNames)
         facts.ownCases = sorted(ownCases)
+        facts.ownSubscriptLabels = sorted(subscriptLabels)
+        // An `init` in an extension of a memberwise type, unless its labels could also be a call
+        // of the memberwise initializer: that call keeps the English label (D-0100 item 2).
+        var kept = Set<[Scalars]>()
+        for initializer in extensionInitializers where seen.contains(initializer.key[0]) {
+            let stored = storedProperties[initializer.key[0]] ?? []
+            if !StoredProperty.couldBeMemberwise(initializer.labels, stored) { kept.insert(initializer.key) }
+        }
+        facts.extensionInitializers = kept
+            .sorted { a, b in
+                a[0] == b[0] ? a[1].lexicographicallyPrecedes(b[1]) : a[0].lexicographicallyPrecedes(b[0])
+            }
+            .map { ExtensionInitializer(type: text($0[0]), signature: text($0[1])) }
         facts.ownMembers = ownMembers
             .sorted { a, b in
                 a[0] == b[0] ? a[1].lexicographicallyPrecedes(b[1]) : a[0].lexicographicallyPrecedes(b[0])
@@ -161,8 +218,10 @@ public struct TargetFacts: Hashable, Sendable {
     /// The file the build plugin writes and passes to every per-file command: UTF-8, `\n` line
     /// ends; the line `gikh-target-facts 1`; one line `property⟶type⟶yiddish⟶english` per renamed
     /// property; one line `memberwise⟶type` per memberwise type; then one line `declared⟶name`,
-    /// `own-member⟶kind⟶signature` and `own-case⟶name` per item of the three lists. Fields are
-    /// escaped as in the source map (`\\`, `\t`, `\n`, `\r`).
+    /// `own-member⟶kind⟶signature`, `own-case⟶name`, `own-subscript⟶label` and
+    /// `extension-init⟶type⟶signature` per item of the five lists. Fields are escaped as in the
+    /// source map (`\\`, `\t`, `\n`, `\r`). Facts without the last two kinds are written as before
+    /// they existed (D-0100 item 1).
     public var text: String {
         var text = Self.header + "\n"
         for property in properties {
@@ -175,12 +234,18 @@ public struct TargetFacts: Hashable, Sendable {
             text += "own-member\t" + SourceMap.escaped(member.kind) + "\t" + SourceMap.escaped(member.signature) + "\n"
         }
         for name in ownCases { text += "own-case\t" + SourceMap.escaped(name) + "\n" }
+        for label in ownSubscriptLabels { text += "own-subscript\t" + SourceMap.escaped(label) + "\n" }
+        for initializer in extensionInitializers {
+            text += "extension-init\t" + SourceMap.escaped(initializer.type) + "\t"
+                + SourceMap.escaped(initializer.signature) + "\n"
+        }
         return text
     }
 
     /// The line kinds in the order they are written, with their number of fields.
     private static let lineKinds: [(name: String, fields: Int)] = [
         ("property", 3), ("memberwise", 1), ("declared", 1), ("own-member", 2), ("own-case", 1),
+        ("own-subscript", 1), ("extension-init", 2),
     ]
 
     /// Reads ``text`` back. Anything else is refused: an unknown line, a wrong number of fields, an
@@ -215,7 +280,9 @@ public struct TargetFacts: Hashable, Sendable {
             case 3:
                 guard ["func", "init", "var"].contains(values[0]) else { throw .malformed(line: number + 1) }
                 facts.ownMembers.append(OwnMember(kind: values[0], signature: values[1]))
-            default: facts.ownCases.append(values[0])
+            case 4: facts.ownCases.append(values[0])
+            case 5: facts.ownSubscriptLabels.append(values[0])
+            default: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
             }
         }
         guard lines[lines.count - 1].isEmpty else { throw .malformed(line: lines.count) }
@@ -230,6 +297,67 @@ extension TargetFacts.RenamedProperty {
     }
 }
 
+/// A stored property of a struct as its memberwise initializer sees it.
+private struct StoredProperty {
+    typealias Scalars = [Unicode.Scalar]
+    var name: Scalars
+    /// The call may leave the argument out (a default value, an optional type); also assumed for a
+    /// property with an attribute or `lazy`, where this scan cannot tell.
+    var canBeOmitted: Bool
+
+    /// The properties the memberwise initializer of `block` takes, in order: not `static`, not
+    /// computed, not a `let` with a value.
+    static func all(in block: ModeCTypeBlock, file: ModeCRuleFile) -> [StoredProperty] {
+        var result: [StoredProperty] = []
+        for member in block.members {
+            guard let variable = member.as(VariableDeclSyntax.self) else { continue }
+            let modifiers = variable.modifiers.map(\.name.tokenKind)
+            if modifiers.contains(.keyword(.static)) || modifiers.contains(.keyword(.class)) { continue }
+            let isLet = variable.bindingSpecifier.tokenKind == .keyword(.let)
+            let unclear = !variable.attributes.isEmpty || modifiers.contains(.keyword(.lazy))
+            for binding in variable.bindings {
+                guard let pattern = binding.pattern.as(IdentifierPatternSyntax.self) else { continue }
+                if let accessors = binding.accessorBlock {
+                    // Observers leave the property stored; anything else makes it computed.
+                    guard case .accessors(let list) = accessors.accessors,
+                        list.allSatisfy({
+                            $0.accessorSpecifier.tokenKind == .keyword(.willSet)
+                                || $0.accessorSpecifier.tokenKind == .keyword(.didSet)
+                        })
+                    else { continue }
+                }
+                if isLet, binding.initializer != nil { continue }
+                let type = binding.typeAnnotation?.type
+                let isOptional =
+                    type?.is(OptionalTypeSyntax.self) == true || type?.is(ImplicitlyUnwrappedOptionalTypeSyntax.self) == true
+                    || type?.as(IdentifierTypeSyntax.self)?.name.text == "Optional"
+                result.append(
+                    StoredProperty(
+                        name: file.name(pattern.identifier),
+                        canBeOmitted: unclear || (!isLet && (binding.initializer != nil || isOptional))))
+            }
+        }
+        return result
+    }
+
+    /// Whether a call with these argument labels (nil: no label) could be the memberwise
+    /// initializer over `stored`: the labels are the properties in order, leaving out only
+    /// properties that can be omitted.
+    static func couldBeMemberwise(_ labels: [Scalars?], _ stored: [StoredProperty]) -> Bool {
+        var next = stored.startIndex
+        for label in labels {
+            guard let label else { return false }
+            while next < stored.endIndex, stored[next].name != label {
+                guard stored[next].canBeOmitted else { return false }
+                next += 1
+            }
+            guard next < stored.endIndex else { return false }
+            next += 1
+        }
+        return stored[next...].allSatisfy(\.canBeOmitted)
+    }
+}
+
 /// What one file declares that other files of its target can refer to (D-0080 item 1).
 private final class SharedDeclarations: SyntaxVisitor {
     typealias Scalars = [Unicode.Scalar]
@@ -238,6 +366,8 @@ private final class SharedDeclarations: SyntaxVisitor {
     /// `[kind, signature]` pairs.
     var members = Set<[Scalars]>()
     var cases = Set<Scalars>()
+    /// The first-parameter labels of the subscripts.
+    var subscriptLabels = Set<Scalars>()
 
     init(file: ModeCRuleFile) {
         self.file = file
@@ -309,6 +439,16 @@ private final class SharedDeclarations: SyntaxVisitor {
     }
     override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind {
         declare(node.name, in: node)
+        return .visitChildren
+    }
+
+    override func visit(_ node: SubscriptDeclSyntax) -> SyntaxVisitorContinueKind {
+        // A subscript parameter has a label only when it is written with two names.
+        if let first = node.parameterClause.parameters.first, first.secondName != nil,
+            first.firstName.tokenKind != .wildcard
+        {
+            subscriptLabels.insert(file.name(first.firstName))
+        }
         return .visitChildren
     }
 

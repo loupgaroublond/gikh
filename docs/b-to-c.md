@@ -424,7 +424,9 @@ signature**, not by its base name. Code: `Sources/GikhCore/ModeCRequirements.swi
   **`parents:`** (BG §9.2a) are followed, transitively, each namespace once (so a cycle ends):
   `״אַסינכראָן־צעגלידערלעך־באַפֿעל` reaches the requirements of `ParsableCommand`. A conformer of a
   parent does not get a child's requirements. A name the file declares itself (any type
-  declaration) is the program's own protocol and reaches nothing.
+  declaration), or that any file of the target declares (`declaredNames` of the target facts,
+  §4.9a; task 0134), is the program's own protocol and reaches nothing: a conformer rewritten
+  against a protocol left Yiddish would silently get the protocol's default implementation.
 - **Which members.** Those declared directly in the member block (also inside `#if`), as §4.7
   forms them: func `base(l1:l2:)`, init `(l1:)`, each identifier binding of a `var` or `let`
   (`static` or not). A member matches when a reached namespace has an entry with the `requirement`
@@ -438,8 +440,8 @@ signature**, not by its base name. Code: `Sources/GikhCore/ModeCRequirements.swi
   differing label is `_` on either side nothing of the declaration is written in English.
 - **The fallback table next to it.** The table derived from the manifest
   (`requirementFallbacks`, §4.4) holds base names only. For a listed protocol that is a manifest
-  type, a table entry is not applied when the file declares that protocol itself, or when
-  dictionary 2 records a requirement with that Yiddish base name in the protocol's namespace:
+  type, a table entry is not applied when the file or another file of the target declares that
+  protocol itself, or when dictionary 2 records a requirement with that Yiddish base name in the protocol's namespace:
   the signature decides. Every other table entry (a project's `gikh-fallbacks.yaml` for a protocol
   or member the manifest does not record; any table without a manifest) keeps §4.2.
 - **Not handled:** subscript requirements; an associated type witnessed by a `typealias` in the
@@ -474,20 +476,24 @@ What the per-file conversion writes in English with them (class `requirement`):
    `while`, `for`, `case` or `catch`; a `let`, `var` or `guard` binding or a local function
    anywhere in an enclosing block (not the statement the reference itself is in, so
    `let X = X` reads the property); or the implicit name of an enclosing `catch`, `set`, `willSet`
-   or `didSet` (§4.13);
+   or `didSet` (§4.13). The scopes of those bindings are in §4.9b;
 3. the argument label X of a call whose callee names a memberwise type T: `T(…)`, `T<…>(…)`,
-   `T.init(…)`, and `Self(…)` inside T.
+   `T.init(…)`, and `Self(…)` inside T. Not when the call's argument labels, in order and with
+   `_` for an argument without one, are the signature of a recorded `init` in an extension of T
+   (`extensionInitializers`, §4.9a): that call is the extension's initializer, whose declaration
+   stays Yiddish, and it keeps all its labels (task 0135; D-0100).
 
 Reads through other values (`x.X`) stay Yiddish: they compile through the wrapper. So do calls of
 a type that declares its own `init`.
 
-### 4.9a The prepass: what the target declares (task 0120; D-0080 item 1; D-0088)
+### 4.9a The prepass: what the target declares (task 0120; D-0080 item 1; D-0088; task 0134, D-0100)
 
-The same scan records three sorted, duplicate-free lists (by Unicode scalar values) that the
-contexts of §4.7 consult, so that a name the program declares in another file is not taken for
-the library's:
+The same scan records five sorted, duplicate-free lists (by Unicode scalar values) that the
+contexts of §4.7 and the rules of §4.8 and §4.14 to §4.16 consult, so that a name the program
+declares in another file is not taken for the library's or the compiler's:
 
-- **`declaredNames`** (the `variadic` rule): every name declared at file scope or directly in a
+- **`declaredNames`** (the `variadic` rule; own protocols, §4.8; `attribute`, §4.14;
+  `tuple-label`, §4.16): every name declared at file scope or directly in a
   member block of any type, extension or nested type (also inside `#if` there): functions, each
   identifier binding of a `var`/`let`, enum cases, types, typealiases, associated types. Not
   parameters, locals, closure parameters or generic parameters.
@@ -496,14 +502,53 @@ the library's:
   sorted by kind, then signature.
 - **`ownCases`** (the `enum-case-pattern` rule): the names of enum cases and of `static`/`class`
   variables and functions in member blocks.
+- **`ownSubscriptLabels`** (the `builtin-label` rule, §4.15): the label of the first parameter of
+  every `subscript` declared anywhere in the target, when it has one. A subscript parameter has
+  a label only when it is written with two names: `subscript(_ i: Int)` and `subscript(i: Int)`
+  record nothing. Later parameters do not count.
+- **`extensionInitializers`** (§4.9 item 3): each `init` declared in an extension of a memberwise
+  type, as the type and the Yiddish signature of §4.7 (`(איידי:)`, `(_:איידי:)`); sorted by type,
+  then signature. **Left out** is an `init` whose labels could also be a call of the memberwise
+  initializer: every label is a stored property of the struct, in declaration order, and every
+  property passed over can be omitted. The stored properties are the `let`/`var` bindings in the
+  struct's own body that are not `static`/`class`, not computed (observers alone leave a property
+  stored) and not a `let` with a value; one can be omitted when it is a `var` with a default
+  value or an optional type (`T?`, `T!`, `Optional<T>`), and, because the scan cannot tell, when
+  it carries an attribute or `lazy`. A call with such labels keeps §4.9 item 3 (the English
+  label): it is then the memberwise call or does not compile, and is never silently the other
+  initializer.
 
 **The facts file.** `TargetFacts.text`: UTF-8, `\n` line ends; the line `gikh-target-facts 1`;
 then, in this order, one line each: `property⟶type⟶yiddish⟶english`, `memberwise⟶type`,
-`declared⟶name`, `own-member⟶kind⟶signature`, `own-case⟶name` (`⟶` is a tab; fields escaped as in
-the source map, §5.2). `TargetFacts.parse` reads it back and refuses anything else with
+`declared⟶name`, `own-member⟶kind⟶signature`, `own-case⟶name`, `own-subscript⟶label`,
+`extension-init⟶type⟶signature` (`⟶` is a tab; fields escaped as in the source map, §5.2). The
+header is unchanged by the last two kinds: a target with neither writes the bytes it wrote before
+they existed (D-0100 item 1). `TargetFacts.parse` reads it back and refuses anything else with
 `.malformed(line:)`: an unknown line, a wrong number of fields, an empty field, a kind out of
 order, an `own-member` kind other than `func`, `init`, `var`, a last line without its line feed
 (an empty text is line 1).
+
+### 4.9b The scope of a binding (task 0134; D-0096 choice 5, D-0098)
+
+§4.9 item 2 and §4.13 ask the same question: does a bare name refer to something declared nearer
+than the property or the implicit name? It is answered by scope, walking outward from the
+reference (`ModeCScope.isShadowed`), never by position in the text:
+
+- **A condition list** (`if`, `guard`, `while`): a binding (`let X = …`, `case let X? = …`)
+  shadows X in every **later** condition of the list. An earlier condition and the binding's own
+  initializer read the outer X: in `guard X > 0, let X = f(X), X > 1` only the last X is the
+  binding.
+- **`if` and `while`**: the bindings also shadow in the body, not in an `else` branch (an
+  `else if` is part of the `else`).
+- **`guard`**: the bindings shadow in the enclosing block, not in the guard's own `else` block.
+- **`case` item, `catch` item, `for`**: the pattern shadows its own `where` clause and the
+  statements or body. A `where` clause of an item that does not bind X reads the outer X; so
+  does the sequence of a `for`.
+- A parameter shadows in the body of its function, initializer, subscript, closure or accessor.
+
+A binding nested inside an expression of a condition (a closure parameter there, a pattern of a
+`switch` expression) is not a binding of the list. Not handled: the shorthand `if let X` of a
+renamed property (it stays Yiddish and does not compile).
 
 ### 4.10 Associated types in `where` clauses (W09 P7 e; plan Q11)
 
@@ -579,14 +624,17 @@ Code for §4.13 to §4.16: `Sources/GikhCore/ModeCBuiltins.swift`.
 
 An attribute (on a declaration or in a type) whose name is a plain identifier equal to the Yiddish
 of an `attributes:` entry of dictionary 5 is written in English: `@אַנטלויפֿנדיק` → `@escaping`.
-Not in a file that declares a type of that name (a project property wrapper), and not the same
-word anywhere else.
+Not in a file that declares a type of that name (a project property wrapper), not when any file
+of the target declares that name (`declaredNames`, §4.9a: a type, and also a function or a
+property, D-0100 item 3), and not the same word anywhere else.
 
 ### 4.15 The compiler's `subscript(keyPath:)` (W09 P9; plan Q7; class `builtin-label`)
 
 A subscript call with exactly one argument (and no trailing closure) whose label is the Yiddish
 of a `builtin-labels:` entry gets the English label: `ר[שליסל־וועג: ק]` → `ר[keyPath: ק]`. Not in a
-file that declares a subscript whose first parameter has that label. Other subscripts, function
+file that declares a subscript whose first parameter has that label, and not when any file of the
+target does (`ownSubscriptLabels`, §4.9a): the call could be the program's own subscript, and
+the compiler's would silently be called instead. Other subscripts, function
 call labels, members and key-path components with that word are unchanged.
 
 ### 4.16 Tuple labels declared by frameworks (W09 P11; plan Q8; class `tuple-label`)
@@ -598,6 +646,10 @@ a `tuple-labels:` entry is written in English as a key-path property component (
 members (`.עלעמענט`) stay. Nothing is written
 
 - in a file that declares the name (any declaration, or a label of a tuple type or tuple literal);
+- when another file of the target declares the name at file scope or in a member block
+  (`declaredNames`, §4.9a), each name for itself: a project property `עלעמענט` keeps its name
+  everywhere, `פֿאַררוקונג` is still rewritten. Parameters and locals of other files do not count,
+  and neither do tuple labels declared in another file (they are not in the facts);
 - for a word that is also the Yiddish base name of a dictionary-2 `var`, `case` or type entry:
   the access could be that member.
 

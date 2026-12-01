@@ -22,7 +22,8 @@ enum ModeCWriter {
         let implicitModule = dictionaries.bibliotek?.modules.first { $0.english == "Swift" }
             .map { Array($0.yiddish.unicodeScalars) }
         plan.rewrites = TreeRules.rewrites(
-            file: file, fallbacks: dictionaries.fallbacks, requirements: requirements, implicitModule: implicitModule
+            file: file, fallbacks: dictionaries.fallbacks, requirements: requirements, implicitModule: implicitModule,
+            ownTypes: file.declaredTypes.union(dictionaries.targetFacts.declaredNameSet)
         )
         .merging(Dictionary5Rules.rewrites(tree: tree, tokens: tokens, names: parsed.names, dictionaries: dictionaries)) {
             _, dictionary5 in dictionary5
@@ -178,9 +179,11 @@ enum TreeRules {
     }
 
     /// The word tokens (by index in `tokens`) written as a compiled module name (§3.3) or an
-    /// English fallback (§4.2).
+    /// English fallback (§4.2). `ownTypes`: the types the file declares and every name the target
+    /// declares; a protocol among them is the program's own.
     static func rewrites(
-        file: ModeCRuleFile, fallbacks: FallbackTable, requirements: RequirementIndex, implicitModule: [Unicode.Scalar]?
+        file: ModeCRuleFile, fallbacks: FallbackTable, requirements: RequirementIndex, implicitModule: [Unicode.Scalar]?,
+        ownTypes: Set<[Unicode.Scalar]>
     ) -> [Int: Rewrite] {
         let tree = file.tree
         let context = Context(tokens: file.tokens, wordAtOutputStart: file.wordAtOutputStart)
@@ -189,7 +192,8 @@ enum TreeRules {
         imports.walk(tree)
         if let implicitModule { imports.modules.insert(implicitModule) }
         let rules = RuleVisitor(
-            context: context, imports: imports, fallbacks: fallbacks.entries, file: file, requirements: requirements)
+            context: context, imports: imports, fallbacks: fallbacks.entries, ownTypes: ownTypes,
+            requirements: requirements)
         rules.walk(tree)
         return rules.rewrites.merging(imports.rewrites) { rule, _ in rule }
     }
@@ -239,18 +243,18 @@ enum TreeRules {
         let context: Context
         let modules: Set<[Unicode.Scalar]>
         let fallbacks: [FallbackEntry]
-        let file: ModeCRuleFile
+        let ownTypes: Set<[Unicode.Scalar]>
         let requirements: RequirementIndex
         var rewrites: [Int: Rewrite] = [:]
 
         init(
-            context: Context, imports: ImportVisitor, fallbacks: [FallbackEntry], file: ModeCRuleFile,
+            context: Context, imports: ImportVisitor, fallbacks: [FallbackEntry], ownTypes: Set<[Unicode.Scalar]>,
             requirements: RequirementIndex
         ) {
             self.context = context
             self.modules = imports.modules
             self.fallbacks = fallbacks
-            self.file = file
+            self.ownTypes = ownTypes
             self.requirements = requirements
             super.init(viewMode: .sourceAccurate)
         }
@@ -321,7 +325,7 @@ enum TreeRules {
                     continue
                 }
                 guard let name = modeBScalars(nameToken) else { continue }
-                entries += requirements.tableEntries(fallbacks, forProtocol: name, declaredTypes: file.declaredTypes)
+                entries += requirements.tableEntries(fallbacks, forProtocol: name, declaredTypes: ownTypes)
             }
             if !entries.isEmpty { rename(in: block.members, entries) }
         }

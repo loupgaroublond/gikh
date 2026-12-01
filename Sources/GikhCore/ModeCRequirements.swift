@@ -313,14 +313,16 @@ enum ModeCScope {
         }
     }
 
-    private static func binds(_ conditions: ConditionElementListSyntax, _ name: Scalars, in file: ModeCRuleFile) -> Bool {
-        conditions.contains { element in
-            switch element.condition {
-            case .optionalBinding(let binding): return binds(binding.pattern, name, in: file)
-            case .matchingPattern(let matching): return binds(matching.pattern, name, in: file)
-            default: return false
-            }
+    private static func binds(_ element: ConditionElementSyntax, _ name: Scalars, in file: ModeCRuleFile) -> Bool {
+        switch element.condition {
+        case .optionalBinding(let binding): return binds(binding.pattern, name, in: file)
+        case .matchingPattern(let matching): return binds(matching.pattern, name, in: file)
+        default: return false
         }
+    }
+
+    private static func binds(_ conditions: ConditionElementListSyntax, _ name: Scalars, in file: ModeCRuleFile) -> Bool {
+        conditions.contains { binds($0, name, in: file) }
     }
 
     private static func binds(_ parameters: FunctionParameterListSyntax, _ name: Scalars, in file: ModeCRuleFile) -> Bool {
@@ -333,6 +335,12 @@ enum ModeCScope {
     /// enclosing `if`, `while`, `for`, `case` or `catch`; a `let`, `var`, `guard` binding or local
     /// function in an enclosing block (anywhere in it, except the statement the reference is in);
     /// or the name Swift binds implicitly in an enclosing `catch`, `set`, `willSet` or `didSet`.
+    ///
+    /// The scopes of a binding in a condition (task 0134): every later condition of its own list
+    /// (not an earlier one, not its own initializer); for `if` and `while` the body, not an
+    /// `else`; for `guard` the rest of the enclosing block, not the guard's own `else`. The
+    /// pattern of a `case` item, of a `catch` item and of a `for` also binds in its own `where`
+    /// clause.
     static func isShadowed(
         _ node: some SyntaxProtocol, name: Scalars, in file: ModeCRuleFile, implicit: ImplicitNames,
         boundary: Syntax? = nil
@@ -405,6 +413,14 @@ enum ModeCScope {
             if let parameters = accessor.parameters { return file.name(parameters.name) == name }
             return implicit.name(ofAccessor: accessor) == name
         }
+        if let conditions = parent.as(ConditionElementListSyntax.self) {
+            // A binding shadows the later conditions of its own list.
+            for element in conditions {
+                if Syntax(element).id == child.id { return false }
+                if binds(element, name, in: file) { return true }
+            }
+            return false
+        }
         if let ifExpression = parent.as(IfExprSyntax.self) {
             return child.keyPathInParent == \IfExprSyntax.body && binds(ifExpression.conditions, name, in: file)
         }
@@ -420,6 +436,13 @@ enum ModeCScope {
                 return false
             }
             return label.caseItems.contains { binds($0.pattern, name, in: file) }
+        }
+        if let caseItem = parent.as(SwitchCaseItemSyntax.self) {
+            return child.keyPathInParent == \SwitchCaseItemSyntax.whereClause && binds(caseItem.pattern, name, in: file)
+        }
+        if let catchItem = parent.as(CatchItemSyntax.self) {
+            return child.keyPathInParent == \CatchItemSyntax.whereClause
+                && (catchItem.pattern.map { binds($0, name, in: file) } ?? false)
         }
         if let catchClause = parent.as(CatchClauseSyntax.self) {
             guard child.keyPathInParent == \CatchClauseSyntax.body else { return false }
@@ -449,6 +472,8 @@ enum RequirementRules {
     static func plan(file: ModeCRuleFile, index: RequirementIndex, facts: TargetFacts, implicit: ImplicitNames) -> ModeCPlan {
         var plan = ModeCPlan()
         let blocks = ModeCTypeBlock.all(in: file)
+        // A protocol any file of the target declares is the program's own (task 0134).
+        let ownTypes = file.declaredTypes.union(facts.declaredNameSet)
 
         // (a), (b), (c): witnesses, by whole signature (§4.8).
         for block in blocks where !block.inherited.isEmpty {
@@ -456,7 +481,7 @@ enum RequirementRules {
                 guard
                     let english = index.witnessed(
                         kind: member.kind, signature: member.signature, inherited: block.inherited,
-                        declaredTypes: file.declaredTypes)
+                        declaredTypes: ownTypes)
                 else { continue }
                 apply(english, to: member, file: file, task: index.task, plan: &plan)
             }
@@ -493,8 +518,16 @@ enum RequirementRules {
             let memberwise = Set(facts.memberwiseTypes.map { Array($0.unicodeScalars) })
             let calls = MemberwiseCalls(file: file, blockPaths: blockPaths)
             calls.walk(file.tree)
-            for (type, labels) in calls.found where memberwise.contains(type) {
+            var extensionInitializers: [Scalars: Set<Scalars>] = [:]
+            for initializer in facts.extensionInitializers {
+                extensionInitializers[Array(initializer.type.unicodeScalars), default: []].insert(
+                    Array(initializer.signature.unicodeScalars))
+            }
+            for (type, signature, labels) in calls.found where memberwise.contains(type) {
                 guard let names = properties[type] else { continue }
+                // A call with the signature of an `init` in an extension of the type is that
+                // initializer's (task 0135; D-0100 items 1 and 2).
+                if extensionInitializers[type]?.contains(signature) == true { continue }
                 for label in labels { rewrite(label, names) }
             }
         }
@@ -584,7 +617,8 @@ enum RequirementRules {
     private final class MemberwiseCalls: SyntaxVisitor {
         let file: ModeCRuleFile
         let blockPaths: [SyntaxIdentifier: Scalars]
-        var found: [(type: Scalars, labels: [TokenSyntax])] = []
+        /// `signature`: the argument labels in Mode B as an initializer's signature, `(l1:_:)`.
+        var found: [(type: Scalars, signature: Scalars, labels: [TokenSyntax])] = []
 
         init(file: ModeCRuleFile, blockPaths: [SyntaxIdentifier: Scalars]) {
             self.file = file
@@ -621,7 +655,11 @@ enum RequirementRules {
         override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {
             let labels = node.arguments.compactMap(\.label)
             if !labels.isEmpty, let path = typePath(node.calledExpression) {
-                found.append((Array(path.unicodeScalars), labels))
+                var signature: Scalars = ["("]
+                for argument in node.arguments {
+                    signature += (argument.label.map(file.name) ?? ["_"]) + [":"]
+                }
+                found.append((Array(path.unicodeScalars), signature + [")"], labels))
             }
             return .visitChildren
         }
