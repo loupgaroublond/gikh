@@ -1,0 +1,6 @@
+# check.sh 2026-12-01T12:56:42Z commit d5cd74e123cd02d56f38844a0dae68752750fe2c tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous — W07.8 failed (1 failures); first failure: D-0061 item 2 in Sources/ביבליאָטעק and the manifest: attribute without reason: 6; first: Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:56; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:62; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:68; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:106; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:112 (full log: .build/check-logs/W07.8.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 3 passed, 1 failed

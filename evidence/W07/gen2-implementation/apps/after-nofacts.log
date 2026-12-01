@@ -1,0 +1,6 @@
+cli: files 7 ty=0 te=0 exact 7/7 verify=0 (verified 7 files: no problems) facts=- hybrid=0 warn=0 errors=0
+swiftui: files 8 ty=0 te=0 exact 8/8 verify=0 (verified 8 files: no problems) facts=- hybrid=0 warn=0 errors=3
+charts: files 8 ty=0 te=0 exact 8/8 verify=0 (verified 8 files: no problems) facts=- hybrid=0 warn=0 errors=1
+swiftdata: files 10 ty=0 te=0 exact 10/10 verify=0 (verified 10 files: no problems) facts=- hybrid=0 warn=0 errors=0
+viewer: files 9 ty=0 te=0 exact 9/9 verify=0 (verified 9 files: no problems) facts=- hybrid=0 warn=0 errors=1
+total errors: 5

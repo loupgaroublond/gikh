@@ -1,0 +1,6 @@
+# check.sh 2026-12-01T13:09:22Z commit d5cd74e123cd02d56f38844a0dae68752750fe2c tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed

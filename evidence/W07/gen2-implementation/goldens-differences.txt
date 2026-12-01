@@ -1,0 +1,237 @@
+=== cli
+--- config.yaml: 1 lines removed, 2 added
+<   - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
+>   - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
+>   - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
+--- selection.yaml: 0 lines removed, 5 added
+>   - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+>   - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+>   - {namespace: Foundation, english: "sin(_:)"}
+>   - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+>   - {namespace: SwiftUI.App, english: "init()"}
+--- manifest.yaml: 0 lines removed, 10 added
+>   - "usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface"
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:exclusivity:help:)", yiddish: "(wrappedValue:אויסשליסלעכקײט:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:help:)", yiddish: "(wrappedValue:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:name:help:)", yiddish: "(wrappedValue:נאָמען:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", yiddish: "(wrappedValue:נאָמען:צעגלידערונג:היל
+>   - {namespace: "Foundation", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
+>   - {namespace: "Foundation.NSRange", english: "init(_:in:)", yiddish: "(_:אין:)", kind: init}
+>   - {namespace: "SwiftUI.App", english: "init()", reason: no-rename-needed}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, interface: "bibliotek/interfa
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, siblings: ["init(wrappedValue
+--- macros-and-selectors.yaml: identical
+--- sources.sha256: identical
+--- scan.table.txt: identical
+--- scan.yaml: identical
+--- scan.diff: 1 lines removed, 6 added
+< --- Tests/Fixtures/W08/apps/cli/selection.yaml
+> --- ../../../../../.claude/jobs/7b2fa5e1/tmp/impl-gen2/goldens/apps/cli/selection.yaml
+> -  - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+> -  - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+> -  - {namespace: Foundation, english: "sin(_:)"}
+> -  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+> -  - {namespace: SwiftUI.App, english: "init()"}
+--- lexicon/: identical
+=== swiftui
+--- config.yaml: 1 lines removed, 2 added
+<   - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
+>   - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
+>   - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
+--- selection.yaml: 0 lines removed, 5 added
+>   - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+>   - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+>   - {namespace: Foundation, english: "sin(_:)"}
+>   - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+>   - {namespace: SwiftUI.App, english: "init()"}
+--- manifest.yaml: 0 lines removed, 10 added
+>   - "usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface"
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:exclusivity:help:)", yiddish: "(wrappedValue:אויסשליסלעכקײט:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:help:)", yiddish: "(wrappedValue:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:name:help:)", yiddish: "(wrappedValue:נאָמען:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", yiddish: "(wrappedValue:נאָמען:צעגלידערונג:היל
+>   - {namespace: "Foundation", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
+>   - {namespace: "Foundation.NSRange", english: "init(_:in:)", yiddish: "(_:אין:)", kind: init}
+>   - {namespace: "SwiftUI.App", english: "init()", reason: no-rename-needed}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, interface: "bibliotek/interfa
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, siblings: ["init(wrappedValue
+--- macros-and-selectors.yaml: identical
+--- sources.sha256: identical
+--- scan.table.txt: 273 lines removed, 273 added
+    (compared with runs of spaces squeezed: the column widths changed)
+< gikh scan: swiftui: 271 symbols, 270 covered, 1 untranslated (resolution: index)
+> gikh scan: swiftui: 271 symbols, 271 covered, 0 untranslated (resolution: index)
+< SwiftUI: 217 covered, 1 untranslated
+> SwiftUI: 218 covered, 0 untranslated
+< untranslated SwiftUI.App init() init 1 not-selected; implements: requirement
+> covered SwiftUI.App init() init 1 no-rename-needed; implements: requirement
+--- scan.yaml: 2 lines removed, 2 added
+<   # SwiftUI: 217 covered, 1 untranslated
+>   # SwiftUI: 218 covered, 0 untranslated
+<   - {namespace: SwiftUI.App, english: "init()"}  # untranslated: init, uses: 1; not-selected; implements: requirement
+>   - {namespace: SwiftUI.App, english: "init()"}  # covered: init, uses: 1; no-rename-needed; implements: requirement
+--- scan.diff: 2 lines removed, 5 added
+< --- Tests/Fixtures/W08/apps/swiftui/selection.yaml
+> --- ../../../../../.claude/jobs/7b2fa5e1/tmp/impl-gen2/goldens/apps/swiftui/selection.yaml
+> -  - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+> -  - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+> -  - {namespace: Foundation, english: "sin(_:)"}
+> -  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+< +  - {namespace: SwiftUI.App, english: "init()"}
+--- lexicon/: identical
+=== charts
+--- config.yaml: 1 lines removed, 2 added
+<   - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
+>   - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
+>   - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
+--- selection.yaml: 0 lines removed, 5 added
+>   - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+>   - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+>   - {namespace: Foundation, english: "sin(_:)"}
+>   - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+>   - {namespace: SwiftUI.App, english: "init()"}
+--- manifest.yaml: 0 lines removed, 10 added
+>   - "usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface"
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:exclusivity:help:)", yiddish: "(wrappedValue:אויסשליסלעכקײט:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:help:)", yiddish: "(wrappedValue:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:name:help:)", yiddish: "(wrappedValue:נאָמען:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", yiddish: "(wrappedValue:נאָמען:צעגלידערונג:היל
+>   - {namespace: "Foundation", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
+>   - {namespace: "Foundation.NSRange", english: "init(_:in:)", yiddish: "(_:אין:)", kind: init}
+>   - {namespace: "SwiftUI.App", english: "init()", reason: no-rename-needed}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, interface: "bibliotek/interfa
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, siblings: ["init(wrappedValue
+--- macros-and-selectors.yaml: identical
+--- sources.sha256: identical
+--- scan.table.txt: 272 lines removed, 270 added
+    (compared with runs of spaces squeezed: the column widths changed)
+< gikh scan: charts: 267 symbols, 265 covered, 2 untranslated (resolution: index)
+> gikh scan: charts: 267 symbols, 267 covered, 0 untranslated (resolution: index)
+< ?: 0 covered, 1 untranslated
+< untranslated ? sin(_:) func 4 unresolved
+< 
+< Foundation: 30 covered, 0 untranslated
+> Foundation: 31 covered, 0 untranslated
+> covered Foundation sin(_:) func 4 wrapped
+< SwiftUI: 123 covered, 1 untranslated
+> SwiftUI: 124 covered, 0 untranslated
+< untranslated SwiftUI.App init() init 1 not-selected; implements: requirement
+> covered SwiftUI.App init() init 1 no-rename-needed; implements: requirement
+--- scan.yaml: 5 lines removed, 4 added
+<   # ?: 0 covered, 1 untranslated
+<   # untranslated: ? sin(_:): func, uses: 4; unresolved
+<   # Foundation: 30 covered, 0 untranslated
+>   # Foundation: 31 covered, 0 untranslated
+>   - {namespace: Foundation, english: "sin(_:)"}  # covered: func, uses: 4; wrapped
+<   # SwiftUI: 123 covered, 1 untranslated
+>   # SwiftUI: 124 covered, 0 untranslated
+<   - {namespace: SwiftUI.App, english: "init()"}  # untranslated: init, uses: 1; not-selected; implements: requirement
+>   - {namespace: SwiftUI.App, english: "init()"}  # covered: init, uses: 1; no-rename-needed; implements: requirement
+--- scan.diff: 2 lines removed, 4 added
+< --- Tests/Fixtures/W08/apps/charts/selection.yaml
+> --- ../../../../../.claude/jobs/7b2fa5e1/tmp/impl-gen2/goldens/apps/charts/selection.yaml
+> -  - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+> -  - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+> -  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+< +  - {namespace: SwiftUI.App, english: "init()"}
+--- lexicon/: identical
+=== swiftdata
+--- config.yaml: 1 lines removed, 2 added
+<   - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
+>   - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
+>   - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
+--- selection.yaml: 0 lines removed, 5 added
+>   - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+>   - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+>   - {namespace: Foundation, english: "sin(_:)"}
+>   - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+>   - {namespace: SwiftUI.App, english: "init()"}
+--- manifest.yaml: 0 lines removed, 10 added
+>   - "usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface"
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:exclusivity:help:)", yiddish: "(wrappedValue:אויסשליסלעכקײט:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:help:)", yiddish: "(wrappedValue:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:name:help:)", yiddish: "(wrappedValue:נאָמען:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", yiddish: "(wrappedValue:נאָמען:צעגלידערונג:היל
+>   - {namespace: "Foundation", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
+>   - {namespace: "Foundation.NSRange", english: "init(_:in:)", yiddish: "(_:אין:)", kind: init}
+>   - {namespace: "SwiftUI.App", english: "init()", reason: no-rename-needed}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, interface: "bibliotek/interfa
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, siblings: ["init(wrappedValue
+--- macros-and-selectors.yaml: identical
+--- sources.sha256: identical
+--- scan.table.txt: 3 lines removed, 3 added
+    (compared with runs of spaces squeezed: the column widths changed)
+< gikh scan: swiftdata: 213 symbols, 211 covered, 2 untranslated (resolution: index)
+> gikh scan: swiftdata: 213 symbols, 212 covered, 1 untranslated (resolution: index)
+< SwiftUI: 118 covered, 1 untranslated
+> SwiftUI: 119 covered, 0 untranslated
+< untranslated SwiftUI.App init() init 1 not-selected; implements: requirement
+> covered SwiftUI.App init() init 1 no-rename-needed; implements: requirement
+--- scan.yaml: 2 lines removed, 2 added
+<   # SwiftUI: 118 covered, 1 untranslated
+>   # SwiftUI: 119 covered, 0 untranslated
+<   - {namespace: SwiftUI.App, english: "init()"}  # untranslated: init, uses: 1; not-selected; implements: requirement
+>   - {namespace: SwiftUI.App, english: "init()"}  # covered: init, uses: 1; no-rename-needed; implements: requirement
+--- scan.diff: 2 lines removed, 5 added
+< --- Tests/Fixtures/W08/apps/swiftdata/selection.yaml
+> --- ../../../../../.claude/jobs/7b2fa5e1/tmp/impl-gen2/goldens/apps/swiftdata/selection.yaml
+> -  - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+> -  - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+> -  - {namespace: Foundation, english: "sin(_:)"}
+> -  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+< +  - {namespace: SwiftUI.App, english: "init()"}
+--- lexicon/: identical
+=== viewer
+--- config.yaml: 1 lines removed, 2 added
+<   - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
+>   - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
+>   - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
+--- selection.yaml: 0 lines removed, 5 added
+>   - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+>   - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+>   - {namespace: Foundation, english: "sin(_:)"}
+>   - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+>   - {namespace: SwiftUI.App, english: "init()"}
+--- manifest.yaml: 0 lines removed, 10 added
+>   - "usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface"
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:exclusivity:help:)", yiddish: "(wrappedValue:אויסשליסלעכקײט:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:help:)", yiddish: "(wrappedValue:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:name:help:)", yiddish: "(wrappedValue:נאָמען:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", yiddish: "(wrappedValue:נאָמען:צעגלידערונג:היל
+>   - {namespace: "Foundation", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
+>   - {namespace: "Foundation.NSRange", english: "init(_:in:)", yiddish: "(_:אין:)", kind: init}
+>   - {namespace: "SwiftUI.App", english: "init()", reason: no-rename-needed}
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, interface: "bibliotek/interfa
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, siblings: ["init(wrappedValue
+--- macros-and-selectors.yaml: identical
+--- sources.sha256: identical
+--- scan.table.txt: 247 lines removed, 247 added
+    (compared with runs of spaces squeezed: the column widths changed)
+< gikh scan: viewer: 244 symbols, 242 covered, 2 untranslated (resolution: index)
+> gikh scan: viewer: 244 symbols, 244 covered, 0 untranslated (resolution: index)
+< Foundation: 42 covered, 1 untranslated
+> Foundation: 43 covered, 0 untranslated
+< untranslated Foundation.NSRange init(_:in:) init 1 not-selected
+> covered Foundation.NSRange init(_:in:) init 1 wrapped
+< SwiftUI: 95 covered, 1 untranslated
+> SwiftUI: 96 covered, 0 untranslated
+< untranslated SwiftUI.App init() init 1 not-selected; implements: requirement
+> covered SwiftUI.App init() init 1 no-rename-needed; implements: requirement
+--- scan.yaml: 4 lines removed, 4 added
+<   # Foundation: 42 covered, 1 untranslated
+>   # Foundation: 43 covered, 0 untranslated
+<   - {namespace: Foundation.NSRange, english: "init(_:in:)"}  # untranslated: init, uses: 1; not-selected
+>   - {namespace: Foundation.NSRange, english: "init(_:in:)"}  # covered: init, uses: 1; wrapped
+<   # SwiftUI: 95 covered, 1 untranslated
+>   # SwiftUI: 96 covered, 0 untranslated
+<   - {namespace: SwiftUI.App, english: "init()"}  # untranslated: init, uses: 1; not-selected; implements: requirement
+>   - {namespace: SwiftUI.App, english: "init()"}  # covered: init, uses: 1; no-rename-needed; implements: requirement
+--- scan.diff: 3 lines removed, 4 added
+< --- Tests/Fixtures/W08/apps/viewer/selection.yaml
+> --- ../../../../../.claude/jobs/7b2fa5e1/tmp/impl-gen2/goldens/apps/viewer/selection.yaml
+> -  - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+> -  - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+> -  - {namespace: Foundation, english: "sin(_:)"}
+< +  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+< +  - {namespace: SwiftUI.App, english: "init()"}
+--- lexicon/: identical

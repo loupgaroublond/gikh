@@ -1,0 +1,6 @@
+gikh: bridge: type probes: 7 declarations, 18 probe lines, 4 corrected: Foundation.CGPoint x; Foundation.CGPoint y; Foundation.CGSize height; Foundation.CGSize width
+871 wrapped, 25 unwrapped (24 no-rename-needed, 1 variadic); 12 modules, 25 interfaces
+
+real	3m39.904s
+user	3m36.364s
+sys	0m0.916s

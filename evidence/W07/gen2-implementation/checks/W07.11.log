@@ -1,0 +1,6 @@
+# check.sh 2026-12-01T13:02:33Z commit d5cd74e123cd02d56f38844a0dae68752750fe2c tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init()
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed

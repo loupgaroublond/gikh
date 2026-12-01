@@ -1,0 +1,20 @@
+F5: CGPoint.x, CGSize.width and CGSize.height have type CGFloat through ביבליאָטעק, as in English
+F5 sweep: 319 probes written, 461 wrappers not probe-able by name (generic, constrained, mutating or Self-typed)
+F5 sweep: 319 probes, 272 type-check cleanly, 47 could not be formed, 0 mismatches
+/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.lCUG1VPw3e/forms-t.swift:2: not-forwarding: @_transparent public mutating func א(_ x: Swift::Int) { self.append(self[0]) }
+/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.lCUG1VPw3e/forms-t.swift:3: not-forwarding: @_transparent public func ב(ג x: Swift::Int) -> Swift::Int { self.advanced(by: x > 0 ? x * 2 : x) }
+/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.lCUG1VPw3e/forms-t.swift:4: not-forwarding: public var ד: Swift::Int { @_transparent get { self.reduce(0, { r, e in for _ in 0..<1 {}; return r }) } }
+F6: gikh bridge --forms refuses the reviewer's three bodies (lines 2, 3, 4) and accepts the forwarding one
+latin: ArgumentParser.Option init(wrappedValue:name:parsing:help:completion:) -> (wrappedValue:נאָמען:צעגלידערונג:הילף:פֿאַרענדיקונג:)
+latin: Foundation.CGPoint x -> איקס־middle
+663 distinct Yiddish words checked in 904 entries of dictionaries 2 and 5; 0 missing; 5 with Latin letters
+latin: ArgumentParser.Option init(wrappedValue:name:parsing:help:completion:) -> (wrappedValue:נאָמען:צעגלידערונג:הילף:פֿאַרענדיקונג:)
+latin: #macro Model -> ״מאָדעלX
+663 distinct Yiddish words checked in 904 entries of dictionaries 2 and 5; 0 missing; 5 with Latin letters
+latin: ArgumentParser.Flag init(wrappedValue:exclusivity:help:) -> (wrappedValue:אויסשליסלעכקײט:הילף:)
+latin: ArgumentParser.Flag init(wrappedValue:help:) -> (wrappedValue:הילף:)
+latin: ArgumentParser.Flag init(wrappedValue:name:help:) -> (wrappedValue:נאָמען:הילף:)
+latin: ArgumentParser.Option init(wrappedValue:name:parsing:help:completion:) -> (wrappedValue:נאָמען:צעגלידערונג:הילף:פֿאַרענדיקונג:)
+663 distinct Yiddish words checked in 904 entries of dictionaries 2 and 5; 0 missing; 4 with Latin letters
+FAIL: F7: gikh bridge --lexicon-check fails on the unchanged copy (exit 1)
+W07.10: F7: gikh bridge --lexicon-check fails on the unchanged copy (exit 1)

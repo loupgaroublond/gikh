@@ -1,0 +1,8 @@
+# check.sh 2026-12-01T12:39:31Z commit d5cd74e123cd02d56f38844a0dae68752750fe2c tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor)
+FAIL W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name — W07.10: F7: gikh bridge --lexicon-check fails on the unchanged copy (exit 1) (full log: .build/check-logs/W07.10.log)
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init()
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 5 passed, 1 failed

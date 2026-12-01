@@ -1,0 +1,4 @@
+486c486
+<         e == "_" or strip_attrs(p).split()[0] == e or re.search(r"\s=\s", strip_attrs(p)) is not None
+---
+>         e == "_" or strip_attrs(p).split()[0].rstrip(":") == e or re.search(r"\s=\s", strip_attrs(p)) is not None

@@ -1,0 +1,6 @@
+# check.sh 2026-12-01T12:53:25Z commit d5cd74e123cd02d56f38844a0dae68752750fe2c tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed

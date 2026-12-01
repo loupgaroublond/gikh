@@ -1,0 +1,6 @@
+# check.sh 2026-12-01T12:59:13Z commit d5cd74e123cd02d56f38844a0dae68752750fe2c tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed

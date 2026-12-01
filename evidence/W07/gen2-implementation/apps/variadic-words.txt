@@ -1,0 +1,4 @@
+   1 configurations
+   1 for
+  15 print
+   2 terminator

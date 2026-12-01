@@ -1,0 +1,6 @@
+# check.sh 2026-12-01T13:40:17Z commit d5cd74e123cd02d56f38844a0dae68752750fe2c tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09.0 the gate "P1–P13 done": every example app's Mode C from its original type-checks file by file with 0 errors, gikh bridge --missing-words prints nothing, and gikh scan --format diff of the five apps has no + line — W09.0 failed (3 failures; 5 type-check errors in all); first: swiftui: 3 type-check errors in Mode C (first: Models.gikh:59:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:', expected 'id:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:')) (full log: .build/check-logs/W09.0.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 3 passed, 1 failed

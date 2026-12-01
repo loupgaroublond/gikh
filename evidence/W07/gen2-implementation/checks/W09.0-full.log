@@ -1,0 +1,17 @@
+cli: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/cli: 0 errors in the per-file type check
+swiftui: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/swiftui: 3 errors in the per-file type check
+  swiftui: 2 P1 missing wrapper (words or selection)
+  swiftui: 1 P7 requirement fallbacks
+FAILED: swiftui: 3 type-check errors in Mode C (first: Models.gikh:59:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:', expected 'id:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:'))
+charts: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/charts: 1 errors in the per-file type check
+  charts: 1 P7 requirement fallbacks
+FAILED: charts: 1 type-check errors in Mode C (first: WeatherStore.gikh:36:93: error: incorrect argument label in call (have 'אײַדי:שטאָט:דאַטע:טעמפּעראַטור:רעגנפֿאַל:זונשײַן־שעהען:', expected 'id:שטאָט:דאַטע:טעמפּעראַטור:רעגנפֿאַל:זונשײַן־שעהען:'))
+swiftdata: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/swiftdata: 0 errors in the per-file type check
+viewer: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/viewer: 1 errors in the per-file type check
+  viewer: 1 P7 requirement fallbacks
+FAILED: viewer: 1 type-check errors in Mode C (first: Workspace.gikh:19:14: error: cannot assign to property: 'אײַדי' is a get-only property)
+every app: 5 type-check errors in Mode C
+gikh bridge --missing-words: nothing missing
+gikh scan --format diff: no '+' line (103 '-' lines, informative)
+evidence: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.k4HjNu/evidence
+W09.0 failed (3 failures; 5 type-check errors in all); first: swiftui: 3 type-check errors in Mode C (first: Models.gikh:59:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:', expected 'id:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טריט:'))

@@ -1,0 +1,5 @@
+swiftui: Models.gikh:59:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענטן:טרי
+swiftui: RecipeStore.gikh:45:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענט
+swiftui: RecipeStore.gikh:56:25: error: incorrect argument label in call (have 'אײַדי:נאָמען:רעזומע:שוועריקײט:מינוטן:איז־באַליבט:שאַטירונג:אינגרעדיענט
+charts: WeatherStore.gikh:36:93: error: incorrect argument label in call (have 'אײַדי:שטאָט:דאַטע:טעמפּעראַטור:רעגנפֿאַל:זונשײַן־שעהען:', expected 'id
+viewer: Workspace.gikh:19:14: error: cannot assign to property: 'אײַדי' is a get-only property

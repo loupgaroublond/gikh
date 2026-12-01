@@ -1,0 +1,6 @@
+# check.sh 2026-12-01T13:06:11Z commit d5cd74e123cd02d56f38844a0dae68752750fe2c tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W04.12 gikh compile finds ביבליאָטעק only when every wrapper module is there (an incomplete or empty library is refused, or treated as not found, and never leaks the implicit-imports file name); a Swift.print written by A→B as ״גיך.דרוקן compiles and means Swift's, also next to an own print (task 0120, F2 and F4)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed

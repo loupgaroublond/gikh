@@ -1,0 +1,32 @@
+calls: templates/Yiddish.swift.in: 60 tokens resolved from bibliotek/manifest.yaml
+calls: templates/ClassStatics.swift.in: 16 tokens resolved from bibliotek/manifest.yaml
+calls: templates/Sendable.swift.in: 10 tokens resolved from bibliotek/manifest.yaml
+calls: templates/Ranking.swift.in: 10 tokens resolved from bibliotek/manifest.yaml
+sweep: 91 initializer wrappers can be called without a Yiddish label; 29 calls synthesised; 62 could not be (23 trailing closure, 39 unsynthesisable argument)
+calls: the English calls compile with import ביבליאָטעק (warnings as errors)
+calls: the static members of classes compile through their Yiddish names
+calls: 21 values equal in English and Yiddish
+sweep: 29 calls; 8 fail without the library too (synthesis, excluded); 0 fail only with the library, 0 of them ambiguous
+sweep: floors: 91 wrappers considered (at least 50), 29 calls synthesised (at least 6)
+mirror: manifest: 0 unsupported-feature symbols whose every original read is disfavored, 0 of them reachable without a Yiddish label (the 22-class, D-0061 item 2)
+mirror: 797 forwarding declarations in Sources/ביבליאָטעק (247 computed properties); 173 carry @_disfavoredOverload; 91 reachable without a Yiddish label; 76 wrap a disfavored original
+mirror: 848 disfavored originals in 18 interface files read
+mirror: 0 cannot read the parameters
+mirror: 0 attribute misplaced or doubled
+mirror: 0 attribute missing
+mirror: 6 attribute without reason: Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:56; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:62; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:68; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:106; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:112; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:118
+mirror: 0 wrapper of a disfavored original reachable without a Yiddish label
+mirror: 0 a disfavored original that needs a Yiddish label is listed unsupported-feature
+mirror: 0 wrapped although every original read is disfavored and reachable without a Yiddish label
+mirror: 0 attribute on a line that declares nothing
+mirror: floors: 797 declarations (at least 550), 247 computed properties (at least 200), 848 disfavored originals in 18 interfaces (at least 700), 91 reachable wrappers (at least 40), 76 wrappers of disfavored originals (at least 62)
+FAIL: D-0061 item 2 in Sources/ביבליאָטעק and the manifest: attribute without reason: 6; first: Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:56; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:62; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:68; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:106; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:112
+calls: a non-Sendable closure value is accepted by the Yiddish Button actions as by the English ones
+ranking: 14 calls, 14 resolve as their English twins do
+english: sample: 2750 resolved references compared with and without import ביבליאָטעק
+english: charts: 7255 resolved references compared with and without import ביבליאָטעק
+english: cli: 2128 resolved references compared with and without import ביבליאָטעק
+english: swiftdata: 7391 resolved references compared with and without import ביבליאָטעק
+english: swiftui: 11075 resolved references compared with and without import ביבליאָטעק
+english: viewer: 2664 resolved references compared with and without import ביבליאָטעק
+W07.8 failed (1 failures); first failure: D-0061 item 2 in Sources/ביבליאָטעק and the manifest: attribute without reason: 6; first: Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:56; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:62; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:68; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:106; Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift:112

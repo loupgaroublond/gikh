@@ -1,0 +1,3 @@
+✔ Test theNextLineClosureAndTheSugaredCallsKeepTheirRowsAndTheUnlabelledCallDoesNot() passed after 8.342 seconds.
+✔ Suite T0121_3_AuditEndToEnd passed after 8.350 seconds.
+✔ Test run with 992 tests in 140 suites passed after 8.351 seconds.
