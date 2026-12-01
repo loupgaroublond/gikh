@@ -42,6 +42,24 @@ enum BibliotekManifestText {
             }
             t += line + "}\n"
         }
+        // D-0084 item 3; both absent when empty.
+        if !m.unwrappedOverloads.isEmpty {
+            t += "unwrappedOverloads:\n"
+            for o in m.unwrappedOverloads {
+                t += "  - {namespace: \(quoted(o.namespace.path)), english: \(quoted(o.english.text)), gap: \(o.gap.rawValue), "
+                    + "interface: \(quoted(o.interface)), line: \(o.line)}\n"
+            }
+        }
+        if !m.incompleteFamilies.isEmpty {
+            t += "incompleteFamilies:\n"
+            for g in m.incompleteFamilies {
+                var line = "  - {namespace: \(quoted(g.namespace.path)), english: \(quoted(g.english.text)), gap: \(g.gap.rawValue)"
+                if !g.words.isEmpty { line += ", words: \(list(g.words))" }
+                line += ", siblings: \(list(g.siblings.map(\.text))), shape: \(quoted(g.shape)), "
+                    + "interface: \(quoted(g.interface)), line: \(g.line)}"
+                t += line + "\n"
+            }
+        }
         // D-0074 item 5; absent when empty, so a manifest without Clang corrections is unchanged.
         if !m.typeCorrections.isEmpty {
             t += "typeCorrections:\n"
@@ -56,7 +74,7 @@ enum BibliotekManifestText {
     static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekManifest {
         let file = try BibliotekYAML(source)
         let keys = ["format", "sdkVersion", "inputs", "modules", "umbrella", "fallbackTasks", "entries", "unwrapped"]
-        let top = try file.topLevel(known: keys + ["typeCorrections"], required: keys)
+        let top = try file.topLevel(known: keys + ["unwrappedOverloads", "incompleteFamilies", "typeCorrections"], required: keys)
         let sdkVersion = try file.scalar(top["sdkVersion"]!, key: "sdkVersion")
         let inputs = try file.strings(top["inputs"]!, key: "inputs")
         let umbrella = try file.scalar(top["umbrella"]!, key: "umbrella")
@@ -180,9 +198,54 @@ enum BibliotekManifestText {
                     english: try signature(item, "english"), type: try item.string("type") ?? "", cgfloat: indices))
             }
         }
-        return BibliotekManifest(
+        // D-0084 item 3.
+        func gapValue(_ item: BibliotekYAMLItem) throws(BibliotekError) -> OverloadGap {
+            guard let gap = OverloadGap(rawValue: try item.string("gap") ?? "") else {
+                throw .invalidValue(item.location, key: "gap", problem: "unknown gap")
+            }
+            return gap
+        }
+        func lineValue(_ item: BibliotekYAMLItem) throws(BibliotekError) -> Int {
+            guard let line = Int(try item.string("line") ?? "") else {
+                throw .invalidValue(item.location, key: "line", problem: "not a line")
+            }
+            return line
+        }
+        var overloads: [UnwrappedOverload] = []
+        if let node = top["unwrappedOverloads"] {
+            for item in try file.items(node, key: "unwrappedOverloads") {
+                let k = ["namespace", "english", "gap", "interface", "line"]
+                try item.checkKeys(known: k, required: k)
+                overloads.append(UnwrappedOverload(
+                    namespace: try namespace(item), english: try signature(item, "english"), gap: try gapValue(item),
+                    interface: try item.string("interface") ?? "", line: try lineValue(item)))
+            }
+        }
+        var gaps: [FamilyGap] = []
+        if let node = top["incompleteFamilies"] {
+            for item in try file.items(node, key: "incompleteFamilies") {
+                try item.checkKeys(
+                    known: ["namespace", "english", "gap", "words", "siblings", "shape", "interface", "line"],
+                    required: ["namespace", "english", "gap", "siblings", "shape", "interface", "line"])
+                var siblings: [Signature] = []
+                for text in try item.strings("siblings") ?? [] {
+                    guard let sibling = SignatureGrammar.parse(text) else {
+                        throw .invalidValue(item.location, key: "siblings", problem: "not a signature")
+                    }
+                    siblings.append(sibling)
+                }
+                gaps.append(FamilyGap(
+                    namespace: try namespace(item), english: try signature(item, "english"), gap: try gapValue(item),
+                    words: try item.strings("words") ?? [], siblings: siblings, shape: try item.string("shape") ?? "",
+                    interface: try item.string("interface") ?? "", line: try lineValue(item)))
+            }
+        }
+        var manifest = BibliotekManifest(
             sdkVersion: sdkVersion, inputs: inputs, modules: modules, umbrella: umbrella, fallbackTasks: fallbackTasks,
             entries: entries, unwrapped: unwrapped, typeCorrections: typeCorrections)
+        manifest.unwrappedOverloads = overloads
+        manifest.incompleteFamilies = gaps
+        return manifest
     }
 
     /// `Sources/GikhCore/Generated/CompiledBibliotek.swift` (BG §8.4).

@@ -13,7 +13,10 @@ macros:
 selectors: []
 attributes:
   - {english: escaping, yiddish: אַנטלויפֿנדיק, task: "0127"}
+  - {english: autoclosure, yiddish: אויטאָפֿאַרשליסונג, task: "0127"}
+  - {english: discardableResult, yiddish: אַוועקוואַרפֿבאַר־רעזולטאַט, task: "0127"}
   - {english: Sendable, yiddish: ״שיקבאַר, task: "0127"}
+  - {english: unknown, yiddish: אומבאַקאַנט, task: "0127"}
 builtin-labels:
   - {english: keyPath, yiddish: שליסל־וועג, task: "0128"}
 tuple-labels:
@@ -29,5 +32,4 @@ implicit-names:
 # 0100 (macro-argument).
 # The sections attributes, builtin-labels, tuple-labels and implicit-names (W09, D-0082 items 6 and 8;
 # docs/b-to-c.md §4.13 to §4.16) are generated: `python3 -I evidence/W09/btoc-dictionary5-gen.py <gikh>
-# <task> <task> <task>` prints them with the names A→B writes from the compiled lexicon. Not there
-# until the lexicon has the words: autoclosure, discardableResult, unknown.
+# <task> <task> <task>` prints them with the names A→B writes from the compiled lexicon.

@@ -92,6 +92,12 @@ public struct BibliotekManifest: Hashable, Sendable {
     /// declarations, in the order they were applied (§7.4 order of the wrapped entries). Written
     /// only when non-empty.
     public var typeCorrections: [BibliotekTypeCorrection]
+    /// Overloads of wrapped symbols that have no wrapper (task 0107, D-0084 item 3). Written only
+    /// when non-empty.
+    public var unwrappedOverloads: [UnwrappedOverload] = []
+    /// Overloads without a wrapper that a call could confuse with a selected or wrapped one
+    /// (D-0084, task 0110). Written only when non-empty.
+    public var incompleteFamilies: [FamilyGap] = []
 
     public init(
         sdkVersion: String, inputs: [String], modules: [WrapperModule], umbrella: String,

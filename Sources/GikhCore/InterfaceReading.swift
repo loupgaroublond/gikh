@@ -30,6 +30,12 @@ struct ReadDeclaration {
     /// D-0061 item 2: an English call could reach the wrapper (an initializer or subscript, so the
     /// same base name, callable without writing a Yiddish label).
     var reachableWithoutALabel = false
+    /// Skipped by D-0061 alone (a disfavored original an English call could reach): the
+    /// `disfavored-original` gap of D-0084 item 3.
+    var disfavoredSkip = false
+    /// D-0084 item 5: disfavored because the overload an English call of a shared call shape takes
+    /// is disfavored by D-0061 item 2(b). Set by `BibliotekFamilies`, not by the reader.
+    var familyDisfavored = false
     /// Index of the interface it was read from (its file is that interface's group's file).
     var interfaceIndex = 0
     /// `M`: the declaring module of the outermost type, or the interface's module at top level.
@@ -154,7 +160,7 @@ enum InterfaceReading {
 
 // MARK: - The reader
 
-private final class Reader {
+final class Reader {
     let interface: InterfaceText
     let config: BibliotekConfig
     let tree: SourceFileSyntax
@@ -865,6 +871,27 @@ private final class Reader {
         return false
     }
 
+    static func defaultInfersASharedGenericParameter(_ parameters: [ReadParameter]) -> Bool {
+        func isWord(_ c: Character) -> Bool { c.isLetter || c.isNumber || c == "_" }
+        for (i, p) in parameters.enumerated() {
+            guard let value = p.defaultValue, value.hasPrefix("{"), isFunctionType(p.type),
+                let arrow = p.type.range(of: "->", options: .backwards)
+            else { continue }
+            let result = p.type[arrow.upperBound...].trimmingCharacters(in: .whitespaces)
+            guard !result.isEmpty, result.allSatisfy(isWord), result != "Self" else { continue }
+            for (j, other) in parameters.enumerated() where j != i {
+                var rest = Substring(other.type)
+                while let hit = rest.range(of: result) {
+                    let before = hit.lowerBound == other.type.startIndex ? nil : other.type[other.type.index(before: hit.lowerBound)]
+                    let after = hit.upperBound == other.type.endIndex ? nil : other.type[hit.upperBound]
+                    if !(before.map { isWord($0) || $0 == "." } ?? false), !(after.map(isWord) ?? false) { return true }
+                    rest = rest[hit.upperBound...]
+                }
+            }
+        }
+        return false
+    }
+
     func finish(_ read: inout ReadDeclaration, types: [String], variadic: Bool = false) {
         // D-0061 item 2(b): an initializer or subscript keeps the original's base name; it can be
         // called without a Yiddish label when every labelled parameter has a default, stays
@@ -902,10 +929,20 @@ private final class Reader {
                 read.declaration.skip = .variadic
             }
         }
+        // A closure default that the compiler would use to infer a generic parameter which another
+        // parameter also names (`minimumValueLabel: () -> ValueLabel = { EmptyView() }` beside
+        // `maximumValueLabel: () -> ValueLabel`): an interface may declare it, a wrapper in source
+        // may not ("cannot use default expression for inference of … because it is inferrable from
+        // parameters …", SE-0347). Interfaces qualify every concrete type, so a bare name is a
+        // generic parameter.
+        if read.declaration.skip == nil, Reader.defaultInfersASharedGenericParameter(read.parameters) {
+            read.declaration.skip = .unsupportedFeature
+        }
         // D-0061: a disfavored original an English call could reach through its wrapper is not
         // wrapped (its unlabelled Yiddish form works without one; task 0107).
         if read.declaration.skip == nil, read.originalIsDisfavored, read.reachableWithoutALabel {
             read.declaration.skip = .unsupportedFeature
+            read.disfavoredSkip = true
         }
         read.shapeKey = [
             read.declaration.kind.rawValue, read.declaration.namespace.path, read.declaration.english.text,

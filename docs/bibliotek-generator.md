@@ -404,7 +404,7 @@ classes and for `required` initializers; `enum-case-pattern` for enum cases.
 | `unavailable` | `@available(*, unavailable)`, `@available(macOS, unavailable)`, `obsoleted: V` ≤ target, `@available(swift, obsoleted: V)` with V ≤ 6 |
 | `no-rename-needed` | an `init` or `subscript` whose labels are all `_` (or none): its Yiddish form would be the English form |
 | `variadic` | a parameter type ends in `...` |
-| `unsupported-feature` | the original is `@_disfavoredOverload` and its wrapper could be called without a Yiddish label (D-0061); an attribute outside §7.2's lists; `@_lifetime`/`@lifetime`; `@_unsafeNonescapableResult`; a type containing `~Escapable` or `@_opaqueReturnTypeOf`; a declaration a parse diagnostic falls in |
+| `unsupported-feature` | the original is `@_disfavoredOverload` and its wrapper could be called without a Yiddish label (D-0061); an attribute outside §7.2's lists; `@_lifetime`/`@lifetime`; `@_unsafeNonescapableResult`; a type containing `~Escapable` or `@_opaqueReturnTypeOf`; a closure default (`= { … }`) on a parameter whose function type returns a bare generic parameter that another parameter's type also names (the wrapper would not compile: SE-0347's "cannot use default expression for inference"; three `Slider` initializers in SDK 27.2); a declaration a parse diagnostic falls in |
 
 Each `@available` that applies to the enclosing type or extension applies to the member too.
 `@available(macOS, introduced: 10.0, deprecated: 100000)` (Apple's "to be deprecated") is not
@@ -438,6 +438,47 @@ Then, in this order, the first that applies decides:
 Then all wrapped entries, plus one module entry per group, go through `NameMap(entries:)`; a
 `duplicateYiddishName` becomes `BibliotekError.collision` and **nothing is written**. Fixing it
 is the user's decision (a lexicon or selection change, recorded in `DECISIONS.md`).
+
+### 7.1a Overload families (D-0084, task 0110)
+
+A call that leaves defaulted labels out reaches every overload of its base name, while the
+selection names symbols by full signature. After §7.1 has run for the selection
+(`BibliotekGenerating.families`, `Sources/GikhCore/BibliotekFamilies.swift`):
+
+- **Call shape.** What a call of a declaration writes: the labels in parentheses (a defaulted or
+  variadic parameter may be left out) and the trailing closures (a suffix of the written
+  parameters whose types are functions and that are not `@autoclosure`; none for subscripts). A
+  property, a type and a case without payload have the one shape `.`. For an initializer or a
+  subscript a shape that writes no translated label (only `_`, and `wrappedValue` of a property
+  wrapper) is left out: it reaches the English original, as in English (D-0061). At most the first
+  14 optional parameters are varied.
+- **Family.** Declarations of one namespace and one English base name, both static or both not,
+  both called or both read; unavailable ones are not members; a default implementation of a
+  protocol requirement is the same member as the requirement. Two members are *confusable* when
+  they share a call shape.
+- **Item 1, completion.** A member no rule of its own skips (§6.3) that is confusable with a
+  selected or added one is added and wrapped as if selected, to a fixpoint. Its sense choices
+  (§5.1) are those of the selected overloads it is confusable with, for the lookup keys it has.
+- **Item 2, together or not at all.** When a selected or added member lacks words (missing,
+  ambiguous, another keyword's word), every member connected to it by confusability is withheld:
+  a selected one becomes unwrapped with the word reason (`missing-words` before `ambiguous-words`
+  before `keyword-word`), fallback `untranslated`, `words` those of the members lacking them, in
+  §7.4 order. An added one that is withheld is in no list but `incompleteFamilies`;
+  `--missing-words` names it in `usedBy`.
+- **Item 3, recorded.** A member skipped by a rule of its own (a D-0061 disfavored original,
+  variadic, unsupported feature, deprecated) withholds nothing. It is recorded in the manifest's
+  `incompleteFamilies` when confusable with a wrapped member, and in `unwrappedOverloads` when a
+  wrapped signature has it as an overload (§9.1).
+- **Item 4.** An incomplete family is never an error; `gikh bridge --families` lists them.
+- **Item 5 (amends D-0061 item 2).** For a call shape that several wrappers of a family share,
+  when the one English takes (approximated: the one with the fewest parameters, if unique) is
+  disfavored only because an English call could reach it (D-0061 item 2 b), every other wrapper of
+  that shape that could take the same call is `@_disfavoredOverload` too, so the ranking among
+  wrappers is that of the originals. "Could take the same call" is judged by the parameters the
+  shape writes: it is false only when at some position the two types have different concrete
+  outermost types (`[SortDescriptor<E>]` against `KeyPath<E, V>`; optionality ignored; a generic
+  parameter, `some`, `any` and an `@autoclosure` are open). In SDK 27.2 the rule marks no wrapper
+  (check W07.8 requires every attribute in the library to follow D-0061 item 2 a or b).
 
 ### 7.2 What is copied from the original declaration
 
@@ -737,12 +778,22 @@ path or version can contain `"` or `\`); the enum-like values `kind`, `class`, `
 `inputs` are the interface labels: the SDK-relative path, `clang:<Module>`, or the repository
 path. `sdkVersion` is the SDK's `SDKSettings.json` `Version` (`27.2`). A last key
 `typeCorrections` (D-0074 item 5, §3.2) is written only when the generator applied a
-correction, one item per corrected declaration in the order of the wrapped entries:
+correction (after the two optional sections below), one item per corrected declaration in the order of the wrapped entries:
 `- {input: "clang:Foundation", namespace: "Foundation.CGPoint", english: "x", kind: var, type: "Swift.Double", cgfloat: [0]}`,
 where `type` is the declaration's type text as synthesized (a property's type, or
 `(P1, P2) -> R`, `-> Self` for an initializer) and `cgfloat` the 0-based, ascending indices of its
 `Swift.Double` occurrences that are `CoreFoundation.CGFloat`. Items never start with
-`{namespace:`, so readers of `entries` lines are not confused. `fallbackTasks` lists only
+`{namespace:`, so readers of `entries` lines are not confused. Two more optional sections follow
+`unwrapped`, each written only when non-empty (D-0084 item 3, §7.1a), sorted by namespace, English
+signature, interface order and line:
+`unwrappedOverloads:` with items `- {namespace: "…", english: "…", gap: disfavored-original, interface: "<inputs label>", line: N}`
+and `incompleteFamilies:` with items
+`- {namespace: "…", english: "…", gap: missing-words, words: ["…"], siblings: ["…"], shape: "cover(_:)", interface: "…", line: N}`
+(`words` only for the word gaps; `shape` is one shared call shape written as a call, the first in
+scalar order; `gap` is one of `missing-words`, `ambiguous-words`, `keyword-word`,
+`disfavored-original`, `variadic`, `unsupported-feature`, `deprecated`). Their items do start
+with `{namespace:` (the locked fixture pins it): a line reader of `entries` stops at `unwrapped:`.
+`fallbackTasks` lists only
 the classes used in `entries` or `unwrapped`, in `FallbackClass` order. `entries` and
 `unwrapped` are each in the §7.4 order. The text ends with `\n`.
 
@@ -1001,6 +1052,7 @@ All paths are relative to the repository root (the current directory).
 | `gikh bridge --generate --check [--sdk <path>]` | the same in memory; compares with the files on disk | 0 if byte-identical (W08.4); else names each differing file |
 | `gikh bridge --missing-words [--sdk <path>]` | `BibliotekGenerator.missingWords` as one `english<TAB>usedBy…` line per word, for the translator; an ambiguous word's line ends with `<TAB>senses: <tag>, <tag>` (§5.1) | 0 |
 | `gikh bridge --forms [<dir>]` | W07.1 form check over every `.swift` file under `<dir>` (default `Sources/ביבליאָטעק`) | 0 if no violation; prints `<file>:<line>: <kind>: <excerpt>` |
+| `gikh bridge --families` | D-0084 item 4: one line per `incompleteFamilies` item of `bibliotek/manifest.yaml` (`<namespace> <english>: <gap>[ (<words>)]; shares <shape> with <siblings>`), then `<n> overloads in incomplete families[: <gap> <count>, …]` | 0 |
 | `gikh bridge --verify-dictionary` | W07.3: derive from `Sources/ביבליאָטעק`, compare with `bibliotek/manifest.yaml`, build the `NameMap` | 0 if equal and no duplicate; prints the first difference |
 | `gikh bridge --lexicon-check` | W07.4: `LexiconCheck.missingWords` over the manifest's dictionary entries and dictionary 5 with `lexicon/`; and `LexiconCheck.namesWithLatinLetters` (D-0074 item 1): a name with a Latin letter, printed `latin: <namespace> <english> -> <yiddish>` (the keyword `subscript` of a subscript is the one exception) | 0 if no word is missing and no name has a Latin letter |
 | `gikh bridge --coverage` | W07.5: §15.2 | 0 if every selected symbol is covered |

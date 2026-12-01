@@ -68,6 +68,8 @@ struct BibliotekOutcome {
     var declarations: [ReadDeclaration] = []
     /// Words for `--missing-words`: (key, ambiguous).
     var words: [(String, Bool)] = []
+    /// D-0084 item 1: not selected; added because a call could confuse it with a selected overload.
+    var added = false
 }
 
 enum BibliotekGenerating {
@@ -141,15 +143,19 @@ enum BibliotekGenerating {
             guard !indices.isEmpty else {
                 throw .selectedSymbolNotFound(namespace: symbol.namespace, english: symbol.english, location: symbol.location)
             }
-            var declarations = indices.map { prepared.declarations[$0] }
-            if declarations.contains(where: { $0.declaration.contexts.contains(.requirement) && $0.declaration.kind != .type }) {
-                declarations = declarations.filter { $0.declaration.contexts.contains(.requirement) }
-            }
-            var seen: Set<String> = []
-            declarations = declarations.filter { seen.insert($0.shapeKey).inserted }
-            result.append(outcome(symbol, declarations: declarations, translator: translator))
+            result.append(outcome(symbol, declarations: candidates(indices.map { prepared.declarations[$0] }), translator: translator))
         }
         return result
+    }
+
+    /// The declarations of one (namespace, signature) that are wrapped together (BG §7.1).
+    static func candidates(_ all: [ReadDeclaration]) -> [ReadDeclaration] {
+        var declarations = all
+        if declarations.contains(where: { $0.declaration.contexts.contains(.requirement) && $0.declaration.kind != .type }) {
+            declarations = declarations.filter { $0.declaration.contexts.contains(.requirement) }
+        }
+        var seen: Set<String> = []
+        return declarations.filter { seen.insert($0.shapeKey).inserted }
     }
 
     static func outcome(
@@ -271,7 +277,9 @@ enum BibliotekGenerating {
         }
 
         try checkSenses(selection, translator: translator)
-        let outcomes = try outcomes(prepared, selection: selection, translator: translator)
+        let familyResult = families(
+            prepared, outcomes: try outcomes(prepared, selection: selection, translator: translator), translator: translator)
+        let outcomes = familyResult.outcomes
 
         var wrapped = outcomes.filter { $0.entry != nil }
         wrapped.sort { less(($0.entry!.namespace, $0.entry!.english), ($1.entry!.namespace, $1.entry!.english)) }
@@ -290,7 +298,8 @@ enum BibliotekGenerating {
             }
         }
         let entries = wrapped.map { $0.entry! }
-        let unwrapped = outcomes.compactMap(\.unwrapped).sorted { less(($0.namespace, $0.english), ($1.namespace, $1.english)) }
+        // An added overload that is withheld is not in `unwrapped`: it was not selected (D-0084 item 2).
+        let unwrapped = outcomes.filter { !$0.added }.compactMap(\.unwrapped).sorted { less(($0.namespace, $0.english), ($1.namespace, $1.english)) }
 
         // Collisions (BG §7.1).
         let moduleEntries = modules.map {
@@ -321,9 +330,11 @@ enum BibliotekGenerating {
             fallbackTasks[fallbackClass] = task
         }
 
-        let manifest = BibliotekManifest(
+        var manifest = BibliotekManifest(
             sdkVersion: sdkVersion, inputs: interfaces.map(\.source.file), modules: modules, umbrella: config.umbrella,
             fallbackTasks: fallbackTasks, entries: entries, unwrapped: unwrapped, typeCorrections: appliedCorrections)
+        manifest.unwrappedOverloads = familyResult.unwrappedOverloads
+        manifest.incompleteFamilies = familyResult.gaps
         let files = BibliotekEmitter.files(prepared, modules: modules, wrapped: wrapped)
         return BibliotekGeneration(files: files, manifest: manifest)
     }
@@ -336,7 +347,9 @@ enum BibliotekGenerating {
         let prepared = try prepare(interfaces, config: config)
         let translator = BibliotekTranslator(lexicon: lexicon)
         try checkSenses(selection, translator: translator)
-        var wrapped = try outcomes(prepared, selection: selection, translator: translator).filter { $0.entry != nil }
+        var wrapped = families(
+            prepared, outcomes: try outcomes(prepared, selection: selection, translator: translator), translator: translator
+        ).outcomes.filter { $0.entry != nil }
         wrapped.sort { less(($0.entry!.namespace, $0.entry!.english), ($1.entry!.namespace, $1.entry!.english)) }
         var probes: [BibliotekTypeProbe] = []
         for outcome in wrapped {
@@ -376,7 +389,8 @@ enum BibliotekGenerating {
             add(config.umbrella, ambiguous: false, usedBy: "module \(config.umbrella)")
         }
         try checkSenses(selection, translator: translator)
-        for outcome in try outcomes(prepared, selection: selection, translator: translator) {
+        let selected = try outcomes(prepared, selection: selection, translator: translator)
+        for outcome in families(prepared, outcomes: selected, translator: translator).outcomes {
             for (key, ambiguous) in outcome.words {
                 add(key, ambiguous: ambiguous, usedBy: "\(outcome.symbol.namespace.path) \(outcome.symbol.english.text)")
             }
@@ -491,7 +505,8 @@ enum BibliotekEmitter {
         let attributes = d.attributes.map { indent + $0 }
         let callPrefix = (d.isThrowing ? "try " : "") + (d.isAsync ? "await " : "")
         // D-0061 item 2: disfavored exactly when the original is, or an English call could reach it.
-        let disfavored = d.originalIsDisfavored || d.reachableWithoutALabel ? "@_disfavoredOverload " : ""
+        // D-0084 item 5: or the overload English takes for a call shape it shares is (`familyDisfavored`).
+        let disfavored = d.originalIsDisfavored || d.reachableWithoutALabel || d.familyDisfavored ? "@_disfavoredOverload " : ""
 
         switch d.declaration.kind {
         case .type:

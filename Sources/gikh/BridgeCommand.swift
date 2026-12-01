@@ -8,6 +8,7 @@ let bridgeUsage = """
     usage: gikh bridge --generate [--check] [--sdk <path>]
            gikh bridge --missing-words [--sdk <path>]
            gikh bridge --forms [<dir>]
+           gikh bridge --families
            gikh bridge --verify-dictionary
            gikh bridge --lexicon-check
            gikh bridge --coverage
@@ -298,6 +299,12 @@ func bridgeCommand(_ arguments: [String]) -> Int32 {
             return 0
         case "--forms":
             return try forms(rest.count > 1 ? rest[1] : nil)
+        case "--families":
+            // D-0084 item 4: the incomplete overload families the manifest records.
+            let manifest = try BibliotekManifest.load(
+                SourceText(text: try bridgeText("bibliotek/manifest.yaml"), file: "bibliotek/manifest.yaml"))
+            print(manifest.familiesText, terminator: "")
+            return 0
         case "--verify-dictionary":
             return try verifyDictionary()
         case "--lexicon-check":
