@@ -158,27 +158,22 @@ fixes the example apps force in W09. The GUI checks that were queued behind the 
 
 ## Running right now
 
-**If the machine went down (on battery since 2026-11-30 ~17:00Z):** nothing is lost that is on
-disk. Pushed head is `97d6e27`. In the main working copy, uncommitted on purpose: the 42 files of
-the W09 B→C tests (verified against `evidence/W09/btoc-tests-before-lock.sha256`, waiting for a
-compile check at the head in `.worktrees/verify2`, then lock: Tests, scripts, manifest, evidence
-as separate commits) and D-0082. Each lane's workspace and report file say where it stood; start a
-fresh agent per lane from its report and `evidence/handoffs/`. Still owed before `w07-done`: every
-non-GUI check at `fe33a75` (log `$CLAUDE_JOB_DIR/tmp/verify-regen-checks.log`) and the three GUI
-checks (W01.6, W01.8, W04.4b; take the screen only under `$CLAUDE_JOB_DIR/tmp/gui.lock`).
+**If the machine went down:** nothing is lost that is on disk. Pushed head is `e2bd56a` or later;
+the main working copy holds, uncommitted on purpose, only the reviewer's two unfinished report
+files (`evidence/W07/0106-review.md`, `evidence/W08/0121-review.md`). Each lane's workspace and
+report file say where it stood.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
-unattended"). Every lane below has a report file and a background watcher that wakes the
-orchestrator when the file gets its final verdict line or the deadline passes. As of 2026-11-30T16:35Z (every agent was cut off by the usage limit from about 07:10Z to 16:25Z; four were resumed, three hand over by braindump for context size):
+unattended"). About two agent lanes work at a time (D-0094); every lane has a report file and a
+background watcher that wakes the orchestrator. As of 2026-12-01T03:10Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| orchestrator | verification: build, all tests and every non-GUI check at the head with task 0104 and the regenerated library merged (`fe33a75`), after the 0104 run. Done: the four English original apps build and launch (`evidence/W09/mode-a-launches.md`) | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-0104.log`, `verify-regen.log` | 18:30Z |
-| (queued) | independent review of tasks 0106 and 0121 (reviewer-0106-0121, cut off at 22:55Z; my own runs of both are clean: `evidence/W07/check-non-gui-518d302.log`, `evidence/W08/0121-build-and-tests-87bd0e8.log`) | — | `evidence/W07/0106-review.md`, `evidence/W08/0121-review.md` | after the W08 lock |
-| orchestrator | 0106 merged at `518d302` (D-0075 applied, D-0092): own verification, build, all tests, every non-GUI check; then an independent review, then the generator lane takes 0110 and 0125 after the W09 B→C merge | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-0106.log` | 23:00Z |
-| impl-w09-btoc | W09 B→C items P7 to P12 against the locked `W09_` tests (61 active, 21 held; D-0082); task 0120 after its tests | `.worktrees/w09-btoc-impl` | `evidence/W09/btoc-implementation-report.md` | 21:00Z |
-| (queued) | W09 checks: the pre-lock review's fixes (checks-w09b, cut off at 22:57Z mid-way), then re-review, merge and lock | `.worktrees/w09-checks` | its report | after the B→C merge |
-| orchestrator | W08 checks and goldens locked at `d493d5d` (873 files): own run of every non-GUI check at that head; `w08-done` is tagged after `w07-done` (W07.9 waits on task 0110) | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-w08.log` | 05:00Z |
+| impl-w09-btoc | W09 B→C (P7 to P12, tasks 0120 and 0124): regenerate the library twice on the rebased tree, rerun tests and checks, add the "After the rebase" section. Then: merge by file, D-0085, held suites activated, own verification, independent review | `.worktrees/w09-btoc-impl` | `evidence/W09/btoc-implementation-report.md` | 05:00Z |
+| checks-w09b | W09 checks: the pre-lock review's fixes (M1 to M8, S1 to S8); then re-review by reviewer-w09-checks, merge and lock | `.worktrees/w09-checks` | `evidence/W09/checks-report.md` | 07:00Z |
+| orchestrator | own run of every non-GUI check at `d493d5d` (W08 checks locked, 873 files); `w08-done` is tagged after `w07-done` (W07.9 waits on task 0110) | `.worktrees/verify` | `$CLAUDE_JOB_DIR/tmp/verify-w08.log` | 05:00Z |
+| (queued) | independent review of tasks 0106 and 0121 (reviewer-0106-0121, cut off at 22:55Z; my own runs of both are clean) | `.worktrees/review-0106-0121` | `evidence/W07/0106-review.md`, `evidence/W08/0121-review.md` | next free lane |
+| (queued) | generator lane: tasks 0110 and 0125, the prepared words (`$CLAUDE_JOB_DIR/tmp/translate-d/lexicon/`), regeneration; then `w07-done`, `w08-done` | — | — | after the B→C merge |
 
 **W09 is planned (`docs/w09-test-plan.md`, D-0073).** Measured at the head by the design agent: the five apps go to Yiddish and back byte for byte (42 of 42 files); their Mode C has 134 per-file compile errors, 65 once the prepared words and the four types are in; the plan maps each of the 65 to a work item (P1 to P15). No app is converted for good until check W09.0 shows 0 errors. Lanes L1 and L2 are running, L5 has delivered; L6 (the `Examples/` skeletons) starts when disk allows; L0 (launching the English originals) follows the W05 rerun.
 
