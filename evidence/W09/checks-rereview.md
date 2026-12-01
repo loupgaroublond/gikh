@@ -94,4 +94,91 @@ These are the author's self-tests, which I did not rerun (no heavy build):
 
 Scratch: `$CLAUDE_JOB_DIR/tmp/reviewer-w09-checks` (small fixtures only; no build output).
 
-VERDICT: LOCK AFTER FIXES
+Verdict of the re-review (superseded by the third look below): LOCK AFTER FIXES (R1).
+
+## Third look (after the on-screen fixes)
+
+Scope: only what changed since the re-review. That is `ui/ui.swift`, `lib.sh` (`start_app`,
+`run_screens`), `check-9.sh` and the new `screens_rows.py`, read in the scripts themselves, against
+report §11 and D-0095.
+
+What I ran:
+- `shasum -a 256 -c evidence/W09/checks-before-lock.sha256`: **90 files, all `OK`**.
+- `ui.swift` compiles with `swiftc -swift-version 6 -warnings-as-errors`.
+- `bash -n` is clean on `lib.sh` and `check-9.sh`.
+- `screens_rows.py` on my own rows: flags `sheet` and `same,sheet` are accepted; `Sheet` is refused
+  (the row is rejected and reported missing).
+
+No GUI use. The open-panel test (QUESTIONS I7) is accepted as left to the user, and not raised again.
+
+| Change | Result |
+|---|---|
+| **R1, the sheet rule (D-0095)** | **Fixed, fails closed.** See the four points below. |
+| **Point check by AX hit test** | **Accepted; not a strict guarantee (T1).** See below. |
+| **`click-row` as a real mouse click** | **Fine.** `ui.swift:357-365`: a mouse click at the element's centre, through `post()`. So it runs the frontmost check, the inside-the-window check and the hit test before both the down and the up event. An element outside the checked window refuses. |
+| **Label matching** | **Fine for safety; it can pick the wrong element (T2).** NFC is applied on both sides (`:86-93`, `:361`, `:370`). `click-button` needs exact equality with one of title, value, description and help (`texts(...).contains(title)` on the array). `click-row` matches a **substring** of any of those, on the first match in depth-first order over `AXRow/AXCell/AXOutlineRow/AXStaticText/AXGroup`. That was already so before this round, and it is not new. |
+| **A sheet only has to touch its window** | **Fine.** The sheet is an AX child of that window, so its parentage comes from the AX tree, not from geometry. "Touch" (`intersects`, `:184`) only stops a sheet far from its window. |
+| **`screencapture -l` only** | **Fine.** One capture of the checked window by id. With a sheet, the image must have the size of window ∪ sheet at one scale (`:314-326`), else it is deleted. The state is checked again afterwards in a child process (`:327-332`, `:435-450`). |
+| **swiftdata `--in-memory`** | **Fine.** `lib.sh:240-244`: `open -n … --args --in-memory`. The original reads `ProcessInfo…arguments.contains("--in-memory")` (`LibraryStore.swift:29`). That is string text, so it stays the same in Mode B and Mode C. Every swiftdata launch goes through `start_app`: x.2 rebuild, x.8 and x.9. |
+
+**The sheet rule in detail** (`ui.swift:139-204`):
+- **Default:** without `--sheet`, any sheet refuses. A window that is not a standard window always
+  refuses, flagged row or not. An in-process `NSOpenPanel` shown as its own window is caught there.
+- **Inside a sheet:** every element reachable through `kAXChildren` must belong to the app's pid (a
+  remote panel view refuses) and have a role from a fixed list. That list has no outline, browser,
+  table, list, split group, toolbar or search role. The walk also refuses:
+  - an element without a role;
+  - an empty subtree;
+  - more than 4000 elements;
+  - an identifier naming a panel, browser, sidebar or path control.
+- **Count and capture:** at most one sheet. It must match a CG window of the pid by frame, and its
+  parent must be the captured window. No other layer-0 window of the pid may exist.
+- **Could a file panel pass or be captured?** Only if it hung as a sheet on a row the author flagged
+  `sheet`, and its whole AX-reachable tree used only the allowed roles in the app's own process. An open
+  or save panel shows its file list and sidebar through outline, browser or table elements, so it does
+  not meet that. A window of another process is not captured: the capture names one window id of the
+  pid. The leftover risk is an element the panel does not expose through `kAXChildren`; the
+  look-before-commit rule covers it.
+
+**T1. The AX hit test is not a strict guarantee** (should-fix, not blocking).
+- **What it does:** `requirePoint` (`:223-235`) requires the point to lie inside the window and the
+  element at that point (`AXUIElementCopyElementAtPosition`) to belong to the pid. On screen that hit
+  test skipped the Dock's click-through window, which defeated the old check. It also refuses an AX
+  element of any other app that lies over the point.
+- **The gap:** a window of another process that takes clicks but exposes no accessibility tree, at a
+  floating layer between 1 and 19. The hit test reports the element below it, which is the app's,
+  and the click goes to the overlay.
+- **Why it is narrow:** `requireFrontmost` already makes the frontmost layer-0 window the app's, so
+  another app's normal window cannot be above the point.
+- *Suggested hardening:* also refuse when an on-screen window of another pid with layer 1–19 and alpha
+  above 0 contains the point. The Dock at layer 20 stays excluded.
+- **A related limit that fails closed:** the inside-the-window test uses the window's bounds, so a click
+  on the part of a sheet that hangs below the window (the 625 pt editor sheet) refuses. Rows use
+  `click-button`, which uses AXPress and no point, as the author's on-screen run did.
+
+**T2. `click-row` matches a substring** (note).
+- The first `AXStaticText`/`AXGroup` whose title, value, description or help *contains* the text gets
+  the click. A short text can therefore hit a toolbar label or another row.
+- It is not a safety problem: the click stays inside the app's window under the M7 checks. The cost is
+  a wrong screen, which the "differs from previous" rule and looking at each PNG catch.
+- `screens.tsv` should use unique texts.
+- `has-window` (`:296`) matches the title without NFC, unlike the others. That is harmless for the
+  ASCII-free sample title, but inconsistent.
+
+**T3. No image-size check without a sheet** (note). The sheet case checks the image's size. A plain
+window's capture is not checked against the window's frame. If a window group ever included an
+attached child window that the CG list does not show as the pid's, it would go unnoticed. The
+`mine`-window test makes that unlikely. Checking `img.width/height` against `w.bounds` at one scale
+would close it cheaply.
+
+Still untested on a screen, as report §11 says:
+- the file-panel case (I7);
+- the viewer without a document;
+- an M7 refusal because another app is frontmost;
+- the GUI checks on Yiddish builds, which cannot be built before P1–P13;
+- the viewer's step loop.
+
+T1–T3 do not block the lock: each fails closed or costs a wrong screenshot that a person looks at, never
+an event or an image outside the app.
+
+VERDICT: LOCK
