@@ -3022,3 +3022,25 @@ Newest entries are at the bottom. IDs are never reused.
   and 4 `+` lines, all real and hidden until now (`UserDefaults` and its members, task 0125;
   `App.init()`).
 - **Tentative because:** the tests and the lock change are not locked yet.
+
+## D-0104 — Lock change: check W09.0 indexes every source file of an app (task 0130, D-0103)
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-21-d0104.md`
+  (verdict: APPLY WITH CHANGES; the corrected file is the one applied)
+- **Tasks:** tasks/0130; D-0103
+- **Files:** `scripts/examples/w09-0.sh`: the two lines that built the index store with
+  `swiftc -typecheck -index-store-path` over all files at once are replaced by three that run
+  `swiftc -c` from a scratch objects directory with absolute source paths; the comment above
+  them and the failure message follow (the review's two wording changes).
+- **Why:** the old lines wrote one index unit holding only the last file, so the check's scan
+  looked at one file per app. It reported one false missing symbol and would have passed "no
+  `+` line" while missing every use in the other files.
+- **What the review established:** measured, the old lines give one unit per app naming the
+  last file; the new ones give 42 units for 42 sources, work with subdirectories, spaces and
+  Yiddish names, leave objects only under the script's work directory, and are stricter (a
+  file that type-checks but does not compile now fails). Nothing gets weaker.
+- **Not verified by the review:** `gikh scan`'s own counts on the new stores (one false `+` line
+  before, six real ones after, by the tests author); the implementer of task 0130 and the
+  orchestrator's next W09.0 run show them.
