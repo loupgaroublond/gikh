@@ -1,0 +1,37 @@
+--- selection.yaml
++++ gikh scan: OwnExt
++  - {namespace: Swift, english: "Array"}
++  - {namespace: Swift, english: "Bool"}
++  - {namespace: Swift, english: "Character"}
++  - {namespace: Swift, english: "Collection"}
++  - {namespace: Swift, english: "Dictionary"}
++  - {namespace: Swift, english: "Double"}
++  - {namespace: Swift, english: "Int"}
++  - {namespace: Swift, english: "KeyPath"}
++  - {namespace: Swift, english: "Sequence"}
++  - {namespace: Swift, english: "String"}
++  - {namespace: Swift.Array, english: "count"}
++  - {namespace: Swift.Array, english: "init(repeating:count:)"}
++  - {namespace: Swift.Array, english: "subscript(_:)"}
++  - {namespace: Swift.BidirectionalCollection, english: "last"}
++  - {namespace: Swift.Collection, english: "Element"}
++  - {namespace: Swift.Collection, english: "count"}
++  - {namespace: Swift.Collection, english: "dropFirst(_:)"}
++  - {namespace: Swift.Collection, english: "first"}
++  - {namespace: Swift.Collection, english: "isEmpty"}
++  - {namespace: Swift.Dictionary, english: "count"}
++  - {namespace: Swift.Dictionary, english: "keys"}
++  - {namespace: Swift.Dictionary, english: "merging(_:uniquingKeysWith:)"}
++  - {namespace: Swift.Dictionary, english: "subscript(_:)"}
++  - {namespace: Swift.Dictionary, english: "values"}
++  - {namespace: Swift.Dictionary.Keys, english: "count"}
++  - {namespace: Swift.Double, english: "init(_:)"}
++  - {namespace: Swift.Double, english: "pi"}
++  - {namespace: Swift.Sequence, english: "Element"}
++  - {namespace: Swift.Sequence, english: "contains(_:)"}
++  - {namespace: Swift.Sequence, english: "max()"}
++  - {namespace: Swift.Sequence, english: "min()"}
++  - {namespace: Swift.Sequence, english: "reduce(_:_:)"}
++  - {namespace: Swift.Sequence, english: "sorted()"}
++  - {namespace: Swift.String, english: "count"}
++  - {namespace: Swift.String, english: "hasPrefix(_:)"}

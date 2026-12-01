@@ -1,0 +1,882 @@
+{
+ "module": {
+  "name": "Swift"
+ },
+ "relationships": [
+  {
+   "kind": "requirementOf",
+   "source": "s:Sl7ElementQa",
+   "target": "s:Sl"
+  },
+  {
+   "kind": "requirementOf",
+   "source": "s:Sl5countSivp",
+   "target": "s:Sl"
+  },
+  {
+   "kind": "requirementOf",
+   "source": "s:St4next7ElementQzSgyF",
+   "target": "s:St"
+  },
+  {
+   "kind": "requirementOf",
+   "source": "s:ST7ElementQa",
+   "target": "s:ST"
+  },
+  {
+   "kind": "requirementOf",
+   "source": "s:ST12makeIterator0B0QzyF",
+   "target": "s:ST"
+  }
+ ],
+ "symbols": [
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SD"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Dictionary"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SD17dictionaryLiteralSDyxq_Gx_q_td_tcfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "Dictionary",
+    "init(dictionaryLiteral:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SD4KeysV"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Dictionary",
+    "Keys"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SD4KeysV5countSivp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Dictionary",
+    "Keys",
+    "count"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SD4keysSD4KeysVyxq__Gvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Dictionary",
+    "keys"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SD5countSivp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Dictionary",
+    "count"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SD6valuesSD6ValuesVyxq__Gvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Dictionary",
+    "values"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SD7merging_16uniquingKeysWithSDyxq_GACn_q_q__q_tqd__YKXEtqd__YKs5ErrorRd__lF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Dictionary",
+    "merging(_:uniquingKeysWith:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SDyq_Sgxcip"
+   },
+   "kind": {
+    "identifier": "swift.subscript"
+   },
+   "pathComponents": [
+    "Dictionary",
+    "subscript(_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SJ"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Character"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SK"
+   },
+   "kind": {
+    "identifier": "swift.protocol"
+   },
+   "pathComponents": [
+    "BidirectionalCollection"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SKsE4last7ElementQzSgvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "BidirectionalCollection",
+    "last"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "String"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS5countSivp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "String",
+    "count"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SS9hasPrefixySbSSF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "String",
+    "hasPrefix(_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:ST"
+   },
+   "kind": {
+    "identifier": "swift.protocol"
+   },
+   "pathComponents": [
+    "Sequence"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:ST12makeIterator0B0QzyF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Sequence",
+    "makeIterator()"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:ST7ElementQa"
+   },
+   "kind": {
+    "identifier": "swift.associatedtype"
+   },
+   "pathComponents": [
+    "Sequence",
+    "Element"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:STsE6reduceyqd__qd___qd__qd___7ElementQztKXEtKlF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Sequence",
+    "reduce(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:STsSL7ElementRpzrlE3maxABSgyF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Sequence",
+    "max()"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:STsSL7ElementRpzrlE3minABSgyF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Sequence",
+    "min()"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:STsSL7ElementRpzrlE6sortedSayABGyF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Sequence",
+    "sorted()"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:STsSQ7ElementRpzrlE8containsySbABF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Sequence",
+    "contains(_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sa"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Array"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sa12arrayLiteralSayxGxd_tcfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "Array",
+    "init(arrayLiteral:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sa5countSivp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Array",
+    "count"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sa9repeating5countSayxGx_Sitcfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "Array",
+    "init(repeating:count:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SayxSicip"
+   },
+   "kind": {
+    "identifier": "swift.subscript"
+   },
+   "pathComponents": [
+    "Array",
+    "subscript(_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sb"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Bool"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sd"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Double"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sd1doiyS2d_SdtFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Double",
+    "/(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sd1poiyS2d_SdtFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Double",
+    "+(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sd1soiyS2d_SdtFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Double",
+    "-(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sd2peoiyySdz_SdtFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Double",
+    "+=(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sd2piSdvpZ"
+   },
+   "kind": {
+    "identifier": "swift.type.property"
+   },
+   "pathComponents": [
+    "Double",
+    "pi"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SdySdSicfc"
+   },
+   "kind": {
+    "identifier": "swift.init"
+   },
+   "pathComponents": [
+    "Double",
+    "init(_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Si"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "Int"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Si1doiyS2i_SitFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Int",
+    "/(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Si1goiySbSi_SitFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Int",
+    ">(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Si1poiyS2i_SitFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Int",
+    "+(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Si1roiyS2i_SitFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Int",
+    "%(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Si2eeoiySbSi_SitFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Int",
+    "==(_:_:)"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Si2geoiySbSi_SitFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Int",
+    ">=(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sl"
+   },
+   "kind": {
+    "identifier": "swift.protocol"
+   },
+   "pathComponents": [
+    "Collection"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sl5countSivp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Collection",
+    "count"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sl7ElementQa"
+   },
+   "kind": {
+    "identifier": "swift.associatedtype"
+   },
+   "pathComponents": [
+    "Collection",
+    "Element"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SlsE5first7ElementQzSgvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Collection",
+    "first"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SlsE7isEmptySbvp"
+   },
+   "kind": {
+    "identifier": "swift.property"
+   },
+   "pathComponents": [
+    "Collection",
+    "isEmpty"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SlsE9dropFirsty11SubSequenceQzSiF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Collection",
+    "dropFirst(_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Slss16IndexingIteratorVyxG0B0RtzrlE04makeB0ACyF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "Collection",
+    "makeIterator()"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:Sq"
+   },
+   "kind": {
+    "identifier": "swift.enum"
+   },
+   "pathComponents": [
+    "Optional"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:SqsRi_zRi0_zrlE2eeoiySbxSg_s26_OptionalNilComparisonTypeVtFZ"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "Optional",
+    "==(_:_:)"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:St"
+   },
+   "kind": {
+    "identifier": "swift.protocol"
+   },
+   "pathComponents": [
+    "IteratorProtocol"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:St4next7ElementQzSgyF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "IteratorProtocol",
+    "next()"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s16IndexingIteratorV"
+   },
+   "kind": {
+    "identifier": "swift.struct"
+   },
+   "pathComponents": [
+    "IndexingIterator"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s16IndexingIteratorV4next7ElementQzSgyF"
+   },
+   "kind": {
+    "identifier": "swift.method"
+   },
+   "pathComponents": [
+    "IndexingIterator",
+    "next()"
+   ],
+   "swiftExtension": {
+    "extendedModule": "Swift"
+   }
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s2qqoiyxxSgn_xyKXKtKRi_zlF"
+   },
+   "kind": {
+    "identifier": "swift.func.op"
+   },
+   "pathComponents": [
+    "??(_:_:)"
+   ]
+  },
+  {
+   "identifier": {
+    "interfaceLanguage": "swift",
+    "precise": "s:s7KeyPathC"
+   },
+   "kind": {
+    "identifier": "swift.class"
+   },
+   "pathComponents": [
+    "KeyPath"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+gikh scan: OwnExt: 35 symbols, 1 covered, 34 untranslated (resolution: index)
+
+Swift: 1 covered, 34 untranslated
+untranslated  Swift                          Array                         type       6   not-selected; words: array
+untranslated  Swift                          Bool                          type       3   not-selected; words: bool
+untranslated  Swift                          Character                     type       1   not-selected; words: character
+untranslated  Swift                          Collection                    type       1   not-selected; words: collection
+untranslated  Swift                          Dictionary                    type       2   not-selected; words: dictionary
+untranslated  Swift                          Double                        type       13  not-selected; words: double
+untranslated  Swift                          Int                           type       7   not-selected; words: int
+untranslated  Swift                          KeyPath                       type       2   not-selected; words: key, path
+untranslated  Swift                          Sequence                      type       1   not-selected; words: sequence
+covered       Swift                          String                        type       4   wrapped
+untranslated  Swift.Array                    count                         var        3   not-selected
+untranslated  Swift.Array                    init(repeating:count:)        init       1   not-selected; words: repeating
+untranslated  Swift.Array                    subscript(_:)                 subscript  2   not-selected
+untranslated  Swift.BidirectionalCollection  last                          var        1   not-selected; words: last
+untranslated  Swift.Collection               Element                       type       1   not-selected; words: element
+untranslated  Swift.Collection               count                         var        1   not-selected
+untranslated  Swift.Collection               dropFirst(_:)                 func       1   not-selected; words: drop, first
+untranslated  Swift.Collection               first                         var        1   not-selected; words: first
+untranslated  Swift.Collection               isEmpty                       var        2   not-selected; words: is
+untranslated  Swift.Dictionary               count                         var        1   not-selected
+untranslated  Swift.Dictionary               keys                          var        1   not-selected; words: keys
+untranslated  Swift.Dictionary               merging(_:uniquingKeysWith:)  func       1   not-selected; words: merging, uniquing, keys, with
+untranslated  Swift.Dictionary               subscript(_:)                 subscript  1   not-selected
+untranslated  Swift.Dictionary               values                        var        1   not-selected; words: values
+untranslated  Swift.Dictionary.Keys          count                         var        1   not-selected
+untranslated  Swift.Double                   init(_:)                      init       1   not-selected
+untranslated  Swift.Double                   pi                            var        1   not-selected; words: pi
+untranslated  Swift.Sequence                 Element                       type       1   not-selected; words: element
+untranslated  Swift.Sequence                 contains(_:)                  func       1   not-selected; words: contains
+untranslated  Swift.Sequence                 max()                         func       1   not-selected; words: max
+untranslated  Swift.Sequence                 min()                         func       1   not-selected; words: min
+untranslated  Swift.Sequence                 reduce(_:_:)                  func       1   not-selected; words: reduce
+untranslated  Swift.Sequence                 sorted()                      func       1   not-selected; words: sorted
+untranslated  Swift.String                   count                         var        1   not-selected
+untranslated  Swift.String                   hasPrefix(_:)                 func       1   not-selected; words: has, prefix
