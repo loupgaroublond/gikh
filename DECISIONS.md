@@ -3008,5 +3008,17 @@ Newest entries are at the bottom. IDs are never reused.
      case cannot be reached.
   4. The syntactic path's own static members and initializers on a framework type, reported
      today as `?.Array …`, are fixed with the same task.
-- **Tentative because:** the tests and the lock change are not written yet; how a source file
-  with nothing to index looks in a store has to be measured first.
+- **Rule 2 made precise (2026-12-01, from the tests author's measurements):** "a source file it
+  was asked to scan" cannot mean every `.swift` file of the project: the viewer's
+  `Harness/main.swift` is in no target, and a package's `Tests/` may not be built. A project
+  `.swift` file with no unit is refused when its top-level directory under the scan root holds,
+  at any depth, a file that has a unit (so `Sources/App/Model.swift` without a unit is refused
+  when `Sources/App/Views/…` has units); a store with no unit for any project source is refused
+  too. Not refused: a file in a top-level directory none of whose files has a unit,
+  `Package.swift`, dot-directories, and an empty or comment-only file, which does get a unit
+  (a unit with no occurrences and no unit at all are told apart by the units' main files).
+- **Measured for the lock change:** the charts app with W09.0's present lines has 1 unit, 44
+  symbols and 1 `+` line (the false one); with one unit per file it has 8 units, 267 symbols
+  and 4 `+` lines, all real and hidden until now (`UserDefaults` and its members, task 0125;
+  `App.init()`).
+- **Tentative because:** the tests and the lock change are not locked yet.
