@@ -1,0 +1,21 @@
+Tue Dec  1 08:33:10 UTC 2026
+Added 56 files, modified 4 files, removed 0 files
+0
+^ files not OK
+   1 scripts/test-counts
+   4 Tests/Fixtures/T0130
+   3 Tests/Fixtures/T0130/OwnExt/Sources/OwnExt
+   1 Tests/Fixtures/T0130/symbolgraphs
+   7 Tests/GikhCoreTests
+lock: 32 problem(s); first: file is not locked: Tests/Fixtures/T0130/OwnExt/Sources/OwnExt/Extensions.swift
+[23 / 25] GikhCoreTests-product
+Build complete! (12.76 sec)
+◇ Test run started.
+✘ Test run with 920 tests in 131 suites failed after 11.092 seconds with 57 issues.
+failed tests: 12
+issues outside T0130 files: 0
+failed suites:
+✘ Suite T0130_6_AuditIncompleteStore
+✘ Suite T0130_3_OwnExtensionSyntactic
+✘ Suite T0130_5_ScanIncompleteStore
+Tue Dec  1 08:34:13 UTC 2026

@@ -8,8 +8,8 @@ priority = 1
 owner = ""
 depends_on = []
 created = 2026-11-30T22:15:00Z
-updated = 2026-11-30T22:15:00Z
-evidence = ["evidence/W09/checks-report.md"]
+updated = 2026-12-01T08:40:00Z
+evidence = ["evidence/W09/checks-report.md", "evidence/W08/0130-tests-report.md"]
 closed_reason = ""
 +++
 
@@ -31,3 +31,13 @@ From `evidence/W09/checks-report.md` §5 (the checks author; in the lane's works
   Done by each app's conversion lane.
 - F1 (xcodegen writes a local package path verbatim) and F4 (no ArgumentParser program compiles in
   Mode C before plan item P4) are recorded here for the lanes that meet them; no separate work.
+
+## 2026-12-01: F2 restated (D-0103)
+
+The tests author found that F2 is not a defect of the scan on a complete index store: check W09.0's script builds a store that holds one file per app. What F2 now asks for, with tests locked (`T0130_*`, 29 tests, 13 fail until the fix; `evidence/W08/0130-tests-report.md`):
+
+- `gikh scan` and `gikh audit` refuse an index store that is incomplete by D-0103's rule (exit 2, a `gikh: ` message with the word `incomplete` and a missing file).
+- The syntactic path treats an own static member or initializer on a framework type as the program's own.
+- `scripts/examples/w09-0.sh` lines 66 to 67 are replaced by a reviewed lock change (the lines are in the tests report §2) so its store has a unit per source file.
+- The implementer runs the real W08.1 and W08.3 with the refusal in place.
+- With complete stores the five apps show six real missing symbols (`UserDefaults`, `UserDefaults.set(_:forKey:)`, `UserDefaults.standard`: task 0125; `NSRange.init(_:in:)`, `App.init()`, `DismissAction.callAsFunction()`: the next generator round).

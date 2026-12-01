@@ -1,0 +1,174 @@
+--- a/Sources/GikhCore/IndexStoreLibrary.swift
++++ b/Sources/GikhCore/IndexStoreLibrary.swift
+@@ -128,6 +128,29 @@
+         return result
+     }
+ 
++    /// PROTOTYPE (task 0130): the main file of every non-system unit.
++    static func unitMainFiles(storePath: String) throws(IndexStoreReadError) -> [String] {
++        try load()
++        var message = [CChar](repeating: 0, count: 1024)
++        guard let store = gis_store_create(storePath, &message, message.count) else {
++            throw .storeUnreadable(path: storePath, message: "cannot open the index store")
++        }
++        defer { gis_store_dispose(store) }
++        let units = Collector<String>()
++        gis_store_units_apply(store, Unmanaged.passUnretained(units).toOpaque()) { context, name in
++            Collector<String>.from(context).items.append(IndexStoreLibrary.string(name))
++            return true
++        }
++        var result: [String] = []
++        for unitName in units.items {
++            guard let unit = gis_unit_reader_create(store, unitName) else { continue }
++            defer { gis_unit_reader_dispose(unit) }
++            if gis_unit_is_system(unit) { continue }
++            result.append(IndexStoreLibrary.string(gis_unit_main_file(unit)))
++        }
++        return result
++    }
++
+     // MARK: Callback contexts
+ 
+     fileprivate static func string(_ reference: gis_string_ref) -> String {
+--- a/Sources/GikhCore/SymbolResolution.swift
++++ b/Sources/GikhCore/SymbolResolution.swift
+@@ -133,6 +133,16 @@
+     /// Every occurrence of every non-system unit, units in name order, records in dependency
+     /// order, occurrences in record order. A file under `root` is given relative to it, any
+     /// other file absolutely (TL §3.2.1).
++    /// PROTOTYPE (task 0130): the main files of the store's units, relative to `root` when inside.
++    public func unitFiles(root: String) throws(ToolingError) -> Set<String> {
++        let prefixes = IndexStoreLocator.rootPrefixes(root)
++        do {
++            return Set(try IndexStoreLibrary.unitMainFiles(storePath: storePath).map { IndexStoreLocator.relative($0, prefixes: prefixes) })
++        } catch {
++            throw .noIndexStore(directory: storePath)
++        }
++    }
++
+     public func occurrences(root: String) throws(ToolingError) -> [IndexOccurrence] {
+         try IndexStoreLocator.occurrences(storePath: storePath, root: root)
+     }
+--- a/Sources/GikhCore/SyntacticScanner.swift
++++ b/Sources/GikhCore/SyntacticScanner.swift
+@@ -13,7 +13,7 @@
+         var order: [String] = []
+         for item in trees {
+             let collector = NameUses(
+-                declared: declarations.names,
++                declared: declarations.names, ownInitializers: declarations.initializers,
+                 converter: SourceLocationConverter(fileName: item.source.file, tree: item.tree))
+             collector.walk(item.tree)
+             for use in collector.uses {
+@@ -48,7 +48,19 @@
+ /// Every name the project declares: types, functions, properties, cases, parameters, locals.
+ private final class DeclaredNames: SyntaxVisitor {
+     var names: Set<String> = []
++    var initializers: Set<String> = []
+ 
++    override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
++        var type = node.extendedType.trimmedDescription
++        if let cut = type.firstIndex(of: "<") { type = String(type[..<cut]) }
++        for member in node.memberBlock.members {
++            guard let initializer = member.decl.as(InitializerDeclSyntax.self) else { continue }
++            let labels = initializer.signature.parameterClause.parameters.map { SyntacticScanner.name($0.firstName) + ":" }
++            initializers.insert(type + " init(" + labels.joined() + ")")
++        }
++        return .visitChildren
++    }
++
+     private func add(_ token: TokenSyntax?) {
+         guard let token else { return }
+         let text = SyntacticScanner.name(token)
+@@ -107,13 +119,15 @@
+     }
+ 
+     let declared: Set<String>
++    let ownInitializers: Set<String>
+     let converter: SourceLocationConverter
+     var uses: [Use] = []
+ 
+     private static let excluded: Set<String> = ["self", "Self", "super", "init", "Type", "Protocol", "_"]
+ 
+-    init(declared: Set<String>, converter: SourceLocationConverter) {
++    init(declared: Set<String>, ownInitializers: Set<String>, converter: SourceLocationConverter) {
+         self.declared = declared
++        self.ownInitializers = ownInitializers
+         self.converter = converter
+         super.init(viewMode: .sourceAccurate)
+     }
+@@ -300,7 +314,9 @@
+             if SyntacticScanner.isCapitalized(name) {
+                 if isUsable(name) {
+                     record("?", name, .type, reference.baseName)
+-                    record("?." + name, signature("init", callLabels), .initializer, reference.baseName)
++                    if !ownInitializers.contains(name + " " + signature("init", callLabels)) {
++                        record("?." + name, signature("init", callLabels), .initializer, reference.baseName)
++                    }
+                 }
+             } else if isUsable(name) {
+                 record("?", signature(name, callLabels), .function, reference.baseName)
+@@ -323,8 +339,10 @@
+             if let type = frameworkType(accessBase) {
+                 record("?", type.name, .type, type.token)
+                 if member == "init" {
+-                    record("?." + type.name, signature("init", callLabels), .initializer, access.declName.baseName)
+-                } else if ToolingText.isIdentifier(member), !member.hasPrefix("$") {
++                    if !ownInitializers.contains(type.name + " " + signature("init", callLabels)) {
++                        record("?." + type.name, signature("init", callLabels), .initializer, access.declName.baseName)
++                    }
++                } else if ToolingText.isIdentifier(member), !member.hasPrefix("$"), !declared.contains(member) {
+                     record("?." + type.name, signature(member, callLabels), .function, access.declName.baseName)
+                 }
+             } else {
+@@ -347,7 +365,7 @@
+         let base = unspecialized(node.base)
+         if let type = frameworkType(base) {
+             record("?", type.name, .type, type.token)
+-            if ToolingText.isIdentifier(member), !Self.excluded.contains(member) {
++            if ToolingText.isIdentifier(member), !Self.excluded.contains(member), !declared.contains(member) {
+                 record("?." + type.name, member, .variable, node.declName.baseName)
+             }
+             return .skipChildren
+--- a/Sources/gikh/ToolingCommands.swift
++++ b/Sources/gikh/ToolingCommands.swift
+@@ -480,6 +480,21 @@
+             for (index, project) in parsed.operands.enumerated() {
+                 let reader = try locate(built[index]!)
+                 let all = try occurrences(reader, root: project)
++                // PROTOTYPE (task 0130, D-0103): refuse a store without a unit for a source file.
++                let units: Set<String>
++                do { units = try reader.unitFiles(root: absoluteURL(project).path) } catch {
++                    throw ToolFailure(message: describe(error), status: 2)
++                }
++                let sourceFiles = try swiftSources(in: project).map(\.file)
++                func directory(_ path: String) -> String { path.contains("/") ? String(path.split(separator: "/")[0]) : "" }
++                let covered = Set(sourceFiles.filter(units.contains).map(directory))
++                let missing = covered.isEmpty ? sourceFiles : sourceFiles.filter { !units.contains($0) && covered.contains(directory($0)) }
++                if !missing.isEmpty {
++                    throw ToolFailure(
++                        message: "scan: the index store under \(built[index]!) is incomplete: no unit for "
++                            + missing.prefix(3).joined(separator: ", ") + (missing.count > 3 ? " and \(missing.count - 3) more" : ""),
++                        status: 2)
++                }
+                 let excluded = IndexResolution.projectUSRs(in: all, isProjectFile: isProjectFile)
+                 let modules = Set(all.filter { isProjectFile($0.file) }.map(\.module))
+                 try builder.extendOnDemand(
+@@ -594,6 +609,17 @@
+         let reader = try locate(compiled)
+         let compiledRoot = absoluteURL(compiled).path
+         var all = try occurrences(reader, root: compiledRoot)
++        do {
++            // PROTOTYPE (task 0130, D-0103).
++            let units: Set<String>
++            do { units = try reader.unitFiles(root: compiledRoot) } catch { throw ToolFailure(message: describe(error), status: 2) }
++            let missing = try swiftSources(in: compiled).filter { sourceLocationPath($0.text) != nil && !units.contains($0.file) }
++            if !missing.isEmpty {
++                throw ToolFailure(
++                    message: "audit: the index store under \(compiled) is incomplete: no unit for the Mode C file "
++                        + missing.prefix(3).map(\.file).joined(separator: ", "), status: 2)
++            }
++        }
+         let projectPrefixes = IndexStorePaths.prefixes(of: absoluteURL(project).path)
+         var modeCFiles: [String: String] = [:]
+         var modeCTexts: [String: String] = [:]
