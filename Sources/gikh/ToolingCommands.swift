@@ -472,13 +472,27 @@ func scanCommand(_ arguments: [String]) -> Int32 {
                 reports.append(ScanReport.build(label: lastComponent(project), resolution: resolution, dictionaries: dictionaries))
             }
         } else {
+            var readers: [IndexStoreReader] = []
+            for (index, project) in parsed.operands.enumerated() {
+                let reader = try locate(built[index]!)
+                // TL §3.2.4: a store without a unit for a source file would hide that file's uses.
+                let missing = IndexStoreCompleteness.missing(
+                    sources: swiftFiles(in: project), unitFiles: try unitFiles(reader, root: project))
+                guard missing.isEmpty else {
+                    throw ToolFailure(
+                        message: "scan: the index store under \(built[index]!) is incomplete: no unit for "
+                            + IndexStoreCompleteness.list(missing) + incompleteStoreAdvice,
+                        status: 2)
+                }
+                readers.append(reader)
+            }
             var builder = try SymbolTableBuilder(
                 config: config, cache: parsed.last("--cache") ?? ".build/gikh/symbolgraphs",
                 buildDirectories: built.compactMap { $0 }, interfaces: parsed.all("--interface"))
             var table = try builder.initialTable()
             var projects: [(label: String, occurrences: [IndexOccurrence], excluded: Set<String>)] = []
             for (index, project) in parsed.operands.enumerated() {
-                let reader = try locate(built[index]!)
+                let reader = readers[index]
                 let all = try occurrences(reader, root: project)
                 let excluded = IndexResolution.projectUSRs(in: all, isProjectFile: isProjectFile)
                 let modules = Set(all.filter { isProjectFile($0.file) }.map(\.module))
@@ -526,14 +540,28 @@ private func occurrences(_ reader: IndexStoreReader, root: String) throws(ToolFa
     }
 }
 
+private func unitFiles(_ reader: IndexStoreReader, root: String) throws(ToolFailure) -> Set<String> {
+    do {
+        return try reader.unitFiles(root: absoluteURL(root).path)
+    } catch {
+        throw ToolFailure(message: describe(error), status: 2)
+    }
+}
+
+/// The end of both "incomplete index store" messages (TL §3.2.4).
+private let incompleteStoreAdvice =
+    " (the store needs a unit for every source file: index with a build, or with swiftc -c; "
+    + "one swiftc -typecheck over several files records only the last)"
+
 /// `Package.swift` and `Package@swift-<version>.swift`: SwiftPM manifests, which a build never
 /// compiles into the program (and so never index), are not scanned (implementation choice).
 private func isPackageManifest(_ name: String) -> Bool {
     name == "Package.swift" || (name.hasPrefix("Package@swift-") && name.hasSuffix(".swift"))
 }
 
-/// The project's `.swift` files (TL §3.4): project files sorted by path, labelled relative to it.
-private func swiftSources(in project: String) throws(ToolFailure) -> [SourceText] {
+/// The paths of the project's `.swift` files (TL §3.4), relative to it and sorted: dot
+/// directories, `.xcodeproj` directories and package manifests left out.
+private func swiftFiles(in project: String) -> [String] {
     let root = absoluteURL(project).path
     var relatives: [String] = []
     func walk(_ relative: String) {
@@ -551,8 +579,14 @@ private func swiftSources(in project: String) throws(ToolFailure) -> [SourceText
     }
     walk("")
     relatives.sort { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
+    return relatives
+}
+
+/// The project's `.swift` files (TL §3.4): project files sorted by path, labelled relative to it.
+private func swiftSources(in project: String) throws(ToolFailure) -> [SourceText] {
+    let root = absoluteURL(project).path
     var sources: [SourceText] = []
-    for relative in relatives {
+    for relative in swiftFiles(in: project) {
         guard let data = FileManager.default.contents(atPath: root + "/" + relative),
             let text = String(validating: data, as: UTF8.self)
         else { throw ToolFailure(message: "\(project)/\(relative): error: cannot read the file as UTF-8", status: 2) }
@@ -593,6 +627,20 @@ func auditCommand(_ arguments: [String]) -> Int32 {
         let macros = try loadMacros(parsed.last("--macros") ?? "bibliotek/macros-and-selectors.yaml")
         let reader = try locate(compiled)
         let compiledRoot = absoluteURL(compiled).path
+        // TL §4.2: a Mode C file without a unit would be left out of the report without a word.
+        let units = try unitFiles(reader, root: compiled)
+        let missing = swiftFiles(in: compiled).filter { file in
+            guard !units.contains(file), let data = FileManager.default.contents(atPath: compiledRoot + "/" + file),
+                let text = String(validating: data, as: UTF8.self)
+            else { return false }
+            return sourceLocationPath(text) != nil
+        }
+        guard missing.isEmpty else {
+            throw ToolFailure(
+                message: "audit: the index store under \(compiled) is incomplete: no unit for the Mode C file"
+                    + (missing.count == 1 ? " " : "s ") + IndexStoreCompleteness.list(missing) + incompleteStoreAdvice,
+                status: 2)
+        }
         var all = try occurrences(reader, root: compiledRoot)
         let projectPrefixes = IndexStorePaths.prefixes(of: absoluteURL(project).path)
         var modeCFiles: [String: String] = [:]

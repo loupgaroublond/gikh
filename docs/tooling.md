@@ -155,6 +155,49 @@ Ten tab-separated fields per line; integers in decimal; `<relations>` is empty o
 NoteTool	Sources/NoteTool/NoteTool.swift	15	35	65548	20	0	default	c:objc(cs)NSFileManager(cpy)defaultManager	65536:s:8NoteToolAAV4mainyyKFZ
 ```
 
+#### 3.2.4 An incomplete store is refused (task 0130, D-0103)
+
+A store that lacks a source file lacks that file's uses and its declarations: the report would
+miss the first and place calls of the second at the framework type they extend (an own
+`extension Sequence { func average(of:) }` called on an array showed as `Swift.Array
+average(of:)`). So `gikh scan --built` checks the store before it reads any occurrence.
+
+The store's **unit files** are the main files of its non-system units
+(`indexstore_unit_reader_get_main_file`; `IndexStoreReader.unitFiles(root:)`), made relative to
+the project as §3.2.1 item 3 does. A source file has a unit when the compiler produced output for
+it, also when it holds no code (an empty or comment-only file gets a unit without a record), so
+"has a unit" is never judged from occurrences. The **sources** are the project's `.swift` files
+as the syntactic scan lists them (§3.4: no dot directories, no `.xcodeproj` directories, no
+package manifests). A source's **top-level directory** is the first component of its path; a
+file directly in the project directory has the project directory itself.
+
+`IndexStoreCompleteness.missing(sources:unitFiles:)`:
+
+- if no source has a unit, every source is missing;
+- otherwise a source without a unit is missing when its top-level directory holds, at any
+  depth, a source that has a unit (`Sources/App/Model.swift` is missing when only
+  `Sources/App/Views/…` has units).
+
+A source in a top-level directory none of whose sources has a unit is not missing: that is a
+target the build did not compile (an unbuilt `Tests/`, a harness outside every target). With a
+missing file the scan stops, exit 2, nothing on standard output:
+
+```
+gikh: scan: the index store under <--built as given> is incomplete: no unit for <files> (the store needs a unit for every source file: index with a build, or with swiftc -c; one swiftc -typecheck over several files records only the last)
+```
+
+`<files>` is the first three missing files (project-relative, sorted by path) joined by `, `,
+then ` and <n> more` when there are more. With several projects each is checked against its own
+`--built`, in order, before the symbol table is built. `--dump-index` does not check: it shows
+whatever the store holds.
+
+How a store gets one unit per file: `swift build`, `xcodebuild`, or `swiftc -c <files>
+-index-store-path <store>` (one object file, so one unit, per source). `swiftc -typecheck <files>
+-index-store-path <store>` writes a single unit that holds the last file only.
+
+Known limit of the rule: two targets under one top-level directory (`Sources/A`, `Sources/B`) of
+which the build compiled one are refused; scan the built target's directory, or build both.
+
 ### 3.3 Index resolution: from occurrences to symbols
 
 Input: the occurrences, the project root (a file is a **project file** if its path is relative
@@ -276,6 +319,25 @@ first trailing closure (`map { }` → `map(_:)`); later trailing closures add th
 out: names declared anywhere in the project (types, functions, properties, cases, parameters,
 locals), keywords, `self`, `Self`, `super`, `$`-names, operators, attributes with a lower-case
 name (`@main`, `@escaping`), `import` lines.
+
+**The program's own members of a framework type** (task 0130, D-0103 item 4) are left out too,
+although the type's name is not declared in the project:
+
+- `T.f(…)` and `T.p` (also `T<A>.…`) give no `?.T` member row when the project declares a name
+  `f` or `p` anywhere. This is by name, as for `x.f()`: syntax cannot tell which extension a
+  member comes from, so an own static member of an extension of a protocol reached through a
+  conforming type is covered (`extension Collection { static var kind }`, `Array<Int>.kind`).
+- `T(<labels>)`, `T.init(<labels>)` and the sugared forms give no `?.T` `init(<labels>)` row when
+  an extension of `T` in the project declares an initializer with exactly those labels. This is
+  by type and labels, since every type has initializers: `extension Array { init(minimumCapacity:) }`
+  hides `Array<Int>(minimumCapacity:)` and leaves `Set<Int>(minimumCapacity:)` and
+  `Array(repeating:count:)`. The extended type is read without module qualification or generic
+  arguments, sugar as the type it stands for (`extension [Int]` is `Array`).
+
+The `?` `T` `type` row stays in both cases (the type is used either way). Not covered: an own
+initializer declared in an extension of a protocol and called through a conforming type, and an
+own initializer called with fewer labels than it declares (defaulted parameters); both keep
+their `?.T` `init(…)` row.
 
 Sugar is read as a type only when every name inside it is spelled like a type (capitalized, also
 specialized, a member of one, or a tuple of such), with one element (`[T]`) or one key and value
@@ -435,7 +497,7 @@ gikh scan <project> [--built <dir>] [<project> [--built <dir>]]...
 - SDK: `xcrun --sdk macosx --show-sdk-path` and the `Version` of its `SDKSettings.json` (as BG
   §3.1, §9.1) name the cache directory.
 - Exit 0 with the report on standard output; 2 if an input cannot be read, no index store is
-  found, or `swift-symbolgraph-extract` fails for a configured module (its standard error is
+  found, the store is incomplete (§3.2.4), or `swift-symbolgraph-extract` fails for a configured module (its standard error is
   passed on); 64 for usage.
 
 ### 3.8 How the output is used
@@ -501,6 +563,18 @@ files the index records inside <dir>; --compiled must name the directory that ho
 sources, not the build directory or the index store`. This happens when `--compiled` names a
 build directory that lies beside the Mode C sources, or the store root (the Mode C files lie
 outside it, so their paths stay absolute; §4.5 says what to name), or when the build is plain Mode A. A report of "0 symbols" over no file is not a pass.
+
+**An incomplete store is refused** (task 0130, D-0103; §3.2.4 says why). Before the occurrences
+are read, every `.swift` file under `<dir>` (walked as §3.4: no dot directories below `<dir>`, no
+`.xcodeproj` directories, no package manifests) whose first line is the `#sourceLocation` line
+above must have a unit in the store (§3.2.4's unit files, relative to `<dir>`). If one has none,
+the audit stops with exit 2 and nothing on standard output:
+`gikh: audit: the index store under <dir> is incomplete: no unit for the Mode C file <file>`
+(`files <a>, <b>, <c> and <n> more` for several), followed by the same parenthesis as §3.2.4's
+message. Only Mode C files count; another `.swift` file under `<dir>` without a unit (a
+dependency's checkout, a file of another target) is no reason to refuse. A Mode C file below a
+dot directory of `<dir>` is not checked (with `--compiled <package>` the plugin outputs lie in
+`.build`; name `.build` itself, as W08.3 does, to have them checked).
 
 Uses are collected as §3.3 step 1 (a–c) over Mode C files only, and resolved as steps 2–5.
 Initializers whose labels are all `_` (`init()`, `init(_:)`) are left out: Mode C spells only
@@ -569,7 +643,7 @@ itself, does not hold them: the audit then exits 2 with §4.2's message. Without
 `gikh: audit needs --compiled <dir holding the Mode C sources and their index store>` (64).
 
 Defaults as §3.7. Exit 0 if no row is `uncovered`, 1 if one is, 2 if the store or an input
-cannot be read or no Mode C file is found (§4.2), 64 for usage. Writes only the symbol-graph cache.
+cannot be read, no Mode C file is found or the store has no unit for a Mode C file (§4.2), 64 for usage. Writes only the symbol-graph cache.
 
 ---
 
@@ -951,6 +1025,15 @@ one is listed here with its reason. Decisions are recorded in `DECISIONS.md`.
     (§5.2.2); `--compiled` is described as what it must name (§4.5). API: the parameter
     `canFollowPound:` of `ProjectDictionaryEditor.refuseKeywordWord`, and
     `ProjectDictionaryEditor.namesProjectMacro(_:modeA:modeB:spellings:keywords:)`.
+17. **Task 0130 (finding F2, D-0103).** `gikh scan --built` and `gikh audit` refuse an index
+    store without a unit for a source they read (§3.2.4, §4.2); the syntactic scan leaves out
+    the program's own static members and initializers of a framework type (§3.4). API:
+    `IndexStoreReader.unitFiles(root:)`, `IndexStoreCompleteness.missing(sources:unitFiles:)` and
+    `IndexStoreCompleteness.list(_:)`. Settled by the implementation: the wording of both
+    messages and their limit of three named files; the scan checks every project before it
+    extracts a symbol graph; `--dump-index` does not check; the audit's walk skips dot
+    directories below `--compiled`, because a project directory may hold other checkouts with
+    their own Mode C files in one (`.worktrees/…/.build`), which would be refused without reason.
 
 **What `--format yaml` does not do yet.** A merged scan of the five example apps differs from the
 hand-made `bibliotek/selection.yaml`, so the selection cannot yet be regenerated by §3.8 step 1

@@ -216,17 +216,29 @@ enum IndexStoreLocator {
         return path
     }
 
+    private static func toolingError(_ error: IndexStoreReadError, storePath: String) -> ToolingError {
+        switch error {
+        case .libraryUnavailable(let path, let detail): .indexStoreLibraryUnavailable(path: path ?? detail)
+        case .storeUnreadable: .noIndexStore(directory: storePath)
+        }
+    }
+
+    /// The main files of the store's non-system units, relative to `root` when inside it.
+    static func unitFiles(storePath: String, root: String) throws(ToolingError) -> Set<String> {
+        let prefixes = rootPrefixes(root)
+        do {
+            return Set(try IndexStoreLibrary.unitMainFiles(storePath: storePath).map { relative($0, prefixes: prefixes) })
+        } catch {
+            throw toolingError(error, storePath: storePath)
+        }
+    }
+
     static func occurrences(storePath: String, root: String) throws(ToolingError) -> [IndexOccurrence] {
         let raw: [RawIndexOccurrence]
         do {
             raw = try IndexStoreLibrary.occurrences(storePath: storePath, includeSystemUnits: false, deduplicateRecords: false)
         } catch {
-            switch error {
-            case .libraryUnavailable(let path, let detail):
-                throw .indexStoreLibraryUnavailable(path: path ?? detail)
-            case .storeUnreadable:
-                throw .noIndexStore(directory: storePath)
-            }
+            throw toolingError(error, storePath: storePath)
         }
         let prefixes = rootPrefixes(root)
         return raw.map { r in

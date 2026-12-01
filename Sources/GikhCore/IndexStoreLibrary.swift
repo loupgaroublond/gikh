@@ -83,20 +83,9 @@ enum IndexStoreLibrary {
     static func occurrences(
         storePath: String, includeSystemUnits: Bool, deduplicateRecords: Bool
     ) throws(IndexStoreReadError) -> [RawIndexOccurrence] {
-        try load()
-        var message = [CChar](repeating: 0, count: 1024)
-        guard let store = gis_store_create(storePath, &message, message.count) else {
-            let detail = String(decoding: message.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }, as: UTF8.self)
-            throw .storeUnreadable(path: storePath, message: detail.isEmpty ? "cannot open the index store" : detail)
-        }
+        let store = try open(storePath)
         defer { gis_store_dispose(store) }
-
-        let units = Collector<String>()
-        gis_store_units_apply(store, Unmanaged.passUnretained(units).toOpaque()) { context, name in
-            Collector<String>.from(context).items.append(IndexStoreLibrary.string(name))
-            return true
-        }
-        let unitNames = units.items.sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
+        let unitNames = unitNames(of: store)
 
         var result: [RawIndexOccurrence] = []
         var seenRecords = Set<String>()
@@ -126,6 +115,44 @@ enum IndexStoreLibrary {
             }
         }
         return result
+    }
+
+    /// The main file of every non-system unit of the store at `storePath`, as the compiler was
+    /// given it (absolute), units in unit-name order. A source file the compiler produced output
+    /// for has a unit even when it holds no code (a unit without a record); a file that was only
+    /// type-checked beside another has none (task 0130, D-0103).
+    static func unitMainFiles(storePath: String) throws(IndexStoreReadError) -> [String] {
+        let store = try open(storePath)
+        defer { gis_store_dispose(store) }
+        var result: [String] = []
+        for unitName in unitNames(of: store) {
+            guard let unit = gis_unit_reader_create(store, unitName) else { continue }
+            defer { gis_unit_reader_dispose(unit) }
+            if gis_unit_is_system(unit) { continue }
+            result.append(IndexStoreLibrary.string(gis_unit_main_file(unit)))
+        }
+        return result
+    }
+
+    /// Loads the library and opens the store. The caller disposes of the store.
+    private static func open(_ storePath: String) throws(IndexStoreReadError) -> gis_store {
+        try load()
+        var message = [CChar](repeating: 0, count: 1024)
+        guard let store = gis_store_create(storePath, &message, message.count) else {
+            let detail = String(decoding: message.prefix { $0 != 0 }.map { UInt8(bitPattern: $0) }, as: UTF8.self)
+            throw .storeUnreadable(path: storePath, message: detail.isEmpty ? "cannot open the index store" : detail)
+        }
+        return store
+    }
+
+    /// The store's unit names in scalar order.
+    private static func unitNames(of store: gis_store) -> [String] {
+        let units = Collector<String>()
+        gis_store_units_apply(store, Unmanaged.passUnretained(units).toOpaque()) { context, name in
+            Collector<String>.from(context).items.append(IndexStoreLibrary.string(name))
+            return true
+        }
+        return units.items.sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) }
     }
 
     // MARK: Callback contexts

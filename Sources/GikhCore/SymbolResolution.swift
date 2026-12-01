@@ -136,6 +136,41 @@ public struct IndexStoreReader: Sendable {
     public func occurrences(root: String) throws(ToolingError) -> [IndexOccurrence] {
         try IndexStoreLocator.occurrences(storePath: storePath, root: root)
     }
+
+    /// The main file of every non-system unit: the source files the store was written for. A
+    /// file under `root` is given relative to it, any other file absolutely. A file without code
+    /// has a unit (and no occurrence); a file the compiler only type-checked beside another has
+    /// none (TL §3.2.4).
+    public func unitFiles(root: String) throws(ToolingError) -> Set<String> {
+        try IndexStoreLocator.unitFiles(storePath: storePath, root: root)
+    }
+}
+
+/// Whether an index store covers the sources it is read for (TL §3.2.4, D-0103).
+public enum IndexStoreCompleteness {
+    /// The files of `sources` (paths relative to the scan root, in the order given) that the
+    /// store must have a unit for and has none, given `unitFiles`, the units' main files relative
+    /// to the same root.
+    ///
+    /// A file without a unit is missing when its top-level directory under the root (its first
+    /// path component; the root itself for a file directly in it) holds, at any depth, a source
+    /// that has a unit. When no source has a unit, every source is missing. A directory none of
+    /// whose sources has a unit beside one that has is a target the build did not compile, and
+    /// its files are not missing.
+    public static func missing(sources: [String], unitFiles: Set<String>) -> [String] {
+        func topLevel(_ path: String) -> Substring {
+            guard let slash = path.firstIndex(of: "/") else { return "" }
+            return path[..<slash]
+        }
+        let built = Set(sources.filter(unitFiles.contains).map(topLevel))
+        if built.isEmpty { return sources }
+        return sources.filter { !unitFiles.contains($0) && built.contains(topLevel($0)) }
+    }
+
+    /// The list of `missing` for a message: the first three, then ` and <n> more`.
+    public static func list(_ missing: [String]) -> String {
+        missing.prefix(3).joined(separator: ", ") + (missing.count > 3 ? " and \(missing.count - 3) more" : "")
+    }
 }
 
 // MARK: - The symbol table (TL §3.3)

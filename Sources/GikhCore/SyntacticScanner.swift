@@ -13,7 +13,7 @@ enum SyntacticScanner {
         var order: [String] = []
         for item in trees {
             let collector = NameUses(
-                declared: declarations.names,
+                declared: declarations.names, ownInitializers: declarations.initializers,
                 converter: SourceLocationConverter(fileName: item.source.file, tree: item.tree))
             collector.walk(item.tree)
             for use in collector.uses {
@@ -40,6 +40,11 @@ enum SyntacticScanner {
         return text
     }
 
+    /// The key of an initializer of `type` with the argument labels `labels` (`_` for none).
+    static func initializerKey(type: String, labels: [String]) -> String {
+        type + "\u{0}" + labels.joined(separator: ":")
+    }
+
     static func isCapitalized(_ text: String) -> Bool {
         text.unicodeScalars.first.map(HebrewText.isASCIIUpper) ?? false
     }
@@ -48,6 +53,30 @@ enum SyntacticScanner {
 /// Every name the project declares: types, functions, properties, cases, parameters, locals.
 private final class DeclaredNames: SyntaxVisitor {
     var names: Set<String> = []
+    /// The initializers the project declares in extensions, as ``SyntacticScanner/initializerKey(type:labels:)``.
+    var initializers: Set<String> = []
+
+    /// `extension T { init(a:b:) }`: a call `T(a:b:)` is the program's own (task 0130). `T` is
+    /// the extended type without module qualification or generic arguments; sugar stands for
+    /// its type as in a call (`extension [Int]` → `Array`).
+    override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
+        guard let type = Self.extendedName(node.extendedType) else { return .visitChildren }
+        for member in node.memberBlock.members {
+            guard let initializer = member.decl.as(InitializerDeclSyntax.self) else { continue }
+            let labels = initializer.signature.parameterClause.parameters.map { SyntacticScanner.name($0.firstName) }
+            initializers.insert(SyntacticScanner.initializerKey(type: type, labels: labels))
+        }
+        return .visitChildren
+    }
+
+    private static func extendedName(_ type: TypeSyntax) -> String? {
+        if let identifier = type.as(IdentifierTypeSyntax.self) { return SyntacticScanner.name(identifier.name) }
+        if let member = type.as(MemberTypeSyntax.self) { return SyntacticScanner.name(member.name) }
+        if type.is(ArrayTypeSyntax.self) { return "Array" }
+        if type.is(DictionaryTypeSyntax.self) { return "Dictionary" }
+        if type.is(OptionalTypeSyntax.self) { return "Optional" }
+        return nil
+    }
 
     private func add(_ token: TokenSyntax?) {
         guard let token else { return }
@@ -107,13 +136,15 @@ private final class NameUses: SyntaxVisitor {
     }
 
     let declared: Set<String>
+    let ownInitializers: Set<String>
     let converter: SourceLocationConverter
     var uses: [Use] = []
 
     private static let excluded: Set<String> = ["self", "Self", "super", "init", "Type", "Protocol", "_"]
 
-    init(declared: Set<String>, converter: SourceLocationConverter) {
+    init(declared: Set<String>, ownInitializers: Set<String>, converter: SourceLocationConverter) {
         self.declared = declared
+        self.ownInitializers = ownInitializers
         self.converter = converter
         super.init(viewMode: .sourceAccurate)
     }
@@ -245,6 +276,19 @@ private final class NameUses: SyntaxVisitor {
         }
     }
 
+    /// `?.T` `init(<labels>)` `init`, unless an extension of `T` in the project declares an
+    /// initializer with exactly these labels: that one is the program's own (task 0130).
+    private func recordInitializer(_ type: String, _ labels: [String], _ token: TokenSyntax) {
+        if ownInitializers.contains(SyntacticScanner.initializerKey(type: type, labels: labels)) { return }
+        record("?." + type, signature("init", labels), .initializer, token)
+    }
+
+    /// True if a member `name` of a framework type gets a row: not when the project declares
+    /// the name (an own static member in an extension; by name, as for `x.f()`; task 0130).
+    private func isFrameworkMember(_ name: String) -> Bool {
+        ToolingText.isIdentifier(name) && !name.hasPrefix("$") && !declared.contains(name)
+    }
+
     private func signature(_ base: String, _ labels: [String]) -> String {
         base + "(" + labels.map { $0 + ":" }.joined() + ")"
     }
@@ -300,7 +344,7 @@ private final class NameUses: SyntaxVisitor {
             if SyntacticScanner.isCapitalized(name) {
                 if isUsable(name) {
                     record("?", name, .type, reference.baseName)
-                    record("?." + name, signature("init", callLabels), .initializer, reference.baseName)
+                    recordInitializer(name, callLabels, reference.baseName)
                 }
             } else if isUsable(name) {
                 record("?", signature(name, callLabels), .function, reference.baseName)
@@ -309,13 +353,13 @@ private final class NameUses: SyntaxVisitor {
             // `[T](…)`, `[K: V](…)`, `T?(…)`: the initializer of the type the sugar stands for,
             // under its spelled-out name so the manifest lookup matches (D-0090 item 1). No type
             // row for `Array` itself: Mode B never spells that name (D-0090 item 2).
-            record("?." + sugared.name, signature("init", callLabels), .initializer, sugared.token)
+            recordInitializer(sugared.name, callLabels, sugared.token)
             recordTypeNames(callee)
         } else if let access = callee.as(MemberAccessExprSyntax.self), SyntacticScanner.name(access.declName.baseName) == "init",
             let sugared = sugar(access.base)
         {
             // `[T].init(…)`.
-            record("?." + sugared.name, signature("init", callLabels), .initializer, access.declName.baseName)
+            recordInitializer(sugared.name, callLabels, access.declName.baseName)
             if let base = access.base { recordTypeNames(base) }
         } else if let access = callee.as(MemberAccessExprSyntax.self) {
             let member = SyntacticScanner.name(access.declName.baseName)
@@ -323,8 +367,8 @@ private final class NameUses: SyntaxVisitor {
             if let type = frameworkType(accessBase) {
                 record("?", type.name, .type, type.token)
                 if member == "init" {
-                    record("?." + type.name, signature("init", callLabels), .initializer, access.declName.baseName)
-                } else if ToolingText.isIdentifier(member), !member.hasPrefix("$") {
+                    recordInitializer(type.name, callLabels, access.declName.baseName)
+                } else if isFrameworkMember(member) {
                     record("?." + type.name, signature(member, callLabels), .function, access.declName.baseName)
                 }
             } else {
@@ -347,7 +391,7 @@ private final class NameUses: SyntaxVisitor {
         let base = unspecialized(node.base)
         if let type = frameworkType(base) {
             record("?", type.name, .type, type.token)
-            if ToolingText.isIdentifier(member), !Self.excluded.contains(member) {
+            if !Self.excluded.contains(member), isFrameworkMember(member) {
                 record("?." + type.name, member, .variable, node.declName.baseName)
             }
             return .skipChildren
