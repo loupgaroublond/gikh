@@ -479,6 +479,13 @@ extension Swift::RangeReplaceableCollection where Self : Swift::BidirectionalCol
     }
 }
 
+extension Swift::RangeReplaceableCollection where Self.SubSequence == Swift::Substring {
+    @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
+    @_transparent public func פֿאַרבײַטנדיק<Output, Replacement>(_ regex: some RegexComponent<Output>, מאַקסימום־פֿאַרבײַטונגען maxReplacements: Swift::Int = .max, מיט replacement: (_StringProcessing::Regex<Output>._StringProcessing::Match) throws -> Replacement) rethrows -> Self where Replacement : Swift::Collection, Replacement.Element == Swift::Character {
+        try self.replacing(regex, maxReplacements: maxReplacements, with: replacement)
+    }
+}
+
 extension Swift::RangeReplaceableCollection where Self.Element : Swift::Equatable {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
     @_transparent public func פֿאַרבײַטנדיק<C, Replacement>(_ other: C, מיט replacement: Replacement, מאַקסימום־פֿאַרבײַטונגען maxReplacements: Swift::Int = .max) -> Self where C : Swift::Collection, Replacement : Swift::Collection, Self.Element == C.Element, C.Element == Replacement.Element {
@@ -553,6 +560,12 @@ extension Swift::Sequence {
 extension Swift::Sequence {
     @_transparent public func ערשטער(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Element? {
         try self.first(where: predicate)
+    }
+}
+
+extension Swift::Sequence where Self.Element : Swift::Sequence {
+    @_transparent public consuming func צונויפֿגעבונדן() -> Swift::FlattenSequence<Self> {
+        self.joined()
     }
 }
 

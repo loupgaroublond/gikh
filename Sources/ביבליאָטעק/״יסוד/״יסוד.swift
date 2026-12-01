@@ -124,6 +124,8 @@ public typealias ור״ל־זיצונג = Foundation::URLSession
 @available(macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, *)
 public typealias וּוּי״ד = Foundation::UUID
 
+public typealias ״באַניצער־געוויינטלעכקייטן = Foundation::UserDefaults
+
 extension Foundation::Bundle {
     public static var הויפּט: Foundation.Bundle {
         @_transparent get {
@@ -882,6 +884,12 @@ extension Foundation::NSAttributedString {
 }
 
 extension Foundation::NSAttributedString {
+    @_transparent public convenience init(שטריקל str: Swift.String) {
+        self.init(string: str)
+    }
+}
+
+extension Foundation::NSAttributedString {
     @_transparent public convenience init(שטריקל str: Swift.String, אַטריבוטן attrs: [Foundation.NSAttributedString.Key : Any]? = nil) {
         self.init(string: str, attributes: attrs)
     }
@@ -990,6 +998,36 @@ extension Foundation::SortDescriptor {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     @_disfavoredOverload @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String?> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard) where Compared : ObjectiveC::NSObject {
         self.init(keyPath, comparator: comparator)
+    }
+}
+
+extension Foundation::SortDescriptor {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard, סדר order: Foundation::SortOrder) {
+        self.init(keyPath, comparator: comparator, order: order)
+    }
+}
+
+extension Foundation::SortDescriptor {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String?> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard, סדר order: Foundation::SortOrder) {
+        self.init(keyPath, comparator: comparator, order: order)
+    }
+}
+
+extension Foundation::SortDescriptor {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard, סדר order: Foundation::SortOrder) where Compared : ObjectiveC::NSObject {
+        self.init(keyPath, comparator: comparator, order: order)
+    }
+}
+
+extension Foundation::SortDescriptor {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_transparent public init(_ keyPath: any Swift::KeyPath<Compared, Swift::String?> & Swift::Sendable, פֿאַרגלײַכער comparator: Swift::String.Foundation::StandardComparator = .localizedStandard, סדר order: Foundation::SortOrder) where Compared : ObjectiveC::NSObject {
+        self.init(keyPath, comparator: comparator, order: order)
     }
 }
 
@@ -1352,6 +1390,13 @@ extension Foundation::URLResourceValues {
 }
 
 extension Foundation::URLSession {
+    @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
+    @_disfavoredOverload @_transparent public func דאַטן(פֿון url: Foundation::URL) async throws -> (Foundation::Data, Foundation::URLResponse) {
+        try await self.data(from: url)
+    }
+}
+
+extension Foundation::URLSession {
     @available(macOS 12.0, iOS 15.0, watchOS 8.0, tvOS 15.0, *)
     @_transparent public func דאַטן(פֿון url: Foundation::URL, שליח delegate: (any Foundation::URLSessionTaskDelegate)? = nil) async throws -> (Foundation::Data, Foundation::URLResponse) {
         try await self.data(from: url, delegate: delegate)
@@ -1372,6 +1417,51 @@ extension Foundation::UUID {
     public var וּוּיד־שטריקל: Swift::String {
         @_transparent get {
             self.uuidString
+        }
+    }
+}
+
+extension Foundation::UserDefaults {
+    @_transparent public func שטעלן(_ value: Any?, פֿאַר־שליסל defaultName: Swift.String) {
+        self.set(value, forKey: defaultName)
+    }
+}
+
+extension Foundation::UserDefaults {
+    @_transparent public func שטעלן(_ value: Swift.Int, פֿאַר־שליסל defaultName: Swift.String) {
+        self.set(value, forKey: defaultName)
+    }
+}
+
+extension Foundation::UserDefaults {
+    @_transparent public func שטעלן(_ value: Swift.Float, פֿאַר־שליסל defaultName: Swift.String) {
+        self.set(value, forKey: defaultName)
+    }
+}
+
+extension Foundation::UserDefaults {
+    @_transparent public func שטעלן(_ value: Swift.Double, פֿאַר־שליסל defaultName: Swift.String) {
+        self.set(value, forKey: defaultName)
+    }
+}
+
+extension Foundation::UserDefaults {
+    @_transparent public func שטעלן(_ value: Swift.Bool, פֿאַר־שליסל defaultName: Swift.String) {
+        self.set(value, forKey: defaultName)
+    }
+}
+
+extension Foundation::UserDefaults {
+    @available(macOS 10.6, *)
+    @_transparent public func שטעלן(_ url: Foundation.URL?, פֿאַר־שליסל defaultName: Swift.String) {
+        self.set(url, forKey: defaultName)
+    }
+}
+
+extension Foundation::UserDefaults {
+    public static var סטאַנדאַרט: Foundation.UserDefaults {
+        @_transparent get {
+            Foundation.UserDefaults.standard
         }
     }
 }
@@ -1434,6 +1524,13 @@ extension Swift::String {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @_transparent public init?(דאַטן data: __shared Foundation::Data, קאָדירונג encoding: Swift::String.Foundation::Encoding) {
         self.init(data: data, encoding: encoding)
+    }
+}
+
+extension Swift::String {
+    @available(macOS 13, iOS 16, tvOS 16, watchOS 9, *)
+    @_disfavoredOverload @_transparent public init(לאָקאַליזירט resource: Foundation::LocalizedStringResource) {
+        self.init(localized: resource)
     }
 }
 

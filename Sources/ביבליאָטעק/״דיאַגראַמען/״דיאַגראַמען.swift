@@ -183,6 +183,13 @@ extension Charts::AxisMarkValues {
     }
 }
 
+extension Charts::AxisMarkValues {
+    @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+    @_transparent public static func שפּאַן<P>(דורך stepSize: P, קײַלעכדיק־נידעריקער־גרענעץ roundLowerBound: Swift::Bool? = nil, קײַלעכדיק־אויבערשט־גרענעץ roundUpperBound: Swift::Bool? = nil) -> Charts::AxisMarkValues where P : Swift::BinaryFloatingPoint {
+        Self.stride(by: stepSize, roundLowerBound: roundLowerBound, roundUpperBound: roundUpperBound)
+    }
+}
+
 extension Charts::AxisMarks {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     @_disfavoredOverload @_transparent public nonisolated init(פֿאָרויסשטעלונג preset: Charts::AxisMarkPreset = .automatic, פּאָזיציע position: Charts::AxisMarkPosition = .automatic, ווערטן values: Charts::AxisMarkValues = .automatic, @Charts::AxisMarkBuilder אינהאַלט content: @escaping (Charts::AxisValue) -> Content) {

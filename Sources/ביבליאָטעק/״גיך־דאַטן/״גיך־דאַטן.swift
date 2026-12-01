@@ -70,6 +70,24 @@ extension SwiftData::ModelConfiguration {
     }
 }
 
+extension SwiftData::ModelConfiguration {
+    @available(swift 5.9)
+    @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+    @_disfavoredOverload @_transparent public init(איז־געשפּײַכלערט־אין־זכּרון־בלויז isStoredInMemoryOnly: Swift::Bool = false) {
+        self.init(isStoredInMemoryOnly: isStoredInMemoryOnly)
+    }
+}
+
+extension SwiftData::ModelContainer {
+    @available(swift 5.9)
+    @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+    @available(swift 5.9)
+    @available(macOS 15, iOS 18, tvOS 18, watchOS 11, visionOS 2, *)
+    @_transparent public convenience init(פֿאַר givenSchema: SwiftData::Schema, קאָנפֿיגוראַציעס configurations: [any SwiftData::DataStoreConfiguration]) throws {
+        try self.init(for: givenSchema, configurations: configurations)
+    }
+}
+
 extension SwiftData::ModelContainer {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
@@ -157,6 +175,24 @@ extension SwiftData::PersistentModel {
         @_transparent get {
             self.persistentModelID
         }
+    }
+}
+
+extension _SwiftData_SwiftUI::Query {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    @_Concurrency::MainActor
+    @preconcurrency
+    @_transparent public init<Value>(פֿילטרירן filter: Foundation::Predicate<Element>? = nil, סאָרטירן keyPath: Swift::KeyPath<Element, Value>, סדר order: Foundation::SortOrder = .forward, טראַנזאַקציע transaction: SwiftUICore::Transaction? = nil) where Result == [Element], Value : Swift::Comparable {
+        self.init(filter: filter, sort: keyPath, order: order, transaction: transaction)
+    }
+}
+
+extension _SwiftData_SwiftUI::Query {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    @_Concurrency::MainActor
+    @preconcurrency
+    @_transparent public init<Value>(פֿילטרירן filter: Foundation::Predicate<Element>? = nil, סאָרטירן keyPath: Swift::KeyPath<Element, Value?>, סדר order: Foundation::SortOrder = .forward, טראַנזאַקציע transaction: SwiftUICore::Transaction? = nil) where Result == [Element], Value : Swift::Comparable {
+        self.init(filter: filter, sort: keyPath, order: order, transaction: transaction)
     }
 }
 

@@ -355,6 +355,11 @@ public typealias ״צעט־קופּע<Content> = SwiftUICore::ZStack<Content> wh
     try SwiftUICore::withAnimation(animation, body)
 }
 
+@available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+@_transparent public func מיט־אַנימאַציע<Result>(_ animation: SwiftUICore::Animation? = .default, פֿאַרענדיקונג־קריטעריעס completionCriteria: SwiftUICore::AnimationCompletionCriteria = .logicallyComplete, _ body: () throws -> Result, פֿאַרענדיקונג completion: @escaping () -> Swift::Void) rethrows -> Result {
+    try SwiftUICore::withAnimation(animation, completionCriteria: completionCriteria, body, completion: completion)
+}
+
 extension SwiftUICore::Alignment {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     public static var צענטער: SwiftUICore::Alignment {
@@ -446,6 +451,13 @@ extension SwiftUICore::Animation {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     @_transparent public static func פֿעדער(געדויער duration: Foundation::TimeInterval = 0.5, אָפּשפּרונג bounce: Swift::Double = 0.0, פֿאַרמישונג־געדויער blendDuration: Swift::Double = 0) -> SwiftUICore::Animation {
         Self.spring(duration: duration, bounce: bounce, blendDuration: blendDuration)
+    }
+}
+
+extension SwiftUICore::Animation {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_disfavoredOverload @_transparent public static func פֿעדער(ענטפֿער response: Swift::Double = 0.5, דעמפֿונג־פֿראַקציע dampingFraction: Swift::Double = 0.825, פֿאַרמישונג־געדויער blendDuration: Foundation::TimeInterval = 0) -> SwiftUICore::Animation {
+        Self.spring(response: response, dampingFraction: dampingFraction, blendDuration: blendDuration)
     }
 }
 
@@ -830,6 +842,15 @@ extension SwiftUI::DatePickerComponents {
     }
 }
 
+extension SwiftUI::DismissAction {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_Concurrency.MainActor
+    @preconcurrency
+    @_transparent public func רופֿן־אַלס־פֿונקציאָן() {
+        self.callAsFunction()
+    }
+}
+
 extension SwiftUI::DocumentGroup where Document : SwiftUI.ReferenceFileDocument {
     @available(iOS, introduced: 14.0, deprecated: 100000.0, message: "Create a DocumentGroup with an object conforming to Document protocol instead.")
     @available(macOS, introduced: 11.0, deprecated: 100000.0, message: "Create a DocumentGroup with an object conforming to Document protocol instead.")
@@ -863,6 +884,16 @@ extension SwiftUI::DragGesture {
     @preconcurrency
     @_disfavoredOverload @_transparent public init(מינדסטער־ווײַטקײט minimumDistance: CoreFoundation.CGFloat = 10, קאָאָרדינאַט־רוים coordinateSpace: some CoordinateSpaceProtocol = .local) {
         self.init(minimumDistance: minimumDistance, coordinateSpace: coordinateSpace)
+    }
+}
+
+extension SwiftUI::DragGesture {
+    @available(anyAppleOS 27.0, *)
+    @available(tvOS, unavailable)
+    @_Concurrency.MainActor
+    @preconcurrency
+    @_disfavoredOverload @_transparent public init(מינדסטער־ווײַטקײט minimumDistance: CoreFoundation.CGFloat = 10, קאָאָרדינאַט־רוים coordinateSpace: some CoordinateSpaceProtocol = .local, אַרײַנגאַב־סאָרטן inputKinds: SwiftUICore.GestureInputKinds = .all) {
+        self.init(minimumDistance: minimumDistance, coordinateSpace: coordinateSpace, inputKinds: inputKinds)
     }
 }
 
@@ -1299,6 +1330,13 @@ extension SwiftUICore::InsettableShape {
     }
 }
 
+extension SwiftUICore::InsettableShape {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_disfavoredOverload @_transparent public func שטריך־ראַנד(ליניע־ברײט lineWidth: CoreFoundation::CGFloat = 1, אַנטיאַליאַסירט antialiased: Swift::Bool = true) -> some SwiftUICore::View {
+        self.strokeBorder(lineWidth: lineWidth, antialiased: antialiased)
+    }
+}
+
 extension SwiftUI::KeyboardShortcut {
     @available(iOS 14.0, macOS 11.0, *)
     @available(tvOS, unavailable)
@@ -1528,12 +1566,29 @@ extension SwiftUI::LongPressGesture {
     }
 }
 
+extension SwiftUI::LongPressGesture {
+    @available(anyAppleOS 27.0, *)
+    @available(tvOS, unavailable)
+    @_disfavoredOverload @_transparent public nonisolated init(מינדסטער־געדויער minimumDuration: Swift.Double = 0.5, מאַקסימאַל־ווײַטקײט maximumDistance: CoreFoundation.CGFloat = 10, אַרײַנגאַב־סאָרטן inputKinds: SwiftUICore.GestureInputKinds = .all) {
+        self.init(minimumDuration: minimumDuration, maximumDistance: maximumDistance, inputKinds: inputKinds)
+    }
+}
+
 extension SwiftUI::MagnifyGesture {
     @available(iOS 17.0, macOS 14.0, *)
     @available(watchOS, unavailable)
     @available(tvOS, unavailable)
     @_disfavoredOverload @_transparent public nonisolated init(מינדסטער־מאַסשטאַב־דעלטאַ minimumScaleDelta: CoreFoundation.CGFloat = 0.01) {
         self.init(minimumScaleDelta: minimumScaleDelta)
+    }
+}
+
+extension SwiftUI::MagnifyGesture {
+    @available(anyAppleOS 27.0, *)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @_disfavoredOverload @_transparent public nonisolated init(מינדסטער־מאַסשטאַב־דעלטאַ minimumScaleDelta: CoreFoundation.CGFloat = 0.01, אַרײַנגאַב־סאָרטן inputKinds: SwiftUICore.GestureInputKinds = .all) {
+        self.init(minimumScaleDelta: minimumScaleDelta, inputKinds: inputKinds)
     }
 }
 
@@ -1776,6 +1831,17 @@ extension SwiftUI::ScrollView {
     }
 }
 
+extension SwiftUI::ScrollView {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @available(iOS, introduced: 13.0, deprecated: 100000.0, message: "Use the ScrollView(_:content:) initializer and the scrollIndicators(:_) modifier")
+    @available(macOS, introduced: 10.15, deprecated: 100000.0, message: "Use the ScrollView(_:content:) initializer and the scrollIndicators(:_) modifier")
+    @available(tvOS, introduced: 13.0, deprecated: 100000.0, message: "Use the ScrollView(_:content:) initializer and the scrollIndicators(:_) modifier")
+    @available(watchOS, introduced: 6.0, deprecated: 100000.0, message: "Use the ScrollView(_:content:) initializer and the scrollIndicators(:_) modifier")
+    @_disfavoredOverload @_transparent public nonisolated init(_ axes: SwiftUICore.Axis.Set = .vertical, ווײַזט־אינדיקאַטאָרן showsIndicators: Swift.Bool = true, @SwiftUICore.ContentBuilder אינהאַלט content: () -> Content) {
+        self.init(axes, showsIndicators: showsIndicators, content: content)
+    }
+}
+
 extension SwiftUI::Section where Parent : SwiftUI.TableRowContent, Content : SwiftUI.TableRowContent, Footer : SwiftUI.TableRowContent {
     @available(iOS 16.0, macOS 13.0, *)
     @available(tvOS, unavailable)
@@ -1815,8 +1881,22 @@ extension SwiftUICore::Shape {
 
 extension SwiftUICore::Shape {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_disfavoredOverload @_transparent public nonisolated func אָנפֿילן(סטיל style: SwiftUICore::FillStyle = FillStyle()) -> some SwiftUICore::View {
+        self.fill(style: style)
+    }
+}
+
+extension SwiftUICore::Shape {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     @_transparent public nonisolated func וועג(אין rect: CoreFoundation::CGRect) -> SwiftUICore::Path {
         self.path(in: rect)
+    }
+}
+
+extension SwiftUICore::Shape {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_disfavoredOverload @_transparent public nonisolated func שטריך<S>(_ content: S, ליניע־ברײט lineWidth: CoreFoundation::CGFloat = 1) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle {
+        self.stroke(content, lineWidth: lineWidth)
     }
 }
 
@@ -1824,6 +1904,13 @@ extension SwiftUICore::Shape {
     @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
     @_transparent public nonisolated func שטריך<S>(_ content: S, ליניע־ברײט lineWidth: CoreFoundation::CGFloat = 1, אַנטיאַליאַסירט antialiased: Swift::Bool = true) -> SwiftUICore::StrokeShapeView<Self, S, SwiftUICore::EmptyView> where S : SwiftUICore::ShapeStyle {
         self.stroke(content, lineWidth: lineWidth, antialiased: antialiased)
+    }
+}
+
+extension SwiftUICore::Shape {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_disfavoredOverload @_transparent public nonisolated func שטריך<S>(_ content: S, סטיל style: SwiftUICore::StrokeStyle) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle {
+        self.stroke(content, style: style)
     }
 }
 
@@ -1935,8 +2022,50 @@ extension SwiftUI::Slider where ValueLabel == SwiftUICore.EmptyView {
 extension SwiftUI::Slider where Label == SwiftUICore.EmptyView, ValueLabel == SwiftUICore.EmptyView {
     @available(iOS 13.0, macOS 10.15, watchOS 6.0, *)
     @available(tvOS, unavailable)
+    @_transparent public nonisolated init<V>(ווערט value: SwiftUICore.Binding<V>, אין bounds: Swift.ClosedRange<V> = 0...1, אויף־רעדאַקטירנדיק־געענדערט onEditingChanged: @escaping (Swift.Bool) -> Swift.Void = { _ in }) where V : Swift.BinaryFloatingPoint, V.Stride : Swift.BinaryFloatingPoint {
+        self.init(value: value, in: bounds, onEditingChanged: onEditingChanged)
+    }
+}
+
+extension SwiftUI::Slider where ValueLabel == SwiftUICore.EmptyView {
+    @available(iOS 13.0, macOS 10.15, watchOS 6.0, *)
+    @available(tvOS, unavailable)
+    @available(iOS, deprecated: 100000.0, renamed: "Slider(value:in:label:onEditingChanged:)")
+    @available(macOS, deprecated: 100000.0, renamed: "Slider(value:in:label:onEditingChanged:)")
+    @available(watchOS, deprecated: 100000.0, renamed: "Slider(value:in:label:onEditingChanged:)")
+    @available(tvOS, deprecated: 100000.0, renamed: "Slider(value:in:label:onEditingChanged:)")
+    @available(visionOS, deprecated: 100000.0, renamed: "Slider(value:in:label:onEditingChanged:)")
+    @_disfavoredOverload @_transparent public nonisolated init<V>(ווערט value: SwiftUICore.Binding<V>, אין bounds: Swift.ClosedRange<V> = 0...1, אויף־רעדאַקטירנדיק־געענדערט onEditingChanged: @escaping (Swift.Bool) -> Swift.Void = { _ in }, @SwiftUICore.ContentBuilder צעטל label: () -> Label) where V : Swift.BinaryFloatingPoint, V.Stride : Swift.BinaryFloatingPoint {
+        self.init(value: value, in: bounds, onEditingChanged: onEditingChanged, label: label)
+    }
+}
+
+extension SwiftUI::Slider where ValueLabel == SwiftUICore.EmptyView {
+    @available(iOS 13.0, macOS 10.15, watchOS 6.0, *)
+    @available(tvOS, unavailable)
+    @_transparent public nonisolated init<V>(ווערט value: SwiftUICore.Binding<V>, אין bounds: Swift.ClosedRange<V>, טראָט step: V.Stride = 1, @SwiftUICore.ContentBuilder צעטל label: () -> Label, אויף־רעדאַקטירנדיק־געענדערט onEditingChanged: @escaping (Swift.Bool) -> Swift.Void = { _ in }) where V : Swift.BinaryFloatingPoint, V.Stride : Swift.BinaryFloatingPoint {
+        self.init(value: value, in: bounds, step: step, label: label, onEditingChanged: onEditingChanged)
+    }
+}
+
+extension SwiftUI::Slider where Label == SwiftUICore.EmptyView, ValueLabel == SwiftUICore.EmptyView {
+    @available(iOS 13.0, macOS 10.15, watchOS 6.0, *)
+    @available(tvOS, unavailable)
     @_transparent public nonisolated init<V>(ווערט value: SwiftUICore.Binding<V>, אין bounds: Swift.ClosedRange<V>, טראָט step: V.Stride = 1, אויף־רעדאַקטירנדיק־געענדערט onEditingChanged: @escaping (Swift.Bool) -> Swift.Void = { _ in }) where V : Swift.BinaryFloatingPoint, V.Stride : Swift.BinaryFloatingPoint {
         self.init(value: value, in: bounds, step: step, onEditingChanged: onEditingChanged)
+    }
+}
+
+extension SwiftUI::Slider where ValueLabel == SwiftUICore.EmptyView {
+    @available(iOS 13.0, macOS 10.15, watchOS 6.0, *)
+    @available(tvOS, unavailable)
+    @available(iOS, deprecated: 100000.0, renamed: "Slider(value:in:step:label:onEditingChanged:)")
+    @available(macOS, deprecated: 100000.0, renamed: "Slider(value:in:step:label:onEditingChanged:)")
+    @available(watchOS, deprecated: 100000.0, renamed: "Slider(value:in:step:label:onEditingChanged:)")
+    @available(tvOS, deprecated: 100000.0, renamed: "Slider(value:in:step:label:onEditingChanged:)")
+    @available(visionOS, deprecated: 100000.0, renamed: "Slider(value:in:step:label:onEditingChanged:)")
+    @_disfavoredOverload @_transparent public nonisolated init<V>(ווערט value: SwiftUICore.Binding<V>, אין bounds: Swift.ClosedRange<V>, טראָט step: V.Stride = 1, אויף־רעדאַקטירנדיק־געענדערט onEditingChanged: @escaping (Swift.Bool) -> Swift.Void = { _ in }, @SwiftUICore.ContentBuilder צעטל label: () -> Label) where V : Swift.BinaryFloatingPoint, V.Stride : Swift.BinaryFloatingPoint {
+        self.init(value: value, in: bounds, step: step, onEditingChanged: onEditingChanged, label: label)
     }
 }
 
@@ -1960,6 +2089,14 @@ extension SwiftUI::SpatialTapGesture {
     @available(tvOS, unavailable)
     @_disfavoredOverload @_transparent public nonisolated init(צאָל count: Swift.Int = 1, קאָאָרדינאַט־רוים coordinateSpace: some CoordinateSpaceProtocol = .local) {
         self.init(count: count, coordinateSpace: coordinateSpace)
+    }
+}
+
+extension SwiftUI::SpatialTapGesture {
+    @available(anyAppleOS 27.0, *)
+    @available(tvOS, unavailable)
+    @_disfavoredOverload @_transparent public nonisolated init(צאָל count: Swift.Int = 1, קאָאָרדינאַט־רוים coordinateSpace: some CoordinateSpaceProtocol = .local, אַרײַנגאַב־סאָרטן inputKinds: SwiftUICore.GestureInputKinds = .all) {
+        self.init(count: count, coordinateSpace: coordinateSpace, inputKinds: inputKinds)
     }
 }
 
@@ -2258,6 +2395,18 @@ extension SwiftUICore::View {
 }
 
 extension SwiftUICore::View {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @available(iOS, introduced: 13.0, deprecated: 100000.0, message: "Use `background(alignment:content:)` instead.")
+    @available(macOS, introduced: 10.15, deprecated: 100000.0, message: "Use `background(alignment:content:)` instead.")
+    @available(tvOS, introduced: 13.0, deprecated: 100000.0, message: "Use `background(alignment:content:)` instead.")
+    @available(watchOS, introduced: 6.0, deprecated: 100000.0, message: "Use `background(alignment:content:)` instead.")
+    @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use `background(alignment:content:)` instead.")
+    @_disfavoredOverload @_transparent public nonisolated func הינטערגרונט<Background>(_ background: Background, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center) -> some SwiftUICore::View where Background : SwiftUICore::View {
+        self.background(background, alignment: alignment)
+    }
+}
+
+extension SwiftUICore::View {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     @_transparent public nonisolated func הינטערגרונט<S>(_ style: S, איגנאָרירט־זיכער־שטח־קאַנטן edges: SwiftUICore::Edge.SwiftUICore::Set = .all) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle {
         self.background(style, ignoresSafeAreaEdges: edges)
@@ -2400,6 +2549,15 @@ extension SwiftUICore::View {
 }
 
 extension SwiftUICore::View {
+    @available(iOS 16.0, macOS 13.0, *)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @_transparent public nonisolated func קאָנטעקסט־מעניו<I, M>(פֿאַר־אויסוואַל־טיפּ itemType: I.Type = I.self, @SwiftUICore.ContentBuilder מעניו menu: @escaping (Swift.Set<I>) -> M, ערשטראַנגיק־פּעולה primaryAction: ((Swift.Set<I>) -> Swift.Void)? = nil) -> some SwiftUICore.View where I : Swift.Hashable, M : SwiftUICore.View {
+        self.contextMenu(forSelectionType: itemType, menu: menu, primaryAction: primaryAction)
+    }
+}
+
+extension SwiftUICore::View {
     @available(iOS 13.0, macOS 10.15, tvOS 14.0, *)
     @available(watchOS, introduced: 6.0, deprecated: 7.0)
     @_transparent public nonisolated func קאָנטעקסט־מעניו<MenuItems>(@SwiftUICore.ContentBuilder מעניו־זאַכן menuItems: () -> MenuItems) -> some SwiftUICore.View where MenuItems : SwiftUICore.View {
@@ -2470,6 +2628,17 @@ extension SwiftUICore::View {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     @_transparent public nonisolated func ראַם(ברײט width: CoreFoundation::CGFloat? = nil, הײך height: CoreFoundation::CGFloat? = nil, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center) -> some SwiftUICore::View {
         self.frame(width: width, height: height, alignment: alignment)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(macOS 26.0, *)
+    @available(iOS, unavailable)
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @available(visionOS, unavailable)
+    @_transparent public nonisolated func זשעסט(_ representable: some NSGestureRecognizerRepresentable) -> some SwiftUICore.View {
+        self.gesture(representable)
     }
 }
 
@@ -2692,6 +2861,32 @@ extension SwiftUICore::View {
 }
 
 extension SwiftUICore::View {
+    @available(anyAppleOS 27.0, *)
+    @_transparent public nonisolated func אויף־קלאַפּ־זשעסט(צאָל count: Swift.Int = 1, קאָאָרדינאַט־רוים coordinateSpace: some CoordinateSpaceProtocol = .local, אַרײַנגאַב־סאָרטן inputKinds: SwiftUICore.GestureInputKinds = .all, אויספֿירן action: @escaping (CoreFoundation.CGPoint) -> Swift.Void) -> some SwiftUICore.View {
+        self.onTapGesture(count: count, coordinateSpace: coordinateSpace, inputKinds: inputKinds, perform: action)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS, introduced: 16.0, deprecated: 100000.0, message: "use overload that accepts a CoordinateSpaceProtocol instead")
+    @available(macOS, introduced: 13.0, deprecated: 100000.0, message: "use overload that accepts a CoordinateSpaceProtocol instead")
+    @available(watchOS, introduced: 9.0, deprecated: 100000.0, message: "use overload that accepts a CoordinateSpaceProtocol instead")
+    @available(tvOS, unavailable)
+    @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "use overload that accepts a CoordinateSpaceProtocol instead")
+    @_disfavoredOverload @_transparent public nonisolated func אויף־קלאַפּ־זשעסט(צאָל count: Swift.Int = 1, קאָאָרדינאַט־רוים coordinateSpace: SwiftUICore.CoordinateSpace = .local, אויספֿירן action: @escaping (CoreFoundation.CGPoint) -> Swift.Void) -> some SwiftUICore.View {
+        self.onTapGesture(count: count, coordinateSpace: coordinateSpace, perform: action)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 17.0, macOS 14.0, watchOS 10.0, *)
+    @available(tvOS, unavailable)
+    @_transparent public nonisolated func אויף־קלאַפּ־זשעסט(צאָל count: Swift.Int = 1, קאָאָרדינאַט־רוים coordinateSpace: some CoordinateSpaceProtocol = .local, אויספֿירן action: @escaping (CoreFoundation.CGPoint) -> Swift.Void) -> some SwiftUICore.View {
+        self.onTapGesture(count: count, coordinateSpace: coordinateSpace, perform: action)
+    }
+}
+
+extension SwiftUICore::View {
     @available(iOS 13.0, macOS 10.15, tvOS 16.0, watchOS 6.0, *)
     @_transparent public nonisolated func אויף־קלאַפּ־זשעסט(צאָל count: Swift::Int = 1, אויספֿירן action: @escaping () -> Swift::Void) -> some SwiftUICore::View {
         self.onTapGesture(count: count, perform: action)
@@ -2714,6 +2909,13 @@ extension SwiftUICore::View {
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use `overlay(alignment:content:)` instead.")
     @_disfavoredOverload @_transparent public nonisolated func איבערלײג<Overlay>(_ overlay: Overlay, אויסגלײַכונג alignment: SwiftUICore::Alignment = .center) -> some SwiftUICore::View where Overlay : SwiftUICore::View {
         self.overlay(overlay, alignment: alignment)
+    }
+}
+
+extension SwiftUICore::View {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_transparent public nonisolated func איבערלײג<S>(_ style: S, איגנאָרירט־זיכער־שטח־קאַנטן edges: SwiftUICore::Edge.SwiftUICore::Set = .all) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle {
+        self.overlay(style, ignoresSafeAreaEdges: edges)
     }
 }
 
