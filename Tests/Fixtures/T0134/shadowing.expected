@@ -1,0 +1,47 @@
+struct ״רעצעפט: ״אידענטיפיצירבאר {
+    var id: Int
+    func העלפט(_ ז: Int) -> Int? { ז }
+    func היטן(_ אנדער: Int?) -> Int {
+        guard let איידי = אנדער, איידי > 100 else { return id }
+        return איידי
+    }
+    func פריער(_ אנדער: Int?) -> Int {
+        guard id > 0, let איידי = העלפט(id), איידי > 1 else { return 0 }
+        return איידי
+    }
+    func צי(_ אנדער: Int?) -> Int {
+        if let איידי = אנדער, איידי > 100 { return איידי } else { return id }
+    }
+    func געמישט(_ אנדער: Int?) -> Int {
+        if id > 0, let ב = העלפט(id), ב > id, case let איידי? = אנדער, איידי > ב { return איידי }
+        return id
+    }
+    func דריי(_ אנדער: Int?) -> Int {
+        while let איידי = העלפט(id), איידי > 100 { return איידי }
+        return id
+    }
+    func פאסן(_ אנדער: Int?) -> Int {
+        switch אנדער {
+        case let איידי? where איידי > 100: return איידי
+        case 0? where id > 100: return id
+        default: return -1
+        }
+    }
+    func דורך(_ ליסטע: [Int]) -> Int {
+        for איידי in ליסטע where איידי > 100 { return איידי }
+        for איידי in [id] where איידי > 1 { return איידי }
+        for ב in ליסטע where ב > id { return ב }
+        return id
+    }
+    func פרוב(_ פ: () throws -> Int) -> Int {
+        do {
+            return try פ()
+        } catch let איידי where "\(איידי)" == "" {
+            return 0
+        } catch _ where id > 0 {
+            return id
+        } catch {
+            return -1
+        }
+    }
+}

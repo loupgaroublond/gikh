@@ -1,0 +1,12 @@
+protocol ״פארעם {
+    func וועג(אין ר: Int) -> Int
+}
+extension ״פארעם {
+    func וועג(אין ר: Int) -> Int { 1 }
+}
+protocol ״באפעל {
+    static var קאנפיגוראציע: Int { get }
+}
+protocol ״מאדיפיקאטאר {
+    func גוף(אינהאלט: Int) -> Int
+}

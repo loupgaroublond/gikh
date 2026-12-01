@@ -1,0 +1,7 @@
+func ג(_ ה: ״האלטער, _ ט: ״טאבעלע, _ ר: [Int], _ ק: KeyPath<Int, Int>) -> Int {
+    let א = ה.element + ה.offset
+    let ב = ט[keyPath: 1] + ר[0][keyPath: ק]
+    let ג = \״האלטער.element
+    return א + ב
+}
+func ד(_ פ: @escaping () -> Int) -> Int { פ() }

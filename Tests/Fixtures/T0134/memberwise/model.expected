@@ -1,0 +1,7 @@
+struct ״רעצעפט: ״אידענטיפיצירבאר {
+    var id: Int
+    var נאמען: Int
+}
+struct ״פונקט: ״אידענטיפיצירבאר {
+    var id: Int
+}

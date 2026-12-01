@@ -1,0 +1,15 @@
+struct ״קרייז: ״פארעם {
+    func path(in ר: Int) -> Int { 2 }
+}
+struct ״ציילן: ״באפעל {
+    static let configuration = 1
+}
+struct ״קארטל {}
+extension ״קארטל: ״מאדיפיקאטאר {
+    func body(content אינהאלט: Int) -> Int { אינהאלט }
+}
+struct ״רעצעפט: ״אידענטיפיצירבאר {
+    let id: Int
+    func צוויי() -> Int { id * 2 }
+}
+func נעם(_ פ: some ״פארעם) -> Int { פ.וועג(אין: 0) }

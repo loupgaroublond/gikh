@@ -1,0 +1,44 @@
+func ט() throws {}
+func א(_ אנדער: Int?) {
+    do { try ט() } catch {
+        if let טעות = אנדער, "\(טעות)" == "" {}
+    }
+    do { try ט() } catch {
+        guard let טעות = אנדער, טעות > 1 else { return }
+    }
+    do { try ט() } catch {
+        switch אנדער {
+        case let טעות? where טעות > 1: break
+        default: break
+        }
+    }
+    do { try ט() } catch {
+        while let טעות = אנדער, טעות > 1 {}
+    }
+    do { try ט() } catch let טעות {
+        if let ב = אנדער, "\(טעות)" == "\(ב)" {}
+    }
+    do { try ט() } catch let טעות {
+        guard let טעות = אנדער else { _ = טעות; return }
+    }
+    do { try ט() } catch let טעות {
+        if let טעות = אנדער {} else { _ = טעות }
+    }
+    do { try ט() } catch let טעות {
+        switch אנדער {
+        case 0? where "\(טעות)" == "": break
+        default: break
+        }
+    }
+}
+struct ״זאך {
+    var ב: Int? = nil
+    var ג: Int {
+        get { 0 }
+        set { if let נייע־ווערט = ב, נייע־ווערט > 1 {} }
+    }
+    var ד: Int {
+        get { 0 }
+        set(נייע־ווערט) { if let ו = ב, ו > נייע־ווערט {} }
+    }
+}
