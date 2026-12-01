@@ -42,7 +42,11 @@ for app in $W09_APPS; do
     fi
     "$GIKH" to-yiddish "$ORIG" -o "$W/b" --project "$W/proj" --module "$MODULE" > "$W/ty.log" 2>&1 \
         || { tail -n 5 "$W/ty.log"; note_failure "$APP: gikh to-yiddish failed"; continue; }
-    "$GIKH" to-hybrid "$W/b" -o "$W/c" > "$W/hy.log" 2>&1 \
+    # The target facts first, as the build plugin's prepass does (D-0096, D-0113): without them a fallback
+    # that depends on a declaration in another file of the target is not applied.
+    "$GIKH" target-facts "$W/b" -o "$W/facts.txt" > "$W/tf.log" 2>&1 \
+        || { tail -n 5 "$W/tf.log"; note_failure "$APP: gikh target-facts failed"; continue; }
+    "$GIKH" to-hybrid "$W/b" -o "$W/c" --target-facts "$W/facts.txt" > "$W/hy.log" 2>&1 \
         || { tail -n 5 "$W/hy.log"; note_failure "$APP: gikh to-hybrid failed"; continue; }
     bash "$W09_EXAMPLES_DIR/tcpf.sh" "$APP" "$W/c" > "$W/tcpf.out" 2>&1
     status=$?
