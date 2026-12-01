@@ -3114,3 +3114,29 @@ Newest entries are at the bottom. IDs are never reused.
   members; (7) `IndexStoreCompleteness` is public in GikhCore.
 - **Known limit (D-0103):** two targets under one top-level directory of which only one was
   built are refused.
+
+## D-0108 — Lock change: the W08 goldens regenerated after the generator round and D-0102's edits
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-23-d0108.md`
+  (verdict: APPLY, as proposed)
+- **Tasks:** tasks/0110, 0125, 0127; D-0086, D-0102, D-0106
+- **Files:** 40 of the 57 files under `Tests/Fixtures/W08/apps/<app>/`, written by
+  `scripts/w08-goldens.sh --replace` at `4a9d55a`: in every app the copies of
+  `bibliotek/{manifest,selection,macros-and-selectors}.yaml` and
+  `lexicon/{suggested,candidates}.yaml`; the scan outputs (`scan.table.txt`, `scan.yaml`,
+  `scan.diff`; the cli's table and yaml do not change); `sources.sha256` of cli and viewer.
+- **Why:** the goldens hold copies of the library configuration, which the generator round
+  changed, and the scan outputs that follow from it: `Foundation UserDefaults`,
+  `UserDefaults.set(_:forKey:)`, `UserDefaults.standard` and
+  `SwiftUI.DismissAction callAsFunction()` go from untranslated to covered. The two source
+  hashes follow D-0102's edits to the English originals (the cli's `commandName`, the viewer
+  harness's `\u{2F}(`).
+- **What the review established:** every changed line is explained by one of those causes; the
+  25 configuration copies are byte-identical to the live files and `canonical.yaml` is
+  untouched; the scan lines are the ones `evidence/W08/checks-fix-report.md` §14.3 predicted;
+  reversing D-0102's diff reproduces the old hashes; nothing gets weaker (the same files, the
+  same row counts, no symbol becomes untranslated).
+- **Verified before the lock:** W08.1, W08.2 and W08.3 pass against the new goldens in the
+  orchestrator's run (`evidence/W08/goldens-d0108-run.log`).

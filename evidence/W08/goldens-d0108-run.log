@@ -1,0 +1,14 @@
+Tue Dec  1 09:30:58 UTC 2026
+Added 31 files, modified 7 files, removed 0 files
+lock: 1040 locked file(s) verified
+goldens rc 0
+charts: wrote /Users/yankee/Documents/Projects/gikh/.worktrees/verify2/Tests/Fixtures/W08/apps/charts (sources.sha256, inputs, scan.table.txt, scan.yaml, scan.diff)
+swiftdata: wrote /Users/yankee/Documents/Projects/gikh/.worktrees/verify2/Tests/Fixtures/W08/apps/swiftdata (sources.sha256, inputs, scan.table.txt, scan.yaml, scan.diff)
+viewer: wrote /Users/yankee/Documents/Projects/gikh/.worktrees/verify2/Tests/Fixtures/W08/apps/viewer (sources.sha256, inputs, scan.table.txt, scan.yaml, scan.diff)
+done: review each scan.table.txt against evidence/W08/experiments and evidence/W09/<app>/SYMBOLS.md before locking
+lock: 80 problem(s); first: locked file changed without a manifest update: Tests/Fixtures/W08/apps/charts/lexicon/candidates.yaml
+      40
+PASS W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture
+Tue Dec  1 09:45:36 UTC 2026
