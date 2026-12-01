@@ -1,0 +1,7 @@
+# one row per row of SCREENS.md: number<TAB>slug<TAB>steps (separated by ' ; ')[<TAB>flags]. Starting values: the coordinates of
+# click-at, drag and long-press are guesses and are tuned at the first GUI run (docs/w09-test-plan.md Q17, D-0095).
+1	document-window	wait 1
+2	rtl-rendering	wait 1	same
+3	highlighting	click-row ״זאַך.gikh
+4	file-tree	click-row בליק ; click-row ״הויפּט־בליק.gikh
+5	tiling	click-button צולײגן אַ שויב ; click-row ״ליסטע.gikh ; click-button צולײגן אַ שויב ; click-row ״זאַך.gikh

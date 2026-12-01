@@ -1,0 +1,15 @@
+# one row per row of SCREENS.md: number<TAB>slug<TAB>steps (separated by ' ; ')[<TAB>flags]. Starting values: the coordinates of
+# click-at, drag and long-press are guesses and are tuned at the first GUI run (docs/w09-test-plan.md Q17, D-0095).
+1	main-empty	wait 1
+2	book-detail	click-row עמאַ
+3	filter-long-books	click-row לאַנגע ביכער
+4	filter-tag	click-row קלאַסיק
+5	search-query	key cmd+f ; type אָסטין
+6	search-empty	key cmd+a ; type zzz
+7	sort-order	click-button סאָרטירן לויט ; wait 1
+8	new-book-sheet	relaunch ; click-button נײַ בוך	sheet
+9	edit-book-sheet	relaunch ; click-row עמאַ ; click-button רעדאַקטירן	sheet
+10	delete-confirmation	relaunch ; click-row עמאַ ; click-button אויסמעקן	sheet
+11	undo-delete	relaunch ; click-row עמאַ ; key delete ; key cmd+z
+12	summary-sheet	relaunch ; click-button רעזומע	sheet
+13	delete-key	relaunch ; click-row עמאַ ; key delete

@@ -1,0 +1,16 @@
+# one row per row of SCREENS.md: number<TAB>slug<TAB>steps (separated by ' ; ')[<TAB>flags]. Starting values: the coordinates of
+# click-at, drag and long-press are guesses and are tuned at the first GUI run (docs/w09-test-plan.md Q17, D-0095).
+1	main-empty	wait 1
+2	recipe-detail	click-row פּאָמידאָרן־זופּ
+3	ingredient-detail	click-row זאַלץ
+4	favorite-toggle	click-at 520,150 ; wait 1
+5	editor-edit	click-button רעדאַקטירן	sheet
+6	editor-new	click-button אָפּזאָגן ; click-button צולײגן אַ רעצעפּט	sheet
+7	search-favorites	relaunch ; key cmd+f ; type זופּ ; click-button נאָר באַליבטע
+8	delete-context-menu	relaunch ; right-click-row האָניק־לעקעך ; click-button אויסמעקן
+9	plate-studio	relaunch ; click-row טעלער־סטודיע
+10	drag-gesture	drag 440,300 520,380
+11	magnify-gesture	manual pinch-cannot-be-synthesized
+12	long-press-spin	long-press 420,300 0.8
+13	color-swatches	click-at 380,520
+14	leaf-bend-toggle	click-at 500,560 ; click-button ווײַזן דאָס בלעטל

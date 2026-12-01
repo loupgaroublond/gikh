@@ -2950,3 +2950,38 @@ Newest entries are at the bottom. IDs are never reused.
   converting the apps ends with this merge.
 - **Process note:** the implementer ran `jj diff --stat` once in its workspace (a snapshot,
   which the common rules count as a jj write) and said so; nothing came of it.
+
+## D-0102 — The `Examples/` skeletons: conventions (tentative until the first converted app is reviewed)
+
+- **Date:** 2026-12-01
+- **Decided by:** the app integrator (examples-l6), accepted by the orchestrator;
+  `evidence/W09/examples-skeleton-report.md` §2, §3 and §6
+- **Conventions:**
+  1. Mode B target, project and product name: the app's own struct name in Yiddish without
+     `־אַפּ`: cli `טעקסט־געצײַג` (a shell command, so no leading ״), swiftui `״רעצעפּט־בוך`,
+     charts `״וועטער־דיאַגראַמען`, swiftdata `״ביכערײַ`, viewer `״גיך־קוקער` (plan Q3).
+  2. Bundle identifiers are ASCII, `org.gikh.example.yi.<app>`, different from the English
+     builds', so the two never share preferences or a store. The viewer keeps its document type
+     and UTI unchanged (W10.1).
+  3. Transcript scripts take the executable as their argument, build nothing, run in a scratch
+     directory that holds `Samples/`, print that directory as `<run>`, and begin with `--help`
+     of the root command and each subcommand (W09a.9). Both transcripts show the tool under its
+     Yiddish name.
+  4. `screens.tsv`: step texts are the app's own Yiddish strings; the coordinates of every
+     `click-at`, `drag` and `long-press` are guesses until a GUI run tunes them; a row after a
+     sheet row begins with `relaunch`; swiftui row 11 (pinch) is manual (plan Q17).
+  5. The viewer's SCREENS.md is rewritten as five numbered rows; `Keywords.txt` is regenerated
+     from the current lexicon (115 words).
+- **Changes to the English originals, not applied yet:** the cli's `commandName` becomes
+  `טעקסט־געצײַג`; the cli's `run-transcript.sh` is replaced; four `/(` in the viewer's
+  `Harness/main.swift` become `\u{2F}(` (plan E2). The diff is
+  `evidence/W09/examples-skeleton-mode-a.diff`. The orchestrator applies them together with the
+  W08 goldens' lock change after the generator lane merges, because they move the goldens'
+  source hashes and the cli's and viewer's evidence, which is then redone once.
+- **Not part of the skeleton:** the converted `Sources/*.gikh`, `mode-a.sha256` and the cli's
+  Yiddish expected transcript; they come with each app's final conversion (the report's §6 is
+  the recipe). CHECKLIST line numbers are regenerated then with
+  `evidence/W09/examples-skeleton-tools/checklist_lines.py`.
+- **Measured in the lane's trial:** W09x.1, .3, .3b, .4 and .6 pass for all five apps; W09x.5
+  fails for the four GUI apps on `Defaults` and `set` (task 0125, in the generator lane);
+  W09.0 counts 27 compile errors: the 22 known ones and five from D-0089's `UserDefaults` line.

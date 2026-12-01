@@ -1,0 +1,63 @@
+# Mode B spec of the code viewer example app (docs/w09-test-plan.md §1.2). English on purpose: Apple's tools
+# read this file. Built by scripts/examples/build.sh viewer mode-b, which generates the Xcode project into
+# .build/xcode, so every path is relative to this file. The Mode A (English) spec is mode-a/project.yml.
+# Target and product names are Yiddish, the bundle identifier is ASCII (D-0049 H2, Q3, W01.8).
+name: ״גיך־קוקער
+options:
+  developmentLanguage: yi
+  bundleIdPrefix: org.gikh.example
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  gikh:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  ״גיך־קוקער:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+        buildPhase: sources
+      - path: Resources
+        buildPhase: resources
+    settings:
+      base:
+        EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
+        PRODUCT_NAME: ״גיך־קוקער
+        PRODUCT_BUNDLE_IDENTIFIER: org.gikh.example.yi.viewer
+        INFOPLIST_KEY_CFBundleDisplayName: ״גיך־קוקער
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
+    dependencies:
+      - package: gikh
+        product: ביבליאָטעק
+    buildToolPlugins:
+      - plugin: GikhPlugin
+        package: gikh
+    info:
+      path: Support/Info.plist
+      properties:
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Gikh Source
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes:
+              - org.gikh.source
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: org.gikh.source
+            UTTypeDescription: Gikh Source
+            UTTypeConformsTo:
+              - public.source-code
+              - public.plain-text
+            UTTypeTagSpecification:
+              public.filename-extension:
+                - gikh

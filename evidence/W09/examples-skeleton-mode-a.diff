@@ -1,0 +1,120 @@
+diff -ru a/cli/Sources/TextTool.swift b/cli/Sources/TextTool.swift
+--- a/cli/Sources/TextTool.swift	2026-11-30 23:33:07
++++ b/cli/Sources/TextTool.swift	2026-11-30 23:33:07
+@@ -3,7 +3,7 @@
+ @main
+ struct TextTool: AsyncParsableCommand {
+     static let configuration = CommandConfiguration(
+-        commandName: "texttool",
++        commandName: "טעקסט־געצײַג",
+         abstract: "צײלט, ענדערט און ברענגט טעקסט.",
+         discussion: """
+         יעדער אונטערבאַפֿעל לײענט פּשוטע טעקסט־טעקעס.
+diff -ru a/cli/run-transcript.sh b/cli/run-transcript.sh
+--- a/cli/run-transcript.sh	2026-11-30 23:33:07
++++ b/cli/run-transcript.sh	2026-11-30 23:33:07
+@@ -1,36 +1,51 @@
+ #!/usr/bin/env bash
+-# Builds the tool, runs a fixed set of commands against Samples/, writes transcript.txt and
+-# compares it with expected-transcript.txt. Exits non-zero on a build failure or a difference.
++# The English build's transcript script (W09a.2): the same steps as ../transcript.sh with the Mode A names.
++#
++#   run-transcript.sh <executable>
++#
++# Runs a fixed set of commands against the built tool and prints the transcript on standard output: each
++# command as `$ טעקסט־געצײַג <arguments>`, its output (standard output and standard error), and `[exit N]`.
++# The caller runs it in a scratch directory that holds a fresh copy of Samples/ (scripts/checks/W09a.*:
++# `cd $WORK/run && bash run-transcript.sh <executable>`); the script writes only into that directory and
++# never builds anything. The directory's own path is printed as <run>, so the transcript does not depend on
++# where it ran. The tool is shown under its Yiddish name whatever the file name of the executable (Q3).
+ set -u
+-cd "$(dirname "$0")" || exit 1
++TOOL="${1:?usage: run-transcript.sh <executable>}"
++case "$TOOL" in /*) ;; *) TOOL="$PWD/$TOOL" ;; esac
++NAME="טעקסט־געצײַג"
+ HERE="$(pwd -P)"
+-TOOL="$HERE/.build/dd/Build/Products/Debug/texttool"
+-WORK="$HERE/.build/transcript-work"
++[ -d Samples ] || { echo "run-transcript.sh: no Samples/ in $HERE" >&2; exit 1; }
++rm -rf folder edit.txt reports.json .step.out
++mkdir -p folder
++cp Samples/fox.txt Samples/swift.txt folder/
++cp Samples/fox.txt edit.txt
+ 
+-xcodegen generate --spec "$HERE/project.yml" --project "$HERE" >/dev/null || exit 1
+-xcodebuild -scheme TextTool -configuration Debug -derivedDataPath .build/dd \
+-    -skipPackagePluginValidation build > .build/build.log 2>&1 || { tail -30 .build/build.log; exit 1; }
+-
+-rm -rf "$WORK" && mkdir -p "$WORK/folder"
+-cp Samples/fox.txt Samples/swift.txt "$WORK/folder/"
+-cp Samples/fox.txt "$WORK/edit.txt"
+-
+-: > transcript.txt
+ step() {
+-    echo "\$ texttool $*" >> transcript.txt
+-    (cd "$WORK" && "$TOOL" "$@") >> transcript.txt 2>&1
+-    echo "[exit $?]" >> transcript.txt
++    {
++        echo "\$ $NAME $*"
++        "$TOOL" "$@" > .step.out 2>&1
++        status=$?
++        cat .step.out
++        echo "[exit $status]"
++    } | sed "s#$HERE#<run>#g"
+ }
+ 
+-step צאָל "$HERE/Samples/fox.txt" "$HERE/Samples/swift.txt" --top 2
+-step צאָל "$HERE/Samples/fox.txt" "$HERE/Samples/swift.txt" --דזשסאָן
+-(cd "$WORK" && "$TOOL" צאָל "$HERE/Samples/fox.txt" "$HERE/Samples/swift.txt" --דזשסאָן > reports.json 2>/dev/null)
++step --help
++step צאָל --help
++step פֿאַרבײַטן --help
++step ברענגען --help
++step פֿאַרוואַנדלען --help
++step באַריכט --help
++step טאָטאַל --help
++step צאָל Samples/fox.txt Samples/swift.txt --top 2
++step צאָל Samples/fox.txt Samples/swift.txt --דזשסאָן
++"$TOOL" צאָל Samples/fox.txt Samples/swift.txt --דזשסאָן > reports.json 2> /dev/null
+ step טאָטאַל reports.json
+ step פֿאַרבײַטן fox cat edit.txt
+ step פֿאַרבײַטן "T(he)" "Our" edit.txt --expression
+ step פֿאַרבײַטן "the" "a" edit.txt --ignore-case --write
+ step פֿאַרוואַנדלען sentence edit.txt
+-step פֿאַרוואַנדלען title "$HERE/Samples/swift.txt"
++step פֿאַרוואַנדלען title Samples/swift.txt
+ step ברענגען "file://$HERE/Samples/page.html"
+ step ברענגען "file://$HERE/Samples/page.html" --excerpt-length 20
+ step ברענגען "ערגעץ"
+@@ -38,7 +53,4 @@
+ step צאָל missing.txt
+ step פֿאַרבײַטן "(" x edit.txt --expression
+ step באַריכט folder --date נעכטן
+-
+-# Paths in the output depend on where the project lives, so they are replaced before comparing.
+-sed -i '' "s#$HERE#<project>#g" transcript.txt
+-diff -u expected-transcript.txt transcript.txt && echo "Transcript matches." || { echo "Transcript differs."; exit 1; }
++rm -f .step.out
+diff -ru a/viewer/Harness/main.swift b/viewer/Harness/main.swift
+--- a/viewer/Harness/main.swift	2026-11-30 23:33:07
++++ b/viewer/Harness/main.swift	2026-11-30 23:37:28
+@@ -32,8 +32,8 @@
+ let cases: [(String, [(String, TokenKind)])] = [
+     (rlm + "    " + rli + "לאָז א = 1" + pdi,
+      [(rlm, .marker), (rli, .marker), ("לאָז", .keyword), ("א", .name), ("=", .punctuation), ("1", .number), (pdi, .marker)]),
+-    ("צוריק " + fsi + "\"א/(ב)ג\"" + pdi,
+-     [("צוריק", .keyword), (fsi, .marker), ("\"א", .string), ("/(", .punctuation), ("ב", .name), (")", .punctuation),
++    ("צוריק " + fsi + "\"א\u{2F}(ב)ג\"" + pdi,
++     [("צוריק", .keyword), (fsi, .marker), ("\"א", .string), ("\u{2F}(", .punctuation), ("ב", .name), (")", .punctuation),
+       ("ג\"", .string), (pdi, .marker)]),
+     ("א // הערה " + pdi, [("א", .name), ("// הערה " + pdi, .comment)]),
+     ("/* א /* ב */ ג */ ד", [("/* א /* ב */ ג */", .comment), ("ד", .name)]),
+@@ -41,7 +41,7 @@
+     ("/.נאָמען", [("/", .punctuation), (".", .punctuation), ("נאָמען", .name)]),
+     ("א \\ ב", [("א", .name), ("\\", .punctuation), ("ב", .name)]),
+     ("#אויב #פֿאַרבאָרגן", [("#אויב", .keyword), ("#", .punctuation), ("פֿאַרבאָרגן", .name)]),
+-    ("#\"א/(ב)\"#", [("#\"א/(ב)\"#", .string)]),
++    ("#\"א\u{2F}(ב)\"#", [("#\"א\u{2F}(ב)\"#", .string)]),
+     ("12.5 0x1F 1e-3 א.0", [("12.5", .number), ("0x1F", .number), ("1e-3", .number), ("א", .name), (".", .punctuation), ("0", .number)]),
+     ("`קלאַס` $0 $נאָמען ״זיך", [("`קלאַס`", .name), ("$0", .name), ("$נאָמען", .name), ("״זיך", .keyword)]),
+     (lri + "SwiftUI" + pdi, [(lri, .marker), ("SwiftUI", .typeName), (pdi, .marker)]),

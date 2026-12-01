@@ -1,0 +1,17 @@
+# one row per row of SCREENS.md: number<TAB>slug<TAB>steps (separated by ' ; ')[<TAB>flags]. Starting values: the coordinates of
+# click-at, drag and long-press are guesses and are tuned at the first GUI run (docs/w09-test-plan.md Q17, D-0095).
+1	trends-line	wait 1
+2	trends-area	click-button שטח
+3	trends-points	click-button פּונקטן
+4	trends-selection	click-at 500,300
+5	comparison-grouped	click-row פֿאַרגלײַך
+6	comparison-stacked	click-button אָנגעהויפֿט
+7	conditions-donut	click-row באַדינגען
+8	conditions-pie	click-button בײגל
+9	conditions-selection	click-at 500,320
+10	heat-map	click-row היץ־מאַפּע
+11	explorer	click-row פֿאָרשער
+12	explorer-selection	click-at 400,300
+13	measurement-menu	click-button מעסטונג ; click-button רעגנפֿאַל
+14	shuffle-data	click-row טענדענצן ; click-button מישן די דאַטן
+15	place-filter	click-button מדבר־לאַגער ; click-button באַרגפּאַס

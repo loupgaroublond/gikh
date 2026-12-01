@@ -1,0 +1,232 @@
+$ טעקסט־געצײַג --help
+OVERVIEW: צײלט, ענדערט און ברענגט טעקסט.
+
+יעדער אונטערבאַפֿעל לײענט פּשוטע טעקסט־טעקעס.
+נוצט קודם דעם באַפֿעל צאָל כּדי צו באַקענען זיך מיט אַ טעקע,
+דערנאָך די באַפֿעלן פֿאַרבײַטן און פֿאַרוואַנדלען כּדי זי צו ענדערן.
+
+USAGE: טעקסט־געצײַג <subcommand>
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+
+SUBCOMMANDS:
+  צאָל                     צײלט די ווערטער, ליניעס און אותיות אין טעקעס.
+  פֿאַרבײַטן                 געפֿינט טעקסט אין אַ טעקע און פֿאַרבײַט אים.
+  ברענגען                 ברענגט אַ זײַט פֿונעם נעץ און מאַכט אַ רעזומע פֿון איר
+                          טעקסט.
+  פֿאַרוואַנדלען             ענדערט די גרויסע און קלײנע בוכשטאַבן פֿונעם טעקסט אין אַ
+                          טעקע.
+  באַריכט                  שרײַבט אַ באַריכט מיט אַ דאַטע וועגן יעדער טעקסט־טעקע אין
+                          אַ פּאַפּקע.
+  טאָטאַל                   רעכנט צונויף באַריכטן וואָס דער באַפֿעל צאָל האָט געשריבן
+                          ווי דזשסאָן.
+
+  See 'טעקסט־געצײַג help <subcommand>' for detailed help.
+[exit 0]
+$ טעקסט־געצײַג צאָל --help
+OVERVIEW: צײלט די ווערטער, ליניעס און אותיות אין טעקעס.
+
+USAGE: טעקסט־געצײַג צאָל <files> ... [--top <top>] [--דזשסאָן]
+
+ARGUMENTS:
+  <files>                 די טעקעס צו לײענען.
+
+OPTIONS:
+  -t, --top <top>         וויפֿל אָפֿטע ווערטער צו ווײַזן. (default: 3)
+  --דזשסאָן                דרוקט אויס דעם רעזולטאַט ווי דזשסאָן.
+  --version               Show the version.
+  -h, --help              Show help information.
+
+[exit 0]
+$ טעקסט־געצײַג פֿאַרבײַטן --help
+OVERVIEW: געפֿינט טעקסט אין אַ טעקע און פֿאַרבײַט אים.
+
+USAGE: טעקסט־געצײַג פֿאַרבײַטן <search-text> <replacement> <file> [--expression] [--ignore-case] [--write]
+
+ARGUMENTS:
+  <search-text>           דער טעקסט צו זוכן.
+  <replacement>           דער טעקסט וואָס קומט אויף זײַן אָרט.
+  <file>                  די טעקע צו ענדערן.
+
+OPTIONS:
+  --expression            באַהאַנדלט דעם טעקסט צו זוכן ווי אַ רעגולערן אויסדרוק,
+                          למשל "\d+" פֿאַר יעדן נומער.
+  --ignore-case           איגנאָרירט דעם חילוק צווישן גרויסע און קלײנע בוכשטאַבן.
+  --write                 שרײַבט דעם רעזולטאַט צוריק אין דער טעקע.
+  --version               Show the version.
+  -h, --help              Show help information.
+
+[exit 0]
+$ טעקסט־געצײַג ברענגען --help
+OVERVIEW: ברענגט אַ זײַט פֿונעם נעץ און מאַכט אַ רעזומע פֿון איר טעקסט.
+
+USAGE: טעקסט־געצײַג ברענגען <address> [--excerpt-length <excerpt-length>]
+
+ARGUMENTS:
+  <address>               דער אַדרעס פֿון דער זײַט.
+
+OPTIONS:
+  --excerpt-length <excerpt-length>
+                          וויפֿל אותיות פֿונעם טעקסט צו ווײַזן. (default: 120)
+  --version               Show the version.
+  -h, --help              Show help information.
+
+[exit 0]
+$ טעקסט־געצײַג פֿאַרוואַנדלען --help
+OVERVIEW: ענדערט די גרויסע און קלײנע בוכשטאַבן פֿונעם טעקסט אין אַ טעקע.
+
+USAGE: טעקסט־געצײַג פֿאַרוואַנדלען <style> <file>
+
+ARGUMENTS:
+  <style>                 דער סטיל צו פֿאַרוואַנדלען אין: upper, lower, title,
+                          sentence. (values: upper, lower, title, sentence)
+  <file>                  די טעקע צו לײענען.
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+
+[exit 0]
+$ טעקסט־געצײַג באַריכט --help
+OVERVIEW: שרײַבט אַ באַריכט מיט אַ דאַטע וועגן יעדער טעקסט־טעקע אין אַ פּאַפּקע.
+
+USAGE: טעקסט־געצײַג באַריכט <folder> [--date <date>]
+
+ARGUMENTS:
+  <folder>                די פּאַפּקע וווּ צו זוכן.
+
+OPTIONS:
+  --date <date>           די דאַטע פֿונעם באַריכט, למשל 2026-03-14T09:30:00Z. אָן
+                          איר נעמט מען איצט.
+  --version               Show the version.
+  -h, --help              Show help information.
+
+[exit 0]
+$ טעקסט־געצײַג טאָטאַל --help
+OVERVIEW: רעכנט צונויף באַריכטן וואָס דער באַפֿעל צאָל האָט געשריבן ווי דזשסאָן.
+
+USAGE: טעקסט־געצײַג טאָטאַל <files> ...
+
+ARGUMENTS:
+  <files>                 די דזשסאָן־טעקעס צו לײענען.
+
+OPTIONS:
+  --version               Show the version.
+  -h, --help              Show help information.
+
+[exit 0]
+$ טעקסט־געצײַג צאָל Samples/fox.txt Samples/swift.txt --top 2
+fox.txt: 2 ליניעס, 16 ווערטער, 80 אותיות
+לענגסטע וואָרט: sleeps
+  the קומט פֿאָר 4 מאָל
+  dog קומט פֿאָר 2 מאָל
+swift.txt: 2 ליניעס, 10 ווערטער, 48 אותיות
+לענגסטע וואָרט: Swift
+  is קומט פֿאָר 3 מאָל
+  swift קומט פֿאָר 3 מאָל
+[exit 0]
+$ טעקסט־געצײַג צאָל Samples/fox.txt Samples/swift.txt --דזשסאָן
+[
+  {
+    "name" : "fox.txt",
+    "statistics" : {
+      "characterCount" : 80,
+      "frequentWords" : [
+        {
+          "count" : 4,
+          "word" : "the"
+        },
+        {
+          "count" : 2,
+          "word" : "dog"
+        },
+        {
+          "count" : 2,
+          "word" : "fox"
+        }
+      ],
+      "lineCount" : 2,
+      "longestWord" : "sleeps",
+      "wordCount" : 16
+    }
+  },
+  {
+    "name" : "swift.txt",
+    "statistics" : {
+      "characterCount" : 48,
+      "frequentWords" : [
+        {
+          "count" : 3,
+          "word" : "is"
+        },
+        {
+          "count" : 3,
+          "word" : "swift"
+        },
+        {
+          "count" : 1,
+          "word" : "and"
+        }
+      ],
+      "lineCount" : 2,
+      "longestWord" : "Swift",
+      "wordCount" : 10
+    }
+  }
+]
+[exit 0]
+$ טעקסט־געצײַג טאָטאַל reports.json
+טאָטאַל: 4 ליניעס, 26 ווערטער, 128 אותיות
+די גרעסטע טעקע האָט 16 ווערטער.
+[exit 0]
+$ טעקסט־געצײַג פֿאַרבײַטן fox cat edit.txt
+The quick brown cat jumps over the lazy dog.
+The dog sleeps. The cat runs away!
+געפֿונען 2 מאָל.
+[exit 0]
+$ טעקסט־געצײַג פֿאַרבײַטן T(he) Our edit.txt --expression
+Our quick brown fox jumps over the lazy dog.
+Our dog sleeps. Our fox runs away!
+געפֿונען 3 מאָל.
+[exit 0]
+$ טעקסט־געצײַג פֿאַרבײַטן the a edit.txt --ignore-case --write
+פֿאַרביטן 1 מאָל אין edit.txt.
+[exit 0]
+$ טעקסט־געצײַג פֿאַרוואַנדלען sentence edit.txt
+A quick brown fox jumps over a lazy dog.
+A dog sleeps. A fox runs away!
+[exit 0]
+$ טעקסט־געצײַג פֿאַרוואַנדלען title Samples/swift.txt
+Swift Is Quick.
+Swift Is Safe And Swift Is Fun.
+[exit 0]
+$ טעקסט־געצײַג ברענגען file://<run>/Samples/page.html
+טיטל: A Small Page
+ווערטער: 11
+אויסצוג: A Small Page Hello & welcome This page has very few words.
+[exit 0]
+$ טעקסט־געצײַג ברענגען file://<run>/Samples/page.html --excerpt-length 20
+טיטל: A Small Page
+ווערטער: 11
+אויסצוג: A Small Page Hello &
+[exit 0]
+$ טעקסט־געצײַג ברענגען ערגעץ
+Error: דער אַדרעס ערגעץ איז ניט גילטיק.
+[exit 1]
+$ טעקסט־געצײַג באַריכט folder --date 2026-03-14T09:30:00Z
+באַריכט פֿאַר 2 טעקעס
+געשריבן אום שבת, 14 מערץ 2026 (2026-03-14)
+- fox.txt: 16 ווערטער
+- swift.txt: 10 ווערטער
+[exit 0]
+$ טעקסט־געצײַג צאָל missing.txt
+Error: די טעקע missing.txt עקזיסטירט ניט.
+[exit 1]
+$ טעקסט־געצײַג פֿאַרבײַטן ( x edit.txt --expression
+Error: דער אויסדרוק ( איז ניט גילטיק.
+[exit 1]
+$ טעקסט־געצײַג באַריכט folder --date נעכטן
+Error: די דאַטע נעכטן איז ניט גילטיק.
+[exit 1]

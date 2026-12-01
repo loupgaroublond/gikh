@@ -1,0 +1,40 @@
+# Mode B spec of the command-line example app (docs/w09-test-plan.md §1.2). English on purpose: Apple's tools
+# read this file. Built by scripts/examples/build.sh cli mode-b, which generates the Xcode project into
+# .build/xcode, so every path is relative to this file. The Mode A (English) spec is mode-a/project.yml.
+# Target and product names are Yiddish, the bundle identifier is ASCII (D-0049 H2, Q3, W01.8).
+name: טעקסט־געצײַג
+options:
+  developmentLanguage: yi
+  bundleIdPrefix: org.gikh.example
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  gikh:
+    path: ../..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  טעקסט־געצײַג:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Sources
+        buildPhase: sources
+    settings:
+      base:
+        EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
+        PRODUCT_NAME: טעקסט־געצײַג
+        PRODUCT_BUNDLE_IDENTIFIER: org.gikh.example.yi.cli
+    dependencies:
+      - package: gikh
+        product: ביבליאָטעק
+    buildToolPlugins:
+      - plugin: GikhPlugin
+        package: gikh

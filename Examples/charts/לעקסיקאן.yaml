@@ -1,0 +1,13 @@
+format: 1
+names:
+  - namespace: WeatherCharts
+    english: WeatherReading
+    yiddish: ״וועטער־אָפּלײענונג
+    note: reading = a measurement.
+  - namespace: WeatherCharts
+    english: reading
+    yiddish: אָפּלײענונג
+    note: every local or parameter named reading; a measurement.
+  - namespace: WeatherCharts.WeatherStore
+    english: "setCity(_:enabled:)"
+    yiddish: "שטעלן־שטאָט(_:אײַנגעשאַלטן:)"
