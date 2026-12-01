@@ -17,6 +17,6 @@ class ״מיין־פענצטער: ״פענצטער {
     override func refresh() {}
 }
 class ״איינער: ״בליק {
-    override func רוק(צו: Int) {}
+    override func move(to צו: Int) {}
     override func ווייז() {}
 }

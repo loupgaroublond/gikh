@@ -8,10 +8,11 @@
 //  * the entry is the one in the namespace of the class's first inherited type (when that is a
 //    manifest type), otherwise the only English signature all candidates share, otherwise none;
 //  * not when the file also declares that signature without `override`/`required`;
-//  * the base name and every argument label that differs are written in English, the label only
-//    where the parameter has a separate internal name; if one such label has none, the whole
-//    declaration stays Yiddish (the compiler then reports it);
-//  * every rewritten token gets a `fallback` source-map entry; C→B gives Mode B back.
+//  * the base name and every argument label that differs are written in English; where the
+//    parameter has no separate internal name, the English label is inserted before the Yiddish
+//    one, which stays as the internal name (D-0082 item 1, D-0085);
+//  * every rewritten token gets a `fallback` source-map entry, an inserted label one with an empty
+//    Mode B text at the position of the token it precedes (D-0082 item 2); C→B gives Mode B back.
 
 import Testing
 import GikhCore
@@ -35,6 +36,8 @@ import GikhCore
             T0104.row(13, 18, 12, 22, "isEditable", "איז־רעדאקטירבאר"),
             T0104.row(15, 19, 14, 24, "draw", "צייכן"),
             T0104.row(18, 19, 17, 24, "refresh", "דערהיינטיק"),
+            T0104.row(21, 19, 20, 24, "move", "רוק"),
+            T0104.row(21, 24, 20, 28, "to", ""),
         ]
         #expect(T0104.fallbackRows(file) == rows)
     }
