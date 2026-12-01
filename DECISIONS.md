@@ -2924,3 +2924,29 @@ Newest entries are at the bottom. IDs are never reused.
   Yiddish source through the real tool) becomes a check when the fix is merged.
 - **Consequence for the tags:** `w07-done` and `w08-done` need W00.7 green, so they follow the
   merge of both the generator lane and task 0134.
+
+## D-0101 — Task 0134 implementation: six choices
+
+- **Date:** 2026-12-01
+- **Decided by:** the implementer (impl-0134), accepted by the orchestrator;
+  `evidence/W09/0134-implementation-report.md` §4
+- **Choices:**
+  1. A subscript parameter written with one name has no label, so the facts record a label only
+     for a first parameter with two names whose first is not `_`. The per-file rule of W09 still
+     counts the single name; it errs towards leaving the Yiddish.
+  2. Which stored properties can be left out of a memberwise call (D-0100 item 2): a `var` with
+     a default or an optional type, also `T!` and `Optional<T>`, and any property with an
+     attribute or `lazy`. Each errs towards the English label and a compile error, never towards
+     the silent case.
+  3. A call's signature is formed from the parenthesized arguments only; a call with a trailing
+     closure never matches an extension `init`.
+  4. The rule for associated types in `where` clauses still looks at the current file only:
+     widening it to every declared name would turn it off for a framework sequence whenever the
+     target has a property of that name. No test pins either way (task 0135).
+  5. `extension-init` lines are written only for memberwise types.
+  6. An `init` inside `#if` in an extension is recorded like any other.
+- **Result:** 891 tests pass in the orchestrator's run at `ac8386c`; the five apps' Mode C
+  compile errors stay at 22 with the same lists; A→B→A stays 42 of 42. D-0098's hold on
+  converting the apps ends with this merge.
+- **Process note:** the implementer ran `jj diff --stat` once in its workspace (a snapshot,
+  which the common rules count as a jj write) and said so; nothing came of it.
