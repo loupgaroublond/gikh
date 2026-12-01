@@ -1,0 +1,30 @@
+Tue Dec  1 13:49:02 UTC 2026
+Added 77 files, modified 23 files, removed 0 files
+lock: 1090 locked file(s) verified
+[206 / 208] GikhCoreTests-product
+Build complete! (16.56 sec)
+◇ Test run started.
+✔ Test run with 992 tests in 140 suites passed after 11.266 seconds.
+--- W07.8 with the proposed script
+exit 0
+english: swiftui: 11075 resolved references compared with and without import ביבליאָטעק
+english: viewer: 2664 resolved references compared with and without import ביבליאָטעק
+W07.8: English calls compile and resolve to the originals with ביבליאָטעק imported, the Yiddish calls compile, give the same values and rank as their English twins, no label-free initializer call becomes ambiguous (91 wrappers, 29 calls), @_disfavoredOverload is exactly where D-0061 puts it, and English code resolves to the same declarations with and without the library
+--- W09.0 with the proposed helper
+exit 0
+cli: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/cli: 0 errors in the per-file type check
+swiftui: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/swiftui: 0 errors in the per-file type check
+charts: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/charts: 0 errors in the per-file type check
+swiftdata: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/swiftdata: 0 errors in the per-file type check
+viewer: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/viewer: 0 errors in the per-file type check
+every app: 0 type-check errors in Mode C
+gikh bridge --missing-words: nothing missing
+gikh scan --format diff: no '+' line (103 '-' lines, informative)
+evidence: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.Rnu8GJ/evidence
+W09.0: every app's Mode C type-checks file by file with 0 errors, no word is missing, and the scan finds nothing unselected
+--- goldens
+goldens rc 0
+      28
+PASS W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture
+Tue Dec  1 14:03:01 UTC 2026

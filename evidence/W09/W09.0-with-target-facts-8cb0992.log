@@ -1,0 +1,10 @@
+cli: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/cli: 0 errors in the per-file type check
+swiftui: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/swiftui: 0 errors in the per-file type check
+charts: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/charts: 0 errors in the per-file type check
+swiftdata: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/swiftdata: 0 errors in the per-file type check
+viewer: Mode C from /Users/yankee/Documents/Projects/gikh/.mode-a/viewer: 0 errors in the per-file type check
+every app: 0 type-check errors in Mode C
+gikh bridge --missing-words: nothing missing
+gikh scan --format diff: no '+' line (103 '-' lines, informative)
+evidence: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.Rnu8GJ/evidence
+W09.0: every app's Mode C type-checks file by file with 0 errors, no word is missing, and the scan finds nothing unselected

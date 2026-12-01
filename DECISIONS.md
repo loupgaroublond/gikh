@@ -3262,3 +3262,35 @@ Newest entries are at the bottom. IDs are never reused.
 - **Predicted, to be done after the implementation:** the W08 goldens change again (config,
   selection, manifest copies; `sin`, `NSRange.init(_:in:)` and `App.init()` become covered), a
   reviewed lock change.
+
+## D-0115 — Tasks 0138 to 0141 implemented: the apps' Mode C compiles; seven choices (tentative until reviewed)
+
+- **Date:** 2026-12-01
+- **Decided by:** the implementer (impl-gen2), accepted by the orchestrator;
+  `evidence/W07/gen2-implementation-report.md` §4 and §9
+- **Result (the plan's "first light", §1.1):** in the orchestrator's run at `8cb0992`, 992 tests
+  pass, and check W09.0 with its helper corrected as D-0113 proposes passes all three gates:
+  every app's Mode C type-checks file by file with 0 errors, no word is missing, and the scan
+  of the five apps has no `+` line (`evidence/W09/W09.0-with-target-facts-8cb0992.log`). With
+  the locked helper as it stands the check shows five errors, all from converting without the
+  target facts.
+- **Choices:**
+  1. `gikh bridge --lexicon-check` does not read the label `wrappedValue` of an initializer
+     entry whose English label at the same position is also `wrappedValue`. Without it D-0074
+     item 1 (no Latin letter in a name of dictionary 2) and D-0111 item 2 (that label stays
+     English) contradict each other, and W07.4 and W07.10 fail. The locked function
+     `namesWithLatinLetters` and its tests are unchanged. Limit: the manifest does not say
+     which types are property wrappers, so a hand-edited `(wrappedValue:)` on another
+     initializer would pass; the generator translates the label for other types.
+  2. The alias rule requires the hidden type to be an underscored top-level struct, class,
+     enum or actor declared in the same interface.
+  3. The variadic table (rule A) is not restricted to initializers: a `gap: variadic` method
+     would get an entry too. The manifest has only initializers with that gap today.
+  4. Rule B is skipped when the program declares the callee's name.
+  5. Rule B does not check the order of the labels, as the function rule does not.
+  6. The order of the new items in `bibliotek/selection.yaml`.
+  7. Task 0141: the prototype's rule, with the limit D-0110 accepts, stated in
+     `docs/tooling.md`.
+- **What this opens:** D-0098's hold ended with task 0134, and with W09.0 passing the plan's
+  condition for converting the apps is met once D-0113 is applied. The order of the apps is
+  the plan's: swiftdata, viewer, swiftui, charts, cli.
