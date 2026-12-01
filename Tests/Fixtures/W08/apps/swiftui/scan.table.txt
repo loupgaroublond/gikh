@@ -1,14 +1,14 @@
-gikh scan: swiftui: 271 symbols, 266 covered, 5 untranslated (resolution: index)
+gikh scan: swiftui: 271 symbols, 270 covered, 1 untranslated (resolution: index)
 
 CoreGraphics: 1 covered, 0 untranslated
 covered       CoreGraphics.CGLineCap            round                                                                           case       1   wrapped; fallback: enum-case-pattern
 
-Foundation: 16 covered, 3 untranslated
+Foundation: 19 covered, 0 untranslated
 covered       Foundation                        CGPoint                                                                         type       5   wrapped
 covered       Foundation                        CGRect                                                                          type       1   wrapped
 covered       Foundation                        CGSize                                                                          type       3   wrapped
 covered       Foundation                        UUID                                                                            type       7   wrapped
-untranslated  Foundation                        UserDefaults                                                                    type       1   not-selected; words: defaults
+covered       Foundation                        UserDefaults                                                                    type       1   wrapped
 covered       Foundation.CGFloat                infinity                                                                        var        4   wrapped
 covered       Foundation.CGPoint                init(x:y:)                                                                      init       5   wrapped
 covered       Foundation.CGRect                 maxY                                                                            var        1   wrapped
@@ -21,8 +21,8 @@ covered       Foundation.CGSize                 init(width:height:)             
 covered       Foundation.CGSize                 width                                                                           var        2   wrapped
 covered       Foundation.CGSize                 zero                                                                            var        2   wrapped
 covered       Foundation.UUID                   init()                                                                          init       4   no-rename-needed
-untranslated  Foundation.UserDefaults           set(_:forKey:)                                                                  func       1   not-selected
-untranslated  Foundation.UserDefaults           standard                                                                        var        1   not-selected
+covered       Foundation.UserDefaults           set(_:forKey:)                                                                  func       1   wrapped; fallback: override
+covered       Foundation.UserDefaults           standard                                                                        var        1   wrapped; fallback: override
 
 Observation: 1 covered, 0 untranslated
 covered       #macro                            Observable()                                                                    macro      1   dictionary 5
@@ -60,7 +60,7 @@ covered       Swift.Sequence                    sorted(by:)                     
 covered       Swift.String                      isEmpty                                                                         var        2   wrapped
 covered       Swift.StringProtocol              localizedCaseInsensitiveContains(_:)                                            func       1   wrapped
 
-SwiftUI: 216 covered, 2 untranslated
+SwiftUI: 217 covered, 1 untranslated
 covered       #macro                            State()                                                                         macro      13  dictionary 5
 covered       SwiftUI                           AngularGradient                                                                 type       1   wrapped
 covered       SwiftUI                           App                                                                             type       1   wrapped
@@ -149,7 +149,7 @@ covered       SwiftUI.Color                     secondary                       
 covered       SwiftUI.Color                     white                                                                           var        2   wrapped
 covered       SwiftUI.Color                     yellow                                                                          var        1   wrapped
 covered       SwiftUI.ContentUnavailableView    init(_:systemImage:description:)                                                init       2   wrapped
-untranslated  SwiftUI.DismissAction             callAsFunction()                                                                func       2   not-selected
+covered       SwiftUI.DismissAction             callAsFunction()                                                                func       2   wrapped
 covered       SwiftUI.DragGesture               init(minimumDistance:coordinateSpace:)                                          init       1   wrapped
 covered       SwiftUI.DragGesture.Value         translation                                                                     var        2   wrapped
 covered       SwiftUI.Edge.Set                  horizontal                                                                      var        1   wrapped

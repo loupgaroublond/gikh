@@ -1,13 +1,13 @@
-gikh scan: swiftdata: 213 symbols, 207 covered, 6 untranslated (resolution: index)
+gikh scan: swiftdata: 213 symbols, 211 covered, 2 untranslated (resolution: index)
 
-Foundation: 24 covered, 3 untranslated
+Foundation: 27 covered, 0 untranslated
 covered       #macro                                    Predicate(_:)                                                                                                                                      macro      7   dictionary 5
 covered       Foundation                                Date                                                                                                                                               type       2   wrapped
 covered       Foundation                                DateComponents                                                                                                                                     type       1   wrapped
 covered       Foundation                                Predicate                                                                                                                                          type       1   wrapped
 covered       Foundation                                ProcessInfo                                                                                                                                        type       2   wrapped
 covered       Foundation                                SortDescriptor                                                                                                                                     type       6   wrapped
-untranslated  Foundation                                UserDefaults                                                                                                                                       type       1   not-selected; words: defaults
+covered       Foundation                                UserDefaults                                                                                                                                       type       1   wrapped
 covered       Foundation.CGFloat                        infinity                                                                                                                                           var        1   wrapped
 covered       Foundation.Calendar                       current                                                                                                                                            var        1   wrapped
 covered       Foundation.CharacterSet                   whitespaces                                                                                                                                        var        1   wrapped
@@ -26,8 +26,8 @@ covered       Foundation.ProcessInfo                    processInfo             
 covered       Foundation.SortDescriptor                 init(_:comparator:)                                                                                                                                init       3   wrapped
 covered       Foundation.SortDescriptor                 init(_:order:)                                                                                                                                     init       2   wrapped
 covered       Foundation.SortOrder                      reverse                                                                                                                                            case       2   wrapped; fallback: enum-case-pattern
-untranslated  Foundation.UserDefaults                   set(_:forKey:)                                                                                                                                     func       1   not-selected
-untranslated  Foundation.UserDefaults                   standard                                                                                                                                           var        1   not-selected
+covered       Foundation.UserDefaults                   set(_:forKey:)                                                                                                                                     func       1   wrapped; fallback: override
+covered       Foundation.UserDefaults                   standard                                                                                                                                           var        1   wrapped; fallback: override
 
 Swift: 34 covered, 1 untranslated
 covered       Swift                                     Array                                                                                                                                              type       1   wrapped
@@ -100,7 +100,7 @@ covered       SwiftData.Schema.Attribute.Option         unique                  
 covered       SwiftData.Schema.Relationship.DeleteRule  cascade                                                                                                                                            case       1   wrapped; fallback: enum-case-pattern
 covered       SwiftData.Schema.Relationship.DeleteRule  nullify                                                                                                                                            case       1   wrapped; fallback: enum-case-pattern
 
-SwiftUI: 117 covered, 2 untranslated
+SwiftUI: 118 covered, 1 untranslated
 covered       #macro                                    State()                                                                                                                                            macro      12  dictionary 5
 covered       SwiftUI                                   App                                                                                                                                                type       1   wrapped
 covered       SwiftUI                                   Bindable                                                                                                                                           type       1   wrapped
@@ -148,7 +148,7 @@ covered       SwiftUI.ContentUnavailableView            init(_:systemImage:descr
 covered       SwiftUI.ContentUnavailableView            search                                                                                                                                             var        1   wrapped
 covered       SwiftUI.DatePicker                        init(_:selection:displayedComponents:)                                                                                                             init       1   wrapped
 covered       SwiftUI.DatePickerComponents              date                                                                                                                                               var        1   wrapped
-untranslated  SwiftUI.DismissAction                     callAsFunction()                                                                                                                                   func       3   not-selected
+covered       SwiftUI.DismissAction                     callAsFunction()                                                                                                                                   func       3   wrapped
 covered       SwiftUI.Divider                           init()                                                                                                                                             init       1   no-rename-needed
 covered       SwiftUI.DynamicViewContent                onDelete(perform:)                                                                                                                                 func       1   wrapped
 covered       SwiftUI.Environment                       init(_:)                                                                                                                                           init       8   no-rename-needed

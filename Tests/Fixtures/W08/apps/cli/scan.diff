@@ -142,6 +142,7 @@
 -  - {namespace: Foundation, english: "URLResourceKey"}
 -  - {namespace: Foundation, english: "URLResourceValues"}
 -  - {namespace: Foundation, english: "URLResponse"}
+-  - {namespace: Foundation, english: "UserDefaults"}
 -  - {namespace: Foundation.Bundle, english: "main"}
 -  - {namespace: Foundation.Bundle, english: "url(forResource:withExtension:)"}
 -  - {namespace: Foundation.CGFloat, english: "infinity"}
@@ -211,6 +212,8 @@
 -  - {namespace: Foundation.URL, english: "resourceValues(forKeys:)"}
 -  - {namespace: Foundation.URLResourceKey, english: "isDirectoryKey"}
 -  - {namespace: Foundation.URLResourceValues, english: "isDirectory"}
+-  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}
+-  - {namespace: Foundation.UserDefaults, english: "standard"}
 -  - {namespace: Observation, english: "Observable"}
 -  - {namespace: Observation, english: "ObservationRegistrar"}
 -  - {namespace: Swift, english: "ArraySlice"}
@@ -481,6 +484,7 @@
 -  - {namespace: SwiftUI.ContentUnavailableView, english: "search"}
 -  - {namespace: SwiftUI.DatePicker, english: "init(_:selection:displayedComponents:)"}
 -  - {namespace: SwiftUI.DatePickerComponents, english: "date"}
+-  - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}
 -  - {namespace: SwiftUI.Divider, english: "init()"}
 -  - {namespace: SwiftUI.DocumentGroup, english: "init(viewing:viewer:)"}
 -  - {namespace: SwiftUI.DragGesture, english: "init(minimumDistance:coordinateSpace:)"}

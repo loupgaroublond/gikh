@@ -121,7 +121,6 @@
 -  - {namespace: Foundation, english: "URLResourceValues"}
 -  - {namespace: Foundation, english: "URLResponse"}
 -  - {namespace: Foundation, english: "URLSession"}
-+  - {namespace: Foundation, english: "UserDefaults"}
 -  - {namespace: Foundation.CGPoint, english: "init(x:y:)"}
 -  - {namespace: Foundation.CGPoint, english: "x"}
 -  - {namespace: Foundation.CGPoint, english: "y"}
@@ -216,8 +215,6 @@
 -  - {namespace: Foundation.URLSession, english: "data(from:delegate:)"}
 -  - {namespace: Foundation.URLSession, english: "shared"}
 -  - {namespace: Foundation.UUID, english: "uuidString"}
-+  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}
-+  - {namespace: Foundation.UserDefaults, english: "standard"}
 -  - {namespace: ObjectiveC, english: "ObjCBool"}
 -  - {namespace: ObjectiveC.ObjCBool, english: "boolValue"}
 -  - {namespace: Observation, english: "Observable"}
@@ -462,6 +459,7 @@
 -  - {namespace: SwiftUI.ContentUnavailableView, english: "search"}
 -  - {namespace: SwiftUI.DatePicker, english: "init(_:selection:displayedComponents:)"}
 -  - {namespace: SwiftUI.DatePickerComponents, english: "date"}
+-  - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}
 -  - {namespace: SwiftUI.DragGesture, english: "init(minimumDistance:coordinateSpace:)"}
 -  - {namespace: SwiftUI.DragGesture.Value, english: "translation"}
 -  - {namespace: SwiftUI.DynamicViewContent, english: "onDelete(perform:)"}

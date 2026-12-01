@@ -38,7 +38,7 @@ symbols:
   - {namespace: AppKit.NSTextView, english: "textStorage"}  # covered: var, uses: 1; wrapped; fallback: override
   - {namespace: AppKit.NSTextView, english: "usesFindBar"}  # covered: var, uses: 1; wrapped; fallback: override
   - {namespace: AppKit.NSWritingDirection, english: "rightToLeft"}  # covered: case, uses: 2; wrapped; fallback: enum-case-pattern
-  # Foundation: 39 covered, 4 untranslated
+  # Foundation: 42 covered, 1 untranslated
   - {namespace: Foundation, english: "Bundle"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation, english: "CGFloat"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation, english: "CocoaError"}  # covered: type, uses: 1; wrapped
@@ -51,7 +51,7 @@ symbols:
   - {namespace: Foundation, english: "NSSize"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation, english: "URL"}  # covered: type, uses: 11; wrapped
   - {namespace: Foundation, english: "UUID"}  # covered: type, uses: 3; wrapped
-  - {namespace: Foundation, english: "UserDefaults"}  # untranslated: type, uses: 1; not-selected; words: defaults
+  - {namespace: Foundation, english: "UserDefaults"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation.Bundle, english: "main"}  # covered: var, uses: 1; wrapped; fallback: override
   - {namespace: Foundation.Bundle, english: "url(forResource:withExtension:)"}  # covered: func, uses: 1; wrapped; fallback: override
   - {namespace: Foundation.CGFloat, english: "infinity"}  # covered: var, uses: 2; wrapped
@@ -80,8 +80,8 @@ symbols:
   - {namespace: Foundation.URLResourceKey, english: "isDirectoryKey"}  # covered: var, uses: 2; wrapped
   - {namespace: Foundation.URLResourceValues, english: "isDirectory"}  # covered: var, uses: 1; wrapped
   - {namespace: Foundation.UUID, english: "init()"}  # covered: init, uses: 1; no-rename-needed
-  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}  # untranslated: func, uses: 1; not-selected
-  - {namespace: Foundation.UserDefaults, english: "standard"}  # untranslated: var, uses: 1; not-selected
+  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)", senses: {set: assign}}  # covered: func, uses: 1; wrapped; fallback: override
+  - {namespace: Foundation.UserDefaults, english: "standard"}  # covered: var, uses: 1; wrapped; fallback: override
   # ObjectiveC: 1 covered, 0 untranslated
   - {namespace: ObjectiveC.NSObject, english: "init()"}  # covered: init, uses: 1; no-rename-needed
   # Observation: 1 covered, 0 untranslated

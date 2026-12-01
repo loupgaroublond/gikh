@@ -87,9 +87,9 @@ entries:
   - {namespace: "AppKit.NSTextView", english: "usesFindBar", yiddish: "ניצט־געפֿינען־פּאַס", kind: var, fallback: [override]}
   - {namespace: "AppKit.NSWritingDirection", english: "rightToLeft", yiddish: "רעכטס־צו־לינקס", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "ArgumentParser", english: "Argument", yiddish: "״אַרגומענט", kind: type, generic: true}
-  - {namespace: "ArgumentParser", english: "AsyncParsableCommand", yiddish: "״אַסינכראָן־צעגלידערבאַר־באַפֿעל", kind: type, generic: false}
+  - {namespace: "ArgumentParser", english: "AsyncParsableCommand", yiddish: "״אַסינכראָן־צעגלידערבאַר־באַפֿעל", kind: type, generic: false, parents: ["ArgumentParser.ParsableCommand"]}
   - {namespace: "ArgumentParser", english: "CommandConfiguration", yiddish: "״באַפֿעל־קאָנפֿיגוראַציע", kind: type, generic: false}
-  - {namespace: "ArgumentParser", english: "ExpressibleByArgument", yiddish: "״אויסדריקבאַר־דורך־אַרגומענט", kind: type, generic: false}
+  - {namespace: "ArgumentParser", english: "ExpressibleByArgument", yiddish: "״אויסדריקבאַר־דורך־אַרגומענט", kind: type, generic: false, parents: ["ArgumentParser._SendableMetatype"]}
   - {namespace: "ArgumentParser", english: "Flag", yiddish: "״פֿענדל", kind: type, generic: true}
   - {namespace: "ArgumentParser", english: "NameSpecification", yiddish: "״נאָמען־ספּעציפֿיקאַציע", kind: type, generic: false}
   - {namespace: "ArgumentParser", english: "Option", yiddish: "״אָפּציע", kind: type, generic: true}
@@ -138,6 +138,7 @@ entries:
   - {namespace: "Charts.AxisGridLine", english: "init(centered:stroke:)", yiddish: "(צענטרירט:שטריך:)", kind: init}
   - {namespace: "Charts.AxisMarkPosition", english: "leading", yiddish: "אָנהײבזײַט", kind: var}
   - {namespace: "Charts.AxisMarkValues", english: "stride(by:count:roundLowerBound:roundUpperBound:calendar:)", yiddish: "שפּאַן(דורך:צאָל:קײַלעכדיק־נידעריקער־גרענעץ:קײַלעכדיק־אויבערשט־גרענעץ:קאַלענדאַר:)", kind: func}
+  - {namespace: "Charts.AxisMarkValues", english: "stride(by:roundLowerBound:roundUpperBound:)", yiddish: "שפּאַן(דורך:קײַלעכדיק־נידעריקער־גרענעץ:קײַלעכדיק־אויבערשט־גרענעץ:)", kind: func}
   - {namespace: "Charts.AxisMarks", english: "init(preset:position:values:content:)", yiddish: "(פֿאָרויסשטעלונג:פּאָזיציע:ווערטן:אינהאַלט:)", kind: init}
   - {namespace: "Charts.AxisMarks", english: "init(preset:position:values:stroke:)", yiddish: "(פֿאָרויסשטעלונג:פּאָזיציע:ווערטן:שטריך:)", kind: init}
   - {namespace: "Charts.AxisTick", english: "init(centered:length:stroke:)", yiddish: "(צענטרירט:לענג:שטריך:)", kind: init}
@@ -193,13 +194,13 @@ entries:
   - {namespace: "Foundation", english: "FileHandle", yiddish: "״טעקע־הענטל", kind: type, generic: false}
   - {namespace: "Foundation", english: "FileManager", yiddish: "״טעקע־פֿאַרוואַלטער", kind: type, generic: false}
   - {namespace: "Foundation", english: "FileWrapper", yiddish: "״טעקע־אײַנוויקל", kind: type, generic: false}
-  - {namespace: "Foundation", english: "FormatStyle", yiddish: "״פֿאָרמאַט־סטיל", kind: type, generic: false}
+  - {namespace: "Foundation", english: "FormatStyle", yiddish: "״פֿאָרמאַט־סטיל", kind: type, generic: false, parents: ["Swift.Decodable", "Swift.Encodable", "Swift.Hashable"]}
   - {namespace: "Foundation", english: "HTTPURLResponse", yiddish: "הטטפור״ל־ענטפֿער", kind: type, generic: false}
   - {namespace: "Foundation", english: "IndexSet", yiddish: "״אינדעקס־מענגע", kind: type, generic: false}
   - {namespace: "Foundation", english: "JSONDecoder", yiddish: "דזשסאָ״ן־דעקאָדירער", kind: type, generic: false}
   - {namespace: "Foundation", english: "JSONEncoder", yiddish: "דזשסאָ״ן־קאָדירער", kind: type, generic: false}
   - {namespace: "Foundation", english: "Locale", yiddish: "״לאָקאַל", kind: type, generic: false}
-  - {namespace: "Foundation", english: "LocalizedError", yiddish: "״לאָקאַליזירט־טעות", kind: type, generic: false}
+  - {namespace: "Foundation", english: "LocalizedError", yiddish: "״לאָקאַליזירט־טעות", kind: type, generic: false, parents: ["Swift.Error"]}
   - {namespace: "Foundation", english: "NSAttributedString", yiddish: "נ״ס־אַטריבוטירט־שטריקל", kind: type, generic: false}
   - {namespace: "Foundation", english: "NSMutableAttributedString", yiddish: "נ״ס־ענדערבאַר־אַטריבוטירט־שטריקל", kind: type, generic: false}
   - {namespace: "Foundation", english: "NSRange", yiddish: "נ״ס־אינטערוואַל", kind: type, generic: false}
@@ -215,6 +216,7 @@ entries:
   - {namespace: "Foundation", english: "URLResponse", yiddish: "ור״ל־ענטפֿער", kind: type, generic: false}
   - {namespace: "Foundation", english: "URLSession", yiddish: "ור״ל־זיצונג", kind: type, generic: false}
   - {namespace: "Foundation", english: "UUID", yiddish: "וּוּי״ד", kind: type, generic: false}
+  - {namespace: "Foundation", english: "UserDefaults", yiddish: "״באַניצער־געוויינטלעכקייטן", kind: type, generic: false}
   - {namespace: "Foundation.Bundle", english: "main", yiddish: "הויפּט", kind: var, fallback: [override]}
   - {namespace: "Foundation.Bundle", english: "url(forResource:withExtension:)", yiddish: "ורל(פֿאַר־רעסורס:מיט־פֿאַרלענגערונג:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.CGFloat", english: "infinity", yiddish: "אומענדלעכקײט", kind: var}
@@ -299,6 +301,7 @@ entries:
   - {namespace: "Foundation.Locale", english: "init(identifier:)", yiddish: "(אידענטיפֿיקאַטאָר:)", kind: init}
   - {namespace: "Foundation.LocalizedError", english: "errorDescription", yiddish: "טעות־באַשרײַבונג", kind: var, fallback: [requirement]}
   - {namespace: "Foundation.NSAttributedString", english: "Key", yiddish: "״שליסל", kind: type, generic: false}
+  - {namespace: "Foundation.NSAttributedString", english: "init(string:)", yiddish: "(שטריקל:)", kind: init}
   - {namespace: "Foundation.NSAttributedString", english: "init(string:attributes:)", yiddish: "(שטריקל:אַטריבוטן:)", kind: init}
   - {namespace: "Foundation.NSAttributedString.Key", english: "font", yiddish: "שריפֿט", kind: var}
   - {namespace: "Foundation.NSAttributedString.Key", english: "foregroundColor", yiddish: "פֿאָרגרונט־קאָליר", kind: var}
@@ -312,6 +315,7 @@ entries:
   - {namespace: "Foundation.ProcessInfo", english: "environment", yiddish: "סביבה", kind: var, fallback: [override]}
   - {namespace: "Foundation.ProcessInfo", english: "processInfo", yiddish: "פּראָצעס־אינפֿאָ", kind: var, fallback: [override]}
   - {namespace: "Foundation.SortDescriptor", english: "init(_:comparator:)", yiddish: "(_:פֿאַרגלײַכער:)", kind: init}
+  - {namespace: "Foundation.SortDescriptor", english: "init(_:comparator:order:)", yiddish: "(_:פֿאַרגלײַכער:סדר:)", kind: init}
   - {namespace: "Foundation.SortDescriptor", english: "init(_:order:)", yiddish: "(_:סדר:)", kind: init}
   - {namespace: "Foundation.SortOrder", english: "reverse", yiddish: "איבערקערן", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "Foundation.TimeZone", english: "init(secondsFromGMT:)", yiddish: "(סעקונדעס־פֿון־גמ״ט:)", kind: init}
@@ -327,9 +331,12 @@ entries:
   - {namespace: "Foundation.URL", english: "scheme", yiddish: "שיטה", kind: var}
   - {namespace: "Foundation.URLResourceKey", english: "isDirectoryKey", yiddish: "איז־אָרדנער־שליסל", kind: var}
   - {namespace: "Foundation.URLResourceValues", english: "isDirectory", yiddish: "איז־אָרדנער", kind: var}
+  - {namespace: "Foundation.URLSession", english: "data(from:)", yiddish: "דאַטן(פֿון:)", kind: func}
   - {namespace: "Foundation.URLSession", english: "data(from:delegate:)", yiddish: "דאַטן(פֿון:שליח:)", kind: func}
   - {namespace: "Foundation.URLSession", english: "shared", yiddish: "געמײנזאַם", kind: var, fallback: [override]}
   - {namespace: "Foundation.UUID", english: "uuidString", yiddish: "וּוּיד־שטריקל", kind: var}
+  - {namespace: "Foundation.UserDefaults", english: "set(_:forKey:)", yiddish: "שטעלן(_:פֿאַר־שליסל:)", kind: func, fallback: [override]}
+  - {namespace: "Foundation.UserDefaults", english: "standard", yiddish: "סטאַנדאַרט", kind: var, fallback: [override]}
   - {namespace: "ObjectiveC", english: "ObjCBool", yiddish: "״אָבדזש־צע־בול", kind: type, generic: false}
   - {namespace: "ObjectiveC.ObjCBool", english: "boolValue", yiddish: "בול־ווערט", kind: var}
   - {namespace: "Observation", english: "Observable", yiddish: "״באַאָבאַכטבאַר", kind: type, generic: false}
@@ -342,16 +349,16 @@ entries:
   - {namespace: "Swift", english: "Character", yiddish: "״אות", kind: type, generic: false}
   - {namespace: "Swift", english: "ClosedRange", yiddish: "״פֿאַרמאַכט־אינטערוואַל", kind: type, generic: true}
   - {namespace: "Swift", english: "Codable", yiddish: "״קאָדירבאַר", kind: type, generic: false}
-  - {namespace: "Swift", english: "CodingKey", yiddish: "״קאָדירנדיק־שליסל", kind: type, generic: false}
-  - {namespace: "Swift", english: "Collection", yiddish: "״זאַמלונג", kind: type, generic: false}
+  - {namespace: "Swift", english: "CodingKey", yiddish: "״קאָדירנדיק־שליסל", kind: type, generic: false, parents: ["Swift.CustomDebugStringConvertible", "Swift.CustomStringConvertible", "Swift.Sendable"]}
+  - {namespace: "Swift", english: "Collection", yiddish: "״זאַמלונג", kind: type, generic: false, parents: ["Swift.Sequence"]}
   - {namespace: "Swift", english: "CommandLine", yiddish: "״באַפֿעל־ליניע", kind: type, generic: false}
-  - {namespace: "Swift", english: "Comparable", yiddish: "״פֿאַרגלײַכבאַר", kind: type, generic: false}
+  - {namespace: "Swift", english: "Comparable", yiddish: "״פֿאַרגלײַכבאַר", kind: type, generic: false, parents: ["Swift.Equatable"]}
   - {namespace: "Swift", english: "Dictionary", yiddish: "״ווערטערבוך", kind: type, generic: true}
   - {namespace: "Swift", english: "Double", yiddish: "״טאָפּל", kind: type, generic: false}
   - {namespace: "Swift", english: "Equatable", yiddish: "״גלײַכבאַר", kind: type, generic: false}
-  - {namespace: "Swift", english: "Error", yiddish: "״טעות", kind: type, generic: false}
+  - {namespace: "Swift", english: "Error", yiddish: "״טעות", kind: type, generic: false, parents: ["Swift.Sendable"]}
   - {namespace: "Swift", english: "FloatingPointRoundingRule", yiddish: "״שוועבנדיק־פּונקט־אָפּקײַלעכונג־כּלל", kind: type, generic: false}
-  - {namespace: "Swift", english: "Hashable", yiddish: "״האַשירבאַר", kind: type, generic: false}
+  - {namespace: "Swift", english: "Hashable", yiddish: "״האַשירבאַר", kind: type, generic: false, parents: ["Swift.Equatable"]}
   - {namespace: "Swift", english: "Identifiable", yiddish: "״אידענטיפֿיצירבאַר", kind: type, generic: false}
   - {namespace: "Swift", english: "Int", yiddish: "״גאַנץ", kind: type, generic: false}
   - {namespace: "Swift", english: "KeyPath", yiddish: "״שליסל־וועג", kind: type, generic: true}
@@ -361,11 +368,11 @@ entries:
   - {namespace: "Swift", english: "RawRepresentable", yiddish: "״רוי־פֿאָרשטעלבאַר", kind: type, generic: false}
   - {namespace: "Swift", english: "Regex", yiddish: "״רעגעקס", kind: type, generic: true}
   - {namespace: "Swift", english: "Result", yiddish: "״רעזולטאַט", kind: type, generic: true}
-  - {namespace: "Swift", english: "Sendable", yiddish: "״שיקבאַר", kind: type, generic: false}
+  - {namespace: "Swift", english: "Sendable", yiddish: "״שיקבאַר", kind: type, generic: false, parents: ["Swift.SendableMetatype"]}
   - {namespace: "Swift", english: "Sequence", yiddish: "״סדרה", kind: type, generic: false}
   - {namespace: "Swift", english: "Set", yiddish: "״מענגע", kind: type, generic: true}
   - {namespace: "Swift", english: "String", yiddish: "״שטריקל", kind: type, generic: false}
-  - {namespace: "Swift", english: "StringProtocol", yiddish: "״שטריקל־פּראָטאָקאָל", kind: type, generic: false}
+  - {namespace: "Swift", english: "StringProtocol", yiddish: "״שטריקל־פּראָטאָקאָל", kind: type, generic: false, parents: ["Swift.BidirectionalCollection", "Swift.Comparable", "Swift.ExpressibleByStringInterpolation", "Swift.Hashable", "Swift.LosslessStringConvertible", "Swift.TextOutputStream", "Swift.TextOutputStreamable"]}
   - {namespace: "Swift", english: "Substring", yiddish: "״אונטערשטריקל", kind: type, generic: false}
   - {namespace: "Swift", english: "UInt32", yiddish: "״אוּ־גאַנץ32", kind: type, generic: false}
   - {namespace: "Swift", english: "UTF8", yiddish: "וט״ף8", kind: type, generic: false}
@@ -430,6 +437,7 @@ entries:
   - {namespace: "Swift.Range", english: "contains(_:)", yiddish: "אַנטהאַלט(_:)", kind: func}
   - {namespace: "Swift.RangeReplaceableCollection", english: "removeAll(where:)", yiddish: "אַוועקנעמען־אַלע(וווּ:)", kind: func, fallback: [requirement]}
   - {namespace: "Swift.RangeReplaceableCollection", english: "removeLast()", yiddish: "אַוועקנעמען־לעצטער()", kind: func}
+  - {namespace: "Swift.RangeReplaceableCollection", english: "replacing(_:maxReplacements:with:)", yiddish: "פֿאַרבײַטנדיק(_:מאַקסימום־פֿאַרבײַטונגען:מיט:)", kind: func}
   - {namespace: "Swift.RangeReplaceableCollection", english: "replacing(_:with:maxReplacements:)", yiddish: "פֿאַרבײַטנדיק(_:מיט:מאַקסימום־פֿאַרבײַטונגען:)", kind: func}
   - {namespace: "Swift.RawRepresentable", english: "rawValue", yiddish: "רוי־ווערט", kind: var, fallback: [requirement]}
   - {namespace: "Swift.Regex", english: "Match", yiddish: "״טרעף", kind: type, generic: false}
@@ -441,6 +449,7 @@ entries:
   - {namespace: "Swift.Sequence", english: "contains(where:)", yiddish: "אַנטהאַלט(וווּ:)", kind: func}
   - {namespace: "Swift.Sequence", english: "enumerated()", yiddish: "נומערירט()", kind: func}
   - {namespace: "Swift.Sequence", english: "first(where:)", yiddish: "ערשטער(וווּ:)", kind: func}
+  - {namespace: "Swift.Sequence", english: "joined()", yiddish: "צונויפֿגעבונדן()", kind: func}
   - {namespace: "Swift.Sequence", english: "joined(separator:)", yiddish: "צונויפֿגעבונדן(אָפּטײלער:)", kind: func}
   - {namespace: "Swift.Sequence", english: "map(_:)", yiddish: "מאַפּירן(_:)", kind: func}
   - {namespace: "Swift.Sequence", english: "max()", yiddish: "מאַקסימום()", kind: func}
@@ -461,6 +470,7 @@ entries:
   - {namespace: "Swift.String", english: "init(contentsOf:encoding:)", yiddish: "(אינהאַלטן־פֿונעם:קאָדירונג:)", kind: init}
   - {namespace: "Swift.String", english: "init(data:encoding:)", yiddish: "(דאַטן:קאָדירונג:)", kind: init}
   - {namespace: "Swift.String", english: "init(decoding:as:)", yiddish: "(דעקאָדירונג:אַלס:)", kind: init}
+  - {namespace: "Swift.String", english: "init(localized:)", yiddish: "(לאָקאַליזירט:)", kind: init}
   - {namespace: "Swift.String", english: "init(localized:table:bundle:locale:comment:)", yiddish: "(לאָקאַליזירט:טאַבעלע:בינטל:לאָקאַל:באַמערקונג:)", kind: init}
   - {namespace: "Swift.String", english: "init(repeating:count:)", yiddish: "(איבערחזרנדיק:צאָל:)", kind: init}
   - {namespace: "Swift.String", english: "isEmpty", yiddish: "איז־לײדיק", kind: var}
@@ -491,12 +501,14 @@ entries:
   - {namespace: "SwiftData", english: "ModelContainer", yiddish: "״מאָדעל־באַהעלטער", kind: type, generic: false}
   - {namespace: "SwiftData", english: "ModelContext", yiddish: "״מאָדעל־קאָנטעקסט", kind: type, generic: false}
   - {namespace: "SwiftData", english: "PersistentIdentifier", yiddish: "״בלײַביק־אידענטיפֿיקאַטאָר", kind: type, generic: false}
-  - {namespace: "SwiftData", english: "PersistentModel", yiddish: "״בלײַביק־מאָדעל", kind: type, generic: false}
+  - {namespace: "SwiftData", english: "PersistentModel", yiddish: "״בלײַביק־מאָדעל", kind: type, generic: false, parents: ["Observation.Observable", "Swift.Hashable", "Swift.Identifiable", "Swift.SendableMetatype"]}
   - {namespace: "SwiftData", english: "Query", yiddish: "״אָנפֿרעג", kind: type, generic: true}
   - {namespace: "SwiftData", english: "Schema", yiddish: "״סכעמע", kind: type, generic: false}
   - {namespace: "SwiftData.FetchDescriptor", english: "fetchLimit", yiddish: "ברענגען־לימיט", kind: var}
   - {namespace: "SwiftData.FetchDescriptor", english: "init(predicate:sortBy:)", yiddish: "(פּרעדיקאַט:סאָרטירן־דורך:)", kind: init}
   - {namespace: "SwiftData.ModelConfiguration", english: "init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)", yiddish: "(_:סכעמע:איז־געשפּײַכלערט־אין־זכּרון־בלויז:דערלויבט־אויפֿהיטן:גרופּע־באַהעלטער:וואָלקן־כּלים־דאַטנבאַזע:)", kind: init}
+  - {namespace: "SwiftData.ModelConfiguration", english: "init(isStoredInMemoryOnly:)", yiddish: "(איז־געשפּײַכלערט־אין־זכּרון־בלויז:)", kind: init}
+  - {namespace: "SwiftData.ModelContainer", english: "init(for:configurations:)", yiddish: "(פֿאַר:קאָנפֿיגוראַציעס:)", kind: init}
   - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", yiddish: "(פֿאַר:מיגראַציע־פּלאַן:קאָנפֿיגוראַציעס:)", kind: init}
   - {namespace: "SwiftData.ModelContainer", english: "mainContext", yiddish: "הויפּט־קאָנטעקסט", kind: var}
   - {namespace: "SwiftData.ModelContext", english: "delete(_:)", yiddish: "אויסמעקן(_:)", kind: func}
@@ -507,6 +519,7 @@ entries:
   - {namespace: "SwiftData.ModelContext", english: "save()", yiddish: "אויפֿהיטן()", kind: func}
   - {namespace: "SwiftData.ModelContext", english: "undoManager", yiddish: "צוריקדרײען־פֿאַרוואַלטער", kind: var}
   - {namespace: "SwiftData.PersistentModel", english: "persistentModelID", yiddish: "בלײַביק־מאָדעל־אי״ד", kind: var}
+  - {namespace: "SwiftData.Query", english: "init(filter:sort:order:transaction:)", yiddish: "(פֿילטרירן:סאָרטירן:סדר:טראַנזאַקציע:)", kind: init}
   - {namespace: "SwiftData.Query", english: "init(filter:sort:transaction:)", yiddish: "(פֿילטרירן:סאָרטירן:טראַנזאַקציע:)", kind: init}
   - {namespace: "SwiftData.Schema", english: "Attribute", yiddish: "״אַטריבוט", kind: type, generic: false}
   - {namespace: "SwiftData.Schema", english: "Relationship", yiddish: "״באַציִונג", kind: type, generic: false}
@@ -541,7 +554,7 @@ entries:
   - {namespace: "SwiftUI", english: "Edge", yiddish: "״קאַנט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "Environment", yiddish: "״סביבה", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "EnvironmentValues", yiddish: "״סביבה־ווערטן", kind: type, generic: false}
-  - {namespace: "SwiftUI", english: "FileDocument", yiddish: "״טעקע־דאָקומענט", kind: type, generic: false}
+  - {namespace: "SwiftUI", english: "FileDocument", yiddish: "״טעקע־דאָקומענט", kind: type, generic: false, parents: ["Swift.Sendable"]}
   - {namespace: "SwiftUI", english: "FileDocumentConfiguration", yiddish: "״טעקע־דאָקומענט־קאָנפֿיגוראַציע", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "FileDocumentReadConfiguration", yiddish: "״טעקע־דאָקומענט־לײענען־קאָנפֿיגוראַציע", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "FileDocumentWriteConfiguration", yiddish: "״טעקע־דאָקומענט־שרײַבן־קאָנפֿיגוראַציע", kind: type, generic: false}
@@ -570,7 +583,7 @@ entries:
   - {namespace: "SwiftUI", english: "LongPressGesture", yiddish: "״לאַנג־דריק־זשעסט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "MagnifyGesture", yiddish: "״פֿאַרגרעסערן־זשעסט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "Material", yiddish: "״מאַטעריאַל", kind: type, generic: false}
-  - {namespace: "SwiftUI", english: "NSViewRepresentable", yiddish: "נ״ס־בליק־פֿאָרשטעלבאַר", kind: type, generic: false}
+  - {namespace: "SwiftUI", english: "NSViewRepresentable", yiddish: "נ״ס־בליק־פֿאָרשטעלבאַר", kind: type, generic: false, parents: ["SwiftUI.View"]}
   - {namespace: "SwiftUI", english: "NSViewRepresentableContext", yiddish: "נ״ס־בליק־פֿאָרשטעלבאַר־קאָנטעקסט", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "Namespace", yiddish: "״נאָמענגעביט", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "NavigationLink", yiddish: "״נאַוויגאַציע־פֿאַרבינדער", kind: type, generic: true}
@@ -587,8 +600,8 @@ entries:
   - {namespace: "SwiftUI", english: "Scene", yiddish: "״סצענע", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "ScrollView", yiddish: "״בלעטערן־בליק", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "Section", yiddish: "״אָפּטײל", kind: type, generic: true}
-  - {namespace: "SwiftUI", english: "Shape", yiddish: "״פֿאָרעם", kind: type, generic: false}
-  - {namespace: "SwiftUI", english: "ShapeStyle", yiddish: "״פֿאָרעם־סטיל", kind: type, generic: false}
+  - {namespace: "SwiftUI", english: "Shape", yiddish: "״פֿאָרעם", kind: type, generic: false, parents: ["Swift.Sendable", "SwiftUI.Animatable", "SwiftUI.View"]}
+  - {namespace: "SwiftUI", english: "ShapeStyle", yiddish: "״פֿאָרעם־סטיל", kind: type, generic: false, parents: ["Swift.Sendable"]}
   - {namespace: "SwiftUI", english: "Slider", yiddish: "״רוקער", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "Spacer", yiddish: "״צווישנרוים", kind: type, generic: false}
   - {namespace: "SwiftUI", english: "SpatialTapGesture", yiddish: "״רוימלעך־קלאַפּ־זשעסט", kind: type, generic: false}
@@ -612,6 +625,7 @@ entries:
   - {namespace: "SwiftUI", english: "WindowGroup", yiddish: "״פֿענצטער־גרופּע", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "ZStack", yiddish: "״צעט־קופּע", kind: type, generic: true}
   - {namespace: "SwiftUI", english: "withAnimation(_:_:)", yiddish: "מיט־אַנימאַציע(_:_:)", kind: func}
+  - {namespace: "SwiftUI", english: "withAnimation(_:completionCriteria:_:completion:)", yiddish: "מיט־אַנימאַציע(_:פֿאַרענדיקונג־קריטעריעס:_:פֿאַרענדיקונג:)", kind: func}
   - {namespace: "SwiftUI.Alignment", english: "center", yiddish: "צענטער", kind: var}
   - {namespace: "SwiftUI.Alignment", english: "leading", yiddish: "אָנהײבזײַט", kind: var}
   - {namespace: "SwiftUI.Alignment", english: "trailing", yiddish: "ענדזײַט", kind: var}
@@ -623,6 +637,7 @@ entries:
   - {namespace: "SwiftUI.Animation", english: "snappy", yiddish: "פֿלינק", kind: var}
   - {namespace: "SwiftUI.Animation", english: "spring", yiddish: "פֿעדער", kind: var}
   - {namespace: "SwiftUI.Animation", english: "spring(duration:bounce:blendDuration:)", yiddish: "פֿעדער(געדויער:אָפּשפּרונג:פֿאַרמישונג־געדויער:)", kind: func}
+  - {namespace: "SwiftUI.Animation", english: "spring(response:dampingFraction:blendDuration:)", yiddish: "פֿעדער(ענטפֿער:דעמפֿונג־פֿראַקציע:פֿאַרמישונג־געדויער:)", kind: func}
   - {namespace: "SwiftUI.App", english: "body", yiddish: "גוף", kind: var, fallback: [requirement]}
   - {namespace: "SwiftUI.Axis", english: "Set", yiddish: "״מענגע", kind: type, generic: false}
   - {namespace: "SwiftUI.Axis", english: "vertical", yiddish: "ווערטיקאַל", kind: case, fallback: [enum-case-pattern]}
@@ -658,8 +673,10 @@ entries:
   - {namespace: "SwiftUI.ContentUnavailableView", english: "search", yiddish: "זוכן", kind: var}
   - {namespace: "SwiftUI.DatePicker", english: "init(_:selection:displayedComponents:)", yiddish: "(_:אויסוואַל:געוויזן־באַשטאַנדטײלן:)", kind: init}
   - {namespace: "SwiftUI.DatePickerComponents", english: "date", yiddish: "דאַטע", kind: var}
+  - {namespace: "SwiftUI.DismissAction", english: "callAsFunction()", yiddish: "רופֿן־אַלס־פֿונקציאָן()", kind: func}
   - {namespace: "SwiftUI.DocumentGroup", english: "init(viewing:viewer:)", yiddish: "(קוקנדיק:קוקער:)", kind: init}
   - {namespace: "SwiftUI.DragGesture", english: "init(minimumDistance:coordinateSpace:)", yiddish: "(מינדסטער־ווײַטקײט:קאָאָרדינאַט־רוים:)", kind: init}
+  - {namespace: "SwiftUI.DragGesture", english: "init(minimumDistance:coordinateSpace:inputKinds:)", yiddish: "(מינדסטער־ווײַטקײט:קאָאָרדינאַט־רוים:אַרײַנגאַב־סאָרטן:)", kind: init}
   - {namespace: "SwiftUI.DragGesture.Value", english: "translation", yiddish: "פֿאַרשיבונג", kind: var}
   - {namespace: "SwiftUI.DynamicViewContent", english: "onDelete(perform:)", yiddish: "אויף־אויסמעקן(אויספֿירן:)", kind: func}
   - {namespace: "SwiftUI.Edge", english: "Set", yiddish: "״מענגע", kind: type, generic: false}
@@ -704,6 +721,7 @@ entries:
   - {namespace: "SwiftUI.HorizontalAlignment", english: "leading", yiddish: "אָנהײבזײַט", kind: var}
   - {namespace: "SwiftUI.Image", english: "init(systemName:)", yiddish: "(סיסטעם־נאָמען:)", kind: init}
   - {namespace: "SwiftUI.InsettableShape", english: "strokeBorder(_:lineWidth:antialiased:)", yiddish: "שטריך־ראַנד(_:ליניע־ברײט:אַנטיאַליאַסירט:)", kind: func}
+  - {namespace: "SwiftUI.InsettableShape", english: "strokeBorder(lineWidth:antialiased:)", yiddish: "שטריך־ראַנד(ליניע־ברײט:אַנטיאַליאַסירט:)", kind: func}
   - {namespace: "SwiftUI.KeyboardShortcut", english: "defaultAction", yiddish: "געוויינטלעך־פּעולה", kind: var}
   - {namespace: "SwiftUI.Label", english: "init(_:systemImage:)", yiddish: "(_:סיסטעם־בילד:)", kind: init}
   - {namespace: "SwiftUI.LabelStyle", english: "iconOnly", yiddish: "בילדל־בלויז", kind: var}
@@ -715,7 +733,9 @@ entries:
   - {namespace: "SwiftUI.List", english: "init(_:selection:rowContent:)", yiddish: "(_:אויסוואַל:שורה־אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.List", english: "init(selection:content:)", yiddish: "(אויסוואַל:אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.LongPressGesture", english: "init(minimumDuration:maximumDistance:)", yiddish: "(מינדסטער־געדויער:מאַקסימאַל־ווײַטקײט:)", kind: init}
+  - {namespace: "SwiftUI.LongPressGesture", english: "init(minimumDuration:maximumDistance:inputKinds:)", yiddish: "(מינדסטער־געדויער:מאַקסימאַל־ווײַטקײט:אַרײַנגאַב־סאָרטן:)", kind: init}
   - {namespace: "SwiftUI.MagnifyGesture", english: "init(minimumScaleDelta:)", yiddish: "(מינדסטער־מאַסשטאַב־דעלטאַ:)", kind: init}
+  - {namespace: "SwiftUI.MagnifyGesture", english: "init(minimumScaleDelta:inputKinds:)", yiddish: "(מינדסטער־מאַסשטאַב־דעלטאַ:אַרײַנגאַב־סאָרטן:)", kind: init}
   - {namespace: "SwiftUI.MagnifyGesture.Value", english: "magnification", yiddish: "פֿאַרגרעסערונג", kind: var}
   - {namespace: "SwiftUI.NSViewRepresentable", english: "Context", yiddish: "״קאָנטעקסט", kind: type, generic: false}
   - {namespace: "SwiftUI.NSViewRepresentable", english: "Coordinator", yiddish: "״קאָאָרדינאַטאָר", kind: type, generic: false, fallback: [requirement]}
@@ -741,11 +761,15 @@ entries:
   - {namespace: "SwiftUI.Scene", english: "defaultSize(width:height:)", yiddish: "געוויינטלעך־גרײס(ברײט:הײך:)", kind: func}
   - {namespace: "SwiftUI.Scene", english: "modelContainer(_:)", yiddish: "מאָדעל־באַהעלטער(_:)", kind: func}
   - {namespace: "SwiftUI.ScrollView", english: "init(_:content:)", yiddish: "(_:אינהאַלט:)", kind: init}
+  - {namespace: "SwiftUI.ScrollView", english: "init(_:showsIndicators:content:)", yiddish: "(_:ווײַזט־אינדיקאַטאָרן:אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.Section", english: "init(_:content:)", yiddish: "(_:אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.Section", english: "init(content:)", yiddish: "(אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.Shape", english: "fill(_:style:)", yiddish: "אָנפֿילן(_:סטיל:)", kind: func}
+  - {namespace: "SwiftUI.Shape", english: "fill(style:)", yiddish: "אָנפֿילן(סטיל:)", kind: func}
   - {namespace: "SwiftUI.Shape", english: "path(in:)", yiddish: "וועג(אין:)", kind: func, fallback: [requirement]}
+  - {namespace: "SwiftUI.Shape", english: "stroke(_:lineWidth:)", yiddish: "שטריך(_:ליניע־ברײט:)", kind: func}
   - {namespace: "SwiftUI.Shape", english: "stroke(_:lineWidth:antialiased:)", yiddish: "שטריך(_:ליניע־ברײט:אַנטיאַליאַסירט:)", kind: func}
+  - {namespace: "SwiftUI.Shape", english: "stroke(_:style:)", yiddish: "שטריך(_:סטיל:)", kind: func}
   - {namespace: "SwiftUI.Shape", english: "stroke(_:style:antialiased:)", yiddish: "שטריך(_:סטיל:אַנטיאַליאַסירט:)", kind: func}
   - {namespace: "SwiftUI.Shape", english: "trim(from:to:)", yiddish: "אָפּשערן(פֿון:צו:)", kind: func}
   - {namespace: "SwiftUI.ShapeStyle", english: "background", yiddish: "הינטערגרונט", kind: var}
@@ -757,10 +781,15 @@ entries:
   - {namespace: "SwiftUI.ShapeStyle", english: "white", yiddish: "ווײַס", kind: var}
   - {namespace: "SwiftUI.ShapeStyle", english: "yellow", yiddish: "געל", kind: var}
   - {namespace: "SwiftUI.Slider", english: "init(value:in:label:onEditingChanged:)", yiddish: "(ווערט:אין:צעטל:אויף־רעדאַקטירנדיק־געענדערט:)", kind: init}
+  - {namespace: "SwiftUI.Slider", english: "init(value:in:onEditingChanged:)", yiddish: "(ווערט:אין:אויף־רעדאַקטירנדיק־געענדערט:)", kind: init}
+  - {namespace: "SwiftUI.Slider", english: "init(value:in:onEditingChanged:label:)", yiddish: "(ווערט:אין:אויף־רעדאַקטירנדיק־געענדערט:צעטל:)", kind: init}
+  - {namespace: "SwiftUI.Slider", english: "init(value:in:step:label:onEditingChanged:)", yiddish: "(ווערט:אין:טראָט:צעטל:אויף־רעדאַקטירנדיק־געענדערט:)", kind: init}
   - {namespace: "SwiftUI.Slider", english: "init(value:in:step:onEditingChanged:)", yiddish: "(ווערט:אין:טראָט:אויף־רעדאַקטירנדיק־געענדערט:)", kind: init}
+  - {namespace: "SwiftUI.Slider", english: "init(value:in:step:onEditingChanged:label:)", yiddish: "(ווערט:אין:טראָט:אויף־רעדאַקטירנדיק־געענדערט:צעטל:)", kind: init}
   - {namespace: "SwiftUI.Spacer", english: "init(minLength:)", yiddish: "(מינימום־לענג:)", kind: init}
   - {namespace: "SwiftUI.SpatialTapGesture", english: "Value", yiddish: "״ווערט", kind: type, generic: false}
   - {namespace: "SwiftUI.SpatialTapGesture", english: "init(count:coordinateSpace:)", yiddish: "(צאָל:קאָאָרדינאַט־רוים:)", kind: init}
+  - {namespace: "SwiftUI.SpatialTapGesture", english: "init(count:coordinateSpace:inputKinds:)", yiddish: "(צאָל:קאָאָרדינאַט־רוים:אַרײַנגאַב־סאָרטן:)", kind: init}
   - {namespace: "SwiftUI.SpatialTapGesture.Value", english: "location", yiddish: "אָרט", kind: var}
   - {namespace: "SwiftUI.State", english: "init(initialValue:)", yiddish: "(אָנפֿאַנגיק־ווערט:)", kind: init}
   - {namespace: "SwiftUI.Stepper", english: "init(_:value:in:step:onEditingChanged:)", yiddish: "(_:ווערט:אין:טראָט:אויף־רעדאַקטירנדיק־געענדערט:)", kind: init}
@@ -789,6 +818,7 @@ entries:
   - {namespace: "SwiftUI.VerticalEdge", english: "bottom", yiddish: "דנאָ", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "SwiftUI.View", english: "allowsHitTesting(_:)", yiddish: "דערלויבט־אָנריר־טעסטירנדיק(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "animation(_:value:)", yiddish: "אַנימאַציע(_:ווערט:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "background(_:alignment:)", yiddish: "הינטערגרונט(_:אויסגלײַכונג:)", kind: func}
   - {namespace: "SwiftUI.View", english: "background(_:ignoresSafeAreaEdges:)", yiddish: "הינטערגרונט(_:איגנאָרירט־זיכער־שטח־קאַנטן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "background(_:in:fillStyle:)", yiddish: "הינטערגרונט(_:אין:אָנפֿילן־סטיל:)", kind: func}
   - {namespace: "SwiftUI.View", english: "badge(_:)", yiddish: "אָפּצײכן(_:)", kind: func}
@@ -815,6 +845,7 @@ entries:
   - {namespace: "SwiftUI.View", english: "clipped(antialiased:)", yiddish: "אָפּגעשניטן(אַנטיאַליאַסירט:)", kind: func}
   - {namespace: "SwiftUI.View", english: "confirmationDialog(_:isPresented:titleVisibility:actions:)", yiddish: "באַשטעטיקונג־דיאַלאָג(_:איז־פֿאָרגעשטעלט:טיטל־זעבאַרקײט:פּעולות:)", kind: func}
   - {namespace: "SwiftUI.View", english: "contentShape(_:eoFill:)", yiddish: "אינהאַלט־פֿאָרעם(_:גראָדאומגראָד־אָנפֿילן:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "contextMenu(forSelectionType:menu:primaryAction:)", yiddish: "קאָנטעקסט־מעניו(פֿאַר־אויסוואַל־טיפּ:מעניו:ערשטראַנגיק־פּעולה:)", kind: func}
   - {namespace: "SwiftUI.View", english: "contextMenu(menuItems:)", yiddish: "קאָנטעקסט־מעניו(מעניו־זאַכן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "disabled(_:)", yiddish: "אויסגעשאַלטן(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "environment(_:)", yiddish: "סביבה(_:)", kind: func}
@@ -825,6 +856,7 @@ entries:
   - {namespace: "SwiftUI.View", english: "formStyle(_:)", yiddish: "פֿאָרמולאַר־סטיל(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)", yiddish: "ראַם(מינימום־ברײט:אידעאַל־ברײט:מאַקסימום־ברײט:מינימום־הײך:אידעאַל־הײך:מאַקסימום־הײך:אויסגלײַכונג:)", kind: func}
   - {namespace: "SwiftUI.View", english: "frame(width:height:alignment:)", yiddish: "ראַם(ברײט:הײך:אויסגלײַכונג:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "gesture(_:)", yiddish: "זשעסט(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "gesture(_:including:)", yiddish: "זשעסט(_:אַרײַנגערעכנט:)", kind: func}
   - {namespace: "SwiftUI.View", english: "help(_:)", yiddish: "הילף(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "id(_:)", yiddish: "אײַדי(_:)", kind: func}
@@ -842,9 +874,12 @@ entries:
   - {namespace: "SwiftUI.View", english: "offset(x:y:)", yiddish: "פֿאַררוקונג(איקס:איגרעק:)", kind: func}
   - {namespace: "SwiftUI.View", english: "onAppear(perform:)", yiddish: "אויף־דערשײַנען(אויספֿירן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "onChange(of:initial:_:)", yiddish: "אויף־ענדערן(פֿונעם:אָנפֿאַנגיק:_:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "onTapGesture(count:coordinateSpace:inputKinds:perform:)", yiddish: "אויף־קלאַפּ־זשעסט(צאָל:קאָאָרדינאַט־רוים:אַרײַנגאַב־סאָרטן:אויספֿירן:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "onTapGesture(count:coordinateSpace:perform:)", yiddish: "אויף־קלאַפּ־זשעסט(צאָל:קאָאָרדינאַט־רוים:אויספֿירן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "onTapGesture(count:perform:)", yiddish: "אויף־קלאַפּ־זשעסט(צאָל:אויספֿירן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "opacity(_:)", yiddish: "אומדורכזיכטיקײט(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "overlay(_:alignment:)", yiddish: "איבערלײג(_:אויסגלײַכונג:)", kind: func}
+  - {namespace: "SwiftUI.View", english: "overlay(_:ignoresSafeAreaEdges:)", yiddish: "איבערלײג(_:איגנאָרירט־זיכער־שטח־קאַנטן:)", kind: func}
   - {namespace: "SwiftUI.View", english: "overlay(alignment:content:)", yiddish: "איבערלײג(אויסגלײַכונג:אינהאַלט:)", kind: func}
   - {namespace: "SwiftUI.View", english: "padding(_:)", yiddish: "פּאָלסטער(_:)", kind: func}
   - {namespace: "SwiftUI.View", english: "padding(_:_:)", yiddish: "פּאָלסטער(_:_:)", kind: func}
@@ -870,7 +905,7 @@ entries:
   - {namespace: "SwiftUI.WindowGroup", english: "init(_:makeContent:)", yiddish: "(_:מאַכן־אינהאַלט:)", kind: init}
   - {namespace: "SwiftUI.ZStack", english: "init(alignment:content:)", yiddish: "(אויסגלײַכונג:אינהאַלט:)", kind: init}
   - {namespace: "Symbols", english: "BounceSymbolEffect", yiddish: "״אָפּשפּרונג־סימבאָל־עפֿעקט", kind: type, generic: false}
-  - {namespace: "Symbols", english: "SymbolEffect", yiddish: "״סימבאָל־עפֿעקט", kind: type, generic: false}
+  - {namespace: "Symbols", english: "SymbolEffect", yiddish: "״סימבאָל־עפֿעקט", kind: type, generic: false, parents: ["Swift.Hashable", "Swift.Sendable"]}
   - {namespace: "Symbols.SymbolEffect", english: "bounce", yiddish: "אָפּשפּרונג", kind: var}
   - {namespace: "UniformTypeIdentifiers", english: "UTType", yiddish: "ו״ט־טיפּ", kind: type, generic: false}
   - {namespace: "UniformTypeIdentifiers.UTType", english: "folder", yiddish: "פּאַפּקע", kind: var}
@@ -901,6 +936,88 @@ unwrapped:
   - {namespace: "SwiftUI.ProgressView", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.Rectangle", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.Text", english: "init(_:)", reason: no-rename-needed}
+unwrappedOverloads:
+  - {namespace: "SwiftData.ModelContainer", english: "init(for:configurations:)", gap: variadic, interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 183}
+  - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", gap: variadic, interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 180}
+  - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", gap: variadic, interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 181}
+  - {namespace: "SwiftData.Schema", english: "init(_:version:)", gap: variadic, interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 880}
+  - {namespace: "SwiftData.Schema", english: "init(_:version:)", gap: variadic, interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 881}
+  - {namespace: "SwiftUI.Button", english: "init(_:action:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 29740}
+  - {namespace: "SwiftUI.Button", english: "init(_:action:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 29744}
+  - {namespace: "SwiftUI.DragGesture", english: "init(minimumDistance:coordinateSpace:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 4885}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13514}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13517}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: unsupported-feature, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13521}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: unsupported-feature, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13524}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 28679}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 28689}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface", line: 22285}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: unsupported-feature, interface: "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface", line: 22304}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/Charts.framework/Versions/A/Modules/Charts.swiftmodule/arm64e-apple-macos.swiftinterface", line: 75}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13529}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13530}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 19143}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 26651}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 29457}
+  - {namespace: "SwiftUI.LabeledContent", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5359}
+  - {namespace: "SwiftUI.LabeledContent", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5363}
+  - {namespace: "SwiftUI.List", english: "init(_:selection:rowContent:)", gap: unsupported-feature, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 8707}
+  - {namespace: "SwiftUI.List", english: "init(_:selection:rowContent:)", gap: unsupported-feature, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 8709}
+  - {namespace: "SwiftUI.List", english: "init(_:selection:rowContent:)", gap: unsupported-feature, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 8739}
+  - {namespace: "SwiftUI.Section", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5473}
+  - {namespace: "SwiftUI.Section", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5479}
+  - {namespace: "SwiftUI.Section", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 14771}
+  - {namespace: "SwiftUI.Section", english: "init(_:content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 14780}
+  - {namespace: "SwiftUI.Section", english: "init(content:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5480}
+  - {namespace: "SwiftUI.SpatialTapGesture", english: "init(count:coordinateSpace:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 31091}
+  - {namespace: "SwiftUI.WindowGroup", english: "init(_:makeContent:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 31208}
+  - {namespace: "SwiftUI.WindowGroup", english: "init(_:makeContent:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 31223}
+  - {namespace: "SwiftUI.WindowGroup", english: "init(_:makeContent:)", gap: disfavored-original, interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 31227}
+incompleteFamilies:
+  - {namespace: "ArgumentParser.CommandConfiguration", english: "init(commandName:abstract:discussion:version:shouldDisplay:subcommands:defaultSubcommand:helpNames:)", gap: deprecated, siblings: ["init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)"], shape: "init(commandName:abstract:discussion:version:shouldDisplay:subcommands:defaultSubcommand:helpNames:)", interface: "bibliotek/interfaces/ArgumentParser.swiftinterface", line: 503}
+  - {namespace: "ArgumentParser.CommandConfiguration", english: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:defaultSubcommand:helpNames:)", gap: deprecated, siblings: ["init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)"], shape: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:defaultSubcommand:helpNames:)", interface: "bibliotek/interfaces/ArgumentParser.swiftinterface", line: 501}
+  - {namespace: "SwiftData.ModelConfiguration", english: "init(for:isStoredInMemoryOnly:)", gap: variadic, siblings: ["init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)", "init(isStoredInMemoryOnly:)"], shape: "init(isStoredInMemoryOnly:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 46}
+  - {namespace: "SwiftData.ModelContainer", english: "init(for:configurations:)", gap: variadic, siblings: ["init(for:configurations:)", "init(for:migrationPlan:configurations:)"], shape: "init(for:configurations:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 183}
+  - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", gap: variadic, siblings: ["init(for:configurations:)", "init(for:migrationPlan:configurations:)"], shape: "init(for:configurations:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 180}
+  - {namespace: "SwiftData.ModelContainer", english: "init(for:migrationPlan:configurations:)", gap: variadic, siblings: ["init(for:configurations:)", "init(for:migrationPlan:configurations:)"], shape: "init(for:configurations:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 181}
+  - {namespace: "SwiftData.Schema", english: "init(_:version:)", gap: variadic, siblings: ["init(_:version:)"], shape: "init(_:version:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 880}
+  - {namespace: "SwiftData.Schema", english: "init(_:version:)", gap: variadic, siblings: ["init(_:version:)"], shape: "init(_:version:)", interface: "System/Library/Frameworks/SwiftData.framework/Versions/A/Modules/SwiftData.swiftmodule/arm64e-apple-macos.swiftinterface", line: 881}
+  - {namespace: "SwiftUI.Button", english: "init(_:action:)", gap: disfavored-original, siblings: ["init(_:action:)"], shape: "init(_:action:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 29740}
+  - {namespace: "SwiftUI.Button", english: "init(_:action:)", gap: disfavored-original, siblings: ["init(_:action:)"], shape: "init(_:action:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 29744}
+  - {namespace: "SwiftUI.DragGesture", english: "init(minimumDistance:coordinateSpace:)", gap: disfavored-original, siblings: ["init(minimumDistance:coordinateSpace:)", "init(minimumDistance:coordinateSpace:inputKinds:)"], shape: "init(coordinateSpace:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 4885}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13514}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13517}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: unsupported-feature, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13521}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: unsupported-feature, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13524}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 28679}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 28689}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface", line: 22285}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: unsupported-feature, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface", line: 22304}
+  - {namespace: "SwiftUI.ForEach", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/Charts.framework/Versions/A/Modules/Charts.swiftmodule/arm64e-apple-macos.swiftinterface", line: 75}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, siblings: ["init(content:)"], shape: "init(content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13529}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, siblings: ["init(content:)"], shape: "init(content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 13530}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, siblings: ["init(content:)"], shape: "init(content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 19143}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, siblings: ["init(content:)"], shape: "init(content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 26651}
+  - {namespace: "SwiftUI.Group", english: "init(content:)", gap: disfavored-original, siblings: ["init(content:)"], shape: "init(content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 29457}
+  - {namespace: "SwiftUI.LabeledContent", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5359}
+  - {namespace: "SwiftUI.LabeledContent", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5363}
+  - {namespace: "SwiftUI.List", english: "init(_:selection:rowContent:)", gap: unsupported-feature, siblings: ["init(_:selection:rowContent:)"], shape: "init(_:selection:) {}", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 8707}
+  - {namespace: "SwiftUI.List", english: "init(_:selection:rowContent:)", gap: unsupported-feature, siblings: ["init(_:selection:rowContent:)"], shape: "init(_:selection:) {}", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 8709}
+  - {namespace: "SwiftUI.List", english: "init(_:selection:rowContent:)", gap: unsupported-feature, siblings: ["init(_:selection:rowContent:)"], shape: "init(_:selection:) {}", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 8739}
+  - {namespace: "SwiftUI.Section", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5473}
+  - {namespace: "SwiftUI.Section", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5479}
+  - {namespace: "SwiftUI.Section", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 14771}
+  - {namespace: "SwiftUI.Section", english: "init(_:content:)", gap: disfavored-original, siblings: ["init(_:content:)"], shape: "init(_:content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 14780}
+  - {namespace: "SwiftUI.Section", english: "init(content:)", gap: disfavored-original, siblings: ["init(content:)"], shape: "init(content:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 5480}
+  - {namespace: "SwiftUI.Slider", english: "init(value:in:neutralValue:enabledBounds:label:currentValueLabel:minimumValueLabel:maximumValueLabel:onEditingChanged:)", gap: unsupported-feature, siblings: ["init(value:in:label:onEditingChanged:)", "init(value:in:onEditingChanged:)", "init(value:in:onEditingChanged:label:)", "init(value:in:step:label:onEditingChanged:)", "init(value:in:step:onEditingChanged:)", "init(value:in:step:onEditingChanged:label:)"], shape: "init(value:) {}", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 30622}
+  - {namespace: "SwiftUI.Slider", english: "init(value:in:neutralValue:enabledBounds:label:currentValueLabel:minimumValueLabel:maximumValueLabel:ticks:onEditingChanged:)", gap: unsupported-feature, siblings: ["init(value:in:label:onEditingChanged:)", "init(value:in:step:label:onEditingChanged:)"], shape: "init(value:in:label:) {}", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 30623}
+  - {namespace: "SwiftUI.Slider", english: "init(value:in:step:neutralValue:enabledBounds:label:currentValueLabel:minimumValueLabel:maximumValueLabel:tick:onEditingChanged:)", gap: unsupported-feature, siblings: ["init(value:in:label:onEditingChanged:)", "init(value:in:onEditingChanged:)", "init(value:in:onEditingChanged:label:)", "init(value:in:step:label:onEditingChanged:)", "init(value:in:step:onEditingChanged:)", "init(value:in:step:onEditingChanged:label:)"], shape: "init(value:in:) {}", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 30624}
+  - {namespace: "SwiftUI.SpatialTapGesture", english: "init(count:coordinateSpace:)", gap: disfavored-original, siblings: ["init(count:coordinateSpace:)", "init(count:coordinateSpace:inputKinds:)"], shape: "init(coordinateSpace:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 31091}
+  - {namespace: "SwiftUI.View", english: "frame()", gap: deprecated, siblings: ["frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)", "frame(width:height:alignment:)"], shape: "frame()", interface: "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface", line: 15924}
+  - {namespace: "SwiftUI.View", english: "onChange(of:perform:)", gap: deprecated, siblings: ["onChange(of:initial:_:)"], shape: "onChange(of:) {}", interface: "System/Library/Frameworks/SwiftUICore.framework/Versions/A/Modules/SwiftUICore.swiftmodule/arm64e-apple-macos.swiftinterface", line: 17650}
+  - {namespace: "SwiftUI.WindowGroup", english: "init(_:makeContent:)", gap: disfavored-original, siblings: ["init(_:makeContent:)"], shape: "init(_:makeContent:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 31208}
+  - {namespace: "SwiftUI.WindowGroup", english: "init(_:makeContent:)", gap: disfavored-original, siblings: ["init(_:makeContent:)"], shape: "init(_:makeContent:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 31223}
+  - {namespace: "SwiftUI.WindowGroup", english: "init(_:makeContent:)", gap: disfavored-original, siblings: ["init(_:makeContent:)"], shape: "init(_:makeContent:)", interface: "System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface", line: 31227}
 typeCorrections:
   - {input: "clang:CoreFoundation", namespace: "Foundation.CGPoint", english: "x", kind: var, type: "Swift.Double", cgfloat: [0]}
   - {input: "clang:CoreFoundation", namespace: "Foundation.CGPoint", english: "y", kind: var, type: "Swift.Double", cgfloat: [0]}

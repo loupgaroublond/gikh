@@ -164,7 +164,6 @@
 -  - {namespace: Foundation, english: "URLResourceValues"}
 -  - {namespace: Foundation, english: "URLResponse"}
 -  - {namespace: Foundation, english: "URLSession"}
-+  - {namespace: Foundation, english: "UserDefaults"}
 -  - {namespace: Foundation.Bundle, english: "main"}
 -  - {namespace: Foundation.Bundle, english: "url(forResource:withExtension:)"}
 -  - {namespace: Foundation.CGPoint, english: "x"}
@@ -273,8 +272,6 @@
 -  - {namespace: Foundation.URLSession, english: "data(from:delegate:)"}
 -  - {namespace: Foundation.URLSession, english: "shared"}
 -  - {namespace: Foundation.UUID, english: "uuidString"}
-+  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}
-+  - {namespace: Foundation.UserDefaults, english: "standard"}
 -  - {namespace: ObjectiveC, english: "ObjCBool"}
 -  - {namespace: ObjectiveC.NSObject, english: "init()"}
 -  - {namespace: ObjectiveC.ObjCBool, english: "boolValue"}
@@ -499,7 +496,6 @@
 -  - {namespace: SwiftUI.ContentUnavailableView, english: "search"}
 -  - {namespace: SwiftUI.DatePicker, english: "init(_:selection:displayedComponents:)"}
 -  - {namespace: SwiftUI.DatePickerComponents, english: "date"}
-+  - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}
 -  - {namespace: SwiftUI.Divider, english: "init()"}
 -  - {namespace: SwiftUI.DocumentGroup, english: "init(viewing:viewer:)"}
 -  - {namespace: SwiftUI.DynamicViewContent, english: "onDelete(perform:)"}

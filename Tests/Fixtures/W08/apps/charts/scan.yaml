@@ -65,11 +65,11 @@ symbols:
   - {namespace: Charts.RuleMark, english: "init(x:yStart:yEnd:)"}  # covered: init, uses: 2; wrapped
   - {namespace: Charts.RuleMark, english: "init(xStart:xEnd:y:)"}  # covered: init, uses: 1; wrapped
   - {namespace: Charts.SectorMark, english: "init(angle:innerRadius:outerRadius:angularInset:)"}  # covered: init, uses: 1; wrapped
-  # Foundation: 27 covered, 3 untranslated
+  # Foundation: 30 covered, 0 untranslated
   - {namespace: Foundation, english: "Calendar"}  # covered: type, uses: 4; wrapped
   - {namespace: Foundation, english: "Date"}  # covered: type, uses: 15; wrapped
   - {namespace: Foundation, english: "DateComponents"}  # covered: type, uses: 1; wrapped
-  - {namespace: Foundation, english: "UserDefaults"}  # untranslated: type, uses: 1; not-selected; words: defaults
+  - {namespace: Foundation, english: "UserDefaults"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation.CGFloat, english: "infinity"}  # covered: var, uses: 1; wrapped
   - {namespace: Foundation.CGPoint, english: "x"}  # covered: var, uses: 2; wrapped
   - {namespace: Foundation.CGRect, english: "origin"}  # covered: var, uses: 1; wrapped
@@ -94,8 +94,8 @@ symbols:
   - {namespace: Foundation.FormatStyle, english: "dateTime"}  # covered: var, uses: 3; wrapped
   - {namespace: Foundation.FormatStyle, english: "number"}  # covered: var, uses: 4; wrapped
   - {namespace: Foundation.NumberFormatStyleConfiguration.Precision, english: "fractionLength(_:)"}  # covered: func, uses: 4; wrapped
-  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}  # untranslated: func, uses: 1; not-selected
-  - {namespace: Foundation.UserDefaults, english: "standard"}  # untranslated: var, uses: 1; not-selected
+  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)", senses: {set: assign}}  # covered: func, uses: 1; wrapped; fallback: override
+  - {namespace: Foundation.UserDefaults, english: "standard"}  # covered: var, uses: 1; wrapped; fallback: override
   # Observation: 1 covered, 0 untranslated
   # covered: #macro Observable(): macro, uses: 1; dictionary 5
   # Swift: 50 covered, 0 untranslated

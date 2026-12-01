@@ -8017,3 +8017,95 @@ entries:
     origin: loanword
     register: common
     etymology: "Plural of the suggested element עלעמענט, plural in -ן."
+
+  # ---- Words for the overload families (task 0123) (drafted 2026-11-30): the option placed in suggested.yaml, with the
+  # alternatives considered listed in `alternatives`.
+
+  - yiddish: קריטעריעס
+    english: criteria
+    note: "Candidate placed in suggested.yaml. The usual Yiddish word for criteria; the native באַדינגען is already `conditions`' word and מאַסשטאַב is `scale`'s. `completionCriteria` reads פֿאַרענדיקונג־קריטעריעס."
+    origin: loanword
+    register: common
+    etymology: Plural of YIVO קריטעריום / קריטעריע (criterion; Greek kritērion via German Kriterium).
+    alternatives: [קריטעריומען, קענצײכנס]
+
+  - yiddish: אינדיקאַטאָרן
+    english: indicators
+    note: "Candidate placed in suggested.yaml. A technical loan in the same pattern as מאָדיפֿיקאַטאָרן and קאָאָרדינאַט; the native אָנווײַזערס would read ווײַזט־אָנווײַזערס ('shows showers') next to `shows` ווײַזט, and its stem is `prompt`'s אָנווײַז."
+    origin: loanword
+    register: technical
+    etymology: "Plural of אינדיקאַטאָר (indicator; Latin indicator), plural -ן as in the suggested modifiers מאָדיפֿיקאַטאָרן."
+    alternatives: [אָנווײַזערס, ווײַזערס]
+
+  - yiddish: נײטראַל
+    english: neutral
+    note: "Candidate placed in suggested.yaml. The standard Yiddish adjective. Official spelling with the ligature ײ, as the lexicon's other official spellings (צײכן, אויסשליסלעכקײט); the two-yud form is a variant. `neutralValue` reads נײטראַל־ווערט."
+    origin: loanword
+    register: common
+    etymology: "YIVO נייטראַל (neutral; German neutral, Latin neutralis)."
+    alternatives: [מיטלער, אומפּאַרטייִש]
+
+  - yiddish: קרעסלעך
+    english: ticks
+    note: "Candidate placed in suggested.yaml. Follows the suggested singular `tick` קרעסל; nouns in -ל take the plural -עך."
+    origin: germanic
+    register: common
+    etymology: "Plural of the suggested tick קרעסל (small mark, notch), diminutive plural -עך."
+    alternatives: [צײכנדלעך, שטריכלעך]
+
+  - yiddish: סאָרטן
+    english: kinds
+    note: "Candidate placed in suggested.yaml. Follows the suggested singular `kind` סאָרט; `inputKinds` reads אַרײַנגאַב־סאָרטן."
+    origin: germanic
+    register: common
+    etymology: "Plural of the suggested kind סאָרט, YIVO plural -ן."
+    alternatives: [מינים, אַרטן]
+
+  # ---- Words for task 0125 (UserDefaults) (drafted 2026-11-30): the option placed in suggested.yaml, with the
+  # alternatives considered listed in `alternatives`.
+
+  - yiddish: געוויינטלעכקייטן
+    english: defaults
+    note: "Candidate placed in suggested.yaml. Derived from the lexicon's own `default` געוויינטלעך so the pair default/defaults stays one family and no other English word loses its natural Yiddish word; the stem keeps `default`'s two-yud spelling. `UserDefaults` reads ״באַניצער־געוויינטלעכקייטן. The more idiomatic אײַנשטעלונגען ('settings') is left free for SwiftUI's `Settings`."
+    origin: germanic
+    register: common
+    etymology: "Plural of געוויינטלעכקייט (the usual, the customary), from געוויינטלעך (usual), the suggested word for the keyword and member `default`, + -קייט, plural -ן."
+    alternatives: [אײַנשטעלונגען, פּרעפֿערענצן, אָנגענומענע]
+
+  # ---- Words for the built-in attributes (task 0127) (drafted 2026-11-30): the option placed in suggested.yaml, with the
+  # alternatives considered listed in `alternatives`.
+
+  - yiddish: אויטאָפֿאַרשליסונג
+    english: autoclosure
+    note: "Candidate placed in suggested.yaml. `autoclosure` is one lower-case segment, so NameConverter looks it up whole: it must be one entry and one written word (no maqaf is possible inside a word-class entry). Built from a proposed word for `closure` (פֿאַרשליסונג, not yet in the lexicon) so the two stay a family; פֿאַרמאַכן is already `close`'s word."
+    origin: germanic
+    register: technical
+    etymology: "אויטאָ- (self-, automatic; Greek autos) + פֿאַרשליסונג (a closing, enclosure; from פֿאַרשליסן, to close, lock), a calque of Russian замыкание and German Abschluss for 'closure'."
+    alternatives: [אויטאָקלאָזשור, אויטאָבלאָק, זעלבסטפֿאַרשליסונג]
+
+  - yiddish: אַוועקוואַרפֿבאַר
+    english: discardable
+    note: "Candidate placed in suggested.yaml. The lexicon's -able pattern (שיקבאַר `sendable`, איגנאָרירבאַר, ענדערבאַר) on the stem of `discard`'s word, so discard/discardable stay one family. `@discardableResult` reads @אַוועקוואַרפֿבאַר־רעזולטאַט."
+    origin: germanic
+    register: common
+    etymology: "אַוועקוואַרפֿן (to throw away), the suggested word for the keyword `discard`, + -באַר (-able)."
+    alternatives: [איגנאָרירבאַר, אָפּוואַרפֿבאַר]
+
+  - yiddish: אומבאַקאַנט
+    english: unknown
+    note: "Candidate placed in suggested.yaml. The standard Yiddish adjective. `@unknown default` reads @אומבאַקאַנט געוויינטלעך."
+    origin: germanic
+    register: common
+    etymology: "YIVO אומבאַקאַנט (unknown), אום- + באַקאַנט (known)."
+    alternatives: [אומבאַוווּסט]
+
+  # ---- Words for Animation.spring (damping) (drafted 2026-11-30): the option placed in suggested.yaml, with the
+  # alternatives considered listed in `alternatives`.
+
+  - yiddish: דעמפֿונג
+    english: damping
+    note: "Candidate placed in suggested.yaml. The physics term follows German Dämpfung; -ונג for a noun of action. `dampingFraction` reads דעמפֿונג־פֿראַקציע next to `response` ענטפֿער and `blendDuration` פֿאַרמישונג־געדויער."
+    origin: germanic
+    register: technical
+    etymology: "Noun in -ונג from דעמפֿן / פֿאַרדעמפֿן (to damp, muffle, stifle), as German Dämpfung."
+    alternatives: [אָפּשוואַכונג, פֿאַרדעמפֿונג]

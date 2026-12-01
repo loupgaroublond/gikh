@@ -4855,3 +4855,71 @@ entries:
   - yiddish: עלעמענטן
     english: elements
     note: "Noun plural: the elements of an array literal (`NameSpecification.init(arrayLiteral elements:)`). Suggested, for the user to review."
+
+  # ---- Words for the overload families (task 0123) (drafted 2026-11-30; suggestions for the user's review) ----
+  # Words that task 0110's overload-family completion (D-0084 item 7) needs so that no family an
+  # example app uses is withheld: labels of Slider, ScrollView, withAnimation and the gesture
+  # initializers. Report: evidence/translations/families-words-report.md. Not approved.
+
+  - yiddish: קריטעריעס
+    english: criteria
+    note: "Noun plural: the conditions under which an animation counts as complete (`withAnimation(_:completionCriteria:_:completion:)`, the type `AnimationCompletionCriteria`). Suggested, for the user to review."
+
+  - yiddish: אינדיקאַטאָרן
+    english: indicators
+    note: "Noun plural: the scroll indicators (scroll bars) of a scroll view (`ScrollView.init(_:showsIndicators:content:)`). Suggested, for the user to review."
+    variants: [אינדיקאטארן]
+
+  - yiddish: נײטראַל
+    english: neutral
+    note: "Adjective: the slider's neutral (resting, zero) value (`Slider.init(…neutralValue:…)`). Suggested, for the user to review."
+    variants: [נײטראל, נייטראַל, נייטראל]
+
+  - yiddish: קרעסלעך
+    english: ticks
+    note: "Noun plural: the tick marks drawn along a slider (`Slider.init(…ticks:…)`). Suggested, for the user to review."
+
+  - yiddish: סאָרטן
+    english: kinds
+    note: "Noun plural: the kinds of input device a gesture responds to (`inputKinds:` of `DragGesture`, `LongPressGesture`, `MagnifyGesture`, `SpatialTapGesture`, `onTapGesture`). Suggested, for the user to review."
+    variants: [סארטן]
+
+  # ---- Words for task 0125 (UserDefaults) (drafted 2026-11-30; suggestions for the user's review) ----
+  # The word for `Defaults` in `UserDefaults` (task 0125, D-0089: the example apps run
+  # `UserDefaults.standard.set(true, forKey: "AppleTextDirection")`). The sense of `set` there is
+  # chosen in bibliotek/selection.yaml, not here. Report: evidence/translations/families-words-report.md.
+  # Not approved.
+
+  - yiddish: געוויינטלעכקייטן
+    english: defaults
+    note: "Noun plural: a user's stored default settings, the preferences database of `UserDefaults` (`UserDefaults.standard`). Suggested, for the user to review."
+    variants: [געװיינטלעכקייטן]
+
+  # ---- Words for the built-in attributes (task 0127) (drafted 2026-11-30; suggestions for the user's review) ----
+  # Words of the built-in attributes `@autoclosure`, `@discardableResult` and `@unknown`, so that
+  # their Yiddish names in dictionary 5 can be generated from the lexicon (D-0082 items 6 and 8,
+  # task 0127). Report: evidence/translations/families-words-report.md. Not approved.
+
+  - yiddish: אויטאָפֿאַרשליסונג
+    english: autoclosure
+    note: "Noun: Swift's built-in attribute `@autoclosure`, which wraps an argument expression in a closure automatically. Suggested, for the user to review."
+    variants: [אויטאפארשליסונג]
+
+  - yiddish: אַוועקוואַרפֿבאַר
+    english: discardable
+    note: "Adjective: in the built-in attribute `@discardableResult`, a result the caller may ignore. Suggested, for the user to review."
+    variants: [אוועקווארפבאר, אַװעקװאַרפֿבאַר, אװעקװארפבאר]
+
+  - yiddish: אומבאַקאַנט
+    english: unknown
+    note: "Adjective: in `@unknown default`, the case for enum values not known at compile time; also the ordinary word unknown. Suggested, for the user to review."
+    variants: [אומבאקאנט]
+
+  # ---- Words for Animation.spring (damping) (drafted 2026-11-30; suggestions for the user's review) ----
+  # The word `damping` in `Animation.spring(response:dampingFraction:blendDuration:)`; the
+  # signature's other words already exist. Not approved.
+
+  - yiddish: דעמפֿונג
+    english: damping
+    note: "Noun: the damping of a spring animation, how quickly its oscillation dies down (`Animation.spring(response:dampingFraction:blendDuration:)`, label `dampingFraction`). Suggested, for the user to review."
+    variants: [דעמפונג]

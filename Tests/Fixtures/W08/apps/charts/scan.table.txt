@@ -1,4 +1,4 @@
-gikh scan: charts: 267 symbols, 262 covered, 5 untranslated (resolution: index)
+gikh scan: charts: 267 symbols, 265 covered, 2 untranslated (resolution: index)
 
 ?: 0 covered, 1 untranslated
 untranslated  ?                                                    sin(_:)                                                                                                                                            func       4   unresolved
@@ -66,11 +66,11 @@ covered       Charts.RuleMark                                      init(x:yStart
 covered       Charts.RuleMark                                      init(xStart:xEnd:y:)                                                                                                                               init       1   wrapped
 covered       Charts.SectorMark                                    init(angle:innerRadius:outerRadius:angularInset:)                                                                                                  init       1   wrapped
 
-Foundation: 27 covered, 3 untranslated
+Foundation: 30 covered, 0 untranslated
 covered       Foundation                                           Calendar                                                                                                                                           type       4   wrapped
 covered       Foundation                                           Date                                                                                                                                               type       15  wrapped
 covered       Foundation                                           DateComponents                                                                                                                                     type       1   wrapped
-untranslated  Foundation                                           UserDefaults                                                                                                                                       type       1   not-selected; words: defaults
+covered       Foundation                                           UserDefaults                                                                                                                                       type       1   wrapped
 covered       Foundation.CGFloat                                   infinity                                                                                                                                           var        1   wrapped
 covered       Foundation.CGPoint                                   x                                                                                                                                                  var        2   wrapped
 covered       Foundation.CGRect                                    origin                                                                                                                                             var        1   wrapped
@@ -95,8 +95,8 @@ covered       Foundation.FloatingPointFormatStyle                  precision(_:)
 covered       Foundation.FormatStyle                               dateTime                                                                                                                                           var        3   wrapped
 covered       Foundation.FormatStyle                               number                                                                                                                                             var        4   wrapped
 covered       Foundation.NumberFormatStyleConfiguration.Precision  fractionLength(_:)                                                                                                                                 func       4   wrapped
-untranslated  Foundation.UserDefaults                              set(_:forKey:)                                                                                                                                     func       1   not-selected
-untranslated  Foundation.UserDefaults                              standard                                                                                                                                           var        1   not-selected
+covered       Foundation.UserDefaults                              set(_:forKey:)                                                                                                                                     func       1   wrapped; fallback: override
+covered       Foundation.UserDefaults                              standard                                                                                                                                           var        1   wrapped; fallback: override
 
 Observation: 1 covered, 0 untranslated
 covered       #macro                                               Observable()                                                                                                                                       macro      1   dictionary 5

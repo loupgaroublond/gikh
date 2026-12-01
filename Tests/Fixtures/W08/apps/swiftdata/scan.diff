@@ -164,7 +164,6 @@
 -  - {namespace: Foundation, english: "URLResponse"}
 -  - {namespace: Foundation, english: "URLSession"}
 -  - {namespace: Foundation, english: "UUID"}
-+  - {namespace: Foundation, english: "UserDefaults"}
 -  - {namespace: Foundation.Bundle, english: "main"}
 -  - {namespace: Foundation.Bundle, english: "url(forResource:withExtension:)"}
 -  - {namespace: Foundation.CGPoint, english: "init(x:y:)"}
@@ -267,8 +266,6 @@
 -  - {namespace: Foundation.URLSession, english: "shared"}
 -  - {namespace: Foundation.UUID, english: "init()"}
 -  - {namespace: Foundation.UUID, english: "uuidString"}
-+  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}
-+  - {namespace: Foundation.UserDefaults, english: "standard"}
 -  - {namespace: ObjectiveC, english: "ObjCBool"}
 -  - {namespace: ObjectiveC.NSObject, english: "init()"}
 -  - {namespace: ObjectiveC.ObjCBool, english: "boolValue"}
@@ -504,7 +501,6 @@
 -  - {namespace: SwiftUI.Color, english: "secondary"}
 -  - {namespace: SwiftUI.Color, english: "white"}
 -  - {namespace: SwiftUI.Color, english: "yellow"}
-+  - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}
 -  - {namespace: SwiftUI.DocumentGroup, english: "init(viewing:viewer:)"}
 -  - {namespace: SwiftUI.DragGesture, english: "init(minimumDistance:coordinateSpace:)"}
 -  - {namespace: SwiftUI.DragGesture.Value, english: "translation"}

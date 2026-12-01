@@ -1,4 +1,4 @@
-gikh scan: viewer: 244 symbols, 239 covered, 5 untranslated (resolution: index)
+gikh scan: viewer: 244 symbols, 242 covered, 2 untranslated (resolution: index)
 
 AppKit: 36 covered, 0 untranslated
 covered       AppKit                                              NSColor                                                                         type       2   wrapped
@@ -38,7 +38,7 @@ covered       AppKit.NSTextView                                   textStorage   
 covered       AppKit.NSTextView                                   usesFindBar                                                                     var        1   wrapped; fallback: override
 covered       AppKit.NSWritingDirection                           rightToLeft                                                                     case       2   wrapped; fallback: enum-case-pattern
 
-Foundation: 39 covered, 4 untranslated
+Foundation: 42 covered, 1 untranslated
 covered       Foundation                                          Bundle                                                                          type       1   wrapped
 covered       Foundation                                          CGFloat                                                                         type       1   wrapped
 covered       Foundation                                          CocoaError                                                                      type       1   wrapped
@@ -51,7 +51,7 @@ covered       Foundation                                          NSRange       
 covered       Foundation                                          NSSize                                                                          type       1   wrapped
 covered       Foundation                                          URL                                                                             type       11  wrapped
 covered       Foundation                                          UUID                                                                            type       3   wrapped
-untranslated  Foundation                                          UserDefaults                                                                    type       1   not-selected; words: defaults
+covered       Foundation                                          UserDefaults                                                                    type       1   wrapped
 covered       Foundation.Bundle                                   main                                                                            var        1   wrapped; fallback: override
 covered       Foundation.Bundle                                   url(forResource:withExtension:)                                                 func       1   wrapped; fallback: override
 covered       Foundation.CGFloat                                  infinity                                                                        var        2   wrapped
@@ -80,8 +80,8 @@ covered       Foundation.URL                                      resourceValues
 covered       Foundation.URLResourceKey                           isDirectoryKey                                                                  var        2   wrapped
 covered       Foundation.URLResourceValues                        isDirectory                                                                     var        1   wrapped
 covered       Foundation.UUID                                     init()                                                                          init       1   no-rename-needed
-untranslated  Foundation.UserDefaults                             set(_:forKey:)                                                                  func       1   not-selected
-untranslated  Foundation.UserDefaults                             standard                                                                        var        1   not-selected
+covered       Foundation.UserDefaults                             set(_:forKey:)                                                                  func       1   wrapped; fallback: override
+covered       Foundation.UserDefaults                             standard                                                                        var        1   wrapped; fallback: override
 
 ObjectiveC: 1 covered, 0 untranslated
 covered       ObjectiveC.NSObject                                 init()                                                                          init       1   no-rename-needed

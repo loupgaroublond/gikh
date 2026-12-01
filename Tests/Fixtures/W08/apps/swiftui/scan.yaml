@@ -3,12 +3,12 @@ format: 1
 symbols:
   # CoreGraphics: 1 covered, 0 untranslated
   - {namespace: CoreGraphics.CGLineCap, english: "round"}  # covered: case, uses: 1; wrapped; fallback: enum-case-pattern
-  # Foundation: 16 covered, 3 untranslated
+  # Foundation: 19 covered, 0 untranslated
   - {namespace: Foundation, english: "CGPoint"}  # covered: type, uses: 5; wrapped
   - {namespace: Foundation, english: "CGRect"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation, english: "CGSize"}  # covered: type, uses: 3; wrapped
   - {namespace: Foundation, english: "UUID"}  # covered: type, uses: 7; wrapped
-  - {namespace: Foundation, english: "UserDefaults"}  # untranslated: type, uses: 1; not-selected; words: defaults
+  - {namespace: Foundation, english: "UserDefaults"}  # covered: type, uses: 1; wrapped
   - {namespace: Foundation.CGFloat, english: "infinity"}  # covered: var, uses: 4; wrapped
   - {namespace: Foundation.CGPoint, english: "init(x:y:)"}  # covered: init, uses: 5; wrapped
   - {namespace: Foundation.CGRect, english: "maxY"}  # covered: var, uses: 1; wrapped
@@ -21,8 +21,8 @@ symbols:
   - {namespace: Foundation.CGSize, english: "width"}  # covered: var, uses: 2; wrapped
   - {namespace: Foundation.CGSize, english: "zero"}  # covered: var, uses: 2; wrapped
   - {namespace: Foundation.UUID, english: "init()"}  # covered: init, uses: 4; no-rename-needed
-  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)"}  # untranslated: func, uses: 1; not-selected
-  - {namespace: Foundation.UserDefaults, english: "standard"}  # untranslated: var, uses: 1; not-selected
+  - {namespace: Foundation.UserDefaults, english: "set(_:forKey:)", senses: {set: assign}}  # covered: func, uses: 1; wrapped; fallback: override
+  - {namespace: Foundation.UserDefaults, english: "standard"}  # covered: var, uses: 1; wrapped; fallback: override
   # Observation: 1 covered, 0 untranslated
   # covered: #macro Observable(): macro, uses: 1; dictionary 5
   # Swift: 31 covered, 0 untranslated
@@ -57,7 +57,7 @@ symbols:
   - {namespace: Swift.Sequence, english: "sorted(by:)"}  # covered: func, uses: 1; wrapped
   - {namespace: Swift.String, english: "isEmpty"}  # covered: var, uses: 2; wrapped
   - {namespace: Swift.StringProtocol, english: "localizedCaseInsensitiveContains(_:)"}  # covered: func, uses: 1; wrapped
-  # SwiftUI: 216 covered, 2 untranslated
+  # SwiftUI: 217 covered, 1 untranslated
   # covered: #macro State(): macro, uses: 13; dictionary 5
   - {namespace: SwiftUI, english: "AngularGradient"}  # covered: type, uses: 1; wrapped
   - {namespace: SwiftUI, english: "App"}  # covered: type, uses: 1; wrapped
@@ -146,7 +146,7 @@ symbols:
   - {namespace: SwiftUI.Color, english: "white"}  # covered: var, uses: 2; wrapped
   - {namespace: SwiftUI.Color, english: "yellow"}  # covered: var, uses: 1; wrapped
   - {namespace: SwiftUI.ContentUnavailableView, english: "init(_:systemImage:description:)"}  # covered: init, uses: 2; wrapped
-  - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}  # untranslated: func, uses: 2; not-selected
+  - {namespace: SwiftUI.DismissAction, english: "callAsFunction()"}  # covered: func, uses: 2; wrapped
   - {namespace: SwiftUI.DragGesture, english: "init(minimumDistance:coordinateSpace:)"}  # covered: init, uses: 1; wrapped
   - {namespace: SwiftUI.DragGesture.Value, english: "translation"}  # covered: var, uses: 2; wrapped
   - {namespace: SwiftUI.Edge.Set, english: "horizontal"}  # covered: var, uses: 1; wrapped
