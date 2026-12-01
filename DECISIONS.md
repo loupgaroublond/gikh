@@ -2985,3 +2985,28 @@ Newest entries are at the bottom. IDs are never reused.
 - **Measured in the lane's trial:** W09x.1, .3, .3b, .4 and .6 pass for all five apps; W09x.5
   fails for the four GUI apps on `Defaults` and `set` (task 0125, in the generator lane);
   W09.0 counts 27 compile errors: the 22 known ones and five from D-0089's `UserDefaults` line.
+
+## D-0103 — Check W09.0 built an index store of one file; scan refuses an incomplete store (tentative)
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator, on a finding of the tests author of task 0130 (tests-0130)
+- **Finding:** task 0130 F2 ("`gikh scan` reports an app's own extension method as a framework
+  symbol") is not mainly a defect of the tool. With a complete index store the scan leaves own
+  extension members out. `scripts/examples/w09-0.sh` runs `swiftc -typecheck -index-store-path`
+  over several files, which writes one unit holding only the last file; for the charts app the
+  store held `WeatherStore.swift` alone, so the declaration in `Models.swift` was missing and
+  the call was placed at `Swift.Array`. Worse: the check's "no `+` line" would pass while
+  missing every use in the other files. The W08 goldens were made from full stores and have no
+  such line, so they do not change.
+- **Decision:**
+  1. `scripts/examples/w09-0.sh` is corrected by a reviewed lock change so its store has a unit
+     for every source file.
+  2. `gikh scan` (and `gikh audit` where it reads a store) refuses an index store that has no
+     unit for a source file it was asked to scan: exit 2 and a message naming files. Tests
+     first (task 0130).
+  3. No guessing from the shape of a USR when the declaring file is missing: with rule 2 that
+     case cannot be reached.
+  4. The syntactic path's own static members and initializers on a framework type, reported
+     today as `?.Array …`, are fixed with the same task.
+- **Tentative because:** the tests and the lock change are not written yet; how a source file
+  with nothing to index looks in a store has to be measured first.
