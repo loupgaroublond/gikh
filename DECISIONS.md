@@ -2828,3 +2828,27 @@ Newest entries are at the bottom. IDs are never reused.
   the rule that a refusal is reported and not worked around. The user has since authorized the
   tool for the orchestrator and every subagent, and the merged files come from runs in the
   workspace after that authorization. The briefs' rule stays as written.
+
+## D-0097 — Review of tasks 0106 and 0121: closed with follow-ups; rule H2 is wrong and does not hold up `w07-done` (tentative)
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator, on the independent review (reviewer-0106-0121;
+  `evidence/W07/0106-review.md`, `evidence/W08/0121-review.md`; both AGREES WITH FOLLOW-UPS)
+- **Tasks:** 0106 and 0121 are done; new tasks 0131 (must-fix), 0132, 0133
+- **The must-fix:** D-0074 item 4 ("an `@autoclosure` parameter is never a trailing closure") is
+  false when the autoclosure's result is a generic parameter or a function type. With the
+  library imported, `f["z"] { 5 }` on a `[String: () -> Int]` is ambiguous; plain Swift compiles
+  it. D-0074 item 4 and D-0075 stand as written until task 0131 amends them with tests and a
+  reviewed lock change of `scripts/checks/W07.8.sh`.
+- **Decision on the tag:** `w07-done` is tagged when every W07 check passes at one commit
+  (D-0090), without waiting for task 0131. The case is narrow (a trailing closure given to a
+  default-value autoclosure whose value is itself a function or generic), no example app uses
+  it, and the fix needs its own tests-first round and a lock change that would otherwise hold
+  two waypoint tags. Task 0131 has priority 1 and must be done before `w09-done`.
+- **Tentative because:** the user may prefer that no waypoint is tagged with a known must-fix
+  open; the tag can be withheld or moved at no cost until W09 ends.
+- **Confirmed by the review:** the CGFloat finding of D-0092 (the four wrappers are right);
+  D-0092's and D-0093's other choices hold on reading. The reviewer ran no build and no
+  adversarial inputs for 0121 (economy, D-0094).
+- **Process note:** the reviewer removed its own workspace (`jj workspace forget`), a jj write
+  the common rules forbid for agents; nothing was lost.

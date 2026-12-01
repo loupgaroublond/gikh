@@ -1,15 +1,15 @@
 +++
 id = "0106"
 title = "W07 review: smaller points (CGFloat as Double, the form check, Latin letters in a name, the constant-range rule, host assumptions)"
-status = "review"
+status = "done"
 waypoint = "W08"
 kind = "bug"
 priority = 2
 owner = "orchestrator"
 depends_on = ["0105"]
 created = 2026-11-29T22:19:56Z
-updated = 2026-11-30T04:01:24Z
-evidence = ["evidence/W07/review.md"]
+updated = 2026-12-01T03:40:00Z
+evidence = ["evidence/W07/review.md", "evidence/W07/0106-review.md"]
 closed_reason = ""
 +++
 
@@ -37,3 +37,7 @@ From the independent W07 review (F5, F6, F7, F9, F10).
 ## 2026-11-30: the two check corrections are applied
 
 D-0063, reviewed three times (`evidence/W00/review-16-d0063.md`). W07.5 now fails until the selection gains `Angle`, `AxisMarkValues`, `MarkDimension` and `AnnotationOverflowResolution.Strategy` (four, not three). Still open here: F5, F6, F7, F9, F10, H2.
+
+## 2026-12-01: closed
+
+Independent review: AGREES WITH FOLLOW-UPS (`evidence/W07/0106-review.md`). The must-fix (rule H2) is task 0131; the should-fix points are task 0132.

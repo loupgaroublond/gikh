@@ -1,15 +1,15 @@
 +++
 id = "0121"
 title = "Follow-ups of the 0116 review: the audit drops rows for next-line closures and type sugar"
-status = "review"
+status = "done"
 waypoint = "W08"
 kind = "bug"
 priority = 1
 owner = "orchestrator"
 depends_on = ["0116"]
 created = 2026-11-30T17:15:00Z
-updated = 2026-11-30T17:15:00Z
-evidence = ["evidence/W08/0116-review.md", "evidence/W08/0121-tests-report.md", "evidence/W08/0121-implementation-report.md"]
+updated = 2026-12-01T03:40:00Z
+evidence = ["evidence/W08/0116-review.md", "evidence/W08/0121-tests-report.md", "evidence/W08/0121-implementation-report.md", "evidence/W08/0121-review.md"]
 closed_reason = ""
 +++
 
@@ -37,3 +37,7 @@ From the independent review of task 0116 (reproductions there). Tests first, by 
 ## Notes
 
 The W08 goldens are locked after this task merges (D-0083 item 4).
+
+## 2026-12-01: closed
+
+Independent review: AGREES WITH FOLLOW-UPS (`evidence/W08/0121-review.md`). The follow-ups are task 0133.
