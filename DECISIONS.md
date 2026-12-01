@@ -3294,3 +3294,113 @@ Newest entries are at the bottom. IDs are never reused.
 - **What this opens:** D-0098's hold ended with task 0134, and with W09.0 passing the plan's
   condition for converting the apps is met once D-0113 is applied. The order of the apps is
   the plan's: swiftdata, viewer, swiftui, charts, cli.
+
+## D-0112 — Lock change: check W07.8 reads a parameter written with one name
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-24-d0112.md`
+  (verdict: APPLY, as proposed)
+- **Tasks:** tasks/0139; D-0061 item 2, D-0111 item 2
+- **Files:** `scripts/checks/W07.8.sh`: in `reachable_params` the wrapper's label is the first
+  word of the parameter text without a trailing colon; the docstring says so.
+- **Why:** the generator writes a parameter whose label equals its internal name once
+  (`wrappedValue: Value`), because the doubled form is a compiler warning and the locked test
+  T0139_1 pins the single name. The old line read `wrappedValue:` with its colon as a label
+  different from the English one and flagged six correct `@_disfavoredOverload` wrappers as
+  "attribute without reason".
+- **What the review established:** the six wrappers are rightly disfavored under D-0061 item
+  2(b); stripping the colon cannot create a false match; the only other first-word reading in
+  the script compares with `_` only. The fix also corrects the same reading of originals in the
+  interfaces, which makes one manifest test slightly stricter.
+- **Verified before the lock:** a full run of the proposed script at `8cb0992` passes
+  (`evidence/W07/W07.8-proposed-8cb0992.log`).
+
+## D-0113 — Lock change: check W09.0 computes the target facts before converting to Mode C
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-25-d0113.md`
+  (verdict: APPLY, as proposed)
+- **Tasks:** tasks/0138 to 0140; D-0096 choices 1 and 2, D-0100
+- **Files:** `scripts/examples/w09-0.sh`: before `gikh to-hybrid` the script runs
+  `gikh target-facts` on the converted sources and passes the result with `--target-facts`.
+- **Why:** `to-hybrid` does not compute the target facts itself; the build plugin and
+  `gikh compile` run that prepass. Without the facts a fallback that depends on a declaration
+  in another file is not applied, which gave five type errors in three apps that a real build
+  does not have.
+- **What the review established:** it is right for the check to do what the plugin does; none
+  of the check's three gates is weakened.
+- **Verified before the lock:** a full run with the proposed helper at `8cb0992` passes all
+  three gates (`evidence/W09/W09.0-with-target-facts-8cb0992.log`).
+- **Follow-ups from the review:** D-0116.
+
+## D-0114 — Lock change: the W08 goldens after the generator round of tasks 0138 to 0140
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-26-d0114.md`
+  (verdict: APPLY, as proposed)
+- **Tasks:** tasks/0138, 0139, 0140; D-0111, D-0108
+- **Files:** 28 files under `Tests/Fixtures/W08/apps/<app>/`, written by
+  `scripts/w08-goldens.sh --replace` at `8cb0992`: the copies of
+  `bibliotek/{config,selection,manifest}.yaml` in every app and the scan outputs that follow.
+  The 28 paths:
+  `Tests/Fixtures/W08/apps/charts/config.yaml`
+  `Tests/Fixtures/W08/apps/charts/manifest.yaml`
+  `Tests/Fixtures/W08/apps/charts/scan.diff`
+  `Tests/Fixtures/W08/apps/charts/scan.table.txt`
+  `Tests/Fixtures/W08/apps/charts/scan.yaml`
+  `Tests/Fixtures/W08/apps/charts/selection.yaml`
+  `Tests/Fixtures/W08/apps/cli/config.yaml`
+  `Tests/Fixtures/W08/apps/cli/manifest.yaml`
+  `Tests/Fixtures/W08/apps/cli/scan.diff`
+  `Tests/Fixtures/W08/apps/cli/selection.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/config.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/manifest.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/scan.diff`
+  `Tests/Fixtures/W08/apps/swiftdata/scan.table.txt`
+  `Tests/Fixtures/W08/apps/swiftdata/scan.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/selection.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/config.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/manifest.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/scan.diff`
+  `Tests/Fixtures/W08/apps/swiftui/scan.table.txt`
+  `Tests/Fixtures/W08/apps/swiftui/scan.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/selection.yaml`
+  `Tests/Fixtures/W08/apps/viewer/config.yaml`
+  `Tests/Fixtures/W08/apps/viewer/manifest.yaml`
+  `Tests/Fixtures/W08/apps/viewer/scan.diff`
+  `Tests/Fixtures/W08/apps/viewer/scan.table.txt`
+  `Tests/Fixtures/W08/apps/viewer/scan.yaml`
+  `Tests/Fixtures/W08/apps/viewer/selection.yaml`
+- **Why:** the configuration copies follow the generator round (the overlay module in the
+  Foundation group, five selection items, ten manifest lines); in the scan outputs `sin(_:)`
+  becomes covered in charts, `Foundation.NSRange init(_:in:)` wrapped in viewer and
+  `SwiftUI.App init()` covered as `no-rename-needed` in the four windowed apps.
+- **What the review established:** every changed line is explained; the 15 configuration
+  copies equal the live files; the lexicon copies and `sources.sha256` are untouched; the
+  large table diffs of swiftui, charts and viewer are column padding only.
+- **A remark kept:** the cli's two new ArgumentParser `-` lines are symbols the cli does use;
+  the scan skips implicit property-wrapper calls, so a `-` line is not proof that a symbol is
+  unused (task 0144).
+- **Verified before the lock:** W08.1 and W08.3 pass against the new goldens
+  (`evidence/W07/gen2-build-tests-and-checks-8cb0992.log`).
+
+## D-0116 — `gikh to-hybrid` on a directory without target facts: it computes them (tentative)
+
+- **Date:** 2026-12-01
+- **Decided by:** orchestrator, on review 25's follow-up
+- **Problem:** `gikh to-hybrid <dir>` without `--target-facts` runs silently with empty facts
+  (D-0096 choice 2). In the five apps that shows as compile errors; the findings behind D-0098
+  suggest it could also change a program's meaning silently. Four more locked helpers run it
+  that way and will fail once the apps are converted: `scripts/examples/tcpf.sh:30`,
+  `check-7.sh:96`, `parity.sh:48`, `check-10.sh:20`.
+- **Decision:** when `--target-facts` is not given, `to-hybrid` computes the facts from the
+  `.gikh` files it was given (a directory is taken as one target) and uses them; an option
+  turns that off for a caller that converts unrelated files. This amends D-0096 choice 2. A
+  silent conversion that depends on a forgotten option is the worse default, and the four
+  helpers then need no lock change. Tests first: task 0145. It is done before the first app's
+  checks that convert a whole directory (W09x.7, .10, .11).
+- **Tentative because:** the tests author may find a caller for which computing the facts is
+  wrong (the build plugin passes its own, which stays as it is).
