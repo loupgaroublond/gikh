@@ -2770,6 +2770,11 @@ Newest entries are at the bottom. IDs are never reused.
   2026-12-01 ("you can run gui tests now, go full on with those, until those are caught up"), so
   the checks' author confirms it on screen before the lock, together with the other fixes that
   were verified only by reading (M5, M6, M7, S5) and the English originals' final evidence.
+- **Outcome, 2026-12-01:** M5, M6, M7, S5 (positive case), the lock order and the step loop on
+  the sheet rows were confirmed on screen, and the screen showed five defects that are fixed.
+  The file-panel test was refused by the permission system and not worked around (QUESTIONS.md
+  I7). The checks are locked with the refuse-when-unsure rule: a sheet passes only on a marked
+  row, with every element in the app's own process and of a role the apps' real sheets use.
 
 ## D-0085 — Lock change: an override whose label needs no internal name gets the English label inserted (task 0124)
 

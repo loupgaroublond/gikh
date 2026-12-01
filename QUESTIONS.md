@@ -810,3 +810,19 @@ replaced. Removing it from history means rewriting `attempt-003` from that commi
 force-pushing, which the project rules forbid without your say. **Your call:** rewrite and
 force-push, or leave it.
 
+
+### I7. May an agent open the viewer's Open panel to read how a file panel looks to the screenshot helper?
+
+The W09 screen checks must never capture a system file panel (see I6). To tell a file panel from
+an app's own sheet, the checks' author wanted to open the viewer's Open panel once, read only
+the roles, subroles and identifiers of its elements (no titles, no capture) and cancel it. The
+permission system refused that step ("Sensitive Information Leakage") on 2026-12-01; the agent
+did not work around it and neither did I. Two tests are open because of it: the file-panel
+test of D-0095 and the viewer's no-document case.
+
+**Tentative answer, nothing waits:** the helper does not need the panel's signature. It allows a
+sheet only on a row marked as a sheet row, and only when every element of the sheet belongs to
+the app's own process and has a role the apps' real sheets use; anything else is refused. A
+system file panel is drawn by another process, so it should be refused, but that is not shown
+on a screen. **Your call:** approve the one read-only look at the panel, run it yourself, or
+leave the two tests open.
