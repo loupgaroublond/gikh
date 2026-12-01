@@ -1,0 +1,7 @@
+W07.1 on the prototype tree (includes gikh bridge --generate --check): PASS
+13 files: only imports, type aliases and forwarding members
+gikh bridge --forms: no violation in 13 generated files
+W07.1: every configured interface was read; 13 generated files hold only typealiases and forwarding members, and no struct, class, enum or actor
+
+W07.11 on the prototype tree: PASS (W07.11-prototype.log)
+Not run on the prototype tree, to save the allowance: W07.2 to W07.10, W04.11, W04.12, W06.6, W08.1 to W08.4.

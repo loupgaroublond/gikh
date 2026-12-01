@@ -1,0 +1,8 @@
+build: gikh and ביבליאָטעק
+pairs: 11 of 11 calls reach the English call's declaration
+scan: sin(_:), NSRange.init(_:in:) and App.init() are covered; nothing unresolved
+W07.11 passed
+
+real	2m7.772s
+user	1m14.867s
+sys	0m13.937s

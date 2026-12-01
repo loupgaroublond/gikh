@@ -1,0 +1,76 @@
+diff -r Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift proto/Sources/ביבליאָטעק/״אַרגומענט־צעגלידערער/״אַרגומענט־צעגלידערער.swift
+54a55,72
+> extension ArgumentParser::Flag where Value : ArgumentParser::EnumerableFlag {
+>     @_disfavoredOverload @_transparent public init(wrappedValue: Value, אויסשליסלעכקײט exclusivity: ArgumentParser::FlagExclusivity = .exclusive, הילף help: ArgumentParser::ArgumentHelp? = nil) {
+>         self.init(wrappedValue: wrappedValue, exclusivity: exclusivity, help: help)
+>     }
+> }
+> 
+> extension ArgumentParser::Flag {
+>     @_disfavoredOverload @_transparent public init<Element>(wrappedValue: [Element], הילף help: ArgumentParser::ArgumentHelp? = nil) where Value == [Element], Element : ArgumentParser::EnumerableFlag {
+>         self.init(wrappedValue: wrappedValue, help: help)
+>     }
+> }
+> 
+> extension ArgumentParser::Flag where Value == Swift::Bool {
+>     @_disfavoredOverload @_transparent public init(wrappedValue: Swift::Bool, נאָמען name: ArgumentParser::NameSpecification = .long, הילף help: ArgumentParser::ArgumentHelp? = nil) {
+>         self.init(wrappedValue: wrappedValue, name: name, help: help)
+>     }
+> }
+> 
+83a102,119
+>     }
+> }
+> 
+> extension ArgumentParser::Option where Value : ArgumentParser::ExpressibleByArgument {
+>     @_disfavoredOverload @_transparent public init(wrappedValue: Value, נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::SingleValueParsingStrategy = .next, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) {
+>         self.init(wrappedValue: wrappedValue, name: name, parsing: parsingStrategy, help: help, completion: completion)
+>     }
+> }
+> 
+> extension ArgumentParser::Option {
+>     @_disfavoredOverload @_transparent public init<T>(wrappedValue: Swift::_OptionalNilComparisonType, נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::SingleValueParsingStrategy = .next, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == T?, T : ArgumentParser::ExpressibleByArgument {
+>         self.init(wrappedValue: wrappedValue, name: name, parsing: parsingStrategy, help: help, completion: completion)
+>     }
+> }
+> 
+> extension ArgumentParser::Option {
+>     @_disfavoredOverload @_transparent public init<T>(wrappedValue: [T], נאָמען name: ArgumentParser::NameSpecification = .long, צעגלידערונג parsingStrategy: ArgumentParser::ArrayParsingStrategy = .singleValue, הילף help: ArgumentParser::ArgumentHelp? = nil, פֿאַרענדיקונג completion: ArgumentParser::CompletionKind? = nil) where Value == [T], T : ArgumentParser::ExpressibleByArgument {
+>         self.init(wrappedValue: wrappedValue, name: name, parsing: parsingStrategy, help: help, completion: completion)
+diff -r Sources/ביבליאָטעק/״יסוד/״יסוד.swift proto/Sources/ביבליאָטעק/״יסוד/״יסוד.swift
+5a6
+> @_exported import _DarwinFoundation1
+128a130,139
+> @available(macOS 10.9, iOS 7.0, watchOS 2.0, tvOS 9.0, visionOS 1.0, *)
+> @_transparent public func סינוס(_ x: Swift::Float) -> Swift::Float {
+>     _DarwinFoundation1::sin(x)
+> }
+> 
+> @available(macOS 10.9, iOS 7.0, watchOS 2.0, tvOS 9.0, visionOS 1.0, *)
+> @_transparent public func סינוס(_ x: Swift::Double) -> Swift::Double {
+>     _DarwinFoundation1::sin(x)
+> }
+> 
+906a918,939
+>     }
+> }
+> 
+> extension Foundation::NSRange {
+>     @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
+>     @_transparent public init<R, S>(_ region: R, אין target: S) where R : Swift.RangeExpression, S : Foundation.AttributedStringProtocol, R.Bound == Foundation.AttributedString.Index {
+>         self.init(region, in: target)
+>     }
+> }
+> 
+> extension Foundation::NSRange {
+>     @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
+>     @available(macOS 13, iOS 16, tvOS 16, watchOS 9, *)
+>     @_transparent public init?<S>(_ markdownSourcePosition: Foundation.AttributedString.MarkdownSourcePosition, אין target: S) where S : Swift.StringProtocol {
+>         self.init(markdownSourcePosition, in: target)
+>     }
+> }
+> 
+> extension Foundation::NSRange {
+>     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+>     @_transparent public init<R, S>(_ region: R, אין target: S) where R : Swift.RangeExpression, S : Swift.StringProtocol, R.Bound == Swift.String.Index {
+>         self.init(region, in: target)

@@ -1,0 +1,211 @@
+--- Sources/GikhCore/InterfaceReading.swift	2026-12-01 01:26:26
++++ proto/Sources/GikhCore/InterfaceReading.swift	2026-12-01 01:39:09
+@@ -175,6 +175,8 @@
+ 
+     /// Member declarations a parse diagnostic falls in: read as `unsupported-feature`.
+     var unsupportedDecls: Set<SyntaxIdentifier> = []
++    var hiddenTypeAliases: [String: [String]] = [:]
++    var propertyWrapperTypes: Set<String> = []
+     /// Names of hidden (non-public or underscored) protocols of this interface, and their
+     /// conformers (type paths in order of appearance).
+     var hiddenProtocols: Set<String> = []
+@@ -373,6 +375,9 @@
+             guard let info = TypeInfo(decl) else { return }
+             let full = path + [info.name]
+             declaredTypes[full.joined(separator: ".")] = info.kind
++            if info.attributes.contains(where: { $0.as(AttributeSyntax.self).map { Reader.attributeName($0) == "propertyWrapper" } ?? false }) {
++                propertyWrapperTypes.insert(full.joined(separator: "."))
++            }
+             if info.kind == "protocol", path.isEmpty, !(Reader.isPublic(info.modifiers) && !info.name.hasPrefix("_")) {
+                 hiddenProtocols.insert(info.name)
+             }
+@@ -381,6 +386,18 @@
+             }
+         }
+         for decl in top { visitType(decl, path: []) }
++        // PROTOTYPE 0138: `public typealias A = M._T` names the hidden type `_T` of this module.
++        for decl in top {
++            guard let alias = decl.as(TypeAliasDeclSyntax.self), Reader.isPublic(alias.modifiers),
++                alias.genericParameterClause == nil,
++                let (m, path) = resolve(alias.initializer.value), m == module, path.count == 1, path[0].hasPrefix("_")
++            else { continue }
++            let name = InterfaceReading.plain(alias.name)
++            guard !name.hasPrefix("_") else { continue }
++            var list = hiddenTypeAliases[path[0], default: []]
++            if !list.contains(name) { list.append(name) }
++            hiddenTypeAliases[path[0]] = list
++        }
+         // Conformances, in order of appearance.
+         func addConformances(_ clause: InheritanceClauseSyntax?, conformer: [String]) {
+             guard let clause else { return }
+@@ -578,6 +595,19 @@
+         else { return }
+         let extensionWhere = ext.genericWhereClause.map { InterfaceReading.fragment($0) }
+         let availability = Reader.availabilityAttributes(ext.attributes)
++        if m == module, path.count == 1, path[0].hasPrefix("_"), let aliases = hiddenTypeAliases[path[0]],
++            declaredTypes[path[0]] != "protocol"
++        {
++            for member in activeMembers(ext.memberBlock.members) {
++                for alias in aliases {
++                    readMember(member, context: Context(
++                        namespace: [group, alias], module: m, path: [alias], availability: availability,
++                        extensionWhere: extensionWhere, isProtocolBody: false, parentKind: declaredTypes[path[0]],
++                        parentIsPropertyWrapper: false, parentIsOpenClass: false))
++                }
++            }
++            return
++        }
+         // Members of a hidden protocol, projected onto each conformer (BG §6.1).
+         if m == module, path.count == 1, hiddenProtocols.contains(path[0]) || path[0].hasPrefix("_") {
+             let conformerPaths = conformers[path[0]] ?? []
+@@ -596,7 +626,8 @@
+         let kind = m == module ? declaredTypes[path.joined(separator: ".")] : nil
+         let context = Context(
+             namespace: [group] + path, module: m, path: path, availability: availability,
+-            extensionWhere: extensionWhere, isProtocolBody: false, parentKind: kind, parentIsPropertyWrapper: false,
++            extensionWhere: extensionWhere, isProtocolBody: false, parentKind: kind,
++            parentIsPropertyWrapper: m == module && propertyWrapperTypes.contains(path.joined(separator: ".")),
+             parentIsOpenClass: false)
+         for member in activeMembers(ext.memberBlock.members) { readMember(member, context: context) }
+     }
+--- Sources/GikhCore/BibliotekGenerating.swift	2026-12-01 01:26:26
++++ proto/Sources/GikhCore/BibliotekGenerating.swift	2026-12-01 01:45:50
+@@ -476,7 +476,7 @@
+     static func parameters(_ parameters: [ReadParameter], yiddishLabels: [String]) -> String {
+         zip(parameters, yiddishLabels).map { p, label in
+             var text = p.attributes.map { $0 + " " } ?? ""
+-            text += (p.label == "_" ? "_" : label) + " " + p.internalName + ": " + p.type
++            text += (p.label != "_" && label == p.internalName ? label : (p.label == "_" ? "_" : label) + " " + p.internalName) + ": " + p.type
+             if let value = p.defaultValue { text += " = " + value }
+             return text
+         }.joined(separator: ", ")
+--- Sources/GikhCore/ModeCFallbackContexts.swift	2026-12-01 01:26:26
++++ proto/Sources/GikhCore/ModeCFallbackContexts.swift	2026-12-01 01:59:18
+@@ -416,6 +416,31 @@
+             /// Which entries the call can match: module-level ones (of one module, or of any).
+             let moduleLevel: Bool
+             var module: String?
++            // PROTOTYPE 0140: a call of a library type's initializer whose labels are a variadic entry's.
++            if let reference = node.calledExpression.as(DeclReferenceExprSyntax.self), reference.argumentNames == nil,
++                let typeName = scalars(reference.baseName), let namespace = tables.uniqueTypeNamespace(typeName)
++            {
++                let labels: [TokenSyntax] = node.arguments.compactMap { $0.label }
++                if !labels.isEmpty {
++                    for entry in tables.variadics where entry.namespace.path == namespace && entry.english.baseName == "init" {
++                        let yiddishLabels = entry.yiddish.argumentLabels ?? []
++                        let englishLabels = entry.english.argumentLabels ?? []
++                        var labelRewrites: [(TokenSyntax, String)] = []
++                        var matches = true
++                        for token in labels {
++                            guard let text = modeB(token),
++                                let index = yiddishLabels.firstIndex(where: { HebrewText.sameScalars($0, text) }),
++                                index < englishLabels.count
++                            else { matches = false; break }
++                            labelRewrites.append((token, englishLabels[index]))
++                        }
++                        guard matches else { continue }
++                        for (token, label) in labelRewrites { rewrite(token, to: label, class: .variadic) }
++                        break
++                    }
++                }
++                return .visitChildren
++            }
+             if let reference = node.calledExpression.as(DeclReferenceExprSyntax.self), reference.argumentNames == nil {
+                 // A module the file imports from outside ביבליאָטעק may declare N itself.
+                 guard !own.importsOtherModule else { return .visitChildren }
+--- Sources/GikhCore/BibliotekManifest.swift	2026-12-01 01:26:26
++++ proto/Sources/GikhCore/BibliotekManifest.swift	2026-12-01 01:59:18
+@@ -187,6 +187,34 @@
+     /// `converter.toYiddish` (`_` stays `_`). An item any of whose names has a conversion issue is
+     /// left out.
+     public func variadicEntries(converter: NameConverter) -> [DictionaryEntry] {
++        var result = variadicEntriesOfUnwrapped(converter: converter)
++        var seen = Set(result.map { $0.namespace.path + " " + $0.english.text })
++        for item in unwrappedOverloads where item.gap == .variadic {
++            guard seen.insert(item.namespace.path + " " + item.english.text).inserted,
++                let wrapped = entries.first(where: { $0.namespace == item.namespace && $0.english == item.english })
++            else { continue }
++            result.append(DictionaryEntry(
++                dictionary: .bibliotek, namespace: item.namespace, english: item.english, yiddish: wrapped.yiddish, location: nil))
++        }
++        for item in incompleteFamilies where item.gap == .variadic {
++            guard !seen.contains(item.namespace.path + " " + item.english.text) else { continue }
++            seen.insert(item.namespace.path + " " + item.english.text)
++            var labels: [String] = []
++            var ok = true
++            for label in item.english.argumentLabels ?? [] {
++                if label == "_" { labels.append(label); continue }
++                let c = converter.toYiddish(label)
++                if c.issues.isEmpty { labels.append(c.text) } else { ok = false }
++            }
++            guard ok, item.english.baseName == "init" else { continue }
++            result.append(DictionaryEntry(
++                dictionary: .bibliotek, namespace: item.namespace, english: item.english,
++                yiddish: Signature(baseName: "", argumentLabels: labels), location: nil))
++        }
++        return result
++    }
++
++    func variadicEntriesOfUnwrapped(converter: NameConverter) -> [DictionaryEntry] {
+         unwrapped.compactMap { item in
+             guard item.reason == .variadic else { return nil }
+             func yiddish(_ english: String) -> String? {
+--- bibliotek/config.yaml	2026-12-01 01:26:27
++++ proto/bibliotek/config.yaml	2026-12-01 01:35:07
+@@ -4,7 +4,7 @@
+ groups:
+   - {english: Swift, modules: [Swift, _Concurrency, _StringProcessing], reexports: []}
+   - {english: ObjectiveC, modules: [ObjectiveC], reexports: [Swift]}
+-  - {english: Foundation, modules: [Foundation, CoreFoundation], reexports: [Swift, ObjectiveC, Observation]}
++  - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
+   - {english: Observation, modules: [Observation], reexports: [Swift]}
+   - {english: CoreGraphics, modules: [CoreGraphics], reexports: [Foundation]}
+   - {english: UniformTypeIdentifiers, modules: [UniformTypeIdentifiers], reexports: [Foundation]}
+@@ -24,6 +24,7 @@
+   - {module: Foundation, clang: true}
+   - {module: CoreFoundation, sdk: usr/lib/swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface}
+   - {module: CoreFoundation, clang: true}
++  - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
+   - {module: Observation, sdk: usr/lib/swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface}
+   - {module: CoreGraphics, sdk: System/Library/Frameworks/CoreGraphics.framework/Versions/A/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface}
+   - {module: CoreGraphics, clang: true}
+--- bibliotek/selection.yaml	2026-12-01 01:26:27
++++ proto/bibliotek/selection.yaml	2026-12-01 01:35:13
+@@ -49,11 +49,13 @@
+   - {namespace: ArgumentParser, english: Option}
+   - {namespace: ArgumentParser.Argument, english: "init(help:completion:)"}
+   - {namespace: ArgumentParser.Argument, english: "init(parsing:help:completion:)"}
++  - {namespace: ArgumentParser.Flag, english: "init(wrappedValue:name:help:)"}
+   - {namespace: ArgumentParser.AsyncParsableCommand, english: "run()"}
+   - {namespace: ArgumentParser.CommandConfiguration, english: "init(commandName:abstract:usage:discussion:version:shouldDisplay:subcommands:groupedSubcommands:defaultSubcommand:helpNames:aliases:)"}
+   - {namespace: ArgumentParser.NameSpecification, english: "customLong(_:withSingleDash:)"}
+   - {namespace: ArgumentParser.NameSpecification, english: shortAndLong}
+   - {namespace: ArgumentParser.Option, english: "init(name:parsing:help:completion:)"}
++  - {namespace: ArgumentParser.Option, english: "init(wrappedValue:name:parsing:help:completion:)"}
+   - {namespace: ArgumentParser.ParsableCommand, english: configuration}
+   - {namespace: Charts, english: AnnotationOverflowResolution}
+   - {namespace: Charts, english: AnnotationPosition}
+@@ -157,6 +159,7 @@
+   - {namespace: Foundation, english: NSAttributedString}
+   - {namespace: Foundation, english: NSMutableAttributedString}
+   - {namespace: Foundation, english: NSRange}
++  - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+   - {namespace: Foundation, english: NSSize}
+   - {namespace: Foundation, english: Predicate}
+   - {namespace: Foundation, english: ProcessInfo}
+@@ -170,6 +173,7 @@
+   - {namespace: Foundation, english: URLSession}
+   - {namespace: Foundation, english: UUID}
+   - {namespace: Foundation, english: UserDefaults}
++  - {namespace: Foundation, english: "sin(_:)"}
+   - {namespace: Foundation.Bundle, english: main}
+   - {namespace: Foundation.Bundle, english: "url(forResource:withExtension:)"}
+   - {namespace: Foundation.CGFloat, english: infinity}
+@@ -596,6 +600,7 @@
+   - {namespace: SwiftUI.Animation, english: spring}
+   - {namespace: SwiftUI.Animation, english: "spring(duration:bounce:blendDuration:)"}
+   - {namespace: SwiftUI.App, english: body}
++  - {namespace: SwiftUI.App, english: "init()"}
+   - {namespace: SwiftUI.Axis, english: Set, senses: {set: collection}}
+   - {namespace: SwiftUI.Axis, english: vertical}
+   - {namespace: SwiftUI.Axis.Set, english: horizontal}

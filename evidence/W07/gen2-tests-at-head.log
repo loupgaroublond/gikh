@@ -1,0 +1,32 @@
+Tue Dec  1 12:25:07 UTC 2026
+Added 5 files, modified 3 files, removed 0 files
+0
+^ not OK
+   1 scripts/checks/W07.11.sh
+   1 scripts/test-counts/T0138
+   1 scripts/test-counts/T0139
+   1 scripts/test-counts/T0140
+  20 Tests/Fixtures/T0138
+   6 Tests/Fixtures/T0139
+   6 Tests/Fixtures/T0140
+   1 Tests/GikhCoreTests/T0138_1_HiddenTypeAlias.swift
+   1 Tests/GikhCoreTests/T0138_2_OverlayModule.swift
+   1 Tests/GikhCoreTests/T0138_3_Library.swift
+   1 Tests/GikhCoreTests/T0138Support.swift
+   1 Tests/GikhCoreTests/T0139_1_PropertyWrapperExtensions.swift
+   1 Tests/GikhCoreTests/T0139_2_PropertyWrapperFamilies.swift
+   1 Tests/GikhCoreTests/T0139_3_Library.swift
+   1 Tests/GikhCoreTests/T0140_VariadicInitializer.swift
+Build complete! (8.76 sec)
+◇ Test run started.
+✘ Test run with 992 tests in 140 suites failed after 8.217 seconds with 74 issues.
+failed suites:
+✘ Suite T0138_1_HiddenTypeAlias
+✘ Suite T0138_3_Library
+✘ Suite T0139_1_PropertyWrapperExtensions
+✘ Suite T0139_2_PropertyWrapperFamilies
+✘ Suite T0139_3_Library
+✘ Suite T0140_VariadicInitializer
+✘ Suite T0141_OwnNameSyntactic
+issues outside T0138/T0139/T0140/T0141: 0
+Tue Dec  1 12:25:29 UTC 2026

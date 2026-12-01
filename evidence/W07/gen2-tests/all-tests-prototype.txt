@@ -1,0 +1,2 @@
+◇ Test run started.
+✔ Test run with 978 tests in 139 suites passed after 14.622 seconds.

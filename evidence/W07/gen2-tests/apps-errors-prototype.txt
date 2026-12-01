@@ -1,0 +1,6 @@
+cli: 0 errors
+swiftui: 0 errors
+charts: 0 errors
+swiftdata: 0 errors
+viewer: 0 errors
+total errors: 0 (all five: round trip exact, verify clean)

@@ -1,0 +1,18 @@
+13a14
+>   - "usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface"
+99a101,103
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:exclusivity:help:)", yiddish: "(wrappedValue:אויסשליסלעכקײט:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:help:)", yiddish: "(wrappedValue:הילף:)", kind: init}
+>   - {namespace: "ArgumentParser.Flag", english: "init(wrappedValue:name:help:)", yiddish: "(wrappedValue:נאָמען:הילף:)", kind: init}
+102a107
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", yiddish: "(wrappedValue:נאָמען:צעגלידערונג:הילף:פֿאַרענדיקונג:)", kind: init}
+219a225
+>   - {namespace: "Foundation", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
+310a317
+>   - {namespace: "Foundation.NSRange", english: "init(_:in:)", yiddish: "(_:אין:)", kind: init}
+929a937
+>   - {namespace: "SwiftUI.App", english: "init()", reason: no-rename-needed}
+939a948
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, interface: "bibliotek/interfaces/ArgumentParser.swiftinterface", line: 398}
+978a988
+>   - {namespace: "ArgumentParser.Option", english: "init(wrappedValue:name:parsing:help:completion:)", gap: deprecated, siblings: ["init(wrappedValue:name:parsing:help:completion:)"], shape: "init(wrappedValue:completion:)", interface: "bibliotek/interfaces/ArgumentParser.swiftinterface", line: 398}

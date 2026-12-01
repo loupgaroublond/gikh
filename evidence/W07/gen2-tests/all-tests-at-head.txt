@@ -1,0 +1,2 @@
+◇ Test run started.
+✘ Test run with 978 tests in 139 suites failed after 24.025 seconds with 32 issues.

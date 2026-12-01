@@ -1,0 +1,43 @@
+build: gikh and ביבליאָטעק
+Math.gikh:5:12: error: cannot find 'סינוס' in scope
+  |            `- error: cannot find 'סינוס' in scope
+Math.gikh:5:39: error: cannot find 'סינוס' in scope
+  |                          `- error: cannot find 'סינוס' in scope
+FAIL: Mode C of Math.swift does not type-check: Math.gikh:5:12: error: cannot find 'סינוס' in scope
+Range.gikh:4:42: error: incorrect argument label in call (have '_:אין:', expected '_:in:')
+  |                          `- error: incorrect argument label in call (have '_:אין:', expected '_:in:')
+FAIL: Mode C of Range.swift does not type-check: Range.gikh:4:42: error: incorrect argument label in call (have '_:אין:', expected '_:in:')
+Wrappers.gikh:8:22: error: extra argument 'wrappedValue' in call
+   |                `- error: extra argument 'wrappedValue' in call
+Wrappers.gikh:7:6: error: generic parameter 'Value' could not be inferred
+   |      `- error: generic parameter 'Value' could not be inferred
+Wrappers.gikh:10:6: error: extra arguments at positions #2, #3 in call
+FAIL: Mode C of Wrappers.swift does not type-check: Wrappers.gikh:8:22: error: extra argument 'wrappedValue' in call
+Container.gikh:5:16: error: no exact matches in call to initializer 
+   |                `- error: no exact matches in call to initializer 
+FAIL: Mode C of Container.swift does not type-check: Container.gikh:5:16: error: no exact matches in call to initializer 
+Math.swift:5	different	wrapper	neither	s:6Darwin3sinyS2dF
+Range.swift:4	different	wrapper	neither	s:So8_NSRangeV10FoundationE_2inABx_q_tcSXRzSyR_SS5IndexV5BoundRtzr0_lufc
+Wrappers.swift:4	same	wrapper	wrapper	s:14ArgumentParser0A0V7parsing4help10completionACySayqd__GGAA0A20ArrayParsingStrategyV_AA0A4HelpVSgAA14CompletionKindVSgtcAGRszAA013ExpressibleByA0Rd__lufc
+Wrappers.swift:7	different	wrapper	neither	s:14ArgumentParser6OptionVA2A013ExpressibleByA0RzlE12wrappedValue4name7parsing4help10completionACyxGx_AA17NameSpecificationVAA06SingleG15ParsingStrategyVAA0A4HelpVSgAA14CompletionKindVSgtcfc
+Wrappers.swift:10	different	wrapper	neither	s:14ArgumentParser4FlagVAASbRszlE12wrappedValue4name4helpACySbGSb_AA17NameSpecificationVAA0A4HelpVSgtcfc
+Wrappers.swift:13	different	wrapper	neither	s:14ArgumentParser4FlagVAASbRszlE12wrappedValue4name4helpACySbGSb_AA17NameSpecificationVAA0A4HelpVSgtcfc
+Wrappers.swift:16	different	wrapper	neither	s:14ArgumentParser6OptionVA2A013ExpressibleByA0RzlE12wrappedValue4name7parsing4help10completionACyxGx_AA17NameSpecificationVAA06SingleG15ParsingStrategyVAA0A4HelpVSgAA14CompletionKindVSgtcfc
+Wrappers.swift:19	same	wrapper	wrapper	s:14ArgumentParser6OptionV4name7parsing4help10completionACyqd__SgGAA17NameSpecificationV_AA26SingleValueParsingStrategyVAA0A4HelpVSgAA14CompletionKindVSgtcAHRszAA013ExpressibleByA0Rd__lufc
+Wrappers.swift:22	same	wrapper	wrapper	s:14ArgumentParser0A0VA2A013ExpressibleByA0RzlE4help10completionACyxGAA0A4HelpVSg_AA14CompletionKindVSgtcfc
+Container.swift:5	different	direct	neither	s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc
+Container.swift:9	same	any	wrapper	s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgSayAA0C13ConfigurationVGtKcfc
+FAIL: a Mode C call does not reach the declaration its English twin reaches: Math.swift:5 different wrapper neither
+FAIL: expected 11 compared calls
+the scan does not list Foundation sin(_:)
+Foundation.NSRange init(_:in:) is untranslated not-selected
+SwiftUI.App init() is untranslated not-selected; implements: requirement
+unresolved: ? sin(_:)
+the selection diff still asks for: - {namespace: Foundation.NSRange, english: "init(_:in:)"}
+the selection diff still asks for: - {namespace: SwiftUI.App, english: "init()"}
+FAIL: scan: the scan does not list Foundation sin(_:)
+Mode C of Math.swift does not type-check: Math.gikh:5:12: error: cannot find 'סינוס' in scope
+
+real	3m43.114s
+user	3m55.590s
+sys	0m34.429s

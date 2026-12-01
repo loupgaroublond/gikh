@@ -3225,3 +3225,40 @@ Newest entries are at the bottom. IDs are never reused.
   cannot tell the two apart. The A-against-B case is pinned only where A is a type the project
   declares. docs/tooling.md says so with the fix. 14 tests, 10 fail until the fix, so check
   W00.7 is red until task 0141 is implemented; the tags' commit `486d64c` is before them.
+
+## D-0111 — Tasks 0138 to 0140: the causes, the fixes chosen, and red tests locked (tentative until implemented and reviewed)
+
+- **Date:** 2026-12-01
+- **Decided by:** the tests author (tests-gen2), by measurement, accepted by the orchestrator;
+  `evidence/W07/gen2-tests-report.md` §§2 to 4 and §11
+- **Tasks:** 0138, 0139, 0140; new task 0144
+- **What was measured:** a throwaway prototype of the fixes below with one regeneration takes
+  the five apps from 18 Mode C compile errors to 0, all 941 existing tests still pass, and no
+  word is missing (`evidence/W07/gen2-tests/prototype.diff`, `apps-errors-prototype.txt`).
+- **Fixes chosen:**
+  1. Task 0138: `sin(Double)` is a Swift function of the overlay module `_DarwinFoundation1`
+     (ABI name `Darwin`); that module and its interface join the Foundation group of
+     `bibliotek/config.yaml` (plan Q13), and the function is selected. `NSRange(_:in:)`: one
+     reader rule, an extension of an underscored type counts under its public typealias (same
+     interface, extensions only, a public non-generic alias). `App.init()` is one selection
+     line, `no-rename-needed`.
+  2. Task 0139: the two `init(wrappedValue:…)` signatures of `Option` and `Flag` are selected
+     (the scan cannot see them: task 0144); the existing rule that keeps the label
+     `wrappedValue` in English also applies to initializers declared in extensions of a
+     property wrapper of the same interface; the emitter writes a parameter name once when
+     label and internal name are equal. A wrapper does serve a property-wrapper attribute, so
+     B→C needs no new context. The `NameSpecification.Element` members the plan named are not
+     needed.
+  3. Task 0140: the English call resolves to the variadic initializer, which cannot be wrapped.
+     B→C's `variadic` fallback context is extended to overloads recorded with `gap: variadic`:
+     the labels are written in English on the Yiddish type name. Measured: the same USR as the
+     English call.
+- **Red tests:** the 37 new tests are all active, because they need no new declaration; 20 fail
+  until the fix. Together with task 0141's ten, check W00.7 is red at the head until both
+  implementations merge. The tag candidate `486d64c` is before them.
+- **New check W07.11:** the apps' calls of these tasks reach the declarations their English
+  twins reach (11 of 11 on the prototype). It is a W07 check added after the tag candidate;
+  `w07-done` at `486d64c` is judged by the checks that exist at that commit.
+- **Predicted, to be done after the implementation:** the W08 goldens change again (config,
+  selection, manifest copies; `sin`, `NSRange.init(_:in:)` and `App.init()` become covered), a
+  reviewed lock change.
