@@ -3127,6 +3127,47 @@ Newest entries are at the bottom. IDs are never reused.
   `bibliotek/{manifest,selection,macros-and-selectors}.yaml` and
   `lexicon/{suggested,candidates}.yaml`; the scan outputs (`scan.table.txt`, `scan.yaml`,
   `scan.diff`; the cli's table and yaml do not change); `sources.sha256` of cli and viewer.
+  The 40 paths:
+  `Tests/Fixtures/W08/apps/charts/lexicon/candidates.yaml`
+  `Tests/Fixtures/W08/apps/charts/lexicon/suggested.yaml`
+  `Tests/Fixtures/W08/apps/charts/macros-and-selectors.yaml`
+  `Tests/Fixtures/W08/apps/charts/manifest.yaml`
+  `Tests/Fixtures/W08/apps/charts/scan.diff`
+  `Tests/Fixtures/W08/apps/charts/scan.table.txt`
+  `Tests/Fixtures/W08/apps/charts/scan.yaml`
+  `Tests/Fixtures/W08/apps/charts/selection.yaml`
+  `Tests/Fixtures/W08/apps/cli/lexicon/candidates.yaml`
+  `Tests/Fixtures/W08/apps/cli/lexicon/suggested.yaml`
+  `Tests/Fixtures/W08/apps/cli/macros-and-selectors.yaml`
+  `Tests/Fixtures/W08/apps/cli/manifest.yaml`
+  `Tests/Fixtures/W08/apps/cli/scan.diff`
+  `Tests/Fixtures/W08/apps/cli/selection.yaml`
+  `Tests/Fixtures/W08/apps/cli/sources.sha256`
+  `Tests/Fixtures/W08/apps/swiftdata/lexicon/candidates.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/lexicon/suggested.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/macros-and-selectors.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/manifest.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/scan.diff`
+  `Tests/Fixtures/W08/apps/swiftdata/scan.table.txt`
+  `Tests/Fixtures/W08/apps/swiftdata/scan.yaml`
+  `Tests/Fixtures/W08/apps/swiftdata/selection.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/lexicon/candidates.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/lexicon/suggested.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/macros-and-selectors.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/manifest.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/scan.diff`
+  `Tests/Fixtures/W08/apps/swiftui/scan.table.txt`
+  `Tests/Fixtures/W08/apps/swiftui/scan.yaml`
+  `Tests/Fixtures/W08/apps/swiftui/selection.yaml`
+  `Tests/Fixtures/W08/apps/viewer/lexicon/candidates.yaml`
+  `Tests/Fixtures/W08/apps/viewer/lexicon/suggested.yaml`
+  `Tests/Fixtures/W08/apps/viewer/macros-and-selectors.yaml`
+  `Tests/Fixtures/W08/apps/viewer/manifest.yaml`
+  `Tests/Fixtures/W08/apps/viewer/scan.diff`
+  `Tests/Fixtures/W08/apps/viewer/scan.table.txt`
+  `Tests/Fixtures/W08/apps/viewer/scan.yaml`
+  `Tests/Fixtures/W08/apps/viewer/selection.yaml`
+  `Tests/Fixtures/W08/apps/viewer/sources.sha256`
 - **Why:** the goldens hold copies of the library configuration, which the generator round
   changed, and the scan outputs that follow from it: `Foundation UserDefaults`,
   `UserDefaults.set(_:forKey:)`, `UserDefaults.standard` and
