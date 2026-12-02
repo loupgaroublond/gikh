@@ -3517,3 +3517,13 @@ Newest entries are at the bottom. IDs are never reused.
   also the smaller change to locked files and to the design's wrapper rule.
 - **Tentative because:** it adds a generated file to every app's build, which the design does
   not describe; the user may prefer option 1, or both. QUESTIONS.md I9.
+
+## D-0121 — Up to four lanes until 2026-12-02T16:20Z, then one again
+
+- **Date:** 2026-12-02
+- **Decided by:** the user ("you can go faster during this usage limit window and the next one,
+  until the reset at 8:20am pacific time, then back to slow pace"), 06:40Z
+- **Decision:** until 16:20Z (8:20am Pacific) up to four agent lanes run at once (the machine's
+  cap for heavy builds, D-0091). No new lane is started after about 15:30Z unless it is the only
+  one; from 16:20Z the rule of D-0110 (one lane) holds again. Every lane still writes its report
+  early, because a cut-off inside the window is still possible.

@@ -164,12 +164,15 @@ files (`evidence/W07/0106-review.md`, `evidence/W08/0121-review.md`). Each lane'
 report file say where it stood.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
-unattended"). One agent lane works at a time (D-0110); my own shell runs go beside it. As of
-2026-12-02T06:25Z:
+unattended"). Up to four agent lanes work at a time until 2026-12-02T16:20Z (D-0121, the user's word), then one again (D-0110); my own shell runs go beside them. As of
+2026-12-02T06:50Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | tests-0146b | the only lane (D-0110): tests for task 0146 as decided in D-0120 (anchors in the app module) and for task 0155 (the plugin adds no implicit imports), which share one mechanism. Successor of tests-0146, which delivered the diagnosis (`evidence/W09/0146-diagnosis-report.md`) and stopped at its context limit; the held files in the workspace still pin the rejected fix until reworked | `.worktrees/t0146-tests` | `evidence/W09/0146-0155-tests-report.md` | 2026-12-02T09:30Z (cut off by the usage limit at 05:39Z while still reading; resumed 06:22Z) |
+| tests-0151 | task 0151: the compiler crash on the wrappers of CoreGraphics struct fields (swiftui, charts): confirm the cause on the real generator, the general rule, a deeper check than type-checking, held tests | `.worktrees/t0151-tests` | `evidence/W09/0151-tests-report.md` | 2026-12-02T09:45Z |
+| diag-0147 | tasks 0147 and 0153: every differing line of W09x.11 on swiftdata, cli and viewer put in a class (real, harmless, artefact) with fixes or proposed lock changes; what witnesses `Pane.id` in the viewer | `.worktrees/t0147-diag` | `evidence/W09/0147-0153-diagnosis-report.md` | 2026-12-02T09:45Z |
+| reviewer-0138 | the independent review of tasks 0138 to 0141 (D-0115), with mutation experiments | `.worktrees/rev-0138`, read-only | `evidence/W08/0138-0141-review.md` | 2026-12-02T09:45Z |
 | (waits for the screen; locked again since about 06:20Z) | done while it was open: the tags (D-0119); cli W09a.7 and W09a.9 pass, W09a.8 has one wrapped help line (task 0154). The four GUI apps' W09x.8 and W09x.9 need a Yiddish build first (tasks 0146, 0151, 0155). The English evidence waits for QUESTIONS I8 and tasks 0150, 0154 | — | — | when an app builds and the screen is open |
 | (queued, one at a time) | swiftdata is converted (D-0117); its failing non-GUI checks are next for the lane: W09d.7 (link error: the opaque result types of the wrappers of `tag(_:includeOptional:)` and `task(name:priority:file:line:_:)`), W09d.11 (58 lines resolve differently), W09d.10 (one report row, and the fallback table in this file). W09d.2 and W09d.3 wait for the English evidence (screen, QUESTIONS I8). Then convert the other apps for good, one at a time, in the plan's order (swiftdata, viewer, swiftui, charts, cli), each with its non-GUI W09 checks; the independent review of tasks 0138 to 0141 (D-0115); task 0131 (rule H2); tasks 0142, 0143, 0144, 0135, 0136, 0137, 0122 | — | — | as the lane frees up |
 
