@@ -1,0 +1,13 @@
+# check.sh 2026-12-02T02:53:19Z commit f109fc8c6a24d1bb18b7d869c9647d9b8f44f928 tree DIRTY
+PASS W09d.1 Examples/swiftdata/CHECKLIST.md has a row for every area the design lists, and every cited <Stem>.gikh:N location exists and holds the API names the row names
+FAIL W09d.10 every English fallback in Examples/swiftdata's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — W09x.10: 2 problems; first: 1 report rows name no Latin token of Mode C; first: LibraryStore:37: for (full log: .build/check-logs/W09d.10.log)
+FAIL W09d.11 every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09d.11: 58 source lines resolve to other declarations in Mode C than in Mode A; first: BookDetailView:8 resolves differently (Mode A: -; Mode C: Swift._allocateUninitializedArray<A>(Builtin.Word) -> ([A], Builtin.RawPointer)) (full log: .build/check-logs/W09d.11.log)
+PASS W09d.12 every protocol requirement of Examples/swiftdata is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+FAIL W09d.2 the Mode A original of swiftdata built without warnings and launched (log, 10 s, screenshot), and evidence/W09/swiftdata/mode-a-sources.sha256 equals Examples/swiftdata/mode-a.sha256 — evidence/W09/swiftdata/mode-a-build.log does not exist (a full xcodebuild log of the original; the -tail.log files are not enough) (full log: .build/check-logs/W09d.2.log)
+FAIL W09d.3 gikh to-english of Examples/swiftdata reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — Examples/swiftdata/mode-a.sha256 differs from evidence/W09/swiftdata/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09d.2's evidence (§1.4) (full log: .build/check-logs/W09d.3.log)
+PASS W09d.4 the source directories of Examples/swiftdata hold only .gikh files, git tracks no .swift there, and nothing but .build/ holds Swift or a project
+PASS W09d.5 no Latin letter in the code or comments of Examples/swiftdata's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees
+PASS W09d.6 gikh verify passes on every .gikh file of Examples/swiftdata and gikh fmt changes none
+FAIL W09d.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/swiftdata's .gikh files, and the generated Mode C is gikh to-hybrid's — build.sh swiftdata mode-b failed: build.sh: xcodebuild failed (exit 65) (full log: .build/check-logs/W09d.7.log)
+# 5 passed, 5 failed
+exit 1

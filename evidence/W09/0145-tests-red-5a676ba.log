@@ -1,0 +1,14 @@
+◇ Test run started.
+✔ Test theFactsFileAndTheOptOutTogetherAreAUsageError() passed after 1.197 seconds.
+✔ Test theEnglishProgramPrintsWhatIsExpected() passed after 1.197 seconds.
+✘ Test withoutTheFactsTheSameSourceCompilesAndMeansSomethingElse() failed after 1.197 seconds with 3 issues.
+✔ Test anInputThatCannotBeReadAsModeBStillFailsTheRun() passed after 1.197 seconds.
+✘ Test theOptOutGivesTheConversionWithEmptyFacts() failed after 1.242 seconds with 5 issues.
+✘ Test aDirectoryConvertedByDefaultMeansWhatTheEnglishMeans() failed after 1.728 seconds with 1 issue.
+✘ Test theSourceMapIsThatOfTheConversionWithFacts() failed after 2.040 seconds with 5 issues.
+✘ Test aDirectoryIsConvertedWithTheFactsOfItsFiles() failed after 2.762 seconds with 9 issues.
+✔ Test theFactsAreThoseOfTheFilesGivenOnly() passed after 2.772 seconds.
+✘ Test severalFileArgumentsAreOneTarget() failed after 2.809 seconds with 6 issues.
+✘ Test theFallbackReportIsThatOfTheConversionWithFacts() failed after 2.852 seconds with 7 issues.
+✔ Test aSingleFileIsConvertedWithItsOwnFacts() passed after 5.642 seconds.
+✘ Test run with 13 tests in 2 suites failed after 5.642 seconds with 36 issues.

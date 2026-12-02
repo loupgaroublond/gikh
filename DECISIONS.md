@@ -3404,3 +3404,34 @@ Newest entries are at the bottom. IDs are never reused.
   checks that convert a whole directory (W09x.7, .10, .11).
 - **Tentative because:** the tests author may find a caller for which computing the facts is
   wrong (the build plugin passes its own, which stays as it is).
+
+## D-0117 — Task 0145 tests: finished and corrected by the orchestrator; swiftdata's first conversion
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator
+- **Problem:** the tests author of task 0145 was cut off by the usage limit with its fixtures,
+  two suites and a prototype written, and nothing run or reported. One lane at a time (D-0110)
+  makes a replacement agent expensive for what was left: two test runs and a report.
+- **Decision:**
+  1. The orchestrator ran the suites itself (shell, no agent): 7 of 13 fail at `5a676ba`, 13 of
+     13 pass with the author's prototype. Report: `evidence/W09/0145-tests-report.md`.
+  2. One assertion was corrected before locking: the source-map test demanded no `fallback` row
+     at all, but `דרוקן` → `print` always falls back (variadic). It now names the four
+     cross-file names the task is about. The test was not locked, so this is no lock change.
+  3. The tests are locked (14 files: `Tests/Fixtures/T0145/`, three files in
+     `Tests/GikhCoreTests/`, `scripts/test-counts/T0145`). Expected total 1005, of which 7 are
+     red until the implementation.
+  4. The review suspicion is real and pinned: without facts a two-file program compiles without a
+     warning and prints `1 1 n` instead of `2 2 own`. D-0116 therefore stands; its "tentative"
+     now only covers the option's name, `--no-target-facts`, which the tests fix.
+  5. The implementer is a separate agent and does not start from the prototype's author's
+     context; the prototype is in the repository as evidence that the tests can pass, and the
+     implementer may use or discard it.
+  6. `Examples/swiftdata` is converted (10 files, no name left English) and committed although
+     three of its non-GUI checks fail (W09d.7 link error on two SwiftUI wrappers, W09d.10 one
+     report row, W09d.11 58 lines), so that the lane that fixes them works on committed input.
+     The conversion is mechanical and is redone whenever a word or the library changes.
+- **Why:** nothing in the handover forbids the orchestrator running tests; it forbids the
+  implementer writing its own tests, and that separation is kept.
+- **Tentative because:** the user may prefer that the orchestrator never touches test text, even
+  unlocked. The correction is one assertion and is described in the report.

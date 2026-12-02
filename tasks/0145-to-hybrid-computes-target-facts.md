@@ -8,8 +8,8 @@ priority = 1
 owner = ""
 depends_on = ["0134"]
 created = 2026-12-01T14:20:00Z
-updated = 2026-12-01T14:20:00Z
-evidence = ["evidence/W00/review-25-d0113.md"]
+updated = 2026-12-02T03:45:00Z
+evidence = ["evidence/W00/review-25-d0113.md", "evidence/W09/0145-tests-report.md"]
 closed_reason = ""
 +++
 
@@ -28,3 +28,10 @@ errors in three example apps; possibly a silent change of meaning, see D-0098).
 - The locked helpers `scripts/examples/tcpf.sh`, `check-7.sh`, `parity.sh` and `check-10.sh` then
   convert with facts without being changed; say so with a run.
 - docs/b-to-c.md and D-0096 choice 2 are updated.
+
+## Notes
+
+2026-12-02: tests written and locked (D-0117): `T0145_1_ToHybridComputesFacts` (10) and
+`T0145_2_Meaning` (3); 7 red at the head, 13 green with `evidence/W09/0145-prototype.diff`. The
+second criterion is met: the silent change of meaning exists and is pinned. Open: the
+implementation, the run of the four locked helpers, docs/b-to-c.md and D-0096 choice 2.

@@ -164,16 +164,20 @@ files (`evidence/W07/0106-review.md`, `evidence/W08/0121-review.md`). Each lane'
 report file say where it stood.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
-unattended"). About two agent lanes work at a time (D-0094); every lane has a report file and a
-background watcher that wakes the orchestrator. As of 2026-12-01T14:10Z:
+unattended"). One agent lane works at a time (D-0110); my own shell runs go beside it. As of
+2026-12-02T03:50Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-d0104 | the only lane (D-0110): three lock-change reviews. D-0112: check W07.8 reads a parameter written with one name. D-0113: check W09.0 computes the target facts before converting. D-0114: the W08 goldens after the generator round of tasks 0138 to 0140 (28 files). The proposals are in `$CLAUDE_JOB_DIR/tmp/lockchange-d0112`, `-d0113`, `-d0114`; each passed a full run of mine at `8cb0992` | read-only | `evidence/W00/review-24-d0112.md`, `review-25-d0113.md`, `review-26-d0114.md` | 17:00Z |
-| (waits for the screen) | `w07-done` and `w08-done` at `486d64c`: every non-GUI check through W08 passes there; the three GUI checks W01.6, W01.8, W04.4b have to pass at that commit too. Also for the screen: the viewer's English evidence after D-0102, the apps' `screens.tsv` coordinates, and every W09x.8 and W09x.9 | — | — | when the screen is unlocked |
-| (queued, one at a time) | apply the three lock changes; then convert the apps for good, one at a time, in the plan's order (swiftdata, viewer, swiftui, charts, cli), each with its non-GUI W09 checks; the independent review of tasks 0138 to 0141 (D-0115); task 0131 (rule H2); tasks 0142, 0143, 0144, 0135, 0136, 0137, 0122 | — | — | as the lane frees up |
+| impl-0145 | the only lane (D-0110): task 0145, implementation. The tests are locked (D-0117): 13 tests, 7 red at the head. Then the run of the four locked helpers, docs/b-to-c.md and D-0096 choice 2 | `.worktrees/t0145-impl` | `evidence/W09/0145-impl-report.md` | 2026-12-02T06:00Z |
+| (waits for the screen) | `w07-done` and `w08-done` at `486d64c`: every non-GUI check through W08 passes there; the three GUI checks W01.6, W01.8, W04.4b have to pass at that commit too. Also for the screen: the viewer's and the cli's English evidence after D-0102, the apps' `screens.tsv` coordinates, and every W09x.8 and W09x.9 | — | — | when the screen is unlocked |
+| (queued, one at a time) | swiftdata is converted (D-0117); its failing non-GUI checks are next for the lane: W09d.7 (link error: the opaque result types of the wrappers of `tag(_:includeOptional:)` and `task(name:priority:file:line:_:)`), W09d.11 (58 lines resolve differently), W09d.10 (one report row, and the fallback table in this file). W09d.2 and W09d.3 wait for the English evidence (screen, QUESTIONS I8). Then convert the other apps for good, one at a time, in the plan's order (swiftdata, viewer, swiftui, charts, cli), each with its non-GUI W09 checks; the independent review of tasks 0138 to 0141 (D-0115); task 0131 (rule H2); tasks 0142, 0143, 0144, 0135, 0136, 0137, 0122 | — | — | as the lane frees up |
 
-Done since the last table: tasks 0138 to 0141 are implemented and merged (D-0111, D-0115): 992 tests pass in my run at `8cb0992`, and check W09.0 passes all three gates there with its helper corrected as D-0113 proposes: every app's Mode C type-checks with 0 errors, no word is missing, the scan has no `+` line. Until the lock changes are applied the head shows W07.8 failing and W09.0 with five type errors, both from the check scripts. Head `2722aaa`; 1090 locked files. Waiting for the user: QUESTIONS.md I7, I8, C13.
+Done since the last table: the three lock changes D-0112, D-0113 and D-0114 are reviewed and
+applied; every non-GUI check passes at `5a676ba` (87 of 87, W07.8, W08.1 and W09.0 among them:
+`evidence/W09/check-non-gui-5a676ba.log`); 992 tests pass (my run at `8cb0992`); 1090 locked
+files. The usage limit stopped all agent work from 2026-12-01 14:28Z to about 01:00Z. Waiting for
+the user: QUESTIONS.md I7, I8, C13.
 
 **W09 is planned (`docs/w09-test-plan.md`, D-0073).** Measured at the head by the design agent: the five apps go to Yiddish and back byte for byte (42 of 42 files); their Mode C has 134 per-file compile errors, 65 once the prepared words and the four types are in; the plan maps each of the 65 to a work item (P1 to P15). No app is converted for good until check W09.0 shows 0 errors. Lanes L1 and L2 are running, L5 has delivered; L6 (the `Examples/` skeletons) starts when disk allows; L0 (launching the English originals) follows the W05 rerun.
 
