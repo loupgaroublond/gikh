@@ -1,0 +1,2 @@
+״גיך־ו״י.o	(extension in SwiftUI):SwiftUI.View.tag<A where A1: Swift.Hashable>(_: A1, includeOptional: Swift.Bool) -> some
+״גיך־ו״י.o	(extension in SwiftUI):SwiftUI.View.task(name: Swift.String?, priority: Swift.TaskPriority, file: Swift.String, line: Swift.Int, _: __owned @isolated(any) () async -> ()) -> some

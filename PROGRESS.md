@@ -165,11 +165,11 @@ report file say where it stood.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). One agent lane works at a time (D-0110); my own shell runs go beside it. As of
-2026-12-02T05:40Z:
+2026-12-02T06:00Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| tests-0146 | the only lane (D-0110): task 0146. Its diagnosis is delivered (`evidence/W09/0146-diagnosis-report.md` in its workspace: cause, the two affected originals, two fixes). Now reworking its held tests for the fix chosen in D-0120 (anchors in the app module, Debug and Release). An implementer follows | `.worktrees/t0146-tests` | the same file, section "Rework for D-0120" | 2026-12-02T08:30Z |
+| tests-0146b | the only lane (D-0110): tests for task 0146 as decided in D-0120 (anchors in the app module) and for task 0155 (the plugin adds no implicit imports), which share one mechanism. Successor of tests-0146, which delivered the diagnosis (`evidence/W09/0146-diagnosis-report.md`) and stopped at its context limit; the held files in the workspace still pin the rejected fix until reworked | `.worktrees/t0146-tests` | `evidence/W09/0146-0155-tests-report.md` | 2026-12-02T09:00Z |
 | orchestrator (GUI queue, screen open since 05:05Z) | done: the tags (D-0119); cli W09a.7 and W09a.9 pass, W09a.8 has one wrapped help line (task 0154). No other app builds in Yiddish yet (tasks 0146, 0151, 0152), so their W09x.8 and W09x.9 wait for those. The English evidence waits for QUESTIONS I8 and tasks 0150, 0154 (both change originals) | main checkout, under `gui.lock` | — | — |
 | (queued, one at a time) | swiftdata is converted (D-0117); its failing non-GUI checks are next for the lane: W09d.7 (link error: the opaque result types of the wrappers of `tag(_:includeOptional:)` and `task(name:priority:file:line:_:)`), W09d.11 (58 lines resolve differently), W09d.10 (one report row, and the fallback table in this file). W09d.2 and W09d.3 wait for the English evidence (screen, QUESTIONS I8). Then convert the other apps for good, one at a time, in the plan's order (swiftdata, viewer, swiftui, charts, cli), each with its non-GUI W09 checks; the independent review of tasks 0138 to 0141 (D-0115); task 0131 (rule H2); tasks 0142, 0143, 0144, 0135, 0136, 0137, 0122 | — | — | as the lane frees up |
 
