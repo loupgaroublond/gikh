@@ -1,0 +1,6 @@
+6 DIFF 
+   en: ['s:9SwiftData14ModelContainerC3for14configurationsAcA6SchemaC_SayAA0B18StoreConfiguration_pGtKcfc', 's:9SwiftData18ModelConfigurationV20isStoredInMemoryOnlyACSb_tcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC0016____rjdDhihBbdjJcE0010fdbpFcEdxa0022fdbbvAeclvEaeHdslsIaeyAcA6SchemaC_SayAA0B18StoreConfiguration_pGtKcfc', 's:9SwiftData18ModelConfigurationV20isStoredInMemoryOnlyACSb_tcfc']
+10 DIFF 
+   en: ['s:9SwiftData14ModelContainerC3OwnE3forAcA6SchemaC_tKcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc']

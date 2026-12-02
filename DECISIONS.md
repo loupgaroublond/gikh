@@ -3632,3 +3632,23 @@ Newest entries are at the bottom. IDs are never reused.
   through the real runner. I read the case table and reran the checks (below).
 - **Follow-up:** the planted differences are not in the tree; they become locked fixtures of
   the helper (task 0162). P5 and P6 stay with task 0160.
+
+## D-0125 — The review of tasks 0138 to 0141 disagrees on 0140; the tags stand; fix before w09-done
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on `evidence/W08/0138-0141-review.md` (reviewer-0138,
+  independent)
+- **Finding:** task 0140's variadic fallback (D-0115, rule B) decides by the library's
+  declarations alone. Where the program declares its own initializer in an extension of the
+  library type, the English reaches the program's and Mode C silently reaches the library's
+  variadic one. Three should-fix findings beside it (tasks 0164 to 0166).
+- **Decision:**
+  1. `w07-done` and `w08-done` stay where they are: every check of both waypoints passes at the
+     reviewed commit, and no example app or fixture has the case. The review came after the
+     tags; that order was my choice when the GUI became available, and it is the weaker order.
+  2. Task 0163 is priority 1 and a condition of `w09-done`, with the review's other findings
+     (0164, 0165). Task 0166 (loud compile errors) may instead become a documented limit.
+  3. The direction of the fix is fixed: Mode C reaches what the English reaches, or the
+     conversion fails loudly. The rule itself is decided when the tests lane (tests-0163)
+     reports the neighbouring cases.
+  4. The `wrappedValue` label in Mode B is question I10, tentatively left.

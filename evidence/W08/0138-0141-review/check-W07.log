@@ -1,0 +1,20 @@
+Wed Dec  2 06:50:17 UTC 2026
+# check.sh 2026-12-02T06:50:17Z commit 488b77991af494ab60c19fe81451ce8da5f04e5f tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor)
+FAIL W07.1 — this check changed files in the working tree; checks must leave the tree as they found it
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init()
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS W07.3 dictionary 2 derived from the generated sources equals the manifest, with no duplicates per namespace or signature
+PASS W07.4 every Yiddish word in the generated names and in dictionary 5 is in canonical or suggested
+PASS W07.5 every symbol the examples use is wrapped or has a fallback task
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures
+PASS W07.7 the SDK diff of two fixture versions of an interface lists exactly the added and removed symbols
+PASS W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous
+PASS W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 14 passed, 1 failed
+exit=1
+Wed Dec  2 07:03:07 UTC 2026

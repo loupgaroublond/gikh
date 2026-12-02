@@ -854,3 +854,17 @@ two originals once; this links in Debug and Release and leaves ביבליאָט�
 describes it. The alternative makes those two wrappers real calls (`@inline(never)`): simpler,
 but a Release build of an app that uses them does not link. **Your call:** keep the anchors,
 take the alternative and accept Debug-only for now, or something else.
+
+### I10. `wrappedValue` stays English in Mode B when written out: acceptable?
+
+Found by the review of tasks 0138 to 0141 (`evidence/W08/0138-0141-review.md`, note N5).
+`wrappedValue` is a label the compiler itself names, so D-0116 let it stay English in four
+Yiddish signatures of the dictionary. The attribute form (`@Option(...) var x = 5`) never shows
+it. But a program that writes the call out, `Option(wrappedValue: 5, name: .shortAndLong, help:
+"…")`, gets `wrappedValue:` in its Mode B, `gikh to-yiddish` gives no warning, and `gikh verify`
+accepts it. That is English in Mode B, which the rules say means something is missing.
+
+No example app writes it out. **Tentative:** leave it, and count it as a known English
+fallback in the fallback report rather than a silent one (to be done with task 0148). The
+alternative is a Yiddish word for the label, which only you can add, and a B→C rule that
+writes `wrappedValue` back.

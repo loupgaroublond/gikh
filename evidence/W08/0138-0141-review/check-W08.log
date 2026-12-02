@@ -1,0 +1,12 @@
+Wed Dec  2 07:03:07 UTC 2026
+# check.sh 2026-12-02T07:03:07Z commit 488b77991af494ab60c19fe81451ce8da5f04e5f tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture
+PASS W08.4 gikh bridge --generate --check finds the committed ביבליאטעק byte-identical to what the generator makes, also under another locale, time zone and checkout path, and writes nothing
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 7 passed, 0 failed
+exit=0
+Wed Dec  2 07:17:39 UTC 2026

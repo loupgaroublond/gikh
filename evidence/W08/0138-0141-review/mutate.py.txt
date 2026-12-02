@@ -1,0 +1,44 @@
+import sys,subprocess,shutil,os
+S,W=sys.argv[1],sys.argv[2]
+C=S+"/copy"
+G="Sources/GikhCore/"
+M=[
+("M1","InterfaceReading.swift",'guard name.hasPrefix("_"), let kind = declaredTypes[name] else { return false }','guard let kind = declaredTypes[name] else { return false }'),
+("M2","InterfaceReading.swift",'guard let alias = decl.as(TypeAliasDeclSyntax.self), Reader.isPublic(alias.modifiers),','guard let alias = decl.as(TypeAliasDeclSyntax.self),'),
+("M3","InterfaceReading.swift",'!Reader.hasSPI(alias.attributes), alias.genericParameterClause == nil,','!Reader.hasSPI(alias.attributes),'),
+("M4","InterfaceReading.swift",'parentIsPropertyWrapper: m == module && propertyWrapperTypes.contains(path.joined(separator: ".")),','parentIsPropertyWrapper: true,'),
+("M5","LexiconCheck.swift",'e == "wrappedValue" && y == "wrappedValue" ? "_" : y','e == y ? "_" : y'),
+("M5b","LexiconCheck.swift",'guard entry.english.baseName == "init", let english = entry.english.argumentLabels,','guard let english = entry.english.argumentLabels,'),
+("M6","BibliotekGenerating.swift",'(first == p.internalName ? first : first + " " + p.internalName)','(first + " " + p.internalName)'),
+("M7","ModeCFallbackContexts.swift",'let name = scalars(reference.baseName), !declared.contains(name),\n                let namespace = tables.uniqueTypeNamespace(name)','let name = scalars(reference.baseName),\n                let namespace = tables.uniqueTypeNamespace(name)'),
+("M8","ModeCFallbackContexts.swift",'guard !labels.isEmpty else { return false }\n            for entry in tables.variadics\n','for entry in tables.variadics\n'),
+("M9","ModeCFallbackContexts.swift",'where entry.english.baseName == "init" && HebrewText.sameScalars(entry.namespace.path, namespace) {','where entry.english.baseName == "init" && !namespace.isEmpty {'),
+("M10","BibliotekManifest.swift",'for item in incompleteFamilies where item.gap == .variadic {\n            add(item.namespace, item.english, wrappedFirst: true)\n        }\n','' ),
+("M11","SyntacticScanner.swift",'Set(extensionStatics.filter { item in item.type.map { !concreteTypes.contains($0) } ?? true }.map(\\.name))','Set(extensionStatics.map(\\.name))'),
+("M12","SyntacticScanner.swift",'guard modifiers.contains(where: { $0.name.tokenKind == .keyword(.static) || $0.name.tokenKind == .keyword(.class) })\n        else { return }\n','guard modifiers.count >= 0 else { return }\n'),
+("M13","SyntacticScanner.swift",'if current.is(StructDeclSyntax.self) || current.is(ClassDeclSyntax.self) || current.is(EnumDeclSyntax.self)\n                || current.is(ActorDeclSyntax.self) || current.is(ProtocolDeclSyntax.self)\n                || current.is(CodeBlockSyntax.self) || current.is(ClosureExprSyntax.self)\n            {\n                return\n            }\n',''),
+("M14","ModeCFallbackContexts.swift",'guard let labelRewrites = englishLabels(of: entry, for: labels) else { continue }\n                for (token, label) in labelRewrites { rewrite(token, to: label, class: .variadic) }\n                return true','guard let labelRewrites = englishLabels(of: entry, for: labels) else { continue }\n                for (token, label) in labelRewrites { rewrite(token, to: label, class: .override) }\n                return true'),
+("M15","BibliotekManifest.swift",'let wrapped = wrappedFirst\n                ? entries.first','let wrapped = !wrappedFirst\n                ? entries.first'),
+]
+only=sys.argv[3:]
+out=open(S+"/mutations.tsv","a")
+for name,f,old,new in M:
+    if only and name not in only: continue
+    src=W+"/"+G+f; dst=C+"/"+G+f
+    text=open(src,encoding="utf-8").read()
+    if text.count(old)!=1:
+        out.write("%s\t%s\tNOT APPLIED (%d matches)\n"%(name,f,text.count(old))); out.flush(); continue
+    open(dst,"w",encoding="utf-8").write(text.replace(old,new))
+    b=subprocess.run(["swift","build","--build-tests"],cwd=C,capture_output=True,text=True)
+    if b.returncode!=0:
+        res="BUILD FAILED: "+" | ".join([l for l in b.stdout.splitlines() if "error:" in l][:2])
+    else:
+        t=subprocess.run(["swift","test","--skip-build","--filter","T0138|T0139|T0140|T0141|T0130"],cwd=C,capture_output=True,text=True)
+        lines=(t.stdout+t.stderr).splitlines()
+        failed=sorted({l.split(" ")[2] for l in lines if l.startswith("✘ Test ") and " failed " in l})
+        summary=[l for l in lines if "Test run with" in l][-1:] 
+        res=("CAUGHT by "+", ".join(failed)) if failed else "SURVIVED"
+        res+="\t"+(summary[0] if summary else "no summary")
+    out.write("%s\t%s\t%s\n"%(name,f,res)); out.flush()
+    shutil.copyfile(src,dst)
+out.write("done\n"); out.close()

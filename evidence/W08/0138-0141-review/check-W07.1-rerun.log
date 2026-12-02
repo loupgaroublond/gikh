@@ -1,0 +1,11 @@
+Wed Dec  2 07:18:00 UTC 2026
+# check.sh 2026-12-02T07:18:00Z commit 488b77991af494ab60c19fe81451ce8da5f04e5f tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor)
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init()
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 6 passed, 0 failed
+exit=0
+Wed Dec  2 07:24:44 UTC 2026

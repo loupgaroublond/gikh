@@ -27,3 +27,5 @@ Check W09d.11 on the converted `Examples/swiftdata` (D-0117) reports 58 lines (1
 2026-12-02: diagnosed (`evidence/W09/0147-0153-diagnosis-report.md`): 123 lines on swiftdata, cli and viewer; 104 artefacts of the comparison, 18 real differences of the declaration reached (same behaviour in these apps), 1 harmless. Lock changes P1 to P4 are proposed (`evidence/W09/0147-proposed-lock-change/`) and under independent review; the fixes are tasks 0156 to 0160. swiftui and charts wait for task 0151.
 
 2026-12-02T07:26:00Z: lock changes P1 to P4 applied as review 27 corrected them (D-0124; `evidence/W00/review-27-p1p4.md`). Lines left by the review's runs: swiftdata 11, cli 17, viewer 11.
+
+2026-12-02T07:45:00Z: the orchestrator's own run with the helpers of D-0124 (`evidence/W09/parity-checks-after-d0124.log`): W09a.11 17 lines, W09d.11 11, W09e.11 11; W09a.12, W09d.12, W09e.12 pass.

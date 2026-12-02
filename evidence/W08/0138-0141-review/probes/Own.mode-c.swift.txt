@@ -1,0 +1,12 @@
+#sourceLocation(file: "~/.claude/jobs/7b2fa5e1/tmp/rev-0138/p2/b/Own.gikh", line: 1)
+import _יסוד
+import _גיך_דאַטן
+
+extension ״מאָדעל־באַהעלטער {
+    convenience init(פֿאַר סכעמע: ״סכעמע) throws {
+        try self.init(פֿאַר: סכעמע, קאָנפֿיגוראַציעס: [״מאָדעל־קאָנפֿיגוראַציע(isStoredInMemoryOnly: true)])
+    }
+}
+@״הויפּט־אַקטיאָר func o1(_ סכעמע: ״סכעמע) throws -> ״מאָדעל־באַהעלטער {
+    return try ״מאָדעל־באַהעלטער(for: סכעמע)
+}

@@ -1,0 +1,20 @@
++++
+id = "0164"
+title = "gikh scan reports own types nested in an extension of a framework type as untranslated framework members"
+status = "open"
+waypoint = "W09"
+kind = "bug"
+priority = 2
+owner = ""
+depends_on = []
+created = 2026-12-02T07:45:00Z
+updated = 2026-12-02T07:45:00Z
+evidence = ["evidence/W08/0138-0141-review.md"]
+closed_reason = ""
++++
+
+## Acceptance criteria
+
+Review finding F4 (should-fix; task 0141's own regression): `Color.Brand`, `Color.Shade(level:)` declared by the program in an extension of a framework type, and tuple-pattern statics, are now reported as untranslated framework members; before task 0141 they were hidden.
+
+- Tests first (lane tests-0163); the controls of task 0141 keep passing.

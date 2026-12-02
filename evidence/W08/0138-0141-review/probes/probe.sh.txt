@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# usage: probe.sh <dir with a/Sources/Probe/*.swift>  (converts, type-checks Mode C, prints init/func USRs per line)
+set -u
+export NO_COLOR=1
+W=~/Documents/Projects/gikh/.worktrees/rev-0138
+D="$1"; cd "$D" || exit 1
+BIN=$W/.build/debug; G=$BIN/gikh
+SDK="$(xcrun --sdk macosx --show-sdk-path)"
+SWIFTC=(xcrun swiftc -sdk "$SDK" -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -I "$BIN")
+mkdir -p project; rm -rf b c facts.txt
+$G to-yiddish a/Sources/Probe -o b --project project --module Probe > to-yiddish.log 2>&1 || { tail -5 to-yiddish.log; echo "to-yiddish failed"; }
+$G verify b > verify.log 2>&1 || { tail -5 verify.log; echo "verify failed"; }
+$G target-facts b -o facts.txt && $G to-hybrid b -o c --target-facts facts.txt > to-hybrid.log 2>&1 || { tail -5 to-hybrid.log; echo "to-hybrid failed"; }
+$G implicit-imports implicit.swift > implicit.log 2>&1
+IMPLICIT=()
+while read -r module; do IMPLICIT+=(-Xfrontend -import-module -Xfrontend "$module"); done \
+    < <(sed -n 's/^\(@_exported \)\{0,1\}import \([^ ]*\)[[:space:]]*$/\2/p' implicit.swift)
+for f in a/Sources/Probe/*.swift; do
+  n=$(basename $f .swift)
+  "${SWIFTC[@]}" -dump-ast -dump-ast-format json $f > en-$n.json 2> en-$n.log || { echo "ENGLISH $n does not compile"; grep 'error:' en-$n.log | head -5; }
+  "${SWIFTC[@]}" -module-name Probe "${IMPLICIT[@]}" -dump-ast -dump-ast-format json c/$n.swift > c-$n.json 2> c-$n.log || { echo "MODE C $n errors:"; grep 'error:' c-$n.log | sed 's#^.*/b/##' | head -20; }
+  python3 -I - en-$n.json $f c-$n.json c/$n.swift <<'PY'
+import json,sys
+def refs(pj,ps,shift):
+    try: tree=json.load(open(pj,encoding="utf-8"))
+    except Exception as e: return {}
+    src=open(ps,"rb").read()
+    starts=[0]+[i+1 for i,b in enumerate(src) if b==10]
+    out={}
+    def walk(n):
+        if isinstance(n,dict):
+            d=n.get("decl"); r=n.get("range")
+            if isinstance(d,dict) and d.get("decl_usr") and isinstance(r,dict) and isinstance(r.get("start"),int):
+                off=r["start"]; lo,hi=0,len(starts)-1
+                while lo<hi:
+                    mid=(lo+hi+1)//2
+                    if starts[mid]<=off: lo=mid
+                    else: hi=mid-1
+                out.setdefault(lo+1-shift,set()).add((d.get("base_name"),d["decl_usr"]))
+            for v in n.values(): walk(v)
+        elif isinstance(n,list):
+            for v in n: walk(v)
+    walk(tree); return out
+en=refs(sys.argv[1],sys.argv[2],0); c=refs(sys.argv[3],sys.argv[4],1)
+keep=lambda s:{(b,u) for (b,u) in s if b in ("init","sin","cos") or (u.startswith("s:") and not u.startswith("s:5Probe") and "fC" in u)}
+for line in sorted(set(en)|set(c)):
+    e={u for b,u in en.get(line,set()) if b in ("init",) or b in sys.argv[5:]}
+    cc={u for b,u in c.get(line,set()) if b=="init" or (b and not b.isascii() and "fc" in u) or b in sys.argv[5:]}
+    if e or cc:
+        print(line, "SAME" if e==cc else "DIFF", "\n   en:",sorted(e),"\n   c: ",sorted(cc))
+PY
+done

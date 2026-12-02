@@ -1,0 +1,57 @@
+MODE C Container errors:
+Container.gikh:32:119: error: '״ווערסיע' is not a member type of class '_גיך_דאַטן.״סכעמע' (aka 'SwiftData.Schema')
+   |                                                                      `- error: '״ווערסיע' is not a member type of class '_גיך_דאַטן.״סכעמע' (aka 'SwiftData.Schema')
+Container.gikh:9:51: error: no exact matches in call to initializer 
+   |                                `- error: no exact matches in call to initializer 
+Container.gikh:12:16: error: no exact matches in call to initializer 
+   |                `- error: no exact matches in call to initializer 
+Container.gikh:15:17: error: no exact matches in call to initializer 
+   |                 `- error: no exact matches in call to initializer 
+Container.gikh:27:16: error: no exact matches in call to initializer 
+   |                `- error: no exact matches in call to initializer 
+Container.gikh:45:157: error: cannot find type '״סכעמע־מיגראַציע־פּלאַן' in scope
+   |                                                                                        `- error: cannot find type '״סכעמע־מיגראַציע־פּלאַן' in scope
+Container.gikh:45:57: error: type '״מאָדעל־באַהעלטער' (aka 'ModelContainer') has no member 'init(for:מיגראַציע־פּלאַן:קאָנפֿיגוראַציעס:)'
+   |                                `- error: type '״מאָדעל־באַהעלטער' (aka 'ModelContainer') has no member 'init(for:מיגראַציע־פּלאַן:קאָנפֿיגוראַציעס:)'
+6 SAME 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc']
+9 DIFF 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc'] 
+   c:  []
+12 DIFF 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc'] 
+   c:  []
+15 DIFF 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc'] 
+   c:  []
+18 SAME 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc']
+21 SAME 
+   en: ['s:9SwiftData14ModelContainerC3for14configurationsAcA010PersistentC0_pXpd_AA0B18StoreConfiguration_pdtKcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC3for14configurationsAcA010PersistentC0_pXpd_AA0B18StoreConfiguration_pdtKcfc']
+24 SAME 
+   en: ['s:9SwiftData14ModelContainerC3for14configurationsAcA010PersistentC0_pXpd_AA0B18StoreConfiguration_pdtKcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC3for14configurationsAcA010PersistentC0_pXpd_AA0B18StoreConfiguration_pdtKcfc']
+27 DIFF 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc'] 
+   c:  []
+30 SAME 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc']
+33 DIFF 
+   en: ['s:9SwiftData6SchemaC_7versionAcA15PersistentModel_pXpd_AC7VersionVtcfc'] 
+   c:  []
+36 SAME 
+   en: ['s:9SwiftData18ModelConfigurationV3for20isStoredInMemoryOnlyAcA010PersistentC0_pXpd_Sbtcfc'] 
+   c:  ['s:9SwiftData18ModelConfigurationV3for20isStoredInMemoryOnlyAcA010PersistentC0_pXpd_Sbtcfc']
+39 SAME 
+   en: ['s:9SwiftData14ModelContainerC3for14configurationsAcA6SchemaC_SayAA0B18StoreConfiguration_pGtKcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC3for14configurationsAcA6SchemaC_SayAA0B18StoreConfiguration_pGtKcfc']
+42 SAME 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc'] 
+   c:  ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgAA0C13ConfigurationVdtKcfc']
+45 DIFF 
+   en: ['s:9SwiftData14ModelContainerC3for13migrationPlan14configurationsAcA6SchemaC_AA0i9MigrationG0_pXpSgSayAA0C13ConfigurationVGtKcfc'] 
+   c:  []

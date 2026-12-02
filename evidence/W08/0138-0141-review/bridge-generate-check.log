@@ -1,0 +1,9 @@
+Wed Dec  2 06:44:54 UTC 2026
+gikh: bridge: type probes: 7 declarations, 18 probe lines, 4 corrected: Foundation.CGPoint x; Foundation.CGPoint y; Foundation.CGSize height; Foundation.CGSize width
+gikh bridge --generate --check: 15 files identical (871 wrapped, 25 unwrapped (24 no-rename-needed, 1 variadic); 12 modules, 25 interfaces)
+
+real	5m7.622s
+user	3m23.046s
+sys	0m1.638s
+exit=0
+Wed Dec  2 06:50:02 UTC 2026

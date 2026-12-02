@@ -1,0 +1,24 @@
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09a.11 every reference in Examples/cli's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09a.11: 17 source lines resolve to other declarations in Mode C than in Mode A; first: Commands:118 resolves differently (Mode A: App.CaseStyle.rawValue.getter : Swift.String; Mode C: #RawRepresentable.רוי־ווערט) (full log: .build/check-logs/W09a.1
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09d.11 every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09d.11: 11 source lines resolve to other declarations in Mode C than in Mode A; first: BookDetailView:35 resolves differently (Mode A: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color; Mode C: static
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09e.11 every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09e.11: 11 source lines resolve to other declarations in Mode C than in Mode A; first: DocumentWindow:61 resolves differently (Mode A: #EnvironmentValues.layoutDirection; Mode C: #EnvironmentValues.אויסלײג־ריכטונג) (full log: .build/check-logs/W
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09a.12 every protocol requirement of Examples/cli is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09d.12 every protocol requirement of Examples/swiftdata is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09e.12 every protocol requirement of Examples/viewer is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran

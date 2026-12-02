@@ -1,0 +1,16 @@
+gikh scan: s1: 14 symbols, 11 covered, 3 untranslated (resolution: syntactic)
+?: 11 covered, 3 untranslated
+covered       ?        Color                type  9  syntactic
+covered       ?        Font                 type  1  syntactic
+covered       ?        Text                 type  1  syntactic
+covered       ?        View                 type  2  syntactic
+untranslated  ?        background(_:)       func  1  syntactic
+covered       ?        font(_:)             func  1  syntactic
+covered       ?        foregroundStyle(_:)  func  1  syntactic
+untranslated  ?        onAppear(_:)         func  1  syntactic
+untranslated  ?        tint(_:)             func  1  syntactic
+covered       ?.Color  blue                 var   1  syntactic
+covered       ?.Color  orange               var   1  syntactic
+covered       ?.Color  purple               var   1  syntactic
+covered       ?.Color  red                  var   1  syntactic
+covered       ?.Text   init(_:)             init  1  syntactic

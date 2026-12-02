@@ -1,0 +1,17 @@
+M1	InterfaceReading.swift	CAUGHT by aMethodAStaticMethodAndAPropertyForwardAsOnAnyType(), anAliasOfAPublicTypeDuplicatesNothing(), anInitializerWithoutLabelsOnTheAliasNeedsNoRename(), everyOverloadOfTheSignatureIsWrappedInAnExtensionOfTheAlias(), theMembersOfTheHiddenTypesExtensionsAreEntriesOfTheAlias(), theUnderscoredNameIsWrittenNowhere()
+M2	InterfaceReading.swift	SURVIVED
+M3	InterfaceReading.swift	SURVIVED
+M4	InterfaceReading.swift	CAUGHT by aTypeThatIsNoPropertyWrapperHasItsLabelTranslated()
+M5	LexiconCheck.swift	SURVIVED
+M5b	LexiconCheck.swift	SURVIVED
+M6	BibliotekGenerating.swift	CAUGHT by completionAddsTheSiblingOfTheSameShapeWithTheLabelEnglish(), theParameterIsWrittenOnceWhenItsInternalNameIsTheLabel(), theWrapperIsDisfavoredExactlyWhenEveryOtherLabelHasADefault()
+M7	ModeCFallbackContexts.swift	SURVIVED
+M8	ModeCFallbackContexts.swift	SURVIVED
+M9	ModeCFallbackContexts.swift	CAUGHT by theFixtureGivesTheExpectedModeC()
+M10	BibliotekManifest.swift	CAUGHT by theFixtureGivesTheExpectedModeC(), theManifestGivesAnEntryPerVariadicOverloadBesideAWrappedOne()
+M11	SyntacticScanner.swift	CAUGHT by aStaticMemberOfAnOwnTypeHidesNoMemberOfAFrameworkType()
+M12	SyntacticScanner.swift	CAUGHT by aComputedInstancePropertyHidesNothing()
+M13	SyntacticScanner.swift	SURVIVED
+M14	ModeCFallbackContexts.swift	SURVIVED
+M15	BibliotekManifest.swift	CAUGHT by everyRewrittenLabelHasAFallbackEntryAndTheTypeNameHasNone(), theFixtureGivesTheExpectedModeC(), theFunctionRuleIsUnchangedBesideIt(), theManifestGivesAnEntryPerVariadicOverloadBesideAWrappedOne()
+done

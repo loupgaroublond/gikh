@@ -1,16 +1,16 @@
 +++
 id = "0153"
 title = "W09e.12: in the viewer's Mode C the requirement Identifiable.id of Pane is witnessed by no callee"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "orchestrator"
 depends_on = []
 created = 2026-12-02T05:20:00Z
-updated = 2026-12-02T05:20:00Z
-evidence = ["evidence/W09/apps-checks-first-run.log"]
-closed_reason = ""
+updated = 2026-12-02T07:45:00Z
+evidence = ["evidence/W09/apps-checks-first-run.log", "evidence/W09/parity-checks-after-d0124.log"]
+closed_reason = "Not a transpiler bug: the comparison did not recognise a witness whose getter is inlined into its thunk. Lock change D-0124 (rule P4, reviewed); W09e.12 passes in the orchestrator's run."
 +++
 
 ## Acceptance criteria

@@ -1,0 +1,9 @@
+M2	InterfaceReading.swift	SURVIVED	✔ Test run with 1005 tests in 142 suites passed after 14.182 seconds.
+M3	InterfaceReading.swift	SURVIVED	✔ Test run with 1005 tests in 142 suites passed after 19.058 seconds.
+M5	LexiconCheck.swift	SURVIVED	✔ Test run with 1005 tests in 142 suites passed after 13.393 seconds.
+M5b	LexiconCheck.swift	SURVIVED	✔ Test run with 1005 tests in 142 suites passed after 12.805 seconds.
+M7	ModeCFallbackContexts.swift	SURVIVED	✔ Test run with 1005 tests in 142 suites passed after 12.998 seconds.
+M8	ModeCFallbackContexts.swift	SURVIVED	✔ Test run with 1005 tests in 142 suites passed after 13.381 seconds.
+M13	SyntacticScanner.swift	SURVIVED	✔ Test run with 1005 tests in 142 suites passed after 12.626 seconds.
+M14	ModeCFallbackContexts.swift	SURVIVED	✔ Test run with 1005 tests in 142 suites passed after 10.758 seconds.
+done
