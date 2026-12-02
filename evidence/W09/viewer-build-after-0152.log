@@ -1,0 +1,13 @@
+# scripts/examples/build.sh viewer mode-b at e230c438 with INFOPLIST_FILE set in Examples/viewer/project.yml (task 0152); errors grouped
+  58 Examples/viewer/Sources/SyntaxHighlighter.gikh: error: cannot find type '״בול' in scope
+   1 Examples/viewer/Sources/SourceTextView.gikh: error: cannot infer contextual base in reference to member 'שליסלוואָרט'
+The following build commands failed:
+	SwiftCompile normal arm64 Compiling\ KeywordList.swift Examples/viewer/.build/DerivedData/Build/Intermediates.noindex/BuildToolPluginIntermediates/__________.output/__________/GikhPlugin/KeywordList.swift (in target '״גיך־קוקער' from project '״גיך־קוקער')
+	SwiftCompile normal arm64 (in target '״גיך־קוקער' from project '״גיך־קוקער')
+	SwiftCompile normal arm64 Compiling\ SourceTextView.swift Examples/viewer/.build/DerivedData/Build/Intermediates.noindex/BuildToolPluginIntermediates/__________.output/__________/GikhPlugin/SourceTextView.swift (in target '״גיך־קוקער' from project '״גיך־קוקער')
+	SwiftCompile normal arm64 (in target '״גיך־קוקער' from project '״גיך־קוקער')
+	Building project ״גיך־קוקער with scheme ״גיך־קוקער and configuration Debug
+(5 failures)
+build.sh: xcodebuild failed (exit 65)
+# the plugin's output directory holds:
+CodeViewerApp.gikhmap CodeViewerApp.swift DocumentWindow.gikhmap DocumentWindow.swift FileTree.gikhmap FileTree.swift KeywordList.gikhmap KeywordList.swift PaneViews.gikhmap PaneViews.swift SourceDocument.gikhmap SourceDocument.swift SourceTextView.gikhmap SourceTextView.swift SyntaxHighlighter.gikhmap SyntaxHighlighter.swift Workspace.gikhmap Workspace.swift 

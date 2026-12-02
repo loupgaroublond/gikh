@@ -36,6 +36,9 @@ targets:
         PRODUCT_NAME: ״גיך־קוקער
         PRODUCT_BUNDLE_IDENTIFIER: org.gikh.example.yi.viewer
         INFOPLIST_KEY_CFBundleDisplayName: ״גיך־קוקער
+        # The project is generated into .build/xcode (scripts/examples/build.sh); xcodegen writes the
+        # `info:` path as given, which Xcode reads from the project directory (task 0152).
+        INFOPLIST_FILE: ../../Support/Info.plist
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
     dependencies:
       - package: gikh
