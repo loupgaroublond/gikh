@@ -3440,3 +3440,28 @@ Newest entries are at the bottom. IDs are never reused.
   implementer writing its own tests, and that separation is kept.
 - **Tentative because:** the user may prefer that the orchestrator never touches test text, even
   unlocked. The correction is one assertion and is described in the report.
+
+## D-0118 — Task 0145 implemented: the implementer's choices; the other four apps converted
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on the implementer's report (`evidence/W09/0145-impl-report.md`)
+- **Problem:** the implementation of D-0116 settled seven points the task left open.
+- **Decision:** accepted as implemented.
+  1. If the facts cannot be computed, `to-hybrid` writes nothing and exits 1. Before, the files
+     that could be converted were still written; a conversion with part of the facts would be
+     wrong without saying so.
+  2. Errors of the prepass name the path as it was given, one line per failing file.
+  3. Mode A `.swift` inputs give no facts, so a Mode A directory is still converted with empty
+     facts. Follow-up: task 0149.
+  4. The form that prints one file to standard output takes no option; `--no-target-facts` needs
+     `-o`.
+  5. With no `.gikh` input nothing is scanned and the facts are empty.
+  6. The usage error reads "--target-facts and --no-target-facts exclude each other" (exit 64).
+  7. `docs/a-to-b.md` §8.4 was updated too.
+  The build plugin runs `target-facts` and `transpile-for-build`, never `to-hybrid`, and is not
+  affected. Verified by the orchestrator on the lane's commit: 1005 of 1005 tests, lock clean
+  (1104 files). On swiftdata the conversion is the same with and without facts (20 files).
+- **Also:** viewer, swiftui, charts and cli are converted and committed like swiftdata (D-0117
+  item 6), with the same caveat: mechanical, redone when a word or the library changes. Their
+  first check run (before task 0145 was merged): `evidence/W09/apps-checks-first-run.log`.
+- **Why:** each choice is the stricter or the simpler reading, and the tests pin 1, 4 and 6.

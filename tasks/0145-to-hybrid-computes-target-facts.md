@@ -1,16 +1,16 @@
 +++
 id = "0145"
 title = "gikh to-hybrid on a directory without --target-facts computes the facts itself"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "orchestrator"
 depends_on = ["0134"]
 created = 2026-12-01T14:20:00Z
-updated = 2026-12-02T03:45:00Z
-evidence = ["evidence/W00/review-25-d0113.md", "evidence/W09/0145-tests-report.md"]
-closed_reason = ""
+updated = 2026-12-02T05:40:00Z
+evidence = ["evidence/W00/review-25-d0113.md", "evidence/W09/0145-tests-report.md", "evidence/W09/0145-impl-report.md", "evidence/W09/0145-impl-tests.log"]
+closed_reason = "implemented and verified (D-0118): 1005 of 1005 tests pass"
 +++
 
 ## Acceptance criteria
@@ -35,3 +35,5 @@ errors in three example apps; possibly a silent change of meaning, see D-0098).
 `T0145_2_Meaning` (3); 7 red at the head, 13 green with `evidence/W09/0145-prototype.diff`. The
 second criterion is met: the silent change of meaning exists and is pinned. Open: the
 implementation, the run of the four locked helpers, docs/b-to-c.md and D-0096 choice 2.
+
+2026-12-02: implemented by impl-0145, verified by the orchestrator on commit `04799471` (1005 of 1005 tests; lock clean). Choices: D-0118.
