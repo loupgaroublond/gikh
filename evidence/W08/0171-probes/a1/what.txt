@@ -1,0 +1,1 @@
+alias in the same file: T(l:), Alias(l:), T.init(l:), Self(l:) in the alias extension

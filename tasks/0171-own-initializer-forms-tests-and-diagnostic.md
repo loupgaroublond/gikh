@@ -1,16 +1,16 @@
 +++
 id = "0171"
 title = "The call forms and the refusal of D-0131: locked tests, and a real B→C diagnostic in place of the rejected label"
-status = "open"
+status = "wontfix"
 waypoint = "W09"
 kind = "test"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-02T12:33:00Z
-updated = 2026-12-02T12:33:00Z
+updated = 2026-12-02T13:36:00Z
 evidence = ["evidence/W08/0163-impl-report.md"]
-closed_reason = ""
+closed_reason = "Folded into task 0175 (D-0133): the refusal by a rejected label is removed, not turned into a diagnostic; the declaration is refused instead."
 +++
 
 ## Acceptance criteria

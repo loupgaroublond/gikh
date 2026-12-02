@@ -1,0 +1,45 @@
+Head (7b8b6c5b), tool and library built in a scratch copy. probe.sh.txt <root> <case>; mprobe.sh.txt <root> <gikh> <case> gikh|english
+== a1: alias in the same file: T(l:), Alias(l:), T.init(l:), Self(l:) in the alias extension
+EN: 1 own 2 own 3 own 4 own done
+C:  1 2 own 3 4 own done
+== a2: alias, extension and calls in three files
+EN: 1 own 2 own done
+C:  1 2 own done
+== a3: alias in the same file, implicit .init(l:)
+EN: 1 own 2 own done
+C compile error
+main.gikh:5:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:')
+main.gikh:7:21: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:')
+== a4: alias of an alias, the first module-qualified
+EN: 1 own 2 own done
+C:  1 2 own done
+== a5: alias nested in an own type: extension Box.Setup
+EN: 1 own 2 own done
+C:  1 2 own done
+== c1: implicit .init(l:), own initializer in another file (p7)
+EN: 1 own done
+C compile error
+main.gikh:5:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+== c1 --no-target-facts
+EN: 1 own done
+C:  1 done
+== m1 (Lib as a Gikh module)
+EN App compile error: main.swift:6:5, 8:24, 10:30: error: ambiguous use of 'init' (three candidates in SwiftData, one in Lib)
+C App compile error: main.gikh:5:1: cannot find 'דרוקן' in scope (the file imports a module outside the library, so the unqualified variadic call is left alone, §4.7); main.gikh:6:5: ambiguous use of 'init'
+== m2 lib as gikh / lib as english (the same)
+EN: 1 own 2 own 3 own done
+C App compile error
+main.gikh:10:61: error: no exact matches in call to initializer
+== m3 lib as gikh
+EN: 1 own 2 own 3 own done
+C:  1 own 2 own 3 own done
+== m3 lib as english
+EN: 1 own 2 own 3 own done
+C:  1 2 3 done
+== m4: no result (the library has no SchemaMigrationPlan)
+== m5 lib as gikh
+EN: 1 own 2 own 3 own done
+C:  1 own 2 own 3 done
+== m5 lib as english
+EN: 1 own 2 own 3 own done
+C:  1 own 2 own 3 done

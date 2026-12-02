@@ -1,0 +1,1 @@
+implicit .init(l:), own initializer in another file (p7)

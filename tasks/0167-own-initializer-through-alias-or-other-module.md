@@ -1,16 +1,16 @@
 +++
 id = "0167"
 title = "B→C: an own initializer on a library type declared through a typealias, or in another module, is still a silent change of meaning"
-status = "open"
+status = "wontfix"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = ""
 depends_on = ["0163"]
 created = 2026-12-02T07:49:00Z
-updated = 2026-12-02T07:49:00Z
+updated = 2026-12-02T13:36:00Z
 evidence = ["evidence/W08/0163-tests-report.md"]
-closed_reason = ""
+closed_reason = "Folded into task 0175 (D-0133): the alias extension is recognised by the new rule; another module and the no-facts case are documented limits there."
 +++
 
 ## Acceptance criteria

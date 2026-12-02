@@ -1,0 +1,1 @@
+two modules: Lib declares init(_ name: String, isStoredInMemoryOnly: Bool); T(…), T.init(…), implicit .init(…)

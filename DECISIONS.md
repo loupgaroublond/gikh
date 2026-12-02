@@ -3887,3 +3887,51 @@ Newest entries are at the bottom. IDs are never reused.
 - **Regeneration expected:** six generated files, 207 lines added and 37 removed; the
   manifest unchanged. With the prototype library swiftdata goes from 11 differing lines to 4
   and cli from 17 to 15.
+
+## D-0133 — The own-initializer rule is replaced: B→C refuses the declaration (D-0126 and D-0131 points 1 to 3 superseded)
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on review 28's findings on the merged rule (in work;
+  `evidence/W09/review-28-0146-0151-0163.md` when it lands) and the comparison in
+  `evidence/W08/0172-tests-report.md` §3 (tests-0171b; facts and recommendation written, tests
+  to follow)
+- **Why the merged rule goes:** writing the own initializer with English labels and
+  recognising call forms one by one does not converge. Found silent after `7e0039ee`:
+  `T.self.init(l:)`, `(T)(l:)`, a metatype value, a protocol of the program whose `init(l:)`
+  requirement the own initializer witnesses (the last two cannot be recognised from syntax at
+  all), and an own initializer with an entry's label plus one more defaulted parameter of a
+  more specific type. And its refusal of implicit `.init` by labels alone breaks valid
+  programs that never touch the library types (`struct Box { init(for n: Int) }` with
+  `.init(for: 3)`). That was merged by me on the lane's own evidence, before the review; the
+  review came after, again the weaker order.
+- **Decision (the report's choice A, with A1, "any label", and the alias fact):**
+  1. An initializer the program declares in an extension of a library type that has a variadic
+     initializer entry (today `ModelContainer`, `Schema`, `ModelConfiguration`), ANY of whose
+     labels is a label of ANY such entry of that type, is a B→C error at its `init` keyword:
+     a new error case, exit 1, nothing written for that file, the message telling the user to
+     give it another label or make it a static factory. `gikh verify` reports it too.
+  2. Removed: the own-initializer label rewriting, the refusal of implicit `.init`, the label
+     `gikh_writeTheTypeNameBeforeInit_task0163` and its table.
+  3. Kept from D-0131: rule B's call forms that name the type (`T.init(…)`, the
+     module-qualified call, the reference, the `Self` forms). With no own initializer left
+     that has an entry's label, a call written with English labels has exactly the candidates
+     of the English call.
+  4. An extension written on the program's own typealias of such a type is recognised, in the
+     file and across the target by a new target-facts line kind `library-alias` (absent unless
+     such an alias exists, so today's facts keep their bytes).
+  5. **Accepted cost:** valid programs that declare such an initializer are refused (the
+     cases n3, n7 and r3 of the reports, right today). The refusal is confined to extensions
+     of the three types, stands at the declaration, and names the remedy. The narrower variant
+     A2 is not taken: it leaves a hole.
+  6. **Limits, to be documented:** with `--no-target-facts`, an extension written on an alias
+     declared in another file; an extension in another module the target imports (an English
+     module: implicit `.init` and a metatype call stay silent). A member another English
+     module adds to a library type with labels of no variadic entry is silent in every form;
+     that is wider than this rule: task 0174.
+- **Lock changes this needs, each to be reviewed before it is applied:**
+  `Tests/GikhCoreTests/W04Support.swift` (one line, the new error case);
+  `T0163_1_OwnInitializerRuleB.swift` (five tests) and `T0163_2_OwnInitializerMeaning.swift`
+  (five expectations), which pin the rewriting. The lane delivers them as patches.
+- **Meanwhile** the merged rule stays in the tree: where it is wrong for a program's own
+  types it is a compile error, and no example app has the case. Tasks 0167 and 0171 are
+  folded into the new rule's task (0175); the 56 held tests of tests-0171 are not locked.

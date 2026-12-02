@@ -1,0 +1,1 @@
+two modules: Lib declares init(schema: Schema) (a label of no variadic entry)
