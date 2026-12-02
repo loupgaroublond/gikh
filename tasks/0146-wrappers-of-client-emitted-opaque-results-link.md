@@ -21,3 +21,7 @@ Check W09d.7 on the converted `Examples/swiftdata` (D-0117) fails at link: `opaq
 - The cause is stated (who should emit the descriptor and why nobody does), not only a workaround found.
 - The generator handles every selected original of that kind (list them from the interfaces: `@export(implementation)`, `@_alwaysEmitIntoClient`, back-deployed, with an opaque result), not only these two.
 - W09d.7 passes for swiftdata; `gikh bridge --generate --check` and the W07/W08 checks still pass (goldens change only by a reviewed lock change).
+
+## Notes
+
+2026-12-02: diagnosed (`evidence/W09/0146-diagnosis-report.md`), fix decided (D-0120), interface decided and tests locked (D-0122): 23 tests with task 0155, 13 red at the head; check W09.1.

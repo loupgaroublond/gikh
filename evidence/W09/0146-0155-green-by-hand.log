@@ -1,0 +1,39 @@
+# Green run by hand against the scratch prototype (evidence/W09/0146-0155-prototype.diff; generator detection not prototyped, so the one generator test fails): swift test --skip-build --filter 'T0146_|T0155_' (exit 1: 22 of 23 pass)
+✘ Test theManifestRecordsTheTwoAffectedOriginalsAndNotTheControls() recorded an issue at T0146_1_AnchorRecord.swift:87:9: Expectation failed: T0146.anchorsSection(of: manifest) == T0146.anchorsSection(of: expected)
+✘ Test theManifestRecordsTheTwoAffectedOriginalsAndNotTheControls() recorded an issue at T0146_1_AnchorRecord.swift:88:9: Expectation failed: manifest == expected
+✔ Test aManifestWithAnchorsRoundTrips() passed after 4.125 seconds.
+✔ Test theWrappersOfTheAffectedOriginalsStayTransparent() passed after 4.125 seconds.
+✔ Test everyOtherWrapperStaysTransparent() passed after 4.125 seconds.
+✔ Test theFormCheckAcceptsTheGeneratedFile() passed after 4.125 seconds.
+✔ Test theDerivedDictionaryKeepsAllFiveWrappers() passed after 4.125 seconds.
+✘ Test theManifestRecordsTheTwoAffectedOriginalsAndNotTheControls() failed after 4.125 seconds with 2 issues.
+✔ Test aManifestWithoutAffectedOriginalsHasNoAnchorsKey() passed after 4.125 seconds.
+✔ Test theRealManifestRecordsTagAndTask() passed after 4.125 seconds.
+✔ Test withoutFilesItWritesTheTwoLinesAsBefore() passed after 4.125 seconds.
+✔ Test ifImportableMakesTheImplicitImportConditional() passed after 4.125 seconds.
+✔ Test anUnknownOptionIsRefused() passed after 4.125 seconds.
+✔ Test theOutputIsTheSameForTheFilesInAnyOrderAndForADirectory() passed after 4.125 seconds.
+✔ Test theAnchorsAreInternalAndAddNoFrameworkImport() passed after 4.125 seconds.
+✔ Test withTheFixtureManifestItWritesTheFixturesAnchors() passed after 4.125 seconds.
+✔ Test aTargetThatImportsNoAffectedGroupGetsTheTwoLinesOnly(_:) with 2 test cases passed after 4.125 seconds.
+✔ Test theRealProgramWithoutTheAnchorsDoesNotLink() passed after 4.125 seconds.
+✔ Test aTargetThatImportsSwiftUIsGroupGetsItsAnchors(_:) with 3 test cases passed after 4.125 seconds.
+✔ Test theFixtureProgramWithoutTheAnchorsDoesNotLink(_:) with 2 test cases passed after 4.125 seconds.
+✘ Suite T0146_1_AnchorRecord failed after 4.126 seconds with 2 issues.
+✔ Test theFixtureProgramLinksWithTheAnchorsAndPrintsWhatTheEnglishProgramPrints(_:) with 4 test cases passed after 4.161 seconds.
+✔ Test theLibrarysObjectsDefineSDKDescriptorsExactlyForTheRecordedOriginals() passed after 4.179 seconds.
+✔ Test compileOfAFileWithoutAnImportStillWorks() passed after 4.680 seconds.
+✔ Test theRealLibrarysWrappersOfTagAndTaskLinkWithTheAnchorsAndGiveTheEnglishTypes(_:) with 4 test cases passed after 6.285 seconds.
+✔ Suite T0146_2_AnchorsLink passed after 6.285 seconds.
+✔ Test compileOfAFileThatCallsTheAffectedWrappersLinks(_:) with 2 test cases passed after 6.821 seconds.
+✔ Suite T0155_1_ImplicitImportsCommand passed after 6.821 seconds.
+✘ Test run with 23 tests in 3 suites failed after 6.821 seconds with 2 issues.
+# check.sh swiftpm
+PASS A: implicit builds through SwiftPM, prints expected-output.txt, _GikhImplicitImports.swift is the two lines
+PASS C: anchors builds and links through SwiftPM and prints the English program's types
+T0155: all parts passed (swiftpm)
+# check.sh xcode
+PASS B: implicit builds through Xcode (Debug) with warnings as errors and prints expected-output.txt
+PASS D: anchors builds through Xcode (Debug) with warnings as errors and prints expected-output.txt
+PASS E: anchors builds through Xcode (Release) with warnings as errors and prints expected-output.txt
+T0155: all parts passed (xcode)

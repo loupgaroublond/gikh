@@ -165,11 +165,11 @@ report file say where it stood.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Up to four agent lanes work at a time until 2026-12-02T16:20Z (D-0121, the user's word), then one again (D-0110); my own shell runs go beside them. As of
-2026-12-02T07:10Z:
+2026-12-02T07:40Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| tests-0146b | the only lane (D-0110): tests for task 0146 as decided in D-0120 (anchors in the app module) and for task 0155 (the plugin adds no implicit imports), which share one mechanism. Successor of tests-0146, which delivered the diagnosis (`evidence/W09/0146-diagnosis-report.md`) and stopped at its context limit; the held files in the workspace still pin the rejected fix until reworked | `.worktrees/t0146-tests` | `evidence/W09/0146-0155-tests-report.md` | 2026-12-02T09:30Z (cut off by the usage limit at 05:39Z while still reading; resumed 06:22Z) |
+| impl-0146 | tasks 0146 and 0155, implementation, as D-0122 fixes it: the generator records the affected originals (`anchors:` in the manifest), `gikh implicit-imports` writes the anchors, the plugin adds the file under Xcode too, `gikh compile` the same. The tests are locked (23, 13 red at the head; check W09.1). Then W09d.7 and W09e.7 again | `.worktrees/t0146-impl` | `evidence/W09/0146-0155-impl-report.md` | 2026-12-02T10:30Z |
 | tests-0151 | task 0151: the compiler crash on the wrappers of CoreGraphics struct fields (swiftui, charts): confirm the cause on the real generator, the general rule, a deeper check than type-checking, held tests | `.worktrees/t0151-tests` | `evidence/W09/0151-tests-report.md` | 2026-12-02T09:45Z |
 | reviewer-p1p4 | the independent review of the lock changes diag-0147 proposes for the W09x.11 and W09x.12 helpers (P1 to P4, `evidence/W09/0147-proposed-lock-change/`): can any of them hide a real difference; the helpers' self-tests; a run through `scripts/check.sh` in a copy. diag-0147 has delivered (`evidence/W09/0147-0153-diagnosis-report.md`; tasks 0156 to 0160) | `.worktrees/t0147-diag`, read-only | `evidence/W00/review-27-p1p4.md` | 2026-12-02T09:30Z |
 | reviewer-0138 | the independent review of tasks 0138 to 0141 (D-0115), with mutation experiments | `.worktrees/rev-0138`, read-only | `evidence/W08/0138-0141-review.md` | 2026-12-02T09:45Z |

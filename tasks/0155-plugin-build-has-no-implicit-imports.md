@@ -30,3 +30,7 @@ theirs imports something.
   declared as an output so that SwiftPM and Xcode both compile it; this is also where D-0120's
   anchors go, so do the two together or in an order that does not undo the other.
 - W09e.7 gets past this point; W04's plugin checks still pass.
+
+## Notes
+
+2026-12-02: corrected by the tests author (D-0122): under SwiftPM the plugin already adds the implicit imports; the gap is under Xcode, where the plugin cannot see that the target uses the library. Tests locked with task 0146; check W09.1 parts A and B.

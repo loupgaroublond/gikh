@@ -3527,3 +3527,43 @@ Newest entries are at the bottom. IDs are never reused.
   cap for heavy builds, D-0091). No new lane is started after about 15:30Z unless it is the only
   one; from 16:20Z the rule of D-0110 (one lane) holds again. Every lane still writes its report
   early, because a cut-off inside the window is still possible.
+
+## D-0122 — Tasks 0146 and 0155: the interface of the anchors and of the implicit imports; tests locked
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0146-0155-tests-report.md` §3)
+- **Problem:** D-0120 chose anchors in the app module and left their form open; task 0155 said
+  the plugin adds no implicit imports.
+- **Decision:** the report's eight choices are accepted as written there. In short:
+  1. An original is affected when it is client-emitted (`@_alwaysEmitIntoClient` or
+     `@export(implementation)`), a function with an opaque result, and its inlinable body has an
+     availability condition. Only wrapped originals are recorded.
+  2. `bibliotek/manifest.yaml` gains a last section `anchors:` (written only when non-empty):
+     group, namespace, english, and the anchor's declaration line by line, named
+     `_gikh_anchor_<row index>`, internal, without defaults.
+  3. `gikh implicit-imports <output.swift> [--if-importable] [--manifest <file>] [<file.gikh|dir>...]`:
+     the existing command, extended. Without files it writes the two lines as today; with the
+     target's files it adds the anchors of the groups the target imports, importing the wrapper
+     module and never the framework. The same bytes for any order of the files.
+  4. `--if-importable` puts the import between `#if canImport` and `#endif`.
+  5. The plugin: under SwiftPM as today plus the target's files; under Xcode always, with
+     `--if-importable`, into `.GikhImplicitImports.swift` (the dot name because the locked check
+     W04.10 allows nothing else without a dot in an Xcode plugin directory).
+  6. `gikh compile` writes the same text for its inputs.
+  7. Source maps, C→B, the W09x.11 and W09x.12 helpers, the wrappers' form and the derived
+     dictionary are not disturbed.
+  8. The author's check script is installed as check `W09.1`.
+- **Correction to task 0155:** under SwiftPM the plugin already adds the implicit imports (the
+  locked check W07.2 pins it). The gap is under Xcode 27.2, where `XcodeTarget.dependencies` is
+  empty for a package product, so the plugin never sees that the target uses the library.
+- **Locked** (41 files): `Tests/Fixtures/T0146/`, `Tests/Fixtures/T0155/`,
+  `Tests/GikhCoreTests/T0146Support.swift`, `T0146_1_AnchorRecord.swift`,
+  `T0146_2_AnchorsLink.swift`, `T0155_1_ImplicitImportsCommand.swift`,
+  `scripts/checks/W09.1.sh`, `scripts/test-counts/T0146-T0155`. In the orchestrator's run at the
+  head: 23 tests, 13 fail, 10 pass (the controls). Expected total 1028. Check W09.1 (about nine
+  minutes) fails in parts B to E until the implementation.
+- **Not shown yet:** the generator's detection was not prototyped, so the record test has never
+  been green; anchors were written by hand for the green runs (22 of 23 with the prototype).
+- **My slip, withdrawn:** after locking I changed how `W09.1.sh` finds its script; the lock tool
+  refused the new checksum, and I put the locked text back in the next commit. The file is as
+  locked.

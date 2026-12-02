@@ -1,0 +1,26 @@
+# Red run of Tests/Fixtures/T0155/check.sh at the workspace head (f41bb84d + the held files): GIKH_ROOT=$PWD bash Tests/Fixtures/T0155/check.sh all; exit 1; 8 min 31 s
+# Xcode's own plug-in noise lines (DVT, CoreSimulator) removed; temporary paths shortened
+/dev/disk3s5   926Gi   877Gi    14Gi    99%    5.6M  143M    4%   /System/Volumes/Data
+PASS A: implicit builds through SwiftPM, prints expected-output.txt, _GikhImplicitImports.swift is the two lines
+Undefined symbols for architecture arm64:
+  "opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.tag<A where A1: Swift.Hashable>(_: A1, includeOptional: Swift.Bool) -> some>>", referenced from:
+  "opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.task(name: Swift.String?, priority: Swift.TaskPriority, file: Swift.String, line: Swift.Int, _: __owned @isolated(any) () async -> ()) -> some>>", referenced from:
+<tmp>/anchors/Package.swift: views-product: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+error: Ld <tmp>/anchors/.build/out/Products/Debug/views normal failed with a nonzero exit code. Command line:     cd <tmp>/anchors
+error: Build failed
+FAIL C: swift build of anchors failed: Undefined symbols for architecture arm64:
+<tmp>/implicit/Sources/hello/main.gikh:1:17: error: cannot find type '״שטריקל' in scope
+  |            `- error: cannot find type '״שטריקל' in scope
+Undefined symbols for architecture arm64:
+  "opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.tag<A where A1: Swift.Hashable>(_: A1, includeOptional: Swift.Bool) -> some>>", referenced from:
+  "opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.task(name: Swift.String?, priority: Swift.TaskPriority, file: Swift.String, line: Swift.Int, _: __owned @isolated(any) () async -> ()) -> some>>", referenced from:
+<tmp>/anchors/xcode/.build/xcode/T0155Anchors.xcodeproj: T0155Anchors: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+Undefined symbols for architecture arm64:
+  "opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.tag<A where A1: Swift.Hashable>(_: A1, includeOptional: Swift.Bool) -> some>>", referenced from:
+  "opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.task(name: Swift.String?, priority: Swift.TaskPriority, file: Swift.String, line: Swift.Int, _: __owned @isolated(any) () async -> ()) -> some>>", referenced from:
+<tmp>/anchors/xcode/.build/xcode/T0155Anchors.xcodeproj: T0155Anchors: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+T0155: failed parts: C B D E
+
+real	8m30.922s
+user	15m30.093s
+sys	2m1.373s
