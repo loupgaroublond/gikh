@@ -1,0 +1,301 @@
+diff -ruN a/Sources/GikhCore/BibliotekGenerating.swift b/Sources/GikhCore/BibliotekGenerating.swift
+--- a/Sources/GikhCore/BibliotekGenerating.swift	2026-12-01 23:26:55
++++ b/Sources/GikhCore/BibliotekGenerating.swift	2026-12-01 23:35:39
+@@ -325,6 +325,9 @@
+         for entry in entries { used.formUnion(entry.fallback) }
+         for symbol in unwrapped { if let f = symbol.fallback { used.insert(f) } }
+         var fallbackTasks: [FallbackClass: String] = [:]
++        // Task 0156: `key-path` is a class of B→C alone (no entry carries it); its task is carried
++        // from the configuration whenever it names one.
++        if config.fallbackTasks[.keyPath] != nil { used.insert(.keyPath) }
+         for fallbackClass in FallbackClass.allCases where used.contains(fallbackClass) {
+             guard let task = config.fallbackTasks[fallbackClass] else { throw .fallbackClassWithoutTask(fallbackClass) }
+             fallbackTasks[fallbackClass] = task
+diff -ruN a/Sources/GikhCore/BibliotekGenerator.swift b/Sources/GikhCore/BibliotekGenerator.swift
+--- a/Sources/GikhCore/BibliotekGenerator.swift	2026-12-01 23:26:55
++++ b/Sources/GikhCore/BibliotekGenerator.swift	2026-12-01 23:35:10
+@@ -27,6 +27,9 @@
+     case enumCasePattern = "enum-case-pattern"
+     /// The declaration has a variadic parameter; Swift cannot forward one.
+     case variadic
++    /// A property component of a key-path literal: a key path cannot be inlined, so the
++    /// wrapper's property would be another key path than the original's (task 0156).
++    case keyPath = "key-path"
+     /// A word of the name is missing from the lexicon (or ambiguous); not wrapped until a
+     /// translator adds it.
+     case untranslated
+diff -ruN a/Sources/GikhCore/Generated/CompiledBibliotek.swift b/Sources/GikhCore/Generated/CompiledBibliotek.swift
+--- a/Sources/GikhCore/Generated/CompiledBibliotek.swift	2026-12-01 23:26:55
++++ b/Sources/GikhCore/Generated/CompiledBibliotek.swift	2026-12-01 23:35:10
+@@ -49,6 +49,7 @@
+   - {class: override, task: "0093"}
+   - {class: enum-case-pattern, task: "0094"}
+   - {class: variadic, task: "0095"}
++  - {class: key-path, task: "0163"}
+ entries:
+   - {namespace: "AppKit", english: "NSColor", yiddish: "נ״ס־קאָליר", kind: type, generic: false}
+   - {namespace: "AppKit", english: "NSFont", yiddish: "נ״ס־שריפֿט", kind: type, generic: false}
+@@ -1067,6 +1068,9 @@
+   - {english: error, yiddish: טעות}
+   - {english: newValue, yiddish: נײַ־ווערט}
+   - {english: oldValue, yiddish: אַלט־ווערט}
++key-path-roots:
++  - {type: SwiftUI.EnvironmentValues, english: Environment, yiddish: ״סביבה}
++  - {type: SwiftUI.EnvironmentValues, english: "environment(_:_:)", yiddish: "סביבה(_:_:)"}
+ # Dictionary 5 (docs/bibliotek-generator.md §12): the macros the example apps use. Every entry is a
+ # fallback: B→C writes the English name. Yiddish names are the words of the lexicon (canonical or
+ # suggested), as the generator converts the same English names. Tasks: 0098 (macro),
+diff -ruN a/Sources/GikhCore/MacroSelectorDictionary.swift b/Sources/GikhCore/MacroSelectorDictionary.swift
+--- a/Sources/GikhCore/MacroSelectorDictionary.swift	2026-12-01 23:26:55
++++ b/Sources/GikhCore/MacroSelectorDictionary.swift	2026-12-01 23:35:10
+@@ -30,6 +30,13 @@
+     /// these entries carry no task.
+     public static let implicitNameNamespace = Namespace("#implicit-name")
+ 
++    /// The namespace of the `key-path-roots:` entries whose first argument is a key path rooted
++    /// at `type` (task 0156): `#key-path-root.SwiftUI.EnvironmentValues`.
++    public static func keyPathRootNamespace(of type: Namespace) -> Namespace {
++        Namespace(keyPathRootPrefix + type.path)
++    }
++    static let keyPathRootPrefix = "#key-path-root."
++
+     /// The only English names an `implicit-names:` entry may have.
+     public static let implicitNames = ["error", "newValue", "oldValue"]
+ 
+diff -ruN a/Sources/GikhCore/MacroSelectorLoader.swift b/Sources/GikhCore/MacroSelectorLoader.swift
+--- a/Sources/GikhCore/MacroSelectorLoader.swift	2026-12-01 23:26:55
++++ b/Sources/GikhCore/MacroSelectorLoader.swift	2026-12-01 23:35:39
+@@ -5,7 +5,7 @@
+     static func load(_ source: SourceText) throws(BibliotekError) -> [MacroSelectorDictionary.Entry] {
+         let file = try BibliotekYAML(source)
+         let top = try file.topLevel(
+-            known: ["format", "macros", "selectors"] + MacroSelectorDictionary.nameSections.map(\.key),
++            known: ["format", "macros", "selectors", "key-path-roots"] + MacroSelectorDictionary.nameSections.map(\.key),
+             required: ["macros", "selectors"])
+         var result: [MacroSelectorDictionary.Entry] = []
+         for item in try file.items(top["macros"]!, key: "macros") {
+@@ -65,6 +65,24 @@
+                         dictionary: .macrosAndSelectors, namespace: section.namespace, english: english,
+                         yiddish: yiddish, location: item.location),
+                     task: hasTask ? try task(item) : "", argumentsInEnglish: false))
++            }
++        }
++        // Task 0156: `key-path-roots:`, optional. `{type, english, yiddish}`: the first argument of
++        // the attribute or the call named `yiddish` is a key path whose root is `type`.
++        if let node = top["key-path-roots"] {
++            for item in try file.items(node, key: "key-path-roots") {
++                try item.checkKeys(known: ["type", "english", "yiddish"], required: ["type", "english", "yiddish"])
++                let (english, yiddish) = try names(item)
++                let type = try item.string("type") ?? ""
++                guard SignatureGrammar.isValidNamespace(type) else {
++                    throw .invalidValue(item.location, key: "type", problem: "not a namespace")
++                }
++                result.append(MacroSelectorDictionary.Entry(
++                    entry: DictionaryEntry(
++                        dictionary: .macrosAndSelectors,
++                        namespace: MacroSelectorDictionary.keyPathRootNamespace(of: Namespace(type)), english: english,
++                        yiddish: yiddish, location: item.location),
++                    task: "", argumentsInEnglish: false))
+             }
+         }
+         do {
+diff -ruN a/Sources/GikhCore/ModeCBuiltins.swift b/Sources/GikhCore/ModeCBuiltins.swift
+--- a/Sources/GikhCore/ModeCBuiltins.swift	2026-12-01 23:26:55
++++ b/Sources/GikhCore/ModeCBuiltins.swift	2026-12-01 23:44:08
+@@ -23,7 +23,12 @@
+             }
+         }
+         let hasImplicit = implicit.error != nil || implicit.newValue != nil || implicit.oldValue != nil
+-        guard hasImplicit || !attributes.isEmpty || !labels.isEmpty || !tupleLabels.isEmpty else { return ModeCPlan() }
++        var keyPaths = KeyPathTables(dictionaries)
++        // A word that is also a framework tuple label could be that label (§4.16).
++        keyPaths.tupleLabels = Set(tupleLabels.keys)
++        guard hasImplicit || !attributes.isEmpty || !labels.isEmpty || !tupleLabels.isEmpty || !keyPaths.isEmpty else {
++            return ModeCPlan()
++        }
+ 
+         // §4.16: a tuple label is left alone when dictionary 2 has a member that is not called (a
+         // `var`, a `case` or a type) with the same Yiddish name: the access could be that member.
+@@ -42,10 +47,49 @@
+         own.attributeNames = file.declaredTypes.union(facts.declaredNameSet)
+         let visitor = Visitor(
+             file: file, implicit: implicit, attributes: attributes, labels: labels, tupleLabels: tupleLabels, own: own)
++        visitor.keyPaths = keyPaths
+         visitor.walk(file.tree)
+         return visitor.plan
+     }
+ 
++    /// Task 0156: what dictionaries 2 and 5 say about key-path components.
++    struct KeyPathTables {
++        /// Yiddish base name of a dictionary-2 `var` → its English base names.
++        var english: [Scalars: Set<String>] = [:]
++        /// English namespace of a type → Yiddish base name of its `var`s → English.
++        var members: [String: [Scalars: String]] = [:]
++        /// Yiddish type name → the English namespaces of the dictionary-2 types so named.
++        var types: [Scalars: Set<String>] = [:]
++        /// Yiddish name of an attribute (no labels) or a method (with labels) → root namespace.
++        var roots: [Scalars: [(labels: Int?, root: String)]] = [:]
++        var task = ""
++        var tupleLabels: Set<Scalars> = []
++        var isEmpty: Bool { english.isEmpty }
++
++        init() {}
++
++        init(_ dictionaries: ModeCDictionaries) {
++            guard let manifest = dictionaries.bibliotek else { return }
++            task = manifest.fallbackTasks[.keyPath] ?? ""
++            for entry in manifest.entries {
++                let yiddish = Array(entry.yiddish.baseName.unicodeScalars)
++                switch entry.kind {
++                case .variable:
++                    english[yiddish, default: []].insert(entry.english.baseName)
++                    members[entry.namespace.path, default: [:]][yiddish] = entry.english.baseName
++                case .type:
++                    types[yiddish, default: []].insert(entry.namespace.path + "." + entry.english.baseName)
++                default: break
++                }
++            }
++            let prefix = MacroSelectorDictionary.keyPathRootPrefix
++            for entry in dictionaries.macros where entry.entry.namespace.path.hasPrefix(prefix) {
++                roots[Array(entry.entry.yiddish.baseName.unicodeScalars), default: []].append(
++                    (entry.entry.yiddish.argumentLabels?.count, String(entry.entry.namespace.path.dropFirst(prefix.count))))
++            }
++        }
++    }
++
+     /// What the file declares that makes a rule stand back: subscripts by the label of their first
+     /// parameter, and the labels of tuple types and tuple literals.
+     private final class OwnDeclarations: SyntaxVisitor {
+@@ -56,7 +100,20 @@
+         var names: Set<Scalars> = []
+         /// The file's types and every name the target declares (an attribute stands back for it).
+         var attributeNames: Set<Scalars> = []
++        /// Task 0156: the members this file declares in extensions.
++        var extensionMembers: Set<Scalars> = []
+ 
++        override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
++            for member in node.memberBlock.members {
++                for binding in member.decl.as(VariableDeclSyntax.self)?.bindings ?? [] {
++                    if let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier {
++                        extensionMembers.insert(file.name(name))
++                    }
++                }
++            }
++            return .visitChildren
++        }
++
+         init(file: ModeCRuleFile) {
+             self.file = file
+             super.init(viewMode: .sourceAccurate)
+@@ -88,6 +145,57 @@
+         let tupleLabels: [Scalars: MacroSelectorDictionary.Entry]
+         let own: OwnDeclarations
+         var plan = ModeCPlan()
++        var keyPaths = KeyPathTables()
++
++        // MARK: task 0156, key-path components of library members
++
++        /// The English namespace of the root of `node`, when the text alone tells it: a root
++        /// written as a library type, or the first argument of a `key-path-roots:` entry.
++        private func knownRoot(_ node: KeyPathExprSyntax) -> String? {
++            if let root = node.root {
++                guard let type = root.as(IdentifierTypeSyntax.self), let name = file.scalars(type.name),
++                    !own.attributeNames.contains(name), let found = keyPaths.types[name], found.count == 1
++                else { return nil }
++                return found.first
++            }
++            guard let argument = node.parent?.as(LabeledExprSyntax.self), argument.label == nil,
++                let list = argument.parent?.as(LabeledExprListSyntax.self), list.first?.id == argument.id
++            else { return nil }
++            if let attribute = list.parent?.as(AttributeSyntax.self),
++                let type = attribute.attributeName.as(IdentifierTypeSyntax.self), let name = file.scalars(type.name),
++                !own.attributeNames.contains(name)
++            {
++                return keyPaths.roots[name]?.first { $0.labels == nil }?.root
++            }
++            if let call = list.parent?.as(FunctionCallExprSyntax.self), call.trailingClosure == nil,
++                let member = call.calledExpression.as(MemberAccessExprSyntax.self),
++                let name = file.scalars(member.declName.baseName), list.allSatisfy({ $0.label == nil })
++            {
++                return keyPaths.roots[name]?.first { $0.labels == list.count }?.root
++            }
++            return nil
++        }
++
++        override func visit(_ node: KeyPathExprSyntax) -> SyntaxVisitorContinueKind {
++            guard !keyPaths.isEmpty else { return .visitChildren }
++            let root = knownRoot(node)
++            for (position, component) in node.components.enumerated() {
++                guard let property = component.component.as(KeyPathPropertyComponentSyntax.self),
++                    property.declName.argumentNames == nil, property.genericArgumentClause == nil,
++                    let name = file.scalars(property.declName.baseName), let i = file.index(of: property.declName.baseName)
++                else { continue }
++                let declared = own.names.contains(name) || own.tupleLabels.contains(name)
++                var english: String?
++                if position == 0, let root, !own.extensionMembers.contains(name) {
++                    english = keyPaths.members[root]?[name]
++                }
++                if english == nil, !declared, !keyPaths.tupleLabels.contains(name), let found = keyPaths.english[name], found.count == 1 { english = found.first }
++                if let english {
++                    plan.rewrite(i, to: english, in: file, fallbackClass: FallbackClass.keyPath.rawValue, task: keyPaths.task)
++                }
++            }
++            return .visitChildren
++        }
+ 
+         init(
+             file: ModeCRuleFile, implicit: ImplicitNames, attributes: [Scalars: MacroSelectorDictionary.Entry],
+diff -ruN a/bibliotek/config.yaml b/bibliotek/config.yaml
+--- a/bibliotek/config.yaml	2026-12-01 23:26:55
++++ b/bibliotek/config.yaml	2026-12-01 23:35:10
+@@ -45,5 +45,6 @@
+   - {class: override, task: "0093"}
+   - {class: enum-case-pattern, task: "0094"}
+   - {class: variadic, task: "0095"}
++  - {class: key-path, task: "0163"}
+   - {class: untranslated, task: "0096"}
+   - {class: unsupported, task: "0097"}
+diff -ruN a/bibliotek/macros-and-selectors.yaml b/bibliotek/macros-and-selectors.yaml
+--- a/bibliotek/macros-and-selectors.yaml	2026-12-01 23:26:55
++++ b/bibliotek/macros-and-selectors.yaml	2026-12-01 23:35:10
+@@ -26,6 +26,9 @@
+   - {english: error, yiddish: טעות}
+   - {english: newValue, yiddish: נײַ־ווערט}
+   - {english: oldValue, yiddish: אַלט־ווערט}
++key-path-roots:
++  - {type: SwiftUI.EnvironmentValues, english: Environment, yiddish: ״סביבה}
++  - {type: SwiftUI.EnvironmentValues, english: "environment(_:_:)", yiddish: "סביבה(_:_:)"}
+ # Dictionary 5 (docs/bibliotek-generator.md §12): the macros the example apps use. Every entry is a
+ # fallback: B→C writes the English name. Yiddish names are the words of the lexicon (canonical or
+ # suggested), as the generator converts the same English names. Tasks: 0098 (macro),
+diff -ruN a/bibliotek/manifest.yaml b/bibliotek/manifest.yaml
+--- a/bibliotek/manifest.yaml	2026-12-01 23:26:55
++++ b/bibliotek/manifest.yaml	2026-12-01 23:35:10
+@@ -46,6 +46,7 @@
+   - {class: override, task: "0093"}
+   - {class: enum-case-pattern, task: "0094"}
+   - {class: variadic, task: "0095"}
++  - {class: key-path, task: "0163"}
+ entries:
+   - {namespace: "AppKit", english: "NSColor", yiddish: "נ״ס־קאָליר", kind: type, generic: false}
+   - {namespace: "AppKit", english: "NSFont", yiddish: "נ״ס־שריפֿט", kind: type, generic: false}
+diff -ruN a/tasks/0163-fallback-key-path-components.md b/tasks/0163-fallback-key-path-components.md
+--- a/tasks/0163-fallback-key-path-components.md	1969-12-31 16:00:00
++++ b/tasks/0163-fallback-key-path-components.md	2026-12-01 23:35:39
+@@ -0,0 +1,16 @@
+++++
++id = "0163"
++title = "Fallback: a library member in a key-path literal is written in English in Mode C"
++status = "open"
++waypoint = "W11"
++kind = "fallback"
++priority = 2
++owner = ""
++depends_on = []
++created = 2026-12-02T08:00:00Z
++updated = 2026-12-02T08:00:00Z
++evidence = []
++closed_reason = ""
+++++
++
++Scratch placeholder of the task 0156 prototype; the orchestrator assigns the real id.

@@ -1,0 +1,11 @@
+to-yiddish: 10 files, 0 names stay English; untranslated words: none
+W09.13: cli: Commands.swift:119: key-path component רוי־ווערט names the wrapper of rawValue
+W09.13: cli: StringProcessing.swift:43: key-path component איז־פּוסטרוים names the wrapper of isWhitespace
+to-yiddish: 7 files, 0 names stay English; untranslated words: none
+W09.13: viewer: DocumentWindow.swift:62: key-path component אויסלײג־ריכטונג names the wrapper of layoutDirection
+W09.13: viewer: KeywordList.swift:10: key-path component איז־שורהבראָך names the wrapper of isNewline
+W09.13: viewer: PaneViews.swift:66: key-path component אויסלײג־ריכטונג names the wrapper of layoutDirection
+to-yiddish: 9 files, 0 names stay English; untranslated words: none
+to-yiddish: 8 files, 0 names stay English; untranslated words: none
+to-yiddish: 8 files, 0 names stay English; untranslated words: none
+W09.13: swiftdata, cli and viewer report 0 key-path fallbacks, expected at least 8

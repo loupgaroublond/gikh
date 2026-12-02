@@ -19,3 +19,7 @@ Diagnosis report §4 and §8 item T1 (class KEYPATH, 8 lines in three apps): a k
 
 - Tests first (transpiler): goldens as the report's section 4 describes; the three apps round-trip byte-exact; no key-path component of a library type with a Yiddish name is left in the apps' Mode C SIL.
 - The fallback is reported like every other English fallback (class and task in the fallback report).
+
+## Notes
+
+2026-12-02T07:55:00Z: hazard shown, rule decided (D-0127, tentative on the dictionary-5 section), tests locked: 18 tests, 10 red at the head; check W09.13. The implementation waits until the lanes now changing the transpiler and the generator are merged.

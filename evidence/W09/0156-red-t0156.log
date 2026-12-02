@@ -1,0 +1,163 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 5]
+[1 / 3] CIndexStore
+[1 / 51] ״גיך־דאַטן
+Build complete! (2.94 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite T0156_2_KeyPathRules started.
+◇ Suite T0156_1_KeyPathForms started.
+◇ Test withoutATaskForTheClassTheFallbackHasNone() started.
+◇ Test aLibraryMemberIsWrittenInEnglishWithOneFallbackEntry() started.
+◇ Test aFileThatDeclaresTheNameKeepsIt() started.
+◇ Test withoutAManifestNothingChanges() started.
+◇ Test onlyPropertyComponentsOfKeyPathsAreWritten() started.
+◇ Test modeCIsTheGolden(_:) started.
+◇ Test aNameTheTargetDeclaresStaysYiddishOnItsOwnTypesAndWithAnUnknownRoot() started.
+◇ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) started.
+◇ Test fromEnglishAndBack(_:) started.
+◇ Test anOwnAttributeOfThatNameGivesNoRoot() started.
+◇ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) started.
+◇ Test theProgramsOwnMembersStayYiddish() started.
+◇ Test theEnglishProgramsPrintWhatIsExpected() started.
+◇ Test modeBComesBackByteForByte(_:) started.
+◇ Test theTupleLabelRuleStillClaimsItsLabels() started.
+◇ Test aMemberTheFileDeclaresInAnExtensionStaysYiddish() started.
+◇ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() started.
+◇ Test case passing 1 argument target → "forms" to modeCIsTheGolden(_:) started.
+◇ Test case passing 1 argument target → "shadow" to modeCIsTheGolden(_:) started.
+◇ Test case passing 1 argument target → "forms" to everyComponentWrittenInEnglishIsInTheFallbackReport(_:) started.
+◇ Test aWordWithSeveralOriginalsNeedsAKnownRoot() started.
+◇ Test case passing 1 argument target → "shadow" to everyComponentWrittenInEnglishIsInTheFallbackReport(_:) started.
+✘ Test onlyPropertyComponentsOfKeyPathsAreWritten() recorded an issue at T0156_2_KeyPathRules.swift:64:6: Caught error: .invalidValue(manifest.yaml:13, key: "class", problem: "unknown fallback class")
+◇ Test case passing 1 argument target → "forms" to fromEnglishAndBack(_:) started.
+✘ Test aFileThatDeclaresTheNameKeepsIt() recorded an issue at T0156_2_KeyPathRules.swift:77:6: Caught error: .invalidValue(manifest.yaml:13, key: "class", problem: "unknown fallback class")
+◇ Test case passing 1 argument target → "shadow" to fromEnglishAndBack(_:) started.
+✘ Test withoutATaskForTheClassTheFallbackHasNone() recorded an issue at T0156_2_KeyPathRules.swift:93:9: Expectation failed: file.fallbacks.map(\.fallbackClass) == ["key-path"]
+↳ file.fallbacks.map(\.fallbackClass) == ["key-path"] → false
+↳   file.fallbacks.map(\.fallbackClass) → []
+✘ Test withoutATaskForTheClassTheFallbackHasNone() recorded an issue at T0156_2_KeyPathRules.swift:94:9: Expectation failed: file.fallbacks.map(\.task) == [""]
+↳ file.fallbacks.map(\.task) == [""] → false
+↳   file.fallbacks.map(\.task) → []
+◇ Test case passing 1 argument target → "forms" to theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) started.
+✘ Test aLibraryMemberIsWrittenInEnglishWithOneFallbackEntry() recorded an issue at T0156_2_KeyPathRules.swift:36:6: Caught error: .invalidValue(manifest.yaml:13, key: "class", problem: "unknown fallback class")
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:153:9: Expectation failed: got.rows == T0156.lines(try work.text("f/\(target)/key-path-rows.tsv"))
+↳ got.rows == T0156.lines(try work.text("f/\(target)/key-path-rows.tsv")) → <not evaluated>
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:155:9: Expectation failed: got.tasks.count == 1
+↳ // One task for the class, a task id (which one is the orchestrator's choice).
+↳ []
+↳ got.tasks.count == 1 → false
+↳   got.tasks.count → 0
+◇ Test case passing 1 argument target → "shadow" to theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) started.
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/main.swift line 6: print(״סטיל.אַלע־פֿאַלן.מאַפּירן(\.רוי־ווערט))
+  expected: print(״סטיל.אַלע־פֿאַלן.מאַפּירן(\.rawValue))
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/main.swift line 7: print("a b  c".צעשפּאַלטן(וווּ־אָפּטײלער: \.איז־פּוסטרוים).צאָל)
+  expected: print("a b  c".צעשפּאַלטן(וווּ־אָפּטײלער: \.isWhitespace).צאָל)
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/main.swift line 8: print(zzProbe(\ק״ג־פּונקט.איגרעק))
+  expected: print(zzProbe(\ק״ג־פּונקט.y))
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/main.swift line 9: let across: ״שליסל־וועג<ק״ג־פּונקט, ק״ג־שוועבצאָל> = \.איקס
+  expected: let across: ״שליסל־וועג<ק״ג־פּונקט, ק״ג־שוועבצאָל> = \.x
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/main.swift line 11: print(ביכער.מאַפּירן(\.טיטל.צאָל))
+  expected: print(ביכער.מאַפּירן(\.טיטל.count))
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/main.swift line 12: print(ביכער.מאַפּירן(\.עטיקעטן.ערשטער?.נאָמען.צאָל))
+  expected: print(ביכער.מאַפּירן(\.עטיקעטן.first?.נאָמען.count))
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/Model.swift line 21:     @״סביבה(\.אַוועקשיקן) private var אַוועקשיקן
+  expected:     @״סביבה(\.dismiss) private var אַוועקשיקן
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/Model.swift line 22:     @״סביבה(\.אויסלײג־ריכטונג) var אויסלײג־ריכטונג
+  expected:     @״סביבה(\.layoutDirection) var אויסלײג־ריכטונג
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/Model.swift line 26:     ״טעקסט("a").סביבה(\.אויסלײג־ריכטונג, .רעכטס־צו־לינקס)
+  expected:     ״טעקסט("a").סביבה(\.layoutDirection, .רעכטס־צו־לינקס)
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:153:9: Expectation failed: got.rows == T0156.lines(try work.text("f/\(target)/key-path-rows.tsv"))
+↳ got.rows == T0156.lines(try work.text("f/\(target)/key-path-rows.tsv")) → <not evaluated>
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:155:9: Expectation failed: got.tasks.count == 1
+↳ // One task for the class, a task id (which one is the orchestrator's choice).
+↳ []
+↳ got.tasks.count == 1 → false
+↳   got.tasks.count → 0
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+↳ c/main.swift line 7: print(zzProbe(\ק״ג־פּונקט.איגרעק), zzProbe(\Shelf.איגרעק))
+  expected: print(zzProbe(\ק״ג־פּונקט.y), zzProbe(\Shelf.איגרעק))
+◇ Test case passing 1 argument target → "forms" to modeBComesBackByteForByte(_:) started.
+◇ Test case passing 1 argument target → "shadow" to modeBComesBackByteForByte(_:) started.
+✘ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:163:9: Expectation failed: try T0156.modeCOutput("f/\(target)/gikh", name: "c", in: work) == (try work.text("f/\(target)/expected.txt"))
+↳ try T0156.modeCOutput("f/\(target)/gikh", name: "c", in: work) == (try work.text("f/\(target)/expected.txt")) → <not evaluated>
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/main.swift line 7: print(zzProbe(\ק״ג־פּונקט.איגרעק), zzProbe(\Shelf.איגרעק))
+  expected: print(zzProbe(\ק״ג־פּונקט.y), zzProbe(\Shelf.איגרעק))
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/main.swift line 6: print(״סטיל.אַלע־פֿאַלן.מאַפּירן(\.רוי־ווערט))
+  expected: print(״סטיל.אַלע־פֿאַלן.מאַפּירן(\.rawValue))
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/main.swift line 7: print("a b  c".צעשפּאַלטן(וווּ־אָפּטײלער: \.איז־פּוסטרוים).צאָל)
+  expected: print("a b  c".צעשפּאַלטן(וווּ־אָפּטײלער: \.isWhitespace).צאָל)
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/main.swift line 8: print(zzProbe(\ק״ג־פּונקט.איגרעק))
+  expected: print(zzProbe(\ק״ג־פּונקט.y))
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/main.swift line 9: let across: ״שליסל־וועג<ק״ג־פּונקט, ק״ג־שוועבצאָל> = \.איקס
+  expected: let across: ״שליסל־וועג<ק״ג־פּונקט, ק״ג־שוועבצאָל> = \.x
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/main.swift line 11: print(ביכער.מאַפּירן(\.טיטל.צאָל))
+  expected: print(ביכער.מאַפּירן(\.טיטל.count))
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/main.swift line 12: print(ביכער.מאַפּירן(\.עטיקעטן.ערשטער?.נאָמען.צאָל))
+  expected: print(ביכער.מאַפּירן(\.עטיקעטן.first?.נאָמען.count))
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/Model.swift line 21:     @״סביבה(\.אַוועקשיקן) private var אַוועקשיקן
+  expected:     @״סביבה(\.dismiss) private var אַוועקשיקן
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/Model.swift line 22:     @״סביבה(\.אויסלײג־ריכטונג) var אויסלײג־ריכטונג
+  expected:     @״סביבה(\.layoutDirection) var אויסלײג־ריכטונג
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+↳ c/Model.swift line 26:     ״טעקסט("a").סביבה(\.אויסלײג־ריכטונג, .רעכטס־צו־לינקס)
+  expected:     ״טעקסט("a").סביבה(\.layoutDirection, .רעכטס־צו־לינקס)
+✘ Test aWordWithSeveralOriginalsNeedsAKnownRoot() recorded an issue at T0156_2_KeyPathRules.swift:54:6: Caught error: .invalidValue(manifest.yaml:13, key: "class", problem: "unknown fallback class")
+✘ Test onlyPropertyComponentsOfKeyPathsAreWritten() failed after 3.947 seconds with 1 issue.
+✘ Test aFileThatDeclaresTheNameKeepsIt() failed after 3.947 seconds with 1 issue.
+✘ Test withoutATaskForTheClassTheFallbackHasNone() failed after 3.948 seconds with 2 issues.
+✔ Test withoutAManifestNothingChanges() passed after 3.948 seconds.
+✘ Test aLibraryMemberIsWrittenInEnglishWithOneFallbackEntry() failed after 3.948 seconds with 1 issue.
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) with 2 test cases failed after 3.947 seconds with 4 issues.
+✘ Test modeCIsTheGolden(_:) with 2 test cases failed after 3.947 seconds with 10 issues.
+✔ Test aNameTheTargetDeclaresStaysYiddishOnItsOwnTypesAndWithAnUnknownRoot() passed after 3.947 seconds.
+✔ Test theProgramsOwnMembersStayYiddish() passed after 3.947 seconds.
+✔ Test theEnglishProgramsPrintWhatIsExpected() passed after 3.947 seconds.
+✘ Test aWordWithSeveralOriginalsNeedsAKnownRoot() failed after 3.947 seconds with 1 issue.
+✘ Suite T0156_2_KeyPathRules failed after 3.948 seconds with 6 issues.
+✘ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:163:9: Expectation failed: try T0156.modeCOutput("f/\(target)/gikh", name: "c", in: work) == (try work.text("f/\(target)/expected.txt"))
+↳ try T0156.modeCOutput("f/\(target)/gikh", name: "c", in: work) == (try work.text("f/\(target)/expected.txt")) → <not evaluated>
+✘ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) with 2 test cases failed after 4.359 seconds with 2 issues.
+✔ Test theTupleLabelRuleStillClaimsItsLabels() passed after 4.837 seconds.
+✔ Test modeBComesBackByteForByte(_:) with 2 test cases passed after 4.847 seconds.
+✔ Test anOwnAttributeOfThatNameGivesNoRoot() passed after 4.847 seconds.
+✘ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() recorded an issue at T0156_1_KeyPathForms.swift:173:9: Expectation failed: T0145.has(model, "@״סביבה(\\.dismiss) private var אַוועקשיקן")
+↳ T0145.has(model, "@״סביבה(\\.dismiss) private var אַוועקשיקן") → false
+↳   model → ["import _יסוד", "import _גיך_ו_י", "", "enum ״סטיל: ״שטריקל, ״פֿאַל־איטערירבאַר {", "    case פּשוט = \"p\"", "    case loud = \"l\"", "}", "", "struct ״עטיקעט {", "    var נאָמען: ״שטריקל", "}", "", "struct ״בוך {", "    var טיטל: ״שטריקל", "    var זײַט־צאָל: ״גאַנץ", "    var עטיקעטן: [״עטיקעט]", "}", "", "struct Panel {", "    @״סביבה(\\.אַוועקשיקן) private var אַוועקשיקן", "    @״סביבה(\\.אויסלײג־ריכטונג) var אויסלײג־ריכטונג", "}", "", "@״הויפּט־אַקטיאָר func tilted() -> some ״בליק {", "    ״טעקסט(\"a\").סביבה(\\.אויסלײג־ריכטונג, .רעכטס־צו־לינקס)", "}", ""]
+↳   "@״סביבה(\\.dismiss) private var אַוועקשיקן" → "@״סביבה(\.dismiss) private var אַוועקשיקן"
+✘ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() recorded an issue at T0156_1_KeyPathForms.swift:174:9: Expectation failed: T0145.has(model, "@״סביבה(\\.layoutDirection) var אויסלײג־ריכטונג")
+↳ T0145.has(model, "@״סביבה(\\.layoutDirection) var אויסלײג־ריכטונג") → false
+↳   model → ["import _יסוד", "import _גיך_ו_י", "", "enum ״סטיל: ״שטריקל, ״פֿאַל־איטערירבאַר {", "    case פּשוט = \"p\"", "    case loud = \"l\"", "}", "", "struct ״עטיקעט {", "    var נאָמען: ״שטריקל", "}", "", "struct ״בוך {", "    var טיטל: ״שטריקל", "    var זײַט־צאָל: ״גאַנץ", "    var עטיקעטן: [״עטיקעט]", "}", "", "struct Panel {", "    @״סביבה(\\.אַוועקשיקן) private var אַוועקשיקן", "    @״סביבה(\\.אויסלײג־ריכטונג) var אויסלײג־ריכטונג", "}", "", "@״הויפּט־אַקטיאָר func tilted() -> some ״בליק {", "    ״טעקסט(\"a\").סביבה(\\.אויסלײג־ריכטונג, .רעכטס־צו־לינקס)", "}", ""]
+↳   "@״סביבה(\\.layoutDirection) var אויסלײג־ריכטונג" → "@״סביבה(\.layoutDirection) var אויסלײג־ריכטונג"
+✘ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() recorded an issue at T0156_1_KeyPathForms.swift:175:9: Expectation failed: T0145.has(model, ".סביבה(\\.layoutDirection, .רעכטס־צו־לינקס)")
+↳ T0145.has(model, ".סביבה(\\.layoutDirection, .רעכטס־צו־לינקס)") → false
+↳   model → ["import _יסוד", "import _גיך_ו_י", "", "enum ״סטיל: ״שטריקל, ״פֿאַל־איטערירבאַר {", "    case פּשוט = \"p\"", "    case loud = \"l\"", "}", "", "struct ״עטיקעט {", "    var נאָמען: ״שטריקל", "}", "", "struct ״בוך {", "    var טיטל: ״שטריקל", "    var זײַט־צאָל: ״גאַנץ", "    var עטיקעטן: [״עטיקעט]", "}", "", "struct Panel {", "    @״סביבה(\\.אַוועקשיקן) private var אַוועקשיקן", "    @״סביבה(\\.אויסלײג־ריכטונג) var אויסלײג־ריכטונג", "}", "", "@״הויפּט־אַקטיאָר func tilted() -> some ״בליק {", "    ״טעקסט(\"a\").סביבה(\\.אויסלײג־ריכטונג, .רעכטס־צו־לינקס)", "}", ""]
+↳   ".סביבה(\\.layoutDirection, .רעכטס־צו־לינקס)" → ".סביבה(\.layoutDirection, .רעכטס־צו־לינקס)"
+✘ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() failed after 4.886 seconds with 3 issues.
+✘ Test fromEnglishAndBack(_:) with 2 test cases failed after 4.990 seconds with 10 issues.
+✔ Test aMemberTheFileDeclaresInAnExtensionStaysYiddish() passed after 5.552 seconds.
+✘ Suite T0156_1_KeyPathForms failed after 5.553 seconds with 29 issues.
+✘ Test run with 18 tests in 2 suites failed after 5.554 seconds with 35 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)

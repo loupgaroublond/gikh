@@ -1,0 +1,63 @@
+Building for debugging...
+[Computing dependencies]
+[Provisioning 7 / 43]
+[Using on-disk description]
+[1 / 5]
+[1 / 4] SwiftSyntax604
+[1 / 4] SwiftSyntax510
+[1 / 2] GikhCoreTests-product
+Build complete! (1.94 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite T0156_1_KeyPathForms started.
+◇ Suite T0156_2_KeyPathRules started.
+◇ Test modeBComesBackByteForByte(_:) started.
+◇ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) started.
+◇ Test theTupleLabelRuleStillClaimsItsLabels() started.
+◇ Test fromEnglishAndBack(_:) started.
+◇ Test theProgramsOwnMembersStayYiddish() started.
+◇ Test anOwnAttributeOfThatNameGivesNoRoot() started.
+◇ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) started.
+◇ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() started.
+◇ Test aNameTheTargetDeclaresStaysYiddishOnItsOwnTypesAndWithAnUnknownRoot() started.
+◇ Test aMemberTheFileDeclaresInAnExtensionStaysYiddish() started.
+◇ Test withoutATaskForTheClassTheFallbackHasNone() started.
+◇ Test onlyPropertyComponentsOfKeyPathsAreWritten() started.
+◇ Test aWordWithSeveralOriginalsNeedsAKnownRoot() started.
+◇ Test aLibraryMemberIsWrittenInEnglishWithOneFallbackEntry() started.
+◇ Test withoutAManifestNothingChanges() started.
+◇ Test case passing 1 argument target → "forms" to modeBComesBackByteForByte(_:) started.
+◇ Test aFileThatDeclaresTheNameKeepsIt() started.
+◇ Test theEnglishProgramsPrintWhatIsExpected() started.
+◇ Test case passing 1 argument target → "shadow" to theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) started.
+◇ Test case passing 1 argument target → "shadow" to modeBComesBackByteForByte(_:) started.
+◇ Test case passing 1 argument target → "forms" to fromEnglishAndBack(_:) started.
+◇ Test case passing 1 argument target → "forms" to theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) started.
+◇ Test modeCIsTheGolden(_:) started.
+◇ Test case passing 1 argument target → "shadow" to fromEnglishAndBack(_:) started.
+◇ Test case passing 1 argument target → "forms" to everyComponentWrittenInEnglishIsInTheFallbackReport(_:) started.
+◇ Test case passing 1 argument target → "shadow" to everyComponentWrittenInEnglishIsInTheFallbackReport(_:) started.
+◇ Test case passing 1 argument target → "forms" to modeCIsTheGolden(_:) started.
+◇ Test case passing 1 argument target → "shadow" to modeCIsTheGolden(_:) started.
+✔ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) with 2 test cases passed after 6.327 seconds.
+✔ Test theProgramsOwnMembersStayYiddish() passed after 6.327 seconds.
+✔ Test withoutATaskForTheClassTheFallbackHasNone() passed after 6.327 seconds.
+✔ Test onlyPropertyComponentsOfKeyPathsAreWritten() passed after 6.327 seconds.
+✔ Test aWordWithSeveralOriginalsNeedsAKnownRoot() passed after 6.327 seconds.
+✔ Test aLibraryMemberIsWrittenInEnglishWithOneFallbackEntry() passed after 6.327 seconds.
+✔ Test withoutAManifestNothingChanges() passed after 6.327 seconds.
+✔ Test aFileThatDeclaresTheNameKeepsIt() passed after 6.327 seconds.
+✔ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() passed after 6.327 seconds.
+✔ Test aNameTheTargetDeclaresStaysYiddishOnItsOwnTypesAndWithAnUnknownRoot() passed after 6.327 seconds.
+✔ Test modeBComesBackByteForByte(_:) with 2 test cases passed after 6.328 seconds.
+✔ Suite T0156_2_KeyPathRules passed after 6.328 seconds.
+✔ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) with 2 test cases passed after 6.528 seconds.
+✔ Test modeCIsTheGolden(_:) with 2 test cases passed after 7.492 seconds.
+✔ Test anOwnAttributeOfThatNameGivesNoRoot() passed after 7.501 seconds.
+✔ Test theEnglishProgramsPrintWhatIsExpected() passed after 7.540 seconds.
+✔ Test fromEnglishAndBack(_:) with 2 test cases passed after 7.639 seconds.
+✔ Test aMemberTheFileDeclaresInAnExtensionStaysYiddish() passed after 8.441 seconds.
+✔ Test theTupleLabelRuleStillClaimsItsLabels() passed after 8.486 seconds.
+✔ Suite T0156_1_KeyPathForms passed after 8.487 seconds.
+✔ Test run with 18 tests in 2 suites passed after 8.487 seconds.

@@ -3683,3 +3683,47 @@ Newest entries are at the bottom. IDs are never reused.
 - **The other fallback rules** (override, enum-case pattern, the function rule of task 0095)
   consult the program's declarations by name and so err to the loud side; by the author's
   reading, not probed.
+
+## D-0127 — Task 0156 (tentative): a key-path component of a library member is written in English in Mode C; tests locked
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0156-tests-report.md`);
+  tentative where marked, because it adds a fallback class and a dictionary section
+- **Problem:** a key path cannot be inlined, so `\.אויסגאַנג` in Mode C is the key path of the
+  wrapper's computed property. Shown against the real library: it is unequal to the original's,
+  has no `MemoryLayout` offset and no KVC string; a fixture program prints `computed` in today's
+  Mode C where the English prints `stored at 8`.
+- **Decision:** the report's eight choices.
+  1. B→C writes a property component of a key-path literal in English when the text tells the
+     original: (R1) first component, root known — written as a type that is exactly one
+     dictionary-2 type the target does not declare, or implied by an attribute or call listed
+     in dictionary 5's `key-path-roots:` — and dictionary 2 has the member in that type; or
+     (R2) no file of the target declares the word and all dictionary-2 properties of that name
+     have one English name. Otherwise it stays Yiddish.
+  2. C→B needs nothing new: each rewrite is a `fallback` source-map entry.
+  3. A new fallback class `key-path`, reported like every other English fallback; its task is
+     0168 (`fallbackTasks` in `bibliotek/config.yaml`).
+  4. **Tentative:** dictionary 5 gains an optional section `key-path-roots:` with two rows
+     (`@Environment(\.x)`, `.environment(\.x, …)`, root `SwiftUI.EnvironmentValues`). Their
+     Yiddish names are the words the lexicon already has for those two APIs; no word is added.
+     Without the section 3 of the 8 lines keep the wrapper. The alternative, deriving the
+     table from the interfaces (parameters typed `KeyPath<Concrete, …>`), is the better end
+     state and is left for later.
+  5. Where the root cannot be told, the component stays Yiddish. That is the side that always
+     compiles and reads the same values; it is NOT the faithful side: such a key path is still
+     the wrapper's and is not reported. Known today: `\.count` in cli and charts (cli declares
+     its own `count`). Task 0169 lists these and closes what it can.
+  6. With `--no-target-facts` only the file's own declarations stand back; documented, as the
+     other rules under the opt-out (D-0116).
+  7. `gikh verify` and `fmt` are not affected.
+  8. Limits recorded in `docs/b-to-c.md`: an own extension, in another file, of a library root
+     declaring the same Yiddish word as a library member of that root; a name another module
+     of the project declares; an own property that is a renamed requirement.
+- **Locked** (20 files; 1203 locked in all): `Tests/Fixtures/T0156/`,
+  `Tests/GikhCoreTests/T0156_1_KeyPathForms.swift`, `T0156_2_KeyPathRules.swift`,
+  `scripts/checks/W09.13.sh`, `scripts/test-counts/T0156`. In the orchestrator's run at the
+  head: 18 tests, 10 fail, 8 pass. Expected total 1082.
+- **Not shown yet:** no app's Mode C was compiled with the prototype and no SIL was read; that
+  the 8 lines leave W09x.11 is the implementer's to show.
+- **Incident:** the lane reports one `rm -r` on a variable path refused by the permission
+  system; it overwrote the files in place instead and removed later ones by literal path.
