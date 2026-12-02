@@ -3875,7 +3875,7 @@ Newest entries are at the bottom. IDs are never reused.
   10. One cli line (`TextStatistics:72`) stays reported by W09a.11, for the closure in which
       the wrapper passes its autoclosure on. That is a tolerance for the comparison helper
       (with task 0160), not a generator matter.
-- **Locked** (1238 files in all): `Tests/Fixtures/T0157/`, the seven suites
+- **Locked** (1226 files in all): `Tests/Fixtures/T0157/`, the seven suites
   `Tests/GikhCoreTests/T0157_*.swift` and `T0158_*.swift` with `T0157Support.swift`,
   `scripts/test-counts/T0157-T0158`. In the orchestrator's run at the head: 33 tests, the 12
   controls pass, the others fail. Expected total 1115.
