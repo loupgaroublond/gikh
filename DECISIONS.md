@@ -3465,3 +3465,20 @@ Newest entries are at the bottom. IDs are never reused.
   item 6), with the same caveat: mechanical, redone when a word or the library changes. Their
   first check run (before task 0145 was merged): `evidence/W09/apps-checks-first-run.log`.
 - **Why:** each choice is the stricter or the simpler reading, and the tests pin 1, 4 and 6.
+
+## D-0119 — `w07-done` and `w08-done` are tagged at `486d64c`
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator; the user opened the screen for the GUI checks
+- **Decision:** both tags are on `486d64c13e07`. At that commit, on a clean tree: every non-GUI
+  check through W08 passes (`evidence/W08/check-non-gui-486d64c.log`), and the GUI checks W01.6,
+  W01.8 and W04.4b pass with the lock lines (`evidence/W08/check-gui-486d64c.log`, run
+  2026-12-02T05:06Z to 05:15Z in a workspace on that commit, under the GUI lock). This settles
+  the tentative tag decisions of D-0097 and D-0109.
+- **Not blocking, still open:** task 0130 (F3, F5); the independent review of tasks 0138 to 0141
+  (D-0115), whose work is after the tagged commit; task 0131 (rule H2) before `w09-done`.
+- **Why one commit for both:** W07 could not be tagged before W06, and by the time its GUI
+  checks could run W08 passed at the same commit; nothing is gained by an older W07 tag.
+- **Lesson recorded:** do not commit in the main checkout while a check run is in progress
+  there: the runner compares the tree before and after each check and reports the commit as a
+  change by the check (seen on W09a.11, 2026-12-02).

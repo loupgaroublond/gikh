@@ -19,13 +19,13 @@ Run every check: `scripts/check.sh`.
 | **W04** B→C, build plugin, `gikh compile` | Real Mode B compiles; errors point back at it | **done: tagged `w04-done` at `f018fdd`** (full check with the GUI check, 55 of 55, `evidence/W04/check.log`; the hello app's screenshot `evidence/W04/hello-app.png`); independently reviewed |
 | **W05** `gikh fmt`, bidi annotator, `gikh verify` | One official form; byte-exact round trips | **done: tagged `w05-done` at `6e4243a`** (full check with the GUI check, 62 of 62, `evidence/W05/check.log`); independently reviewed |
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | **done: tagged `w06-done` at `6ba4e1f`** (full check with the GUI check, 71 of 71, `evidence/W06/check.log`); independently reviewed twice |
-| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | implemented, every non-GUI check passes, independently reviewed three times (agrees); **not tagged**: follows `w06-done` |
-| **W08** Tooling | The rest of the command-line tools | design accepted (D-0040, D-0064), tests locked, checks written; implementation in progress ◀ WE ARE HERE |
-| **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | not started |
-| **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | not started |
-| **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | not started |
-| **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | not started |
-| **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | not started |
+| **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | **done: tagged `w07-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit); independently reviewed three times |
+| **W08** Tooling | The rest of the command-line tools | **done: tagged `w08-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit). Follow-ups that did not block the tag: task 0130 (F3, F5), the review of tasks 0138 to 0141 |
+| **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | converted (D-0117, D-0118), no name left English; the Yiddish build passes (W09a.7); open: W09a.10, .11, the English evidence (.2, .3), GUI checks ◀ WE ARE HERE (all five) |
+| **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | converted (D-0117, D-0118), no name left English; the Yiddish build fails (W09b.7: the compiler fails on `PlateStudioView`); .10, .11, .12 open |
+| **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted (D-0117, D-0118), no name left English; the Yiddish build fails (W09c.7); .10, .11, .12 open |
+| **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted (D-0117, D-0118), no name left English; the Yiddish build fails at link (task 0146); .10 (task 0148), .11 (task 0147) open |
+| **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted (D-0117, D-0118), no name left English; the Yiddish build fails (W09e.7: `Support/Info.plist` not found); .5 (task 0150), .10, .11, .12 open |
 | **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | not started |
 | **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
@@ -165,12 +165,12 @@ report file say where it stood.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). One agent lane works at a time (D-0110); my own shell runs go beside it. As of
-2026-12-02T03:50Z:
+2026-12-02T05:55Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| impl-0145 | the only lane (D-0110): task 0145, implementation. The tests are locked (D-0117): 13 tests, 7 red at the head. Then the run of the four locked helpers, docs/b-to-c.md and D-0096 choice 2 | `.worktrees/t0145-impl` | `evidence/W09/0145-impl-report.md` | 2026-12-02T06:00Z |
-| (waits for the screen) | `w07-done` and `w08-done` at `486d64c`: every non-GUI check through W08 passes there; the three GUI checks W01.6, W01.8, W04.4b have to pass at that commit too. Also for the screen: the viewer's and the cli's English evidence after D-0102, the apps' `screens.tsv` coordinates, and every W09x.8 and W09x.9 | — | — | when the screen is unlocked |
+| tests-0146 | the only lane (D-0110): task 0146, the cause of the swiftdata link error, the list of originals of that kind, a proposed fix, held tests | `.worktrees/t0146-tests` | `evidence/W09/0146-diagnosis-report.md` | 2026-12-02T08:10Z |
+| orchestrator (GUI queue, screen open since 05:05Z) | after the tags: W09a.8 and W09a.9 (the Yiddish cli app builds), the English evidence of viewer and cli after D-0102. The evidence set cannot be committed until the user answers QUESTIONS I8 | main checkout, under `gui.lock` | — | while the screen is open |
 | (queued, one at a time) | swiftdata is converted (D-0117); its failing non-GUI checks are next for the lane: W09d.7 (link error: the opaque result types of the wrappers of `tag(_:includeOptional:)` and `task(name:priority:file:line:_:)`), W09d.11 (58 lines resolve differently), W09d.10 (one report row, and the fallback table in this file). W09d.2 and W09d.3 wait for the English evidence (screen, QUESTIONS I8). Then convert the other apps for good, one at a time, in the plan's order (swiftdata, viewer, swiftui, charts, cli), each with its non-GUI W09 checks; the independent review of tasks 0138 to 0141 (D-0115); task 0131 (rule H2); tasks 0142, 0143, 0144, 0135, 0136, 0137, 0122 | — | — | as the lane frees up |
 
 Done since the last table: the three lock changes D-0112, D-0113 and D-0114 are reviewed and
