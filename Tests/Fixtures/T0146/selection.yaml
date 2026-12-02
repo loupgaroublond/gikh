@@ -1,0 +1,9 @@
+# Task 0146 fixture selection.
+format: 1
+symbols:
+  - {namespace: Kit, english: Shape}
+  - {namespace: Kit.Shape, english: "mark(_:)"}
+  - {namespace: Kit.Shape, english: "tag(_:twice:)"}
+  - {namespace: Kit.Shape, english: "plain(_:)"}
+  - {namespace: Kit.Shape, english: "exported(_:)"}
+  - {namespace: Kit.Shape, english: "count()"}

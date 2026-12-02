@@ -1,0 +1,12 @@
+# Task 0146 fixture lexicon. Every word is a placeholder for testing only.
+format: 1
+tier: suggested
+entries:
+  - {yiddish: קיט, english: kit, note: placeholder}
+  - {yiddish: פארעם, english: shape, note: placeholder}
+  - {yiddish: צייכן, english: mark, note: placeholder}
+  - {yiddish: עטיקעט, english: tag, note: placeholder}
+  - {yiddish: צווייפל, english: twice, note: placeholder}
+  - {yiddish: פשוט, english: plain, note: placeholder}
+  - {yiddish: ארויסגעפירט, english: exported, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}

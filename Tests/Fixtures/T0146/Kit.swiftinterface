@@ -1,0 +1,50 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public protocol Shape {
+  func describe() -> Swift::String
+}
+extension Swift::Int : Kit::Shape {
+  public func describe() -> Swift::String
+}
+public struct Marked<Base> : Kit::Shape where Base : Kit::Shape {
+  public var base: Base
+  public var mark: Swift::Int
+  public init(base: Base, mark: Swift::Int)
+  public func describe() -> Swift::String
+}
+extension Kit::Shape {
+  @_alwaysEmitIntoClient public func mark(_ value: Swift::Int) -> some Kit::Shape {
+        if #available(macOS 26.4, *) {
+            return Marked(base: self, mark: value)
+        } else {
+            return Marked(base: Marked(base: self, mark: value), mark: 0)
+        }
+    }
+  
+  @export(implementation) public func tag(_ value: Swift::Int, twice: Swift::Bool = false) -> some Kit::Shape {
+        if #available(macOS 26.4, *) {
+            return Marked(base: self, mark: twice ? value * 2 : value)
+        }
+        return Marked(base: Marked(base: self, mark: value), mark: 0)
+    }
+  
+  @_alwaysEmitIntoClient public func plain(_ value: Swift::Int) -> some Kit::Shape {
+        Marked(base: self, mark: value)
+    }
+  
+  public func exported(_ value: Swift::Int) -> some Kit::Shape
+  
+  @_alwaysEmitIntoClient public func count() -> Swift::Int {
+        if #available(macOS 26.4, *) {
+            return 1
+        } else {
+            return 2
+        }
+    }
+}

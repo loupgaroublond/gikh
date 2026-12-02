@@ -1,0 +1,36 @@
+# Task 0155: the implicit fixture's source as an Xcode command-line tool that depends on the ביבליאָטעק product
+# and is built through GikhPlugin inside Xcode. build.sh generates the project into xcode/.build/xcode, so
+# nothing is written outside .build/. Paths are relative to the generated project's directory.
+name: T0155Implicit
+options:
+  bundleIdPrefix: org.gikh.fixture
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  gikh:
+    path: ../../../../../../..
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  T0155Implicit:
+    type: tool
+    platform: macOS
+    sources:
+      - path: ../../../Sources/hello
+        buildPhase: sources
+    settings:
+      base:
+        EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
+    dependencies:
+      - package: gikh
+        product: ביבליאָטעק
+    buildToolPlugins:
+      - plugin: GikhPlugin
+        package: gikh
