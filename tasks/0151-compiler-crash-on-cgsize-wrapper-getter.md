@@ -40,3 +40,5 @@ Checks W09b.7 and W09c.7 (and .11, .12, which compile too) fail without an error
   fields without importing the module that owns `CGFloat`'s Swift side. First fix to try: the generator adds
   `import CoreGraphics` to a module that wraps declarations whose types come from it (`bibliotek/config.yaml` lists the
   imports per module); check it against the four-line client `import CoreGraphics; import ביבליאָטעק; s.הײך`.
+
+2026-12-02T07:15Z: cause confirmed, fix decided, tests locked (D-0123): 11 tests, all red at the head; check W09.0b. Evidence: `evidence/W09/0151-tests-report.md`.

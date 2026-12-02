@@ -1,0 +1,51 @@
+◇ Test run started.
+✘ Test aModuleThatNeverNamesTheTypeIsUnchanged() recorded an issue at T0151_1_TypeImports.swift:73:6: Caught error: .unknownKey(config.yaml:14, key: "typeImports")
+✘ Test theImportIsWrittenBeforeTheFirstDeclaration() recorded an issue at T0151_1_TypeImports.swift:64:6: Caught error: .unknownKey(config.yaml:14, key: "typeImports")
+✘ Test theGroupThatOwnsTheModuleImportsItOnlyAsExported() recorded an issue at T0151_1_TypeImports.swift:81:6: Caught error: .unknownKey(config.yaml:14, key: "typeImports")
+✘ Test theModuleWhoseWrappersNameTheTypeImportsItsModule() recorded an issue at T0151_1_TypeImports.swift:55:6: Caught error: .unknownKey(config.yaml:14, key: "typeImports")
+✘ Test nothingElseChanges() recorded an issue at T0151_1_TypeImports.swift:95:6: Caught error: .unknownKey(config.yaml:14, key: "typeImports")
+✘ Test aModuleThatNeverNamesTheTypeIsUnchanged() failed after 0.006 seconds with 1 issue.
+✘ Test aMalformedItemIsRejectedAtItsLine() recorded an issue at T0151_1_TypeImports.swift:138:29: Expectation failed: fp(error) == fp(expected)
+✘ Test theModuleWhoseWrappersNameTheTypeImportsItsModule() failed after 0.006 seconds with 1 issue.
+✘ Test theImportIsWrittenBeforeTheFirstDeclaration() failed after 0.006 seconds with 1 issue.
+✘ Test theGroupThatOwnsTheModuleImportsItOnlyAsExported() failed after 0.006 seconds with 1 issue.
+✘ Test nothingElseChanges() failed after 0.006 seconds with 1 issue.
+✘ Test aModuleWhoseInterfaceAlreadyImportsItWritesItOnce() recorded an issue at T0151_1_TypeImports.swift:88:6: Caught error: .unknownKey(config.yaml:14, key: "typeImports")
+✘ Test aModuleWhoseInterfaceAlreadyImportsItWritesItOnce() failed after 0.006 seconds with 1 issue.
+✘ Test aMalformedItemIsRejectedAtItsLine() recorded an issue at T0151_1_TypeImports.swift:141:29: Expectation failed: fp(error) == fp(expected)
+✘ Test aMalformedItemIsRejectedAtItsLine() recorded an issue at T0151_1_TypeImports.swift:144:29: Expectation failed: fp(error) == fp(expected)
+✘ Test aMalformedItemIsRejectedAtItsLine() recorded an issue at T0151_1_TypeImports.swift:147:29: Expectation failed: fp(error) == fp(expected)
+✘ Test aMalformedItemIsRejectedAtItsLine() recorded an issue at T0151_1_TypeImports.swift:150:29: Expectation failed: fp(error) == fp(expected)
+✘ Test aMalformedItemIsRejectedAtItsLine() failed after 0.008 seconds with 5 issues.
+✘ Suite T0151_1_TypeImports failed after 0.008 seconds with 11 issues.
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() recorded an issue at T0151_2_Library.swift:153:32: Expectation failed: !crashed
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() recorded an issue at T0151_2_Library.swift:153:32: Expectation failed: result.status == 0
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "SwiftUI" at T0151_2_Library.swift:101:28: Expectation failed: !crashed
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "SwiftUI" at T0151_2_Library.swift:101:28: Expectation failed: result.status == 0
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "Foundation" at T0151_2_Library.swift:101:28: Expectation failed: !crashed
+✘ Test theSameProgramCompilesOptimized(importing:) recorded an issue with 1 argument module → "CoreGraphics" at T0151_2_Library.swift:124:28: Expectation failed: !crashed
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "CoreGraphics" at T0151_2_Library.swift:101:28: Expectation failed: !crashed
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "Foundation" at T0151_2_Library.swift:101:28: Expectation failed: result.status == 0
+✘ Test theSameProgramCompilesOptimized(importing:) recorded an issue with 1 argument module → "CoreGraphics" at T0151_2_Library.swift:124:28: Expectation failed: result.status == 0
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "CoreGraphics" at T0151_2_Library.swift:101:28: Expectation failed: result.status == 0
+✘ Test theSameProgramCompilesOptimized(importing:) recorded an issue with 1 argument module → "SwiftUI" at T0151_2_Library.swift:124:28: Expectation failed: !crashed
+✘ Test theSameProgramCompilesOptimized(importing:) recorded an issue with 1 argument module → "SwiftUI" at T0151_2_Library.swift:124:28: Expectation failed: result.status == 0
+✘ Test theSameProgramCompilesOptimized(importing:) with 2 test cases failed after 0.476 seconds with 4 issues.
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() recorded an issue at T0151_2_Library.swift:153:32: Expectation failed: !crashed
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() recorded an issue at T0151_2_Library.swift:153:32: Expectation failed: result.status == 0
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "SwiftUI" at T0151_2_Library.swift:107:28: Expectation failed: !crashed
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "SwiftUI" at T0151_2_Library.swift:107:28: Expectation failed: result.status == 0
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "CoreGraphics" at T0151_2_Library.swift:107:28: Expectation failed: !crashed
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "CoreGraphics" at T0151_2_Library.swift:107:28: Expectation failed: result.status == 0
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "Foundation" at T0151_2_Library.swift:107:28: Expectation failed: !crashed
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) recorded an issue with 1 argument module → "Foundation" at T0151_2_Library.swift:107:28: Expectation failed: result.status == 0
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) with 3 test cases failed after 0.927 seconds with 12 issues.
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() recorded an issue at T0151_2_Library.swift:153:32: Expectation failed: !crashed
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() recorded an issue at T0151_2_Library.swift:153:32: Expectation failed: result.status == 0
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() recorded an issue at T0151_2_Library.swift:153:32: Expectation failed: !crashed
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() recorded an issue at T0151_2_Library.swift:153:32: Expectation failed: result.status == 0
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() failed after 1.393 seconds with 8 issues.
+✘ Test everyWrapperModuleThatSeesCGSizeTypesItsFieldsAsCGFloat() recorded an issue at T0151_2_Library.swift:179:9: Expectation failed: wrong.isEmpty
+✘ Test everyWrapperModuleThatSeesCGSizeTypesItsFieldsAsCGFloat() failed after 4.938 seconds with 1 issue.
+✘ Suite T0151_2_Library failed after 4.939 seconds with 25 issues.
+✘ Test run with 11 tests in 2 suites failed after 4.939 seconds with 36 issues.

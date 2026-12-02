@@ -1,0 +1,141 @@
+--- a/Sources/GikhCore/BibliotekConfig.swift
++++ b/Sources/GikhCore/BibliotekConfig.swift
+@@ -21,6 +21,16 @@
+     }
+ }
+ 
++/// One `typeImports:` item of the configuration (task 0151).
++public struct TypeImport: Hashable, Sendable {
++    public var type: String
++    public var module: String
++    public init(type: String, module: String) {
++        self.type = type
++        self.module = module
++    }
++}
++
+ /// Where the CLI finds one module's interface text (BG §4). The generator itself only sees
+ /// ``InterfaceText`` values; this is for `gikh bridge`.
+ public enum InterfaceSource: Hashable, Sendable {
+@@ -56,11 +66,14 @@
+     public var deploymentTarget: String
+     /// The task file id (`"0051"`) that tracks each fallback class.
+     public var fallbackTasks: [FallbackClass: String]
++    /// `typeImports:` (task 0151): a wrapper module whose declarations name `type` imports `module`.
++    public var typeImports: [TypeImport]
+ 
+     public init(
+         groups: [WrapperGroup], interfaces: [InterfaceLocation], umbrella: String, deploymentTarget: String,
+-        fallbackTasks: [FallbackClass: String]
++        fallbackTasks: [FallbackClass: String], typeImports: [TypeImport] = []
+     ) {
++        self.typeImports = typeImports
+         self.groups = groups
+         self.interfaces = interfaces
+         self.umbrella = umbrella
+--- a/Sources/GikhCore/BibliotekConfigLoader.swift
++++ b/Sources/GikhCore/BibliotekConfigLoader.swift
+@@ -5,7 +5,8 @@
+     static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekConfig {
+         let file = try BibliotekYAML(source)
+         let keys = ["format", "deploymentTarget", "umbrella", "groups", "interfaces", "fallbackTasks"]
+-        let top = try file.topLevel(known: keys, required: keys)
++        let top = try file.topLevel(known: keys + ["typeImports"], required: keys)
++        var typeImports: [TypeImport] = []
+ 
+         var deploymentTarget = ""
+         var umbrella = ""
+@@ -91,6 +92,19 @@
+                     }
+                     fallbackTasks[fallbackClass] = task
+                 }
++            case "typeImports":
++                for item in try file.items(node, key: key) {
++                    try item.checkKeys(known: ["type", "module"], required: ["type", "module"])
++                    let type = try item.string("type") ?? ""
++                    let module = try item.string("module") ?? ""
++                    guard SignatureGrammar.isASCIIIdentifier(type) else {
++                        throw .invalidValue(item.location, key: "type", problem: "not an identifier")
++                    }
++                    guard SignatureGrammar.isASCIIIdentifier(module) else {
++                        throw .invalidValue(item.location, key: "module", problem: "not an identifier")
++                    }
++                    typeImports.append(TypeImport(type: type, module: module))
++                }
+             default:
+                 break
+             }
+@@ -119,7 +133,7 @@
+         }
+         return BibliotekConfig(
+             groups: groups, interfaces: interfaces.map(\.0), umbrella: umbrella, deploymentTarget: deploymentTarget,
+-            fallbackTasks: fallbackTasks)
++            fallbackTasks: fallbackTasks, typeImports: typeImports)
+     }
+ 
+     private static func fail(_ file: BibliotekYAML) throws(BibliotekError) -> BibliotekConfig {
+--- a/Sources/GikhCore/BibliotekGenerating.swift
++++ b/Sources/GikhCore/BibliotekGenerating.swift
+@@ -449,6 +449,10 @@
+                     guard !group.modules.contains(name) else { continue }
+                     others[name] = (others[name] ?? false) || preconcurrency
+                 }
++            }
++            // Task 0151: a module whose declarations name a `typeImports` type imports its module.
++            for rule in config.typeImports where !group.modules.contains(rule.module) && others[rule.module] == nil {
++                if blocks[gi].contains(where: { BibliotekEmitter.names(rule.type, in: $0) }) { others[rule.module] = false }
+             }
+             for name in others.keys.sorted(by: BibliotekRules.scalarLess) {
+                 text += (others[name]! ? "@preconcurrency " : "") + "import \(name)\n"
+@@ -462,6 +466,20 @@
+         for module in modules { umbrella += "@_exported import \(module.compiled)\n" }
+         files.append(GeneratedFile(path: "\(config.umbrella)/\(config.umbrella).swift", text: umbrella))
+         return files
++    }
++
++    /// True if `text` has the identifier `type` as a whole token.
++    static func names(_ type: String, in text: String) -> Bool {
++        let scalars = Array(text.unicodeScalars)
++        let needle = Array(type.unicodeScalars)
++        guard !needle.isEmpty, scalars.count >= needle.count else { return false }
++        func isPart(_ s: Unicode.Scalar) -> Bool { s == "_" || s.properties.isXIDContinue }
++        for start in 0...(scalars.count - needle.count) where Array(scalars[start..<(start + needle.count)]) == needle {
++            let before = start > 0 ? scalars[start - 1] : " "
++            let after = start + needle.count < scalars.count ? scalars[start + needle.count] : " "
++            if !isPart(before) && !isPart(after) { return true }
++        }
++        return false
+     }
+ 
+     /// `<args>` of a call (BG §7.3).
+--- a/bibliotek/config.yaml
++++ b/bibliotek/config.yaml
+@@ -40,6 +40,8 @@
+   - {module: AppKit, sdk: System/Library/Frameworks/AppKit.framework/Versions/C/Modules/AppKit.swiftmodule/arm64e-apple-macos.swiftinterface}
+   - {module: AppKit, clang: true}
+   - {module: ArgumentParser, file: bibliotek/interfaces/ArgumentParser.swiftinterface}
++typeImports:
++  - {type: CGFloat, module: CoreGraphics}
+ fallbackTasks:
+   - {class: requirement, task: "0092"}
+   - {class: override, task: "0093"}
+--- a/Sources/ביבליאָטעק/״יסוד/״יסוד.swift
++++ b/Sources/ביבליאָטעק/״יסוד/״יסוד.swift
+@@ -8,6 +8,7 @@
+ @_exported import _אָביעקטיוו_צע
+ @_exported import _באַאָבאַכטונג
+ import Combine
++import CoreGraphics
+ import CoreServices
+ @preconcurrency import Darwin
+ import Dispatch
+--- a/Sources/ביבליאָטעק/״דיאַגראַמען/״דיאַגראַמען.swift
++++ b/Sources/ביבליאָטעק/״דיאַגראַמען/״דיאַגראַמען.swift
+@@ -3,6 +3,7 @@
+ 
+ @_exported import Charts
+ @_exported import _גיך_ו_י
++import CoreGraphics
+ import Foundation
+ import Spatial
+ import Swift

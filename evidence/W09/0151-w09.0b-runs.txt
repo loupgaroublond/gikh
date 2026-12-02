@@ -1,0 +1,39 @@
+== head (workspace at 488b7799), exit 1
+cli: Mode C from .mode-a/cli: 8 files compiled to SIL (-Onone)
+cli: Mode C from .mode-a/cli: 8 files compiled to SIL (-O)
+  3.	While evaluating request ExecuteSILPipelineRequest(Run pipelines { Mandatory Diagnostic Passes + Enabling Optimization Passes } on SIL for App)
+  4.	While running pass #10401 SILModuleTransform "MandatoryInlining".
+  5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"
+FAILED: swiftui: swiftc -emit-sil -wmo -Onone exit 139: 5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"
+  3.	While evaluating request ExecuteSILPipelineRequest(Run pipelines { Mandatory Diagnostic Passes + Enabling Optimization Passes } on SIL for App)
+  4.	While running pass #8908 SILModuleTransform "MandatoryInlining".
+  5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"
+FAILED: swiftui: swiftc -emit-sil -wmo -O exit 139: 5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"
+  3.	While evaluating request ExecuteSILPipelineRequest(Run pipelines { Mandatory Diagnostic Passes + Enabling Optimization Passes } on SIL for App)
+  4.	While running pass #9812 SILModuleTransform "MandatoryInlining".
+  5.	While deserializing SIL function "$sSo7CGPointV009___GhcfpEbE006Edbsyx12CoreGraphics7CGFloatVvg"
+FAILED: charts: swiftc -emit-sil -wmo -Onone exit 139: 5.	While deserializing SIL function "$sSo7CGPointV009___GhcfpEbE006Edbsyx12CoreGraphics7CGFloatVvg"
+  3.	While evaluating request ExecuteSILPipelineRequest(Run pipelines { Mandatory Diagnostic Passes + Enabling Optimization Passes } on SIL for App)
+  4.	While running pass #9188 SILModuleTransform "MandatoryInlining".
+  5.	While deserializing SIL function "$sSo7CGPointV009___GhcfpEbE006Edbsyx12CoreGraphics7CGFloatVvg"
+FAILED: charts: swiftc -emit-sil -wmo -O exit 139: 5.	While deserializing SIL function "$sSo7CGPointV009___GhcfpEbE006Edbsyx12CoreGraphics7CGFloatVvg"
+swiftdata: Mode C from .mode-a/swiftdata: 11 files compiled to SIL (-Onone)
+swiftdata: Mode C from .mode-a/swiftdata: 11 files compiled to SIL (-O)
+viewer: Mode C from .mode-a/viewer: 10 files compiled to SIL (-Onone)
+viewer: Mode C from .mode-a/viewer: 10 files compiled to SIL (-O)
+evidence: <tmp>
+W09.0b failed (4 failures); first: swiftui: swiftc -emit-sil -wmo -Onone exit 139: 5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"
+
+== scratch copy with the prototype and the regenerated library, exit 0
+cli: Mode C from .mode-a/cli: 8 files compiled to SIL (-Onone)
+cli: Mode C from .mode-a/cli: 8 files compiled to SIL (-O)
+swiftui: Mode C from .mode-a/swiftui: 9 files compiled to SIL (-Onone)
+swiftui: Mode C from .mode-a/swiftui: 9 files compiled to SIL (-O)
+charts: Mode C from .mode-a/charts: 9 files compiled to SIL (-Onone)
+charts: Mode C from .mode-a/charts: 9 files compiled to SIL (-O)
+swiftdata: Mode C from .mode-a/swiftdata: 11 files compiled to SIL (-Onone)
+swiftdata: Mode C from .mode-a/swiftdata: 11 files compiled to SIL (-O)
+viewer: Mode C from .mode-a/viewer: 10 files compiled to SIL (-Onone)
+viewer: Mode C from .mode-a/viewer: 10 files compiled to SIL (-O)
+evidence: <tmp>
+W09.0b: the Mode C of every app compiles to SIL, -Onone and -O

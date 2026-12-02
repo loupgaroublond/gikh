@@ -3567,3 +3567,33 @@ Newest entries are at the bottom. IDs are never reused.
 - **My slip, withdrawn:** after locking I changed how `W09.1.sh` finds its script; the lock tool
   refused the new checksum, and I put the locked text back in the next commit. The file is as
   locked.
+
+## D-0123 — Task 0151: a wrapper module that names CGFloat imports CoreGraphics; check W09.0b; tests locked
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0151-tests-report.md`)
+- **Problem:** swift-frontend 6.4.2 crashes on the Mode C of swiftui and charts. Cause, confirmed
+  on the real generator: the Clang importer types C `CGFloat` as `Double` when the Swift module
+  CoreGraphics is not loaded. The Foundation wrapper module is compiled that way, every client
+  has CoreGraphics loaded, and the serialized body of a `@_transparent` wrapper of a `CGFloat`
+  field does not fit. Affected today: getter and setter of `CGPoint.x`, `y`, `CGSize.width`,
+  `height` (the manifest's `typeCorrections`).
+- **Decision:** the report's six choices, accepted.
+  1. `bibliotek/config.yaml` gains an optional `typeImports` table (`{type: CGFloat, module:
+     CoreGraphics}`); a generated module whose wrappers name the type gets a plain `import` of
+     the module. A derived rule, not a per-group list, so that a future group is covered.
+  2. The trigger is the type's name in a declaration, which is broader than the risk (the Charts
+     module gains the line too): simpler than passing the type corrections to the emitter.
+  3. New check `W09.0b`: every app's Mode C compiles to SIL as a whole module, `-Onone` and `-O`
+     (about 55 s). It is separate from W09.0 and does not link; linking is W09x.7's.
+  4. `@_transparent` stays; `@inlinable` only moves the crash to `-O`.
+  5. With the fix swiftui and charts compile and then fail at link on `tag(_:includeOptional:)`:
+     that is task 0146, in work; no new task.
+  6. The fixture's lexicon words are placeholders.
+- **Locked** (17 files; 1162 locked in all; the lock commit's message says 18 and 1163, which is
+  wrong by one): `Tests/Fixtures/T0151/`, `Tests/GikhCoreTests/T0151_1_TypeImports.swift`,
+  `T0151_2_Library.swift`, `scripts/checks/W09.0b.sh`, `scripts/examples/w09-0b.sh`,
+  `scripts/test-counts/T0151`. In the orchestrator's run at the head: 11 tests, 11 fail.
+  Expected total 1039. With the author's prototype: 11 pass, the 1005 older tests pass,
+  `gikh bridge --generate --check` is identical after regenerating, two generated files change
+  by one line each, the manifest and every golden stay.

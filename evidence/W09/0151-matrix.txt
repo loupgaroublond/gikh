@@ -1,0 +1,37 @@
+== matrix/run.sh
+#!/bin/bash
+# usage: run.sh <wrapper-imports> <client-imports> ; reads shapes.txt: name|wrapper decl|client body
+WI="$1"; CI="$2"; ATTR="${3:-@_transparent}"
+while IFS='|' read -r name decl body; do
+  [ -z "$name" ] && continue
+  d=out/$name; mkdir -p $d
+  { for i in $WI; do echo "import $i"; done; echo "${decl//ATTR/$ATTR}"; } > $d/W_$name.swift
+  { for i in $CI; do echo "import $i"; done; echo "import W_$name"; echo "$body"; } > $d/client.swift
+  if ! xcrun swiftc -swift-version 5 -parse-as-library -emit-module -module-name W_$name -emit-module-path $d/W_$name.swiftmodule $d/W_$name.swift > $d/w.log 2>&1; then echo "$name: WRAPPER DOES NOT BUILD: $(grep error: $d/w.log | head -1)"; continue; fi
+  xcrun swiftc -swift-version 6 -parse-as-library -I $d -emit-sil -o /dev/null $d/client.swift > $d/c.log 2>&1; rc=$?
+  echo "$name: client exit $rc $(grep -m1 'While deserializing\|error:' $d/c.log)"
+done < shapes.txt
+
+== matrix/shapes.txt
+size_h_get|extension CGSize { public var hh: CGFloat { ATTR get { self.height } } }|func f(_ s: CGSize) -> CGFloat { s.hh }
+size_h_set|extension CGSize { public var hh: CGFloat { ATTR get { self.height } ATTR set { self.height = newValue } } }|func f(_ s: inout CGSize) { s.hh = 3 }
+point_y_get|extension CGPoint { public var yy: CGFloat { ATTR get { self.y } } }|func f(_ s: CGPoint) -> CGFloat { s.yy }
+rect_origin_get|extension CGRect { public var oo: CGPoint { ATTR get { self.origin } } }|func f(_ s: CGRect) -> CGPoint { s.oo }
+rect_origin_set|extension CGRect { public var oo: CGPoint { ATTR get { self.origin } ATTR set { self.origin = newValue } } }|func f(_ s: inout CGRect) { s.oo = CGPoint() }
+rect_size_get|extension CGRect { public var ss: CGSize { ATTR get { self.size } } }|func f(_ s: CGRect) -> CGSize { s.ss }
+point_init_double|extension CGPoint { ATTR public init(xx x: Double, yy y: Double) { self.init(x: x, y: y) } }|func f() -> CGPoint { CGPoint(xx: 1, yy: 2) }
+size_init_double|extension CGSize { ATTR public init(ww x: Double, hh y: Double) { self.init(width: x, height: y) } }|func f() -> CGSize { CGSize(ww: 1, hh: 2) }
+size_init_cgfloat|extension CGSize { ATTR public init(ww x: CGFloat, hh y: CGFloat) { self.init(width: x, height: y) } }|func f() -> CGSize { CGSize(ww: 1, hh: 2) }
+size_init_int|extension CGSize { ATTR public init(ww x: Int, hh y: Int) { self.init(width: x, height: y) } }|func f() -> CGSize { CGSize(ww: 1, hh: 2) }
+rect_init|extension CGRect { ATTR public init(oo o: CGPoint, ss s: CGSize) { self.init(origin: o, size: s) } }|func f() -> CGRect { CGRect(oo: CGPoint(), ss: CGSize()) }
+cgfloat_infinity|extension CGFloat { public static var inf2: CGFloat { ATTR get { Self.infinity } } }|func f() -> CGFloat { CGFloat.inf2 }
+cgfloat_native|extension CGFloat { public var nn: Double { ATTR get { self.native } } }|func f(_ x: CGFloat) -> Double { x.nn }
+size_zero|extension CGSize { public static var zz: CGSize { ATTR get { Self.zero } } }|func f() -> CGSize { CGSize.zz }
+vector_dx|extension CGVector { public var dd: CGFloat { ATTR get { self.dx } } }|func f(_ s: CGVector) -> CGFloat { s.dd }
+affine_a|extension CGAffineTransform { public var aa: CGFloat { ATTR get { self.a } } }|func f(_ s: CGAffineTransform) -> CGFloat { s.aa }
+edgeinsets_top|extension NSEdgeInsets { public var tt: CGFloat { ATTR get { self.top } } }|func f(_ s: NSEdgeInsets) -> CGFloat { s.tt }
+nsmakesize|ATTR public func mk(_ a: CGFloat, _ b: CGFloat) -> NSSize { NSMakeSize(a, b) }|func f() -> CGSize { mk(1, 2) }
+nswidth|ATTR public func wd(_ r: NSRect) -> CGFloat { NSWidth(r) }|func f() -> CGFloat { wd(CGRect()) }
+objc_method|extension NSAffineTransform { ATTR public func rot(_ a: CGFloat) { self.rotate(byDegrees: a) } }|func f(_ t: NSAffineTransform) { t.rot(3) }
+objc_struct_field|extension NSAffineTransformStruct { public var mm: CGFloat { ATTR get { self.m11 } } }|func f(_ t: NSAffineTransformStruct) -> CGFloat { t.mm }
+range_location|extension NSRange { public var ll: Int { ATTR get { self.location } } }|func f(_ t: NSRange) -> Int { t.ll }

@@ -165,12 +165,12 @@ report file say where it stood.
 
 The build runs unattended under a 15-minute `/loop` (rules: `gikh-handover.md`, "Running
 unattended"). Up to four agent lanes work at a time until 2026-12-02T16:20Z (D-0121, the user's word), then one again (D-0110); my own shell runs go beside them. As of
-2026-12-02T07:40Z:
+2026-12-02T07:15Z:
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
 | impl-0146 | tasks 0146 and 0155, implementation, as D-0122 fixes it: the generator records the affected originals (`anchors:` in the manifest), `gikh implicit-imports` writes the anchors, the plugin adds the file under Xcode too, `gikh compile` the same. The tests are locked (23, 13 red at the head; check W09.1). Then W09d.7 and W09e.7 again | `.worktrees/t0146-impl` | `evidence/W09/0146-0155-impl-report.md` | 2026-12-02T10:30Z |
-| tests-0151 | task 0151: the compiler crash on the wrappers of CoreGraphics struct fields (swiftui, charts): confirm the cause on the real generator, the general rule, a deeper check than type-checking, held tests | `.worktrees/t0151-tests` | `evidence/W09/0151-tests-report.md` | 2026-12-02T09:45Z |
+| impl-0151 | task 0151, implementation, as D-0123 fixes it: `typeImports` in the configuration, the import in the generated modules, the library regenerated. The tests are locked (11, all red at the head; check W09.0b) | `.worktrees/t0151-impl` | `evidence/W09/0151-impl-report.md` | 2026-12-02T10:00Z |
 | reviewer-p1p4 | the independent review of the lock changes diag-0147 proposes for the W09x.11 and W09x.12 helpers (P1 to P4, `evidence/W09/0147-proposed-lock-change/`): can any of them hide a real difference; the helpers' self-tests; a run through `scripts/check.sh` in a copy. diag-0147 has delivered (`evidence/W09/0147-0153-diagnosis-report.md`; tasks 0156 to 0160) | `.worktrees/t0147-diag`, read-only | `evidence/W00/review-27-p1p4.md` | 2026-12-02T09:30Z |
 | reviewer-0138 | the independent review of tasks 0138 to 0141 (D-0115), with mutation experiments | `.worktrees/rev-0138`, read-only | `evidence/W08/0138-0141-review.md` | 2026-12-02T09:45Z |
 | (waits for the screen; locked again since about 06:20Z) | done while it was open: the tags (D-0119); cli W09a.7 and W09a.9 pass, W09a.8 has one wrapped help line (task 0154). The four GUI apps' W09x.8 and W09x.9 need a Yiddish build first (tasks 0146, 0151, 0155). The English evidence waits for QUESTIONS I8 and tasks 0150, 0154 | — | — | when an app builds and the screen is open |
