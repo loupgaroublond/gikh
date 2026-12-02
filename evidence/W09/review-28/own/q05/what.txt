@@ -1,0 +1,1 @@
+own initializer with a trailing closure and one with a default argument

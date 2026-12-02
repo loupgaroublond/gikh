@@ -1,0 +1,1 @@
+protocol extension init(for: Item.Type, note: String = "") and a constrained extension where Self == ModelConfiguration

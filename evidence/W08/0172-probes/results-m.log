@@ -1,0 +1,53 @@
+== m2 [proto, lib=gikh]: two modules: Lib declares init(isStoredInMemoryOnly: Int)
+EN: 1 own 2 own 3 own done 
+bLib/Lib.gikh:5:16: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid Lib FAILED
+head: illegal line count -- 0
+App's Mode C imports: Lib
+C App compile error
+main.gikh:6:74: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+   |                                               `- error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+main.gikh:8:79: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+   |                                                    `- error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+== m2 [proto, lib=english]: two modules: Lib declares init(isStoredInMemoryOnly: Int)
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C App compile error
+main.gikh:10:61: error: no exact matches in call to initializer 
+   |                                `- error: no exact matches in call to initializer 
+== m3 [proto, lib=gikh]: two modules: Lib declares init(schema: Schema) (a label of no variadic entry)
+EN: 1 own 2 own 3 own done 
+head: illegal line count -- 0
+App's Mode C imports: Lib
+C:  1 own 2 own 3 own done 
+== m3 [proto, lib=english]: two modules: Lib declares init(schema: Schema) (a label of no variadic entry)
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 2 3 done 
+== m5 [proto, lib=gikh]: two modules: Lib declares init(_ name: String, isStoredInMemoryOnly: Bool); T(…), T.init(…), implicit .init(…)
+EN: 1 own 2 own 3 own done 
+bLib/Lib.gikh:5:16: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid Lib FAILED
+head: illegal line count -- 0
+App's Mode C imports: Lib
+C:  1 2 3 done 
+== m5 [proto, lib=english]: two modules: Lib declares init(_ name: String, isStoredInMemoryOnly: Bool); T(…), T.init(…), implicit .init(…)
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 own 2 own 3 done 
+== m5 [f185, lib=english]
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 own 2 3 done 
+== m3 [f185, lib=english]
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 2 3 done 
+== m5 [head, lib=english]
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 own 2 own 3 done 
+== m3 [head, lib=english]
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 2 3 done 

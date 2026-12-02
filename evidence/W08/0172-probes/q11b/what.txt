@@ -1,0 +1,1 @@
+protocol requirement init(named:) (no entry label) witnessed by an own initializer on the library type

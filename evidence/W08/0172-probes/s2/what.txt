@@ -1,0 +1,1 @@
+extension inside #if, and the initializer inside #if in the extension

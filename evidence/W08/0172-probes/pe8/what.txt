@@ -1,0 +1,1 @@
+constrained extension where Self: Tagged (the library type conforms to both protocols): init(for: Item.Type)

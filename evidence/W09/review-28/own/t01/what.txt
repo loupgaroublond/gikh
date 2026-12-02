@@ -1,0 +1,1 @@
+a Foundation-only program observes the type of CGPoint.x

@@ -1,0 +1,1 @@
+own initializer found through a protocol the program declares: T conforms, generic code calls M.init(l:)

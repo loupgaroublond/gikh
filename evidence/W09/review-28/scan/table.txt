@@ -1,0 +1,13 @@
+gikh scan: p: 10 symbols, 2 covered, 8 untranslated (resolution: syntactic)
+
+?: 2 covered, 8 untranslated
+covered       ?        Color                type  5  syntactic
+covered       ?        Font                 type  3  syntactic
+untranslated  ?        bold                 var   1  syntactic
+untranslated  ?        condensed            var   1  syntactic; words: condensed
+untranslated  ?        print(_:_:_:_:_:_:)  func  1  syntactic
+untranslated  ?        rounded              var   1  syntactic
+untranslated  ?.Color  Resolved             type  1  syntactic; words: resolved
+untranslated  ?.Color  Resolved             var   1  syntactic; words: resolved
+untranslated  ?.Font   Design               var   1  syntactic
+untranslated  ?.Font   Width                var   1  syntactic

@@ -1,0 +1,1 @@
+RIGHT: own init(for:) on a library type WITHOUT a variadic entry (Date), and on an own type in an extension

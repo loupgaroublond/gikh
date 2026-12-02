@@ -1,0 +1,1 @@
+alias nested in an own type declared in ANOTHER file; extension Box.Setup

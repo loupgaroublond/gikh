@@ -1,0 +1,3 @@
+== Pa control: Tests/Fixtures/T0146/real/yiddish.swift with the anchors file of an umbrella import: links, prints the three types
+== Pb control: the same with the two-line file: Undefined symbols: opaque type descriptor for View.tag(_:includeOptional:)
+== Pc: an own module Kit (`@_exported import ביבליאָטעק`), the app imports only Kit: implicit-imports writes 0 anchors; link fails with the same undefined symbol

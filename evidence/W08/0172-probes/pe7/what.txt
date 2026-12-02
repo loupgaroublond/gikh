@@ -1,0 +1,1 @@
+protocol extension init(for:) with an entry label, only an OWN struct conforms (no library type); the framework call beside it

@@ -1,0 +1,1 @@
+protocol extension init(named:) (no entry label), the library type conforms; the framework call beside it

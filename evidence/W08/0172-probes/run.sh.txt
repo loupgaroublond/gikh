@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# usage: run.sh <tool name: head|f185|proto> <case>... ; prints English and Mode C output per case
+S=$SCRATCH
+T=$1; shift
+for q in "$@"; do echo "== $q [$T]: $(cat $S/probes/$q/what.txt 2>/dev/null | head -1)"; bash $S/probes/probe.sh $S/copy $S/tools/gikh-$T $S/probes/$q $EXTRA; done

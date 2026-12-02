@@ -1,0 +1,1 @@
+the conformance through an own protocol that inherits: protocol Stored: MemoryMakeable; extension ModelConfiguration: Stored

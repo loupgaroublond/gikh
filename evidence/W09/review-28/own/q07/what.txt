@@ -1,0 +1,1 @@
+own initializer with the entry's labels plus one more, defaulted, of a more specific type

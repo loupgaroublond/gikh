@@ -1,0 +1,1 @@
+RIGHT: own unlabelled initializer and a static factory on ModelContainer; variadic call forms T.init / SwiftData.T / Self in an extension

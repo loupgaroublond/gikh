@@ -1,0 +1,1 @@
+(T)(l: …) parenthesised and T?.some(T(l:…)) and [T(l:…)]

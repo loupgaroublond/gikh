@@ -1,0 +1,13 @@
+charts head: exit 0 files 8 report rows 36
+cli head: exit 0 files 7 report rows 31
+swiftdata head: exit 0 files 10 report rows 68
+swiftui head: exit 0 files 8 report rows 43
+viewer head: exit 0 files 9 report rows 22
+charts proto: exit 0 files 8 report rows 36
+cli proto: exit 0 files 7 report rows 31
+swiftdata proto: exit 0 files 10 report rows 68
+swiftui proto: exit 0 files 8 report rows 43
+viewer proto: exit 0 files 9 report rows 22
+diff -r head proto (Mode C, maps, reports, logs): exit 0 lines 0
+refusals: 0
+target-facts of the five apps, prototype against head: byte-identical (no library-alias, no library-conformance line)

@@ -1,0 +1,691 @@
+diff -ru a/Sources/GikhCore/ModeC.swift b/Sources/GikhCore/ModeC.swift
+--- a/Sources/GikhCore/ModeC.swift	2026-12-02 08:55:19
++++ b/Sources/GikhCore/ModeC.swift	2026-12-02 08:55:19
+@@ -45,6 +45,13 @@
+     /// directive maps every line; a second one in the source would silently break the mapping.
+     /// `position` is the start of the `#` token.
+     case sourceLocationDirective(position: TextPosition)
++    /// An initializer the program declares in an extension of a library type that has a variadic
++    /// initializer, sharing a label with it (task 0172): B→C writes calls with that label in
++    /// English and cannot keep the meaning of calls to this one. `position` is the start of the
++    /// `init` keyword. `conformingType` is nil for an extension of the library type itself; for an
++    /// initializer in an extension of a protocol the target makes such a library type conform to
++    /// (D-0133's amendment) it is that type's Mode B name (`״מאָדעל־קאָנפֿיגוראַציע`).
++    case ownInitializerOnLibraryType(position: TextPosition, conformingType: String? = nil)
+ }
+ 
+ /// One `.gikh` file converted to Mode C.
+@@ -160,7 +167,7 @@
+         }) {
+             throw .sourceLocationDirective(position: directive.range.start)
+         }
+-        return ModeCWriter.write(lexed, gikhPath: gikhPath, dictionaries: dictionaries)
++        return try ModeCWriter.write(lexed, gikhPath: gikhPath, dictionaries: dictionaries)
+     }
+ }
+ 
+diff -ru a/Sources/GikhCore/ModeCFallbackContexts.swift b/Sources/GikhCore/ModeCFallbackContexts.swift
+--- a/Sources/GikhCore/ModeCFallbackContexts.swift	2026-12-02 08:55:19
++++ b/Sources/GikhCore/ModeCFallbackContexts.swift	2026-12-02 08:55:19
+@@ -33,8 +33,30 @@
+         own.caseNames.formUnion(facts.ownCases.map { Array($0.unicodeScalars) })
+         let visitor = Visitor(
+             tokens: tokens, wordAtOutputStart: wordAtOutputStart, tables: tables, own: own, declared: declared)
++        if !tables.variadics.isEmpty {
++            // The aliases of library types: the target's (the prepass), then this file's own.
++            for alias in facts.libraryAliases {
++                visitor.aliases[Array(alias.name.unicodeScalars)] = alias.namespace
++            }
++            let raw = fileScopeAliases(tree, modeB: visitor.modeB)
++            let aliasNames = Set(raw.map(\.name)).union(visitor.aliases.keys)
++            visitor.aliases.merge(
++                resolve(raw, known: visitor.aliases, declared: declared.subtracting(aliasNames), tables: tables)
++            ) { old, _ in old }
++            // The protocols library types are made to conform to: the target's, then this file's own.
++            for conformance in facts.libraryConformances {
++                visitor.conformances[Array(conformance.protocolName.unicodeScalars), default: []].insert(conformance.namespace)
++            }
++            let aliases = visitor.aliases
++            let own = closedConformances(rawConformances(tree, modeB: visitor.modeB)) {
++                libraryNamespace($0, aliases: aliases, declared: declared, tables: tables)
++            }
++            visitor.conformances.merge(own) { $0.union($1) }
++        }
+         visitor.walk(tree)
+         var plan = ModeCPlan()
++        plan.refused = visitor.refused
++        plan.refusedConforming = visitor.refusedConforming
+         plan.rewrites = visitor.rewrites
+         plan.before = visitor.insertions
+         return plan
+@@ -42,10 +64,209 @@
+ 
+     typealias Scalars = [Unicode.Scalar]
+ 
+-    /// The label B→C writes for the first label of an implicit `.init(…)` it refuses (task 0163):
+-    /// no initializer has it, so the compiler rejects the call, and its text says what to do.
+-    static let refusedImplicitInitializer = "gikh_writeTheTypeNameBeforeInit_task0163"
++    /// A typealias the program declares at file scope or as a member of a type (`name` is then the
++    /// dotted path, `״קעסטל.״אויפֿשטעל`), with the dotted type it names; `target` is nil when the
++    /// right side is not a plain (dotted) name.
++    struct RawAlias {
++        var name: Scalars
++        var target: Scalars?
++    }
+ 
++    /// The dotted Mode B text of a type written as `A` or `A.B.C` without generic arguments.
++    static func dottedName(_ type: TypeSyntax, modeB: (TokenSyntax) -> String?) -> Scalars? {
++        if let identifier = type.as(IdentifierTypeSyntax.self), identifier.genericArgumentClause == nil {
++            return modeB(identifier.name).map { Array($0.unicodeScalars) }
++        }
++        if let member = type.as(MemberTypeSyntax.self), member.genericArgumentClause == nil,
++            let base = dottedName(member.baseType, modeB: modeB), let name = modeB(member.name)
++        {
++            return base + ["."] + Array(name.unicodeScalars)
++        }
++        return nil
++    }
++
++    private final class AliasCollector: SyntaxVisitor {
++        let modeB: (TokenSyntax) -> String?
++        var path: [Scalars] = []
++        var result: [RawAlias] = []
++        init(modeB: @escaping (TokenSyntax) -> String?) {
++            self.modeB = modeB
++            super.init(viewMode: .sourceAccurate)
++        }
++        private func enter(_ name: Scalars?) -> SyntaxVisitorContinueKind {
++            guard let name else { return .skipChildren }
++            path.append(name)
++            return .visitChildren
++        }
++        override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind { enter(modeB(node.name).map { Array($0.unicodeScalars) }) }
++        override func visitPost(_ node: StructDeclSyntax) { if modeB(node.name) != nil { path.removeLast() } }
++        override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind { enter(modeB(node.name).map { Array($0.unicodeScalars) }) }
++        override func visitPost(_ node: ClassDeclSyntax) { if modeB(node.name) != nil { path.removeLast() } }
++        override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { enter(modeB(node.name).map { Array($0.unicodeScalars) }) }
++        override func visitPost(_ node: EnumDeclSyntax) { if modeB(node.name) != nil { path.removeLast() } }
++        override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { enter(modeB(node.name).map { Array($0.unicodeScalars) }) }
++        override func visitPost(_ node: ActorDeclSyntax) { if modeB(node.name) != nil { path.removeLast() } }
++        override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
++            enter(FallbackContextRules.dottedName(node.extendedType, modeB: modeB))
++        }
++        override func visitPost(_ node: ExtensionDeclSyntax) {
++            if FallbackContextRules.dottedName(node.extendedType, modeB: modeB) != nil { path.removeLast() }
++        }
++        // A local alias cannot be extended.
++        override func visit(_ node: CodeBlockSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
++        override func visit(_ node: ClosureExprSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
++        override func visit(_ node: AccessorBlockSyntax) -> SyntaxVisitorContinueKind { .skipChildren }
++        override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind {
++            guard let name = modeB(node.name) else { return .skipChildren }
++            let full = Array((path + [Array(name.unicodeScalars)]).joined(separator: ["."]))
++            result.append(RawAlias(name: full, target: FallbackContextRules.dottedName(node.initializer.value, modeB: modeB)))
++            return .skipChildren
++        }
++    }
++
++    /// Every typealias an extension can name: at file scope or a member of a type, at any depth.
++    static func fileScopeAliases(_ tree: SourceFileSyntax, modeB: @escaping (TokenSyntax) -> String?) -> [RawAlias] {
++        let collector = AliasCollector(modeB: modeB)
++        collector.walk(tree)
++        return collector.result
++    }
++
++    /// The aliases among `raw` that name exactly one library type with a variadic initializer
++    /// entry, directly (`N`, not a name the target declares; `M.N`) or through another alias
++    /// (in `raw` or `known`); alias name → the type's manifest namespace.
++    static func resolve(
++        _ raw: [RawAlias], known: [Scalars: String], declared: Set<Scalars>, tables: Tables
++    ) -> [Scalars: String] {
++        let variadic = Set(tables.variadics.filter { $0.english.baseName == "init" }.map(\.namespace.path))
++        var all = known
++        var found: [Scalars: String] = [:]
++        var changed = true
++        while changed {
++            changed = false
++            for alias in raw where all[alias.name] == nil {
++                guard let target = alias.target else { continue }
++                var namespace = all[target]
++                if namespace == nil {
++                    let parts = target.split(separator: ".", omittingEmptySubsequences: false).map(Array.init)
++                    if parts.count == 1, !declared.contains(parts[0]) {
++                        namespace = tables.uniqueTypeNamespace(parts[0])
++                    } else if parts.count == 2, let candidate = tables.uniqueTypeNamespace(parts[1]) {
++                        if parts[0] == tables.umbrella {
++                            namespace = candidate
++                        } else if let english = tables.modules[parts[0]], candidate.hasPrefix(english + ".") {
++                            namespace = candidate
++                        }
++                    }
++                }
++                guard let namespace, variadic.contains(where: { HebrewText.sameScalars($0, namespace) }) else { continue }
++                all[alias.name] = namespace
++                found[alias.name] = namespace
++                changed = true
++            }
++        }
++        return found
++    }
++
++    /// The library type with a variadic initializer entry that a dotted Mode B name means: an
++    /// alias, `N` (not a name the target declares) or `M.N`, when exactly one library type has
++    /// that name.
++    static func libraryNamespace(
++        _ name: Scalars, aliases: [Scalars: String], declared: Set<Scalars>, tables: Tables
++    ) -> String? {
++        var namespace = aliases[name]
++        if namespace == nil {
++            let parts = name.split(separator: ".", omittingEmptySubsequences: false).map(Array.init)
++            if parts.count == 1, !declared.contains(parts[0]) {
++                namespace = tables.uniqueTypeNamespace(parts[0])
++            } else if parts.count == 2, let candidate = tables.uniqueTypeNamespace(parts[1]) {
++                if parts[0] == tables.umbrella {
++                    namespace = candidate
++                } else if let english = tables.modules[parts[0]], candidate.hasPrefix(english + ".") {
++                    namespace = candidate
++                }
++            }
++        }
++        guard let namespace,
++            tables.variadics.contains(where: {
++                $0.english.baseName == "init" && HebrewText.sameScalars($0.namespace.path, namespace)
++            })
++        else { return nil }
++        return namespace
++    }
++
++    /// What the inheritance clauses of a file say, unresolved: the protocols it declares with the
++    /// names they inherit from, and its extensions that list conformances.
++    struct RawConformances {
++        var protocols: [Scalars: [Scalars]] = [:]
++        var extensions: [(type: Scalars, inherited: [Scalars])] = []
++
++        mutating func add(_ other: RawConformances) {
++            protocols.merge(other.protocols) { $0 + $1 }
++            extensions += other.extensions
++        }
++    }
++
++    private final class ConformanceCollector: SyntaxVisitor {
++        let modeB: (TokenSyntax) -> String?
++        var result = RawConformances()
++        init(modeB: @escaping (TokenSyntax) -> String?) {
++            self.modeB = modeB
++            super.init(viewMode: .sourceAccurate)
++        }
++        /// The dotted names of an inheritance clause; `A & B` and `@attribute A` are looked into.
++        private func names(_ clause: InheritanceClauseSyntax?) -> [Scalars] {
++            var result: [Scalars] = []
++            func add(_ type: TypeSyntax) {
++                if let composition = type.as(CompositionTypeSyntax.self) {
++                    for element in composition.elements { add(element.type) }
++                } else if let attributed = type.as(AttributedTypeSyntax.self) {
++                    add(attributed.baseType)
++                } else if let name = FallbackContextRules.dottedName(type, modeB: modeB) {
++                    result.append(name)
++                }
++            }
++            for inherited in clause?.inheritedTypes ?? [] { add(inherited.type) }
++            return result
++        }
++        override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind {
++            if let name = modeB(node.name) {
++                result.protocols[Array(name.unicodeScalars), default: []] += names(node.inheritanceClause)
++            }
++            return .skipChildren
++        }
++        override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
++            let inherited = names(node.inheritanceClause)
++            if !inherited.isEmpty, let type = FallbackContextRules.dottedName(node.extendedType, modeB: modeB) {
++                result.extensions.append((type, inherited))
++            }
++            return .visitChildren
++        }
++    }
++
++    static func rawConformances(_ tree: SourceFileSyntax, modeB: @escaping (TokenSyntax) -> String?) -> RawConformances {
++        let collector = ConformanceCollector(modeB: modeB)
++        collector.walk(tree)
++        return collector.result
++    }
++
++    /// Protocol name → the namespaces of the library types (as `resolve` finds them) made to
++    /// conform to it: named in an extension of the type, or inherited, directly or not, by a
++    /// protocol of the program that is.
++    static func closedConformances(_ raw: RawConformances, resolve: (Scalars) -> String?) -> [Scalars: Set<String>] {
++        var result: [Scalars: Set<String>] = [:]
++        for item in raw.extensions {
++            guard let namespace = resolve(item.type) else { continue }
++            var pending = item.inherited
++            var seen = Set<Scalars>()
++            while let name = pending.popLast() {
++                guard seen.insert(name).inserted else { continue }
++                result[name, default: []].insert(namespace)
++                pending += raw.protocols[name] ?? []
++            }
++        }
++        return result
++    }
++
+     /// The manifest and the variadic table, indexed for the three rules.
+     struct Tables {
+         /// A Yiddish type name (`״בליק`) → the namespaces of the manifest types with that name.
+@@ -90,6 +311,12 @@
+             }
+         }
+ 
++        /// The Yiddish name of the manifest type with this namespace.
++        func typeName(_ namespace: String) -> String? {
++            typeNamespaces.first { $0.value.contains { HebrewText.sameScalars($0, namespace) } }
++                .map { String(String.UnicodeScalarView($0.key)) }
++        }
++
+         /// The one namespace of the manifest type named `name`, if exactly one has that name.
+         func uniqueTypeNamespace(_ name: Scalars) -> String? {
+             guard let namespaces = typeNamespaces[name], namespaces.count == 1 else { return nil }
+@@ -110,6 +337,8 @@
+         var overrides: Bool
+         /// A `func` or `var` carrying `static` or `class`.
+         var isStatic = false
++        /// The `init` keyword of an initializer.
++        var keyword: TokenSyntax?
+     }
+ 
+     /// The member declarations of a member block, also inside `#if` clauses at any depth.
+@@ -170,7 +399,7 @@
+                 MemberDeclaration(
+                     kind: .initializer, signature: labels, name: nil,
+                     parameters: params.map { (first: $0.0, hasSecondName: $0.1) },
+-                    overrides: hasModifier(initializer.modifiers, [.override, .required]))
++                    overrides: hasModifier(initializer.modifiers, [.override, .required]), keyword: initializer.initKeyword)
+             ]
+         }
+         if let variable = decl.as(VariableDeclSyntax.self) {
+@@ -248,6 +477,14 @@
+         var rewrites: [Int: TreeRules.Rewrite] = [:]
+         /// Word token index → the English label inserted before it.
+         var insertions: [Int: [ModeCPlan.Insertion]] = [:]
++        /// The parse-text UTF-8 offsets of the `init` keyword of every refused initializer (task 0172).
++        var refused: [Int] = []
++        /// A typealias of the target (dotted path) → the namespace of the library type it names.
++        var aliases: [Scalars: String] = [:]
++        /// A protocol name → the namespaces of the library types the target makes conform to it.
++        var conformances: [Scalars: Set<String>] = [:]
++        /// The offset of a refused initializer of a protocol extension → the conforming type.
++        var refusedConforming: [Int: String] = [:]
+         init(
+             tokens: [ModeBToken], wordAtOutputStart: [Int: Int], tables: Tables, own: OwnDeclarations,
+             declared: Set<Scalars>
+@@ -294,33 +531,45 @@
+             return .visitChildren
+         }
+ 
+-        /// `extension ״ט { init(l1 …) }` (task 0163, D-0126): an initializer the program declares in
+-        /// an extension of the one library type of that name, that writes at least one label and
+-        /// all of whose labels are those of a variadic entry of that type's initializer (the
+-        /// condition `variadicInitializer` puts on a call), gets the English labels that rule
+-        /// writes at its calls. So a call chooses between it and the type's originals as its
+-        /// English twin does. The first entry in order wins, as at the call. With a separate
+-        /// internal name the label is replaced; without one the English label is inserted and the
+-        /// Yiddish word stays as the internal name (as the `override` rule does, D-0085).
++        /// `extension ״ט { init(l1 …) }` (task 0172): an initializer the program declares in an
++        /// extension of a library type that has a variadic initializer entry, one of whose labels
++        /// is a label of such an entry, is refused. A call with that label is written with the
++        /// English labels (`variadicInitializer`) and the declaration cannot follow it in every
++        /// call form (a metatype value, a protocol requirement), so B→C cannot keep the meaning of
++        /// the calls to it. An initializer none of whose labels is an entry's is never reached by
++        /// a call the rule rewrites and stays.
+         private func ownVariadicInitializers(_ node: ExtensionDeclSyntax) {
+-            guard !tables.variadics.isEmpty, let namespace = extendedLibraryType(node) else { return }
+-            for member in FallbackContextRules.members(of: node.memberBlock, modeB: modeB)
+-            where member.kind == .initializer && !member.overrides {
+-                let labelled = member.parameters.filter { $0.first != nil }
+-                guard let english = variadicInitializerLabels(namespace, labelled.compactMap(\.first)) else { continue }
+-                for (parameter, (token, label)) in zip(labelled, english) {
+-                    guard let index = wordAtOutputStart[token.positionAfterSkippingLeadingTrivia.utf8Offset],
+-                        !HebrewText.sameScalars(tokens[index].text, label)
+-                    else { continue }
+-                    if parameter.hasSecondName {
+-                        rewrite(token, to: label, class: .variadic)
+-                    } else {
+-                        insertions[index] = [
+-                            ModeCPlan.Insertion(
+-                                text: label, kind: .fallback, trailing: " ",
+-                                fallbackClass: FallbackClass.variadic.rawValue, task: tables.tasks[.variadic] ?? "")
+-                        ]
++            guard !tables.variadics.isEmpty else { return }
++            // The library type itself, or (D-0133's amendment) a protocol the target makes library
++            // types conform to: there the labels of each conforming type count.
++            let namespaces: [String]
++            let isProtocol: Bool
++            if let namespace = extendedLibraryType(node) {
++                namespaces = [namespace]
++                isProtocol = false
++            } else if let path = FallbackContextRules.dottedName(node.extendedType, modeB: modeB),
++                let conforming = conformances[path]
++            {
++                namespaces = conforming.sorted()
++                isProtocol = true
++            } else {
++                return
++            }
++            for member in FallbackContextRules.members(of: node.memberBlock, modeB: modeB) where member.kind == .initializer {
++                guard let keyword = member.keyword else { continue }
++                for namespace in namespaces {
++                    let entryLabels = tables.variadics
++                        .filter { $0.english.baseName == "init" && HebrewText.sameScalars($0.namespace.path, namespace) }
++                        .flatMap { $0.yiddish.argumentLabels ?? [] }
++                    let shares = member.parameters.contains { parameter in
++                        guard let token = parameter.first, let text = modeB(token) else { return false }
++                        return entryLabels.contains { HebrewText.sameScalars($0, text) }
+                     }
++                    guard shares else { continue }
++                    let offset = keyword.positionAfterSkippingLeadingTrivia.utf8Offset
++                    refused.append(offset)
++                    if isProtocol { refusedConforming[offset] = tables.typeName(namespace) ?? namespace }
++                    break
+                 }
+             }
+         }
+@@ -335,13 +584,17 @@
+             if let type = node.extendedType.as(MemberTypeSyntax.self), type.genericArgumentClause == nil,
+                 let module = type.baseType.as(IdentifierTypeSyntax.self), module.genericArgumentClause == nil
+             {
+-                return libraryType(type.name, in: module.name)
++                if let namespace = libraryType(type.name, in: module.name) { return namespace }
+             }
++            // An alias nested in a type of the program: `extension ״קעסטל.״אויפֿשטעל`.
++            if let path = FallbackContextRules.dottedName(node.extendedType, modeB: modeB) { return aliases[path] }
+             return nil
+         }
+ 
+         private func libraryType(_ name: TokenSyntax) -> String? {
+-            guard let text = scalars(name), !declared.contains(text) else { return nil }
++            guard let text = scalars(name) else { return nil }
++            if let namespace = aliases[text] { return namespace }
++            guard !declared.contains(text) else { return nil }
+             return tables.uniqueTypeNamespace(text)
+         }
+ 
+@@ -428,46 +681,10 @@
+         }
+ 
+         override func visit(_ node: MemberAccessExprSyntax) -> SyntaxVisitorContinueKind {
+-            if let names = node.declName.argumentNames {
+-                variadicInitializerReference(ExprSyntax(node))
+-                implicitInitializer(node, labels: names.arguments.map(\.name).filter { $0.tokenKind != .wildcard })
+-            } else if let call = node.parent?.as(FunctionCallExprSyntax.self), call.calledExpression.id == node.id {
+-                implicitInitializer(node, labels: call.arguments.compactMap { $0.label })
+-            }
++            if node.declName.argumentNames != nil { variadicInitializerReference(ExprSyntax(node)) }
+             return .visitChildren
+         }
+ 
+-        /// Per variadic entry of an initializer: whether the program (this file, or the target by
+-        /// its facts) declares an initializer that writes a label and all of whose labels are the
+-        /// entry's. By labels, not by type: the facts do not say where an initializer stands.
+-        private lazy var entriesWithOwnInitializer: [Bool] = tables.variadics.map { entry in
+-            guard entry.english.baseName == "init" else { return false }
+-            let yiddish = entry.yiddish.argumentLabels ?? []
+-            return own.memberSignatures.contains { key in
+-                guard key.kind == .initializer else { return false }
+-                let labels = String(String.UnicodeScalarView(key.signature)).dropFirst().dropLast()
+-                    .split(separator: ":").filter { $0 != "_" }
+-                return !labels.isEmpty
+-                    && labels.allSatisfy { label in yiddish.contains { HebrewText.sameScalars($0, String(label)) } }
+-            }
+-        }
+-
+-        /// `.init(l1: …)` and `.init(l1:)` with no type written (task 0163): when its labels are all
+-        /// those of a variadic entry whose labels an own initializer has too, the call may mean
+-        /// that initializer, which `ownVariadicInitializers` writes in English when it extends the
+-        /// library type, or another type's. Syntax cannot tell which, so the call is refused: its
+-        /// first label is written as `refusedImplicitInitializer`, a label no initializer has, and
+-        /// the compiler reports the call at its line. (An error of B→C's own would be a new
+-        /// `BToCError` case, which the locked `fp(_: BToCError)` of the tests does not allow.)
+-        private func implicitInitializer(_ node: MemberAccessExprSyntax, labels: [TokenSyntax]) {
+-            guard node.base == nil, node.declName.baseName.tokenKind == .keyword(.`init`), let first = labels.first
+-            else { return }
+-            for (entry, hasOwn) in zip(tables.variadics, entriesWithOwnInitializer)
+-            where hasOwn && englishLabels(of: entry, for: labels) != nil {
+-                rewrite(first, to: FallbackContextRules.refusedImplicitInitializer, class: .variadic)
+-                return
+-            }
+-        }
+         private func overrides(in block: MemberBlockSyntax, superclassNamespace: String?) {
+             guard !tables.overrides.isEmpty else { return }
+             for member in FallbackContextRules.members(of: block, modeB: modeB) where member.overrides {
+@@ -655,8 +872,8 @@
+         /// name stays, so the call reaches the type's original initializers, the variadic one
+         /// included, as its English twin does. The first entry in order wins. True when applied.
+         /// The callee may also be `״מ.״ט`, `״ט.init`, or `Self`, `Self.init` and `self.init` in an
+-        /// extension of the type (task 0163): an initializer the program declares there carries
+-        /// the English labels too (`ownVariadicInitializers`).
++        /// extension of the type, or an alias of the type (task 0163; task 0172: an initializer the
++        /// program declares there with such a label is refused, `ownVariadicInitializers`).
+         private func variadicInitializer(_ node: FunctionCallExprSyntax) -> Bool {
+             guard let target = initializerOfLibraryType(node.calledExpression), target.names == nil,
+                 let labelRewrites = variadicInitializerLabels(target.namespace, node.arguments.compactMap { $0.label })
+diff -ru a/Sources/GikhCore/ModeCTargetFacts.swift b/Sources/GikhCore/ModeCTargetFacts.swift
+--- a/Sources/GikhCore/ModeCTargetFacts.swift	2026-12-02 08:55:19
++++ b/Sources/GikhCore/ModeCTargetFacts.swift	2026-12-02 08:55:19
+@@ -80,11 +80,48 @@
+     /// Unique, sorted by type, then signature, by scalar values.
+     public var extensionInitializers: [ExtensionInitializer]
+ 
++    /// A file-scope typealias, in any file, that names exactly one library type the target does not
++    /// declare, directly (`N`, `M.N`) or through other such aliases (task 0167).
++    public struct LibraryAlias: Hashable, Sendable {
++        public var name: String
++        /// The manifest namespace of the type: `SwiftData.ModelConfiguration`.
++        public var namespace: String
++
++        public init(name: String, namespace: String) {
++            self.name = name
++            self.namespace = namespace
++        }
++    }
++
++    /// Unique by name, sorted by name by scalar values.
++    public var libraryAliases: [LibraryAlias]
++
++    /// A protocol (its name as written in Mode B) that the target makes a library type with a
++    /// variadic initializer entry conform to: named in the inheritance clause of an extension of
++    /// the type (or of an alias of it), in any file, or inherited, directly or not, by a protocol
++    /// of the target that is (D-0133's amendment). The relation is closed.
++    public struct LibraryConformance: Hashable, Sendable {
++        public var protocolName: String
++        /// The manifest namespace of the type: `SwiftData.ModelConfiguration`.
++        public var namespace: String
++
++        public init(protocolName: String, namespace: String) {
++            self.protocolName = protocolName
++            self.namespace = namespace
++        }
++    }
++
++    /// Unique, sorted by protocol name by scalar values, then by namespace.
++    public var libraryConformances: [LibraryConformance]
++
+     public init(
+         properties: [RenamedProperty] = [], memberwiseTypes: [String] = [], declaredNames: [String] = [],
+         ownMembers: [OwnMember] = [], ownCases: [String] = [], ownSubscriptLabels: [String] = [],
+-        extensionInitializers: [ExtensionInitializer] = []
++        extensionInitializers: [ExtensionInitializer] = [], libraryAliases: [LibraryAlias] = [],
++        libraryConformances: [LibraryConformance] = []
+     ) {
++        self.libraryAliases = libraryAliases
++        self.libraryConformances = libraryConformances
+         self.properties = properties
+         self.memberwiseTypes = memberwiseTypes
+         self.declaredNames = declaredNames
+@@ -131,6 +168,8 @@
+         var storedProperties: [Scalars: [StoredProperty]] = [:]
+         /// `[type, signature]` of every `init` in an extension, with its labels (nil for `_`).
+         var extensionInitializers: [(key: [Scalars], labels: [Scalars?])] = []
++        var rawAliases: [FallbackContextRules.RawAlias] = []
++        var rawConformances = FallbackContextRules.RawConformances()
+ 
+         for file in files {
+             let lexed: LexedModeB
+@@ -148,6 +187,8 @@
+             ownMembers.formUnion(shared.members)
+             ownCases.formUnion(shared.cases)
+             subscriptLabels.formUnion(shared.subscriptLabels)
++            rawAliases += FallbackContextRules.fileScopeAliases(tree, modeB: rules.modeB)
++            rawConformances.add(FallbackContextRules.rawConformances(tree, modeB: rules.modeB))
+             for block in ModeCTypeBlock.all(in: rules) {
+                 let path = Array(block.path.unicodeScalars)
+                 if block.isExtension {
+@@ -195,6 +236,26 @@
+         facts.declaredNames = sorted(declaredNames)
+         facts.ownCases = sorted(ownCases)
+         facts.ownSubscriptLabels = sorted(subscriptLabels)
++        if !dictionaries.variadics.isEmpty {
++            let aliasNames = Set(rawAliases.map(\.name))
++            facts.libraryAliases = FallbackContextRules.resolve(
++                rawAliases, known: [:], declared: declaredNames.subtracting(aliasNames),
++                tables: FallbackContextRules.Tables(dictionaries: dictionaries)
++            )
++            .sorted { $0.key.lexicographicallyPrecedes($1.key) }
++            .map { LibraryAlias(name: text($0.key), namespace: $0.value) }
++            let tables = FallbackContextRules.Tables(dictionaries: dictionaries)
++            var aliases: [Scalars: String] = [:]
++            for alias in facts.libraryAliases { aliases[Array(alias.name.unicodeScalars)] = alias.namespace }
++            let closed = FallbackContextRules.closedConformances(rawConformances) {
++                FallbackContextRules.libraryNamespace($0, aliases: aliases, declared: declaredNames, tables: tables)
++            }
++            for name in closed.keys.sorted(by: { $0.lexicographicallyPrecedes($1) }) {
++                for namespace in closed[name]!.sorted() {
++                    facts.libraryConformances.append(LibraryConformance(protocolName: text(name), namespace: namespace))
++                }
++            }
++        }
+         // An `init` in an extension of a memberwise type, unless its labels could also be a call
+         // of the memberwise initializer: that call keeps the English label (D-0100 item 2).
+         var kept = Set<[Scalars]>()
+@@ -239,13 +300,21 @@
+             text += "extension-init\t" + SourceMap.escaped(initializer.type) + "\t"
+                 + SourceMap.escaped(initializer.signature) + "\n"
+         }
++        for alias in libraryAliases {
++            text += "library-alias\t" + SourceMap.escaped(alias.name) + "\t" + SourceMap.escaped(alias.namespace) + "\n"
++        }
++        for conformance in libraryConformances {
++            text += "library-conformance\t" + SourceMap.escaped(conformance.protocolName) + "\t"
++                + SourceMap.escaped(conformance.namespace) + "\n"
++        }
+         return text
+     }
+ 
+     /// The line kinds in the order they are written, with their number of fields.
+     private static let lineKinds: [(name: String, fields: Int)] = [
+         ("property", 3), ("memberwise", 1), ("declared", 1), ("own-member", 2), ("own-case", 1),
+-        ("own-subscript", 1), ("extension-init", 2),
++        ("own-subscript", 1), ("extension-init", 2), ("library-alias", 2),
++        ("library-conformance", 2),
+     ]
+ 
+     /// Reads ``text`` back. Anything else is refused: an unknown line, a wrong number of fields, an
+@@ -282,7 +351,10 @@
+                 facts.ownMembers.append(OwnMember(kind: values[0], signature: values[1]))
+             case 4: facts.ownCases.append(values[0])
+             case 5: facts.ownSubscriptLabels.append(values[0])
+-            default: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
++            case 6: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
++            case 7: facts.libraryAliases.append(LibraryAlias(name: values[0], namespace: values[1]))
++            default:
++                facts.libraryConformances.append(LibraryConformance(protocolName: values[0], namespace: values[1]))
+             }
+         }
+         guard lines[lines.count - 1].isEmpty else { throw .malformed(line: lines.count) }
+diff -ru a/Sources/GikhCore/ModeCWriter.swift b/Sources/GikhCore/ModeCWriter.swift
+--- a/Sources/GikhCore/ModeCWriter.swift	2026-12-02 08:55:19
++++ b/Sources/GikhCore/ModeCWriter.swift	2026-12-02 08:55:19
+@@ -7,7 +7,7 @@
+ 
+ enum ModeCWriter {
+ 
+-    static func write(_ lexed: LexedModeB, gikhPath: String, dictionaries: ModeCDictionaries) -> ModeCFile {
++    static func write(_ lexed: LexedModeB, gikhPath: String, dictionaries: ModeCDictionaries) throws(BToCError) -> ModeCFile {
+         let tree = Parser.parse(source: lexed.output)
+         let parsed = ModeBRoles.parse(lexed, tree: tree)
+         let tokens = lexed.tokens
+@@ -29,6 +29,9 @@
+             _, dictionary5 in dictionary5
+         }
+         plan.merge(FallbackContextRules.plan(tree: tree, tokens: tokens, names: parsed.names, dictionaries: dictionaries))
++        if let offset = plan.refused.min(), let token = tokens.first(where: { $0.outputUTF8Range.lowerBound == offset }) {
++            throw .ownInitializerOnLibraryType(position: token.range.start, conformingType: plan.refusedConforming[offset])
++        }
+         let implicit = ImplicitNames(dictionaries.macros)
+         plan.merge(
+             RequirementRules.plan(file: file, index: requirements, facts: dictionaries.targetFacts, implicit: implicit))
+@@ -422,12 +425,18 @@
+     var before: [Int: [Insertion]] = [:]
+     /// Token index → the tokens inserted directly after it.
+     var after: [Int: [Insertion]] = [:]
++    /// The parse-text UTF-8 offsets of the `init` keyword of every initializer B→C refuses (task 0172).
++    var refused: [Int] = []
++    /// For a refused initializer of a protocol extension: its offset → the conforming library type.
++    var refusedConforming: [Int: String] = [:]
+ 
+     /// Adds `other`; a token an earlier rule rewrote or inserted at keeps the earlier rule's.
+     mutating func merge(_ other: ModeCPlan) {
+         rewrites.merge(other.rewrites) { earlier, _ in earlier }
+         before.merge(other.before) { earlier, _ in earlier }
+         after.merge(other.after) { earlier, _ in earlier }
++        refused += other.refused
++        refusedConforming.merge(other.refusedConforming) { earlier, _ in earlier }
+     }
+ 
+     mutating func rewrite(_ index: Int, to english: String, in file: ModeCRuleFile, fallbackClass: String, task: String) {
+diff -ru a/Sources/GikhCore/Verify.swift b/Sources/GikhCore/Verify.swift
+--- a/Sources/GikhCore/Verify.swift	2026-12-02 08:55:19
++++ b/Sources/GikhCore/Verify.swift	2026-12-02 08:55:19
+@@ -82,6 +82,7 @@
+             switch error {
+             case .modeB(let lexerError): reason = lexerError.message
+             case .sourceLocationDirective: reason = "#sourceLocation is not allowed in a .gikh file"
++            case .ownInitializerOnLibraryType: reason = "this initializer shares a label with the library type's variadic initializer"
+             }
+             return "B\u{2192}C fails: " + reason
+         case .cToBFailed(let error):
+@@ -239,7 +240,7 @@
+             let position: TextPosition
+             switch error {
+             case .modeB(let lexerError): position = lexerError.position
+-            case .sourceLocationDirective(let directive): position = directive
++            case .sourceLocationDirective(let directive), .ownInitializerOnLibraryType(let directive, _): position = directive
+             }
+             return VerifyProblem(kind: .bToCFailed(error), position: position)
+         }
+diff -ru a/Sources/gikh/BuildCommands.swift b/Sources/gikh/BuildCommands.swift
+--- a/Sources/gikh/BuildCommands.swift	2026-12-02 08:55:19
++++ b/Sources/gikh/BuildCommands.swift	2026-12-02 08:55:19
+@@ -602,7 +602,7 @@
+     /// Where the error is in the `.gikh` file.
+     var position: TextPosition {
+         switch self {
+-        case .sourceLocationDirective(let position): return position
++        case .sourceLocationDirective(let position), .ownInitializerOnLibraryType(let position, _): return position
+         case .modeB(let error):
+             switch error {
+             case .markerInsideToken(_, let position), .forbiddenCharacter(_, let position),
+@@ -619,6 +619,15 @@
+     var message: String {
+         func name(_ scalar: Unicode.Scalar) -> String { "U+" + String(format: "%04X", scalar.value) }
+         switch self {
++        case .ownInitializerOnLibraryType(_, let conformingType?):
++            return "this initializer shares an argument label with a variadic initializer of the library type "
++                + conformingType + ", which the program makes conform to the protocol it extends; "
++                + "Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory "
++                + "(docs/b-to-c.md §4.7)"
++        case .ownInitializerOnLibraryType:
++            return "this initializer shares an argument label with a variadic initializer of the library type it extends; "
++                + "Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory "
++                + "(docs/b-to-c.md §4.7)"
+         case .sourceLocationDirective:
+             return "#sourceLocation cannot be used in a .gikh file (B→C writes its own; docs/b-to-c.md §1.1)"
+         case .modeB(let error):

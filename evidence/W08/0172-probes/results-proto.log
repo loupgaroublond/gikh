@@ -1,0 +1,149 @@
+== q01 [proto]: T.self.init(l: …), own initializer in an extension of T
+b/main.gikh:8:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  
+== q03 [proto]: (T)(l: …) parenthesised and T?.some(T(l:…)) and [T(l:…)]
+b/main.gikh:11:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 1 done 
+C:  
+== q04 [proto]: false refusal: an own type with init(for:) and an implicit .init(for:), no SwiftData at all
+EN: 3 2 
+C:  3 2 
+== q07 [proto]: own initializer with the entry's labels plus one more, defaulted, of a more specific type
+b/main.gikh:6:16: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  
+== q09 [proto]: implicit .init(l:…) where the own initializer is on an OWN type and the context is the library type
+EN: 1 mine done 
+C:  1 mine done 
+== q10 [proto]: a metatype value: let kind = T.self; kind.init(l: …); and a generic function over a protocol with the initializer
+b/main.gikh:12:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own done 
+C:  
+== q11 [proto]: own initializer found through a protocol the program declares: T conforms, generic code calls M.init(l:)
+b/main.gikh:11:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  
+== q11b [proto]: protocol requirement init(named:) (no entry label) witnessed by an own initializer on the library type
+EN: 1 own done 
+C:  1 own done 
+== q11c [proto]: protocol requirement init(isStoredInMemoryOnly:) and NO own initializer: the library type is declared to conform
+EN: 1 done 
+C:  1 done 
+== q05 [proto]: own initializer with a trailing closure and one with a default argument
+b/main.gikh:12:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own closure closure 2 own int 3 done 
+C:  
+== n0 [proto]: 
+EN: 1 done 
+C:  1 done 
+== n1 [proto]: 
+b/main.gikh:8:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  
+== n2 [proto]: 
+b/Ext.gikh:5:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  1 done 
+== n3 [proto]: 
+b/main.gikh:10:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 done 
+C:  
+== n4 [proto]: 
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n5 [proto]: 
+EN: 1 done 
+C:  1 done 
+== n6 [proto]: 
+b/main.gikh:11:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own done 
+C:  
+== n7 [proto]: 
+b/main.gikh:8:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 done 
+C:  
+== n10 [proto]: 
+EN: 1 2 cache done 
+C:  1 2 cache done 
+== n11 [proto]: 
+EN: 1 2 cache done 
+C:  1 2 cache done 
+== a1 [proto]: alias in the same file: T(l:), Alias(l:), T.init(l:), Self(l:) in the alias extension
+b/main.gikh:15:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own 4 own done 
+C:  
+== a2 [proto]: alias, extension and calls in three files
+b/Ext.gikh:5:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own done 
+C:  1 2 done 
+== a3 [proto]: alias in the same file, implicit .init(l:)
+b/main.gikh:11:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own done 
+C:  
+== a4 [proto]: alias of an alias, the first module-qualified
+b/main.gikh:12:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own done 
+C:  
+== a5 [proto]: alias nested in an own type: extension Box.Setup
+b/main.gikh:11:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own done 
+C:  
+== c1 [proto]: implicit .init(l:), own initializer in another file (p7)
+b/Ext.gikh:5:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  1 done 
+== s1 [proto]: module-qualified extension SwiftData.ModelConfiguration
+b/main.gikh:8:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  
+== s2 [proto]: extension inside #if, and the initializer inside #if in the extension
+b/main.gikh:10:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  
+== s3 [proto]: alias nested in an own type declared in ANOTHER file; extension Box.Setup
+b/main.gikh:8:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own done 
+C compile error
+error: link command failed with exit code 1 (use -v to see invocation)
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+== r1 [proto]: RIGHT: own initializer with labels that are no entry's (named:), beside the framework's call
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== r2 [proto]: RIGHT: own init(for:) on a library type WITHOUT a variadic entry (Date), and on an own type in an extension
+EN: 1 own 5.0 4 3 done 
+C compile error
+main.gikh:4:80: error: no exact matches in call to initializer 
+   |                                                           `- error: no exact matches in call to initializer 
+== r3 [proto]: own initializer with one entry label and one REQUIRED label of its own (name:for:) on ModelContainer
+b/main.gikh:6:16: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own x 2 done 
+C:  
+== r4 [proto]: RIGHT: own unlabelled initializer and a static factory on ModelContainer; variadic call forms T.init / SwiftData.T / Self in an extension
+EN compile error
+a/Sources/Probe/main.swift:13:20: error: constructing an object of class type 'Self' with a metatype value must use a 'required' initializer
+   |                    `- error: constructing an object of class type 'Self' with a metatype value must use a 'required' initializer
+C compile error
+main.gikh:13:20: error: constructing an object of class type 'Self' with a metatype value must use a 'required' initializer
+   |                    `- error: constructing an object of class type 'Self' with a metatype value must use a 'required' initializer

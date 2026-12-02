@@ -1,0 +1,110 @@
+--- a/Tests/GikhCoreTests/T0163_1_OwnInitializerRuleB.swift
++++ b/Tests/GikhCoreTests/T0163_1_OwnInitializerRuleB.swift
+@@ -3,13 +3,15 @@
+ // in an extension of the library type. Such an initializer kept its Yiddish labels, so the rewritten call no
+ // longer named it and reached an original of the framework: a silent change of meaning.
+ //
+-// Pinned here on the fixture manifest of task 0140 (Tests/Fixtures/T0140; `״קעסטל` has variadic entries):
+-// - the call and the program's own initializer are written with the SAME labels in Mode C, either both
+-//   Yiddish (the rule does not fire) or both English (the declaration is rewritten with the call); the two
+-//   Mode C texts accepted are spelled out. Fails at fc71840f;
+-// - C→B gives the Mode B text back either way;
+-// - controls that pass at fc71840f and kill mutations M7 and M14's neighbours of the review: without an own
+-//   initializer the rule fires; D-0115 choice 4 (a callee name the target declares is the program's).
++// Pinned here on the fixture manifest of task 0140 (Tests/Fixtures/T0140; `״קעסטל` has variadic entries).
++// Since task 0172 (D-0126 and D-0131 withdrawn after review 28): such a declaration is REFUSED by B→C when
++// one of its labels is a label of a variadic entry (`BToCError.ownInitializerOnLibraryType`); the details are
++// pinned in T0172_1. Here:
++// - the file with the own initializer and its call is refused, never converted to a call that reaches another
++//   initializer;
++// - C→B gives the Mode B text back for what is converted;
++// - controls that kill mutations M7 and M14's neighbours of the review: without an own initializer the rule
++//   fires; D-0115 choice 4 (a callee name the target declares is the program's).
+ // The class and task of a rewritten label in the fallback report are pinned in T0163_2 (through the tool).
+ 
+ import Testing
+@@ -51,40 +53,37 @@
+         T0104.codeLines(try T0104.transpile(modeB, dictionaries: try dictionaries(facts: facts)).text)
+     }
+ 
+-    // MARK: Fails at the head
++    /// B→C refuses the file because of the own initializer.
++    static func expectRefused(_ source: String, sourceLocation: Testing.SourceLocation = #_sourceLocation) {
++        do {
++            let lines = try modeC(source)
++            Issue.record("converted: \(lines.map { fp($0) })", sourceLocation: sourceLocation)
++        } catch let error as BToCError {
++            #expect(fp(error).hasPrefix("ownInitializerOnLibraryType("), "\(fp(error))", sourceLocation: sourceLocation)
++        } catch {
++            Issue.record("\(error)", sourceLocation: sourceLocation)
++        }
++    }
+ 
+-    @Test func theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels() throws {
+-        let source = T0163.ownSource()
+-        let lines = try Self.modeC(source)
+-        let declaration = lines.first { T0163.contains($0, "init(") } ?? ""
+-        let call = lines.last ?? ""
+-        let bothYiddish = T0163.contains(declaration, "init(פאר א: Int, קאנפיגוראציעס ב: Int)")
+-            && T0163.contains(call, "״קעסטל(פאר: 1, קאנפיגוראציעס: 2)")
+-        let bothEnglish = T0163.contains(declaration, "init(for א: Int, configurations ב: Int)")
+-            && T0163.contains(call, "״קעסטל(for: 1, configurations: 2)")
+-        #expect(bothYiddish || bothEnglish, "the call no longer names the program's initializer: \(lines.map { fp($0) })")
++    // MARK: The own initializer is refused (task 0172)
++
++    @Test func theOwnInitializerWithTheEntrysLabelsIsRefused() {
++        Self.expectRefused(T0163.ownSource())
+     }
+ 
+-    @Test func aSingleNameParameterKeepsItsNameAsTheInternalOne() throws {
+-        // `init(פאר: Int)` has no second name: if the label becomes English the Yiddish word stays as the
+-        // internal name (as the override rule does, D-0085), so the body still compiles.
+-        let source = T0163.ownSource(parameters: "פאר: Int, קאנפיגוראציעס: Int")
+-        let lines = try Self.modeC(source)
+-        let declaration = lines.first { T0163.contains($0, "init(") } ?? ""
+-        let call = lines.last ?? ""
+-        let bothYiddish = T0163.contains(declaration, "init(פאר: Int, קאנפיגוראציעס: Int)")
+-            && T0163.contains(call, "״קעסטל(פאר: 1, קאנפיגוראציעס: 2)")
+-        let bothEnglish = T0163.contains(declaration, "init(for פאר: Int, configurations קאנפיגוראציעס: Int)")
+-            && T0163.contains(call, "״קעסטל(for: 1, configurations: 2)")
+-        #expect(bothYiddish || bothEnglish, "\(lines.map { fp($0) })")
++    @Test func aSingleNameParameterIsRefusedToo() {
++        Self.expectRefused(T0163.ownSource(parameters: "פאר: Int, קאנפיגוראציעס: Int"))
+     }
+ 
+     // MARK: Pass at the head and must keep passing
+ 
+     @Test func cToBGivesBackTheModeBText() throws {
+-        try T0104.expectRoundTrip(T0163.ownSource(), dictionaries: try Self.dictionaries())
++        // An own initializer none of whose labels is an entry's stays; the framework's call beside it is
++        // written in English and comes back.
+         try T0104.expectRoundTrip(
+-            T0163.ownSource(parameters: "פאר: Int, קאנפיגוראציעס: Int"), dictionaries: try Self.dictionaries())
++            T0163.ownSource(parameters: "נאמען א: Int, טעם ב: Int"), dictionaries: try Self.dictionaries())
++        try T0104.expectRoundTrip(
++            T0163.ownSource(parameters: "נאמען: Int, טעם: Int"), dictionaries: try Self.dictionaries())
+     }
+ 
+     @Test func withoutAnOwnInitializerTheRuleFires() throws {
+@@ -92,15 +91,12 @@
+         #expect(T0163.contains(lines.last ?? "", "״קעסטל(for: 1, configurations: 2)"), "\(lines.map { fp($0) })")
+     }
+ 
+-    @Test func anOwnInitializerWithALabelTheEntryLacksChangesNothing() throws {
+-        // `(פאר:נאמען:)`: `נאמען` is a label of no variadic entry. The declaration and its call stay Yiddish;
+-        // the other call is the framework's and is written in English, as before.
+-        let source = T0163.ownSource(parameters: "פאר א: Int, נאמען ב: Int", call: "״קעסטל(פאר: 1, נאמען: 2)")
+-            + "לאז ד = ״קעסטל(פאר: 1, קאנפיגוראציעס: 2)\n"
+-        let lines = try Self.modeC(source)
+-        #expect(lines.contains { T0163.contains($0, "init(פאר א: Int, נאמען ב: Int)") }, "\(lines.map { fp($0) })")
+-        #expect(lines.contains { T0163.contains($0, "״קעסטל(פאר: 1, נאמען: 2)") })
+-        #expect(T0163.contains(lines.last ?? "", "״קעסטל(for: 1, configurations: 2)"))
++    @Test func anOwnInitializerWithOneLabelOfTheEntryIsRefusedToo() {
++        // `(פאר:נאמען:)`: `נאמען` is a label of no variadic entry, `פאר` is one. A call may leave a parameter
++        // out, and the tool cannot rank the candidates, so one shared label is enough (task 0172, "any label").
++        Self.expectRefused(
++            T0163.ownSource(parameters: "פאר א: Int, נאמען ב: Int", call: "״קעסטל(פאר: 1, נאמען: 2)")
++                + "לאז ד = ״קעסטל(פאר: 1, קאנפיגוראציעס: 2)\n")
+     }
+ 
+     /// D-0115 choice 4 (mutation M7 of the review survived the suite): a callee name the target declares is the

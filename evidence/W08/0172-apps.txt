@@ -1,0 +1,18 @@
+charts f185: exit 0 files 8 report rows 36
+charts head: exit 0 files 8 report rows 36
+charts proto: exit 0 files 8 report rows 36
+cli f185: exit 0 files 7 report rows 31
+cli head: exit 0 files 7 report rows 31
+cli proto: exit 0 files 7 report rows 31
+swiftdata f185: exit 0 files 10 report rows 68
+swiftdata head: exit 0 files 10 report rows 68
+swiftdata proto: exit 0 files 10 report rows 68
+swiftui f185: exit 0 files 8 report rows 43
+swiftui head: exit 0 files 8 report rows 43
+swiftui proto: exit 0 files 8 report rows 43
+viewer f185: exit 0 files 9 report rows 22
+viewer head: exit 0 files 9 report rows 22
+viewer proto: exit 0 files 9 report rows 22
+diff -r f185 proto (Mode C, maps, reports, logs): exit 0 lines 0
+diff -r head proto (Mode C, maps, reports, logs): exit 0 lines 0
+refusals: 0

@@ -1,0 +1,1 @@
+false refusal: an own type with init(for:) and an implicit .init(for:), no SwiftData at all

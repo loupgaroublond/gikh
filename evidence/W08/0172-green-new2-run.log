@@ -1,0 +1,153 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite T0172_1_OwnInitializerRefused started.
+◇ Suite T0172_4_ProtocolExtension started.
+◇ Suite T0172_3_ValidProgramsCompile started.
+◇ Suite T0163_2_OwnInitializerMeaning started.
+◇ Test anInitializerOfAProtocolExtensionWithAMoreSpecificTypeIsNeverSilentlyMissed() started.
+◇ Suite T0172_2_DeclarationRefused started.
+◇ Test theCallsOfTheFrameworksInitializerAreWrittenAsBefore() started.
+◇ Test anInitializerInAProtocolExtensionStays() started.
+◇ Test withoutVariadicEntriesNothingIsRefused() started.
+◇ Suite T0163_1_OwnInitializerRuleB started.
+◇ Test anExtensionOfAnAliasOfAnotherFileThroughTheFacts() started.
+◇ Test anExtensionOfAnAliasNestedInAnOwnType() started.
+◇ Test anExtensionOfAnAliasOfTheSameFile() started.
+◇ Test anOwnInitializerWithNoLabelOfAnEntryStays() started.
+◇ Test anOwnInitializerWithOneEntryLabelAndARequiredOwnLabelIsRefused() started.
+◇ Test theScanRecordsTheAliasesOfLibraryTypesWithAVariadicInitializer() started.
+◇ Test aLibraryTypeWithoutAVariadicEntryMayBeExtended() started.
+◇ Test theFirstRefusedInitializerOfTheFileIsReported() started.
+◇ Test anExtensionWrittenWithTheModuleName() started.
+◇ Test anExtensionOfTheLibraryType() started.
+◇ Test aStaticFactoryWithTheLabelsStays() started.
+◇ Test aTypeNestedInTheExtensionIsNotTheLibraryType() started.
+◇ Test aRequirementWitnessedByAnOwnInitializerWithItsOwnLabel() started.
+◇ Test anOwnTypeWithTheSameLabelsStaysAndSoDoesAnImplicitInit() started.
+◇ Test theFactsFileCarriesTheAliasesLastAndReadsThemBack() started.
+◇ Test oneLabelOfAnEntryIsEnough() started.
+◇ Test aStaticFactoryWithTheEntrysLabel() started.
+◇ Test anOwnTypeBesideAnImplicitInitOfTheLibraryType() started.
+◇ Test anOwnInitializerWithNoLabelOfAnEntry() started.
+◇ Test anOwnTypeWithTheLabelsAndAnImplicitInit() started.
+◇ Test aLibraryTypeWithoutAVariadicEntry() started.
+◇ Test aRequirementWitnessedByTheFrameworksInitializer() started.
+◇ Test anInitializerInAProtocolExtensionDoesNotTakeTheFrameworksCall() started.
+◇ Test aRewrittenInitializerLabelIsReportedInClassVariadic() started.
+◇ Test anOwnInitializerInAnotherFileOfTheTarget() started.
+◇ Test anOwnInitializerInTheSameFile() started.
+◇ Test anOwnInitializerWithOneMoreDefaultedParameterDoesNotTakeTheFrameworksCall() started.
+◇ Test withoutAnOwnInitializerTheFallbackStillFires() started.
+◇ Test anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt() started.
+◇ Test anOwnInitializerInAnotherFileWithoutTheFacts() started.
+◇ Test theWitnessOfAnOwnProtocolsRequirement() started.
+◇ Test calledThroughAMetatypeValue() started.
+◇ Test theProgramsOfTask0163() started.
+◇ Test theModuleQualifiedExtension() started.
+◇ Test anExtensionOfANestedAliasOfAnotherFile() started.
+◇ Test anExtensionOfAnAliasNestedInAnOwnType() started.
+◇ Test theRejectedLabelIsInNoSourceAndNoDocument() started.
+◇ Test compileRefusesBeforeTheCompilerRuns() started.
+◇ Test anEntryLabelAndARequiredOwnLabel() started.
+◇ Test anEntryLabelAndOneMoreDefaultedParameter() started.
+◇ Test anExtensionOfAnAliasOfTheSameFile() started.
+◇ Test calledThroughSelfInit() started.
+◇ Test transpileForBuildRefusesAndWritesNothing() started.
+◇ Test calledThroughAParenthesisedType() started.
+◇ Test anExtensionAndAnInitializerInsideIfConfigurations() started.
+◇ Test anExtensionOfAnAliasOfAnotherFile() started.
+◇ Test theOtherFilesOfTheTargetAreStillConverted() started.
+◇ Test anOwnInitializerWithOneLabelOfTheEntryIsRefusedToo() started.
+◇ Test theOwnInitializerWithTheEntrysLabelsIsRefused() started.
+◇ Test cToBGivesBackTheModeBText() started.
+◇ Test withoutAnOwnInitializerTheRuleFires() started.
+◇ Test aCalleeNameTheTargetDeclaresIsTheProgramsOwn() started.
+◇ Test aSingleNameParameterIsRefusedToo() started.
+✔ Test anOwnInitializerWithOneEntryLabelAndARequiredOwnLabelIsRefused() passed after 0.142 seconds.
+✔ Test withoutVariadicEntriesNothingIsRefused() passed after 0.142 seconds.
+✔ Test anInitializerInAProtocolExtensionStays() passed after 0.142 seconds.
+✔ Test anExtensionOfAnAliasNestedInAnOwnType() passed after 0.143 seconds.
+✔ Test anOwnInitializerWithNoLabelOfAnEntryStays() passed after 2.541 seconds.
+✔ Test aLibraryTypeWithoutAVariadicEntryMayBeExtended() passed after 2.781 seconds.
+✔ Test theFirstRefusedInitializerOfTheFileIsReported() passed after 2.883 seconds.
+✘ Test anInitializerOfAProtocolExtensionWithAMoreSpecificTypeIsNeverSilentlyMissed() recorded an issue at T0172_4_ProtocolExtension.swift:37:9: Expectation failed: printed == expected
+↳ Mode C builds and prints "1\n2\n3\nown\n4\nown\ndone\n"
+↳ printed == expected → false
+↳   printed → "1
+    2
+    3
+    own
+    4
+    own
+    done
+    "
+↳   expected → "1
+    own
+    2
+    own
+    3
+    own
+    4
+    own
+    done
+    "
+✔ Test anExtensionWrittenWithTheModuleName() passed after 4.306 seconds.
+✔ Test aTypeNestedInTheExtensionIsNotTheLibraryType() passed after 5.112 seconds.
+✔ Test theFactsFileCarriesTheAliasesLastAndReadsThemBack() passed after 5.118 seconds.
+✔ Test aStaticFactoryWithTheLabelsStays() passed after 5.118 seconds.
+✔ Test anExtensionOfAnAliasOfTheSameFile() passed after 5.125 seconds.
+✔ Test anExtensionOfAnAliasOfAnotherFileThroughTheFacts() passed after 5.125 seconds.
+✔ Test theScanRecordsTheAliasesOfLibraryTypesWithAVariadicInitializer() passed after 5.125 seconds.
+✔ Test theCallsOfTheFrameworksInitializerAreWrittenAsBefore() passed after 5.125 seconds.
+✔ Test anOwnTypeWithTheSameLabelsStaysAndSoDoesAnImplicitInit() passed after 5.125 seconds.
+✔ Test anExtensionOfTheLibraryType() passed after 5.125 seconds.
+✔ Test oneLabelOfAnEntryIsEnough() passed after 5.125 seconds.
+✔ Test aRewrittenInitializerLabelIsReportedInClassVariadic() passed after 5.071 seconds.
+✔ Test anOwnTypeWithTheLabelsAndAnImplicitInit() passed after 5.125 seconds.
+✔ Test aLibraryTypeWithoutAVariadicEntry() passed after 5.124 seconds.
+✔ Test anInitializerInAProtocolExtensionDoesNotTakeTheFrameworksCall() passed after 5.090 seconds.
+✔ Test aRequirementWitnessedByAnOwnInitializerWithItsOwnLabel() passed after 5.125 seconds.
+✔ Test aStaticFactoryWithTheEntrysLabel() passed after 5.125 seconds.
+✔ Test aRequirementWitnessedByTheFrameworksInitializer() passed after 5.124 seconds.
+✔ Test anOwnInitializerWithNoLabelOfAnEntry() passed after 5.125 seconds.
+✔ Test anOwnTypeBesideAnImplicitInitOfTheLibraryType() passed after 5.125 seconds.
+✘ Test anInitializerOfAProtocolExtensionWithAMoreSpecificTypeIsNeverSilentlyMissed() failed after 5.125 seconds with 1 issue.
+✔ Test anOwnInitializerInAnotherFileOfTheTarget() passed after 5.071 seconds.
+✔ Test anOwnInitializerInTheSameFile() passed after 5.071 seconds.
+✔ Test theWitnessOfAnOwnProtocolsRequirement() passed after 5.058 seconds.
+✔ Test calledThroughAMetatypeValue() passed after 5.058 seconds.
+✔ Test theRejectedLabelIsInNoSourceAndNoDocument() passed after 5.058 seconds.
+✔ Test anOwnInitializerWithOneMoreDefaultedParameterDoesNotTakeTheFrameworksCall() passed after 5.060 seconds.
+✔ Test theModuleQualifiedExtension() passed after 5.058 seconds.
+✔ Test anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt() passed after 5.059 seconds.
+✔ Test anOwnInitializerInAnotherFileWithoutTheFacts() passed after 5.059 seconds.
+✔ Test anExtensionOfANestedAliasOfAnotherFile() passed after 5.058 seconds.
+✔ Test anExtensionOfAnAliasNestedInAnOwnType() passed after 5.058 seconds.
+✔ Test compileRefusesBeforeTheCompilerRuns() passed after 5.058 seconds.
+✔ Test anEntryLabelAndARequiredOwnLabel() passed after 5.058 seconds.
+✔ Test withoutAnOwnInitializerTheFallbackStillFires() passed after 5.059 seconds.
+✔ Test anOwnInitializerWithOneLabelOfTheEntryIsRefusedToo() passed after 5.055 seconds.
+✔ Test theOwnInitializerWithTheEntrysLabelsIsRefused() passed after 5.055 seconds.
+✔ Test anExtensionOfAnAliasOfTheSameFile() passed after 5.058 seconds.
+✔ Test anEntryLabelAndOneMoreDefaultedParameter() passed after 5.058 seconds.
+✔ Test cToBGivesBackTheModeBText() passed after 5.055 seconds.
+✔ Test withoutAnOwnInitializerTheRuleFires() passed after 5.044 seconds.
+✔ Suite T0172_1_OwnInitializerRefused passed after 5.126 seconds.
+✔ Suite T0163_2_OwnInitializerMeaning passed after 5.125 seconds.
+✔ Suite T0172_3_ValidProgramsCompile passed after 5.126 seconds.
+✘ Suite T0172_4_ProtocolExtension failed after 5.126 seconds with 1 issue.
+✔ Test aSingleNameParameterIsRefusedToo() passed after 5.052 seconds.
+✔ Test aCalleeNameTheTargetDeclaresIsTheProgramsOwn() passed after 5.062 seconds.
+✔ Suite T0163_1_OwnInitializerRuleB passed after 5.144 seconds.
+✔ Test calledThroughSelfInit() passed after 5.089 seconds.
+✔ Test transpileForBuildRefusesAndWritesNothing() passed after 5.127 seconds.
+✔ Test calledThroughAParenthesisedType() passed after 5.129 seconds.
+✔ Test anExtensionAndAnInitializerInsideIfConfigurations() passed after 5.522 seconds.
+✔ Test anExtensionOfAnAliasOfAnotherFile() passed after 5.605 seconds.
+✔ Test theOtherFilesOfTheTargetAreStillConverted() passed after 5.717 seconds.
+✔ Test theProgramsOfTask0163() passed after 5.765 seconds.
+✔ Suite T0172_2_DeclarationRefused passed after 5.833 seconds.
+✘ Test run with 57 tests in 6 suites failed after 5.833 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)

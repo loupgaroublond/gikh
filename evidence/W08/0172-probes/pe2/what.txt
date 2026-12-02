@@ -1,0 +1,1 @@
+protocol extension init(for: Item.Type) beside the framework's variadic init(for:...); T(for:), T.init(for:), .init(for:), metatype

@@ -1,0 +1,21 @@
+== q01 [f185]: T.self.init(l: …), own initializer in an extension of T
+EN: 1 own done 
+C:  1 own done 
+== q03 [f185]: (T)(l: …) parenthesised and T?.some(T(l:…)) and [T(l:…)]
+EN: 1 own 2 own 1 done 
+C:  1 own 2 1 done 
+== q04 [f185]: false refusal: an own type with init(for:) and an implicit .init(for:), no SwiftData at all
+EN: 3 2 
+C:  3 2 
+== q07 [f185]: own initializer with the entry's labels plus one more, defaulted, of a more specific type
+EN: 1 own done 
+C:  1 done 
+== q09 [f185]: implicit .init(l:…) where the own initializer is on an OWN type and the context is the library type
+EN: 1 mine done 
+C:  1 mine done 
+== q10 [f185]: a metatype value: let kind = T.self; kind.init(l: …); and a generic function over a protocol with the initializer
+EN: 1 own 2 own done 
+C:  1 own 2 own done 
+== q11 [f185]: own initializer found through a protocol the program declares: T conforms, generic code calls M.init(l:)
+EN: 1 own done 
+C:  1 own done 

@@ -1,0 +1,15 @@
+== q01 (tool without the own-initializer rule, as before task 0163): T.self.init(l: …), own initializer in an extension of T
+EN: 1 own done 
+C:  1 own done 
+== q03 (tool without the own-initializer rule, as before task 0163): (T)(l: …) parenthesised and T?.some(T(l:…)) and [T(l:…)]
+EN: 1 own 2 own 1 done 
+C:  1 own 2 1 done 
+== q07 (tool without the own-initializer rule, as before task 0163): own initializer with the entry's labels plus one more, defaulted, of a more specific type
+EN: 1 own done 
+C:  1 done 
+== q10 (tool without the own-initializer rule, as before task 0163): a metatype value: let kind = T.self; kind.init(l: …); and a generic function over a protocol with the initializer
+EN: 1 own 2 own done 
+C:  1 own 2 own done 
+== q11 (tool without the own-initializer rule, as before task 0163): own initializer found through a protocol the program declares: T conforms, generic code calls M.init(l:)
+EN: 1 own done 
+C:  1 own done 

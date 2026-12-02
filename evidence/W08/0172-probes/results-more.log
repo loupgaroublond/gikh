@@ -1,0 +1,92 @@
+== r2 [proto]: RIGHT: own init(for:) on a library type WITHOUT a variadic entry (Date), and on an own type in an extension
+EN: 1 own 5 4 3 done 
+C:  1 own 5 4 3 done 
+== r4 [proto]: RIGHT: own unlabelled initializer and a static factory on ModelContainer; variadic call forms T.init / SwiftData.T / Self in an extension
+EN: 1 own 2 factory 3 4 done 
+*** Terminating app due to uncaught exception 'NSUnknownKeyException', reason: 'The key '״זאַך' is not defined for this NSKnownKeysDictionary'
+libc++abi: terminating due to uncaught exception of type NSException
+C:  1 own 
+== r1 [head]: RIGHT: own initializer with labels that are no entry's (named:), beside the framework's call
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== r2 [head]: RIGHT: own init(for:) on a library type WITHOUT a variadic entry (Date), and on an own type in an extension
+EN: 1 own 5 4 3 done 
+C compile error
+main.gikh:7:62: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+   |                                                              `- error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== r3 [head]: own initializer with one entry label and one REQUIRED label of its own (name:for:) on ModelContainer
+EN: 1 own x 2 done 
+C:  1 own x 2 done 
+== r4 [head]: RIGHT: own unlabelled initializer and a static factory on ModelContainer; variadic call forms T.init / SwiftData.T / Self in an extension
+EN: 1 own 2 factory 3 4 done 
+*** Terminating app due to uncaught exception 'NSUnknownKeyException', reason: 'The key '״זאַך' is not defined for this NSKnownKeysDictionary'
+libc++abi: terminating due to uncaught exception of type NSException
+C:  1 own 
+== n3 [head]: 
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n7 [head]: 
+EN: 1 done 
+C:  1 done 
+== q11b [head]: protocol requirement init(named:) (no entry label) witnessed by an own initializer on the library type
+EN: 1 own done 
+C:  1 own done 
+== q11c [head]: protocol requirement init(isStoredInMemoryOnly:) and NO own initializer: the library type is declared to conform
+EN: 1 done 
+C:  1 done 
+== r1 [f185]: RIGHT: own initializer with labels that are no entry's (named:), beside the framework's call
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== r2 [f185]: RIGHT: own init(for:) on a library type WITHOUT a variadic entry (Date), and on an own type in an extension
+EN: 1 own 5 4 3 done 
+C:  1 own 5 4 3 done 
+== r3 [f185]: own initializer with one entry label and one REQUIRED label of its own (name:for:) on ModelContainer
+EN: 1 own x 2 done 
+C:  1 own x 2 done 
+== r4 [f185]: RIGHT: own unlabelled initializer and a static factory on ModelContainer; variadic call forms T.init / SwiftData.T / Self in an extension
+EN: 1 own 2 factory 3 4 done 
+C compile error
+main.gikh:21:78: error: extra argument in call
+   |                                              `- error: extra argument in call
+main.gikh:23:92: error: extra argument in call
+== n3 [f185]: 
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n7 [f185]: 
+EN: 1 done 
+C:  1 done 
+== q11b [f185]: protocol requirement init(named:) (no entry label) witnessed by an own initializer on the library type
+EN: 1 own done 
+C:  1 own done 
+== q11c [f185]: protocol requirement init(isStoredInMemoryOnly:) and NO own initializer: the library type is declared to conform
+EN: 1 done 
+C:  1 done 
+== n1 [f185]: 
+EN: 1 own done 
+C:  1 done 
+== n5 [f185]: 
+EN: 1 done 
+C:  1 done 
+== a1 [f185]: alias in the same file: T(l:), Alias(l:), T.init(l:), Self(l:) in the alias extension
+EN: 1 own 2 own 3 own 4 own done 
+C:  1 2 own 3 own 4 own done 
+== a2 [f185]: alias, extension and calls in three files
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== a5 [f185]: alias nested in an own type: extension Box.Setup
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== n2 [proto]: 
+to-hybrid FAILED
+EN: 1 own done 
+C:  1 done 
+== a2 [proto]: alias, extension and calls in three files
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== s3 [proto]: alias nested in an own type declared in ANOTHER file; extension Box.Setup
+EN: 1 own done 
+C:  1 done 
+== c1 [proto]: implicit .init(l:), own initializer in another file (p7)
+to-hybrid FAILED
+EN: 1 own done 
+C:  1 done 

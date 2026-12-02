@@ -1,0 +1,66 @@
+--- Foundation only vs Foundation + CoreGraphics
+1,2c1,2
+< CGPoint.x Double
+< CGSize.width Double
+---
+> CGPoint.x CGFloat
+> CGSize.width CGFloat
+4,8c4,8
+< CGRect.width(overlay?) Double
+< CGVector.dx Double
+< CGAffineTransform.a Double
+< NSEdgeInsets.top Double
+< NSAffineTransformStruct.m11 Double
+---
+> CGRect.width(overlay?) CGFloat
+> CGVector.dx CGFloat
+> CGAffineTransform.a CGFloat
+> NSEdgeInsets.top CGFloat
+> NSAffineTransformStruct.m11 CGFloat
+29c29
+< NSPoint alias Double
+---
+> NSPoint alias CGFloat
+--- Foundation + CoreGraphics vs Foundation + AppKit + SwiftUI
+same
+--- Foundation vs Foundation + CoreFoundation + Darwin + ObjectiveC
+same
+--- full output, Foundation + CoreGraphics
+CGPoint.x CGFloat
+CGSize.width CGFloat
+CGRect.origin CGPoint
+CGRect.width(overlay?) CGFloat
+CGVector.dx CGFloat
+CGAffineTransform.a CGFloat
+NSEdgeInsets.top CGFloat
+NSAffineTransformStruct.m11 CGFloat
+NSRange.location Int
+OperatingSystemVersion.majorVersion Int
+TimeInterval Double
+CFTimeInterval Double
+CFIndex Int
+Boolean result Bool
+CFRunLoopSourceContext.version(CFIndex) Int
+CFRunLoopSourceContext.equal(Boolean in fn ptr) Optional<@convention(c) (Optional<UnsafeRawPointer>, Optional<UnsafeRawPointer>) -> DarwinBoolean>
+CFSocketSignature.protocolFamily(SInt32) Int32
+CFStringEncoding UInt32
+CFOptionFlags UInt.Type
+CFHashCode UInt
+CFTypeID UInt
+UniChar UInt16
+NSInteger method Int
+BOOL method Bool
+ObjCBool ptr fn (String, Optional<UnsafeMutablePointer<ObjCBool>>) -> Bool
+SEL Selector
+NSDecimal._exponent Int32
+NSSwappedFloat UInt32
+NSPoint alias CGFloat
+NSUInteger option UInt
+unichar UInt16
+CGFloat.NativeType Double.Type
+NSNumber.doubleValue Double
+ProcessInfo.systemUptime Double
+CFNumber kCFNumberCGFloatType CFNumberType
+Darwin.M_PI Double
+off_t Int64.Type
+FileAttributeKey size Any

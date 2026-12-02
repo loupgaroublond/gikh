@@ -3991,3 +3991,36 @@ Newest entries are at the bottom. IDs are never reused.
   no other fixed list of classes under `scripts/` or `Tests/`, and no check that the change
   could make pass wrongly. Outside the lock: the fallbacks table in `PROGRESS.md` (task 0148)
   needs a `key-path` column, and its row's task must be of kind `fallback` (0168).
+
+## D-0137 — Amendment to D-0133: an initializer a library type gets through a protocol extension
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on review 28 (its paragraph on D-0133; now in
+  `evidence/W09/review-28-0146-0151-0163.md`) and the probes of tests-0171b and tests-0171c
+  (`evidence/W08/0172-tests-report.md` §3a and §11)
+- **The hole:** `extension P { init(for kind: Item.Type) }` with `extension ModelConfiguration: P {}`.
+  The English reaches the own initializer in every call form; Mode C under D-0133 alone, and
+  before `7e0039ee`, silently reaches the framework's in some.
+- **Decision (the narrow variant; the lane had recommended the broad one):** an initializer
+  declared in an extension of a protocol, any of whose labels is a label of a variadic
+  initializer entry of a library type T, is the same B→C error at its `init` keyword WHEN the
+  target makes T conform to that protocol: directly, through an own protocol that inherits
+  from it, or with the conformance written on an alias of T. The message names the conforming
+  type. Without such a conformance the initializer is left alone. The broad variant (refuse it
+  in every own protocol's extension) would refuse programs that never touch the library types,
+  which is what review 28 objected to in the rule being replaced.
+- **Choices of the lane, accepted:**
+  1. The error case carries the conforming type's Mode B name as a second, optional payload.
+  2. `where` clauses of the protocol extension are not read. So `where Self == T` (right
+     today) is refused, and so is `where Self == Box` on an own type when T also conforms to
+     the protocol. Both are false refusals, loud, at the declaration, with the remedy named;
+     reading constraints would make the rule depend on resolving them. **Tentative.**
+  3. Across files: a target-facts line kind `library-conformance`, the closed relation, one
+     line per own protocol and library type, written last and absent unless needed.
+- **Cost in locked tests:** the fixture `Tests/Fixtures/T0163/meaning/protocol-extension` has
+  exactly this shape, so its test must expect the refusal: three expectations of `T0163_2`
+  change in all, four tests of `T0163_1`, one line of `W04Support.swift`. The patches are in
+  `evidence/W08/0172-proposed-lock-change/`; they are applied only after an independent
+  review (task 0175).
+- **Limits, to be documented:** with `--no-target-facts` the cross-file cases stay silent; a
+  conformance or protocol extension in another module.

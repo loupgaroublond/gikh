@@ -1,0 +1,36 @@
+Swift.swiftmodule {}
+_Concurrency.swiftmodule {}
+_StringProcessing.swiftmodule {}
+ObjectiveC.swiftmodule {}
+Foundation.swiftmodule {}
+CoreFoundation.swiftmodule {}
+_DarwinFoundation1.swiftmodule {}
+Observation.swiftmodule {}
+CoreGraphics.swiftmodule {}
+UniformTypeIdentifiers.swiftmodule {}
+Symbols.swiftmodule {}
+  SwiftUI:1079 @export(implementation) func func buildLimitedAvailability
+  SwiftUI:1087 @export(implementation) func func buildLimitedAvailability
+  SwiftUI:2714 @export(implementation) func func allowsWindowActivationEvents
+  SwiftUI:6727 @export(implementation) func func task
+  SwiftUI:6743 @export(implementation) func func task
+  SwiftUI:12585 @export(implementation) func func buildLimitedAvailability
+  SwiftUI:12602 @export(implementation) func func buildLimitedAvailability
+  SwiftUI:13284 @export(implementation) func func ornament
+  SwiftUI:15930 @export(implementation) func func popover
+  SwiftUI:15963 @export(implementation) func func popover
+  SwiftUI:22391 @export(implementation) func func buildLimitedAvailability
+  SwiftUI:22400 @export(implementation) func func buildLimitedAvailability
+  SwiftUI:22789 @export(implementation) func func buildOptional
+  SwiftUI:22802 @export(implementation) func func buildOptional
+  SwiftUI:24755 @export(implementation) func func buildLimitedAvailability
+  SwiftUI:27724 @export(implementation) func func buildLimitedAvailability
+  SwiftUI:28572 @export(implementation) func func buildOptional
+  SwiftUI:28591 @export(implementation) func func buildOptional
+SwiftUI.swiftmodule {('@export(implementation)', 'func'): 18}
+  SwiftUICore:14728 @export(implementation) func func tag
+SwiftUICore.swiftmodule {('@export(implementation)', 'func'): 1}
+Charts.swiftmodule {}
+SwiftData.swiftmodule {}
+_SwiftData_SwiftUI.swiftmodule {}
+AppKit.swiftmodule {}

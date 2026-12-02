@@ -1,0 +1,1 @@
+a metatype value: let kind = T.self; kind.init(l: …); and a generic function over a protocol with the initializer

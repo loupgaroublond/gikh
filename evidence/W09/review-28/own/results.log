@@ -1,0 +1,46 @@
+== q01: T.self.init(l: …), own initializer in an extension of T
+EN: 1 own done 
+C:  1 done 
+== q02: type(of: x).init(l: …) and a metatype value
+EN: 1 own 2 own own done 
+C compile error
+main.gikh:9:5: error: cannot find 'טיפּ' in scope
+   |     `- error: cannot find 'טיפּ' in scope
+== q03: (T)(l: …) parenthesised and T?.some(T(l:…)) and [T(l:…)]
+EN: 1 own 2 own 1 done 
+C:  1 2 own 1 done 
+== q04: false refusal: an own type with init(for:) and an implicit .init(for:), no SwiftData at all
+EN: 3 2 
+C compile error
+main.gikh:9:19: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                   `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+main.gikh:10:23: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'ווערסיע:')
+== q05: own initializer with a trailing closure and one with a default argument
+EN: 1 own closure closure 2 own int 3 done 
+C compile error
+main.gikh:5:51: error: incorrect argument label in call (have 'isStoredInMemoryOnly:_:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:_:')
+   |                        `- error: incorrect argument label in call (have 'isStoredInMemoryOnly:_:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:_:')
+main.gikh:7:74: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+== q06: try forms, own throwing initializer of ModelContainer, and #if
+EN: 1 own 2 own 3 own done 
+C:  1 own 2 own 3 own done 
+== q07: own initializer with the entry's labels plus one more, defaulted, of a more specific type
+EN: 1 own done 
+C:  1 done 
+== q08: own initializer in an extension nested in #if, called through Optional chaining context and in a closure with Self
+EN: 1 own own 2 own done 
+C:  1 own own 2 own done 
+== q09: implicit .init(l:…) where the own initializer is on an OWN type and the context is the library type
+EN: 1 mine done 
+C compile error
+main.gikh:7:108: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+   |                                                                               `- error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== q10: a metatype value: let kind = T.self; kind.init(l: …); and a generic function over a protocol with the initializer
+EN: 1 own 2 own done 
+C:  1 2 done 
+== q11: own initializer found through a protocol the program declares: T conforms, generic code calls M.init(l:)
+EN: 1 own done 
+C:  1 done 
+== t01: a Foundation-only program observes the type of CGPoint.x
+EN: Double true 
+C:  CGFloat false 

@@ -1,0 +1,87 @@
+== pe1 [proto]: protocol extension init(isStoredInMemoryOnly: Int) (another parameter type), the library type conforms; T(l:), T.init(l:), .init(l:), then the framework's
+b/main.gikh:6:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own 4 done 
+C:  
+== pe2 [proto]: protocol extension init(for: Item.Type) beside the framework's variadic init(for:...); T(for:), T.init(for:), .init(for:), metatype
+b/main.gikh:7:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own 4 own done 
+C:  
+== pe3 [proto]: protocol extension init(for: Item.Type, note: String = "") and a constrained extension where Self == ModelConfiguration
+b/main.gikh:7:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 done 
+C:  
+== pe4 [proto]: pe2 with the protocol and its extension in Proto.swift, the conformance in Conf.swift, the calls in main.swift
+b/Proto.gikh:4:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C compile error
+Conf.gikh:2:59: error: cannot find type '״זכּרון־Makeable' in scope
+  |                                `- error: cannot find type '״זכּרון־Makeable' in scope
+== pe5 [proto]: the conformance through an own protocol that inherits: protocol Stored: MemoryMakeable; extension ModelConfiguration: Stored
+b/main.gikh:7:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C:  
+== pe6 [proto]: protocol extension init(named:) (no entry label), the library type conforms; the framework call beside it
+EN: 1 own 2 3 own done 
+C:  1 own 2 3 own done 
+== pe7 [proto]: protocol extension init(for:) with an entry label, only an OWN struct conforms (no library type); the framework call beside it
+EN: 1 own 2 own 3 done 
+C:  1 own 2 own 3 done 
+== pe8 [proto]: constrained extension where Self: Tagged (the library type conforms to both protocols): init(for: Item.Type)
+b/main.gikh:8:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C:  
+== pe9 [proto]: the conformance extension written on an alias: typealias Setup = ModelConfiguration; extension Setup: MemoryMakeable
+b/main.gikh:7:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C:  
+== pe10 [proto]: pe5 across files: the inheriting protocol and the conformance in Conf.swift, the protocol and its extension in Proto.swift
+b/Proto.gikh:4:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C compile error
+Conf.gikh:2:38: error: cannot find type '״זכּרון־Makeable' in scope
+  |                       `- error: cannot find type '״זכּרון־Makeable' in scope
+== pe11 [proto]: the alias in Alias.swift, the conformance on the alias in Conf.swift, the protocol extension in Proto.swift
+b/Proto.gikh:4:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C compile error
+Conf.gikh:2:18: error: cannot find type '״זכּרון־Makeable' in scope
+  |                  `- error: cannot find type '״זכּרון־Makeable' in scope
+== pe12 [proto]: a where Self == Box constrained extension with init(for:); Box is an own struct; the library type conforms to the protocol too
+b/main.gikh:8:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 done 
+C:  
+#### --no-target-facts
+== pe2 [proto]: protocol extension init(for: Item.Type) beside the framework's variadic init(for:...); T(for:), T.init(for:), .init(for:), metatype
+b/main.gikh:7:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own 4 own done 
+C:  
+== pe4 [proto]: pe2 with the protocol and its extension in Proto.swift, the conformance in Conf.swift, the calls in main.swift
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== pe5 [proto]: the conformance through an own protocol that inherits: protocol Stored: MemoryMakeable; extension ModelConfiguration: Stored
+b/main.gikh:7:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C:  
+== pe9 [proto]: the conformance extension written on an alias: typealias Setup = ModelConfiguration; extension Setup: MemoryMakeable
+b/main.gikh:7:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C:  
+== pe10 [proto]: pe5 across files: the inheriting protocol and the conformance in Conf.swift, the protocol and its extension in Proto.swift
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== pe11 [proto]: the alias in Alias.swift, the conformance on the alias in Conf.swift, the protocol extension in Proto.swift
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 

@@ -1,0 +1,41 @@
+M1.1	SURVIVED		detection: #unavailable no longer counts
+M1.2	caught	aManifestWithoutAffectedOriginalsHasNoAnchorsKey(); theManifestRecordsTheTwoAffectedOriginalsAndNotTheControls()	detection: the opaque-result condition dropped
+M1.3	SURVIVED		detection: any @export(...) counts
+M1.4	does not build		detection: the client-emitted condition dropped
+M1.5	SURVIVED		record: a declaration read from two interfaces is not deduplicated
+M1.6	caught	aTargetThatImportsSwiftUIsGroupGetsItsAnchors(_:)	file: re-exports are not followed
+M1.7	caught	aTargetThatImportsSwiftUIsGroupGetsItsAnchors(_:)	file: the umbrella import reaches nothing
+M1.8	SURVIVED		file: every name of the file counts as an import (widened)
+M1.9	does not build		anchor: default values kept
+M1.10	SURVIVED		anchor: a static original is called on self
+M1.11	SURVIVED		anchor: a top-level original is called on self
+M1.12	caught	compileOfAFileThatCallsTheAffectedWrappersLinks(_:)	gikh compile writes no anchors
+M1.13	SURVIVED		manifest: no escaping of a declaration line
+M1.14	caught	aTargetThatImportsSwiftUIsGroupGetsItsAnchors(_:); ifImportableMakesTheImplicitImportConditional(); theOutputIsTheSameForTheFilesInAnyOrderAndForADirectory(); withTheFixtureManifestItWritesTheFixturesAnchors()	file: the wrapper module is imported once per row
+M2.1	SURVIVED		names(): no boundary on the left (XCGFloat matches)
+M2.2	caught	aModuleThatNeverNamesTheTypeIsUnchanged(); nothingElseChanges()	names(): no boundary on the right (CGFloatLike matches)
+M2.3	caught	nothingElseChanges(); theGroupThatOwnsTheModuleImportsItOnlyAsExported()	the group's own module is imported too
+M2.4	SURVIVED		an import already there is overwritten (@preconcurrency lost)
+M2.5	caught	nothingElseChanges(); theImportIsWrittenBeforeTheFirstDeclaration(); theModuleWhoseWrappersNameTheTypeImportsItsModule()	the import is written @preconcurrency
+M2.6	caught	aModuleThatNeverNamesTheTypeIsUnchanged(); nothingElseChanges()	every group gets the import when any group names the type
+M2.7	caught	aMalformedItemIsRejectedAtItsLine()	loader: the type need not be an identifier
+M2.8	caught	aMalformedItemIsRejectedAtItsLine()	loader: module optional, an unknown key accepted
+M2.9	caught	nothingElseChanges(); theImportIsWrittenBeforeTheFirstDeclaration(); theModuleWhoseWrappersNameTheTypeImportsItsModule()	names(): a qualified name (CoreFoundation.CGFloat, M::CGFloat) no longer matches
+M3.0	caught	aSingleNameParameterKeepsItsNameAsTheInternalOne(); anOwnInitializerInAnotherFileOfTheTarget(); anOwnInitializerInAnotherFileWithoutTheFacts(); anOwnInitializerInTheSameFile() (+1)	the own-initializer rule removed (the state before task 0163)
+M3.1	SURVIVED		a required own initializer is rewritten too
+M3.2	caught	aSingleNameParameterKeepsItsNameAsTheInternalOne(); theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels()	own initializer: replace and insert swapped
+M3.3	SURVIVED		a module-qualified extension is not recognised (probe p4)
+M3.4	SURVIVED		Self(...), Self.init(...), self.init(...) are not recognised (probes p3, p6)
+M3.5	SURVIVED		the refusal of an implicit .init removed (probes p2, p7)
+M3.6	SURVIVED		the reference T.init(l:) keeps Yiddish labels (probe p5)
+M3.7	caught	aCalleeNameTheTargetDeclaresIsTheProgramsOwn()	a type name the program declares counts as the library type
+M3.8	SURVIVED		T.init(l: …) and M.T.init(l: …) are not recognised (probes p1, p6)
+M3.9	SURVIVED		M.T: any qualifier counts as the type's module
+M3.10	SURVIVED		refusal: an own initializer without labels counts
+M3.11	caught	aTypeDeclaredInAnExtensionInsideIfConfigIsLeftOut()	scan: a type nested in an extension inside #if is not found
+M3.12	caught	aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut()	scan: a typealias nested in an extension is not found
+M3.13	caught	everyNameOfATuplePatternStaticIsLeftOut()	scan: names of a tuple pattern are not found
+M3.14	caught	aTypeNestedInAnOwnTypeOrDeeperOrLocalHidesNothing()	scan: a type nested deeper (in a type or function in the extension) counts too
+M1.4b	SURVIVED		detection: the client-emitted condition dropped
+M1.9b	caught	theManifestRecordsTheTwoAffectedOriginalsAndNotTheControls()	anchor: default values kept
+M1.15	SURVIVED		file: a file that cannot be lexed counts as importing the SwiftUI group

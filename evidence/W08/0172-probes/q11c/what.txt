@@ -1,0 +1,1 @@
+protocol requirement init(isStoredInMemoryOnly:) and NO own initializer: the library type is declared to conform

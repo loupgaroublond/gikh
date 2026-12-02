@@ -1,0 +1,1 @@
+pe5 across files: the inheriting protocol and the conformance in Conf.swift, the protocol and its extension in Proto.swift

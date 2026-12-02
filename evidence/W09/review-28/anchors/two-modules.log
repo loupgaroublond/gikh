@@ -1,0 +1,8 @@
+== Pd -Onone: two modules, each with the anchors, the app @testable-imports the library target
+ModifiedContent<Text, _TagTraitWritingModifier<Int>> ModifiedContent<Text, _TagTraitWritingModifier<Int>> AnyView 
+== Pf -Onone: the app imports only the own library target (no anchors in the app), and calls its @inlinable function
+AnyView 
+== Pd -O: two modules, each with the anchors, the app @testable-imports the library target
+ModifiedContent<Text, _TagTraitWritingModifier<Int>> ModifiedContent<Text, _TagTraitWritingModifier<Int>> AnyView 
+== Pf -O: the app imports only the own library target (no anchors in the app), and calls its @inlinable function
+AnyView 

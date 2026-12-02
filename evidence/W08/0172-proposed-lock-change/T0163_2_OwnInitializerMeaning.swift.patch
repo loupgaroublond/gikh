@@ -1,0 +1,57 @@
+--- a/Tests/GikhCoreTests/T0163_2_OwnInitializerMeaning.swift
++++ b/Tests/GikhCoreTests/T0163_2_OwnInitializerMeaning.swift
+@@ -6,10 +6,13 @@
+ // compilation fails. Never a program that builds and prints something else.
+ //
+ // At fc71840f: `same-file` and `other-file` (with the computed facts and with `--no-target-facts`) build and
+-// print `1 done` where the English prints `1 own done`. The other cases print what the English prints and must
+-// keep doing so; `protocol-extension` and `defaulted-parameter` are the two where a fix that merely leaves the
+-// call's labels Yiddish whenever the program has an initializer with those labels turns a right program wrong
+-// (measured: evidence/W08/0163-tests-report.md §2).
++// print `1 done` where the English prints `1 own done`. Since task 0172 these are refused by `to-hybrid` at the
++// declaration (the diagnostic is pinned in T0172_2), and so are `other-label` and `defaulted-parameter`: an own
++// initializer on the library type with ONE label of the variadic initializer is refused, because the tool
++// cannot tell `defaulted-parameter` (the English reaches the framework's) from the same shape with a more
++// specific parameter type (the English reaches the own one; review 28, F2). `protocol-extension` is refused
++// too (D-0133's amendment: its initializer is in an extension of a protocol the fixture makes
++// `ModelConfiguration` conform to). `control` prints what the English prints and must keep doing so.
+ 
+ import Foundation
+ import Testing
+@@ -83,7 +86,7 @@
+         return outcome
+     }
+ 
+-    // MARK: Fail at the head
++    // MARK: Refused at the declaration since task 0172 (the helper accepts a refusal; T0172_2 pins it)
+ 
+     @Test func anOwnInitializerInTheSameFile() throws {
+         _ = try Self.expectNeverSilentlyDifferent("same-file", english: "1\nown\ndone\n")
+@@ -107,19 +110,24 @@
+         #expect(outcome == .printed("1\ndone\n"), "\(outcome)")
+     }
+ 
++    /// Refused since task 0172 ("any label"; under the report's choice A2 it would print as the English).
+     @Test func anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt() throws {
+         let outcome = try Self.expectNeverSilentlyDifferent("other-label", english: "1\nown\n2\ndone\n")
+-        #expect(outcome == .printed("1\nown\n2\ndone\n"), "\(outcome)")
++        #expect(outcome == .refused("to-hybrid"), "\(outcome)")
+     }
+ 
++    /// Refused since task 0172 (D-0133's amendment): the fixture makes `ModelConfiguration` conform to the
++    /// protocol whose extension declares `init(isStoredInMemoryOnly:)`. A false refusal, accepted: without
++    /// types the tool cannot tell it from the same shape with a more specific parameter type (probe pe2).
+     @Test func anInitializerInAProtocolExtensionDoesNotTakeTheFrameworksCall() throws {
+         let outcome = try Self.expectNeverSilentlyDifferent("protocol-extension", english: "1\ndone\n")
+-        #expect(outcome == .printed("1\ndone\n"), "\(outcome)")
++        #expect(outcome == .refused("to-hybrid"), "\(outcome)")
+     }
+ 
++    /// Refused since task 0172: a false refusal, accepted (the tool cannot rank the two without types).
+     @Test func anOwnInitializerWithOneMoreDefaultedParameterDoesNotTakeTheFrameworksCall() throws {
+         let outcome = try Self.expectNeverSilentlyDifferent("defaulted-parameter", english: "1\ndone\n")
+-        #expect(outcome == .printed("1\ndone\n"), "\(outcome)")
++        #expect(outcome == .refused("to-hybrid"), "\(outcome)")
+     }
+ 
+     /// The class and task of a label rule B rewrites, in the fallback report (mutation M14 of the review

@@ -1,0 +1,34 @@
+import re, sys, os, subprocess
+sdk = subprocess.run(["xcrun","--sdk","macosx","--show-sdk-path"],capture_output=True,text=True).stdout.strip()
+cfg = open(sys.argv[1], encoding="utf-8").read()
+paths = re.findall(r"sdk: (\S+?)\}", cfg)
+attr = re.compile(r"@_alwaysEmitIntoClient|@export\(implementation\)|@backDeployed")
+for rel in paths:
+    p = os.path.join(sdk, rel)
+    if not os.path.exists(p): print("missing", rel); continue
+    lines = open(p, encoding="utf-8").read().split("\n")
+    i = 0; counts = {}
+    while i < len(lines):
+        l = lines[i]
+        if attr.search(l):
+            # gather the declaration: from this line to the end of a balanced brace block (or the line itself)
+            j = i; depth = 0; seen = False; text = []
+            while j < len(lines):
+                text.append(lines[j])
+                depth += lines[j].count("{") - lines[j].count("}")
+                if "{" in lines[j]: seen = True
+                if seen and depth <= 0: break
+                if not seen and j > i + 6: break
+                j += 1
+            t = "\n".join(text)
+            head = t.split("{")[0]
+            m = re.search(r"\b(func|var|subscript|init)\b", head)
+            kind = m.group(1) if m else "?"
+            which = attr.search(l).group(0)
+            if "some " in head and ("#available" in t or "#unavailable" in t):
+                counts[(which, kind)] = counts.get((which, kind), 0) + 1
+                name = re.search(r"(func\s+\S+?|var\s+\w+|subscript|init)[<(:\s]", head)
+                print("  %s:%d %s %s %s" % (os.path.basename(os.path.dirname(rel)).split(".")[0], i+1, which, kind, name.group(1) if name else head.strip()[:60]))
+            i = j + 1 if kind in ("func","subscript","init") or seen else i + 1
+        else: i += 1
+    print(os.path.basename(os.path.dirname(rel)), counts)

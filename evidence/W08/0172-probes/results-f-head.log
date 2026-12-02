@@ -1,0 +1,26 @@
+== q01 [head]: T.self.init(l: …), own initializer in an extension of T
+EN: 1 own done 
+C:  1 done 
+== q03 [head]: (T)(l: …) parenthesised and T?.some(T(l:…)) and [T(l:…)]
+EN: 1 own 2 own 1 done 
+C:  1 2 own 1 done 
+== q04 [head]: false refusal: an own type with init(for:) and an implicit .init(for:), no SwiftData at all
+EN: 3 2 
+C compile error
+main.gikh:9:19: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                   `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+main.gikh:10:23: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'ווערסיע:')
+== q07 [head]: own initializer with the entry's labels plus one more, defaulted, of a more specific type
+EN: 1 own done 
+C:  1 done 
+== q09 [head]: implicit .init(l:…) where the own initializer is on an OWN type and the context is the library type
+EN: 1 mine done 
+C compile error
+main.gikh:7:108: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+   |                                                                               `- error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== q10 [head]: a metatype value: let kind = T.self; kind.init(l: …); and a generic function over a protocol with the initializer
+EN: 1 own 2 own done 
+C:  1 2 done 
+== q11 [head]: own initializer found through a protocol the program declares: T conforms, generic code calls M.init(l:)
+EN: 1 own done 
+C:  1 done 

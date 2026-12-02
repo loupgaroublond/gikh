@@ -1,0 +1,12 @@
+M1 inherited protocols not followed => 4 tests fail: theConformanceIsThroughAnInheritingOwnProtocol theConformanceThroughAProtocolThatInherits theScanRecordsTheClosedRelation 
+M2 conformance on an alias not resolved => 4 tests fail: theConformanceIsWrittenOnAnAlias theConformanceWrittenOnAnAlias theScanRecordsTheClosedRelation 
+M3 protocol branch: every initializer shares => 4 tests fail: anInitializerWithALabelOfItsOwnStaysRight aProtocolExtensionInitializerWithNoLabelOfAnEntryStays theFirstRefusedInitializerOfTheFileIsReportedWithItsKind 
+M4 conformance of a type without variadic entry counts => 2 tests fail: theScanRecordsTheClosedRelation 
+M5 the scan does not fill the fact => 3 tests fail: theConformanceIsInAnotherFile theScanRecordsTheClosedRelation 
+M6 the conforming type is not carried => 15 tests fail: aConstrainedProtocolExtensionIsRefusedToo theConformanceIsInAnotherFile theConformanceIsThroughAnInheritingOwnProtocol theConformanceIsWrittenOnAnAlias theConformanceMayNameTheModuleAndStandAmongOthers theConformanceOfAnotherFileThroughTheFacts theConformanceThroughAProtocolThatInherits theConformanceWrittenOnAnAlias theFirstRefusedInitializerOfTheFileIsReportedWithItsKind theFixtureOfTask0163IsRefused theLibraryTypeConformsInTheSameFile theLibraryTypeConformsToTheProtocolInTheSameFile theSameFileIsRefusedWithoutTargetFacts theScanRecordsTheClosedRelation 
+M7 the per-file rule ignores the fact => 4 tests fail: theConformanceIsInAnotherFile theConformanceOfAnotherFileThroughTheFacts theScanRecordsTheClosedRelation 
+M8 a declared name still counts as the library type => 2 tests fail: withoutAConformanceOfAVariadicLibraryTypeItStays 
+M9 only the first inherited name of an extension => 3 tests fail: theConformanceMayNameTheModuleAndStandAmongOthers theConformanceThroughAProtocolThatInherits 
+M10 the same-file conformances are not collected => 8 tests fail: aConstrainedProtocolExtensionIsRefusedToo theConformanceMayNameTheModuleAndStandAmongOthers theConformanceThroughAProtocolThatInherits theConformanceWrittenOnAnAlias theFirstRefusedInitializerOfTheFileIsReportedWithItsKind theLibraryTypeConformsToTheProtocolInTheSameFile theSameFileIsRefusedWithoutTargetFacts 
+M11 the fact lines are written before the aliases => 2 tests fail: theFactsFileCarriesTheConformancesLastAndReadsThemBack 
+M12 a module-qualified conformance is not resolved => 2 tests fail: theConformanceMayNameTheModuleAndStandAmongOthers 

@@ -1,0 +1,11 @@
+--- a/Tests/GikhCoreTests/W04Support.swift
++++ b/Tests/GikhCoreTests/W04Support.swift
+@@ -295,6 +295,8 @@
+     switch e {
+     case .modeB(let m): return "modeB(\(fp(m)))"
+     case .sourceLocationDirective(let p): return "sourceLocationDirective(\(fp(p)))"
++    case .ownInitializerOnLibraryType(let p, let type):
++        return "ownInitializerOnLibraryType(\(fp(p))\(type.map { ", conformingType: " + fp($0) } ?? ""))"
+     }
+ }
+ 

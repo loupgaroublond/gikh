@@ -1,0 +1,137 @@
+diff -ru a/Sources/GikhCore/ModeC.swift b/Sources/GikhCore/ModeC.swift
+--- a/Sources/GikhCore/ModeC.swift	2026-12-02 08:55:19
++++ b/Sources/GikhCore/ModeC.swift	2026-12-02 08:55:36
+@@ -45,6 +45,7 @@
+     /// directive maps every line; a second one in the source would silently break the mapping.
+     /// `position` is the start of the `#` token.
+     case sourceLocationDirective(position: TextPosition)
++    case ownInitializerOnLibraryType(position: TextPosition, conformingType: String? = nil)
+ }
+ 
+ /// One `.gikh` file converted to Mode C.
+diff -ru a/Sources/GikhCore/ModeCTargetFacts.swift b/Sources/GikhCore/ModeCTargetFacts.swift
+--- a/Sources/GikhCore/ModeCTargetFacts.swift	2026-12-02 08:55:19
++++ b/Sources/GikhCore/ModeCTargetFacts.swift	2026-12-02 08:55:36
+@@ -80,11 +80,46 @@
+     /// Unique, sorted by type, then signature, by scalar values.
+     public var extensionInitializers: [ExtensionInitializer]
+ 
++    /// A file-scope typealias, in any file, that names exactly one library type the target does not
++    /// declare, directly (`N`, `M.N`) or through other such aliases (task 0167).
++    public struct LibraryAlias: Hashable, Sendable {
++        public var name: String
++        /// The manifest namespace of the type: `SwiftData.ModelConfiguration`.
++        public var namespace: String
++
++        public init(name: String, namespace: String) {
++            self.name = name
++            self.namespace = namespace
++        }
++    }
++
++    /// Unique by name, sorted by name by scalar values.
++    public var libraryAliases: [LibraryAlias]
++
++    /// A protocol (its name as written in Mode B) that the target makes a library type with a
++    /// variadic initializer entry conform to (D-0133's amendment). The relation is closed.
++    public struct LibraryConformance: Hashable, Sendable {
++        public var protocolName: String
++        /// The manifest namespace of the type: `SwiftData.ModelConfiguration`.
++        public var namespace: String
++
++        public init(protocolName: String, namespace: String) {
++            self.protocolName = protocolName
++            self.namespace = namespace
++        }
++    }
++
++    /// Unique, sorted by protocol name by scalar values, then by namespace.
++    public var libraryConformances: [LibraryConformance]
++
+     public init(
+         properties: [RenamedProperty] = [], memberwiseTypes: [String] = [], declaredNames: [String] = [],
+         ownMembers: [OwnMember] = [], ownCases: [String] = [], ownSubscriptLabels: [String] = [],
+-        extensionInitializers: [ExtensionInitializer] = []
++        extensionInitializers: [ExtensionInitializer] = [], libraryAliases: [LibraryAlias] = [],
++        libraryConformances: [LibraryConformance] = []
+     ) {
++        self.libraryAliases = libraryAliases
++        self.libraryConformances = libraryConformances
+         self.properties = properties
+         self.memberwiseTypes = memberwiseTypes
+         self.declaredNames = declaredNames
+@@ -239,13 +274,21 @@
+             text += "extension-init\t" + SourceMap.escaped(initializer.type) + "\t"
+                 + SourceMap.escaped(initializer.signature) + "\n"
+         }
++        for alias in libraryAliases {
++            text += "library-alias\t" + SourceMap.escaped(alias.name) + "\t" + SourceMap.escaped(alias.namespace) + "\n"
++        }
++        for conformance in libraryConformances {
++            text += "library-conformance\t" + SourceMap.escaped(conformance.protocolName) + "\t"
++                + SourceMap.escaped(conformance.namespace) + "\n"
++        }
+         return text
+     }
+ 
+     /// The line kinds in the order they are written, with their number of fields.
+     private static let lineKinds: [(name: String, fields: Int)] = [
+         ("property", 3), ("memberwise", 1), ("declared", 1), ("own-member", 2), ("own-case", 1),
+-        ("own-subscript", 1), ("extension-init", 2),
++        ("own-subscript", 1), ("extension-init", 2), ("library-alias", 2),
++        ("library-conformance", 2),
+     ]
+ 
+     /// Reads ``text`` back. Anything else is refused: an unknown line, a wrong number of fields, an
+@@ -282,7 +325,10 @@
+                 facts.ownMembers.append(OwnMember(kind: values[0], signature: values[1]))
+             case 4: facts.ownCases.append(values[0])
+             case 5: facts.ownSubscriptLabels.append(values[0])
+-            default: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
++            case 6: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
++            case 7: facts.libraryAliases.append(LibraryAlias(name: values[0], namespace: values[1]))
++            default:
++                facts.libraryConformances.append(LibraryConformance(protocolName: values[0], namespace: values[1]))
+             }
+         }
+         guard lines[lines.count - 1].isEmpty else { throw .malformed(line: lines.count) }
+diff -ru a/Sources/GikhCore/Verify.swift b/Sources/GikhCore/Verify.swift
+--- a/Sources/GikhCore/Verify.swift	2026-12-02 08:55:19
++++ b/Sources/GikhCore/Verify.swift	2026-12-02 08:55:36
+@@ -82,6 +82,7 @@
+             switch error {
+             case .modeB(let lexerError): reason = lexerError.message
+             case .sourceLocationDirective: reason = "#sourceLocation is not allowed in a .gikh file"
++            case .ownInitializerOnLibraryType: reason = "skeleton"
+             }
+             return "B\u{2192}C fails: " + reason
+         case .cToBFailed(let error):
+@@ -239,7 +240,7 @@
+             let position: TextPosition
+             switch error {
+             case .modeB(let lexerError): position = lexerError.position
+-            case .sourceLocationDirective(let directive): position = directive
++            case .sourceLocationDirective(let directive), .ownInitializerOnLibraryType(let directive, _): position = directive
+             }
+             return VerifyProblem(kind: .bToCFailed(error), position: position)
+         }
+diff -ru a/Sources/gikh/BuildCommands.swift b/Sources/gikh/BuildCommands.swift
+--- a/Sources/gikh/BuildCommands.swift	2026-12-02 08:55:19
++++ b/Sources/gikh/BuildCommands.swift	2026-12-02 08:55:36
+@@ -602,7 +602,7 @@
+     /// Where the error is in the `.gikh` file.
+     var position: TextPosition {
+         switch self {
+-        case .sourceLocationDirective(let position): return position
++        case .sourceLocationDirective(let position), .ownInitializerOnLibraryType(let position, _): return position
+         case .modeB(let error):
+             switch error {
+             case .markerInsideToken(_, let position), .forbiddenCharacter(_, let position),
+@@ -619,6 +619,7 @@
+     var message: String {
+         func name(_ scalar: Unicode.Scalar) -> String { "U+" + String(format: "%04X", scalar.value) }
+         switch self {
++        case .ownInitializerOnLibraryType: return "skeleton"
+         case .sourceLocationDirective:
+             return "#sourceLocation cannot be used in a .gikh file (B→C writes its own; docs/b-to-c.md §1.1)"
+         case .modeB(let error):

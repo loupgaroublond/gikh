@@ -1,0 +1,20 @@
++++
+id = "0178"
+title = "A program with two @Model classes and an own initializer on ModelContainer crashes in Mode C (NSUnknownKeyException on a Yiddish class name)"
+status = "open"
+waypoint = "W09"
+kind = "bug"
+priority = 1
+owner = ""
+depends_on = []
+created = 2026-12-02T17:12:00Z
+updated = 2026-12-02T17:12:00Z
+evidence = ["evidence/W08/0172-tests-report.md"]
+closed_reason = ""
++++
+
+## Acceptance criteria
+
+Probe r4 (`evidence/W08/0172-probes/r4`, report §7 and §11.5): the English runs; Mode C crashes at run time at the head. Loud, not understood.
+
+- Reduce it; name the cause; tests first; fixed, or a documented limit with the reasoning. A condition of `w09-done` at least as far as the cause is known.

@@ -1,0 +1,37 @@
+== pe1 [f185]: protocol extension init(isStoredInMemoryOnly: Int) (another parameter type), the library type conforms; T(l:), T.init(l:), .init(l:), then the framework's
+EN: 1 own 2 own 3 own 4 done 
+C compile error
+main.gikh:13:74: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+   |                                               `- error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+== pe2 [f185]: protocol extension init(for: Item.Type) beside the framework's variadic init(for:...); T(for:), T.init(for:), .init(for:), metatype
+EN: 1 own 2 own 3 own 4 own done 
+C:  1 2 own 3 own 4 own done 
+== pe3 [f185]: protocol extension init(for: Item.Type, note: String = "") and a constrained extension where Self == ModelConfiguration
+EN: 1 done 
+C:  1 done 
+== pe1 [head]: protocol extension init(isStoredInMemoryOnly: Int) (another parameter type), the library type conforms; T(l:), T.init(l:), .init(l:), then the framework's
+EN: 1 own 2 own 3 own 4 done 
+C compile error
+main.gikh:13:74: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+   |                                               `- error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+main.gikh:15:79: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+== pe2 [head]: protocol extension init(for: Item.Type) beside the framework's variadic init(for:...); T(for:), T.init(for:), .init(for:), metatype
+EN: 1 own 2 own 3 own 4 own done 
+C compile error
+main.gikh:18:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe3 [head]: protocol extension init(for: Item.Type, note: String = "") and a constrained extension where Self == ModelConfiguration
+EN: 1 done 
+C:  1 done 
+== pe1 [proto]: protocol extension init(isStoredInMemoryOnly: Int) (another parameter type), the library type conforms; T(l:), T.init(l:), .init(l:), then the framework's
+EN: 1 own 2 own 3 own 4 done 
+C compile error
+main.gikh:13:74: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+   |                                               `- error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+main.gikh:15:79: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+== pe2 [proto]: protocol extension init(for: Item.Type) beside the framework's variadic init(for:...); T(for:), T.init(for:), .init(for:), metatype
+EN: 1 own 2 own 3 own 4 own done 
+C:  1 2 3 own 4 own done 
+== pe3 [proto]: protocol extension init(for: Item.Type, note: String = "") and a constrained extension where Self == ModelConfiguration
+EN: 1 done 
+C:  1 done 

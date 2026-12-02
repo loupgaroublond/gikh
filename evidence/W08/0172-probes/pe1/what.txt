@@ -1,0 +1,1 @@
+protocol extension init(isStoredInMemoryOnly: Int) (another parameter type), the library type conforms; T(l:), T.init(l:), .init(l:), then the framework's
