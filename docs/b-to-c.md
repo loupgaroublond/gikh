@@ -640,6 +640,7 @@ the Mode B line and column (scalars), the class, the task, `english` (the Mode C
 | `macro`, `selector` | dictionary 5 (BG §12.3) | the entry's `task` |
 | `macro-argument` | members inside an `arguments: english` macro | the macro's `task` |
 | `attribute`, `builtin-label`, `tuple-label` | §4.14 to §4.16 | the entry's `task` |
+| `key-path` | §4.17 | the manifest's `fallbackTasks` for `key-path`; empty when it names none |
 
 The spelled-out bindings of §4.13 are not fallbacks and have no row. `module` entries are not
 fallbacks either.
@@ -653,8 +654,10 @@ line, then column; fields escaped as in the source map; the empty text when ther
 
 A word token is written by the first rule that claims it: dictionary 5's macros and selectors;
 then the fallback table (§4.2) and module names (§3.3); then the contexts of §4.7; then §4.8 to
-§4.10; then §4.13 to §4.16. In practice they do not meet (an attribute that is a macro entry is a
-macro, not a built-in attribute).
+§4.10; then §4.13 to §4.16; then §4.17. In practice they do not meet (an attribute that is a macro
+entry is a macro, not a built-in attribute), with one exception: a key-path component inside an
+`arguments: english` macro is a `macro-argument`, and a tuple label in a key path is a
+`tuple-label`, not a `key-path` fallback.
 
 ### 4.13 Implicit names (W09 P8; plan Q6)
 
@@ -710,6 +713,88 @@ members (`.עלעמענט`) stay. Nothing is written
   and neither do tuple labels declared in another file (they are not in the facts);
 - for a word that is also the Yiddish base name of a dictionary-2 `var`, `case` or type entry:
   the access could be that member.
+
+### 4.17 Key-path components of library members (task 0156; D-0127; class `key-path`)
+
+A key path cannot be inlined. `\.אויסגאַנג` compiles in Mode C, but it is the key path of the
+wrapper's computed property: it reads the same value, and it is unequal to the original's, hashes
+differently, has no `MemoryLayout` offset and no KVC string (so nothing for KVO or
+`NSSortDescriptor(keyPath:)`). So inside a key-path literal a property component is written with
+the original's English name wherever the text alone tells which original it is. B→C has no types;
+it knows dictionary 2 (which type has which member), dictionary 5, the file, and what the target
+declares (`declaredNames`, §4.9a).
+
+For each property component of a key-path literal (a name without argument labels and without
+generic arguments), W its Yiddish name:
+
+- **R1, the first component only, with a known root.** The root is known when
+  - (a) it is written, as a plain type name (generic arguments allowed) that is the Yiddish name
+    of exactly one dictionary-2 type, and no file of the target declares that name
+    (`/ק״ג־פּונקט.איגרעק`); or
+  - (b) the literal has no root and is the first argument, unlabelled, of an attribute or of a
+    method call listed in dictionary 5's `key-path-roots:` (BG §12.1b): `@״סביבה(/.אַוועקשיקן)`,
+    `.סביבה(/.אויסלײג־ריכטונג, …)`. The attribute is a plain name without generic arguments that
+    no file of the target declares (an own property wrapper of that name gives no root). The
+    method is called through a member access, without a trailing closure, with exactly the
+    entry's labels, and no file of the target declares its base name.
+
+  If dictionary 2 has a `var` W in exactly that type's namespace, its English name is written,
+  **also when the target declares W elsewhere** (`@״סביבה(\.dismiss) private var אַוועקשיקן`). Not
+  when this file declares a property W in an extension: an own extension member of a library
+  type wins over the wrapper of the same name, and the English name would silently mean the
+  library's member.
+- **R2, any component.** If no file of the target declares W (the file's own declarations, the
+  labels of its tuple types and tuple literals, `declaredNames`), W is not a `tuple-labels:`
+  word of dictionary 5 (§4.16 owns those, also where it stands back), and every dictionary-2
+  `var` named W has the same English base name: that name is written.
+- **Otherwise the component stays Yiddish.** That is the side that always compiles and reads the
+  same value. It is not the faithful side: such a key path is still the wrapper's, and it is not
+  reported (task 0169). Known in the example apps: `/.צאָל` (`count`) in cli, which declares a
+  `count` of its own, and in charts.
+
+Everything else in a key path is untouched: the root type keeps its Yiddish name
+(`\ק״ג־פּונקט.y`), and so do subscripts, optional-chaining marks, `self`, method components and
+components with generic arguments. A member access outside a key-path literal is not this rule's.
+
+| Mode B | Mode C | Rule |
+|---|---|---|
+| `מאַפּירן(/.רוי־ווערט)` | `מאַפּירן(\.rawValue)` | R2 |
+| `/ק״ג־פּונקט.איגרעק` | `\ק״ג־פּונקט.y` | R1 (a) |
+| `/.טיטל.צאָל` (own `טיטל`) | `\.טיטל.count` | R2 on the second component |
+| `/.עטיקעטן.ערשטער?.נאָמען.צאָל` | `\.עטיקעטן.first?.נאָמען.count` | R2 |
+| `@״סביבה(/.אַוועקשיקן) … באַשטימען אַוועקשיקן` | `@״סביבה(\.dismiss) … var אַוועקשיקן` | R1 (b) |
+| `[שליסל־וועג: /.אויסלײג־ריכטונג]`, the target declares the word | unchanged | root unknown, R2 stands back |
+
+Each rewrite is a `fallback` source-map entry, so C→B restores the Yiddish byte for byte with
+nothing new, and a `FallbackUse` of class `key-path` whose task is the manifest's `fallbackTasks`
+entry for `key-path` (empty when the manifest names none; BG §9.1). Without a manifest nothing
+is written. The rule comes last (§4.12): a component an earlier rule claimed (a member inside an
+`arguments: english` macro, a tuple label) keeps that rule's class.
+
+**Under `--no-target-facts`** (§8.5) only the file's own declarations stand back. A member the
+program declares in another file is then written in English when the word is also a library
+member with one original, and the program does not compile, or, with an own extension of a
+library type, means another member. This is the same nature as the other rules under the opt-out
+(D-0116).
+
+**Limits** (D-0127 item 8; task 0169):
+
+1. An own extension of a library root, **in another file**, that declares the same Yiddish word
+   as a library member of that root: R1 writes English and the library's member is meant.
+   Closing it needs a target fact that does not exist (the members declared in extensions).
+2. A name declared by another module of the project is not in the target's facts: R2 writes
+   English and the compiler refuses it.
+3. An own property that is a renamed requirement (`id` of an own `Identifiable`) is declared by
+   the target, so it stands back in a key path: `/.איידי` stays as written, also with the own
+   type as the root.
+4. A word that is both a `tuple-labels:` word and a dictionary-2 `var` stays Yiddish in a key
+   path without a known root (§4.16 leaves it alone, and so does R2).
+5. A word with several originals and no known root stays Yiddish and is not reported.
+6. A root that is not a plain name (`/מאָדול.טיפּ.x`, `/טיפּ?.x`, a nested type) is not known to R1;
+   R2 still applies. A member the root's type only inherits (a protocol's member, a typealias's
+   target) is not "in exactly that type" for R1; R2 still applies.
+
+Code: `Sources/GikhCore/ModeCKeyPaths.swift`.
 
 ---
 
@@ -1021,7 +1106,8 @@ choice 2).** Three cases:
   is unchanged.
 - `--no-target-facts` (no value): empty facts, each file converted on its own, for a caller
   whose paths are not one target. This is what `to-hybrid` did before D-0116 when no facts file
-  was given.
+  was given. Every rule that stands back for a name another file declares then sees only the
+  file's own (§4.14 to §4.17; for key paths see §4.17, "Under `--no-target-facts`").
 
 `--target-facts` together with `--no-target-facts` is a usage error (exit 64, nothing written).
 When the prepass fails, nothing is written and the exit status is 1, with one line per `.gikh`

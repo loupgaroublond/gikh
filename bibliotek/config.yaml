@@ -47,5 +47,6 @@ fallbackTasks:
   - {class: override, task: "0093"}
   - {class: enum-case-pattern, task: "0094"}
   - {class: variadic, task: "0095"}
+  - {class: key-path, task: "0168"}
   - {class: untranslated, task: "0096"}
   - {class: unsupported, task: "0097"}

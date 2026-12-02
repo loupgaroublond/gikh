@@ -3948,3 +3948,46 @@ Newest entries are at the bottom. IDs are never reused.
   impl-0156 (built, its checks were running), then reviewer-0170 (report at 177 lines), then
   tests-0171b (facts and recommendation written; tests, lock patches and runs open). Each is
   resumed from its own transcript when the one before delivers. My own check runs go beside.
+
+## D-0135 — Task 0156 merged: key-path components of library members stay English (D-0127 carried out)
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on `evidence/W09/0156-impl-report.md` and my own runs
+  (`evidence/W09/0156-merged-checks.log`)
+- **What:** the rule is its own file, `Sources/GikhCore/ModeCKeyPaths.swift`, applied last in
+  the Mode C writer; the fallback class `key-path` (task 0168); `key-path-roots:` in
+  dictionary 5. Merged onto the head by hand (only `docs/b-to-c.md` overlapped). On the merged
+  tree: the `T0156_*` suites pass, the only failing suites are `T0157_*` and `T0158_*` (red by
+  design), the generator check passes, W09.13 passes, the apps still build, and the
+  resolution-parity lines fall (cli 17 to 15, swiftdata 11 to 8, viewer 11 to 8).
+- **Choices the lane made that D-0127 did not settle, accepted:**
+  1. A `key-path-roots` method row applies only to a member call with exactly the entry's
+     labels and no trailing closure.
+  2. No root is read when a file of the target declares the method's base name (it could be
+     the program's own method).
+  3. A written root may carry generic arguments; a root that is not a plain name, and a member
+     the root only inherits, are not known to the root rule (the file-level rule still applies).
+  4. "This file declares the word in an extension" means a `var` with a plain name directly in
+     any extension of the file.
+  5. The class stands after `variadic` in `FallbackClass`.
+  6. The class is optional in the configuration.
+  7. Nothing checks that a `key-path-roots:` Yiddish name is still dictionary 2's name; a
+     drifted row is inert, never wrong. A check in `gikh bridge --lexicon-check`: task 0176.
+  8. Section numbers: b-to-c §4.17, generator §12.1b.
+- **Open after it:** the locked `scripts/examples/fallbacks.py` does not know the class
+  (D-0136).
+- **Order:** merged before an independent review of this change; the review is task 0177 and
+  is a condition of `w09-done`.
+
+## D-0136 — Lock change: `scripts/examples/fallbacks.py` learns the class `key-path`
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator
+- **Reviewed by:** reviewer-0170, independent of the author of task 0156
+  (`evidence/W09/review-28-0146-0151-0163.md`, section "Lock change: fallbacks.py": AGREE).
+  Path: `scripts/examples/fallbacks.py`.
+- **What:** `"key-path"` is added to the fixed `CLASSES` list and nothing else. Without it
+  W09a.10, W09d.10 and W09e.10 report `unknown fallback class 'key-path'`. The reviewer found
+  no other fixed list of classes under `scripts/` or `Tests/`, and no check that the change
+  could make pass wrongly. Outside the lock: the fallbacks table in `PROGRESS.md` (task 0148)
+  needs a `key-path` column, and its row's task must be of kind `fallback` (0168).

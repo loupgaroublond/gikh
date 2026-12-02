@@ -30,6 +30,16 @@ public enum MacroSelectorDictionary {
     /// these entries carry no task.
     public static let implicitNameNamespace = Namespace("#implicit-name")
 
+    /// The namespace of the `key-path-roots:` entries for `type` (task 0156, D-0127 item 4):
+    /// `keyPathRootNamespace(of: Namespace("SwiftUI.EnvironmentValues"))` is
+    /// `#key-path-root.SwiftUI.EnvironmentValues`. An entry names an attribute (no labels) or a
+    /// method (with labels) whose first argument is a key path rooted at `type`. Not fallbacks
+    /// themselves: these entries carry no task.
+    public static func keyPathRootNamespace(of type: Namespace) -> Namespace {
+        Namespace(keyPathRootPrefix + type.path)
+    }
+    static let keyPathRootPrefix = "#key-path-root."
+
     /// The only English names an `implicit-names:` entry may have.
     public static let implicitNames = ["error", "newValue", "oldValue"]
 
@@ -42,7 +52,7 @@ public enum MacroSelectorDictionary {
     /// One loaded entry: the dictionary entry and the task that tracks it.
     public struct Entry: Hashable, Sendable {
         public var entry: DictionaryEntry
-        /// The task file id, `"0052"`; empty for an implicit name.
+        /// The task file id, `"0052"`; empty for an implicit name and for a key-path root.
         public var task: String
         /// `arguments: english`: inside this macro's arguments, members of ביבליאטעק types are
         /// written in English (BG §12.3). Always false for selectors.
@@ -56,8 +66,8 @@ public enum MacroSelectorDictionary {
     }
 
     /// Loads and validates dictionary 5 (BG §12.1): `macros` entries first, then `selectors`, then
-    /// the optional `attributes`, `builtin-labels`, `tuple-labels` and `implicit-names`, each in
-    /// file order, with `dictionary: .macrosAndSelectors` and the `-` line as location.
+    /// the optional `attributes`, `builtin-labels`, `tuple-labels`, `implicit-names` and
+    /// `key-path-roots`, each in file order, with `dictionary: .macrosAndSelectors` and the `-` line as location.
     /// Then the entries go through ``NameMap/init(entries:)`` (a failure is
     /// ``BibliotekError/nameMap(_:)``); callers merge them with dictionaries 1–3 in one ``NameMap``.
     public static func load(_ source: SourceText) throws(BibliotekError) -> [Entry] {

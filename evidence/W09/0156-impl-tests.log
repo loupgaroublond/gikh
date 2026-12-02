@@ -1,0 +1,24 @@
+# Task 0156 implementation: swift build --build-tests -Xswiftc -warnings-as-errors (Build complete), then swift test, 2026-12-02T12:22Z
+# 1082 tests, 1074 pass, 8 fail (the T0163_* and T0164_* suites of another lane, red by design); every T0156_* test passes
+✘ Test aSingleNameParameterKeepsItsNameAsTheInternalOne() recorded an issue at T0163_1_OwnInitializerRuleB.swift:79:9: Expectation failed: bothYiddish || bothEnglish
+✘ Test theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels() recorded an issue at T0163_1_OwnInitializerRuleB.swift:65:9: Expectation failed: bothYiddish || bothEnglish
+✘ Test anOwnInitializerInAnotherFileOfTheTarget() recorded an issue at T0163_2_OwnInitializerMeaning.swift:93:50: Expectation failed: text == english
+✘ Test anOwnInitializerInAnotherFileWithoutTheFacts() recorded an issue at T0163_2_OwnInitializerMeaning.swift:99:50: Expectation failed: text == english
+✘ Test aSingleNameParameterKeepsItsNameAsTheInternalOne() failed with 1 issue.
+✘ Test theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels() failed with 1 issue.
+✘ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() failed with 5 issues.
+✘ Test everyNameOfATuplePatternStaticIsLeftOut() failed with 5 issues.
+✘ Test aTypeDeclaredInAnExtensionInsideIfConfigIsLeftOut() failed with 1 issue.
+✘ Test anOwnInitializerInAnotherFileOfTheTarget() failed with 1 issue.
+✘ Test anOwnInitializerInAnotherFileWithoutTheFacts() failed with 1 issue.
+✘ Suite T0163_1_OwnInitializerRuleB failed with 2 issues.
+✘ Suite T0164_OwnNestedSyntactic failed with 11 issues.
+✘ Test anOwnInitializerInTheSameFile() recorded an issue at T0163_2_OwnInitializerMeaning.swift:89:50: Expectation failed: text == english
+✘ Test anOwnInitializerInTheSameFile() failed with 1 issue.
+✘ Suite T0163_2_OwnInitializerMeaning failed with 3 issues.
+✘ Test run with 1082 tests in 153 suites failed with 16 issues.
+# T0156 results:
+◇ Suite T0156_1_KeyPathForms started.
+◇ Suite T0156_2_KeyPathRules started.
+✔ Suite T0156_1_KeyPathForms passed.
+✔ Suite T0156_2_KeyPathRules passed.

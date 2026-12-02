@@ -324,6 +324,9 @@ enum BibliotekGenerating {
         var used: Set<FallbackClass> = []
         for entry in entries { used.formUnion(entry.fallback) }
         for symbol in unwrapped { if let f = symbol.fallback { used.insert(f) } }
+        // `key-path` is a class of B→C alone (D-0127 item 3): no entry carries it, so its task is
+        // carried whenever the configuration names one, and the class is optional.
+        if config.fallbackTasks[.keyPath] != nil { used.insert(.keyPath) }
         var fallbackTasks: [FallbackClass: String] = [:]
         for fallbackClass in FallbackClass.allCases where used.contains(fallbackClass) {
             guard let task = config.fallbackTasks[fallbackClass] else { throw .fallbackClassWithoutTask(fallbackClass) }

@@ -33,6 +33,7 @@ enum ModeCWriter {
         plan.merge(
             RequirementRules.plan(file: file, index: requirements, facts: dictionaries.targetFacts, implicit: implicit))
         plan.merge(BuiltinRules.plan(file: file, dictionaries: dictionaries, implicit: implicit))
+        plan.merge(KeyPathRules.plan(file: file, dictionaries: dictionaries))
 
         var namesByOffset: [Int: NameUse] = [:]
         for name in parsed.names { namesByOffset[name.range.start.offset] = name }

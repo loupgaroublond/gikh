@@ -5,7 +5,7 @@ enum MacroSelectorLoader {
     static func load(_ source: SourceText) throws(BibliotekError) -> [MacroSelectorDictionary.Entry] {
         let file = try BibliotekYAML(source)
         let top = try file.topLevel(
-            known: ["format", "macros", "selectors"] + MacroSelectorDictionary.nameSections.map(\.key),
+            known: ["format", "macros", "selectors", "key-path-roots"] + MacroSelectorDictionary.nameSections.map(\.key),
             required: ["macros", "selectors"])
         var result: [MacroSelectorDictionary.Entry] = []
         for item in try file.items(top["macros"]!, key: "macros") {
@@ -65,6 +65,23 @@ enum MacroSelectorLoader {
                         dictionary: .macrosAndSelectors, namespace: section.namespace, english: english,
                         yiddish: yiddish, location: item.location),
                     task: hasTask ? try task(item) : "", argumentsInEnglish: false))
+            }
+        }
+        // `key-path-roots:` (BG §12.1b; task 0156), optional, last: `{type, english, yiddish}`.
+        if let node = top["key-path-roots"] {
+            for item in try file.items(node, key: "key-path-roots") {
+                try item.checkKeys(known: ["type", "english", "yiddish"], required: ["type", "english", "yiddish"])
+                let (english, yiddish) = try names(item)
+                let type = try item.string("type") ?? ""
+                guard SignatureGrammar.isValidNamespace(type) else {
+                    throw .invalidValue(item.location, key: "type", problem: "not a namespace")
+                }
+                result.append(MacroSelectorDictionary.Entry(
+                    entry: DictionaryEntry(
+                        dictionary: .macrosAndSelectors,
+                        namespace: MacroSelectorDictionary.keyPathRootNamespace(of: Namespace(type)), english: english,
+                        yiddish: yiddish, location: item.location),
+                    task: "", argumentsInEnglish: false))
             }
         }
         do {

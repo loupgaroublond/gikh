@@ -49,6 +49,7 @@ fallbackTasks:
   - {class: override, task: "0093"}
   - {class: enum-case-pattern, task: "0094"}
   - {class: variadic, task: "0095"}
+  - {class: key-path, task: "0168"}
 entries:
   - {namespace: "AppKit", english: "NSColor", yiddish: "נ״ס־קאָליר", kind: type, generic: false}
   - {namespace: "AppKit", english: "NSFont", yiddish: "נ״ס־שריפֿט", kind: type, generic: false}
@@ -1070,6 +1071,9 @@ implicit-names:
   - {english: error, yiddish: טעות}
   - {english: newValue, yiddish: נײַ־ווערט}
   - {english: oldValue, yiddish: אַלט־ווערט}
+key-path-roots:
+  - {type: SwiftUI.EnvironmentValues, english: Environment, yiddish: ״סביבה}
+  - {type: SwiftUI.EnvironmentValues, english: "environment(_:_:)", yiddish: "סביבה(_:_:)"}
 # Dictionary 5 (docs/bibliotek-generator.md §12): the macros the example apps use. Every entry is a
 # fallback: B→C writes the English name. Yiddish names are the words of the lexicon (canonical or
 # suggested), as the generator converts the same English names. Tasks: 0098 (macro),
@@ -1077,4 +1081,7 @@ implicit-names:
 # The sections attributes, builtin-labels, tuple-labels and implicit-names (W09, D-0082 items 6 and 8;
 # docs/b-to-c.md §4.13 to §4.16) are generated: `python3 -I evidence/W09/btoc-dictionary5-gen.py <gikh>
 # <task> <task> <task>` prints them with the names A→B writes from the compiled lexicon.
+# The section key-path-roots (task 0156, D-0127 item 4; docs/b-to-c.md §4.17) is written by hand: the
+# first argument of the attribute or the method named is a key path rooted at `type`. Each Yiddish
+# name is the one dictionary 2 (bibliotek/manifest.yaml) has for that API.
 """#

@@ -1,15 +1,15 @@
 +++
 id = "0156"
 title = "Key-path literals in Mode C name the wrapper property, not the original"
-status = "open"
+status = "review"
 waypoint = "W09"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "impl-0156"
 depends_on = []
 created = 2026-12-02T07:05:00Z
-updated = 2026-12-02T07:05:00Z
-evidence = ["evidence/W09/0147-0153-diagnosis-report.md"]
+updated = 2026-12-02T17:10:00Z
+evidence = ["evidence/W09/0147-0153-diagnosis-report.md", "evidence/W09/0156-impl-report.md", "evidence/W09/0156-merged-checks.log"]
 closed_reason = ""
 +++
 

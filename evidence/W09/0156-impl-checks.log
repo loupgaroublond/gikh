@@ -1,0 +1,93 @@
+# Task 0156 implementation: NO_COLOR=1 GIKH_MODE_A_DIR=<repo>/.mode-a scripts/check.sh --only <id>, 2026-12-02, tree = f185fcf9 plus the task's changes
+# W07.6 and W09.13 were run again after the docs were written (same result). LOCK lines left out: all PASS.
+PASS W09.13 no key-path literal of an example app's Mode C names a library wrapper's property where the text alone tells the original (task 0156), and every app's .gikh comes back byte for byte from that Mode C
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor)
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init()
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS W07.3 dictionary 2 derived from the generated sources equals the manifest, with no duplicates per namespace or signature
+PASS W07.4 every Yiddish word in the generated names and in dictionary 5 is in canonical or suggested
+PASS W07.5 every symbol the examples use is wrapped or has a fallback task
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures
+PASS W07.7 the SDK diff of two fixture versions of an interface lists exactly the added and removed symbols
+PASS W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous
+PASS W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded
+PASS W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture
+PASS W08.4 gikh bridge --generate --check finds the committed ביבליאטעק byte-identical to what the generator makes, also under another locale, time zone and checkout path, and writes nothing
+PASS W09.0 the gate "P1–P13 done": every example app's Mode C from its original type-checks file by file with 0 errors, gikh bridge --missing-words prints nothing, and gikh scan --format diff of the five apps has no + line
+PASS W09.0b every example app's Mode C from its original compiles past type-checking: whole module to SIL, -Onone and -O, against the library built from the tree (no compiler crash on a wrapper's serialized body)
+FAIL W09a.11 every reference in Examples/cli's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09a.11: 15 source lines resolve to other declarations in Mode C than in Mode A; first: Commands:145 resolves differently (Mode A: -; Mode C: #Optional.none!enumelt) (full log: .build/check-logs/W09a.11.log)
+FAIL W09d.11 every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09d.11: 8 source lines resolve to other declarations in Mode C than in Mode A; first: BookDetailView:35 resolves differently (Mode A: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color; Mode C: static SwiftUI.Color.red.getter : SwiftUI.Color) (full log: .build/check-logs/W09d.11.log)
+FAIL W09e.11 every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09e.11: 8 source lines resolve to other declarations in Mode C than in Mode A; first: FileTree:24 resolves differently (Mode A: -; Mode C: #Optional.none!enumelt) (full log: .build/check-logs/W09e.11.log)
+FAIL W09a.3 gikh to-english of Examples/cli reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — evidence/W09/cli/mode-a-sources.sha256 does not exist: the W09a.2 evidence run (the original built and seen running) is missing (§1.4) (full log: .build/check-logs/W09a.3.log)
+FAIL W09d.3 gikh to-english of Examples/swiftdata reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — Examples/swiftdata/mode-a.sha256 differs from evidence/W09/swiftdata/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09d.2's evidence (§1.4) (full log: .build/check-logs/W09d.3.log)
+FAIL W09e.3 gikh to-english of Examples/viewer reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — Examples/viewer/mode-a.sha256 differs from evidence/W09/viewer/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09e.2's evidence (§1.4) (full log: .build/check-logs/W09e.3.log)
+PASS W09a.5 no Latin letter in the code or comments of Examples/cli's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees
+PASS W09d.5 no Latin letter in the code or comments of Examples/swiftdata's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees
+FAIL W09e.5 no Latin letter in the code or comments of Examples/viewer's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees — the English scan of Examples/viewer finds Latin letters: 51 Latin-letter tokens in 10 files (first: Harness/main.gikh:1:6: Command (comment)) (full log: .build/check-logs/W09e.5.log)
+PASS W09a.6 gikh verify passes on every .gikh file of Examples/cli and gikh fmt changes none
+PASS W09d.6 gikh verify passes on every .gikh file of Examples/swiftdata and gikh fmt changes none
+PASS W09e.6 gikh verify passes on every .gikh file of Examples/viewer and gikh fmt changes none, and Resources/Keywords.txt matches the compiled keyword table
+PASS W09a.7 xcodebuild with warnings as errors builds the Yiddish texttool executable from Examples/cli's .gikh files, and the generated Mode C is gikh to-hybrid's
+PASS W09d.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/swiftdata's .gikh files, and the generated Mode C is gikh to-hybrid's
+PASS W09e.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/viewer's .gikh files, and the generated Mode C is gikh to-hybrid's
+FAIL W09a.10 every English fallback in Examples/cli's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — W09x.10: 3 problems; first: unknown fallback class 'key-path' (Examples/cli/Sources/Commands.gikh:118) (full log: .build/check-logs/W09a.10.log)
+FAIL W09d.10 every English fallback in Examples/swiftdata's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — W09x.10: 10 problems; first: unknown fallback class 'key-path' (Examples/swiftdata/Sources/BookDetailView.gikh:21) (full log: .build/check-logs/W09d.10.log)
+FAIL W09e.10 every English fallback in Examples/viewer's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — W09x.10: 4 problems; first: unknown fallback class 'key-path' (Examples/viewer/Sources/DocumentWindow.gikh:61) (full log: .build/check-logs/W09e.10.log)
+
+# The problems of the three .10 runs (.build/check-logs/W09x.10.log):
+PROBLEM: unknown fallback class 'key-path' (Examples/cli/Sources/Commands.gikh:118)
+PROBLEM: unknown fallback class 'key-path' (Examples/cli/Sources/StringProcessing.gikh:42)
+PROBLEM: PROGRESS.md has no <!-- W09-fallbacks:begin --> … <!-- W09-fallbacks:end --> table
+PROBLEM: unknown fallback class 'key-path' (Examples/viewer/Sources/DocumentWindow.gikh:61)
+PROBLEM: unknown fallback class 'key-path' (Examples/viewer/Sources/KeywordList.gikh:9)
+PROBLEM: unknown fallback class 'key-path' (Examples/viewer/Sources/PaneViews.gikh:65)
+PROBLEM: PROGRESS.md has no <!-- W09-fallbacks:begin --> … <!-- W09-fallbacks:end --> table
+PROBLEM: unknown fallback class 'key-path' (Examples/swiftdata/Sources/BookDetailView.gikh:21)
+PROBLEM: unknown fallback class 'key-path' (Examples/swiftdata/Sources/BookEditorView.gikh:5)
+PROBLEM: unknown fallback class 'key-path' (Examples/swiftdata/Sources/BookEditorView.gikh:6)
+PROBLEM: unknown fallback class 'key-path' (Examples/swiftdata/Sources/BookListView.gikh:5)
+PROBLEM: unknown fallback class 'key-path' (Examples/swiftdata/Sources/ContentView.gikh:5)
+PROBLEM: unknown fallback class 'key-path' (Examples/swiftdata/Sources/ContentView.gikh:6)
+PROBLEM: unknown fallback class 'key-path' (Examples/swiftdata/Sources/SummaryView.gikh:5)
+PROBLEM: unknown fallback class 'key-path' (Examples/swiftdata/Sources/SummaryView.gikh:6)
+PROBLEM: 1 report rows name no Latin token of Mode C; first: LibraryStore:37: for
+PROBLEM: PROGRESS.md has no <!-- W09-fallbacks:begin --> … <!-- W09-fallbacks:end --> table
+
+# Every line of the three .11 runs that still differs (scripts/examples/parity.sh 11 <app>, evidence kept outside the tree), with its English source line; none holds a key-path literal:
+cli: 15 lines
+  Commands:145: formatter.locale = Locale(identifier: "yi")
+  Commands:146: formatter.timeZone = TimeZone(secondsFromGMT: 0)
+  Commands:154: געשריבן אום \(formatter.string(from: reportDate)) (\(reportDate.formatted(.iso8601.year().month().day())))
+  Commands:167: return try Date(date, strategy: .iso8601)
+  FileLoader:17: guard let text = String(data: data, encoding: .utf8) else {
+  FileLoader:27: try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
+  FileLoader:31: try? fileManager.removeItem(at: temporary)
+  FileLoader:37: try fileManager.copyItem(at: temporary, to: location)
+  FileLoader:47: let contents = try fileManager.contentsOfDirectory(
+  FileLoader:48: at: folder,
+  FileLoader:49: includingPropertiesForKeys: nil,
+  PageFetcher:20: guard let location = URL(string: address), location.scheme != nil else {
+  PageFetcher:27: guard let markup = String(data: data, encoding: .utf8) else {
+  TextStatistics:45: let longest = words.first { $0.count == longestLength }
+  TextStatistics:72: result[item, default: 0] += 1
+swiftdata: 8 lines
+  BookDetailView:35: Text("מע האָט ניט געקענט אויסמעקן דאָס בוך: \(errorMessage)").foregroundStyle(.red)
+  BookEditorView:20: Text(author.name).tag(Author?.some(author))
+  BookEditorView:41: Text("מע האָט ניט געקענט אויפֿהיטן דאָס בוך: \(errorMessage)").foregroundStyle(.red)
+  BookListView:33: .foregroundStyle(.secondary)
+  BookListView:47: Text(book.readingSummary).font(.subheadline).foregroundStyle(.secondary)
+  BookListView:51: Image(systemName: "star.fill").foregroundStyle(.yellow)
+  Models:75: let year = publicationDate.formatted(.dateTime.year())
+  SummaryView:21: Text(errorMessage).foregroundStyle(.red)
+viewer: 8 lines
+  FileTree:24: let contents = try? FileManager.default.contentsOfDirectory(
+  FileTree:25: at: folder,
+  FileTree:26: includingPropertiesForKeys: [.isDirectoryKey],
+  SourceDocument:22: let text = String(data: data, encoding: .utf8) else {
+  SourceDocument:29: FileWrapper(regularFileWithContents: Data(text.utf8))
+  SourceTextView:72: let result = NSMutableAttributedString(string: text, attributes: [
+  SourceTextView:79: result.addAttribute(.foregroundColor, value: color(for: token.kind), range: range)
+  SourceTextView:81: result.addAttribute(.font, value: bold, range: range)

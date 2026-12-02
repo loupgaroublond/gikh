@@ -214,12 +214,13 @@ fallbackTasks:
   - {class: override, task: "NNNN"}
   - {class: enum-case-pattern, task: "NNNN"}
   - {class: variadic, task: "NNNN"}
+  - {class: key-path, task: "NNNN"}
   - {class: untranslated, task: "NNNN"}
   - {class: unsupported, task: "NNNN"}
 ```
 
-This is the whole file for SDK 27.2 (amendment 1); `NNNN` are the ids of the six `fallback`
-tasks, which the orchestrator creates. Every `sdk:` path exists in Xcode 27.2's SDK and every
+This is the whole file for SDK 27.2 (amendment 1); `NNNN` are the ids of the `fallback`
+tasks (six, and `key-path` since task 0156), which the orchestrator creates. Every `sdk:` path exists in Xcode 27.2's SDK and every
 `clang: true` module synthesizes and parses with no diagnostics except Foundation's one `@abi`
 declaration (§3.2; amendment E-A5). Notes:
 
@@ -296,7 +297,8 @@ declaration (§3.2; amendment E-A5). Notes:
   such type known in SDK 27.2.
 - **`fallbackTasks`**: the task id (four digits, quoted) of the `fallback` task that tracks each
   class. The generator fails if it needs a class that has no task
-  (`fallbackClassWithoutTask`).
+  (`fallbackClassWithoutTask`). The class `key-path` (§10; task 0156, D-0127) is optional: no
+  entry needs it, it is B→C's alone, and a configuration without it gives a manifest without it.
 
 Validation, first error thrown (`BibliotekError`): YAML syntax; the document is a mapping; top
 keys only `format`, `deploymentTarget`, `umbrella`, `groups`, `interfaces`, `fallbackTasks`, all
@@ -882,7 +884,9 @@ where `group` is the English name of the group whose wrapper module holds the wr
 (`modules[].english`) and `declaration` is the anchor's Swift text line by line (§16.1a). In a
 declaration line the writer escapes `\` and `"` with a `\`; no line of today's library has either.
 `fallbackTasks` lists only
-the classes used in `entries` or `unwrapped`, in `FallbackClass` order. `entries` and
+the classes used in `entries` or `unwrapped`, and `key-path` whenever the configuration names a
+task for it (no entry carries that class), in `FallbackClass` order (`requirement`, `override`,
+`enum-case-pattern`, `variadic`, `key-path`, `untranslated`, `unsupported`). `entries` and
 `unwrapped` are each in the §7.4 order. The text ends with `\n`.
 
 `BibliotekManifest.load` parses exactly this (it is also the format's reader for B→C):
@@ -954,6 +958,7 @@ them one at a time). Minimal reproducers and compiler errors are in the design r
 | `override` | write the English name in an `override` of an `open` member (`loadView()`), and in `required init` | "method does not override any method from its superclass" (E16) |
 | `enum-case-pattern` | write the English case in `case` patterns and in `switch` over the enum | static-var forwarding matches through `~=` only for `Equatable` enums and loses exhaustiveness: "switch must be exhaustive" (E8); a payload cannot be bound: "'let' binding pattern cannot appear in an expression" (E7) |
 | `variadic` | write the English name of a variadic function (`print(_:separator:terminator:)`); write the English labels of an initializer call when a variadic overload has no wrapper beside wrapped ones (`ModelContainer(for:configurations:)`; task 0140, D-0111 item 3, docs/b-to-c.md §4.7) | Swift cannot forward a variadic argument list; the wrapper compiles but prints `[1, 2]` for `print(1, 2)` (E15); the Yiddish call finds only the array overloads' wrappers: "no exact matches in call to initializer" |
+| `key-path` | write the English name of a library property as a component of a key-path literal, where the text tells the original (docs/b-to-c.md §4.17; task 0156, D-0127). No entry carries this class: it is applied by B→C alone, and its task is the manifest's `fallbackTasks` entry | a key path cannot be inlined: the wrapper's computed property is another key path, unequal to the original's, without a stored-property offset or a KVC string; a program prints `computed` where the English prints `stored at 8` |
 | `untranslated` | (A→B leaves the English name; B→C passes it through) | a word is missing from the lexicon; cleared by a translation, not by code |
 | `unsupported` | write the English name | the declaration uses a feature the generator does not copy (§6.3) |
 
@@ -1013,7 +1018,7 @@ selectors:
 | Key | Rule (first failure thrown, `invalidValue` problem in quotes) |
 |---|---|
 | `format` | `1` |
-| top keys | `format`, `macros`, `selectors`; the last two required, may be `[]` |
+| top keys | `format`, `macros`, `selectors`; the last two required, may be `[]`; optional: the sections of §12.1a and §12.1b |
 | `english` | a `Signature` whose base and labels are ASCII identifiers (`"not a signature"`) |
 | `yiddish` | no forbidden format character (docs/lexicon-format.md §2.3, `"format character"`), stored form (`"not stored form"`), a `Signature` of the same shape as `english` (`"not a signature"`, `"shape differs"`) |
 | `module` (macros) | a group's English name in `bibliotek/config.yaml` (checked by `gikh bridge`, not by the loader); an identifier |
@@ -1053,6 +1058,32 @@ word that changes in the lexicon cannot silently disable a rule. A name the lexi
 has no entry until it can. Today that is `autoclosure` and `unknown` (A→B leaves them English, so
 Mode C is right without an entry) and `discardableResult` (A→B writes it half translated because
 `discardable` has no word; such an attribute does not compile until the word exists).
+
+### 12.1b `key-path-roots:` (task 0156; D-0127 item 4, tentative)
+
+One more optional top-level list, loaded last, in file order:
+
+```yaml
+key-path-roots:
+  - {type: SwiftUI.EnvironmentValues, english: Environment, yiddish: ״סביבה}
+  - {type: SwiftUI.EnvironmentValues, english: "environment(_:_:)", yiddish: "סביבה(_:_:)"}
+```
+
+An entry says: the first argument of this attribute (a name without labels) or of this method (a
+signature with labels) is a key path whose root is `type`. B→C uses it to know the root of a
+key-path literal that has none written (docs/b-to-c.md §4.17, R1). Keys `type` (a dictionary-2
+namespace of a type, `"not a namespace"`), `english` and `yiddish` (as in §12.1), all required;
+no `task`: the entries are not fallbacks themselves and load with task `""`, in namespace
+`#key-path-root.<type>` (`MacroSelectorDictionary.keyPathRootNamespace(of:)`). A→B and C→B do not
+read them. A file without the section loads as before; B→C then knows no such root and three of
+the apps' key paths (`@Environment(\.dismiss) private var dismiss` and the like) keep the wrapper.
+
+The two rows are **written by hand**. Each Yiddish name must be the name dictionary 2 has for
+that API (`SwiftUI.Environment`, `SwiftUI.View.environment(_:_:)` in `bibliotek/manifest.yaml`);
+nothing checks that today, so a word that changes in the lexicon silently disables the row (the
+component then falls under R2 or stays Yiddish; nothing is written wrongly). No word is added to
+the lexicon for them. Deriving the table from the interfaces (parameters typed
+`KeyPath<Concrete, …>`) is the better end state (D-0127 item 4).
 
 ### 12.2 Why these are dictionary 5 and not wrappers
 

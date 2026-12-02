@@ -27,6 +27,10 @@ public enum FallbackClass: String, Hashable, Sendable, CaseIterable {
     case enumCasePattern = "enum-case-pattern"
     /// The declaration has a variadic parameter; Swift cannot forward one.
     case variadic
+    /// A property component of a key-path literal (task 0156, D-0127): a key path cannot be
+    /// inlined, so the wrapper's property is another key path than the original's and B→C writes
+    /// the original's name. A class of B→C alone: no entry and no unwrapped symbol carries it.
+    case keyPath = "key-path"
     /// A word of the name is missing from the lexicon (or ambiguous); not wrapped until a
     /// translator adds it.
     case untranslated
