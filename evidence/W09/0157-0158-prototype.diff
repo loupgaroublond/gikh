@@ -1,0 +1,215 @@
+diff --git a/Sources/GikhCore/BibliotekForms.swift b/Sources/GikhCore/BibliotekForms.swift
+index 78db2b2..b18bcc1 100644
+--- a/Sources/GikhCore/BibliotekForms.swift
++++ b/Sources/GikhCore/BibliotekForms.swift
+@@ -108,6 +108,8 @@ enum BibliotekForms {
+                 guard let read = forwardingRead(body), read.values == values else { return false }
+             case "set":
+                 guard let write = forwardingWrite(body), write.values == values else { return false }
++            case "_modify":
++                guard let yielded = forwardingYield(body), yielded.values == values else { return false }
+             default:
+                 return false
+             }
+@@ -187,10 +189,76 @@ enum BibliotekForms {
+     }
+ 
+     static func forwardingRead(_ body: CodeBlockSyntax) -> Forward? {
++        if body.statements.count == 3 { return protocolStaticRead(body) }
+         guard let expr = single(body) else { return nil }
+         return forward(stripEffects(expr))
+     }
+ 
++    /// Task 0158: `yield &<forwarding access>`.
++    static func forwardingYield(_ body: CodeBlockSyntax) -> Forward? {
++        guard body.statements.count == 1, let item = body.statements.first, case .stmt(let stmt) = item.item,
++            let statement = stmt.as(YieldStmtSyntax.self), case .single(let yielded) = statement.yieldedExpressions,
++            let address = yielded.as(InOutExprSyntax.self), let forward = forward(address.expression), !forward.isInit
++        else { return nil }
++        if forward.labels != nil, forward.name != "subscript" { return nil }
++        return forward
++    }
++
++    /// Task 0157: the three statements of a static wrapper in `extension P where Self == T`:
++    /// `@_transparent func viaProtocol<S: P>(_ s: S) -> S[ where S.A == Self.A, …] { s }`,
++    /// `let member = viaProtocol(.E)`, `return member`.
++    static func protocolStaticRead(_ body: CodeBlockSyntax) -> Forward? {
++        let items = Array(body.statements)
++        guard items.count == 3, case .decl(let first) = items[0].item, let helper = first.as(FunctionDeclSyntax.self),
++            case .decl(let second) = items[1].item, let binding = second.as(VariableDeclSyntax.self),
++            case .stmt(let third) = items[2].item, let returned = third.as(ReturnStmtSyntax.self)
++        else { return nil }
++        // The enclosing extension: of a protocol, constrained `Self == T`.
++        var node = Syntax(body).parent
++        while let current = node, !current.is(ExtensionDeclSyntax.self) { node = current.parent }
++        guard let ext = node?.as(ExtensionDeclSyntax.self),
++            let requirements = ext.genericWhereClause?.requirements,
++            requirements.contains(where: {
++                $0.requirement.as(SameTypeRequirementSyntax.self)?.leftType.trimmedDescription == "Self"
++            })
++        else { return nil }
++        // The helper.
++        let parameters = helper.signature.parameterClause.parameters
++        guard isTransparent(helper.attributes), helper.name.text == "viaProtocol", helper.modifiers.isEmpty,
++            let generics = helper.genericParameterClause?.parameters, generics.count == 1, let generic = generics.first,
++            generic.name.text == "S", generic.inheritedType?.trimmedDescription == ext.extendedType.trimmedDescription,
++            parameters.count == 1, let parameter = parameters.first, parameter.firstName.text == "_",
++            parameter.secondName?.text == "s", parameter.type.trimmedDescription == "S",
++            helper.signature.effectSpecifiers == nil, helper.signature.returnClause?.type.trimmedDescription == "S",
++            let helperBody = helper.body, let result = single(helperBody)?.as(DeclReferenceExprSyntax.self),
++            result.baseName.text == "s"
++        else { return nil }
++        for requirement in helper.genericWhereClause?.requirements ?? [] {
++            guard let same = requirement.requirement.as(SameTypeRequirementSyntax.self),
++                let left = same.leftType.as(MemberTypeSyntax.self), let right = same.rightType.as(MemberTypeSyntax.self),
++                left.baseType.trimmedDescription == "S", right.baseType.trimmedDescription == "Self",
++                left.name.text == right.name.text
++            else { return nil }
++        }
++        // `let member = viaProtocol(.E)`.
++        guard binding.bindingSpecifier.text == "let", binding.attributes.isEmpty, binding.modifiers.isEmpty,
++            binding.bindings.count == 1, let only = binding.bindings.first, only.typeAnnotation == nil,
++            only.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == "member",
++            let value = only.initializer?.value, let call = stripEffects(value).as(FunctionCallExprSyntax.self),
++            call.trailingClosure == nil,
++            call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text == "viaProtocol",
++            call.arguments.count == 1, let argument = call.arguments.first, argument.label == nil
++        else { return nil }
++        guard returned.expression?.as(DeclReferenceExprSyntax.self)?.baseName.text == "member" else { return nil }
++        // `.E` or `.E(<args>)`, an implicit member only.
++        var memberExpr = argument.expression
++        if let inner = memberExpr.as(FunctionCallExprSyntax.self) { memberExpr = inner.calledExpression }
++        guard memberExpr.as(MemberAccessExprSyntax.self)?.base == nil, let forward = forward(argument.expression),
++            !forward.isInit
++        else { return nil }
++        return forward
++    }
++
+     static func forward(_ expr: ExprSyntax) -> Forward? {
+         if let call = expr.as(FunctionCallExprSyntax.self), call.trailingClosure == nil,
+             call.additionalTrailingClosures.isEmpty
+diff --git a/Sources/GikhCore/BibliotekGenerating.swift b/Sources/GikhCore/BibliotekGenerating.swift
+index ec193f8..be4a36f 100644
+--- a/Sources/GikhCore/BibliotekGenerating.swift
++++ b/Sources/GikhCore/BibliotekGenerating.swift
+@@ -289,10 +289,9 @@ enum BibliotekGenerating {
+             for w in wrapped.indices {
+                 for i in wrapped[w].declarations.indices {
+                     let input = interfaces[wrapped[w].declarations[i].interfaceIndex].source.file
+-                    if let applied = BibliotekTypeProbes.apply(typeCorrections, to: &wrapped[w].declarations[i], input: input),
+-                        !appliedCorrections.contains(applied)
+-                    {
+-                        appliedCorrections.append(applied)
++                    if let applied = BibliotekTypeProbes.apply(typeCorrections, to: &wrapped[w].declarations[i], input: input) {
++                        wrapped[w].declarations[i].typeCorrected = true
++                        if !appliedCorrections.contains(applied) { appliedCorrections.append(applied) }
+                     }
+                 }
+             }
+@@ -414,11 +413,18 @@ enum BibliotekEmitter {
+             let module = prepared.interfaces[index].module
+             return config.groups.firstIndex { $0.modules.contains(module) } ?? 0
+         }
++        // Task 0157: a protocol's own associated types (not underscored), in interface order.
++        var associated: [String: [String]] = [:]
++        for d in prepared.declarations where d.isAssociatedType && d.declaration.contexts == [.requirement] {
++            let key = BibliotekGenerating.typeKey(d.declaringModule, d.typePath)
++            let name = d.declaration.english.baseName
++            if !(associated[key] ?? []).contains(name) { associated[key, default: []].append(name) }
++        }
+         for outcome in wrapped {
+             guard let entry = outcome.entry else { continue }
+             for declaration in outcome.declarations {
+                 blocks[groupIndex(ofInterface: declaration.interfaceIndex)].append(
+-                    render(declaration, yiddish: entry.yiddish, types: prepared.types))
++                    render(declaration, yiddish: entry.yiddish, types: prepared.types, associated: associated))
+             }
+         }
+         var files: [GeneratedFile] = []
+@@ -485,7 +491,25 @@ enum BibliotekEmitter {
+         }.joined(separator: ", ")
+     }
+ 
+-    static func render(_ d: ReadDeclaration, yiddish: Signature, types: [String: ReadType]) -> String {
++    /// Task 0157: the local helper of a static wrapper in `extension P where Self == T` (P a protocol),
++    /// or nil for every other declaration. An implicit member passed to it is looked up in P, as at an
++    /// English call site; `Self.E` would be looked up in T. P's own associated types are tied to
++    /// `Self`'s, which tells apart the same name declared for several `Self ==` types.
++    static func protocolStaticHelper(
++        _ d: ReadDeclaration, typeName: String, topLevel: Bool, types: [String: ReadType], associated: [String: [String]]
++    ) -> String? {
++        let key = BibliotekGenerating.typeKey(d.declaringModule, d.typePath)
++        guard d.isStatic, !topLevel, (d.parentKind ?? types[key]?.kind) == "protocol",
++            let constraint = d.extensionWhere, constraint.contains("Self == ")
++        else { return nil }
++        let names = associated[key] ?? []
++        let requirements = names.isEmpty ? "" : " where " + names.map { "S.\($0) == Self.\($0)" }.joined(separator: ", ")
++        return "@_transparent func viaProtocol<S: \(typeName)>(_ s: S) -> S\(requirements) { s }"
++    }
++
++    static func render(
++        _ d: ReadDeclaration, yiddish: Signature, types: [String: ReadType], associated: [String: [String]] = [:]
++    ) -> String {
+         let m = d.declaringModule
+         let typeName = d.typePath.isEmpty ? "" : m + "::" + d.typePath.joined(separator: ".")
+         let topLevel = d.typePath.isEmpty
+@@ -546,7 +570,13 @@ enum BibliotekEmitter {
+             if let result = d.result { signature += " -> " + result }
+             if let whereClause = d.whereClause { signature += " " + whereClause }
+             lines.append(signature + " {")
+-            lines.append(indent + "    " + callPrefix + receiver + e + "(" + arguments(d.parameters) + ")")
++            if let helper = protocolStaticHelper(d, typeName: typeName, topLevel: topLevel, types: types, associated: associated) {
++                lines.append(indent + "    " + helper)
++                lines.append(indent + "    let member = " + callPrefix + "viaProtocol(." + e + "(" + arguments(d.parameters) + "))")
++                lines.append(indent + "    return member")
++            } else {
++                lines.append(indent + "    " + callPrefix + receiver + e + "(" + arguments(d.parameters) + ")")
++            }
+             lines.append(indent + "}")
+             close()
+         case .initializer:
+@@ -581,12 +611,29 @@ enum BibliotekEmitter {
+             let getterPrefix = (d.getterThrows ? "try " : "") + (d.getterIsAsync ? "await " : "")
+             lines.append(indent + "    @_transparent " + (d.getterModifier.map { $0 + " " } ?? "") + "get"
+                 + (d.getterEffects.map { " " + $0 } ?? "") + " {")
+-            lines.append(indent + "        " + getterPrefix + access)
++            // Task 0157: a static property in `extension P where Self == T` reaches P's static, as
++            // the English implicit member does; `Self.E` would reach T's own or a refining protocol's.
++            if d.declaration.kind == .variable,
++                let helper = protocolStaticHelper(d, typeName: typeName, topLevel: topLevel, types: types, associated: associated)
++            {
++                lines.append(indent + "        " + helper)
++                lines.append(indent + "        let member = " + getterPrefix + "viaProtocol(.\(e))")
++                lines.append(indent + "        return member")
++            } else {
++                lines.append(indent + "        " + getterPrefix + access)
++            }
+             lines.append(indent + "    }")
+             if d.settable {
+                 lines.append(indent + "    @_transparent " + (d.nonmutatingSet ? "nonmutating " : "") + "set {")
+                 lines.append(indent + "        " + access + " = newValue")
+                 lines.append(indent + "    }")
++                // Task 0158: a compound assignment or an in-place mutation goes through the original's
++                // own access (its `modify`, or its getter and setter), once.
++                if !d.typeCorrected {
++                    lines.append(indent + "    @_transparent " + (d.nonmutatingSet ? "nonmutating " : "") + "_modify {")
++                    lines.append(indent + "        yield &" + access)
++                    lines.append(indent + "    }")
++                }
+             }
+             lines.append(indent + "}")
+             close()
+diff --git a/Sources/GikhCore/InterfaceReading.swift b/Sources/GikhCore/InterfaceReading.swift
+index e0d50bd..21f1f45 100644
+--- a/Sources/GikhCore/InterfaceReading.swift
++++ b/Sources/GikhCore/InterfaceReading.swift
+@@ -60,6 +60,9 @@ struct ReadDeclaration {
+     var propertyType: String?
+     var settable = false
+     var nonmutatingSet = false
++    /// Task 0158: the declared type was corrected (D-0074 item 5): the wrapper module's compiler sees
++    /// another type for the original than the wrapper declares, so its storage cannot be yielded.
++    var typeCorrected = false
+     var getterEffects: String?
+     var getterModifier: String?
+     var getterIsAsync = false

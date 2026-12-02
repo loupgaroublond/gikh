@@ -3845,3 +3845,45 @@ Newest entries are at the bottom. IDs are never reused.
 - **Incident, for the user:** the lane reports that the Write tool refused a scratch draft of
   its report "as a report file" and that it kept the report its brief requires current through
   the shell. Passed on to the user as it was reported; not judged here.
+
+## D-0132 — Tasks 0157 and 0158: the wrapper forms; tests locked; a lock change of four W07 files is ahead
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on the tests author's report
+  (`evidence/W09/0157-0158-tests-report.md` §3, ten choices; accepted as written there)
+- **Task 0157** (37 static wrappers in `extension P where Self == T`; 12 of 29 tried reach the
+  concrete type's static where the English reaches the protocol's). Not observable in today's
+  SDK: the values are equal. Fixed all the same, because W09x.11 compares declarations and a
+  later SDK may let them differ.
+  1. The wrapper's getter holds a local `@_transparent func viaProtocol<S: P>(_ s: S) -> S`
+     with the protocol's associated types tied to `Self`'s, then `let member =
+     viaProtocol(.E)`, `return member`. No public symbol; nothing is left in a client.
+  2. The `where` clause names the protocol's own associated types that do not begin with `_`.
+     This also resolves `iso8601`. A static that stays ambiguous fails to compile: loud.
+  3. Every static property and function in such an extension.
+  4. The form check and the derivation accept exactly these three statements.
+  5. No known difference is left for this task.
+- **Task 0158** (wrappers have `get` and `set` only). Observable: with the key absent,
+  `d[k, default: f()] += 1` evaluates `f` twice through the wrapper and once through the
+  original; `append` through a settable wrapper copies the buffer.
+  6. Every wrapper with `set` gets `@_transparent [nonmutating] _modify { yield &<access> }`
+     after it; `get` and `set` stay.
+  7. Exception: the four type-corrected `CGFloat` fields keep `get` and `set` (a `Double`
+     cannot be yielded as `CGFloat`); a scalar, nothing observable is lost.
+  8. The spelling is `_modify`.
+  9. The form check accepts that accessor with the one statement.
+  10. One cli line (`TextStatistics:72`) stays reported by W09a.11, for the closure in which
+      the wrapper passes its autoclosure on. That is a tolerance for the comparison helper
+      (with task 0160), not a generator matter.
+- **Locked** (1238 files in all): `Tests/Fixtures/T0157/`, the seven suites
+  `Tests/GikhCoreTests/T0157_*.swift` and `T0158_*.swift` with `T0157Support.swift`,
+  `scripts/test-counts/T0157-T0158`. In the orchestrator's run at the head: 33 tests, the 12
+  controls pass, the others fail. Expected total 1115.
+- **The lock change ahead** (task 0158 only): the third accessor changes the locked golden
+  `Tests/Fixtures/W07/expected/״קיט/״קיט.swift` (six lines) and the expectations of
+  `Tests/GikhCoreTests/W07_3_Derivation.swift`, `W07_4_Words.swift` and
+  `W07_8_Mutability.swift`. The implementer proposes the exact change as a patch and does not
+  touch the files; it is applied after an independent review, as D-0124 was.
+- **Regeneration expected:** six generated files, 207 lines added and 37 removed; the
+  manifest unchanged. With the prototype library swiftdata goes from 11 differing lines to 4
+  and cli from 17 to 15.

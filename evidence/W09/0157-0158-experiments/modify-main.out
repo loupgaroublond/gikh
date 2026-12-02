@@ -1,0 +1,11 @@
+present=false += : original 1 get/set 2 get/set/_modify 1 get/_modify 1
+present=false =  : original 1 get/set 1 get/set/_modify 1 get/_modify 1
+present=false read: original 1 get/set 1 get/set/_modify 1
+present=true += : original 0 get/set 0 get/set/_modify 0 get/_modify 0
+present=true =  : original 0 get/set 0 get/set/_modify 0 get/_modify 0
+present=true read: original 0 get/set 0 get/set/_modify 0
+append copies the buffer: original false get/set true get/set/_modify false get/_modify false
+array element append copies: original false get/set true get/set/_modify false
+binding += : original 1g1s get/set 1g1s get/set/_modify 1g1s
+binding =  : original 0g1s get/set 0g1s get/set/_modify 0g1s
+static ok

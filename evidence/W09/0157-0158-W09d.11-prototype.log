@@ -1,0 +1,20 @@
+alignment: 100 declared names of the app, 663 word pairs, 98 name classes; 15 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 11 references; opaque result types of wrappers mapped to their originals': 23
+BookEditorView:6: differs
+    Mode A only: SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+    Mode C only: (extension):SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+BookEditorView:20: differs
+    Mode C only: #Optional.some!enumelt
+ContentView:6: differs
+    Mode A only: SwiftUI.EnvironmentValues.undoManager.getter : __C.NSUndoManager?
+    Mode A only: SwiftUI.EnvironmentValues.undoManager.getter : __C.NSUndoManager?
+    Mode C only: (extension):SwiftUI.EnvironmentValues.undoManager.getter : __C.NSUndoManager?
+    Mode C only: (extension):SwiftUI.EnvironmentValues.undoManager.getter : __C.NSUndoManager?
+SummaryView:6: differs
+    Mode A only: SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+    Mode A only: SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+    Mode C only: (extension):SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+    Mode C only: (extension):SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+resolution: 1282 references on 271 lines of Mode A compared (Mode C: 1283); default-argument references left out: A 42, C 24
+4 source lines resolve to other declarations in Mode C than in Mode A; first: BookEditorView:6 resolves differently (Mode A: SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction; Mode C: (extension):SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction)
+W09d.11: 4 source lines resolve to other declarations in Mode C than in Mode A; first: BookEditorView:6 resolves differently (Mode A: SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction; Mode C: (extension):SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction)

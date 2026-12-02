@@ -19,3 +19,7 @@ Diagnosis report §4 and §8 item T2 (class STATIC-ON-CONCRETE, 9 lines): `Self.
 
 - Tests first (generator, fixture as the report's section 4); W09d.11 shows no `ShapeStyle`/`FormatStyle` line; a form for `iso8601` is found or the two lines are carried as a known difference with its reasoning.
 - The goldens that change are listed for a reviewed lock change.
+
+## Notes
+
+2026-12-02T12:35:00Z: facts established, form decided, tests locked (D-0132; `evidence/W09/0157-0158-tests-report.md`). The implementation starts after task 0156 is merged (both change the generator).

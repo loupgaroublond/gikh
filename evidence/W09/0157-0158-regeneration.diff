@@ -1,0 +1,751 @@
+diff --git "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\220\326\267\327\244\326\274\326\276\327\233\326\274\327\234\327\231\327\235/\327\264\327\220\326\267\327\244\326\274\326\276\327\233\326\274\327\234\327\231\327\235.swift" "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\220\326\267\327\244\326\274\326\276\327\233\326\274\327\234\327\231\327\235/\327\264\327\220\326\267\327\244\326\274\326\276\327\233\326\274\327\234\327\231\327\235.swift"
+index 887eccc..6813697 100644
+--- "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\220\326\267\327\244\326\274\326\276\327\233\326\274\327\234\327\231\327\235/\327\264\327\220\326\267\327\244\326\274\326\276\327\233\326\274\327\234\327\231\327\235.swift"
++++ "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\220\326\267\327\244\326\274\326\276\327\233\326\274\327\234\327\231\327\235/\327\264\327\220\326\267\327\244\326\274\326\276\327\233\326\274\327\234\327\231\327\235.swift"
+@@ -168,6 +168,9 @@ extension AppKit::NSMutableParagraphStyle {
+         @_transparent set {
+             self.alignment = newValue
+         }
++        @_transparent _modify {
++            yield &self.alignment
++        }
+     }
+ }
+ 
+@@ -180,6 +183,9 @@ extension AppKit::NSMutableParagraphStyle {
+         @_transparent set {
+             self.baseWritingDirection = newValue
+         }
++        @_transparent _modify {
++            yield &self.baseWritingDirection
++        }
+     }
+ }
+ 
+@@ -192,6 +198,9 @@ extension AppKit::NSMutableParagraphStyle {
+         @_transparent set {
+             self.lineSpacing = newValue
+         }
++        @_transparent _modify {
++            yield &self.lineSpacing
++        }
+     }
+ }
+ 
+@@ -203,6 +212,9 @@ extension AppKit::NSScrollView {
+         @_transparent set {
+             self.autohidesScrollers = newValue
+         }
++        @_transparent _modify {
++            yield &self.autohidesScrollers
++        }
+     }
+ }
+ 
+@@ -214,6 +226,9 @@ extension AppKit::NSScrollView {
+         @_transparent set {
+             self.documentView = newValue
+         }
++        @_transparent _modify {
++            yield &self.documentView
++        }
+     }
+ }
+ 
+@@ -225,6 +240,9 @@ extension AppKit::NSScrollView {
+         @_transparent set {
+             self.hasVerticalScroller = newValue
+         }
++        @_transparent _modify {
++            yield &self.hasVerticalScroller
++        }
+     }
+ }
+ 
+@@ -236,6 +254,9 @@ extension AppKit::NSText {
+         @_transparent set {
+             self.alignment = newValue
+         }
++        @_transparent _modify {
++            yield &self.alignment
++        }
+     }
+ }
+ 
+@@ -247,6 +268,9 @@ extension AppKit::NSText {
+         @_transparent set {
+             self.baseWritingDirection = newValue
+         }
++        @_transparent _modify {
++            yield &self.baseWritingDirection
++        }
+     }
+ }
+ 
+@@ -267,6 +291,9 @@ extension AppKit::NSTextView {
+         @_transparent set {
+             self.backgroundColor = newValue
+         }
++        @_transparent _modify {
++            yield &self.backgroundColor
++        }
+     }
+ }
+ 
+@@ -279,6 +306,9 @@ extension AppKit::NSTextView {
+         @_transparent set {
+             self.isAutomaticLinkDetectionEnabled = newValue
+         }
++        @_transparent _modify {
++            yield &self.isAutomaticLinkDetectionEnabled
++        }
+     }
+ }
+ 
+@@ -290,6 +320,9 @@ extension AppKit::NSTextView {
+         @_transparent set {
+             self.isEditable = newValue
+         }
++        @_transparent _modify {
++            yield &self.isEditable
++        }
+     }
+ }
+ 
+@@ -301,6 +334,9 @@ extension AppKit::NSTextView {
+         @_transparent set {
+             self.isSelectable = newValue
+         }
++        @_transparent _modify {
++            yield &self.isSelectable
++        }
+     }
+ }
+ 
+@@ -319,6 +355,9 @@ extension AppKit::NSTextView {
+         @_transparent set {
+             self.textContainerInset = newValue
+         }
++        @_transparent _modify {
++            yield &self.textContainerInset
++        }
+     }
+ }
+ 
+@@ -339,6 +378,9 @@ extension AppKit::NSTextView {
+         @_transparent set {
+             self.usesFindBar = newValue
+         }
++        @_transparent _modify {
++            yield &self.usesFindBar
++        }
+     }
+ }
+ 
+diff --git "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232/\327\264\327\222\327\231\327\232.swift" "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232/\327\264\327\222\327\231\327\232.swift"
+index 4cd20af..0c01efc 100644
+--- "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232/\327\264\327\222\327\231\327\232.swift"
++++ "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232/\327\264\327\222\327\231\327\232.swift"
+@@ -354,6 +354,9 @@ extension Swift::Dictionary {
+         @_transparent set {
+             self[key, default: defaultValue()] = newValue
+         }
++        @_transparent _modify {
++            yield &self[key, default: defaultValue()]
++        }
+     }
+ }
+ 
+@@ -721,6 +724,9 @@ extension Swift::String {
+         @_transparent set {
+             self.unicodeScalars = newValue
+         }
++        @_transparent _modify {
++            yield &self.unicodeScalars
++        }
+     }
+ }
+ 
+@@ -738,6 +744,9 @@ extension Swift::String {
+         @_transparent set {
+             self.utf8 = newValue
+         }
++        @_transparent _modify {
++            yield &self.utf8
++        }
+     }
+ }
+ 
+diff --git "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232\326\276\327\223\327\220\326\267\327\230\327\237/\327\264\327\222\327\231\327\232\326\276\327\223\327\220\326\267\327\230\327\237.swift" "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232\326\276\327\223\327\220\326\267\327\230\327\237/\327\264\327\222\327\231\327\232\326\276\327\223\327\220\326\267\327\230\327\237.swift"
+index 671596a..d1b38a1 100644
+--- "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232\326\276\327\223\327\220\326\267\327\230\327\237/\327\264\327\222\327\231\327\232\326\276\327\223\327\220\326\267\327\230\327\237.swift"
++++ "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232\326\276\327\223\327\220\326\267\327\230\327\237/\327\264\327\222\327\231\327\232\326\276\327\223\327\220\326\267\327\230\327\237.swift"
+@@ -51,6 +51,9 @@ extension SwiftData::FetchDescriptor {
+         @_transparent set {
+             self.fetchLimit = newValue
+         }
++        @_transparent _modify {
++            yield &self.fetchLimit
++        }
+     }
+ }
+ 
+@@ -165,6 +168,9 @@ extension SwiftData::ModelContext {
+         @_transparent set {
+             self.undoManager = newValue
+         }
++        @_transparent _modify {
++            yield &self.undoManager
++        }
+     }
+ }
+ 
+@@ -286,6 +292,9 @@ extension SwiftUICore::EnvironmentValues {
+         @_transparent set {
+             self.modelContext = newValue
+         }
++        @_transparent _modify {
++            yield &self.modelContext
++        }
+     }
+ }
+ 
+diff --git "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232\326\276\327\225\327\264\327\231/\327\264\327\222\327\231\327\232\326\276\327\225\327\264\327\231.swift" "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232\326\276\327\225\327\264\327\231/\327\264\327\222\327\231\327\232\326\276\327\225\327\264\327\231.swift"
+index 3fe30e6..b5b37b3 100644
+--- "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232\326\276\327\225\327\264\327\231/\327\264\327\222\327\231\327\232\326\276\327\225\327\264\327\231.swift"
++++ "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\222\327\231\327\232\326\276\327\225\327\264\327\231/\327\264\327\222\327\231\327\232\326\276\327\225\327\264\327\231.swift"
+@@ -410,6 +410,9 @@ extension SwiftUICore::Animatable {
+         @_transparent set {
+             self.animatableData = newValue
+         }
++        @_transparent _modify {
++            yield &self.animatableData
++        }
+     }
+ }
+ 
+@@ -955,6 +958,9 @@ extension SwiftUICore::EnvironmentValues {
+         @_transparent set {
+             self.layoutDirection = newValue
+         }
++        @_transparent _modify {
++            yield &self.layoutDirection
++        }
+     }
+ }
+ 
+@@ -1033,6 +1039,9 @@ extension SwiftUI::FileDocumentConfiguration {
+         @_transparent nonmutating set {
+             self.document = newValue
+         }
++        @_transparent nonmutating _modify {
++            yield &self.document
++        }
+     }
+ }
+ 
+@@ -1049,6 +1058,9 @@ extension SwiftUI::FileDocumentConfiguration {
+         @_transparent set {
+             self.fileURL = newValue
+         }
++        @_transparent _modify {
++            yield &self.fileURL
++        }
+     }
+ }
+ 
+@@ -1232,7 +1244,9 @@ extension SwiftUI::FormStyle where Self == SwiftUI.GroupedFormStyle {
+     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
+     public nonisolated static var גרופּירט: SwiftUI.GroupedFormStyle {
+         @_transparent get {
+-            Self.grouped
++            @_transparent func viaProtocol<S: SwiftUI::FormStyle>(_ s: S) -> S where S.Body == Self.Body { s }
++            let member = viaProtocol(.grouped)
++            return member
+         }
+     }
+ }
+@@ -1374,7 +1388,9 @@ extension SwiftUI::LabelStyle where Self == SwiftUI.IconOnlyLabelStyle {
+     @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
+     public nonisolated static var בילדל־בלויז: SwiftUI.IconOnlyLabelStyle {
+         @_transparent get {
+-            Self.iconOnly
++            @_transparent func viaProtocol<S: SwiftUI::LabelStyle>(_ s: S) -> S where S.Body == Self.Body { s }
++            let member = viaProtocol(.iconOnly)
++            return member
+         }
+     }
+ }
+@@ -1603,6 +1619,9 @@ extension SwiftUI::MagnifyGesture.Value {
+         @_transparent set {
+             self.magnification = newValue
+         }
++        @_transparent _modify {
++            yield &self.magnification
++        }
+     }
+ }
+ 
+@@ -1766,7 +1785,9 @@ extension SwiftUI::PickerStyle where Self == SwiftUI.MenuPickerStyle {
+     @available(watchOS, unavailable)
+     public static var מעניו: SwiftUI.MenuPickerStyle {
+         @_transparent get {
+-            Self.menu
++            @_transparent func viaProtocol<S: SwiftUI::PickerStyle>(_ s: S) -> S { s }
++            let member = viaProtocol(.menu)
++            return member
+         }
+     }
+ }
+@@ -1776,7 +1797,9 @@ extension SwiftUI::PickerStyle where Self == SwiftUI.SegmentedPickerStyle {
+     @available(watchOS, unavailable)
+     public static var סעגמענטירט: SwiftUI.SegmentedPickerStyle {
+         @_transparent get {
+-            Self.segmented
++            @_transparent func viaProtocol<S: SwiftUI::PickerStyle>(_ s: S) -> S { s }
++            let member = viaProtocol(.segmented)
++            return member
+         }
+     }
+ }
+@@ -1785,7 +1808,9 @@ extension SwiftUI::PrimitiveButtonStyle where Self == SwiftUI.BorderlessButtonSt
+     @available(iOS 13.0, macOS 10.15, tvOS 17.0, watchOS 8.0, *)
+     public nonisolated static var ראַנדלאָז: SwiftUI.BorderlessButtonStyle {
+         @_transparent get {
+-            Self.borderless
++            @_transparent func viaProtocol<S: SwiftUI::PrimitiveButtonStyle>(_ s: S) -> S where S.Body == Self.Body { s }
++            let member = viaProtocol(.borderless)
++            return member
+         }
+     }
+ }
+@@ -1796,7 +1821,9 @@ extension SwiftUI::PrimitiveButtonStyle where Self == SwiftUI.PlainButtonStyle {
+     @preconcurrency
+     public static var פּשוט: SwiftUI.PlainButtonStyle {
+         @_transparent get {
+-            Self.plain
++            @_transparent func viaProtocol<S: SwiftUI::PrimitiveButtonStyle>(_ s: S) -> S where S.Body == Self.Body { s }
++            let member = viaProtocol(.plain)
++            return member
+         }
+     }
+ }
+@@ -1932,7 +1959,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::BackgroundStyle {
+     @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
+     public static var הינטערגרונט: SwiftUICore::BackgroundStyle {
+         @_transparent get {
+-            Self.background
++            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
++            let member = viaProtocol(.background)
++            return member
+         }
+     }
+ }
+@@ -1943,7 +1972,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Material {
+     @available(watchOS, unavailable)
+     public static var פּאַס: SwiftUICore::Material {
+         @_transparent get {
+-            Self.bar
++            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
++            let member = viaProtocol(.bar)
++            return member
+         }
+     }
+ }
+@@ -1952,7 +1983,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::HierarchicalShapeSt
+     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+     public static var ערשטראַנגיק: SwiftUICore::HierarchicalShapeStyle {
+         @_transparent get {
+-            Self.primary
++            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
++            let member = viaProtocol(.primary)
++            return member
+         }
+     }
+ }
+@@ -1961,7 +1994,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Color {
+     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+     public static var רויט: SwiftUICore::Color {
+         @_transparent get {
+-            Self.red
++            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
++            let member = viaProtocol(.red)
++            return member
+         }
+     }
+ }
+@@ -1970,7 +2005,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Material {
+     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 10.0, *)
+     public static var רעגולער־מאַטעריאַל: SwiftUICore::Material {
+         @_transparent get {
+-            Self.regularMaterial
++            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
++            let member = viaProtocol(.regularMaterial)
++            return member
+         }
+     }
+ }
+@@ -1979,7 +2016,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::HierarchicalShapeSt
+     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+     public static var צווײטראַנגיק: SwiftUICore::HierarchicalShapeStyle {
+         @_transparent get {
+-            Self.secondary
++            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
++            let member = viaProtocol(.secondary)
++            return member
+         }
+     }
+ }
+@@ -1997,7 +2036,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Color {
+     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+     public static var ווײַס: SwiftUICore::Color {
+         @_transparent get {
+-            Self.white
++            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
++            let member = viaProtocol(.white)
++            return member
+         }
+     }
+ }
+@@ -2006,7 +2047,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Color {
+     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+     public static var געל: SwiftUICore::Color {
+         @_transparent get {
+-            Self.yellow
++            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
++            let member = viaProtocol(.yellow)
++            return member
+         }
+     }
+ }
+@@ -2110,6 +2153,9 @@ extension SwiftUI::SpatialTapGesture.Value {
+         @_transparent set {
+             self.location = newValue
+         }
++        @_transparent _modify {
++            yield &self.location
++        }
+     }
+ }
+ 
+@@ -2269,7 +2315,9 @@ extension SwiftUI::ToggleStyle where Self == SwiftUI.SwitchToggleStyle {
+     @available(iOS 13.0, macOS 10.15, tvOS 18.0, watchOS 6.0, *)
+     public nonisolated static var וועקסל: SwiftUI.SwitchToggleStyle {
+         @_transparent get {
+-            Self.switch
++            @_transparent func viaProtocol<S: SwiftUI::ToggleStyle>(_ s: S) -> S where S.Body == Self.Body { s }
++            let member = viaProtocol(.switch)
++            return member
+         }
+     }
+ }
+@@ -2330,7 +2378,9 @@ extension SwiftUICore::Transition where Self == SwiftUICore::OpacityTransition {
+     @preconcurrency
+     public static var אומדורכזיכטיקײט: SwiftUICore::OpacityTransition {
+         @_transparent get {
+-            Self.opacity
++            @_transparent func viaProtocol<S: SwiftUICore::Transition>(_ s: S) -> S where S.Body == Self.Body { s }
++            let member = viaProtocol(.opacity)
++            return member
+         }
+     }
+ }
+@@ -2341,7 +2391,9 @@ extension SwiftUICore::Transition where Self == SwiftUICore::ScaleTransition {
+     @preconcurrency
+     public static var מאַסשטאַב: SwiftUICore::ScaleTransition {
+         @_transparent get {
+-            Self.scale
++            @_transparent func viaProtocol<S: SwiftUICore::Transition>(_ s: S) -> S where S.Body == Self.Body { s }
++            let member = viaProtocol(.scale)
++            return member
+         }
+     }
+ }
+diff --git "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\231\327\241\327\225\327\223/\327\264\327\231\327\241\327\225\327\223.swift" "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\231\327\241\327\225\327\223/\327\264\327\231\327\241\327\225\327\223.swift"
+index b476d7b..d044386 100644
+--- "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\231\327\241\327\225\327\223/\327\264\327\231\327\241\327\225\327\223.swift"
++++ "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\231\327\241\327\225\327\223/\327\264\327\231\327\241\327\225\327\223.swift"
+@@ -197,6 +197,9 @@ extension CoreFoundation::CGRect {
+         @_transparent set {
+             self.origin = newValue
+         }
++        @_transparent _modify {
++            yield &self.origin
++        }
+     }
+ }
+ 
+@@ -512,6 +515,9 @@ extension Foundation::DateFormatter {
+         @_transparent set {
+             self.dateFormat = newValue
+         }
++        @_transparent _modify {
++            yield &self.dateFormat
++        }
+     }
+ }
+ 
+@@ -523,6 +529,9 @@ extension Foundation::DateFormatter {
+         @_transparent set {
+             self.locale = newValue
+         }
++        @_transparent _modify {
++            yield &self.locale
++        }
+     }
+ }
+ 
+@@ -540,6 +549,9 @@ extension Foundation::DateFormatter {
+         @_transparent set {
+             self.timeZone = newValue
+         }
++        @_transparent _modify {
++            yield &self.timeZone
++        }
+     }
+ }
+ 
+@@ -552,6 +564,9 @@ extension Foundation::DateInterval {
+         @_transparent set {
+             self.start = newValue
+         }
++        @_transparent _modify {
++            yield &self.start
++        }
+     }
+ }
+ 
+@@ -666,7 +681,9 @@ extension Foundation::FormatStyle where Self == Foundation::Date.Foundation::For
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var דאַטע־צײַט: Foundation::Date.Foundation::FormatStyle {
+         @_transparent get {
+-            Self.dateTime
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.dateTime)
++            return member
+         }
+     }
+ }
+@@ -675,7 +692,9 @@ extension Foundation::FormatStyle where Self == Foundation::Date.Foundation::ISO
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var איסאָ8601: Foundation::Date.Foundation::ISO8601FormatStyle {
+         @_transparent get {
+-            Self.iso8601
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.iso8601)
++            return member
+         }
+     }
+ }
+@@ -684,7 +703,9 @@ extension Foundation::FormatStyle where Self == Foundation::DateComponents.Found
+     @available(macOS 26, iOS 26, tvOS 26, watchOS 26, visionOS 26, *)
+     public static var איסאָ8601: Foundation::DateComponents.Foundation::ISO8601FormatStyle {
+         @_transparent get {
+-            Self.iso8601
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.iso8601)
++            return member
+         }
+     }
+ }
+@@ -693,7 +714,9 @@ extension Foundation::FormatStyle where Self == Foundation::Decimal.Foundation::
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::Decimal.Foundation::FormatStyle {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -702,7 +725,9 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Double> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -711,7 +736,9 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Float> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -720,7 +747,9 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Float16> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -729,7 +758,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -738,7 +769,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int16> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -747,7 +780,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int32> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -756,7 +791,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int64> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -765,7 +802,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int8> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -774,7 +813,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -783,7 +824,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt16> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -792,7 +835,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt32> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -801,7 +846,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt64> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -810,7 +857,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt8> {
+         @_transparent get {
+-            Self.number
++            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
++            let member = viaProtocol(.number)
++            return member
+         }
+     }
+ }
+@@ -852,6 +901,9 @@ extension Foundation::JSONEncoder {
+         @_transparent set {
+             self.outputFormatting = newValue
+         }
++        @_transparent _modify {
++            yield &self.outputFormatting
++        }
+     }
+ }
+ 
+@@ -966,7 +1018,9 @@ extension Foundation::ParseStrategy where Self == Foundation::Date.Foundation::I
+     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
+     @_disfavoredOverload public static var איסאָ8601: Foundation::Date.Foundation::ISO8601FormatStyle {
+         @_transparent get {
+-            Self.iso8601
++            @_transparent func viaProtocol<S: Foundation::ParseStrategy>(_ s: S) -> S where S.ParseInput == Self.ParseInput, S.ParseOutput == Self.ParseOutput { s }
++            let member = viaProtocol(.iso8601)
++            return member
+         }
+     }
+ }
+@@ -975,7 +1029,9 @@ extension Foundation::ParseStrategy where Self == Foundation::DateComponents.Fou
+     @available(macOS 26, iOS 26, tvOS 26, watchOS 26, visionOS 26, *)
+     @_disfavoredOverload public static var איסאָ8601: Foundation::DateComponents.Foundation::ISO8601FormatStyle {
+         @_transparent get {
+-            Self.iso8601
++            @_transparent func viaProtocol<S: Foundation::ParseStrategy>(_ s: S) -> S where S.ParseInput == Self.ParseInput, S.ParseOutput == Self.ParseOutput { s }
++            let member = viaProtocol(.iso8601)
++            return member
+         }
+     }
+ }
+diff --git "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\241\327\231\327\236\327\221\327\220\326\270\327\234\327\237/\327\264\327\241\327\231\327\236\327\221\327\220\326\270\327\234\327\237.swift" "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\241\327\231\327\236\327\221\327\220\326\270\327\234\327\237/\327\264\327\241\327\231\327\236\327\221\327\220\326\270\327\234\327\237.swift"
+index 5183900..15b1349 100644
+--- "a/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\241\327\231\327\236\327\221\327\220\326\270\327\234\327\237/\327\264\327\241\327\231\327\236\327\221\327\220\326\270\327\234\327\237.swift"
++++ "b/Sources/\327\221\327\231\327\221\327\234\327\231\327\220\326\270\327\230\327\242\327\247/\327\264\327\241\327\231\327\236\327\221\327\220\326\270\327\234\327\237/\327\264\327\241\327\231\327\236\327\221\327\220\326\270\327\234\327\237.swift"
+@@ -16,7 +16,9 @@ extension Symbols::SymbolEffect where Self == Symbols::BounceSymbolEffect {
+     @available(macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0, *)
+     public static var אָפּשפּרונג: Symbols::BounceSymbolEffect {
+         @_transparent get {
+-            Self.bounce
++            @_transparent func viaProtocol<S: Symbols::SymbolEffect>(_ s: S) -> S { s }
++            let member = viaProtocol(.bounce)
++            return member
+         }
+     }
+ }

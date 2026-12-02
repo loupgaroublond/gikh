@@ -1,0 +1,111 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite T0157_2_ProtocolStaticsRun started.
+◇ Suite T0158_2_ModifyRun started.
+◇ Suite T0157_4_Library started.
+◇ Suite T0158_1_ModifyAccessors started.
+◇ Suite T0157_1_ProtocolStatics started.
+◇ Suite T0158_3_Library started.
+◇ Suite T0157_3_Forms started.
+◇ Test theLinesThatNeedNoRuleAgreeAndTheEnglishSideIsTheFixtures() started.
+◇ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) started.
+◇ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) started.
+◇ Test plainReadsAndAssignmentsAlreadyAgreeAndTheOriginalSideIsTheFixtures() started.
+◇ Test theWrappersThatNeededNoRuleStillAgree() started.
+◇ Test thereAreThirtySevenProbesOneForEachWrapperOfTheShape() started.
+◇ Test everyWrapperReferencesWhatTheEnglishReferences() started.
+◇ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() started.
+◇ Test aPropertyWithoutASetterHasGetOnly() started.
+◇ Test aSubscriptWithGetAndSetHasModifyToo() started.
+◇ Test aSettablePropertyHasGetSetAndModify(_:) started.
+◇ Test everySetHasItsModifyAndNothingElseHasOne() started.
+◇ Test aProtocolWithoutAssociatedTypesHasNoRequirement() started.
+◇ Test aStaticPropertyGoesThroughTheProtocol(_:) started.
+◇ Test theConcreteTypesOwnStaticsKeepSelf() started.
+◇ Test theSubscriptWithADefaultYieldsTheOriginalsElement() started.
+◇ Test theManifestKnowsNothingOfTheForm() started.
+◇ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() started.
+◇ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() started.
+◇ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() started.
+◇ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) started.
+◇ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() started.
+◇ Test theDerivationReadsTheEnglishNamesOutOfTheNewForms() started.
+◇ Test theThreeStatementsAreAForwardingGetter() started.
+◇ Test readsAssignmentsAndResultsAlreadyAgree() started.
+◇ Test theThreeStatementsAreAForwardingFunctionBody() started.
+◇ Test everyGeneratedFileOfTheFixtureHasNoViolation() started.
+◇ Test aMalformedVariantIsNotForwarding(_:) started.
+◇ Test theExpectedWrapperHasNoViolation() started.
+◇ Test aStaticOfAnUnconstrainedProtocolExtensionKeepsSelf() started.
+◇ Test aModifyAccessorThatYieldsTheSettersTargetForwards() started.
+◇ Test case passing 1 argument optimized → true to everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) started.
+◇ Test case passing 1 argument optimized → false to everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) started.
+◇ Test case passing 1 argument optimized → true to everyWrapperCountsAndCopiesAsItsOriginal(optimized:) started.
+◇ Test theGeneratedWrapperIsTheExpectedFile() started.
+◇ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() started.
+◇ Test case passing 1 argument optimized → false to everyWrapperCountsAndCopiesAsItsOriginal(optimized:) started.
+◇ Test case passing 1 argument p → Shelf.items to aSettablePropertyHasGetSetAndModify(_:) started.
+◇ Test case passing 1 argument p → Shelf.label to aSettablePropertyHasGetSetAndModify(_:) started.
+◇ Test case passing 1 argument p → Shelf.limit to aSettablePropertyHasGetSetAndModify(_:) started.
+◇ Test case passing 1 argument p → Handle.value to aSettablePropertyHasGetSetAndModify(_:) started.
+◇ Test case passing 1 argument p → Drawer.contents to aSettablePropertyHasGetSetAndModify(_:) started.
+◇ Test case passing 1 argument english → "red" to aStaticPropertyGoesThroughTheProtocol(_:) started.
+◇ Test case passing 1 argument english → "faint" to aStaticPropertyGoesThroughTheProtocol(_:) started.
+◇ Test case passing 1 argument english → "only" to aStaticPropertyGoesThroughTheProtocol(_:) started.
+◇ Test case passing 1 argument optimized → false to theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) started.
+◇ Test case passing 1 argument optimized → true to theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) started.
+◇ Test case passing 1 argument c → the helper's body is not its parameter to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → the helper is not transparent to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → the helper is constrained to another protocol to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → another value is returned to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → the helper is not what is called to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → the argument is not an implicit member to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → a fourth statement to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → the three statements outside a Self == extension to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → a _modify that is not transparent to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → a _modify that yields a local to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → a _modify that yields no member to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → a _modify with a second statement to aMalformedVariantIsNotForwarding(_:) started.
+◇ Test case passing 1 argument c → a subscript _modify passing another value to aMalformedVariantIsNotForwarding(_:) started.
+✔ Test thereAreThirtySevenProbesOneForEachWrapperOfTheShape() passed after 3.803 seconds.
+✔ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() passed after 3.803 seconds.
+✔ Test aPropertyWithoutASetterHasGetOnly() passed after 3.803 seconds.
+✔ Test aSubscriptWithGetAndSetHasModifyToo() passed after 3.803 seconds.
+✔ Test aSettablePropertyHasGetSetAndModify(_:) with 5 test cases passed after 3.803 seconds.
+✔ Test everySetHasItsModifyAndNothingElseHasOne() passed after 3.803 seconds.
+✔ Test aProtocolWithoutAssociatedTypesHasNoRequirement() passed after 3.803 seconds.
+✔ Test aStaticPropertyGoesThroughTheProtocol(_:) with 3 test cases passed after 3.803 seconds.
+✔ Test theConcreteTypesOwnStaticsKeepSelf() passed after 3.803 seconds.
+✔ Test theManifestKnowsNothingOfTheForm() passed after 3.803 seconds.
+✔ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() passed after 3.803 seconds.
+✔ Test theSubscriptWithADefaultYieldsTheOriginalsElement() passed after 3.803 seconds.
+✔ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() passed after 3.803 seconds.
+✔ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() passed after 3.803 seconds.
+✔ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() passed after 3.803 seconds.
+✔ Test theDerivationReadsTheEnglishNamesOutOfTheNewForms() passed after 3.803 seconds.
+✔ Test theWrappersThatNeededNoRuleStillAgree() passed after 3.803 seconds.
+✔ Test theThreeStatementsAreAForwardingGetter() passed after 3.803 seconds.
+✔ Test theThreeStatementsAreAForwardingFunctionBody() passed after 3.803 seconds.
+✔ Test theLinesThatNeedNoRuleAgreeAndTheEnglishSideIsTheFixtures() passed after 3.804 seconds.
+✔ Test aMalformedVariantIsNotForwarding(_:) with 13 test cases passed after 3.803 seconds.
+✔ Test theExpectedWrapperHasNoViolation() passed after 3.803 seconds.
+✔ Test plainReadsAndAssignmentsAlreadyAgreeAndTheOriginalSideIsTheFixtures() passed after 3.804 seconds.
+✔ Test everyGeneratedFileOfTheFixtureHasNoViolation() passed after 3.803 seconds.
+✔ Test aModifyAccessorThatYieldsTheSettersTargetForwards() passed after 3.803 seconds.
+✔ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() passed after 3.803 seconds.
+✔ Suite T0158_1_ModifyAccessors passed after 3.804 seconds.
+✔ Suite T0157_3_Forms passed after 3.804 seconds.
+✔ Test everyWrapperReferencesWhatTheEnglishReferences() passed after 3.863 seconds.
+✔ Suite T0157_4_Library passed after 3.863 seconds.
+✔ Test aStaticOfAnUnconstrainedProtocolExtensionKeepsSelf() passed after 3.865 seconds.
+✔ Test theGeneratedWrapperIsTheExpectedFile() passed after 3.890 seconds.
+✔ Suite T0157_1_ProtocolStatics passed after 3.891 seconds.
+✔ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) with 2 test cases passed after 5.082 seconds.
+✔ Suite T0157_2_ProtocolStaticsRun passed after 5.082 seconds.
+✔ Test readsAssignmentsAndResultsAlreadyAgree() passed after 5.951 seconds.
+✔ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) with 2 test cases passed after 6.230 seconds.
+✔ Suite T0158_2_ModifyRun passed after 6.231 seconds.
+✔ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) with 2 test cases passed after 6.818 seconds.
+✔ Suite T0158_3_Library passed after 6.819 seconds.
+✔ Test run with 33 tests in 7 suites passed after 6.819 seconds.

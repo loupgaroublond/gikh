@@ -1,0 +1,24 @@
+diff --git "a/Tests/Fixtures/W07/expected/\327\264\327\247\327\231\327\230/\327\264\327\247\327\231\327\230.swift" "b/Tests/Fixtures/W07/expected/\327\264\327\247\327\231\327\230/\327\264\327\247\327\231\327\230.swift"
+index b769c67..2d95540 100644
+--- "a/Tests/Fixtures/W07/expected/\327\264\327\247\327\231\327\230/\327\264\327\247\327\231\327\230.swift"
++++ "b/Tests/Fixtures/W07/expected/\327\264\327\247\327\231\327\230/\327\264\327\247\327\231\327\230.swift"
+@@ -53,6 +53,9 @@ extension Kit::Box {
+         @_transparent set {
+             self[slot: index] = newValue
+         }
++        @_transparent _modify {
++            yield &self[slot: index]
++        }
+     }
+ }
+ 
+@@ -64,6 +67,9 @@ extension Kit::Box {
+         @_transparent set {
+             self.value = newValue
+         }
++        @_transparent _modify {
++            yield &self.value
++        }
+     }
+ }
+ 

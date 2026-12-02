@@ -1,0 +1,146 @@
+
+FormStyle == GroupedFormStyle .grouped
+   Self.E : static FormStyle<>.grouped.getter
+   plain  : static FormStyle<>.grouped.getter
+   assoc  : static FormStyle<>.grouped.getter
+   assocSelf: static FormStyle<>.grouped.getter
+FormatStyle == Date.FormatStyle .dateTime
+   Self.E : static ParseableFormatStyle<>.dateTime.getter
+   plain  : static FormatStyle<>.dateTime.getter
+   assoc  : static FormatStyle<>.dateTime.getter
+   assocSelf: static FormatStyle<>.dateTime.getter
+FormatStyle == Date.ISO8601FormatStyle .iso8601
+   Self.E : static ParseableFormatStyle<>.iso8601.getter
+   plain  : ERROR: ambiguous use of 'iso8601'
+   assoc  : static FormatStyle<>.iso8601.getter
+   assocSelf: static FormatStyle<>.iso8601.getter
+FormatStyle == DateComponents.ISO8601FormatStyle .iso8601
+   Self.E : static ParseableFormatStyle<>.iso8601.getter
+   plain  : ERROR: ambiguous use of 'iso8601'
+   assoc  : static FormatStyle<>.iso8601.getter
+   assocSelf: static FormatStyle<>.iso8601.getter
+FormatStyle == Decimal.FormatStyle .number
+   Self.E : static ParseableFormatStyle<>.number.getter
+   plain  : ERROR: ambiguous use of 'number'
+   assoc  : static FormatStyle<>.number.getter
+   assocSelf: static FormatStyle<>.number.getter
+FormatStyle == FloatingPointFormatStyle<Double> .number
+   Self.E : static FormatStyle<>.number.getter
+   plain  : ERROR: ambiguous use of 'number'
+   assoc  : static FormatStyle<>.number.getter
+   assocSelf: static FormatStyle<>.number.getter
+FormatStyle == FloatingPointFormatStyle<Float> .number
+   Self.E : static FormatStyle<>.number.getter
+   plain  : ERROR: ambiguous use of 'number'
+   assoc  : static FormatStyle<>.number.getter
+   assocSelf: static FormatStyle<>.number.getter
+FormatStyle == IntegerFormatStyle<Int16> .number
+   Self.E : static FormatStyle<>.number.getter
+   plain  : ERROR: ambiguous use of 'number'
+   assoc  : static FormatStyle<>.number.getter
+   assocSelf: static FormatStyle<>.number.getter
+FormatStyle == IntegerFormatStyle<Int> .number
+   Self.E : static FormatStyle<>.number.getter
+   plain  : ERROR: ambiguous use of 'number'
+   assoc  : static FormatStyle<>.number.getter
+   assocSelf: static FormatStyle<>.number.getter
+FormatStyle == IntegerFormatStyle<UInt8> .number
+   Self.E : static FormatStyle<>.number.getter
+   plain  : ERROR: ambiguous use of 'number'
+   assoc  : static FormatStyle<>.number.getter
+   assocSelf: static FormatStyle<>.number.getter
+LabelStyle == IconOnlyLabelStyle .iconOnly
+   Self.E : static LabelStyle<>.iconOnly.getter
+   plain  : static LabelStyle<>.iconOnly.getter
+   assoc  : static LabelStyle<>.iconOnly.getter
+   assocSelf: static LabelStyle<>.iconOnly.getter
+ParseStrategy == Date.ISO8601FormatStyle .iso8601
+   Self.E : static ParseableFormatStyle<>.iso8601.getter
+   plain  : ERROR: ambiguous use of 'iso8601'
+   assoc  : static ParseStrategy<>.iso8601.getter
+   assocSelf: static ParseStrategy<>.iso8601.getter
+ParseStrategy == DateComponents.ISO8601FormatStyle .iso8601
+   Self.E : static ParseableFormatStyle<>.iso8601.getter
+   plain  : ERROR: ambiguous use of 'iso8601'
+   assoc  : static ParseStrategy<>.iso8601.getter
+   assocSelf: static ParseStrategy<>.iso8601.getter
+PickerStyle == MenuPickerStyle .menu
+   Self.E : static PickerStyle<>.menu.getter
+   plain  : static PickerStyle<>.menu.getter
+   assoc  : static PickerStyle<>.menu.getter
+   assocSelf: static PickerStyle<>.menu.getter
+PickerStyle == SegmentedPickerStyle .segmented
+   Self.E : static PickerStyle<>.segmented.getter
+   plain  : static PickerStyle<>.segmented.getter
+   assoc  : static PickerStyle<>.segmented.getter
+   assocSelf: static PickerStyle<>.segmented.getter
+PrimitiveButtonStyle == BorderlessButtonStyle .borderless
+   Self.E : static PrimitiveButtonStyle<>.borderless.getter
+   plain  : static PrimitiveButtonStyle<>.borderless.getter
+   assoc  : static PrimitiveButtonStyle<>.borderless.getter
+   assocSelf: static PrimitiveButtonStyle<>.borderless.getter
+PrimitiveButtonStyle == PlainButtonStyle .plain
+   Self.E : static PrimitiveButtonStyle<>.plain.getter
+   plain  : static PrimitiveButtonStyle<>.plain.getter
+   assoc  : static PrimitiveButtonStyle<>.plain.getter
+   assocSelf: static PrimitiveButtonStyle<>.plain.getter
+ShapeStyle == BackgroundStyle .background
+   Self.E : static ShapeStyle<>.background.getter
+   plain  : static ShapeStyle<>.background.getter
+   assoc  : static ShapeStyle<>.background.getter
+   assocSelf: static ShapeStyle<>.background.getter
+ShapeStyle == Color .red
+   Self.E : static Color.red.getter
+   plain  : static ShapeStyle<>.red.getter
+   assoc  : static ShapeStyle<>.red.getter
+   assocSelf: static ShapeStyle<>.red.getter
+ShapeStyle == Color .white
+   Self.E : static Color.white.getter
+   plain  : static ShapeStyle<>.white.getter
+   assoc  : static ShapeStyle<>.white.getter
+   assocSelf: static ShapeStyle<>.white.getter
+ShapeStyle == Color .yellow
+   Self.E : static Color.yellow.getter
+   plain  : static ShapeStyle<>.yellow.getter
+   assoc  : static ShapeStyle<>.yellow.getter
+   assocSelf: static ShapeStyle<>.yellow.getter
+ShapeStyle == HierarchicalShapeStyle .primary
+   Self.E : static HierarchicalShapeStyle.primary.getter
+   plain  : static ShapeStyle<>.primary.getter
+   assoc  : static ShapeStyle<>.primary.getter
+   assocSelf: static ShapeStyle<>.primary.getter
+ShapeStyle == HierarchicalShapeStyle .secondary
+   Self.E : static HierarchicalShapeStyle.secondary.getter
+   plain  : static ShapeStyle<>.secondary.getter
+   assoc  : static ShapeStyle<>.secondary.getter
+   assocSelf: static ShapeStyle<>.secondary.getter
+ShapeStyle == Material .bar
+   Self.E : static Material.bar.getter
+   plain  : static ShapeStyle<>.bar.getter
+   assoc  : static ShapeStyle<>.bar.getter
+   assocSelf: static ShapeStyle<>.bar.getter
+ShapeStyle == Material .regularMaterial
+   Self.E : static ShapeStyle<>.regularMaterial.getter
+   plain  : static ShapeStyle<>.regularMaterial.getter
+   assoc  : static ShapeStyle<>.regularMaterial.getter
+   assocSelf: static ShapeStyle<>.regularMaterial.getter
+SymbolEffect == BounceSymbolEffect .bounce
+   Self.E : static SymbolEffect<>.bounce.getter
+   plain  : static SymbolEffect<>.bounce.getter
+   assoc  : static SymbolEffect<>.bounce.getter
+   assocSelf: static SymbolEffect<>.bounce.getter
+ToggleStyle == SwitchToggleStyle .switch
+   Self.E : static ToggleStyle<>.switch.getter
+   plain  : static ToggleStyle<>.switch.getter
+   assoc  : static ToggleStyle<>.switch.getter
+   assocSelf: static ToggleStyle<>.switch.getter
+Transition == OpacityTransition .opacity
+   Self.E : static Transition<>.opacity.getter
+   plain  : static Transition<>.opacity.getter
+   assoc  : static Transition<>.opacity.getter
+   assocSelf: static Transition<>.opacity.getter
+Transition == ScaleTransition .scale
+   Self.E : static Transition<>.scale.getter
+   plain  : static Transition<>.scale.getter
+   assoc  : static Transition<>.scale.getter
+   assocSelf: static Transition<>.scale.getter
