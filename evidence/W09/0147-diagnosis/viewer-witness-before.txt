@@ -1,0 +1,5 @@
+alignment: 161 declared names of the app, 1073 word pairs, 155 name classes; 14 lines whose token shapes differ between A and C
+witness table Pane: Identifiable module App differs:
+    Mode A: protocol witness for Swift.Identifiable.id.getter : A.ID  <-  app Workspace:13 App.Pane.id.getter : Foundation.UUID
+    Mode C: protocol witness for Swift.Identifiable.id.getter : A.ID  <-  no callee
+witnesses: 20 witness tables, 77 entries in Mode A compared, 23 of them witnessed by the app's own declarations

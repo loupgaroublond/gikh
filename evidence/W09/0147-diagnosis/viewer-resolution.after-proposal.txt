@@ -1,0 +1,58 @@
+alignment: 161 declared names of the app, 1073 word pairs, 155 name classes; 14 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 8 references
+DocumentWindow:61: differs
+    Mode A only: #EnvironmentValues.layoutDirection
+    Mode A only: SwiftUI.EnvironmentValues.layoutDirection.getter : SwiftUI.LayoutDirection
+    Mode A only: key path getter for SwiftUI.EnvironmentValues.layoutDirection : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode A only: key path setter for SwiftUI.EnvironmentValues.layoutDirection : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode C only: #EnvironmentValues.אויסלײג־ריכטונג
+    Mode C only: (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג.getter : SwiftUI.LayoutDirection
+    Mode C only: key path getter for (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode C only: key path setter for (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+FileTree:24: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+    Mode C only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileTree:25: differs
+    Mode A only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+FileTree:26: differs
+    Mode A only: #Optional.some!enumelt
+    Mode A only: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+KeywordList:9: differs
+    Mode A only: #Character.isNewline
+    Mode A only: Swift.Character.isNewline.getter : Swift.Bool
+    Mode A only: key path getter for Swift.Character.isNewline : Swift.Bool : Swift.Character
+    Mode C only: #Character.איז־שורהבראָך
+    Mode C only: (extension):Swift.Character.איז־שורהבראָך.getter : Swift.Bool
+    Mode C only: key path getter for (extension):Swift.Character.איז־שורהבראָך : Swift.Bool : Swift.Character
+PaneViews:65: differs
+    Mode A only: #EnvironmentValues.layoutDirection
+    Mode A only: SwiftUI.EnvironmentValues.layoutDirection.getter : SwiftUI.LayoutDirection
+    Mode A only: key path getter for SwiftUI.EnvironmentValues.layoutDirection : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode A only: key path setter for SwiftUI.EnvironmentValues.layoutDirection : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode C only: #EnvironmentValues.אויסלײג־ריכטונג
+    Mode C only: (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג.getter : SwiftUI.LayoutDirection
+    Mode C only: key path getter for (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode C only: key path setter for (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+SourceDocument:22: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+SourceDocument:29: differs
+    Mode A only: __C.NSFileWrapper.__allocating_init(regularFileWithContents: Foundation.Data) -> __C.NSFileWrapper
+    Mode C only: #FileWrapper.init!initializer.foreign
+    Mode C only: Foundation.Data._bridgeToObjectiveC() -> __C.NSData
+SourceTextView:72: differs
+    Mode A only: __C.NSMutableAttributedString.__allocating_init(string: Swift.String, attributes: [__C.NSAttributedStringKey : Any]?) -> __C.NSMutableAttributedString
+    Mode C only: #NSAttributedString.init!initializer.foreign
+    Mode C only: (extension):Swift.Dictionary._bridgeToObjectiveC() -> __C.NSDictionary
+    Mode C only: (extension):Swift.String._bridgeToObjectiveC() -> __C.NSString
+SourceTextView:79: differs
+    Mode C only: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+SourceTextView:81: differs
+    Mode C only: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+resolution: 1543 references on 354 lines of Mode A compared (Mode C: 1555); default-argument references left out: A 19, C 5

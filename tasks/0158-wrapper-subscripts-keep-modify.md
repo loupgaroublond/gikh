@@ -1,0 +1,20 @@
++++
+id = "0158"
+title = "Wrapper subscripts and properties have no modify accessor: a default expression can run twice under +="
+status = "open"
+waypoint = "W09"
+kind = "bug"
+priority = 2
+owner = ""
+depends_on = []
+created = 2026-12-02T07:05:00Z
+updated = 2026-12-02T07:05:00Z
+evidence = ["evidence/W09/0147-0153-diagnosis-report.md"]
+closed_reason = ""
++++
+
+## Acceptance criteria
+
+Diagnosis report §8 item T3 (class SUBSCRIPT-MODIFY, 1 line): the wrapper of `Dictionary.subscript(_:default:)` has get and set only.
+
+- Tests first: under `+=` through the wrapper the default expression runs once, as through the original; decide the wrapper form (`_modify`, or `unsafeAddress`-free forwarding) and say which other wrappers need it.

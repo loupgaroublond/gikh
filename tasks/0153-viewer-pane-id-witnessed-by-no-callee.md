@@ -19,3 +19,7 @@ Check W09e.12 with task 0145 merged: `Pane: Identifiable`: the witness of `Ident
 
 - Say what witnesses the requirement in Mode C (a stored property read directly, a wrapper, a default) and whether the program means the same; if not, fix the transpiler, tests first; if the check's comparison is at fault, propose a lock change to `scripts/examples/check-12.sh`.
 - W09e.12 passes.
+
+## Notes
+
+2026-12-02: diagnosed (same report, §6): Mode C's witness is the same stored `id` at Workspace:13; its getter is inlined into the witness thunk because uses of `אײַדי` go through the library's `Identifiable` wrapper, and the helper only recognises callees. The fix is in the comparison (proposed lock change P4), not in the transpiler.

@@ -1,0 +1,2 @@
+alignment: 100 declared names of the app, 663 word pairs, 98 name classes; 15 lines whose token shapes differ between A and C
+witnesses: 37 witness tables, 135 entries in Mode A compared, 38 of them witnessed by the app's own declarations

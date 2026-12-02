@@ -1,0 +1,106 @@
+alignment: 161 declared names of the app, 1073 word pairs, 155 name classes; 14 lines whose token shapes differ between A and C
+DocumentWindow:14: differs
+    Mode A only: closure #1 () -> <<opaque return type of (extension):SwiftUI.View.navigationSplitViewColumnWidth(min: CoreGraphics.CGFloat?, ideal: CoreGraphics.CGFloat, max: CoreGraphics.CGFloat?) -> some>>.0 in App.DocumentWindow.body.getter : some
+    Mode C only: closure #1 () -> <<opaque return type of (extension):SwiftUI.View.נאַוויגאַציע־צעשפּאַלטן־בליק־זײַל־ברײט(מינימום: CoreGraphics.CGFloat?, אידעאַל: CoreGraphics.CGFloat, מאַקסימום: CoreGraphics.CGFloat?) -> some>>.0 in App.DocumentWindow.body.getter : some
+DocumentWindow:20: differs
+    Mode A only: closure #3 () -> SwiftUI.ToolbarItemGroup<SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0}>> in App.DocumentWindow.body.getter : some
+    Mode C only: closure #3 () -> SwiftUI.ToolbarItemGroup<SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0}>> in App.DocumentWindow.body.getter : some
+DocumentWindow:21: differs
+    Mode A only: closure #1 () -> SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0}> in closure #3 () -> SwiftUI.ToolbarItemGroup<SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0}>> in App.DocumentWindow.body.getter : some
+    Mode C only: closure #1 () -> SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0}> in closure #3 () -> SwiftUI.ToolbarItemGroup<SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0}>> in App.DocumentWindow.body.getter : some
+DocumentWindow:22: differs
+    Mode A only: closure #1 @Swift.MainActor () -> () in closure #1 () -> SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0}> in closure #3 () -> SwiftUI.ToolbarItemGroup<SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0}>> in App.DocumentWindow.body.getter : some
+    Mode C only: closure #1 @Swift.MainActor () -> () in closure #1 () -> SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0}> in closure #3 () -> SwiftUI.ToolbarItemGroup<SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0}>> in App.DocumentWindow.body.getter : some
+DocumentWindow:26: differs
+    Mode A only: closure #2 @Swift.MainActor () -> () in closure #1 () -> SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0}> in closure #3 () -> SwiftUI.ToolbarItemGroup<SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0}>> in App.DocumentWindow.body.getter : some
+    Mode C only: closure #2 @Swift.MainActor () -> () in closure #1 () -> SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0}> in closure #3 () -> SwiftUI.ToolbarItemGroup<SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0}>> in App.DocumentWindow.body.getter : some
+DocumentWindow:38: differs
+    Mode C only: static SwiftUI.Alignment.center.getter : SwiftUI.Alignment
+DocumentWindow:61: differs
+    Mode A only: #EnvironmentValues.layoutDirection
+    Mode A only: SwiftUI.EnvironmentValues.layoutDirection.getter : SwiftUI.LayoutDirection
+    Mode A only: key path getter for SwiftUI.EnvironmentValues.layoutDirection : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode A only: key path setter for SwiftUI.EnvironmentValues.layoutDirection : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode C only: #EnvironmentValues.אויסלײג־ריכטונג
+    Mode C only: (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג.getter : SwiftUI.LayoutDirection
+    Mode C only: key path getter for (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode C only: key path setter for (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+FileTree:24: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+    Mode C only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileTree:25: differs
+    Mode A only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+FileTree:26: differs
+    Mode A only: #Optional.some!enumelt
+    Mode A only: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+KeywordList:9: differs
+    Mode A only: #Character.isNewline
+    Mode A only: Swift.Character.isNewline.getter : Swift.Bool
+    Mode A only: key path getter for Swift.Character.isNewline : Swift.Bool : Swift.Character
+    Mode C only: #Character.איז־שורהבראָך
+    Mode C only: (extension):Swift.Character.איז־שורהבראָך.getter : Swift.Bool
+    Mode C only: key path getter for (extension):Swift.Character.איז־שורהבראָך : Swift.Bool : Swift.Character
+PaneViews:8: differs
+    Mode A only: closure #1 () -> SwiftUI.ForEach<[App.Pane], Foundation.UUID, <<opaque return type of (extension):SwiftUI.View.frame(minWidth: CoreGraphics.CGFloat?, idealWidth: CoreGraphics.CGFloat?, maxWidth: CoreGraphics.CGFloat?, minHeight: CoreGraphics.CGFloat?, idealHeight: CoreGraphics.CGFloat?, maxHeight: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> some>>.0> in App.PaneSplitView.body.getter : some
+    Mode C only: closure #1 () -> SwiftUI.ForEach<[App.Pane], Foundation.UUID, <<opaque return type of (extension):SwiftUI.View.ראַם(מינימום־ברײט: CoreGraphics.CGFloat?, אידעאַל־ברײט: CoreGraphics.CGFloat?, מאַקסימום־ברײט: CoreGraphics.CGFloat?, מינימום־הײך: CoreGraphics.CGFloat?, אידעאַל־הײך: CoreGraphics.CGFloat?, מאַקסימום־הײך: CoreGraphics.CGFloat?, אויסגלײַכונג: SwiftUI.Alignment) -> some>>.0> in App.PaneSplitView.body.getter : some
+PaneViews:9: differs
+    Mode A only: closure #1 (App.Pane) -> <<opaque return type of (extension):SwiftUI.View.frame(minWidth: CoreGraphics.CGFloat?, idealWidth: CoreGraphics.CGFloat?, maxWidth: CoreGraphics.CGFloat?, minHeight: CoreGraphics.CGFloat?, idealHeight: CoreGraphics.CGFloat?, maxHeight: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> some>>.0 in closure #1 () -> SwiftUI.ForEach<[App.Pane], Foundation.UUID, <<opaque return type of (extension):SwiftUI.View.frame(minWidth: CoreGraphics.CGFloat?, idealWidth: CoreGraphics.CGFloat?, maxWidth: CoreGraphics.CGFloat?, minHeight: CoreGraphics.CGFloat?, idealHeight: CoreGraphics.CGFloat?, maxHeight: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> some>>.0> in App.PaneSplitView.body.getter : some
+    Mode C only: closure #1 (App.Pane) -> <<opaque return type of (extension):SwiftUI.View.ראַם(מינימום־ברײט: CoreGraphics.CGFloat?, אידעאַל־ברײט: CoreGraphics.CGFloat?, מאַקסימום־ברײט: CoreGraphics.CGFloat?, מינימום־הײך: CoreGraphics.CGFloat?, אידעאַל־הײך: CoreGraphics.CGFloat?, מאַקסימום־הײך: CoreGraphics.CGFloat?, אויסגלײַכונג: SwiftUI.Alignment) -> some>>.0 in closure #1 () -> SwiftUI.ForEach<[App.Pane], Foundation.UUID, <<opaque return type of (extension):SwiftUI.View.ראַם(מינימום־ברײט: CoreGraphics.CGFloat?, אידעאַל־ברײט: CoreGraphics.CGFloat?, מאַקסימום־ברײט: CoreGraphics.CGFloat?, מינימום־הײך: CoreGraphics.CGFloat?, אידעאַל־הײך: CoreGraphics.CGFloat?, מאַקסימום־הײך: CoreGraphics.CGFloat?, אויסגלײַכונג: SwiftUI.Alignment) -> some>>.0> in App.PaneSplitView.body.getter : some
+PaneViews:15: differs
+    Mode A only: closure #1 () -> () in closure #1 (App.Pane) -> <<opaque return type of (extension):SwiftUI.View.frame(minWidth: CoreGraphics.CGFloat?, idealWidth: CoreGraphics.CGFloat?, maxWidth: CoreGraphics.CGFloat?, minHeight: CoreGraphics.CGFloat?, idealHeight: CoreGraphics.CGFloat?, maxHeight: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> some>>.0 in closure #1 () -> SwiftUI.ForEach<[App.Pane], Foundation.UUID, <<opaque return type of (extension):SwiftUI.View.frame(minWidth: CoreGraphics.CGFloat?, idealWidth: CoreGraphics.CGFloat?, maxWidth: CoreGraphics.CGFloat?, minHeight: CoreGraphics.CGFloat?, idealHeight: CoreGraphics.CGFloat?, maxHeight: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> some>>.0> in App.PaneSplitView.body.getter : some
+    Mode C only: closure #1 () -> () in closure #1 (App.Pane) -> <<opaque return type of (extension):SwiftUI.View.ראַם(מינימום־ברײט: CoreGraphics.CGFloat?, אידעאַל־ברײט: CoreGraphics.CGFloat?, מאַקסימום־ברײט: CoreGraphics.CGFloat?, מינימום־הײך: CoreGraphics.CGFloat?, אידעאַל־הײך: CoreGraphics.CGFloat?, מאַקסימום־הײך: CoreGraphics.CGFloat?, אויסגלײַכונג: SwiftUI.Alignment) -> some>>.0 in closure #1 () -> SwiftUI.ForEach<[App.Pane], Foundation.UUID, <<opaque return type of (extension):SwiftUI.View.ראַם(מינימום־ברײט: CoreGraphics.CGFloat?, אידעאַל־ברײט: CoreGraphics.CGFloat?, מאַקסימום־ברײט: CoreGraphics.CGFloat?, מינימום־הײך: CoreGraphics.CGFloat?, אידעאַל־הײך: CoreGraphics.CGFloat?, מאַקסימום־הײך: CoreGraphics.CGFloat?, אויסגלײַכונג: SwiftUI.Alignment) -> some>>.0> in App.PaneSplitView.body.getter : some
+PaneViews:16: differs
+    Mode A only: closure #2 () -> () in closure #1 (App.Pane) -> <<opaque return type of (extension):SwiftUI.View.frame(minWidth: CoreGraphics.CGFloat?, idealWidth: CoreGraphics.CGFloat?, maxWidth: CoreGraphics.CGFloat?, minHeight: CoreGraphics.CGFloat?, idealHeight: CoreGraphics.CGFloat?, maxHeight: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> some>>.0 in closure #1 () -> SwiftUI.ForEach<[App.Pane], Foundation.UUID, <<opaque return type of (extension):SwiftUI.View.frame(minWidth: CoreGraphics.CGFloat?, idealWidth: CoreGraphics.CGFloat?, maxWidth: CoreGraphics.CGFloat?, minHeight: CoreGraphics.CGFloat?, idealHeight: CoreGraphics.CGFloat?, maxHeight: CoreGraphics.CGFloat?, alignment: SwiftUI.Alignment) -> some>>.0> in App.PaneSplitView.body.getter : some
+    Mode C only: closure #2 () -> () in closure #1 (App.Pane) -> <<opaque return type of (extension):SwiftUI.View.ראַם(מינימום־ברײט: CoreGraphics.CGFloat?, אידעאַל־ברײט: CoreGraphics.CGFloat?, מאַקסימום־ברײט: CoreGraphics.CGFloat?, מינימום־הײך: CoreGraphics.CGFloat?, אידעאַל־הײך: CoreGraphics.CGFloat?, מאַקסימום־הײך: CoreGraphics.CGFloat?, אויסגלײַכונג: SwiftUI.Alignment) -> some>>.0 in closure #1 () -> SwiftUI.ForEach<[App.Pane], Foundation.UUID, <<opaque return type of (extension):SwiftUI.View.ראַם(מינימום־ברײט: CoreGraphics.CGFloat?, אידעאַל־ברײט: CoreGraphics.CGFloat?, מאַקסימום־ברײט: CoreGraphics.CGFloat?, מינימום־הײך: CoreGraphics.CGFloat?, אידעאַל־הײך: CoreGraphics.CGFloat?, מאַקסימום־הײך: CoreGraphics.CGFloat?, אויסגלײַכונג: SwiftUI.Alignment) -> some>>.0> in App.PaneSplitView.body.getter : some
+PaneViews:18: differs
+    Mode C only: static SwiftUI.Alignment.center.getter : SwiftUI.Alignment
+PaneViews:34: differs
+    Mode C only: static SwiftUI.HorizontalAlignment.center.getter : SwiftUI.HorizontalAlignment
+PaneViews:39: differs
+    Mode A only: closure #2 () -> <<opaque return type of (extension):SwiftUI.View.allowsHitTesting(Swift.Bool) -> some>>.0 in App.PaneView.body.getter : some
+    Mode C only: closure #2 () -> <<opaque return type of (extension):SwiftUI.View.דערלויבט־אָנריר־טעסטירנדיק(Swift.Bool) -> some>>.0 in App.PaneView.body.getter : some
+    Mode C only: static SwiftUI.Alignment.center.getter : SwiftUI.Alignment
+PaneViews:47: differs
+    Mode A only: closure #1 () -> SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.foregroundStyle<A where A1: SwiftUI.ShapeStyle>(A1) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.truncationMode(SwiftUI.Text.TruncationMode) -> some>>.0, SwiftUI.Spacer, <<opaque return type of (extension):SwiftUI.View.help(SwiftUI.LocalizedStringKey) -> some>>.0}> in App.PaneView.(header).getter : some
+    Mode C only: closure #1 () -> SwiftUI.TupleContent<Pack{<<opaque return type of (extension):SwiftUI.View.פֿאָרגרונט־סטיל<A where A1: SwiftUI.ShapeStyle>(A1) -> some>>.0, <<opaque return type of (extension):SwiftUI.View.אָפּהאַקונג־מאָדוס(SwiftUI.Text.TruncationMode) -> some>>.0, SwiftUI.Spacer, <<opaque return type of (extension):SwiftUI.View.הילף(SwiftUI.LocalizedStringKey) -> some>>.0}> in App.PaneView.(header).getter : some
+    Mode C only: static SwiftUI.VerticalAlignment.center.getter : SwiftUI.VerticalAlignment
+PaneViews:62: differs
+    Mode C only: static SwiftUI.Edge.Set.all.getter : SwiftUI.Edge.Set
+PaneViews:65: differs
+    Mode A only: #EnvironmentValues.layoutDirection
+    Mode A only: SwiftUI.EnvironmentValues.layoutDirection.getter : SwiftUI.LayoutDirection
+    Mode A only: key path getter for SwiftUI.EnvironmentValues.layoutDirection : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode A only: key path setter for SwiftUI.EnvironmentValues.layoutDirection : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode C only: #EnvironmentValues.אויסלײג־ריכטונג
+    Mode C only: (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג.getter : SwiftUI.LayoutDirection
+    Mode C only: key path getter for (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+    Mode C only: key path setter for (extension):SwiftUI.EnvironmentValues.אויסלײג־ריכטונג : SwiftUI.LayoutDirection : SwiftUI.EnvironmentValues
+SourceDocument:22: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+SourceDocument:29: differs
+    Mode A only: __C.NSFileWrapper.__allocating_init(regularFileWithContents: Foundation.Data) -> __C.NSFileWrapper
+    Mode C only: #FileWrapper.init!initializer.foreign
+    Mode C only: Foundation.Data._bridgeToObjectiveC() -> __C.NSData
+SourceTextView:72: differs
+    Mode A only: __C.NSMutableAttributedString.__allocating_init(string: Swift.String, attributes: [__C.NSAttributedStringKey : Any]?) -> __C.NSMutableAttributedString
+    Mode C only: #NSAttributedString.init!initializer.foreign
+    Mode C only: (extension):Swift.Dictionary._bridgeToObjectiveC() -> __C.NSDictionary
+    Mode C only: (extension):Swift.String._bridgeToObjectiveC() -> __C.NSString
+SourceTextView:79: differs
+    Mode C only: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+SourceTextView:81: differs
+    Mode C only: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+SyntaxHighlighter:51: differs
+    Mode A only: (extension):Swift.Collection< where A.Indices == Swift.DefaultIndices<A>>.indices.getter : Swift.DefaultIndices<A>
+    Mode C only: generic specialization <serialized, Swift.String.UnicodeScalarView> of (extension):Swift.Collection< where A.Indices == Swift.DefaultIndices<A>>.indices.getter : Swift.DefaultIndices<A>
+Workspace:45: differs
+    Mode C only: static Foundation.Locale.current.getter : Foundation.Locale
+    Mode C only: static Foundation.Locale.current.getter : Foundation.Locale
+resolution: 1543 references on 354 lines of Mode A compared (Mode C: 1563); default-argument references left out: A 19, C 5
