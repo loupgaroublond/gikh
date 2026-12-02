@@ -3727,3 +3727,26 @@ Newest entries are at the bottom. IDs are never reused.
   the 8 lines leave W09x.11 is the implementer's to show.
 - **Incident:** the lane reports one `rm -r` on a variable path refused by the permission
   system; it overwrote the files in place instead and removed later ones by literal path.
+
+## D-0128 — After the cut-off of 08:00Z: three lanes, not four; D-0126 is being amended
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator
+- **What happened:** with four lanes (D-0121) the usage allowance of the window that began about
+  06:20Z was gone by 08:00Z. impl-0146, impl-0151, impl-0163 and tests-0157 were cut off
+  mid-work; no report had a final verdict. The window reset at 11:20Z.
+- **Decision:** until 16:20Z I run at most three lanes, and from then one (D-0110), as the user
+  said. Three because the cut-off costs a restart of every lane, and the three implementers
+  are the ones near their end. They were resumed at 11:21Z from their own transcripts;
+  tests-0157 waits for the first of them to deliver. This is narrower than the user allowed
+  (four); it is my reading of what "faster" is for.
+- **D-0126 needs an amendment, not yet written:** impl-0163 found before the cut-off that the
+  rule as decided makes call forms silently wrong that are right at the head
+  (`Type.init(…)`, implicit `.init(…)`, `Self(…)` and `self.init(…)` inside the extension, the
+  initializer reference): the own initializer loses its Yiddish labels while those calls keep
+  them. My answer to the lane: extend the rule to every form that names the type; an implicit
+  `.init(…)` is refused loudly where the tool cannot tell the type, in the declaring file and,
+  if no locked golden or facts format has to change, across the target; otherwise the
+  cross-file case is documented as a known regression and becomes a condition of `w09-done`
+  under task 0167. A false refusal is acceptable, a silent difference is not. The amendment
+  follows the lane's report.
