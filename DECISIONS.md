@@ -4058,3 +4058,38 @@ Newest entries are at the bottom. IDs are never reused.
 - **Either way** the corner is bounded here: after this evaluation it is implemented once and
   the remaining cases are written down as limits (question I11 asks the user how far to go).
 - **Meanwhile** the merged rule of `7e0039ee` stays; no example app has the case.
+
+## D-0139 — The own-initializer corner is settled: an English-labelled twin (D-0133 and D-0137 withdrawn; D-0126 and D-0131 points 1 to 3 replaced)
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on `evidence/W08/0183-twin-report.md` and
+  `evidence/W08/0183-table.md` (tests-0183, the evaluation D-0138 ordered)
+- **Measured, on 108 rows** (the 83 probe programs of the five reports and 20 new ones aimed
+  at the twin): right 82 (head 27), loud 12 (head 56), silently different within one target
+  4 (head 14; the refusal rule 10). No target-facts change, no locked test to change; the five
+  example apps convert identically; the full suite fails only in the tests red by design.
+- **Decision:**
+  1. For every initializer declared directly in an extension (of anything; what is extended is
+     not looked at) any of whose labels is a label of a variadic initializer entry, Mode C
+     writes, beside the declaration as it stands, a twin on the same line with the entry
+     labels in English that forwards to it. A call rule B writes with English labels then has
+     the candidates of the English call; a call rule B does not recognise keeps its Yiddish
+     labels and still finds the program's initializer. Nothing is refused.
+  2. Rule B additionally recognises `T.self.init(…)` and `(T)(…)`.
+  3. An own initializer with a variadic parameter cannot be forwarded: `#error` in the twin's
+     place, naming the remedy (another label, or a static factory).
+  4. Gone: the own-initializer label rewriting, the refusal of implicit `.init`, the label
+     `gikh_writeTheTypeNameBeforeInit_task0163`; and the refusals of D-0133 and D-0137 with
+     their two target facts, which were never implemented.
+- **Not taken:** the lane's variant E1 (an implicit `.init` with entry labels written in
+  English when the program has an own initializer with one of them). It turns three of the
+  four silent programs right and two valid programs loud; narrowed to twinned initializers it
+  would need target facts again.
+- **Documented limits, and here the corner ends (D-0138 point 3):** a call form rule B does
+  not recognise (an implicit `.init`, a metatype value) where the English picks the
+  framework's variadic initializer over a lower-ranked own initializer with the same labels
+  (probes h01, x16, x18, x21); a declaration in an English module the target imports (m5).
+  To be written into `docs/b-to-c.md` with the implementation. Question I11 stays open for
+  the user.
+- **Tasks:** 0183 carries the tests and the implementation; 0175 is closed unimplemented; its
+  69 held tests and lock-change patches (`evidence/W08/0172-*`) are not used.

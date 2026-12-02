@@ -1,16 +1,16 @@
 +++
 id = "0175"
 title = "B→C refuses an own initializer in an extension of a library type with a variadic initializer that shares a label with it (D-0133)"
-status = "open"
+status = "wontfix"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-02T13:36:00Z
-updated = 2026-12-02T17:12:00Z
+updated = 2026-12-02T18:20:00Z
 evidence = ["evidence/W08/0171-tests-report.md", "evidence/W08/0172-tests-report.md", "evidence/W09/review-28-0146-0151-0163.md"]
-closed_reason = ""
+closed_reason = "Withdrawn by D-0139: review 29 found ten more silent programs under the refusal rule; the English-labelled twin (task 0183) replaces it. Never implemented; its held tests were not locked."
 +++
 
 ## Acceptance criteria

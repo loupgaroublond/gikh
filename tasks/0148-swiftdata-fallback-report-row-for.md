@@ -9,7 +9,7 @@ owner = ""
 depends_on = []
 created = 2026-12-02T04:10:00Z
 updated = 2026-12-02T17:42:00Z
-evidence = ["evidence/W09/swiftdata-checks-first-run.log", "evidence/W09/0148-fallbacks-table.log"]
+evidence = ["evidence/W09/swiftdata-checks-first-run.log", "evidence/W09/0148-fallbacks-table.log", "evidence/W09/0148-trial.log"]
 closed_reason = ""
 +++
 
@@ -31,3 +31,10 @@ only on the missing table in PROGRESS.md.
 2026-12-02T17:42Z: the table is in PROGRESS.md (from the check's own counts, with the class `key-path` of D-0136); W09a.10 and
 W09e.10 pass. Still failing on rows without a Latin token: swiftui 3 (`keyPath`), charts 5 (`keyPath`),
 swiftdata 1 (`for`).
+
+2026-12-02T18:20Z: cause found. The report is right; the check's tokenizer skips every word of the keyword table, so it
+misses `for`, `keyPath` and `in` where they are argument labels reaching a framework API (`(for: …)`,
+`[keyPath: …]`, and a requirement's declaration `func path(in bounds: …)`). Proposed lock change:
+`evidence/W09/0148-proposed-lock-change/fallbacks.py.patch`. Trial from a scratch copy: all five apps
+pass (`evidence/W09/0148-trial.log`). Its author is the orchestrator, so it needs an independent review
+before it is applied (to be D-0140).

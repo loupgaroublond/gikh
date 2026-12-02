@@ -1,0 +1,22 @@
+Trial of the proposed change of scripts/examples/fallbacks.py (orchestrator, 2026-12-02T18:20Z, head c5959250):
+the helper directory copied to scratch, the patch applied there, check-10.sh run from the copy with GIKH_ROOT at the tree; the locked file is unchanged.
+== cli
+cli: every fallback is reported with its class and task, nothing is hidden, and PROGRESS.md records requirement 14/3, variadic 16/2, macro 1/1, key-path 2/2
+evidence: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.InejDu/evidence/cli/fallbacks.tsv, /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.InejDu/evidence/cli/fallbacks-summary.txt
+W09a.10: every English fallback of Examples/cli's Mode C is reported by class and task, none is hidden, PROGRESS.md records the counts
+== swiftui
+swiftui: every fallback is reported with its class and task, nothing is hidden, and PROGRESS.md records requirement 24/6, macro 15/3, builtin-label 2/1, tuple-label 1/1, attribute 1/1, key-path 1/1
+evidence: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.y94YaO/evidence/swiftui/fallbacks.tsv, /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.y94YaO/evidence/swiftui/fallbacks-summary.txt
+W09b.10: every English fallback of Examples/swiftui's Mode C is reported by class and task, none is hidden, PROGRESS.md records the counts
+== charts
+charts: every fallback is reported with its class and task, nothing is hidden, and PROGRESS.md records requirement 18/3, macro 13/3, builtin-label 5/1
+evidence: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.v2FmMM/evidence/charts/fallbacks.tsv, /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.v2FmMM/evidence/charts/fallbacks-summary.txt
+W09c.10: every English fallback of Examples/charts's Mode C is reported by class and task, none is hidden, PROGRESS.md records the counts
+== swiftdata
+swiftdata: every fallback is reported with its class and task, nothing is hidden, and PROGRESS.md records requirement 10/2, variadic 3/3, macro 40/11, macro-argument 15/7, key-path 8/3
+evidence: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.SMuIlj/evidence/swiftdata/fallbacks.tsv, /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.SMuIlj/evidence/swiftdata/fallbacks-summary.txt
+W09d.10: every English fallback of Examples/swiftdata's Mode C is reported by class and task, none is hidden, PROGRESS.md records the counts
+== viewer
+viewer: every fallback is reported with its class and task, nothing is hidden, and PROGRESS.md records requirement 17/9, enum-case-pattern 1/1, macro 4/3, key-path 3/2
+evidence: /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.xOKYFl/evidence/viewer/fallbacks.tsv, /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/gikh-w09.xOKYFl/evidence/viewer/fallbacks-summary.txt
+W09e.10: every English fallback of Examples/viewer's Mode C is reported by class and task, none is hidden, PROGRESS.md records the counts
