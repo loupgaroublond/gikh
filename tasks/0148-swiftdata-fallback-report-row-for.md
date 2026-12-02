@@ -8,7 +8,7 @@ priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-02T04:10:00Z
-updated = 2026-12-02T04:10:00Z
+updated = 2026-12-02T05:20:00Z
 evidence = ["evidence/W09/swiftdata-checks-first-run.log"]
 closed_reason = ""
 +++
@@ -20,3 +20,10 @@ Check W09d.10 on the converted `Examples/swiftdata` (D-0117) has two problems. (
 - Decide which side is right for a keyword used as an argument label and say why; fix the report, or propose a lock change to `scripts/examples/check-10.sh`, tests first either way.
 - The orchestrator adds the table to PROGRESS.md from the check's own counts once (1) is settled (swiftdata today: requirement 10/2, variadic 3/3, macro 40/11, macro-argument 15/7).
 - W09d.10 passes for swiftdata.
+
+## Notes
+
+2026-12-02: the same problem with other tokens on two more apps: swiftui has 3 report rows
+(first `Styling:29: keyPath`), charts 5 (first `ExplorerScreen:35: keyPath`). `keyPath` is not a
+keyword, so the cause may differ from the `for` row: look at each. cli and viewer fail W09x.10
+only on the missing table in PROGRESS.md.

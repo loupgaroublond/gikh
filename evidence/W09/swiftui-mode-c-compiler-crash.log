@@ -1,0 +1,36 @@
+Please submit a bug report (https://swift.org/contributing/#reporting-bugs) and include the crash backtrace.
+Stack dump:
+0.	Program arguments: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend -frontend -emit-sil c/_GikhImplicitImports.swift c/ContentView.swift c/Models.swift c/PlateStudioView.swift c/RecipeBookApp.swift c/RecipeDetailView.swift c/RecipeEditorView.swift c/RecipeStore.swift c/Styling.swift -supplementary-output-file-map  -target arm64-apple-macosx27.0.0 -Xllvm -aarch64-use-tbi -enable-objc-interop -stack-check -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -I debug -no-color-diagnostics -X
+1.	Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+2.	Compiling with the current language version
+3.	While evaluating request ExecuteSILPipelineRequest(Run pipelines { Mandatory Diagnostic Passes + Enabling Optimization Passes } on SIL for App)
+4.	While running pass #10401 SILModuleTransform "MandatoryInlining".
+5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"
+Stack dump without symbol names (ensure you have llvm-symbolizer in your PATH or set the environment var `LLVM_SYMBOLIZER_PATH` to point to it):
+0  swift-frontend           0x000000010b0cabb8 llvm::sys::PrintStackTrace(llvm::raw_ostream&, int) + 56
+1  swift-frontend           0x000000010b0c8714 llvm::sys::RunSignalHandlers() + 172
+2  swift-frontend           0x000000010b0cb190 SignalHandler(int, __siginfo*, void*) + 356
+3  libsystem_platform.dylib 0x0000000184ba4144 _sigtramp + 56
+4  swift-frontend           0x00000001056e4984 swift::serialization::ModularizationError::diagnose(swift::ModuleFile const*, swift::DiagnosticBehavior) const + 4600
+5  swift-frontend           0x0000000105719c5c llvm::Error llvm::handleErrorImpl<swift::ModuleFile::diagnoseModularizationError(llvm::Error, swift::DiagnosticBehavior) const::$_0&, swift::ModuleFile::diagnoseModularizationError(llvm::Error, swift::DiagnosticBehavior) const::$_1, swift::ModuleFile::diagnoseModularizationError(llvm::Error, swift::DiagnosticBehavior) const::$_2>(std::__1::unique_ptr<llvm::ErrorInfoBase, std::__1::default_delete<llvm::ErrorInfoBase>>, swift::ModuleFile::diagnoseModularizationError(llvm::Error, swift::DiagnosticBehavior) const::$_0&, swift::ModuleFile::diagnoseModu
+6  swift-frontend           0x00000001056e5850 swift::ModuleFile::diagnoseModularizationError(llvm::Error, swift::DiagnosticBehavior) const + 320
+7  swift-frontend           0x00000001056e30ac swift::ModuleFile::diagnoseFatal(llvm::Error) const + 180
+8  swift-frontend           0x00000001056e2fec swift::ModuleFile::fatal(llvm::Error) const + 44
+9  swift-frontend           0x00000001056eba80 swift::ModuleFile::getGenericSignatureChecked(llvm::PointerEmbeddedInt<unsigned int, 31>) + 0
+10 swift-frontend           0x000000010572cc00 swift::SILDeserializer::readSILInstruction(swift::SILFunction*, swift::SILBuilder&, unsigned int, llvm::SmallVectorImpl<unsigned long long>&) + 10868
+11 swift-frontend           0x0000000105727e84 swift::SILDeserializer::readSILFunctionChecked(llvm::PointerEmbeddedInt<unsigned int, 31>, swift::SILFunction*, llvm::StringRef, bool, bool, bool) + 5584
+12 swift-frontend           0x0000000105739dfc swift::SILDeserializer::lookupSILFunction(swift::SILFunction*, bool) + 476
+13 swift-frontend           0x00000001058a2688 swift::SILModule::loadFunction(swift::SILFunction*, swift::SILModule::LinkingMode) + 92
+14 swift-frontend           0x0000000105da3848 runOnFunctionRecursively(swift::SILOptFunctionBuilder&, swift::SwiftPassInvocation*, swift::SILFunction*, swift::FullApplySite, llvm::DenseSet<swift::SILFunction*, llvm::DenseMapInfo<swift::SILFunction*, void>>&, llvm::ImmutableSet<swift::SILFunction*, llvm::ImutContainerInfo<swift::SILFunction*>>::Factory&, llvm::ImmutableSet<swift::SILFunction*, llvm::ImutContainerInfo<swift::SILFunction*>>, swift::ClassHierarchyAnalysis*, llvm::DenseSet<swift::SILFunction*, llvm::DenseMapInfo<swift::SILFunction*, void>>&, MandatoryInlining_t) + 4084
+15 swift-frontend           0x000000010b18db0c (anonymous namespace)::MandatoryInlining::run() + 500
+16 swift-frontend           0x0000000105e17ae0 swift::SILPassManager::executePassPipelinePlan(swift::SILPassPipelinePlan const&) + 15368
+17 swift-frontend           0x0000000105e2feb8 swift::SimpleRequest<swift::ExecuteSILPipelineRequest, std::__1::tuple<> (swift::SILPipelineExecutionDescriptor), (swift::RequestFlags)1>::evaluateRequest(swift::ExecuteSILPipelineRequest const&, swift::Evaluator&) + 48
+18 swift-frontend           0x0000000105e1ed54 swift::ExecuteSILPipelineRequest::OutputType swift::Evaluator::getResultUncached<swift::ExecuteSILPipelineRequest, swift::ExecuteSILPipelineRequest::OutputType swift::evaluateOrFatal<swift::ExecuteSILPipelineRequest>(swift::Evaluator&, swift::ExecuteSILPipelineRequest)::'lambda'()>(swift::ExecuteSILPipelineRequest const&, swift::ExecuteSILPipelineRequest::OutputType swift::evaluateOrFatal<swift::ExecuteSILPipelineRequest>(swift::Evaluator&, swift::ExecuteSILPipelineRequest)::'lambda'()) + 388
+19 swift-frontend           0x0000000105e20fd4 swift::runSILDiagnosticPasses(swift::SILModule&) + 420
+20 swift-frontend           0x00000001053acd54 swift::CompilerInstance::performSILProcessing(swift::SILModule*) + 512
+21 swift-frontend           0x0000000104f87f18 performCompileStepsPostSILGen(swift::CompilerInstance&, std::__1::unique_ptr<swift::SILModule, std::__1::default_delete<swift::SILModule>>, llvm::PointerUnion<swift::ModuleDecl*, swift::SourceFile*>, swift::PrimarySpecificPaths const&, int&, swift::FrontendObserver*, llvm::ArrayRef<char const*>, llvm::ArrayRef<swift::PrimarySpecificPaths>) + 1652
+22 swift-frontend           0x0000000104f8728c swift::performCompileStepsPostSema(swift::CompilerInstance&, int&, swift::FrontendObserver*, llvm::ArrayRef<char const*>) + 2680
+23 swift-frontend           0x0000000104f8c2d8 performCompile(swift::CompilerInstance&, int&, swift::FrontendObserver*, llvm::ArrayRef<char const*>) + 1748
+24 swift-frontend           0x0000000104f892d4 swift::performFrontend(llvm::ArrayRef<char const*>, char const*, void*, swift::FrontendObserver*) + 3460
+25 swift-frontend           0x0000000104cf2b64 swift::mainEntry(int, char const**) + 5156
+26 dyld                     0x00000001847c3e80 start + 6688
