@@ -8,7 +8,7 @@ priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-02T05:20:00Z
-updated = 2026-12-02T05:20:00Z
+updated = 2026-12-02T06:20:00Z
 evidence = ["evidence/W09/swiftui-mode-c-compiler-crash.log"]
 closed_reason = ""
 +++
@@ -21,3 +21,22 @@ Checks W09b.7 and W09c.7 (and .11, .12, which compile too) fail without an error
 - The cause is narrowed (what about this wrapper's serialized SIL the compiler cannot read: the imported C struct, the module it is declared in against the module the interface names, the type spelling `CoreFoundation.CGFloat`), and every wrapper of the same shape is covered by the fix.
 - W09.0 or a new check compiles the apps' Mode C beyond type-checking, so that this class cannot hide again (a new check is locked like any other).
 - W09b.7 and W09c.7 get past this point.
+
+## Notes
+
+2026-12-02 (orchestrator, by hand; scratch only): narrowed to a seven-line module.
+
+- Wrapper module `M`: `import Foundation` / `extension CGSize { public var hh: CGFloat { @_transparent get { self.height } } }`,
+  built with `swiftc -swift-version 5 -parse-as-library -emit-module`. Client: `import CoreGraphics` / `import M` /
+  `func f(_ s: CGSize) -> CGFloat { s.hh }`, `swiftc -swift-version 6 -emit-sil`: swift-frontend 6.4.2 segfaults in
+  MandatoryInlining while deserializing the getter.
+- No crash when the wrapper module also has `import CoreGraphics`; none when the CLIENT imports `Foundation` instead of
+  `CoreGraphics`; none with `@inlinable get` instead of `@_transparent get`.
+- The qualified spellings (`CoreFoundation::CGSize`, `CoreFoundation.CGFloat`), language mode, `-enable-testing` and the
+  Hebrew names make no difference. With only `import CoreFoundation` the module does not even build
+  ("standard library type 'CGFloat' is missing or broken").
+- The same crash for `ברײט`, the setter of `הײך`, and `CGPoint`'s `איקס` through the real library.
+- So the generated `״יסוד` module (it imports Foundation and CoreFoundation, not CoreGraphics) wraps CoreGraphics struct
+  fields without importing the module that owns `CGFloat`'s Swift side. First fix to try: the generator adds
+  `import CoreGraphics` to a module that wraps declarations whose types come from it (`bibliotek/config.yaml` lists the
+  imports per module); check it against the four-line client `import CoreGraphics; import ביבליאָטעק; s.הײך`.
