@@ -46,7 +46,7 @@ CLI's job (§14).
 
 | Path | What | Written by |
 |---|---|---|
-| `bibliotek/config.yaml` | groups, interface locations, umbrella word, deployment target, fallback tasks (§4) | people |
+| `bibliotek/config.yaml` | groups, interface locations, umbrella word, deployment target, type imports, fallback tasks (§4) | people |
 | `bibliotek/selection.yaml` | the symbols to wrap (§5) | an agent from the examples' symbol lists; `gikh scan --format yaml` from W08 on |
 | `bibliotek/interfaces/ArgumentParser.swiftinterface` | interface of a package dependency (§3.3) | `gikh bridge --package-interface` |
 | `bibliotek/macros-and-selectors.yaml` | dictionary 5 (§12) | people / agents (suggested words only) |
@@ -137,6 +137,10 @@ The corrections are passed to `BibliotekGenerator.generate(…, typeCorrections:
 wrappers, and recorded in the manifest's `typeCorrections` (§9.1). `--generate --check` probes again
 and compares, so a changed SDK shows as a differing manifest and library.
 
+A corrected type is only half of it: the wrapper module itself must be compiled with the same
+view of the C declaration as the programs that use it. That is the configuration's `typeImports`
+table (§4, §7.4; D-0123).
+
 ### 3.3 Packages: ArgumentParser
 
 A package ships no interface. ArgumentParser's is produced once, from the version pinned in
@@ -203,6 +207,8 @@ interfaces:
   - {module: AppKit, sdk: System/Library/Frameworks/AppKit.framework/Versions/C/Modules/AppKit.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: AppKit, clang: true}
   - {module: ArgumentParser, file: bibliotek/interfaces/ArgumentParser.swiftinterface}
+typeImports:
+  - {type: CGFloat, module: CoreGraphics}
 fallbackTasks:
   - {class: requirement, task: "NNNN"}
   - {class: override, task: "NNNN"}
@@ -247,14 +253,57 @@ declaration (§3.2; amendment E-A5). Notes:
   `ביבליאָטעק`, sense `library-name`; question A3 still open). Its compiled name equals it (no
   ״ or ־).
 - **`deploymentTarget`**: availability is judged against it (§7.2).
+- **`typeImports`** (optional; task 0151, D-0123): each item `{type: <name>, module: <module>}`
+  says "a wrapper module that names `<name>` must be compiled with `<module>` loaded". A group
+  one of whose generated declarations has `type` as a whole identifier (qualified or not;
+  `CGFloat` and `CoreFoundation::CGFloat`, not `CGFloatLike`) gets a plain `import <module>`
+  among its other modules (§7.4). Nothing is written when `module` is one of the group's own
+  modules or the group's interfaces import it already, and the import is never `@_exported`
+  (the wrapper module of CoreGraphics re-exports Foundation's, not the other way round).
+  `module` must be a module a program can import by that name. The manifest does not record
+  the table.
+
+  *Why the row exists.* The Clang importer types the C typedef `CGFloat` as `Swift.Double` in a
+  compilation where the Swift module CoreGraphics is not loaded, and as `CGFloat` where it is:
+  with only `import Foundation`, `type(of: CGSize().height)` is `Double`. Foundation's
+  interfaces do not import CoreGraphics, so the Foundation wrapper module was compiled in the
+  `Double` view, while every program that imports ביבליאָטעק has CoreGraphics loaded. The body
+  of a `@_transparent` wrapper is serialized into the wrapper module and read back in the
+  client: the wrappers of `CGPoint.x`, `y`, `CGSize.width`, `height` recorded a `Double` field,
+  the client found a `CGFloat` one, and swift-frontend 6.4.2 crashed in the deserializer with
+  no error message (signal 11 in MandatoryInlining at `-Onone`; `@inlinable` only moves it to
+  `-O`). Type-checking never reads a serialized body, so W09.0 could not see it; check W09.0b
+  compiles each app's Mode C to SIL and does. Measurements:
+  `evidence/W09/0151-tests-report.md`.
+
+  *The trigger is the name, which is broader than the risk.* What is at risk is a wrapper whose
+  body uses a C or Objective-C declaration with the C type `CGFloat` in its own signature (a
+  struct field, a function's or method's parameter or result). Any wrapper naming the type
+  gets the import (the Charts module too, which loads CoreGraphics anyway): the line costs
+  nothing where it is not needed. A declaration the type probes cannot form (§3.2, "type not
+  probed") keeps `Swift.Double` in its text and would not trigger the rule by itself; there is
+  none today, and W09.0b and the test `everyWrapperModuleThatSeesCGSizeTypesItsFieldsAsCGFloat`
+  see such a module from the outside.
+
+  *When to add a row.* When the Clang importer's typing of a C or Objective-C declaration
+  depends on whether some Swift module is loaded, and a wrapper module that touches such
+  declarations can be compiled without it. The signs: `gikh bridge --generate` reports a type
+  correction (§3.2) for a declaration of a group whose interfaces do not import the module
+  that owns the Swift-side type; or a program using a wrapper crashes the compiler "While
+  deserializing SIL function", or stops with "reference to declaration … broken by a context
+  change", while `-typecheck` passes. The row names the type the importer substitutes and the
+  module that must be loaded; then `gikh bridge --generate`, and W09.0b. `CGFloat` is the only
+  such type known in SDK 27.2.
 - **`fallbackTasks`**: the task id (four digits, quoted) of the `fallback` task that tracks each
   class. The generator fails if it needs a class that has no task
   (`fallbackClassWithoutTask`).
 
 Validation, first error thrown (`BibliotekError`): YAML syntax; the document is a mapping; top
 keys only `format`, `deploymentTarget`, `umbrella`, `groups`, `interfaces`, `fallbackTasks`, all
-required (`unknownKey`, `missingKey`); `format` is `1`; then items in document order, each with
-exactly its keys; `english` and module names match `[A-Za-z_][A-Za-z0-9_]*`
+required, and the optional `typeImports` (`unknownKey`, `missingKey`); `format` is `1`; then
+items in document order, each with exactly its keys (a `typeImports` item: `type` and `module`,
+both required, reported at the item's line); `english`, module names and a `typeImports` item's
+`type` and `module` match `[A-Za-z_][A-Za-z0-9_]*`
 (`invalidValue(problem: "not an identifier")`); `class` is a `FallbackClass` raw value
 (`"unknown fallback class"`); `task` is four digits (`"not a task id"`); an interface's module is
 in some group (`"module in no group"`); then `moduleInTwoGroups`, `unknownReexport` (also a
@@ -682,6 +731,13 @@ the protocol: `self.body`). `body`'s wrapper `גוף` is readable, but a conform
   names starting with `_`, dotted submodules (`Darwin.sysdir`) and the group's own modules;
   `@preconcurrency` when any of those interfaces writes it. Without them Swift 6's member import
   visibility rejects the wrapper (`ObservableObject` needs `import Combine`, E12).
+- To these are added the `typeImports` modules of the configuration (§4; D-0123): for each
+  item, in file order, whose `type` one of the group's declarations names as a whole identifier
+  (in the wrapper's text as it is written, so after the type corrections of §3.2), `module`,
+  unless it is one of the group's own modules or is in the set already (an interface's
+  `@preconcurrency` is kept). It is sorted and written with the others, once, never
+  `@_exported`. In the library of SDK 27.2: `import CoreGraphics` in the Foundation group's and
+  the Charts group's files.
 - Declarations are separated by one empty line; the file ends with `\n` after the last `}` (or
   after the imports when there is no declaration).
 - **Order (determinism, W08.4):** entries are sorted by namespace path, then by English

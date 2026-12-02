@@ -1,0 +1,43 @@
+Task 0151, implementation: swift build --build-tests -Xswiftc -warnings-as-errors (Build complete), then swift test --skip-build
+at 5643b183 plus the working copy; 2026-12-02T07:27Z
+
+✘ Test run with 1039 tests in 147 suites failed after 17.531 seconds with 41 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)
+
+passed: 1026   failed: 13   (1039 tests in all)
+
+The failing tests (13, all of the suites T0146_* and T0155_*, red by design at this commit):
+✘ Test aManifestWithAnchorsRoundTrips() failed
+✘ Test anUnknownOptionIsRefused() failed
+✘ Test aTargetThatImportsNoAffectedGroupGetsTheTwoLinesOnly(_:) with 2 test cases failed
+✘ Test aTargetThatImportsSwiftUIsGroupGetsItsAnchors(_:) with 3 test cases failed
+✘ Test compileOfAFileThatCallsTheAffectedWrappersLinks(_:) with 2 test cases failed
+✘ Test ifImportableMakesTheImplicitImportConditional() failed
+✘ Test theFixtureProgramLinksWithTheAnchorsAndPrintsWhatTheEnglishProgramPrints(_:) with 4 test cases failed
+✘ Test theLibrarysObjectsDefineSDKDescriptorsExactlyForTheRecordedOriginals() failed
+✘ Test theManifestRecordsTheTwoAffectedOriginalsAndNotTheControls() failed
+✘ Test theOutputIsTheSameForTheFilesInAnyOrderAndForADirectory() failed
+✘ Test theRealLibrarysWrappersOfTagAndTaskLinkWithTheAnchorsAndGiveTheEnglishTypes(_:) with 4 test cases failed
+✘ Test theRealManifestRecordsTagAndTask() failed
+✘ Test withTheFixtureManifestItWritesTheFixturesAnchors() failed
+
+Suites that failed:
+✘ Suite T0146_1_AnchorRecord failed  with 5 issues.
+✘ Suite T0155_1_ImplicitImportsCommand failed  with 19 issues.
+✘ Suite T0146_2_AnchorsLink failed  with 17 issues.
+
+The T0151 tests:
+✔ Test theSameProgramCompilesOptimized(importing:) with 2 test cases passed
+✔ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) with 3 test cases passed
+✔ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() passed
+✔ Test everyWrapperModuleThatSeesCGSizeTypesItsFieldsAsCGFloat() passed
+✔ Test theGroupThatOwnsTheModuleImportsItOnlyAsExported() passed
+✔ Test theModuleWhoseWrappersNameTheTypeImportsItsModule() passed
+✔ Test nothingElseChanges() passed
+✔ Test aModuleThatNeverNamesTheTypeIsUnchanged() passed
+✔ Test aModuleWhoseInterfaceAlreadyImportsItWritesItOnce() passed
+✔ Test theImportIsWrittenBeforeTheFirstDeclaration() passed
+✔ Test aMalformedItemIsRejectedAtItsLine() passed
+✔ Suite T0151_2_Library passed
+✔ Suite T0151_1_TypeImports passed

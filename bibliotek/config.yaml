@@ -40,6 +40,8 @@ interfaces:
   - {module: AppKit, sdk: System/Library/Frameworks/AppKit.framework/Versions/C/Modules/AppKit.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: AppKit, clang: true}
   - {module: ArgumentParser, file: bibliotek/interfaces/ArgumentParser.swiftinterface}
+typeImports:
+  - {type: CGFloat, module: CoreGraphics}
 fallbackTasks:
   - {class: requirement, task: "0092"}
   - {class: override, task: "0093"}

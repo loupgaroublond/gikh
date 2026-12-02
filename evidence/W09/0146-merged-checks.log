@@ -1,0 +1,19 @@
+gikh: bridge: type probes: 7 declarations, 18 probe lines, 4 corrected: Foundation.CGPoint x; Foundation.CGPoint y; Foundation.CGSize height; Foundation.CGSize width
+gikh bridge --generate --check: 15 files identical (871 wrapped, 25 unwrapped (24 no-rename-needed, 1 variadic); 12 modules, 25 interfaces)
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09d.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/swiftdata's .gikh files, and the generated Mode C is gikh to-hybrid's
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09e.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/viewer's .gikh files, and the generated Mode C is gikh to-hybrid's
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09.1 a plugin build gets the implicit imports and the anchors: a .gikh file with no import builds through SwiftPM and Xcode, and a target that calls the wrappers of tag/task links in Debug and Release (tasks 0155 and 0146, D-0120)
+FAIL W09.13 no key-path literal of an example app's Mode C names a library wrapper's property where the text alone tells the original (task 0156), and every app's .gikh comes back byte for byte from that Mode C — W09.13: swiftdata, cli and viewer report 0 key-path fallbacks, expected at least 8 (full log: .build/check-logs/W09.13.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran

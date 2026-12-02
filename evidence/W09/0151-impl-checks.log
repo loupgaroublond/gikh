@@ -1,0 +1,120 @@
+Task 0151, implementation: checks at 5643b183 plus the working copy.
+Command: NO_COLOR=1 GIKH_MODE_A_DIR=<repository>/.mode-a scripts/check.sh --only <id>
+
+== --only W09.0b
+# check.sh 2026-12-02T07:27:18Z commit 5643b183888f9a5088a5876de743ecd136f25e18 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09.0b every example app's Mode C from its original compiles past type-checking: whole module to SIL, -Onone and -O, against the library built from the tree (no compiler crash on a wrapper's serialized body)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed
+real	3m41.247s
+
+== --only W09.0
+# check.sh 2026-12-02T07:44:14Z commit 5643b183888f9a5088a5876de743ecd136f25e18 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09.0 the gate "P1–P13 done": every example app's Mode C from its original type-checks file by file with 0 errors, gikh bridge --missing-words prints nothing, and gikh scan --format diff of the five apps has no + line
+PASS W09.0b every example app's Mode C from its original compiles past type-checking: whole module to SIL, -Onone and -O, against the library built from the tree (no compiler crash on a wrapper's serialized body)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 5 passed, 0 failed
+real	7m51.740s
+
+== --only W07.2
+# check.sh 2026-12-02T07:38:45Z commit 5643b183888f9a5088a5876de743ecd136f25e18 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed
+real	5m21.642s
+
+== --only W07
+# check.sh 2026-12-02T07:52:06Z commit 5643b183888f9a5088a5876de743ecd136f25e18 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor)
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init()
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS W07.3 dictionary 2 derived from the generated sources equals the manifest, with no duplicates per namespace or signature
+PASS W07.4 every Yiddish word in the generated names and in dictionary 5 is in canonical or suggested
+PASS W07.5 every symbol the examples use is wrapped or has a fallback task
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures
+PASS W07.7 the SDK diff of two fixture versions of an interface lists exactly the added and removed symbols
+PASS W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous
+PASS W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 14 passed, 0 failed
+real	11m0.141s
+
+== --only W08
+# check.sh 2026-12-02T08:03:06Z commit 5643b183888f9a5088a5876de743ecd136f25e18 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture
+PASS W08.4 gikh bridge --generate --check finds the committed ביבליאטעק byte-identical to what the generator makes, also under another locale, time zone and checkout path, and writes nothing
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 7 passed, 0 failed
+real	12m25.027s
+
+== --only W09.0, first run (not the result): the report and docs/ were being edited while it ran, which the
+   runner saw as the check changing the tree. Rerun above with the tree left alone.
+# check.sh 2026-12-02T07:30:59Z commit 5643b183888f9a5088a5876de743ecd136f25e18 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09.0 the gate "P1–P13 done": every example app's Mode C from its original type-checks file by file with 0 errors, gikh bridge --missing-words prints nothing, and gikh scan --format diff of the five apps has no + line
+PASS W09.0b every example app's Mode C from its original compiles past type-checking: whole module to SIL, -Onone and -O, against the library built from the tree (no compiler crash on a wrapper's serialized body)
+FAIL W09.0b — this check changed files in the working tree; checks must leave the tree as they found it
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 5 passed, 1 failed
+
+== --only W09b.7 (expected to fail at link: task 0146, the other lane)
+# check.sh 2026-12-02T11:21:40Z commit 5643b183888f9a5088a5876de743ecd136f25e18 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09b.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/swiftui's .gikh files, and the generated Mode C is gikh to-hybrid's — build.sh swiftui mode-b failed: build.sh: xcodebuild failed (exit 65) (full log: .build/check-logs/W09b.7.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 3 passed, 1 failed
+real	3m28.647s
+-- .build/check-logs/W09b.7.log, lines 1 to 14 (the only error; lines 1 and 2 are linker warnings):
+~/Documents/Projects/gikh/.worktrees/t0151-impl/Examples/swiftui/.build/xcode/״רעצעפּט־בוך.xcodeproj: ״רעצעפּט־בוך: ld: warning: Could not find or use auto-linked framework 'CoreAudioTypes': framework 'CoreAudioTypes' not found
+~/Documents/Projects/gikh/.worktrees/t0151-impl/Examples/swiftui/.build/xcode/״רעצעפּט־בוך.xcodeproj: ״רעצעפּט־בוך: ld: warning: Could not parse or use implicit file '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/SwiftUICore.framework/Versions
+Undefined symbols for architecture arm64:
+  "opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.tag<A where A1: Swift.Hashable>(_: A1, includeOptional: Swift.Bool) -> some>>", referenced from:
+      closure #1 (_רעצעפּט_בוך.״רעצעפּט) -> <<opaque return type of (extension in _גיך_ו_י):SwiftUI.View.קאָנטעקסט־מעניו<A where A1: SwiftUI.View>(מעניו־זאַכן: () -> A1) -> some>>.0 in closure #1 () -> SwiftUI.ForEach<[_רעצעפּט_בוך.״רעצעפּט], Foundation.UUID, <<opaque return type of (extension in _גיך_ו_י):SwiftUI.View.קאָנטעקסט
+      lazy protocol witness table accessor for type SwiftUI.ForEach<[_רעצעפּט_בוך.״רעצעפּט], Foundation.UUID, <<opaque return type of (extension in SwiftUI):SwiftUI.View.contextMenu<A where A1: SwiftUI.View>(menuItems: () -> A1) -> some>>.0> and conformance < where C: SwiftUI.View> SwiftUI.ForEach<A, B, C> : SwiftUI.View in Swif
+      lazy protocol witness table accessor for type SwiftUI.Section<SwiftUI.Text, <<opaque return type of (extension in SwiftUI):SwiftUI.View.tag<A where A1: Swift.Hashable>(_: A1, includeOptional: Swift.Bool) -> some>>.0, SwiftUI.EmptyView> and conformance < where A: SwiftUI.View, B: SwiftUI.View, C: SwiftUI.View> SwiftUI.Secti
+      _symbolic _____y__________y_____y__________ySay_____G__________y_____y______ABQo_______y_____yAE_____GGQo_G_____G_ADyAE_____yAO_ABQo_ASGQPGG 7SwiftUI4ListV 0018____FjdJfuaprCdauuw008eebgCaHcO AA12TupleContentV AA7SectionV AA4TextV AA7ForEachV AD0013kdbAdCaakkmJgV 10Foundation4UUIDV AA4ViewPAAE11contextMenu9menuItemsQrqd__y
+      _symbolic _____y__________y_____y__________ySay_____G__________y_____y______ABQo_______y_____yAE_____GGQo_G_____G_ADyAE_____yAO_ABQo_ASGQPGG 7SwiftUI4ListV 0018____FjdJfuaprCdauuw008eebgCaHcO AA12TupleContentV AA7SectionV AA4TextV AA7ForEachV AD0013kdbAdCaakkmJgV 10Foundation4UUIDV AA4ViewPAAE11contextMenu9menuItemsQrqd__y
+      _symbolic _____y_____y__________y_____y__________ySay_____G__________y_____y______ACQo_______y_____yAF_____GGQo_G_____G_AEyAF_____yAP_ACQo_ATGQPGG_____yAIGG 7SwiftUI15ModifiedContentV AA4ListV 0018____FjdJfuaprCdauuw008eebgCaHcO AA05TupleD0V AA7SectionV AA4TextV AA7ForEachV AF0013kdbAdCaakkmJgV 10Foundation4UUIDV AA4ViewPA
+      _symbolic _____y_____y__________y_____y__________ySay_____G__________y_____y______ACQo_______y_____yAF_____GGQo_G_____G_AEyAF_____yAP_ACQo_ATGQPGG_____yAIGG 7SwiftUI15ModifiedContentV AA4ListV 0018____FjdJfuaprCdauuw008eebgCaHcO AA05TupleD0V AA7SectionV AA4TextV AA7ForEachV AF0013kdbAdCaakkmJgV 10Foundation4UUIDV AA4ViewPA
+      ...
+ld: symbol(s) not found for architecture arm64
+~/Documents/Projects/gikh/.worktrees/t0151-impl/Examples/swiftui/.build/xcode/״רעצעפּט־בוך.xcodeproj: ״רעצעפּט־בוך: clang: error: linker command failed with exit code 1 (use -v to see invocation)
+
+== --only W09c.7 (expected to fail at link: task 0146, the other lane)
+# check.sh 2026-12-02T11:25:08Z commit 5643b183888f9a5088a5876de743ecd136f25e18 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09c.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/charts's .gikh files, and the generated Mode C is gikh to-hybrid's — build.sh charts mode-b failed: build.sh: xcodebuild failed (exit 65) (full log: .build/check-logs/W09c.7.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 3 passed, 1 failed
+real	4m1.136s
+-- .build/check-logs/W09c.7.log, lines 1 to 14 (the only error; lines 1 and 2 are linker warnings):
+~/Documents/Projects/gikh/.worktrees/t0151-impl/Examples/charts/.build/xcode/״וועטער־דיאַגראַמען.xcodeproj: ״וועטער־דיאַגראַמען: ld: warning: Could not find or use auto-linked framework 'CoreAudioTypes': framework 'CoreAudioTypes' not found
+~/Documents/Projects/gikh/.worktrees/t0151-impl/Examples/charts/.build/xcode/״וועטער־דיאַגראַמען.xcodeproj: ״וועטער־דיאַגראַמען: ld: warning: Could not parse or use implicit file '/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/System/Library/Frameworks/SwiftUICore.frame
+Undefined symbols for architecture arm64:
+  "opaque type descriptor for <<opaque return type of (extension in SwiftUI):SwiftUI.View.tag<A where A1: Swift.Hashable>(_: A1, includeOptional: Swift.Bool) -> some>>", referenced from:
+      lazy protocol witness table accessor for type SwiftUI.ForEach<[_וועטער_דיאַגראַמען.״פּאַס־אויסלײג], Swift.String, <<opaque return type of (extension in SwiftUI):SwiftUI.View.tag<A where A1: Swift.Hashable>(_: A1, includeOptional: Swift.Bool) -> some>>.0> and conformance < where C: SwiftUI.View> SwiftUI.ForEach<A, B, C> : S
+      _symbolic _____y_____y_____y_____y_____y_______________ySayAFGSS_____yAE_AFQo_GG______Qo______G_ACyACyACy_____y_____y_____y_____y_____y_____yAGySay_____GSS_____y_____y_____y_____y_____y______SSQo__SSQo__Qo__AEQo______yAU_Qo_GGG_Qo_______y_____y_____GGQo__A2_y_____y______A3_yAESgGQPGGQo__Qo__ACy__________y_____GGQo______yAF
+      _symbolic _____y_____y_____yAAy_____y_____y_______________ySayAFGSS_____yAE_AFQo_GG______Qo______G_AAyAAyAAy_____y_____y_____y_____y_____y_____yAGySay_____GSS_____y_____y_____y_____y_____y______SSQo__SSQo__Qo__AEQo______yAU_Qo_GGG_Qo_______y_____y_____GGQo__A2_y_____y______A3_yAESgGQPGGQo__Qo__AAy__________y_____GGQo______
+      _symbolic _____y_____y_____y_____y_______________ySayAEGSS_____yAD_AEQo_GG______Qo______G_AByAByABy_____y_____y_____y_____y_____y_____yAFySay_____GSS_____y_____y_____y_____y_____y______SSQo__SSQo__Qo__ADQo______yAT_Qo_GGG_Qo_______y_____y_____GGQo__A1_y_____y______A2_yADSgGQPGGQo__Qo__ABy__________y_____GGQo______yAEGGA21_
+      _symbolic _____y_____y_____y_______________ySayADGSS_____yAC_ADQo_GG______Qo______G 7SwiftUI15ModifiedContentV AA4ViewPAAE11pickerStyleyQrqd__AA06PickerG0Rd__lFQO AA0H0V AA4TextV 0027____rjdaHjbnfqaHaoEeoIabjChg0023fdbjhEecmuGaBaJbeBaGqqaO AA7ForEachV AeAE3tag_15includeOptionalQrqd___SbtSHRd__lFQO AA09SegmentedhG0V AA16_Fl
+      _symbolic _____y_______________ySayACGSS_____yAB_ACQo_GG 7SwiftUI6PickerV AA4TextV 0027____rjdaHjbnfqaHaoEeoIabjChg0023fdbjhEecmuGaBaJbeBaGqqaO AA7ForEachV AA4ViewPAAE3tag_15includeOptionalQrqd___SbtSHRd__lFQO in ComparisonScreen-e97d4a0b41a0803ac2fce25b19bdb1e7.o
+      _symbolic _____y___________y_____y_____y_____y_______________ySayAGGSS_____yAF_AGQo_GG______Qo______G_ADyADyADy_____y_____y_____y_____y_____y_____yAHySay_____GSS_____y_____y_____y_____y_____y______SSQo__SSQo__Qo__AFQo______yAV_Qo_GGG_Qo_______y_____y_____GGQo__A3_y_____y______A4_yAFSgGQPGGQo__Qo__ADy__________y_____GGQo___
+      ...
+ld: symbol(s) not found for architecture arm64
+~/Documents/Projects/gikh/.worktrees/t0151-impl/Examples/charts/.build/xcode/״וועטער־דיאַגראַמען.xcodeproj: ״וועטער־דיאַגראַמען: clang: error: linker command failed with exit code 1 (use -v to see invocation)

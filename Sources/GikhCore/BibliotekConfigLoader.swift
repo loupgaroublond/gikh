@@ -5,13 +5,15 @@ enum BibliotekConfigLoader {
     static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekConfig {
         let file = try BibliotekYAML(source)
         let keys = ["format", "deploymentTarget", "umbrella", "groups", "interfaces", "fallbackTasks"]
-        let top = try file.topLevel(known: keys, required: keys)
+        // `typeImports` is optional (D-0123).
+        let top = try file.topLevel(known: keys + ["typeImports"], required: keys)
 
         var deploymentTarget = ""
         var umbrella = ""
         var groups: [WrapperGroup] = []
         var interfaces: [(InterfaceLocation, SourceLocation)] = []
         var fallbackTasks: [FallbackClass: String] = [:]
+        var typeImports: [TypeImport] = []
 
         // Values in document order.
         guard let root = file.yaml.root, case .mapping(let mapping) = root else { return try fail(file) }
@@ -91,6 +93,19 @@ enum BibliotekConfigLoader {
                     }
                     fallbackTasks[fallbackClass] = task
                 }
+            case "typeImports":
+                for item in try file.items(node, key: key) {
+                    try item.checkKeys(known: ["type", "module"], required: ["type", "module"])
+                    let type = try item.string("type") ?? ""
+                    let module = try item.string("module") ?? ""
+                    guard SignatureGrammar.isASCIIIdentifier(type) else {
+                        throw .invalidValue(item.location, key: "type", problem: "not an identifier")
+                    }
+                    guard SignatureGrammar.isASCIIIdentifier(module) else {
+                        throw .invalidValue(item.location, key: "module", problem: "not an identifier")
+                    }
+                    typeImports.append(TypeImport(type: type, module: module))
+                }
             default:
                 break
             }
@@ -119,7 +134,7 @@ enum BibliotekConfigLoader {
         }
         return BibliotekConfig(
             groups: groups, interfaces: interfaces.map(\.0), umbrella: umbrella, deploymentTarget: deploymentTarget,
-            fallbackTasks: fallbackTasks)
+            fallbackTasks: fallbackTasks, typeImports: typeImports)
     }
 
     private static func fail(_ file: BibliotekYAML) throws(BibliotekError) -> BibliotekConfig {

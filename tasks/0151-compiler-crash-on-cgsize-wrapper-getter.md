@@ -1,15 +1,15 @@
 +++
 id = "0151"
 title = "The compiler crashes on the Mode C of swiftui and charts: MandatoryInlining deserializing the wrapper of CGSize.height"
-status = "open"
+status = "review"
 waypoint = "W09"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "impl-0151"
 depends_on = []
 created = 2026-12-02T05:20:00Z
 updated = 2026-12-02T06:20:00Z
-evidence = ["evidence/W09/swiftui-mode-c-compiler-crash.log"]
+evidence = ["evidence/W09/0151-impl-report.md", "evidence/W09/swiftui-mode-c-compiler-crash.log"]
 closed_reason = ""
 +++
 
@@ -42,3 +42,5 @@ Checks W09b.7 and W09c.7 (and .11, .12, which compile too) fail without an error
   imports per module); check it against the four-line client `import CoreGraphics; import ביבליאָטעק; s.הײך`.
 
 2026-12-02T07:15Z: cause confirmed, fix decided, tests locked (D-0123): 11 tests, all red at the head; check W09.0b. Evidence: `evidence/W09/0151-tests-report.md`.
+
+2026-12-02T12:07:00Z: implemented and merged (D-0130); independent review is task 0170.

@@ -21,6 +21,19 @@ public struct WrapperGroup: Hashable, Sendable {
     }
 }
 
+/// One `typeImports:` item of the configuration (BG §4, D-0123): a wrapper module whose generated
+/// declarations name `type` is compiled with `module` loaded.
+public struct TypeImport: Hashable, Sendable {
+    /// The type's unqualified name (`CGFloat`).
+    public var type: String
+    /// The module to import (`CoreGraphics`).
+    public var module: String
+    public init(type: String, module: String) {
+        self.type = type
+        self.module = module
+    }
+}
+
 /// Where the CLI finds one module's interface text (BG §4). The generator itself only sees
 /// ``InterfaceText`` values; this is for `gikh bridge`.
 public enum InterfaceSource: Hashable, Sendable {
@@ -56,16 +69,19 @@ public struct BibliotekConfig: Hashable, Sendable {
     public var deploymentTarget: String
     /// The task file id (`"0051"`) that tracks each fallback class.
     public var fallbackTasks: [FallbackClass: String]
+    /// `typeImports:` in file order (BG §4, D-0123); empty when the key is absent.
+    public var typeImports: [TypeImport]
 
     public init(
         groups: [WrapperGroup], interfaces: [InterfaceLocation], umbrella: String, deploymentTarget: String,
-        fallbackTasks: [FallbackClass: String]
+        fallbackTasks: [FallbackClass: String], typeImports: [TypeImport] = []
     ) {
         self.groups = groups
         self.interfaces = interfaces
         self.umbrella = umbrella
         self.deploymentTarget = deploymentTarget
         self.fallbackTasks = fallbackTasks
+        self.typeImports = typeImports
     }
 
     /// The group whose `modules` contain `module`, or nil.

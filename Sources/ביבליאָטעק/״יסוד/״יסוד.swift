@@ -8,6 +8,7 @@
 @_exported import _אָביעקטיוו_צע
 @_exported import _באַאָבאַכטונג
 import Combine
+import CoreGraphics
 import CoreServices
 @preconcurrency import Darwin
 import Dispatch

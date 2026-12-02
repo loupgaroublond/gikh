@@ -465,6 +465,11 @@ enum BibliotekEmitter {
                     others[name] = (others[name] ?? false) || preconcurrency
                 }
             }
+            // `typeImports` (BG §7.4, D-0123): a group one of whose wrappers names the type is compiled
+            // with the module loaded, unless the module is its own or is imported already.
+            for rule in config.typeImports where !group.modules.contains(rule.module) && others[rule.module] == nil {
+                if blocks[gi].contains(where: { names(rule.type, in: $0) }) { others[rule.module] = false }
+            }
             for name in others.keys.sorted(by: BibliotekRules.scalarLess) {
                 text += (others[name]! ? "@preconcurrency " : "") + "import \(name)\n"
             }
@@ -477,6 +482,20 @@ enum BibliotekEmitter {
         for module in modules { umbrella += "@_exported import \(module.compiled)\n" }
         files.append(GeneratedFile(path: "\(config.umbrella)/\(config.umbrella).swift", text: umbrella))
         return files
+    }
+
+    /// True if `text` has the identifier `type` as a whole token: not as a part of a longer identifier.
+    static func names(_ type: String, in text: String) -> Bool {
+        let scalars = Array(text.unicodeScalars)
+        let needle = Array(type.unicodeScalars)
+        guard let first = needle.first, scalars.count >= needle.count else { return false }
+        func isPart(_ s: Unicode.Scalar) -> Bool { s == "_" || s.properties.isXIDContinue }
+        for start in 0...(scalars.count - needle.count) where scalars[start] == first {
+            let end = start + needle.count
+            guard scalars[start..<end].elementsEqual(needle) else { continue }
+            if (start == 0 || !isPart(scalars[start - 1])) && (end == scalars.count || !isPart(scalars[end])) { return true }
+        }
+        return false
     }
 
     /// `<args>` of a call (BG §7.3).

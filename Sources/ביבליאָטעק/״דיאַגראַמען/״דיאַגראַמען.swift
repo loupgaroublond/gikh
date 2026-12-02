@@ -3,6 +3,7 @@
 
 @_exported import Charts
 @_exported import _גיך_ו_י
+import CoreGraphics
 import Foundation
 import Spatial
 import Swift

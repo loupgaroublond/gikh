@@ -3779,3 +3779,30 @@ Newest entries are at the bottom. IDs are never reused.
   (`T0151_*`, `T0156_*`, `T0163_*`, `T0164_*`); the checks are rerun on the merged tree
   (`evidence/W09/0146-merged-checks.log`).
 - **Review:** an independent review of this change is owed before `w09-done` (task 0170).
+
+## D-0130 — Task 0151 implemented and merged onto the anchors; the implementer's choices
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on `evidence/W09/0151-impl-report.md`; accepted as written
+  1. "Names the type" is a whole-token search in the text of each generated declaration of the
+     group, comments and string literals of that text included.
+  2. A module already among the group's imports is left as it is, `@preconcurrency` included.
+  3. A `typeImports` module is written as given, not mapped to its group's first module.
+  4. The loader does not reject a repeated row, a type with two modules, or a module the SDK
+     lacks (the last fails loudly when the library is built).
+  5. `TypeImport` is public; the configuration's initializer got a defaulted parameter.
+  6. The manifest does not record the table.
+  7. The docs are in `docs/bibliotek-generator.md`.
+- **Regeneration:** two generated files gain `import CoreGraphics` (the Foundation and the
+  Charts group); the manifest is identical.
+- **Merge:** two files overlapped with task 0146 (`BibliotekGenerating.swift`,
+  `docs/bibliotek-generator.md`); both three-way merges were clean.
+- **Evidence:** the lane's runs at its commit: the 11 `T0151_*` tests pass; W09.0b, W09.0,
+  W07.2, W07 and W08 pass with no golden changed; W09b.7 and W09c.7 fail only at link on
+  `tag(_:includeOptional:)`, no compiler crash. The orchestrator's runs on the combined tree:
+  the lock verifies, `gikh bridge --generate --check` reports 15 files identical, 1082 tests
+  of which exactly 18 fail, all red by design (10 of task 0156, 8 of tasks 0163 and 0164);
+  before this merge W07.2, W09.1, W09d.7 and W09e.7 passed on the tree with task 0146 alone
+  (`evidence/W09/0146-merged-checks.log`). W09.0b, W09b.7 and W09c.7 on the combined tree
+  follow (`evidence/W09/0151-merged-checks.log`).
+- **Review:** task 0170, before `w09-done`.
