@@ -853,7 +853,7 @@ The CLI stays hand-parsed (D-0015 point 2). New and changed commands:
 gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]... [--target-facts <file>]
 gikh target-facts <file.gikh|dir>... -o <file> [--stamp <file.swift>] [--fallbacks <file.yaml>]...
 gikh compile <file.gikh|dir>... -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]
-gikh to-hybrid <path>... -o <dir> … [--target-facts <file>] [--fallback-report <file.tsv>]
+gikh to-hybrid <path>... -o <dir> … [--target-facts <file> | --no-target-facts] [--fallback-report <file.tsv>]
 gikh fallbacks --check <tasks-directory> [<file.yaml>...]
 ```
 
@@ -964,10 +964,35 @@ are written only when their content changes, so a build system sees a change exa
 facts change. A lexer error in an input is `<input>:<line>:<column>: error: …`, exit 1 (the input
 need not be in build form here; the per-file command checks that). Usage errors exit 64.
 
-### 8.5 `gikh to-hybrid`: `--target-facts` and `--fallback-report`
+### 8.5 `gikh to-hybrid`: the target facts and `--fallback-report`
 
-`--target-facts <file>` is as in §8.1; `to-hybrid` never runs the prepass itself, because the
-paths it is given need not be one target. `--fallback-report <file.tsv>` writes
+**The facts (D-0116, task 0145; this replaces "`to-hybrid` never runs the prepass", D-0096
+choice 2).** Three cases:
+
+- Neither option: `to-hybrid` runs the prepass itself over the `.gikh` files it was given (every
+  file argument and every `.gikh` file of every directory argument, together one target), in
+  Unicode scalar order of their absolute paths and with the fallback table of its `--fallbacks`
+  files, and converts with those facts. What it writes (Mode C, source maps, the fallback report)
+  is byte for byte what `gikh target-facts <the same paths> -o F [--fallbacks …]` followed by
+  `gikh to-hybrid <the same paths> --target-facts F …` writes. A single file is converted with
+  its own facts, also in the form that prints to standard output (docs/tooling.md §6). Mode A
+  and Mode C `.swift` inputs give no facts (as `gikh target-facts` takes none).
+- `--target-facts <file>`: as in §8.1; the file is used as it is and nothing is computed. This
+  is unchanged.
+- `--no-target-facts` (no value): empty facts, each file converted on its own, for a caller
+  whose paths are not one target. This is what `to-hybrid` did before D-0116 when no facts file
+  was given.
+
+`--target-facts` together with `--no-target-facts` is a usage error (exit 64, nothing written).
+When the prepass fails, nothing is written and the exit status is 1, with one line per `.gikh`
+file that cannot be scanned: `<path as given>:<line>:<column>: error: …` (a file that is not
+UTF-8: `<path>:1:1: error: not valid UTF-8`). Facts of only some of the files would give a
+wrong conversion without saying so.
+
+The build does not go through this: the plugin runs `gikh target-facts` and
+`gikh transpile-for-build … --target-facts` (§9.1a), never `to-hybrid`.
+
+`--fallback-report <file.tsv>` writes
 `FallbackReport.render` (§4.11) of every Mode B input it converted (and every Mode A input, after
 A→B), with `file` = the `gikhPath` of that file's source map. A Mode C input copied through has no
 rows. No fallback at all gives an empty file.

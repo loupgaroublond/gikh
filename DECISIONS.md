@@ -2833,6 +2833,11 @@ Newest entries are at the bottom. IDs are never reused.
   the rule that a refusal is reported and not worked around. The user has since authorized the
   tool for the orchestrator and every subagent, and the merged files come from runs in the
   workspace after that authorization. The briefs' rule stays as written.
+- **Note, 2026-12-02 (task 0145):** choice 2 is amended by D-0116 and D-0117. `to-hybrid`
+  without `--target-facts` now runs the prepass over the `.gikh` files it was given and uses
+  those facts; `--no-target-facts` gives the former behaviour (empty facts); with
+  `--target-facts` nothing changes. `gikh compile` and the build plugin are as before.
+  docs/b-to-c.md §8.5 has the rule; `evidence/W09/0145-impl-report.md` the implementation.
 
 ## D-0097 — Review of tasks 0106 and 0121: closed with follow-ups; rule H2 is wrong and does not hold up `w07-done` (tentative)
 

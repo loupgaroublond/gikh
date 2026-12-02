@@ -910,7 +910,9 @@ gikh to-hybrid <file>
 - `.gikh` input (Mode B): `BToC.transpile` (BC §8.1, with `KeywordTable.compiled`, the built-in
   fallback table merged with the nearest `gikh-fallbacks.yaml`, and the compiled dictionaries),
   written to standard output **without** the `#sourceLocation` header line and with the source
-  map discarded: a reader's copy, line L = `.gikh` line L.
+  map discarded: a reader's copy, line L = `.gikh` line L. Since D-0116 (task 0145) the file is
+  converted with its own target facts (BC §8.5); this form takes no option, so the opt-out
+  `--no-target-facts` needs the `-o <dir>` form.
 - `.swift` input whose first line starts with `#sourceLocation(file: "` (Mode C): the rest of
   the file after the first line, unchanged.
 - Other `.swift` input (Mode A): A→B (the W06 API) then B→C as above. Until W06 is implemented:

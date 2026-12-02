@@ -1,0 +1,10 @@
+command: swift test (workspace t0145-impl, on b744b9e6 plus the task 0145 implementation), 2026-12-02T04:43Z
+exit status: 0
+failed tests (lines starting with the failure mark): 0
+
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.003) seconds
+◇ Suite T0145_1_ToHybridComputesFacts started.
+◇ Suite T0145_2_Meaning started.
+✔ Suite T0145_1_ToHybridComputesFacts passed after 11.170 seconds.
+✔ Suite T0145_2_Meaning passed after 12.417 seconds.
+✔ Test run with 1005 tests in 142 suites passed after 13.732 seconds.

@@ -17,6 +17,7 @@ private struct TranspileOptions {
     var fallbacks: [String] = []
     var targetFacts: String?
     var fallbackReport: String?
+    var noTargetFacts = false
 }
 
 /// Parses the options a command accepts; nil after printing a usage error.
@@ -29,6 +30,12 @@ private func parseOptions(_ arguments: [String], command: String, accepts: Set<S
             guard accepts.contains(argument) else {
                 printError("gikh: \(command): unknown option '\(argument)'\n\(usage)")
                 return nil
+            }
+            // The one option without a value (D-0116).
+            if argument == "--no-target-facts" {
+                options.noTargetFacts = true
+                i += 1
+                continue
             }
             guard i + 1 < arguments.count else {
                 printError("gikh: \(command): \(argument) needs a value\n\(usage)")
@@ -458,8 +465,9 @@ func toEnglishCommand(_ arguments: [String]) -> Int32 {
 // MARK: gikh to-hybrid
 
 /// `gikh to-hybrid <path>... [-o <dir>] [--fallbacks <file.yaml>]... [--project <dir>] [--module <name>]
-/// [--lexicon <dir>] [--target-facts <file>] [--fallback-report <file.tsv>]` (AB §8.4; docs/b-to-c.md
-/// §8.5). Returns the exit status.
+/// [--lexicon <dir>] [--target-facts <file> | --no-target-facts] [--fallback-report <file.tsv>]`
+/// (AB §8.4; docs/b-to-c.md §8.5). Without either facts option the target facts are computed from
+/// the `.gikh` inputs (D-0116). Returns the exit status.
 func toHybridCommand(_ arguments: [String]) -> Int32 {
     // docs/tooling.md §6: `gikh to-hybrid <file>` writes the Mode C reader's copy of one file to
     // standard output, without the `#sourceLocation` line (and without a source map).
@@ -471,8 +479,15 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
     guard
         let options = parseOptions(
             arguments, command: "to-hybrid",
-            accepts: ["-o", "--project", "--module", "--lexicon", "--fallbacks", "--target-facts", "--fallback-report"])
+            accepts: [
+                "-o", "--project", "--module", "--lexicon", "--fallbacks", "--target-facts", "--no-target-facts",
+                "--fallback-report",
+            ])
     else { return 64 }
+    if options.noTargetFacts, options.targetFacts != nil {
+        printError("gikh: to-hybrid: --target-facts and --no-target-facts exclude each other\n\(usage)")
+        return 64
+    }
     let (files, missing) = inputFiles(options.paths)
     guard let output = options.output else {
         printError("gikh: to-hybrid writes a .swift and a .gikhmap file per input and needs -o <dir>\n\(usage)")
@@ -500,6 +515,12 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
     for path in missing {
         printError("\(path):1:1: error: no such file or directory")
         failed = true
+    }
+    if options.targetFacts == nil, !options.noTargetFacts {
+        // D-0116: the `.gikh` files given are one target. Without its facts nothing is written:
+        // a conversion with part of them would be wrong without saying so.
+        guard let facts = computedTargetFacts(files, dictionaries: dictionaries) else { return 1 }
+        dictionaries.targetFacts = facts
     }
     for file in files {
         guard let text = readText(file.url) else {
@@ -551,6 +572,39 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
     // One row per English fallback token of every converted Mode B input (docs/b-to-c.md §4.11).
     if let path = options.fallbackReport, !emit(FallbackReport.render(report), to: absoluteURL(path)) { failed = true }
     return failed ? 1 : 0
+}
+
+/// The facts of the `.gikh` files among `files`, as `gikh target-facts` computes them for the same
+/// files (docs/b-to-c.md §4.9, §8.4: the files in Unicode scalar order of their absolute paths).
+/// Nil after printing one line for every file that cannot be scanned.
+private func computedTargetFacts(_ files: [InputFile], dictionaries: ModeCDictionaries) -> TargetFacts? {
+    let inputs = files.filter { $0.url.pathExtension == "gikh" }
+        .sorted { $0.url.path.unicodeScalars.lexicographicallyPrecedes($1.url.path.unicodeScalars) }
+    guard !inputs.isEmpty else { return .empty }
+    var sources: [(path: String, text: String)] = []
+    var failed = false
+    for input in inputs {
+        guard let text = readText(input.url) else {
+            printError("\(input.display):1:1: error: not valid UTF-8")
+            failed = true
+            continue
+        }
+        // One file at a time first, so that an error names its file.
+        do {
+            _ = try TargetFacts.scan([(input.url.path, text)], dictionaries: dictionaries)
+            sources.append((input.url.path, text))
+        } catch {
+            printError("\(input.display):\(error.position.line):\(error.position.column): error: \(error.message)")
+            failed = true
+        }
+    }
+    guard !failed else { return nil }
+    do {
+        return try TargetFacts.scan(sources, dictionaries: dictionaries)
+    } catch {
+        printError("gikh: to-hybrid: \(error.message)")
+        return nil
+    }
 }
 
 private func toHybridStandardOutput(_ path: String) -> Int32 {

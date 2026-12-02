@@ -530,7 +530,9 @@ codes as `to-yiddish`.
 Mode B → B→C (W04) with the fallback table B→C would use (`--fallbacks`, BC §8.1), writing
 `<stem>.swift` and `<stem>.gikhmap`; Mode A → A→B, then B→C of the result (with `gikhPath` the
 output path of the `.gikh` file to-yiddish would write); Mode C → copied with its map. For people
-who want to read what the compiler reads; the build never uses it.
+who want to read what the compiler reads; the build never uses it. Since D-0116 the `.gikh` files
+given are converted with their target facts unless `--no-target-facts` or `--target-facts <file>`
+is given (docs/b-to-c.md §8.5).
 
 ### 8.5 Changes to existing files (made by the implementer)
 
