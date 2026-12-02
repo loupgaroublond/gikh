@@ -24,7 +24,7 @@ from swifttok import tokenize, is_latin_letter
 
 app, report, modec, table, tasks_dir, progress, out = sys.argv[1:8]
 CLASSES = ["requirement", "override", "enum-case-pattern", "variadic", "untranslated", "unsupported", "macro",
-           "macro-argument", "selector", "implicit-name", "builtin-label", "tuple-label", "attribute"]
+           "macro-argument", "selector", "implicit-name", "builtin-label", "tuple-label", "attribute", "key-path"]
 problems = []
 def problem(msg):
     problems.append(msg)
