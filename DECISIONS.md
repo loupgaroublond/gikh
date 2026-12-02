@@ -3935,3 +3935,16 @@ Newest entries are at the bottom. IDs are never reused.
 - **Meanwhile** the merged rule stays in the tree: where it is wrong for a program's own
   types it is a compile error, and no example app has the case. Tasks 0167 and 0171 are
   folded into the new rule's task (0175); the 56 held tests of tests-0171 are not locked.
+
+## D-0134 — Second cut-off (13:45Z); from 16:20Z one lane at a time
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator
+- **What happened:** with three lanes (D-0128) the window that began at 11:20Z was used up by
+  13:45Z. impl-0156, reviewer-0170 and tests-0171b were cut off mid-work; each report holds
+  what was found until then. In that window: three implementations merged (D-0129 to D-0131),
+  three test sets locked, D-0133 decided.
+- **Decision:** from the reset at 16:20Z one lane at a time (D-0110), as the user set. Order:
+  impl-0156 (built, its checks were running), then reviewer-0170 (report at 177 lines), then
+  tests-0171b (facts and recommendation written; tests, lock patches and runs open). Each is
+  resumed from its own transcript when the one before delivers. My own check runs go beside.
