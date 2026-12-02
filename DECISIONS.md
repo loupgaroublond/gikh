@@ -3482,3 +3482,38 @@ Newest entries are at the bottom. IDs are never reused.
 - **Lesson recorded:** do not commit in the main checkout while a check run is in progress
   there: the runner compares the tree before and after each check and reports the commit as a
   change by the check (seen on W09a.11, 2026-12-02).
+
+## D-0120 — Task 0146: the app's build names the affected originals itself (tentative)
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on the diagnosis `evidence/W09/0146-diagnosis-report.md`
+- **Problem:** the Yiddish swiftdata app does not link. `SwiftUI.View.tag(_:includeOptional:)`
+  and `SwiftUI.View.task(name:priority:file:line:_:)` are emitted into the client and their
+  opaque result depends on availability, so every user needs the opaque type descriptor, and the
+  compiler emits it only in a module whose own source names the declaration. A call that arrives
+  through an inlined wrapper leaves the reference undefined; the wrapper module's own copy is
+  local after `ld -r`. They are the only two of the selected originals (found with `nm`: the
+  library's objects define exactly two descriptors of SDK declarations). The design has
+  `@_transparent` on every wrapper function.
+- **Options:** (1) the two wrappers are `@inline(never)`: links in Debug, fails again in any
+  Release build, needs an exception to "every wrapper is transparent", a change of the form
+  check and a lock change of the W09x.11 helper. (2) The app module names the originals once in
+  a generated file of internal anchors: links in Debug and Release (shown by hand at `-Onone`,
+  `-O`, with and without `-wmo`), the library, the manifest's renames, the goldens and W09x.11
+  stay as they are; someone who uses ביבליאָטעק from plain Swift without Gikh's build is not
+  helped.
+- **Decision:** option 2.
+  1. The generator finds the affected originals (client-emitted, opaque result, more than one
+     underlying type by availability) and records them (in the manifest or beside it), so that
+     nothing is listed by hand; the `nm` count is the cross-check.
+  2. The build (the plugin's step and `gikh compile`, where `_GikhImplicitImports.swift` is made
+     today) adds internal anchors for the affected originals to the app module, only for the
+     frameworks the target imports, so that the cli app does not start importing SwiftUI.
+  3. Tests first; the held tests of the diagnosis that pin `@inline(never)` are reworked, the two
+     link tests stay in spirit and gain a Release (`-O`) case.
+  4. The limit for plain Swift users of the library is documented (docs/bibliotek.md or where
+     the wrapper form is described).
+- **Why:** an example app that links only in Debug is not something to hand out; option 2 is
+  also the smaller change to locked files and to the design's wrapper rule.
+- **Tentative because:** it adds a generated file to every app's build, which the design does
+  not describe; the user may prefer option 1, or both. QUESTIONS.md I9.

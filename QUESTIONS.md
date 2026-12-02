@@ -844,3 +844,13 @@ in the logs replaced first; or commit it yourself.
 Two notes from that run for the cli lane: `run-transcript.sh` fails in a fresh copy (it writes
 `.build/build.log` before `.build` exists), and it builds the tool itself while W09x.2's rebuild
 path calls it with the executable as its argument.
+
+### I9. Two SwiftUI calls need a generated "anchor" file in each app's build: acceptable?
+
+`tag(_:)` and `task { }` cannot be reached through any inlined wrapper without a link error (a
+property of the compiler, `evidence/W09/0146-diagnosis-report.md`). **Tentative answer, nothing
+waits (D-0120):** the Gikh build adds a small generated file to the app module that names the
+two originals once; this links in Debug and Release and leaves ביבליאָטעק as the design
+describes it. The alternative makes those two wrappers real calls (`@inline(never)`): simpler,
+but a Release build of an app that uses them does not link. **Your call:** keep the anchors,
+take the alternative and accept Debug-only for now, or something else.

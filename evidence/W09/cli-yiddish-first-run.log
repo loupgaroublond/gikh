@@ -1,0 +1,19 @@
+# check.sh 2026-12-02T05:16:20Z commit 659c98a34c9cbcf7fc7c92723436575fb2578cbd tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09a.7 xcodebuild with warnings as errors builds the Yiddish texttool executable from Examples/cli's .gikh files, and the generated Mode C is gikh to-hybrid's
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 0 failed
+# check.sh 2026-12-02T05:18:38Z commit 659c98a34c9cbcf7fc7c92723436575fb2578cbd tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09a.8 the Yiddish cli runs its transcript byte for byte as expected-transcript.txt, which differs from the English transcript only by derived names — Examples/cli/expected-transcript.txt does not exist (§1.2, Q19) (full log: .build/check-logs/W09a.8.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 3 passed, 1 failed
+# check.sh 2026-12-02T05:20:09Z commit 659c98a34c9cbcf7fc7c92723436575fb2578cbd tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09a.9 the cli transcript is saved and includes --help of the root command and of every subcommand — Examples/cli/expected-transcript.txt does not exist (§1.2) (full log: .build/check-logs/W09a.9.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 3 passed, 1 failed
+FAIL W09a.8 the Yiddish cli runs its transcript byte for byte as expected-transcript.txt, which differs from the English transcript only by derived names — Q19: the Yiddish transcript differs from the English one in 1 places that are not derived names; first: block '$ טעקסט־געצײַג פֿאַרוואַנדלען --help', line 7: English ' <סטיל> דער סטיל צו פֿאַרוואַנדלען אין: אויבערשט, נידעריקער, טיטל,' | Yiddish ' <סטיל> דער סטיל צו פֿאַרוואַנדלען אין: אויבערשט, נידעריקער,' (full log: .build/check-logs/W09a.8.log)
