@@ -328,8 +328,13 @@ although the type's name is not declared in the project:
   **static member** `f` or `p` (`static` or `class`, a function or a property) directly in an
   `extension` (also inside `#if`) of a type that is not a struct, enum, class or actor of the
   project: a framework type, or a protocol a framework type may be reached through (task 0141,
-  D-0109 F1). A stored property, a local, a parameter, an instance member, a member of a type
-  nested in the extension or a static member of one of the project's own types with the same
+  D-0109 F1). A static property declared with a tuple pattern counts with every name of the
+  pattern (`static let (dawn, (dusk, noon)) = …`), and so does a **type** the project declares
+  directly in such an extension, also inside `#if`: a struct, enum, class, actor or typealias
+  (`extension Color { enum Brand {} }` hides `Color.Brand` and `Color.Brand(…)`; task 0164).
+  A stored property, a local, a parameter, an instance member, a member of a type
+  nested in the extension, a type nested deeper or declared in a function, or a static member or
+  nested type of one of the project's own types with the same
   name hides nothing: a model with `var title` leaves `Font.title` its row.
 - **What the syntactic path cannot tell** (D-0110): the match is by name across such extensions,
   because syntax cannot say which type an extension reaches. An own static member of an

@@ -42,6 +42,10 @@ enum FallbackContextRules {
 
     typealias Scalars = [Unicode.Scalar]
 
+    /// The label B→C writes for the first label of an implicit `.init(…)` it refuses (task 0163):
+    /// no initializer has it, so the compiler rejects the call, and its text says what to do.
+    static let refusedImplicitInitializer = "gikh_writeTheTypeNameBeforeInit_task0163"
+
     /// The manifest and the variadic table, indexed for the three rules.
     struct Tables {
         /// A Yiddish type name (`״בליק`) → the namespaces of the manifest types with that name.
@@ -244,7 +248,6 @@ enum FallbackContextRules {
         var rewrites: [Int: TreeRules.Rewrite] = [:]
         /// Word token index → the English label inserted before it.
         var insertions: [Int: [ModeCPlan.Insertion]] = [:]
-
         init(
             tokens: [ModeBToken], wordAtOutputStart: [Int: Int], tables: Tables, own: OwnDeclarations,
             declared: Set<Scalars>
@@ -287,9 +290,184 @@ enum FallbackContextRules {
 
         override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
             overrides(in: node.memberBlock, superclassNamespace: nil)
+            ownVariadicInitializers(node)
             return .visitChildren
         }
 
+        /// `extension ״ט { init(l1 …) }` (task 0163, D-0126): an initializer the program declares in
+        /// an extension of the one library type of that name, that writes at least one label and
+        /// all of whose labels are those of a variadic entry of that type's initializer (the
+        /// condition `variadicInitializer` puts on a call), gets the English labels that rule
+        /// writes at its calls. So a call chooses between it and the type's originals as its
+        /// English twin does. The first entry in order wins, as at the call. With a separate
+        /// internal name the label is replaced; without one the English label is inserted and the
+        /// Yiddish word stays as the internal name (as the `override` rule does, D-0085).
+        private func ownVariadicInitializers(_ node: ExtensionDeclSyntax) {
+            guard !tables.variadics.isEmpty, let namespace = extendedLibraryType(node) else { return }
+            for member in FallbackContextRules.members(of: node.memberBlock, modeB: modeB)
+            where member.kind == .initializer && !member.overrides {
+                let labelled = member.parameters.filter { $0.first != nil }
+                guard let english = variadicInitializerLabels(namespace, labelled.compactMap(\.first)) else { continue }
+                for (parameter, (token, label)) in zip(labelled, english) {
+                    guard let index = wordAtOutputStart[token.positionAfterSkippingLeadingTrivia.utf8Offset],
+                        !HebrewText.sameScalars(tokens[index].text, label)
+                    else { continue }
+                    if parameter.hasSecondName {
+                        rewrite(token, to: label, class: .variadic)
+                    } else {
+                        insertions[index] = [
+                            ModeCPlan.Insertion(
+                                text: label, kind: .fallback, trailing: " ",
+                                fallbackClass: FallbackClass.variadic.rawValue, task: tables.tasks[.variadic] ?? "")
+                        ]
+                    }
+                }
+            }
+        }
+
+        /// The namespace of the library type an extension extends: `extension ״ט` (a name the
+        /// program does not declare) or `extension ״מ.״ט` (`״מ` a library module), when exactly
+        /// one library type has that name.
+        private func extendedLibraryType(_ node: ExtensionDeclSyntax) -> String? {
+            if let type = node.extendedType.as(IdentifierTypeSyntax.self), type.genericArgumentClause == nil {
+                return libraryType(type.name)
+            }
+            if let type = node.extendedType.as(MemberTypeSyntax.self), type.genericArgumentClause == nil,
+                let module = type.baseType.as(IdentifierTypeSyntax.self), module.genericArgumentClause == nil
+            {
+                return libraryType(type.name, in: module.name)
+            }
+            return nil
+        }
+
+        private func libraryType(_ name: TokenSyntax) -> String? {
+            guard let text = scalars(name), !declared.contains(text) else { return nil }
+            return tables.uniqueTypeNamespace(text)
+        }
+
+        private func libraryType(_ name: TokenSyntax, in module: TokenSyntax) -> String? {
+            guard let qualifier = scalars(module), let text = scalars(name),
+                let namespace = tables.uniqueTypeNamespace(text)
+            else { return nil }
+            if qualifier == tables.umbrella { return namespace }
+            guard let english = tables.modules[qualifier], namespace.hasPrefix(english + ".") else { return nil }
+            return namespace
+        }
+
+        /// The library type whose extension the node stands in directly (not in a type nested in
+        /// it): what `Self` and `self.init` mean there.
+        private func enclosingLibraryType(_ node: some SyntaxProtocol) -> String? {
+            var parent = node.parent
+            while let current = parent {
+                if let owner = current.as(ExtensionDeclSyntax.self) { return extendedLibraryType(owner) }
+                if current.is(StructDeclSyntax.self) || current.is(ClassDeclSyntax.self) || current.is(EnumDeclSyntax.self)
+                    || current.is(ActorDeclSyntax.self) || current.is(ProtocolDeclSyntax.self)
+                {
+                    return nil
+                }
+                parent = current.parent
+            }
+            return nil
+        }
+
+        /// The library type an expression names: `״ט`, `״מ.״ט`, or `Self` in an extension of one.
+        private func libraryType(_ expression: ExprSyntax) -> String? {
+            if let reference = expression.as(DeclReferenceExprSyntax.self), reference.argumentNames == nil {
+                if reference.baseName.tokenKind == .keyword(.Self) { return enclosingLibraryType(reference) }
+                return libraryType(reference.baseName)
+            }
+            if let access = expression.as(MemberAccessExprSyntax.self), access.declName.argumentNames == nil,
+                let module = access.base?.as(DeclReferenceExprSyntax.self), module.argumentNames == nil
+            {
+                return libraryType(access.declName.baseName, in: module.baseName)
+            }
+            return nil
+        }
+
+        /// What an expression that names an initializer names: the library type, and the argument
+        /// names when it writes them (`״ט.init(l1:)`). The forms: `T`, `T.init` and `self.init`,
+        /// `T` as in `libraryType`.
+        private func initializerOfLibraryType(_ callee: ExprSyntax) -> (namespace: String, names: DeclNameArgumentsSyntax?)? {
+            if let access = callee.as(MemberAccessExprSyntax.self), access.declName.baseName.tokenKind == .keyword(.`init`),
+                let base = access.base
+            {
+                let namespace: String?
+                if let reference = base.as(DeclReferenceExprSyntax.self), reference.argumentNames == nil,
+                    reference.baseName.tokenKind == .keyword(.`self`)
+                {
+                    namespace = enclosingLibraryType(reference)
+                } else {
+                    namespace = libraryType(base)
+                }
+                return namespace.map { ($0, access.declName.argumentNames) }
+            }
+            return libraryType(callee).map { ($0, nil) }
+        }
+
+        /// The English label per label token, when there is at least one and all of them are
+        /// Yiddish labels of one variadic entry of the type's initializer. The first entry in
+        /// order wins.
+        private func variadicInitializerLabels(_ namespace: String, _ labels: [TokenSyntax]) -> [(TokenSyntax, String)]? {
+            guard !labels.isEmpty else { return nil }
+            for entry in tables.variadics
+            where entry.english.baseName == "init" && HebrewText.sameScalars(entry.namespace.path, namespace) {
+                if let english = englishLabels(of: entry, for: labels) { return english }
+            }
+            return nil
+        }
+
+        /// `״ט.init(l1:l2:)` (task 0163): a reference to an initializer by its labels
+        /// gets the English labels on the condition of `variadicInitializer`.
+        private func variadicInitializerReference(_ expression: ExprSyntax) {
+            guard !tables.variadics.isEmpty, let target = initializerOfLibraryType(expression), let names = target.names
+            else { return }
+            let labels = names.arguments.map(\.name).filter { $0.tokenKind != .wildcard }
+            for (token, label) in variadicInitializerLabels(target.namespace, labels) ?? [] {
+                rewrite(token, to: label, class: .variadic)
+            }
+        }
+
+        override func visit(_ node: MemberAccessExprSyntax) -> SyntaxVisitorContinueKind {
+            if let names = node.declName.argumentNames {
+                variadicInitializerReference(ExprSyntax(node))
+                implicitInitializer(node, labels: names.arguments.map(\.name).filter { $0.tokenKind != .wildcard })
+            } else if let call = node.parent?.as(FunctionCallExprSyntax.self), call.calledExpression.id == node.id {
+                implicitInitializer(node, labels: call.arguments.compactMap { $0.label })
+            }
+            return .visitChildren
+        }
+
+        /// Per variadic entry of an initializer: whether the program (this file, or the target by
+        /// its facts) declares an initializer that writes a label and all of whose labels are the
+        /// entry's. By labels, not by type: the facts do not say where an initializer stands.
+        private lazy var entriesWithOwnInitializer: [Bool] = tables.variadics.map { entry in
+            guard entry.english.baseName == "init" else { return false }
+            let yiddish = entry.yiddish.argumentLabels ?? []
+            return own.memberSignatures.contains { key in
+                guard key.kind == .initializer else { return false }
+                let labels = String(String.UnicodeScalarView(key.signature)).dropFirst().dropLast()
+                    .split(separator: ":").filter { $0 != "_" }
+                return !labels.isEmpty
+                    && labels.allSatisfy { label in yiddish.contains { HebrewText.sameScalars($0, String(label)) } }
+            }
+        }
+
+        /// `.init(l1: …)` and `.init(l1:)` with no type written (task 0163): when its labels are all
+        /// those of a variadic entry whose labels an own initializer has too, the call may mean
+        /// that initializer, which `ownVariadicInitializers` writes in English when it extends the
+        /// library type, or another type's. Syntax cannot tell which, so the call is refused: its
+        /// first label is written as `refusedImplicitInitializer`, a label no initializer has, and
+        /// the compiler reports the call at its line. (An error of B→C's own would be a new
+        /// `BToCError` case, which the locked `fp(_: BToCError)` of the tests does not allow.)
+        private func implicitInitializer(_ node: MemberAccessExprSyntax, labels: [TokenSyntax]) {
+            guard node.base == nil, node.declName.baseName.tokenKind == .keyword(.`init`), let first = labels.first
+            else { return }
+            for (entry, hasOwn) in zip(tables.variadics, entriesWithOwnInitializer)
+            where hasOwn && englishLabels(of: entry, for: labels) != nil {
+                rewrite(first, to: FallbackContextRules.refusedImplicitInitializer, class: .variadic)
+                return
+            }
+        }
         private func overrides(in block: MemberBlockSyntax, superclassNamespace: String?) {
             guard !tables.overrides.isEmpty else { return }
             for member in FallbackContextRules.members(of: block, modeB: modeB) where member.overrides {
@@ -476,20 +654,15 @@ enum FallbackContextRules {
         /// variadic entry of that type's initializer. The labels are written in English and the type
         /// name stays, so the call reaches the type's original initializers, the variadic one
         /// included, as its English twin does. The first entry in order wins. True when applied.
+        /// The callee may also be `״מ.״ט`, `״ט.init`, or `Self`, `Self.init` and `self.init` in an
+        /// extension of the type (task 0163): an initializer the program declares there carries
+        /// the English labels too (`ownVariadicInitializers`).
         private func variadicInitializer(_ node: FunctionCallExprSyntax) -> Bool {
-            guard let reference = node.calledExpression.as(DeclReferenceExprSyntax.self), reference.argumentNames == nil,
-                let name = scalars(reference.baseName), !declared.contains(name),
-                let namespace = tables.uniqueTypeNamespace(name)
+            guard let target = initializerOfLibraryType(node.calledExpression), target.names == nil,
+                let labelRewrites = variadicInitializerLabels(target.namespace, node.arguments.compactMap { $0.label })
             else { return false }
-            let labels: [TokenSyntax] = node.arguments.compactMap { $0.label }
-            guard !labels.isEmpty else { return false }
-            for entry in tables.variadics
-            where entry.english.baseName == "init" && HebrewText.sameScalars(entry.namespace.path, namespace) {
-                guard let labelRewrites = englishLabels(of: entry, for: labels) else { continue }
-                for (token, label) in labelRewrites { rewrite(token, to: label, class: .variadic) }
-                return true
-            }
-            return false
+            for (token, label) in labelRewrites { rewrite(token, to: label, class: .variadic) }
+            return true
         }
     }
 }

@@ -1,0 +1,58 @@
+== p1: T.init(l: …), own initializer in an extension of T
+-- head tool
+English prints: 1 own done 
+Mode C prints:  1 own done 
+-- tool with the change
+Mode C prints:  1 own done 
+== p2: implicit .init(l: …) with the type from the context, own initializer in the same file
+-- head tool
+English prints: 1 own done 
+Mode C prints:  1 own done 
+-- tool with the change
+C compile error
+main.gikh:5:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+== p3: Self(l: …) and self.init(l: …) inside an extension of T
+-- head tool
+English prints: 1 own 2 own done 
+Mode C prints:  1 own 2 own done 
+-- tool with the change
+Mode C prints:  1 own 2 own done 
+== p4: the own initializer in a module-qualified extension (extension SwiftData.ModelConfiguration)
+-- head tool
+English prints: 1 own done 
+Mode C prints:  1 done 
+-- tool with the change
+Mode C prints:  1 own done 
+== p5: the reference T.init(l:), stored and passed to map
+-- head tool
+English prints: 1 own 2 own done 
+Mode C prints:  1 own 2 own done 
+-- tool with the change
+Mode C prints:  1 own 2 own done 
+== p6: M.T(l: …), M.T.init(l: …), Self.init(l: …)
+-- head tool
+English prints: 1 own 2 own 3 4 own done 
+Mode C prints:  1 own 2 own 3 4 own done 
+-- tool with the change
+Mode C prints:  1 own 2 own 3 4 own done 
+== p7: implicit .init(l: …), own initializer in ANOTHER file of the target
+-- head tool
+English prints: 1 own done 
+Mode C prints:  1 own done 
+-- tool with the change
+C compile error
+main.gikh:5:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+  |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+== p8: control: implicit .init(l: …) in a program with no own initializer
+-- head tool
+English prints: 1 2 done 
+Mode C prints:  1 2 done 
+-- tool with the change
+Mode C prints:  1 2 done 
+== p7 with --no-target-facts: implicit .init(l: …), own initializer in ANOTHER file of the target
+-- head tool
+English prints: 1 own done 
+Mode C prints:  1 own done 
+-- tool with the change
+Mode C prints:  1 done 

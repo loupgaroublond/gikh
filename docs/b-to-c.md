@@ -418,8 +418,45 @@ it. Code: `Sources/GikhCore/ModeCFallbackContexts.swift`.
   reaches every original overload, variadic or not, so it resolves exactly as its English twin
   (`ModelContainer(for: schema, configurations: configuration)` reaches the variadic initializer;
   check W07.11). The cost: such calls show English labels in Mode C and in the fallback report,
-  also where a wrapper would have served. Not covered: `״ט.init(…)`, a specialized `״ט<A>(…)` and
-  an implicit `.init(…)`.
+  also where a wrapper would have served.
+- **The other ways to name the type's initializer** (task 0163) follow the same rule, on the same
+  condition: `״מ.״ט(l1: …)` (`״מ` a manifest module of the type, or the umbrella), `״ט.init(l1: …)`,
+  the reference `״ט.init(l1:l2:)` (its argument names are the labels; `_` is skipped), and, standing
+  directly in an extension of the type (not in a type nested in it), `Self(l1: …)`,
+  `Self.init(l1: …)` and `self.init(l1: …)`. Not covered: a specialized `״ט<A>(…)`, a metatype value
+  (`type(of: x).init(…)`), a call through an own typealias of the type (task 0167).
+- **The program's own initializer on the type** (task 0163, D-0126). An initializer the program
+  declares in `extension ״ט { … }` or `extension ״מ.״ט { … }` (also inside `#if`; not `required`),
+  that writes at least one label and all of whose labels are Yiddish labels of one variadic entry
+  of the type's initializer, gets the same English labels: the label is replaced when the
+  parameter has a second name (`init(for א: Int)`), and inserted before the name when it has one
+  (`init(פאר: Int)` → `init(for פאר: Int)`; the word stays the internal name, as for `override`,
+  D-0085). Class `variadic` in the source map and the fallback report; C→B gives the Mode B text
+  back. Why: the calls carry English labels, so an own initializer left Yiddish would no longer be
+  named by them and the call would silently reach the framework's. With the same labels on both
+  sides the compiler ranks the own initializer against the originals exactly as in the English
+  (an initializer in a protocol extension, or one with a further defaulted parameter, still loses
+  to the framework's exact one). Leaving the call Yiddish instead is wrong for those two cases
+  (D-0126). The rule looks only at the file of the declaration: it needs no target facts and is
+  the same with `--no-target-facts`. An own initializer with a label the entry lacks stays
+  Yiddish, and so does a call with that label.
+- **An implicit `.init(l1: …)`** (no type written; also the reference `.init(l1:)`) cannot be
+  attributed to a type from syntax. It is left alone, and reaches the wrappers, unless the
+  program (this file, or with the prepass any file of the target: `TargetFacts.ownMembers`)
+  declares an initializer that writes a label and all of whose labels are those of a variadic
+  initializer entry, and the call's labels are all labels of that same entry. Then the call may
+  mean the own initializer, now English, and B→C refuses it: the first label is written as
+  `gikh_writeTheTypeNameBeforeInit_task0163` (class `variadic`), which no initializer has, so the
+  compiler rejects the call at its `.gikh` line. Write the type's name (`״ט.init(…)`, `״ט(…)`). The
+  test is by labels, not by type (the facts do not say where an initializer stands), so an own
+  type's initializer with such labels refuses an implicit `.init` of them too: a false refusal,
+  never a silent difference.
+- **Limits, each a silent difference** (task 0167): the extension written on an own typealias of
+  the library type (`typealias Setup = ״ט; extension Setup { init… }`), called through the type's
+  name; an initializer with those labels declared on the type by another module the target
+  imports; and an implicit `.init(l1: …)` in a file other than the one declaring the own
+  initializer when the conversion has no target facts (`--no-target-facts`, a single file): the
+  call reaches the framework's where the English reaches the program's.
 - A call `N(…)` matches entries whose namespace is a module (no `.`); `M.N(…)` with M a manifest
   module's Yiddish name matches that module's entries; any other `x.N(…)` matches entries whose
   namespace is a type. N must equal the entry's Yiddish base name and every argument label of the

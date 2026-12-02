@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# usage: run-probes.sh <root with .build> <head gikh> <probes dir>
+W="$1"; H="$2"; P="$3"; S="$(cd "$(dirname "$0")" && pwd)"
+one(){ echo "-- head tool"; bash "$S/probe.sh" "$W" "$H" "$P/$1" "${@:2}" | sed 's/^EN: /English prints: /; s/^C:  /Mode C prints:  /'; echo "-- tool with the change"; bash "$S/probe.sh" "$W" "$W/.build/debug/gikh" "$P/$1" "${@:2}" | grep -v '^EN: ' | sed 's/^C:  /Mode C prints:  /'; }
+for p in p1 p2 p3 p4 p5 p6 p7 p8; do echo "== $p: $(cat "$P/$p/what.txt")"; one $p; done
+echo "== p7 with --no-target-facts: $(cat "$P/p7/what.txt")"; one p7 --no-target-facts

@@ -1,0 +1,6 @@
+# gikh to-hybrid Examples/<app>/Sources -o <dir> --fallback-report <tsv> (target facts computed), the tool at 97be1d63 against the tool with the change; diff -r of Mode C, source maps and report
+charts: 8 Mode C files, 35 fallback-report rows, identical; refused implicit .init: 0
+cli: 7 Mode C files, 30 fallback-report rows, identical; refused implicit .init: 0
+swiftdata: 10 Mode C files, 67 fallback-report rows, identical; refused implicit .init: 0
+swiftui: 8 Mode C files, 42 fallback-report rows, identical; refused implicit .init: 0
+viewer: 9 Mode C files, 21 fallback-report rows, identical; refused implicit .init: 0

@@ -109,10 +109,35 @@ private final class DeclaredNames: SyntaxVisitor {
     private func addType(_ token: TokenSyntax) {
         add(token)
         concreteTypes.insert(SyntacticScanner.name(token))
+        addNestedType(token)
+    }
+
+    /// A type or typealias declared directly in an extension (also inside `#if`) is reached as
+    /// `T.Name`, as a static member is (task 0164). One nested deeper, or a local one, is not.
+    private func addNestedType(_ token: TokenSyntax) {
+        var parent = token.parent?.parent
+        while let current = parent {
+            if let owner = current.as(ExtensionDeclSyntax.self) {
+                extensionStatics.append((Self.extendedName(owner.extendedType), SyntacticScanner.name(token)))
+                return
+            }
+            guard current.is(MemberBlockSyntax.self) || current.is(MemberBlockItemListSyntax.self)
+                || current.is(MemberBlockItemSyntax.self) || current.is(IfConfigDeclSyntax.self)
+                || current.is(IfConfigClauseListSyntax.self) || current.is(IfConfigClauseSyntax.self)
+            else { return }
+            parent = current.parent
+        }
+    }
+
+    /// Every identifier a binding pattern declares: `a`, `(a, b)`, `(a, (b, c))`.
+    private static func identifiers(_ pattern: PatternSyntax) -> [TokenSyntax] {
+        if let identifier = pattern.as(IdentifierPatternSyntax.self) { return [identifier.identifier] }
+        if let tuple = pattern.as(TuplePatternSyntax.self) { return tuple.elements.flatMap { identifiers($0.pattern) } }
+        return []
     }
 
     override func visit(_ node: VariableDeclSyntax) -> SyntaxVisitorContinueKind {
-        addStatics(node, node.modifiers, node.bindings.compactMap { $0.pattern.as(IdentifierPatternSyntax.self)?.identifier })
+        addStatics(node, node.modifiers, node.bindings.flatMap { Self.identifiers($0.pattern) })
         return .visitChildren
     }
 
@@ -136,7 +161,11 @@ private final class DeclaredNames: SyntaxVisitor {
     override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { addType(node.name); return .visitChildren }
     override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
     override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { addType(node.name); return .visitChildren }
-    override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
+    override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind {
+        add(node.name)
+        addNestedType(node.name)
+        return .visitChildren
+    }
     override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind {
         add(node.name)
         return .visitChildren

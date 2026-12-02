@@ -1,0 +1,43 @@
+swift test at 97be1d63 + the working copy of impl-0163 (tasks 0163, 0164), 2026-12-02T11:26:11Z
+command: swift build --build-tests -Xswiftc -warnings-as-errors (Build complete), then swift test
+✘ Test run with 1064 tests in 151 suites failed after 26.593 seconds with 77 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)
+passed: 1040; failed: 24 (all in T0146_*, T0155_*, T0151_*: the known-red tests of other lanes)
+failed suites:
+✘ Suite T0146_2_AnchorsLink failed
+✘ Suite T0155_1_ImplicitImportsCommand failed
+✘ Suite T0151_1_TypeImports failed
+✘ Suite T0146_1_AnchorRecord failed
+✘ Suite T0151_2_Library failed
+failed tests:
+✘ Test aMalformedItemIsRejectedAtItsLine() failed
+✘ Test aManifestWithAnchorsRoundTrips() failed
+✘ Test aModuleThatNeverNamesTheTypeIsUnchanged() failed
+✘ Test aModuleWhoseInterfaceAlreadyImportsItWritesItOnce() failed
+✘ Test anUnknownOptionIsRefused() failed
+✘ Test aProgramUsingTheFieldWrappersCompilesPastSILAndRuns(importing:) with 3 test cases failed
+✘ Test aTargetThatImportsNoAffectedGroupGetsTheTwoLinesOnly(_:) with 2 test cases failed
+✘ Test aTargetThatImportsSwiftUIsGroupGetsItsAnchors(_:) with 3 test cases failed
+✘ Test compileOfAFileThatCallsTheAffectedWrappersLinks(_:) with 2 test cases failed
+✘ Test everyCorrectedDeclarationIsUsableFromAProgramThatLoadsCoreGraphics() failed
+✘ Test everyWrapperModuleThatSeesCGSizeTypesItsFieldsAsCGFloat() failed
+✘ Test ifImportableMakesTheImplicitImportConditional() failed
+✘ Test nothingElseChanges() failed
+✘ Test theFixtureProgramLinksWithTheAnchorsAndPrintsWhatTheEnglishProgramPrints(_:) with 4 test cases failed
+✘ Test theGroupThatOwnsTheModuleImportsItOnlyAsExported() failed
+✘ Test theImportIsWrittenBeforeTheFirstDeclaration() failed
+✘ Test theLibrarysObjectsDefineSDKDescriptorsExactlyForTheRecordedOriginals() failed
+✘ Test theManifestRecordsTheTwoAffectedOriginalsAndNotTheControls() failed
+✘ Test theModuleWhoseWrappersNameTheTypeImportsItsModule() failed
+✘ Test theOutputIsTheSameForTheFilesInAnyOrderAndForADirectory() failed
+✘ Test theRealLibrarysWrappersOfTagAndTaskLinkWithTheAnchorsAndGiveTheEnglishTypes(_:) with 4 test cases failed
+✘ Test theRealManifestRecordsTagAndTask() failed
+✘ Test theSameProgramCompilesOptimized(importing:) with 2 test cases failed
+✘ Test withTheFixtureManifestItWritesTheFixturesAnchors() failed
+
+the suites of this lane:
+✔ Suite T0163_2_OwnInitializerMeaning passed after 21.630 seconds.
+✔ Suite T0165_LexiconCheckException passed after 21.630 seconds.
+✔ Suite T0163_1_OwnInitializerRuleB passed after 21.643 seconds.
+✔ Suite T0164_OwnNestedSyntactic passed after 21.643 seconds.

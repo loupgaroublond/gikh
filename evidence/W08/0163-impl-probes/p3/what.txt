@@ -1,0 +1,1 @@
+Self(l: …) and self.init(l: …) inside an extension of T

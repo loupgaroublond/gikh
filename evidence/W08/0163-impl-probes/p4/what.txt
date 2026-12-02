@@ -1,0 +1,1 @@
+the own initializer in a module-qualified extension (extension SwiftData.ModelConfiguration)

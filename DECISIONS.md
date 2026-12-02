@@ -3806,3 +3806,42 @@ Newest entries are at the bottom. IDs are never reused.
   (`evidence/W09/0146-merged-checks.log`). W09.0b, W09b.7 and W09c.7 on the combined tree
   follow (`evidence/W09/0151-merged-checks.log`).
 - **Review:** task 0170, before `w09-done`.
+
+## D-0131 — D-0126 amended: the own-initializer rule covers every form that names the type; an implicit .init is refused; tasks 0163 and 0164 merged
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on `evidence/W08/0163-impl-report.md` and its probes
+  (`evidence/W08/0163-impl-probes/`, p1 to p8)
+- **Why D-0126 was not enough:** as decided, the own initializer got the English labels while
+  `Type.init(…)`, the reference `Type.init(l:)`, `Self(…)`, `Self.init(…)` and `self.init(…)`
+  inside the extension, and an implicit `.init(…)` kept the Yiddish ones. All of these are
+  right at the head and would have reached the framework's initializer silently. Found by the
+  implementer with runnable probes before anything was merged.
+- **Decision:**
+  1. Rule B and the own-initializer rule apply to every call form that names the type: the
+     bare call, the module-qualified call, `Type.init(…)`, the reference, and the three `Self`
+     forms lexically inside an extension of the type. An extension written with the module
+     name is covered too (it was silent at the head).
+  2. An implicit `.init(…)` whose labels are those of such an own initializer, in the same
+     file or, by the target facts' existing `ownMembers`, anywhere in the target, is REFUSED:
+     the tool cannot tell the type. The match is by labels, so a false refusal is possible and
+     accepted; the user writes the type's name.
+  3. **Tentative, the mechanism of the refusal:** B→C writes the call's first label as
+     `gikh_writeTheTypeNameBeforeInit_task0163`, which no initializer has, so the compiler
+     rejects the call at the `.gikh` line and the label says what to do. `gikh to-hybrid`
+     itself exits 0. A real B→C error needs a new error case, and a locked test helper
+     (`Tests/GikhCoreTests/W04Support.swift`) switches over the cases exhaustively. Loud is
+     what is required and this is loud; the proper diagnostic is task 0171, with a reviewed
+     lock change of that helper.
+  4. **Still silent, task 0167:** an implicit `.init(…)` in another file when the conversion
+     runs without target facts (probe p7); the alias extension; another module's initializer.
+  5. The new call forms and the refusal rest on probes, not on locked tests: task 0171.
+- **Task 0164** (`gikh scan`): as the locked tests pin; a `!declared` guard was added.
+- **Merge:** four files, all three-way merges clean onto tasks 0146 and 0151.
+- **Evidence:** the lane's runs at its commit: its 8 tests pass, W07 and W08 pass with no
+  golden changed, the five apps' Mode C, maps and fallback reports identical before and
+  after, the refusal fires in none. The orchestrator's run on the combined tree: the lock
+  verifies; 1082 tests, the failing ones all in the two `T0156_*` suites (red by design).
+- **Incident, for the user:** the lane reports that the Write tool refused a scratch draft of
+  its report "as a report file" and that it kept the report its brief requires current through
+  the shell. Passed on to the user as it was reported; not judged here.

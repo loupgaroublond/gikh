@@ -1,0 +1,1 @@
+control: implicit .init(l: …) in a program with no own initializer

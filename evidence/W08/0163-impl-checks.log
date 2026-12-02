@@ -1,0 +1,50 @@
+## NO_COLOR=1 GIKH_MODE_A_DIR=<repo>/.mode-a scripts/check.sh --only W07
+# check.sh 2026-12-02T11:26:35Z commit 97be1d6304541fdf1dd0dc868524e82cb27bb4d6 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor)
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init()
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS W07.3 dictionary 2 derived from the generated sources equals the manifest, with no duplicates per namespace or signature
+PASS W07.4 every Yiddish word in the generated names and in dictionary 5 is in canonical or suggested
+PASS W07.5 every symbol the examples use is wrapped or has a fallback task
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures
+PASS W07.7 the SDK diff of two fixture versions of an interface lists exactly the added and removed symbols
+PASS W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous
+PASS W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 14 passed, 0 failed
+
+## NO_COLOR=1 GIKH_MODE_A_DIR=<repo>/.mode-a scripts/check.sh --only W08
+# check.sh 2026-12-02T11:43:03Z commit 97be1d6304541fdf1dd0dc868524e82cb27bb4d6 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture
+PASS W08.4 gikh bridge --generate --check finds the committed ביבליאטעק byte-identical to what the generator makes, also under another locale, time zone and checkout path, and writes nothing
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 7 passed, 0 failed
+
+## NO_COLOR=1 GIKH_MODE_A_DIR=<repo>/.mode-a scripts/check.sh --only W09.0
+# check.sh 2026-12-02T12:13:20Z commit 97be1d6304541fdf1dd0dc868524e82cb27bb4d6 tree DIRTY
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09.0 the gate "P1–P13 done": every example app's Mode C from its original type-checks file by file with 0 errors, gikh bridge --missing-words prints nothing, and gikh scan --format diff of the five apps has no + line
+FAIL W09.0b every example app's Mode C from its original compiles past type-checking: whole module to SIL, -Onone and -O, against the library built from the tree (no compiler crash on a wrapper's serialized body) — W09.0b failed (4 failures); first: swiftui: swiftc -emit-sil -wmo -Onone exit 139: 5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg" (full log: .build/check-logs/W09.0b.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 4 passed, 1 failed
+
+## W09.0b run directly (scripts/checks/W09.0b.sh): the failures
+cli: Mode C from <repo>/.mode-a/cli: 8 files compiled to SIL (-Onone)
+cli: Mode C from <repo>/.mode-a/cli: 8 files compiled to SIL (-O)
+FAILED: swiftui: swiftc -emit-sil -wmo -Onone exit 139: 5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"
+FAILED: swiftui: swiftc -emit-sil -wmo -O exit 139: 5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"
+FAILED: charts: swiftc -emit-sil -wmo -Onone exit 139: 5.	While deserializing SIL function "$sSo7CGPointV009___GhcfpEbE006Edbsyx12CoreGraphics7CGFloatVvg"
+FAILED: charts: swiftc -emit-sil -wmo -O exit 139: 5.	While deserializing SIL function "$sSo7CGPointV009___GhcfpEbE006Edbsyx12CoreGraphics7CGFloatVvg"
+swiftdata: Mode C from <repo>/.mode-a/swiftdata: 11 files compiled to SIL (-Onone)
+swiftdata: Mode C from <repo>/.mode-a/swiftdata: 11 files compiled to SIL (-O)
+viewer: Mode C from <repo>/.mode-a/viewer: 10 files compiled to SIL (-Onone)
+viewer: Mode C from <repo>/.mode-a/viewer: 10 files compiled to SIL (-O)
+W09.0b failed (4 failures); first: swiftui: swiftc -emit-sil -wmo -Onone exit 139: 5.	While deserializing SIL function "$sSo6CGSizeV009___GhcfpEbE006IdbmFe12CoreGraphics7CGFloatVvg"

@@ -1,15 +1,15 @@
 +++
 id = "0163"
 title = "B→C: the variadic fallback of task 0140 ignores the program's own initializers on a library type (silent change of meaning)"
-status = "open"
+status = "review"
 waypoint = "W09"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "impl-0163"
 depends_on = []
 created = 2026-12-02T07:45:00Z
 updated = 2026-12-02T07:45:00Z
-evidence = ["evidence/W08/0138-0141-review.md"]
+evidence = ["evidence/W08/0163-impl-report.md", "evidence/W08/0138-0141-review.md"]
 closed_reason = ""
 +++
 
@@ -23,3 +23,5 @@ Review of tasks 0138 to 0141, finding F1 (must-fix). With an own `extension Mode
 ## Notes
 
 2026-12-02T07:49:00Z: confirmed on a second type, rule decided, tests locked (D-0126): 5 red tests at the head. The alias and other-module cases are task 0167.
+
+2026-12-02T12:33:00Z: implemented and merged (D-0131, which amends D-0126). Open: tasks 0167 and 0171; independent review with task 0170.
