@@ -1,0 +1,11 @@
+W09x.10 after the fallbacks table (orchestrator, 2026-12-02T17:42Z, head 856a6100 + table):
+PASS W09a.10 (cli)
+PASS W09e.10 (viewer)
+FAIL W09b.10 (swiftui): 3 report rows name no Latin token of Mode C; first: Styling:29: keyPath
+FAIL W09c.10 (charts): 5 report rows name no Latin token of Mode C; first: ExplorerScreen:35: keyPath
+FAIL W09d.10 (swiftdata): 1 report rows name no Latin token of Mode C; first: LibraryStore:37: for
+cli: occurrences/distinct per class requirement	14/3 override	0/0 enum-case-pattern	0/0 variadic	16/2 untranslated	0/0 unsupported	0/0 macro	1/1 macro-argument	0/0 selector	0/0 implicit-name	0/0 builtin-label	0/0 tuple-label	0/0 attribute	0/0 key-path	2/2 
+swiftui: occurrences/distinct per class requirement	24/6 override	0/0 enum-case-pattern	0/0 variadic	0/0 untranslated	0/0 unsupported	0/0 macro	15/3 macro-argument	0/0 selector	0/0 implicit-name	0/0 builtin-label	2/1 tuple-label	1/1 attribute	1/1 key-path	1/1 
+charts: occurrences/distinct per class requirement	18/3 override	0/0 enum-case-pattern	0/0 variadic	0/0 untranslated	0/0 unsupported	0/0 macro	13/3 macro-argument	0/0 selector	0/0 implicit-name	0/0 builtin-label	5/1 tuple-label	0/0 attribute	0/0 key-path	0/0 
+swiftdata: occurrences/distinct per class requirement	10/2 override	0/0 enum-case-pattern	0/0 variadic	3/3 untranslated	0/0 unsupported	0/0 macro	40/11 macro-argument	15/7 selector	0/0 implicit-name	0/0 builtin-label	0/0 tuple-label	0/0 attribute	0/0 key-path	8/3 
+viewer: occurrences/distinct per class requirement	17/9 override	0/0 enum-case-pattern	1/1 variadic	0/0 untranslated	0/0 unsupported	0/0 macro	4/3 macro-argument	0/0 selector	0/0 implicit-name	0/0 builtin-label	0/0 tuple-label	0/0 attribute	0/0 key-path	3/2 

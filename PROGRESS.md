@@ -156,6 +156,23 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-01T09:49Z | 89 | 166 | 54 % | W07, W08 tagged (W09's own checks not counted in the rows up to here) |
 | 2026-12-02T16:26Z | 121 | 166 | 73 % | W09: 32 of 64 pass (all five apps build in Yiddish). Open in W09: .2 and .3 of every app (10; question I8), .10 (5; task 0148), .11 (5), .8 and .9 of the GUI apps and W09a.8 (9; screen locked, task 0154), W09b.12, W09e.5 (task 0150), W09.13 (task 0156, in work) |
 | 2026-12-02T17:13Z | 122 | 166 | 73 % | W09.13 passes (task 0156 merged, D-0135). Open in W09: 31 |
+| 2026-12-02T17:42Z | 124 | 166 | 75 % | W09a.10 and W09e.10 pass (the fallbacks table; lock change D-0136). Open in W09: 29 |
+
+## English fallbacks left in the example apps
+
+Occurrences/distinct English names in each app's Mode C, by class, as check W09x.10 counts them
+(task of each class: `bibliotek/manifest.yaml`, `fallbackTasks`). The check fails when a row here
+differs from what it computes.
+
+<!-- W09-fallbacks:begin -->
+| App | requirement | override | enum-case-pattern | variadic | untranslated | unsupported | macro | macro-argument | selector | implicit-name | builtin-label | tuple-label | attribute | key-path |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| cli | 14/3 | 0/0 | 0/0 | 16/2 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 2/2 |
+| swiftui | 24/6 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 15/3 | 0/0 | 0/0 | 0/0 | 2/1 | 1/1 | 1/1 | 1/1 |
+| charts | 18/3 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 13/3 | 0/0 | 0/0 | 0/0 | 5/1 | 0/0 | 0/0 | 0/0 |
+| swiftdata | 10/2 | 0/0 | 0/0 | 3/3 | 0/0 | 0/0 | 40/11 | 15/7 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 8/3 |
+| viewer | 17/9 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 4/3 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 3/2 |
+<!-- W09-fallbacks:end -->
 
 ## How far there is to go
 
@@ -189,7 +206,7 @@ unattended"). Up to four agent lanes work at a time until 2026-12-02T16:20Z (D-0
 
 | Agent (model) | Task | Works in | Report file | Overdue after |
 |---|---|---|---|---|
-| reviewer-0175 | independent review of the lock-change patches for task 0175 (`W04Support.swift`, `T0163_1`, `T0163_2`) and of the 69 held tests against D-0133 and D-0137 | `.worktrees/rev-0175` | `evidence/W08/review-29-0175-lock-change.md` | 2026-12-02T19:00Z |
+| tests-0183 | D-0138: evaluates the English-labelled twin (no recognition of the extended type) on every probe program of the four reports; verdict table; if it holds, held tests | `.worktrees/t0183` | `evidence/W08/0183-twin-report.md` | 2026-12-02T20:00Z |
 | (waits for the screen; locked again since about 06:20Z) | done while it was open: the tags (D-0119); cli W09a.7 and W09a.9 pass, W09a.8 has one wrapped help line (task 0154). The four GUI apps' W09x.8 and W09x.9 need a Yiddish build first (tasks 0146, 0151, 0155). The English evidence waits for QUESTIONS I8 and tasks 0150, 0154 | — | — | when an app builds and the screen is open |
 | (queued, one at a time) | swiftdata is converted (D-0117); its failing non-GUI checks are next for the lane: W09d.7 (link error: the opaque result types of the wrappers of `tag(_:includeOptional:)` and `task(name:priority:file:line:_:)`), W09d.11 (58 lines resolve differently), W09d.10 (one report row, and the fallback table in this file). W09d.2 and W09d.3 wait for the English evidence (screen, QUESTIONS I8). Then convert the other apps for good, one at a time, in the plan's order (swiftdata, viewer, swiftui, charts, cli), each with its non-GUI W09 checks; the independent review of tasks 0138 to 0141 (D-0115); task 0131 (rule H2); tasks 0142, 0143, 0144, 0135, 0136, 0137, 0122 | — | — | as the lane frees up |
 

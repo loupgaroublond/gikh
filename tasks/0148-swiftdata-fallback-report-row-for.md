@@ -8,8 +8,8 @@ priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-02T04:10:00Z
-updated = 2026-12-02T05:20:00Z
-evidence = ["evidence/W09/swiftdata-checks-first-run.log"]
+updated = 2026-12-02T17:42:00Z
+evidence = ["evidence/W09/swiftdata-checks-first-run.log", "evidence/W09/0148-fallbacks-table.log"]
 closed_reason = ""
 +++
 
@@ -27,3 +27,7 @@ Check W09d.10 on the converted `Examples/swiftdata` (D-0117) has two problems. (
 (first `Styling:29: keyPath`), charts 5 (first `ExplorerScreen:35: keyPath`). `keyPath` is not a
 keyword, so the cause may differ from the `for` row: look at each. cli and viewer fail W09x.10
 only on the missing table in PROGRESS.md.
+
+2026-12-02T17:42Z: the table is in PROGRESS.md (from the check's own counts, with the class `key-path` of D-0136); W09a.10 and
+W09e.10 pass. Still failing on rows without a Latin token: swiftui 3 (`keyPath`), charts 5 (`keyPath`),
+swiftdata 1 (`for`).

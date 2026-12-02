@@ -1,0 +1,1 @@
+private alias of T in one file, a private own struct of the same name in another

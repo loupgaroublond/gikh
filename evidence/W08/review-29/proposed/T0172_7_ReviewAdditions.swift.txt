@@ -1,0 +1,54 @@
+// Task 0172/0175, additions of review 29 (evidence/W08/review-29-0175-lock-change.md): three points of D-0133
+// and D-0137 that the suites T0172_1 to T0172_6 pin by no test. Proposed by the reviewer as a NEW held file
+// (to become Tests/GikhCoreTests/T0172_7_ReviewAdditions.swift); the authors' files are not changed.
+// Helpers: `T0172` (T0172_1_OwnInitializerRefused), `T0172_5_ProtocolExtensionRefused`, `T0172M` (T0172_2_Meaning).
+//
+// With the prototype (evidence/W08/0172-prototype.diff): the first two tests pass, `verifyReportsTheDeclaration`
+// is RED (`gikh verify` converts without the manifest and the variadic table, so the rule never fires there).
+
+import Foundation
+import Testing
+import GikhCore
+
+@Suite struct T0172_7_ReviewAdditions {
+
+    /// D-0133 point 1: a label of ANY variadic initializer entry of the type. The fixture type `״קעסטל` has
+    /// three entries, `(פאר:קאנפיגוראציעס:)`, `(פאר:פלאן:קאנפיגוראציעס:)` and `(פאר:בלויז:)`; `פלאן` and `בלויז`
+    /// are labels of the second and third only. (Mutation R1 of the review, "the first entry's labels only",
+    /// survived the suites.)
+    @Test func aLabelOfALaterEntryIsEnough() {
+        T0172.expectRefused(T0172.ext("״קעסטל", "פלאן א: Int"))
+        T0172.expectRefused(T0172.ext("״קעסטל", "בלויז א: Int"))
+        T0172.expectRefused(
+            T0172_5_ProtocolExtensionRefused.proto + T0172_5_ProtocolExtensionRefused.conformance
+                + T0172_5_ProtocolExtensionRefused.ext("בלויז א: Int"),
+            conforming: T0172_5_ProtocolExtensionRefused.box)
+    }
+
+    /// D-0137: the conformance may be written as a composition (`extension T: A & B {}`). (Mutation R5 of the
+    /// review survived the suites.)
+    @Test func theConformanceWrittenAsAComposition() {
+        T0172.expectRefused(
+            T0172_5_ProtocolExtensionRefused.proto + "פראטאקאל אנדער {}\nפארלענגערונג ״קעסטל: אנדער & מאכבאר {}\n"
+                + T0172_5_ProtocolExtensionRefused.ext(),
+            conforming: T0172_5_ProtocolExtensionRefused.box)
+    }
+
+    /// D-0133 point 1, last sentence: "`gikh verify` reports it too". The file is the formatted output of
+    /// `gikh to-yiddish`, so this is its only problem; a program without such an initializer verifies clean.
+    @Test func verifyReportsTheDeclaration() throws {
+        let work = try W08R.temporaryDirectory("t0172")
+        defer { try? FileManager.default.removeItem(at: work) }
+        let gikh = try W08R.gikhExecutable()
+        let refused = work.appending(path: "refused")
+        try FileManager.default.copyItem(at: T0172M.fixtures.appending(path: "self-init/gikh"), to: refused)
+        let result = try W08R.run(gikh, ["verify", refused.path], in: work)
+        #expect(result.status == 1, "\(result)")
+        let place = refused.appending(path: "main.gikh").path + ":8:6: "
+        #expect(result.standardOutput.split(separator: "\n").contains { $0.hasPrefix(place) }, "\(result)")
+        let clean = work.appending(path: "clean")
+        try FileManager.default.copyItem(at: T0172M.fixtures.appending(path: "own-label/gikh"), to: clean)
+        let control = try W08R.run(gikh, ["verify", clean.path], in: work)
+        #expect(control.status == 0, "\(control)")
+    }
+}

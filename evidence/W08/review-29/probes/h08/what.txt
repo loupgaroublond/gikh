@@ -1,0 +1,1 @@
+extension through an alias declared in a protocol extension

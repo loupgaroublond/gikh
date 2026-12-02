@@ -1,0 +1,1 @@
+private protocol T conforms to in one file, another private protocol of the same name in another

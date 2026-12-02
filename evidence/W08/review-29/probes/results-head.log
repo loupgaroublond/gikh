@@ -1,0 +1,38 @@
+== h01: extension of a LIBRARY protocol, where Self == T
+EN: 1 2 3 done 
+C compile error
+main.gikh:16:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h02: extension of a library protocol constrained to an own protocol T conforms to
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:18:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h03: conformance written on a protocol ALIAS
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:19:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h04: conformance through a protocol COMPOSITION alias
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:20:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h05: nested protocols, inheritance written unqualified inside the namespace
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:21:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h07: extension through an alias inherited from a superclass
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:18:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h10: alias written with parentheses
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:17:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h11: generic alias
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:17:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h13: own nested type named like the library type; module-qualified call
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== h20: own type named like the library type in a FUNCTION body; module-qualified call
+EN: 1 own 2 own done 
+C:  1 2 own done 

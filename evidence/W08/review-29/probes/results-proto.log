@@ -1,0 +1,90 @@
+== h01: extension of a LIBRARY protocol, where Self == T
+EN: 1 2 3 done 
+C:  1 2 3 own done 
+== h02: extension of a library protocol constrained to an own protocol T conforms to
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== h03: conformance written on a protocol ALIAS
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== h04: conformance through a protocol COMPOSITION alias
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== h05: nested protocols, inheritance written unqualified inside the namespace
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== h06: extension through an alias in a generic own type
+EN compile error
+a/Sources/Probe/main.swift:6:1: error: extension of type 'Wrap<ModelConfiguration>.Inner' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Wrap<ModelConfiguration>.Inner' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+C compile error
+main.gikh:6:1: error: extension of type 'Wrap<״מאָדעל־קאָנפֿיגוראַציע>.״אינעווײניק' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Wrap<״מאָדעל־קאָנפֿיגוראַציע>.״אינעווײניק' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+main.gikh:17:78: error: extra argument 'פֿאַר' in call
+== h07: extension through an alias inherited from a superclass
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== h08: extension through an alias declared in a protocol extension
+EN compile error
+a/Sources/Probe/main.swift:8:1: error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+C compile error
+main.gikh:8:1: error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+main.gikh:19:78: error: extra argument 'פֿאַר' in call
+== h09: extension through an INFERRED associated type
+EN compile error
+a/Sources/Probe/main.swift:7:1: error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+C compile error
+main.gikh:7:1: error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+main.gikh:18:78: error: extra argument 'פֿאַר' in call
+== h10: alias written with parentheses
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== h11: generic alias
+EN: 1 own 2 own 3 own done 
+C:  1 2 3 own done 
+== h12: alias and conformance inside #if
+b/main.gikh:11:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C:  
+== h13: own nested type named like the library type; module-qualified call
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== h14: extension of Optional where Wrapped == T, implicit .init
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:5:42: error: cannot find type '״אײַנגעוויקלט' in scope
+   |                           `- error: cannot find type '״אײַנגעוויקלט' in scope
+main.gikh:8:28: error: cannot convert value of type '״מאָדעל־קאָנפֿיגוראַציע' (aka 'ModelConfiguration') to expected argument type 'Wrapped'
+== h15: own protocol requirement with the variadic shape; Self.init in a protocol extension
+EN: 1 done 
+C compile error
+main.gikh:7:1: error: initializer 'init(for:isStoredInMemoryOnly:)' has different argument labels from those required by protocol 'Mk' ('init(פֿאַר:איז־געשפּײַכלערט־אין־זכּרון־בלויז:)')
+   | `- error: initializer 'init(for:isStoredInMemoryOnly:)' has different argument labels from those required by protocol 'Mk' ('init(פֿאַר:איז־געשפּײַכלערט־אין־זכּרון־בלויז:)')
+== h16: static factory named like the type
+EN: 1 own 2 done 
+C compile error
+main.gikh:15:64: error: extra argument 'פֿאַר' in call
+   |                              `- error: extra argument 'פֿאַר' in call
+== h17: subclass of ModelContainer (is it final?)
+EN compile error
+a/Sources/Probe/main.swift:5:13: error: cannot inherit from non-open class 'ModelContainer' outside of its defining module
+  |             `- error: cannot inherit from non-open class 'ModelContainer' outside of its defining module
+C compile error
+main.gikh:5:13: error: cannot inherit from non-open class '״מאָדעל־באַהעלטער' (aka 'ModelContainer') outside of its defining module
+  |             `- error: cannot inherit from non-open class '״מאָדעל־באַהעלטער' (aka 'ModelContainer') outside of its defining module
+== h18: generic parameter named like the library type
+EN: 1 own done 
+C:  1 own done 
+== h19: protocol extension of an own protocol; conformance stated on an own protocol that inherits a nested-qualified one
+b/main.gikh:8:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 1 own 2 own 3 own done 
+C:  
+== h20: own type named like the library type in a FUNCTION body; module-qualified call
+EN: 1 own 2 own done 
+C:  1 2 own done 

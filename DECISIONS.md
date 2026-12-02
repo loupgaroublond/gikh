@@ -4024,3 +4024,37 @@ Newest entries are at the bottom. IDs are never reused.
   review (task 0175).
 - **Limits, to be documented:** with `--no-target-facts` the cross-file cases stay silent; a
   conformance or protocol extension in another module.
+
+## D-0138 — Task 0175 is held: review 29 finds ten more silent programs; an English-labelled twin is evaluated first
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on `evidence/W08/review-29-0175-lock-change.md`
+- **What the review says:** the three lock-change patches are legitimate and the 69 tests
+  pin what D-0133 and D-0137 say (verdict AGREE WITH CHANGES: three more tests, one of them
+  for "`gikh verify` reports it", which the prototype does not do). Separately, on the rule
+  itself: ten programs in one target, with target facts on, where the English reaches the
+  program's initializer and Mode C the framework's or the reverse (a library protocol's
+  extension; a typealias of a protocol; a composition; a nested protocol; an alias reached
+  through a subclass, in parentheses, or generic; an own type of the library type's name), and
+  two false refusals no decision names (file-private names in the two new target facts).
+- **Reading:** this is the third rule for the same corner that an independent review breaks
+  within the hour (D-0126, D-0131, D-0133 with D-0137). Each of them has to RECOGNISE, from
+  text alone, which declarations are initializers of a library type; Swift has too many ways
+  to spell that. Closing the ten one by one would be a fourth round of the same.
+- **Decision:**
+  1. Task 0175 is not implemented and its tests are not locked yet.
+  2. One lane evaluates a rule that recognises no extended type at all: for EVERY initializer
+     declared in an extension (of anything) with a label of a variadic entry, Mode C writes,
+     beside the declaration as it is, a twin with the English labels that forwards to it.
+     Rule B's calls, written with English labels, then choose among the framework's
+     initializers and the program's, as the English does; calls rule B does not recognise keep
+     the Yiddish labels and still find the program's initializer; nothing is refused. The
+     lane runs every probe program of the four reports through it (the n, q, r, c, a, m, pe,
+     h and f series: about 70 programs with a harness) and says what is silent, loud or right,
+     and what a twin cannot forward (an own variadic parameter).
+  3. If the twin is right on all of them or leaves only loud cases, it replaces D-0133 and
+     D-0137 and gets its own tests. If not, task 0175 is implemented as tested, with review
+     29's cheap closures, and what stays silent is documented as a limit; no further round.
+- **Either way** the corner is bounded here: after this evaluation it is implemented once and
+  the remaining cases are written down as limits (question I11 asks the user how far to go).
+- **Meanwhile** the merged rule of `7e0039ee` stays; no example app has the case.

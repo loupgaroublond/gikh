@@ -1,0 +1,1 @@
+own protocol requirement with the variadic shape; Self.init in a protocol extension

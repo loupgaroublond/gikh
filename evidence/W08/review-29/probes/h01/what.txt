@@ -1,0 +1,1 @@
+extension of a LIBRARY protocol, where Self == T

@@ -1,0 +1,10 @@
+A-M1 inherited protocols not followed => KILLED: 3 tests fail: theConformanceIsThroughAnInheritingOwnProtocol theConformanceThroughAProtocolThatInherits theScanRecordsTheClosedRelation
+A-M3 protocol branch: every initializer shares => KILLED: 3 tests fail: aProtocolExtensionInitializerWithNoLabelOfAnEntryStays anInitializerWithALabelOfItsOwnStaysRight theFirstRefusedInitializerOfTheFileIsReportedWithItsKind
+A-M8 a declared name still counts as the library type (conformance) => KILLED: 1 tests fail: withoutAConformanceOfAVariadicLibraryTypeItStays
+R1 labels of the FIRST entry of the type only => SURVIVES
+R2 labels of the entries of ANY type => KILLED: 2 tests fail: aLibraryTypeWithoutAVariadicEntry aLibraryTypeWithoutAVariadicEntryMayBeExtended
+R3 only the first parameter is looked at => KILLED: 4 tests fail: anEntryLabelAndARequiredOwnLabel anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt oneLabelOfAnEntryIsEnough theLibraryTypeConformsToTheProtocolInTheSameFile
+R4 the LAST refused initializer is reported => KILLED: 2 tests fail: theFirstRefusedInitializerOfTheFileIsReported theFirstRefusedInitializerOfTheFileIsReportedWithItsKind
+R5 A & B and @attribute in a conformance clause not looked into => SURVIVES
+R6 only the first conforming library type is considered => SURVIVES
+R7 extension of the type: an initializer marked override/required/convenience skipped => SURVIVES

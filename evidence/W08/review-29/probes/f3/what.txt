@@ -1,0 +1,1 @@
+own struct Schema-like: an own type nested in an own enum named like an alias path elsewhere? control: own protocol, only own types conform, label version

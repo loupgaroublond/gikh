@@ -1,0 +1,1 @@
+protocol extension of an own protocol; conformance stated on an own protocol that inherits a nested-qualified one

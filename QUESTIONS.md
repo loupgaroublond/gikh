@@ -868,3 +868,23 @@ No example app writes it out. **Tentative:** leave it, and count it as a known E
 fallback in the fallback report rather than a silent one (to be done with task 0148). The
 alternative is a Yiddish word for the label, which only you can add, and a B→C rule that
 writes `wrappedValue` back.
+
+### I11. An own initializer on `ModelContainer`, `Schema` or `ModelConfiguration`: how sound must Gikh be here?
+
+**What it is.** These three types have initializers with a variable number of arguments, which
+a Yiddish wrapper cannot pass on, so such calls keep their English labels in the compiler-facing
+Swift. If a program adds its own initializer with one of those labels to such a type, the
+English program and the Yiddish one can end up calling different initializers without any
+error. No example app does this.
+
+**What happened.** Three successive rules (D-0126, D-0131, D-0133 with D-0137) were each
+broken by an independent review, because a transpiler that reads text cannot tell every way
+Swift lets a program give a type an initializer (aliases, protocols, compositions, nesting).
+
+**Tentative answer (D-0138).** One more evaluation of a rule that needs no such recognition
+(an English-labelled twin beside the program's initializer); then it is implemented once, and
+whatever stays wrong is written into the documentation as a known limit. No further rounds.
+
+**Your call.** Is a documented limit acceptable for this corner, or should Gikh refuse more
+programs to be safe (for instance every own initializer with those labels anywhere in a target
+that uses SwiftData)?

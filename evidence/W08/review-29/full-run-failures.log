@@ -1,0 +1,153 @@
+◇ Test run started.
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → false at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → false at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → false at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → false at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → false at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → false at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → false at T0157_2_ProtocolStaticsRun.swift:25:9: Expectation failed: output == (try T0157.fixture.text("clients/statics.expected.txt"))
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → true at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → true at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → true at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → true at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → true at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → true at T0157_2_ProtocolStaticsRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) recorded an issue with 1 argument optimized → true at T0157_2_ProtocolStaticsRun.swift:25:9: Expectation failed: output == (try T0157.fixture.text("clients/statics.expected.txt"))
+✘ Test aLibraryMemberIsWrittenInEnglishWithOneFallbackEntry() recorded an issue at T0156_2_KeyPathRules.swift:36:6: Caught error: .invalidValue(manifest.yaml:13, key: "class", problem: "unknown fallback class")
+✘ Test onlyPropertyComponentsOfKeyPathsAreWritten() recorded an issue at T0156_2_KeyPathRules.swift:64:6: Caught error: .invalidValue(manifest.yaml:13, key: "class", problem: "unknown fallback class")
+✘ Test aWordWithSeveralOriginalsNeedsAKnownRoot() recorded an issue at T0156_2_KeyPathRules.swift:54:6: Caught error: .invalidValue(manifest.yaml:13, key: "class", problem: "unknown fallback class")
+✘ Test withoutATaskForTheClassTheFallbackHasNone() recorded an issue at T0156_2_KeyPathRules.swift:93:9: Expectation failed: file.fallbacks.map(\.fallbackClass) == ["key-path"]
+✘ Test withoutATaskForTheClassTheFallbackHasNone() recorded an issue at T0156_2_KeyPathRules.swift:94:9: Expectation failed: file.fallbacks.map(\.task) == [""]
+✘ Test aFileThatDeclaresTheNameKeepsIt() recorded an issue at T0156_2_KeyPathRules.swift:77:6: Caught error: .invalidValue(manifest.yaml:13, key: "class", problem: "unknown fallback class")
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() recorded an issue at T0158_3_Library.swift:110:9: Expectation failed: withoutModify == corrected.count
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() recorded an issue at T0158_3_Library.swift:111:9: Expectation failed: withModify == settable - corrected.count
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() recorded an issue at T0158_3_Library.swift:112:9: Expectation failed: wrong.isEmpty
+✘ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() recorded an issue at T0158_3_Library.swift:79:9: Expectation failed: yiddish == english
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) recorded an issue with 1 argument optimized → false at T0158_3_Library.swift:40:13: Expectation failed: line.wrapper == line.original
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) recorded an issue with 1 argument optimized → false at T0158_3_Library.swift:40:13: Expectation failed: line.wrapper == line.original
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) recorded an issue with 1 argument optimized → false at T0158_3_Library.swift:42:9: Expectation failed: output == (try T0157.fixture.text("clients/library-modify.expected.txt"))
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) recorded an issue with 1 argument optimized → true at T0158_3_Library.swift:40:13: Expectation failed: line.wrapper == line.original
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) recorded an issue with 1 argument optimized → true at T0158_3_Library.swift:40:13: Expectation failed: line.wrapper == line.original
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) recorded an issue with 1 argument optimized → true at T0158_3_Library.swift:42:9: Expectation failed: output == (try T0157.fixture.text("clients/library-modify.expected.txt"))
+✘ Test aSettablePropertyHasGetSetAndModify(_:) recorded an issue with 1 argument p → Shelf.items at T0158_1_ModifyAccessors.swift:67:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aSubscriptWithGetAndSetHasModifyToo() recorded an issue at T0158_1_ModifyAccessors.swift:113:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aSettablePropertyHasGetSetAndModify(_:) recorded an issue with 1 argument p → Shelf.limit at T0158_1_ModifyAccessors.swift:67:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aSettablePropertyHasGetSetAndModify(_:) recorded an issue with 1 argument p → Handle.value at T0158_1_ModifyAccessors.swift:67:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aSettablePropertyHasGetSetAndModify(_:) recorded an issue with 1 argument p → Drawer.contents at T0158_1_ModifyAccessors.swift:67:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aSettablePropertyHasGetSetAndModify(_:) recorded an issue with 1 argument p → Shelf.label at T0158_1_ModifyAccessors.swift:67:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test theSubscriptWithADefaultYieldsTheOriginalsElement() recorded an issue at T0158_1_ModifyAccessors.swift:91:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:119:9: Expectation failed: W07Review.count("_modify {\n", in: text) == 7
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:120:9: Expectation failed: W07Review.count("nonmutating _modify {\n", in: text) == 1
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:121:9: Expectation failed: W07Review.count("yield &", in: text) == 7
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:123:13: Expectation failed: block.contains("set {\n") == block.contains("_modify {\n")
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:123:13: Expectation failed: block.contains("set {\n") == block.contains("_modify {\n")
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:123:13: Expectation failed: block.contains("set {\n") == block.contains("_modify {\n")
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:123:13: Expectation failed: block.contains("set {\n") == block.contains("_modify {\n")
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:123:13: Expectation failed: block.contains("set {\n") == block.contains("_modify {\n")
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:123:13: Expectation failed: block.contains("set {\n") == block.contains("_modify {\n")
+✘ Test everySetHasItsModifyAndNothingElseHasOne() recorded an issue at T0158_1_ModifyAccessors.swift:123:13: Expectation failed: block.contains("set {\n") == block.contains("_modify {\n")
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → false at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → false at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → false at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → false at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → false at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → false at T0158_2_ModifyRun.swift:25:9: Expectation failed: output == (try T0157.fixture.text("clients/modify.expected.txt"))
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → true at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → true at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → true at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → true at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → true at T0158_2_ModifyRun.swift:23:13: Expectation failed: line.wrapper == line.original
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) recorded an issue with 1 argument optimized → true at T0158_2_ModifyRun.swift:25:9: Expectation failed: output == (try T0157.fixture.text("clients/modify.expected.txt"))
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:153:9: Expectation failed: got.rows == T0156.lines(try work.text("f/\(target)/key-path-rows.tsv"))
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:155:9: Expectation failed: got.tasks.count == 1
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:153:9: Expectation failed: got.rows == T0156.lines(try work.text("f/\(target)/key-path-rows.tsv"))
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:155:9: Expectation failed: got.tasks.count == 1
+✘ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() recorded an issue at T0156_1_KeyPathForms.swift:173:9: Expectation failed: T0145.has(model, "@״סביבה(\\.dismiss) private var אַוועקשיקן")
+✘ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() recorded an issue at T0156_1_KeyPathForms.swift:174:9: Expectation failed: T0145.has(model, "@״סביבה(\\.layoutDirection) var אויסלײג־ריכטונג")
+✘ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() recorded an issue at T0156_1_KeyPathForms.swift:175:9: Expectation failed: T0145.has(model, ".סביבה(\\.layoutDirection, .רעכטס־צו־לינקס)")
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test modeCIsTheGolden(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:144:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test fromEnglishAndBack(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:236:35: Issue recorded
+✘ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) recorded an issue with 1 argument target → "forms" at T0156_1_KeyPathForms.swift:163:9: Expectation failed: try T0156.modeCOutput("f/\(target)/gikh", name: "c", in: work) == (try work.text("f/\(target)/expected.txt"))
+✘ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) recorded an issue with 1 argument target → "shadow" at T0156_1_KeyPathForms.swift:163:9: Expectation failed: try T0156.modeCOutput("f/\(target)/gikh", name: "c", in: work) == (try work.text("f/\(target)/expected.txt"))
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) recorded an issue with 1 argument english → "red" at T0157_1_ProtocolStatics.swift:61:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) recorded an issue with 1 argument english → "only" at T0157_1_ProtocolStatics.swift:61:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) recorded an issue with 1 argument english → "faint" at T0157_1_ProtocolStatics.swift:61:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aProtocolWithoutAssociatedTypesHasNoRequirement() recorded an issue at T0157_1_ProtocolStatics.swift:83:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test theGeneratedWrapperIsTheExpectedFile() recorded an issue at T0157_1_ProtocolStatics.swift:172:9: Expectation failed: actual.count == expected.count
+✘ Test theGeneratedWrapperIsTheExpectedFile() recorded an issue at T0157_1_ProtocolStatics.swift:174:25: Issue recorded
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() recorded an issue at T0157_1_ProtocolStatics.swift:104:9: Expectation failed: W07Review.count("func viaProtocol<", in: text) == 7
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() recorded an issue at T0157_1_ProtocolStatics.swift:105:9: Expectation failed: W07Review.count("let member = viaProtocol(.", in: text) == 7
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() recorded an issue at T0157_1_ProtocolStatics.swift:106:9: Expectation failed: W07Review.count("return member\n", in: text) == 7
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() recorded an issue at T0157_1_ProtocolStatics.swift:110:9: Expectation failed: constrained.allSatisfy { $0.contains("func viaProtocol<") }
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() recorded an issue at T0157_1_ProtocolStatics.swift:111:9: Expectation failed: constrained.allSatisfy { !$0.contains("Self.red") && !$0.contains("        Self.") }
+✘ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() recorded an issue at T0157_1_ProtocolStatics.swift:99:9: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() recorded an issue at T0157_1_ProtocolStatics.swift:73:13: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() recorded an issue at T0157_1_ProtocolStatics.swift:73:13: Expectation failed: T0157.blocks(text, containing: expected).count == 1
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() recorded an issue at T0157_3_Forms.swift:87:9: Expectation failed: Self.violations(Self.settable("@_transparent _modify {\n            yield &self.items\n        }")).map { fp($0) } == []
+✘ Test theThreeStatementsAreAForwardingGetter() recorded an issue at T0157_3_Forms.swift:68:9: Expectation failed: Self.violations(Self.staticWrapper([Self.helper, "let member = viaProtocol(.red)", "return member"])).map { fp($0) } == []
+✘ Test theThreeStatementsAreAForwardingGetter() recorded an issue at T0157_3_Forms.swift:70:9: Expectation failed: Self.violations(Self.staticWrapper([bare, "let member = viaProtocol(.red)", "return member"])).map { fp($0) } == []
+✘ Test theThreeStatementsAreAForwardingFunctionBody() recorded an issue at T0157_3_Forms.swift:83:9: Expectation failed: Self.violations(source).map { fp($0) } == []
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() recorded an issue at T0157_3_Forms.swift:103:9: Expectation failed: Self.violations(subscripted).map { fp($0) } == []
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() recorded an issue at T0157_3_Forms.swift:119:9: Expectation failed: Self.violations(nonmutating).map { fp($0) } == []
+✘ Test theExpectedWrapperHasNoViolation() recorded an issue at T0157_3_Forms.swift:64:9: Expectation failed: BibliotekFormCheck.violations(in: SourceText(text: text, file: "wrapper.swift")).map { fp($0) } == []
+✘ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() recorded an issue at T0157_4_Library.swift:137:9: Expectation failed: wrong.isEmpty
+✘ Test everyWrapperReferencesWhatTheEnglishReferences() recorded an issue at T0157_4_Library.swift:110:9: Expectation failed: differing.isEmpty
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) with 2 test cases failed after 27.559 seconds with 14 issues.
+✘ Test aLibraryMemberIsWrittenInEnglishWithOneFallbackEntry() failed after 27.563 seconds with 1 issue.
+✘ Test onlyPropertyComponentsOfKeyPathsAreWritten() failed after 27.563 seconds with 1 issue.
+✘ Test aWordWithSeveralOriginalsNeedsAKnownRoot() failed after 27.563 seconds with 1 issue.
+✘ Test withoutATaskForTheClassTheFallbackHasNone() failed after 27.563 seconds with 2 issues.
+✘ Test aFileThatDeclaresTheNameKeepsIt() failed after 27.563 seconds with 1 issue.
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() failed after 27.564 seconds with 3 issues.
+✘ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() failed after 27.564 seconds with 1 issue.
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) with 2 test cases failed after 27.845 seconds with 6 issues.
+✘ Test aSettablePropertyHasGetSetAndModify(_:) with 5 test cases failed after 27.845 seconds with 5 issues.
+✘ Test aSubscriptWithGetAndSetHasModifyToo() failed after 27.845 seconds with 1 issue.
+✘ Test theSubscriptWithADefaultYieldsTheOriginalsElement() failed after 27.846 seconds with 1 issue.
+✘ Test everySetHasItsModifyAndNothingElseHasOne() failed after 27.846 seconds with 10 issues.
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) with 2 test cases failed after 27.848 seconds with 12 issues.
+✘ Test everyComponentWrittenInEnglishIsInTheFallbackReport(_:) with 2 test cases failed after 27.846 seconds with 4 issues.
+✘ Test aRootKnownFromDictionary5BeatsANameTheTargetDeclares() failed after 27.846 seconds with 3 issues.
+✘ Test modeCIsTheGolden(_:) with 2 test cases failed after 27.846 seconds with 10 issues.
+✘ Test fromEnglishAndBack(_:) with 2 test cases failed after 27.847 seconds with 10 issues.
+✘ Test theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) with 2 test cases failed after 27.847 seconds with 2 issues.
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) with 3 test cases failed after 27.847 seconds with 3 issues.
+✘ Test aProtocolWithoutAssociatedTypesHasNoRequirement() failed after 27.847 seconds with 1 issue.
+✘ Test theGeneratedWrapperIsTheExpectedFile() failed after 27.847 seconds with 2 issues.
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() failed after 27.847 seconds with 5 issues.
+✘ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() failed after 27.848 seconds with 1 issue.
+✘ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() failed after 27.847 seconds with 2 issues.
+✘ Test theThreeStatementsAreAForwardingGetter() failed after 27.847 seconds with 2 issues.
+✘ Test theThreeStatementsAreAForwardingFunctionBody() failed after 27.847 seconds with 1 issue.
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() failed after 27.847 seconds with 3 issues.
+✘ Test theExpectedWrapperHasNoViolation() failed after 27.848 seconds with 1 issue.
+✘ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() failed after 27.851 seconds with 1 issue.
+✘ Test everyWrapperReferencesWhatTheEnglishReferences() failed after 27.854 seconds with 1 issue.
+✘ Suite T0157_2_ProtocolStaticsRun failed after 27.880 seconds with 14 issues.
+✘ Suite T0156_2_KeyPathRules failed after 27.881 seconds with 6 issues.
+✘ Suite T0158_3_Library failed after 27.881 seconds with 10 issues.
+✘ Suite T0158_1_ModifyAccessors failed after 27.884 seconds with 17 issues.
+✘ Suite T0158_2_ModifyRun failed after 27.885 seconds with 12 issues.
+✘ Suite T0156_1_KeyPathForms failed after 27.884 seconds with 29 issues.
+✘ Suite T0157_1_ProtocolStatics failed after 27.887 seconds with 14 issues.
+✘ Suite T0157_3_Forms failed after 27.887 seconds with 7 issues.
+✘ Suite T0157_4_Library failed after 27.890 seconds with 2 issues.
+✘ Test run with 1184 tests in 166 suites failed after 30.924 seconds with 111 issues.

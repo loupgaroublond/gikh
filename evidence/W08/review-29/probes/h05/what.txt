@@ -1,0 +1,1 @@
+nested protocols, inheritance written unqualified inside the namespace

@@ -1,0 +1,19 @@
+== f1: private alias of T in one file, a private own struct of the same name in another
+b/main.gikh:3:6: error: this initializer shares an argument label with a variadic initializer of the library type it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 3 true 
+C compile error
+Alias.gikh:5:69: error: value of type 'Setup' (aka 'ModelConfiguration') has no member 'איז־געשפּײַכלערט־אין־זכּרון־בלויז'
+  |                                                          `- error: value of type 'Setup' (aka 'ModelConfiguration') has no member 'איז־געשפּײַכלערט־אין־זכּרון־בלויז'
+== f2: private protocol T conforms to in one file, another private protocol of the same name in another
+b/main.gikh:4:6: error: this initializer shares an argument label with a variadic initializer of the library type ״מאָדעל־קאָנפֿיגוראַציע, which the program makes conform to the protocol it extends; Gikh cannot keep the meaning of calls to it: give it another label or make it a static factory (docs/b-to-c.md §4.7)
+to-hybrid FAILED
+EN: 0 true 
+C compile error
+Conf.gikh:7:99: error: value of type '״מאָדעל־קאָנפֿיגוראַציע' (aka 'ModelConfiguration') has no member 'איז־געשפּײַכלערט־אין־זכּרון־בלויז'
+  |                                                       `- error: value of type '״מאָדעל־קאָנפֿיגוראַציע' (aka 'ModelConfiguration') has no member 'איז־געשפּײַכלערט־אין־זכּרון־בלויז'
+== f3: own struct Schema-like: an own type nested in an own enum named like an alias path elsewhere? control: own protocol, only own types conform, label version
+EN: 0 0 
+C compile error
+main.gikh:9:48: error: type '״סכעמע' (aka 'Schema') has no member '״ווערסיע'
+   |                                    `- error: type '״סכעמע' (aka 'Schema') has no member '״ווערסיע'
