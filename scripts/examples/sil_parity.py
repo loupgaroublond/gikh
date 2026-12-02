@@ -1,7 +1,7 @@
 # W09x.11 and W09x.12 (docs/w09-test-plan.md §2.2, Q21): Mode C means what Mode A means.
 # name: W09x.11/.12: Mode C resolves and witnesses as Mode A does, compared in canonical SIL
 #
-#   python3 -I sil_parity.py resolution|witness <Mode A dir> <A.sil> <Mode C dir> <C.sil> <out file> [<min refs>]
+#   python3 -I sil_parity.py resolution|witness <Mode A dir> <A.sil> <Mode C dir> <C.sil> <out file> [<min refs> [<C raw .sil>]]
 #
 # Both SIL files are canonical SIL of the whole app (swiftc -emit-sil -g -Xllvm -sil-print-debuginfo
 # -wmo, module name App), so every instruction carries the source location it came from, and every
@@ -19,12 +19,19 @@
 # referred to there (function_ref and friends: every @$s… symbol, demangled; every #Decl.ref of
 # class_method, witness_method, struct_extract, keypath components …) must be equal. References to
 # default-argument generators are left out on both sides (a wrapper redeclares the defaults) and
-# counted.
+# counted. A wrapper's generator is itself inlined at the call, so with Mode C's raw SIL (-emit-silgen)
+# given, what the generators called on a line make is left out of Mode C's surplus too, up to the
+# number of times they make it (task 0147, P3). Whether a redeclared default has the original's
+# value is NOT compared here. Names are compared without the prefixes of a back-deployment thunk
+# and of a generic specialization (P1), and with the opaque result type of a wrapper written as its
+# original's (P2: a wrapper's `some View` carries the wrapper's name; the wrapper's body says which
+# original it forwards to).
 # witness (W09x.12): for every sil_witness_table of the app module, every entry must be witnessed the
 # same way. A witness thunk's first callee is the witness; a witness of the app's own module is
 # identified by its declaration's line (sil_scope of the callee) and its normalized name, so a
 # requirement that falls to a protocol extension's default, or to a synthesized declaration on
-# another line, is a difference.
+# another line, is a difference. A thunk into which a stored property's getter has been inlined is
+# witnessed by that getter (task 0153, P4).
 # Writes the report to <out file>; the last line printed says why it fails.
 import collections, os, re, subprocess, sys
 sys.dont_write_bytecode = True  # no __pycache__ in the tree being checked
@@ -33,6 +40,7 @@ from swifttok import tokenize, word_char, word_start
 
 mode, a_dir, a_sil, c_dir, c_sil, out_path = sys.argv[1:7]
 min_refs = int(sys.argv[7]) if len(sys.argv) > 7 else 1
+c_raw_sil = sys.argv[8] if len(sys.argv) > 8 else None   # Mode C's raw SIL (-emit-silgen), for the wrappers' default arguments
 report = open(out_path, "w", encoding="utf-8")
 def say(msg):
     print(msg)
@@ -197,7 +205,41 @@ def norm_ident(w):
         if w.startswith(prefix) and w[len(prefix):] in parent:
             return prefix + find(w[len(prefix):])
     return w
+THUNK_PREFIX = re.compile(r"^(?:back deployment thunk for |generic specialization <[^>]*(?:<[^>]*>[^>]*)*> of )+")
+OPAQUE_OPEN = "<<opaque return type of "
+OPAQUE_CLOSE = re.compile(r">>\.\d+")
+OPAQUE_ORIGIN = {}   # a wrapper's demangled name -> its original's; filled once the SIL is read
+def opaque_to_origin(text):
+    """In `<<opaque return type of X>>.N`, a library wrapper X is replaced by the declaration its
+    body forwards to: a wrapper's `some View` has the wrapper's name in it, the original's has the
+    original's, and the wrapper is transparent, so the two are the same type. The type ends at the
+    `>>.N` that closes its own opener (X may hold `>>` of generics). Anything else stays as it is,
+    so an opaque type that is not mapped is compared by its name."""
+    out, i = [], 0
+    while True:
+        j = text.find(OPAQUE_OPEN, i)
+        if j < 0:
+            out.append(text[i:]); break
+        out.append(text[i:j]); depth, k, end = 0, j, None
+        while k < len(text):
+            if text.startswith(OPAQUE_OPEN, k):
+                depth += 1; k += len(OPAQUE_OPEN); continue
+            m = OPAQUE_CLOSE.match(text, k)
+            if m:
+                depth -= 1
+                if depth == 0:
+                    end = m; break
+                k = m.end(); continue
+            k += 1
+        if end is None:
+            out.append(text[j:]); break
+        inner = text[j + len(OPAQUE_OPEN):end.start()]
+        out.append(OPAQUE_OPEN + OPAQUE_ORIGIN.get(inner, inner) + end.group(0))
+        i = end.end()
+    return "".join(out)
 def normalize(text):
+    text = THUNK_PREFIX.sub("", text)
+    text = opaque_to_origin(text)
     text = re.sub(r" in _[0-9A-F]{32}", "", text)            # private discriminators (file hashes)
     text = re.sub(r"\(extension in [^)]*\):", "(extension):", text)
     return sub_idents(text, norm_ident)
@@ -214,6 +256,7 @@ class Sil:
     def __init__(self, path):
         self.functions = {}     # name -> list of lines
         self.def_loc = {}       # name -> (stem, line)
+        self.transparent = set()  # names of the definitions marked [transparent]
         self.tables = []        # (header, [entries])
         cur, body = None, []
         table = None
@@ -227,6 +270,8 @@ class Sil:
                 m = re.match(r"^sil\b.*? @(\$s[0-9A-Za-z_$]+) : .*\{\s*$", line)
                 if m:
                     cur, body = m.group(1), []
+                    if "[transparent]" in line.split(" @", 1)[0]:
+                        self.transparent.add(cur)
                     continue
                 m = re.match(r"^sil_witness_table (?:\w+ )?(.*) \{\s*$", line)
                 if m:
@@ -263,6 +308,32 @@ dem = subprocess.run(["xcrun", "swift-demangle", "--compact"], input="\n".join(n
                      capture_output=True, text=True, check=True).stdout.split("\n")
 demangled = dict(zip(names, dem))
 
+# P2: a wrapper with an opaque result is a [transparent] definition outside the app whose body
+# calls exactly one declaration with an opaque result; that one is its original. The library's own
+# code says where the wrapper goes, as for every other reference; no manifest is read.
+OPAQUE_RESULT = re.compile(r"(?:-> some|: some)$")
+def opaque_origins(sil):
+    out = {}
+    for sym in sil.transparent:
+        d = demangled.get(sym, sym)
+        if sym.startswith("$s3App") or not OPAQUE_RESULT.search(d):
+            continue
+        callees = set()
+        for l in sil.functions[sym]:
+            if l.lstrip().startswith("//"):
+                continue
+            for r in SYM.findall(STRING.sub('""', l.split(", loc ")[0])):
+                dr = demangled.get(r, r)
+                if OPAQUE_RESULT.search(dr):
+                    callees.add(dr)
+        if len(callees) == 1:
+            origin = callees.pop()
+            out[d] = origin
+            # the opaque type of a property is named after the property, not after its getter
+            out[d.replace(".getter : some", " : some")] = origin.replace(".getter : some", " : some")
+    return out
+OPAQUE_ORIGIN.update(opaque_origins(A)); OPAQUE_ORIGIN.update(opaque_origins(C))
+
 def refs_of(line):
     m = LOC.search(line)
     if not m:
@@ -274,7 +345,7 @@ def refs_of(line):
     out = [("sym", s) for s in SYM.findall(body)] + [("decl", d.strip("`")) for d in DECLREF.findall(body)]
     return (stem, int(m.group(3)), bool(m.group(1))), out
 
-def per_line(sil, app_stems):
+def per_line(sil, app_stems, holders=None):
     global auto
     table = collections.defaultdict(collections.Counter)
     skipped = 0
@@ -294,7 +365,46 @@ def per_line(sil, app_stems):
                     skipped += 1
                     continue
                 table[(where[0], where[1])][normalize(text)] += 1
+                if holders is not None:
+                    holders[(where[0], where[1], normalize(text))].add(fname)
     return table, skipped
+
+def wrapper_default_refs(raw_path, sil):
+    """Per source line of Mode C: the references made by the default-argument generators of library
+    wrappers that the line calls. In raw SIL the call is still a reference to the generator
+    (`default argument N of <wrapper>`); in canonical SIL its body has been inlined at the call. The
+    generator's body is taken from the canonical SIL, where it is defined. A generator counts as a
+    wrapper's when it is not the app's own and is [transparent] (the SDK's are not)."""
+    out = collections.defaultdict(collections.Counter)
+    if not raw_path:
+        return out
+    raw_syms = set()
+    lines = []
+    for l in open(raw_path, encoding="utf-8", errors="replace"):
+        if "function_ref @$s" in l and not l.lstrip().startswith("//"):
+            where, refs = refs_of(l.rstrip("\n"))
+            if where:
+                lines.append((where, [r for k, r in refs if k == "sym"]))
+                raw_syms.update(r for k, r in refs if k == "sym")
+    unknown = sorted(raw_syms - set(demangled))
+    if unknown:
+        d = subprocess.run(["xcrun", "swift-demangle", "--compact"], input="\n".join(unknown) + "\n",
+                           capture_output=True, text=True, check=True).stdout.split("\n")
+        demangled.update(zip(unknown, d))
+    for where, syms in lines:
+        for sym in syms:
+            d = demangled.get(sym, sym)
+            if not d.startswith("default argument ") or sym.startswith("$s3App") or sym not in sil.transparent:
+                continue
+            for bl in sil.functions[sym]:
+                if bl.lstrip().startswith("//"):
+                    continue
+                body = re.sub(r"\s//.*$", "", STRING.sub('""', bl.split(", loc ")[0]))
+                for r in SYM.findall(body):
+                    out[(where[0], where[1])][normalize(demangled.get(r, r))] += 1
+                for r in DECLREF.findall(body):
+                    out[(where[0], where[1])][normalize("#" + r.strip("`"))] += 1
+    return out
 
 app_stems = set(a_files)
 auto = 0
@@ -302,7 +412,28 @@ problems = list(alignment_problems)
 
 if mode == "resolution":
     ta, sa = per_line(A, app_stems)
-    tc, sc = per_line(C, app_stems)
+    holders = collections.defaultdict(set)
+    tc, sc = per_line(C, app_stems, holders)
+    # Wrappers redeclare the originals' default arguments, and their generators are inlined at the
+    # call. A reference that only Mode C has on a line is left out when a wrapper's default-argument
+    # generator called on that line (seen in raw SIL) makes it, and no more often than the generators
+    # called there make it: once per call in raw SIL, times the number of functions of the canonical
+    # SIL that hold the reference on that line (a property's initial value is inlined into every
+    # initialiser). What is beyond that stays and is reported. Nothing Mode A has is ever left out.
+    inlined_defaults = 0
+    for key, refs in wrapper_default_refs(c_raw_sil, C).items():
+        surplus = tc.get(key, collections.Counter()) - ta.get(key, collections.Counter())
+        for r, n in surplus.items():
+            if r in refs:
+                n = min(n, refs[r] * max(1, len(holders[(key[0], key[1], r)])))
+                tc[key][r] -= n
+                inlined_defaults += n
+                if tc[key][r] <= 0:
+                    del tc[key][r]
+        if key in tc and not tc[key] and key not in ta:
+            del tc[key]
+    say("default arguments of wrappers inlined in Mode C and left out: %d references; opaque result types of wrappers mapped to their originals': %d"
+        % (inlined_defaults, len(set(OPAQUE_ORIGIN.values()))))
     total = sum(sum(c.values()) for c in ta.values())
     differing = 0
     for key in sorted(set(ta) | set(tc)):
@@ -343,6 +474,17 @@ else:
             m = re.search(r"= (class_method|witness_method|objc_method) .*?#([^\s,:]+)", body)
             if m:
                 return "%s #%s" % (m.group(1), normalize(m.group(2)))
+            # Task 0153: the transparent getter of a stored property has been inlined into the thunk
+            # (it happens when the thunk itself was inlined somewhere). The witness is that getter.
+            m = re.search(r"= (?:struct_element_addr|struct_extract|ref_element_addr) .*?#([^\s,:]+)", body)
+            if m:
+                want = "App.%s.getter : " % m.group(1).strip("`")
+                for sym in sil.functions:
+                    d = demangled.get(sym, sym)
+                    if d.startswith(want) and sym in sil.def_loc:
+                        stem, line = sil.def_loc[sym]
+                        return "app %s:%d %s" % (stem, line, normalize(d))
+                return "stored property #%s (its getter was not found)" % normalize(m.group(1))
         return "no callee"
     def tables(sil):
         out = {}
