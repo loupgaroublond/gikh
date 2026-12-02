@@ -3597,3 +3597,38 @@ Newest entries are at the bottom. IDs are never reused.
   Expected total 1039. With the author's prototype: 11 pass, the 1005 older tests pass,
   `gikh bridge --generate --check` is identical after regenerating, two generated files change
   by one line each, the manifest and every golden stay.
+
+## D-0124 — Lock change: the W09x.11 and W09x.12 helpers leave out four kinds of artefact
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator
+- **Paths:** `scripts/examples/sil_parity.py`, `scripts/examples/parity.sh`, `Tests/tests.lock`
+- **Reviewed by:** reviewer-p1p4 (claude-fable), independent of the proposal's author;
+  `evidence/W00/review-27-p1p4.md`. It covers `scripts/examples/sil_parity.py` and
+  `scripts/examples/parity.sh`.
+- **Problem:** the comparison of what Mode A and Mode C reach reported 123 lines on swiftdata,
+  cli and viewer. The diagnosis (`evidence/W09/0147-0153-diagnosis-report.md`) classed 104 as
+  artefacts of the comparison and proposed four rules, P1 to P4.
+- **Decision:** the rules are applied as the review corrected them, not as proposed
+  (`evidence/W00/review-27/sil_parity.py.corrected.patch`, `parity.sh.corrected.patch`).
+  - P1 (back-deployment and specialisation thunks): as proposed.
+  - P2: the proposal masked every opaque type that is not the app's, which hid the app's own
+    opaque types declared in an extension of a library type, and two library opaque types
+    swapped. Corrected: a wrapper's opaque type is mapped to its original's through the
+    wrapper's own transparent body; one that cannot be mapped is reported.
+  - P3: the proposal tolerated by name the references a wrapper's redeclared default arguments
+    add, which hid a wrapper that ignores a defaulted parameter, and a surplus on a line calling
+    a non-transparent SDK function. Corrected: a count bound, and the `[transparent]` test.
+  - P4 (a witness whose getter is inlined into its thunk): as proposed.
+  - `parity.sh` emits raw SIL only for the resolution check.
+- **What the helper still cannot see:** a wrapper whose redeclared default has another VALUE
+  than the original's. Task 0159 pins the defaults in the generator's tests instead; until it
+  is done this is an open hole of W09x.11.
+- **Who checked what:** the corrected patches were written by the reviewer, so their text has
+  no second independent reader. What stands for them: the reviewer's 20 adversarial cases
+  (`evidence/W00/review-27/cases-results.txt`: every planted real difference but the default
+  value is reported by the corrected helper, including the three the proposal hid), the three
+  planted differences of earlier reviews rebuilt by hand and still failing, and the runs
+  through the real runner. I read the case table and reran the checks (below).
+- **Follow-up:** the planted differences are not in the tree; they become locked fixtures of
+  the helper (task 0162). P5 and P6 stay with task 0160.
