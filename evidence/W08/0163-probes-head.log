@@ -1,0 +1,41 @@
+== n0
+EN: 1 done 
+C:  1 done 
+== n1
+EN: 1 own done 
+C:  1 done 
+== n2
+EN: 1 own done 
+C:  1 done 
+== n3
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n4
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n5
+EN: 1 done 
+C:  1 done 
+== n6
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== n7
+EN: 1 done 
+C:  1 done 
+== n8
+EN compile error
+a/Sources/Probe/main.swift:7:30: error: 'where' clause cannot be applied to a non-generic top-level declaration
+   |                              `- error: 'where' clause cannot be applied to a non-generic top-level declaration
+a/Sources/Probe/main.swift:7:1: error: trailing 'where' clause for extension of non-generic type 'ModelConfiguration'
+C compile error
+main.gikh:7:58: error: 'where' clause cannot be applied to a non-generic top-level declaration
+   |                               `- error: 'where' clause cannot be applied to a non-generic top-level declaration
+main.gikh:7:1: error: trailing 'where' clause for extension of non-generic type 'ModelConfiguration'
+== n10
+EN: 1 2 cache done 
+C:  1 2 cache done 
+== n11
+EN: 1 2 cache done 
+C:  1 2 cache done 
+EN: 1 own done 
+C:  1 done 

@@ -1,0 +1,62 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite T0164_OwnNestedSyntactic started.
+◇ Suite T0163_1_OwnInitializerRuleB started.
+◇ Suite T0165_LexiconCheckException started.
+◇ Suite T0163_2_OwnInitializerMeaning started.
+◇ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() started.
+◇ Test wrappedValueOfAnInitializerIsNotRead() started.
+◇ Test aCalleeNameTheTargetDeclaresIsTheProgramsOwn() started.
+◇ Test anOwnInitializerWithALabelTheEntryLacksChangesNothing() started.
+◇ Test anotherLatinLabelOfAnInitializerIsStillRefused() started.
+◇ Test cToBGivesBackTheModeBText() started.
+◇ Test withoutAnOwnInitializerTheRuleFires() started.
+◇ Test anEntryWithoutLabelsIsReturnedAsItIs() started.
+◇ Test aTypeNestedInAnOwnTypeOrDeeperOrLocalHidesNothing() started.
+◇ Test wrappedValueOfAMethodIsStillRefused() started.
+◇ Test theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels() started.
+◇ Test aStaticMemberOfATypeNestedInTheExtensionHidesNothing() started.
+◇ Test aSingleNameParameterKeepsItsNameAsTheInternalOne() started.
+◇ Test anInitializerInAProtocolExtensionDoesNotTakeTheFrameworksCall() started.
+◇ Test anOwnInitializerInAnotherFileOfTheTarget() started.
+◇ Test wrappedValueIsExemptOnlyAtThePositionOfTheEnglishOne() started.
+◇ Test anOwnInitializerInTheSameFile() started.
+◇ Test everyNameOfATuplePatternStaticIsLeftOut() started.
+◇ Test aRewrittenInitializerLabelIsReportedInClassVariadic() started.
+◇ Test withoutAnOwnInitializerTheFallbackStillFires() started.
+◇ Test anOwnInitializerWithOneMoreDefaultedParameterDoesNotTakeTheFrameworksCall() started.
+◇ Test anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt() started.
+◇ Test aTuplePatternThatIsNotStaticHidesNothing() started.
+◇ Test aTypeDeclaredInAnExtensionInsideIfConfigIsLeftOut() started.
+◇ Test anOwnInitializerInAnotherFileWithoutTheFacts() started.
+✔ Test anotherLatinLabelOfAnInitializerIsStillRefused() passed after 0.042 seconds.
+✔ Test anEntryWithoutLabelsIsReturnedAsItIs() passed after 0.042 seconds.
+✔ Test wrappedValueOfAMethodIsStillRefused() passed after 0.042 seconds.
+✔ Test wrappedValueOfAnInitializerIsNotRead() passed after 0.042 seconds.
+✔ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() passed after 0.042 seconds.
+✔ Test aTypeNestedInAnOwnTypeOrDeeperOrLocalHidesNothing() passed after 0.042 seconds.
+✔ Test aStaticMemberOfATypeNestedInTheExtensionHidesNothing() passed after 0.042 seconds.
+✔ Test withoutAnOwnInitializerTheRuleFires() passed after 0.042 seconds.
+✔ Test theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels() passed after 0.042 seconds.
+✔ Test wrappedValueIsExemptOnlyAtThePositionOfTheEnglishOne() passed after 0.042 seconds.
+✔ Test everyNameOfATuplePatternStaticIsLeftOut() passed after 0.042 seconds.
+✔ Test anOwnInitializerWithALabelTheEntryLacksChangesNothing() passed after 0.042 seconds.
+✔ Test aSingleNameParameterKeepsItsNameAsTheInternalOne() passed after 0.042 seconds.
+✔ Test aTuplePatternThatIsNotStaticHidesNothing() passed after 0.042 seconds.
+✔ Test aTypeDeclaredInAnExtensionInsideIfConfigIsLeftOut() passed after 0.042 seconds.
+✔ Test aCalleeNameTheTargetDeclaresIsTheProgramsOwn() passed after 0.043 seconds.
+✔ Suite T0165_LexiconCheckException passed after 0.043 seconds.
+✔ Suite T0164_OwnNestedSyntactic passed after 0.043 seconds.
+✔ Test cToBGivesBackTheModeBText() passed after 0.053 seconds.
+✔ Suite T0163_1_OwnInitializerRuleB passed after 0.053 seconds.
+✔ Test aRewrittenInitializerLabelIsReportedInClassVariadic() passed after 1.881 seconds.
+✔ Test anOwnInitializerWithOneMoreDefaultedParameterDoesNotTakeTheFrameworksCall() passed after 3.063 seconds.
+✔ Test anInitializerInAProtocolExtensionDoesNotTakeTheFrameworksCall() passed after 3.083 seconds.
+✔ Test withoutAnOwnInitializerTheFallbackStillFires() passed after 3.128 seconds.
+✔ Test anOwnInitializerInTheSameFile() passed after 3.242 seconds.
+✔ Test anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt() passed after 3.360 seconds.
+✔ Test anOwnInitializerInAnotherFileOfTheTarget() passed after 3.610 seconds.
+✔ Test anOwnInitializerInAnotherFileWithoutTheFacts() passed after 3.638 seconds.
+✔ Suite T0163_2_OwnInitializerMeaning passed after 3.639 seconds.
+✔ Test run with 25 tests in 4 suites passed after 3.639 seconds.

@@ -3652,3 +3652,34 @@ Newest entries are at the bottom. IDs are never reused.
      conversion fails loudly. The rule itself is decided when the tests lane (tests-0163)
      reports the neighbouring cases.
   4. The `wrappedValue` label in Mode B is question I10, tentatively left.
+
+## D-0126 — Task 0163: an own initializer on a library type gets the English labels too; tests locked
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on the tests author's report (`evidence/W08/0163-tests-report.md`)
+- **Problem:** D-0125, finding F1. Confirmed on a second type with runnable programs: silent for
+  an own initializer in an extension of the library type (same file, another file with and
+  without the target facts) and for an extension written on an own typealias of the type.
+- **Rejected:** leaving the call Yiddish when an own initializer has the call's labels. It makes
+  two programs wrong that are right today (an initializer in a protocol extension; an own
+  initializer with one more defaulted parameter): in both the English reaches the framework's.
+- **Decision (the report's choice 1):** where rule B writes a variadic entry's labels in
+  English, an own initializer declared in an extension of that library type whose labels are
+  all labels of the entry is written with the English labels in Mode C as well. The compiler
+  then chooses between the two as it does in the English. The rule is local to the file of the
+  declaration, needs no change of the target facts, and is right with `--no-target-facts`.
+  C→B gives back the Mode B text.
+- **Left open, and it is still a silent case:** the extension written on an own typealias
+  (`typealias Setup = ModelConfiguration; extension Setup { init… }`, called through the
+  type's name), and a declaration in another module the target imports (not probed). Task 0167,
+  priority 1, tests first, a condition of `w09-done`: covered, or refused loudly.
+- **Locked** (22 files; 1182 locked in all): `Tests/Fixtures/T0163/`,
+  `Tests/GikhCoreTests/T0163_1_OwnInitializerRuleB.swift`, `T0163_2_OwnInitializerMeaning.swift`,
+  `T0164_OwnNestedSyntactic.swift`, `T0165_LexiconCheckException.swift`,
+  `scripts/test-counts/T0163-T0165`. In the orchestrator's run at the head: 25 tests, 8 fail
+  (5 of task 0163, 3 of task 0164), 17 pass. Expected total 1064.
+- **Task 0165 is done by the locked tests:** each of the surviving non-equivalent mutations
+  (M5, M5b, M7, M13, M14) is killed by one of them (`evidence/W08/0163-mutations.tsv`).
+- **The other fallback rules** (override, enum-case pattern, the function rule of task 0095)
+  consult the program's declarations by name and so err to the loud side; by the author's
+  reading, not probed.

@@ -18,3 +18,7 @@ closed_reason = ""
 Review finding F4 (should-fix; task 0141's own regression): `Color.Brand`, `Color.Shade(level:)` declared by the program in an extension of a framework type, and tuple-pattern statics, are now reported as untranslated framework members; before task 0141 they were hidden.
 
 - Tests first (lane tests-0163); the controls of task 0141 keep passing.
+
+## Notes
+
+2026-12-02T07:49:00Z: tests locked with task 0163 (D-0126): 3 red tests at the head.

@@ -1,0 +1,6 @@
+mutation	file	result (suites T0163_|T0164_|T0165_ at head sources; the 8 red-by-design tests left out)
+M5	LexiconCheck.swift	KILLED by anotherLatinLabelOfAnInitializerIsStillRefused()
+M5b	LexiconCheck.swift	KILLED by wrappedValueOfAMethodIsStillRefused()
+M7	ModeCFallbackContexts.swift	KILLED by aCalleeNameTheTargetDeclaresIsTheProgramsOwn()
+M13	SyntacticScanner.swift	KILLED by aStaticMemberOfATypeNestedInTheExtensionHidesNothing()
+M14	ModeCFallbackContexts.swift	KILLED by aRewrittenInitializerLabelIsReportedInClassVariadic()

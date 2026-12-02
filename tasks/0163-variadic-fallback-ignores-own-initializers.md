@@ -19,3 +19,7 @@ Review of tasks 0138 to 0141, finding F1 (must-fix). With an own `extension Mode
 
 - Tests first (lane tests-0163): Mode C reaches what the English reaches, or the conversion fails loudly; never a silent difference. The neighbouring cases (another file of the target, other labels, generic extensions, an alias) and the other fallback rules of `ModeCFallbackContexts.swift` are looked at for the same hole, task 0095's function rule included.
 - The controls of D-0115 keep passing.
+
+## Notes
+
+2026-12-02T07:49:00Z: confirmed on a second type, rule decided, tests locked (D-0126): 5 red tests at the head. The alias and other-module cases are task 0167.

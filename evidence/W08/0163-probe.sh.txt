@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# usage: probe.sh <root with .build> <case dir> [extra to-hybrid args]; prints English and Mode C program output
+set -u; export NO_COLOR=1
+W="$1"; D="$2"; shift 2; cd "$D" || exit 1
+BIN=$W/.build/debug; G=$BIN/gikh
+SDK="$(xcrun --sdk macosx --show-sdk-path)"
+SWIFTC=(xcrun swiftc -sdk "$SDK" -target arm64-apple-macosx27.0 -swift-version 6)
+mkdir -p project; rm -rf b c en mc
+$G to-yiddish a/Sources/Probe -o b --project project --module Probe > to-yiddish.log 2>&1 || { tail -3 to-yiddish.log; echo "to-yiddish failed"; }
+$G to-hybrid b -o c "$@" > to-hybrid.log 2>&1 || { tail -5 to-hybrid.log; echo "to-hybrid FAILED"; }
+$G implicit-imports c/_GikhImplicitImports.swift > /dev/null 2>&1
+"${SWIFTC[@]}" a/Sources/Probe/*.swift -o en > en.log 2>&1 && echo "EN: $(./en | tr '\n' ' ')" || { echo "EN compile error"; grep error: en.log | head -3; }
+if [ -d c ]; then "${SWIFTC[@]}" -module-name Probe c/*.swift -I "$BIN" -L "$BIN" -lביבליאָטעק -o mc > mc.log 2>&1 && echo "C:  $(DYLD_LIBRARY_PATH=$BIN ./mc | tr '\n' ' ')" || { echo "C compile error"; grep error: mc.log | sed 's#^.*/b/##' | head -3; }; fi

@@ -1,0 +1,104 @@
+diff --git aSources/GikhCore/ModeCFallbackContexts.swift b/Sources/GikhCore/ModeCFallbackContexts.swift
+index 83bba39..2587ef2 100644
+--- aSources/GikhCore/ModeCFallbackContexts.swift
++++ b/Sources/GikhCore/ModeCFallbackContexts.swift
+@@ -287,9 +287,45 @@ enum FallbackContextRules {
+ 
+         override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
+             overrides(in: node.memberBlock, superclassNamespace: nil)
++            ownVariadicInitializers(node)
+             return .visitChildren
+         }
+ 
++        /// `extension ״ט { init(l1: …) }` (task 0163): an initializer the program declares in an
++        /// extension of a library type, all of whose labels are those of a variadic entry of that
++        /// type's initializer, gets the English labels rule B writes at its calls, so a call
++        /// chooses between it and the originals as its English twin does.
++        private func ownVariadicInitializers(_ node: ExtensionDeclSyntax) {
++            guard !tables.variadics.isEmpty,
++                let name = node.extendedType.as(IdentifierTypeSyntax.self)?.name, let text = scalars(name),
++                let namespace = tables.uniqueTypeNamespace(text)
++            else { return }
++            for member in FallbackContextRules.members(of: node.memberBlock, modeB: modeB)
++            where member.kind == .initializer && !member.overrides {
++                let labelled = member.parameters.filter { $0.first != nil }
++                guard !labelled.isEmpty else { continue }
++                for entry in tables.variadics
++                where entry.english.baseName == "init" && HebrewText.sameScalars(entry.namespace.path, namespace) {
++                    guard let english = englishLabels(of: entry, for: labelled.compactMap(\.first)) else { continue }
++                    for (parameter, (token, label)) in zip(labelled, english) {
++                        guard let index = wordAtOutputStart[token.positionAfterSkippingLeadingTrivia.utf8Offset],
++                            !HebrewText.sameScalars(tokens[index].text, label)
++                        else { continue }
++                        if parameter.hasSecondName {
++                            rewrite(token, to: label, class: .variadic)
++                        } else {
++                            insertions[index] = [
++                                ModeCPlan.Insertion(
++                                    text: label, kind: .fallback, trailing: " ", fallbackClass: FallbackClass.variadic.rawValue,
++                                    task: tables.tasks[.variadic] ?? "")
++                            ]
++                        }
++                    }
++                    break
++                }
++            }
++        }
++
+         private func overrides(in block: MemberBlockSyntax, superclassNamespace: String?) {
+             guard !tables.overrides.isEmpty else { return }
+             for member in FallbackContextRules.members(of: block, modeB: modeB) where member.overrides {
+diff --git aSources/GikhCore/SyntacticScanner.swift b/Sources/GikhCore/SyntacticScanner.swift
+index e0aa991..a25ec02 100644
+--- aSources/GikhCore/SyntacticScanner.swift
++++ b/Sources/GikhCore/SyntacticScanner.swift
+@@ -109,10 +109,35 @@ private final class DeclaredNames: SyntaxVisitor {
+     private func addType(_ token: TokenSyntax) {
+         add(token)
+         concreteTypes.insert(SyntacticScanner.name(token))
++        addNestedType(token)
++    }
++
++    /// A type declared directly in an extension (also inside `#if`) is reached as `T.Name`, as a
++    /// static member is (task 0164).
++    private func addNestedType(_ token: TokenSyntax) {
++        var parent = token.parent?.parent
++        while let current = parent {
++            if let owner = current.as(ExtensionDeclSyntax.self) {
++                extensionStatics.append((Self.extendedName(owner.extendedType), SyntacticScanner.name(token)))
++                return
++            }
++            guard current.is(MemberBlockSyntax.self) || current.is(MemberBlockItemListSyntax.self)
++                || current.is(MemberBlockItemSyntax.self) || current.is(IfConfigDeclSyntax.self)
++                || current.is(IfConfigClauseListSyntax.self) || current.is(IfConfigClauseSyntax.self)
++            else { return }
++            parent = current.parent
++        }
++    }
++
++    /// Every identifier a binding pattern declares: `a`, `(a, b)`, `(a, (b, c))`.
++    private static func identifiers(_ pattern: PatternSyntax) -> [TokenSyntax] {
++        if let identifier = pattern.as(IdentifierPatternSyntax.self) { return [identifier.identifier] }
++        if let tuple = pattern.as(TuplePatternSyntax.self) { return tuple.elements.flatMap { identifiers($0.pattern) } }
++        return []
+     }
+ 
+     override func visit(_ node: VariableDeclSyntax) -> SyntaxVisitorContinueKind {
+-        addStatics(node, node.modifiers, node.bindings.compactMap { $0.pattern.as(IdentifierPatternSyntax.self)?.identifier })
++        addStatics(node, node.modifiers, node.bindings.flatMap { Self.identifiers($0.pattern) })
+         return .visitChildren
+     }
+ 
+@@ -136,7 +161,11 @@ private final class DeclaredNames: SyntaxVisitor {
+     override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { addType(node.name); return .visitChildren }
+     override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
+     override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { addType(node.name); return .visitChildren }
+-    override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind { add(node.name); return .visitChildren }
++    override func visit(_ node: TypeAliasDeclSyntax) -> SyntaxVisitorContinueKind {
++        add(node.name)
++        addNestedType(node.name)
++        return .visitChildren
++    }
+     override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind {
+         add(node.name)
+         return .visitChildren

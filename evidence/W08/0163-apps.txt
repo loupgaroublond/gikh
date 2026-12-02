@@ -1,0 +1,6 @@
+# diff -r of 'gikh to-hybrid Examples/<app>/Sources --fallback-report' (five apps), head tool against prototype tool: empty = identical
+charts: 8 Mode C files, 36 fallback-report rows, identical
+cli: 7 Mode C files, 31 fallback-report rows, identical
+swiftdata: 10 Mode C files, 68 fallback-report rows, identical
+swiftui: 8 Mode C files, 43 fallback-report rows, identical
+viewer: 9 Mode C files, 22 fallback-report rows, identical

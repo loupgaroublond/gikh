@@ -1,0 +1,32 @@
+== n0
+EN: 1 done 
+C:  1 done 
+== n1
+EN: 1 own done 
+C:  1 own done 
+== n2
+EN: 1 own done 
+C:  1 own done 
+== n3
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n4
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n5
+EN: 1 done 
+C:  1 done 
+== n6
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== n7
+EN: 1 done 
+C:  1 done 
+== n10
+EN: 1 2 cache done 
+C:  1 2 cache done 
+== n11
+EN: 1 2 cache done 
+C:  1 2 cache done 
+EN: 1 own done 
+C:  1 own done 

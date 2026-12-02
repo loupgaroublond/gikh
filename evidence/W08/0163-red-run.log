@@ -1,0 +1,128 @@
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite T0163_2_OwnInitializerMeaning started.
+◇ Suite T0164_OwnNestedSyntactic started.
+◇ Suite T0165_LexiconCheckException started.
+◇ Test anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt() started.
+◇ Test anInitializerInAProtocolExtensionDoesNotTakeTheFrameworksCall() started.
+◇ Suite T0163_1_OwnInitializerRuleB started.
+◇ Test aTuplePatternThatIsNotStaticHidesNothing() started.
+◇ Test aStaticMemberOfATypeNestedInTheExtensionHidesNothing() started.
+◇ Test aTypeNestedInAnOwnTypeOrDeeperOrLocalHidesNothing() started.
+◇ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() started.
+◇ Test everyNameOfATuplePatternStaticIsLeftOut() started.
+◇ Test anOwnInitializerInTheSameFile() started.
+◇ Test aTypeDeclaredInAnExtensionInsideIfConfigIsLeftOut() started.
+◇ Test aRewrittenInitializerLabelIsReportedInClassVariadic() started.
+◇ Test withoutAnOwnInitializerTheFallbackStillFires() started.
+◇ Test anOwnInitializerInAnotherFileOfTheTarget() started.
+◇ Test anEntryWithoutLabelsIsReturnedAsItIs() started.
+◇ Test anOwnInitializerWithOneMoreDefaultedParameterDoesNotTakeTheFrameworksCall() started.
+◇ Test anOwnInitializerInAnotherFileWithoutTheFacts() started.
+◇ Test anotherLatinLabelOfAnInitializerIsStillRefused() started.
+◇ Test wrappedValueOfAnInitializerIsNotRead() started.
+◇ Test wrappedValueOfAMethodIsStillRefused() started.
+◇ Test wrappedValueIsExemptOnlyAtThePositionOfTheEnglishOne() started.
+✘ Test everyNameOfATuplePatternStaticIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:56:25: Issue recorded
+↳ reported: «?.Color dawn var»; rows: ["? Color type", "?.Color dawn var", "?.Color dusk var", "?.Color first var", "?.Color orange var", "?.Color purple var", "?.Color second var", "?.Color third var"]
+✘ Test everyNameOfATuplePatternStaticIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:56:25: Issue recorded
+↳ reported: «?.Color dusk var»; rows: ["? Color type", "?.Color dawn var", "?.Color dusk var", "?.Color first var", "?.Color orange var", "?.Color purple var", "?.Color second var", "?.Color third var"]
+✘ Test everyNameOfATuplePatternStaticIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:56:25: Issue recorded
+↳ reported: «?.Color first var»; rows: ["? Color type", "?.Color dawn var", "?.Color dusk var", "?.Color first var", "?.Color orange var", "?.Color purple var", "?.Color second var", "?.Color third var"]
+◇ Test cToBGivesBackTheModeBText() started.
+◇ Test theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels() started.
+✘ Test aTypeDeclaredInAnExtensionInsideIfConfigIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:43:25: Issue recorded
+↳ reported: «?.Color Brand var»; rows: ["? Color type", "? os(_:) func", "?.Color Brand var", "?.Color accentColor var"]
+✘ Test everyNameOfATuplePatternStaticIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:56:25: Issue recorded
+↳ reported: «?.Color second var»; rows: ["? Color type", "?.Color dawn var", "?.Color dusk var", "?.Color first var", "?.Color orange var", "?.Color purple var", "?.Color second var", "?.Color third var"]
+◇ Test aCalleeNameTheTargetDeclaresIsTheProgramsOwn() started.
+◇ Test anOwnInitializerWithALabelTheEntryLacksChangesNothing() started.
+◇ Test aSingleNameParameterKeepsItsNameAsTheInternalOne() started.
+✘ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:21:25: Issue recorded
+↳ reported: «?.Color Brand var»; rows: ["? Color type", "? Font type", "? Int type", "?.Color Brand var", "?.Color Cache() func", "?.Color Level(_:) func", "?.Color Mixer() func", "?.Color Shade(level:) func", "?.Font title var"]
+✘ Test everyNameOfATuplePatternStaticIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:56:25: Issue recorded
+↳ reported: «?.Color third var»; rows: ["? Color type", "?.Color dawn var", "?.Color dusk var", "?.Color first var", "?.Color orange var", "?.Color purple var", "?.Color second var", "?.Color third var"]
+✘ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:21:25: Issue recorded
+↳ reported: «?.Color Shade(level:) func»; rows: ["? Color type", "? Font type", "? Int type", "?.Color Brand var", "?.Color Cache() func", "?.Color Level(_:) func", "?.Color Mixer() func", "?.Color Shade(level:) func", "?.Font title var"]
+◇ Test withoutAnOwnInitializerTheRuleFires() started.
+✘ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:21:25: Issue recorded
+↳ reported: «?.Color Cache() func»; rows: ["? Color type", "? Font type", "? Int type", "?.Color Brand var", "?.Color Cache() func", "?.Color Level(_:) func", "?.Color Mixer() func", "?.Color Shade(level:) func", "?.Font title var"]
+✘ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:21:25: Issue recorded
+↳ reported: «?.Color Mixer() func»; rows: ["? Color type", "? Font type", "? Int type", "?.Color Brand var", "?.Color Cache() func", "?.Color Level(_:) func", "?.Color Mixer() func", "?.Color Shade(level:) func", "?.Font title var"]
+✘ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() recorded an issue at T0164_OwnNestedSyntactic.swift:21:25: Issue recorded
+↳ reported: «?.Color Level(_:) func»; rows: ["? Color type", "? Font type", "? Int type", "?.Color Brand var", "?.Color Cache() func", "?.Color Level(_:) func", "?.Color Mixer() func", "?.Color Shade(level:) func", "?.Font title var"]
+✔ Test aTuplePatternThatIsNotStaticHidesNothing() passed after 0.010 seconds.
+✔ Test aStaticMemberOfATypeNestedInTheExtensionHidesNothing() passed after 0.010 seconds.
+✔ Test aTypeNestedInAnOwnTypeOrDeeperOrLocalHidesNothing() passed after 0.010 seconds.
+✘ Test theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels() recorded an issue at T0163_1_OwnInitializerRuleB.swift:65:9: Expectation failed: bothYiddish || bothEnglish
+↳ the call no longer names the program's initializer: ["«extension ״קעסטל {»<65 78 74 65 6E 73 69 6F 6E 20 5F4 5E7 5E2 5E1 5D8 5DC 20 7B>", "«    init(פאר א: Int, קאנפיגוראציעס ב: Int) {}»<20 20 20 20 69 6E 69 74 28 5E4 5D0 5E8 20 5D0 3A 20 49 6E 74 2C 20 5E7 5D0 5E0 5E4 5D9 5D2 5D5 5E8 5D0 5E6 5D9 5E2 5E1 20 5D1 3A 20 49 6E 74 29 20 7B 7D>", "«}»<7D>", "«let ג = ״קעסטל(for: 1, configurations: 2)»<6C 65 74 20 5D2 20 3D 20 5F4 5E7 5E2 5E1 5D8 5DC 28 66 6F 72 3A 20 31 2C 20 63 6F 6E 66 69 67 75 72 61 74 69 6F 6E 73 3A 20 32 29>"]
+↳ bothYiddish || bothEnglish → false
+↳   bothYiddish → false
+↳   bothEnglish → false
+✘ Test aTypeDeclaredInAnExtensionInsideIfConfigIsLeftOut() failed after 0.218 seconds with 1 issue.
+✘ Test aSingleNameParameterKeepsItsNameAsTheInternalOne() recorded an issue at T0163_1_OwnInitializerRuleB.swift:79:9: Expectation failed: bothYiddish || bothEnglish
+↳ ["«extension ״קעסטל {»<65 78 74 65 6E 73 69 6F 6E 20 5F4 5E7 5E2 5E1 5D8 5DC 20 7B>", "«    init(פאר: Int, קאנפיגוראציעס: Int) {}»<20 20 20 20 69 6E 69 74 28 5E4 5D0 5E8 3A 20 49 6E 74 2C 20 5E7 5D0 5E0 5E4 5D9 5D2 5D5 5E8 5D0 5E6 5D9 5E2 5E1 3A 20 49 6E 74 29 20 7B 7D>", "«}»<7D>", "«let ג = ״קעסטל(for: 1, configurations: 2)»<6C 65 74 20 5D2 20 3D 20 5F4 5E7 5E2 5E1 5D8 5DC 28 66 6F 72 3A 20 31 2C 20 63 6F 6E 66 69 67 75 72 61 74 69 6F 6E 73 3A 20 32 29>"]
+↳ bothYiddish || bothEnglish → false
+↳   bothYiddish → false
+↳   bothEnglish → false
+✘ Test aTypeDeclaredInAnExtensionOfAFrameworkTypeIsLeftOut() failed after 0.360 seconds with 5 issues.
+✘ Test everyNameOfATuplePatternStaticIsLeftOut() failed after 0.360 seconds with 5 issues.
+✔ Test anEntryWithoutLabelsIsReturnedAsItIs() passed after 0.360 seconds.
+✔ Test anotherLatinLabelOfAnInitializerIsStillRefused() passed after 0.360 seconds.
+✔ Test wrappedValueOfAMethodIsStillRefused() passed after 0.360 seconds.
+✔ Test wrappedValueIsExemptOnlyAtThePositionOfTheEnglishOne() passed after 0.360 seconds.
+✔ Test wrappedValueOfAnInitializerIsNotRead() passed after 0.360 seconds.
+✘ Test theCallAndTheOwnInitializerOfTheSameFileKeepTheSameLabels() failed after 0.352 seconds with 1 issue.
+✔ Test aCalleeNameTheTargetDeclaresIsTheProgramsOwn() passed after 0.351 seconds.
+✔ Test anOwnInitializerWithALabelTheEntryLacksChangesNothing() passed after 0.351 seconds.
+✘ Test aSingleNameParameterKeepsItsNameAsTheInternalOne() failed after 0.351 seconds with 1 issue.
+✔ Test cToBGivesBackTheModeBText() passed after 0.352 seconds.
+✘ Suite T0164_OwnNestedSyntactic failed after 0.361 seconds with 11 issues.
+✔ Suite T0165_LexiconCheckException passed after 0.361 seconds.
+✔ Test withoutAnOwnInitializerTheRuleFires() passed after 0.383 seconds.
+✘ Suite T0163_1_OwnInitializerRuleB failed after 0.393 seconds with 2 issues.
+✔ Test aRewrittenInitializerLabelIsReportedInClassVariadic() passed after 1.778 seconds.
+✔ Test anOwnInitializerWithOneMoreDefaultedParameterDoesNotTakeTheFrameworksCall() passed after 3.238 seconds.
+✔ Test anInitializerInAProtocolExtensionDoesNotTakeTheFrameworksCall() passed after 3.530 seconds.
+✔ Test withoutAnOwnInitializerTheFallbackStillFires() passed after 3.545 seconds.
+✔ Test anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt() passed after 3.659 seconds.
+✘ Test anOwnInitializerInTheSameFile() recorded an issue at T0163_2_OwnInitializerMeaning.swift:89:50: Expectation failed: text == english
+↳ same-file: Mode C builds and prints "1\ndone\n", the English "1\nown\ndone\n"
+↳ text == english → false
+↳   text → "1
+    done
+    "
+↳   english → "1
+    own
+    done
+    "
+✘ Test anOwnInitializerInTheSameFile() failed after 3.685 seconds with 1 issue.
+✘ Test anOwnInitializerInAnotherFileWithoutTheFacts() recorded an issue at T0163_2_OwnInitializerMeaning.swift:99:50: Expectation failed: text == english
+↳ other-file: Mode C builds and prints "1\ndone\n", the English "1\nown\ndone\n"
+↳ text == english → false
+↳   text → "1
+    done
+    "
+↳   english → "1
+    own
+    done
+    "
+✘ Test anOwnInitializerInAnotherFileWithoutTheFacts() failed after 3.769 seconds with 1 issue.
+↳ /// Choice-dependent (report §3): holds when the rule is local to the file that declares the initializer
+↳ /// (choice 1). Under a rule that needs the target's facts this is D-0116's opt-out and the test is dropped.
+✘ Test anOwnInitializerInAnotherFileOfTheTarget() recorded an issue at T0163_2_OwnInitializerMeaning.swift:93:50: Expectation failed: text == english
+↳ other-file: Mode C builds and prints "1\ndone\n", the English "1\nown\ndone\n"
+↳ text == english → false
+↳   text → "1
+    done
+    "
+↳   english → "1
+    own
+    done
+    "
+✘ Test anOwnInitializerInAnotherFileOfTheTarget() failed after 3.830 seconds with 1 issue.
+✘ Suite T0163_2_OwnInitializerMeaning failed after 3.831 seconds with 3 issues.
+✘ Test run with 25 tests in 4 suites failed after 3.831 seconds with 16 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)
