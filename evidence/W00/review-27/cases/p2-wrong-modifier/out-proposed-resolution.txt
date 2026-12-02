@@ -1,0 +1,9 @@
+alignment: 2 declared names of the app, 0 word pairs, 0 name classes; 0 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 0 references
+Main:3: differs
+    Mode A only: (extension):Orig.V.pad() -> some
+    Mode C only: (extension):Orig.V.frame() -> some
+Main:4: differs
+    Mode A only: (extension):Orig.V.pad() -> some
+    Mode C only: (extension):Orig.V.frame() -> some
+resolution: 8 references on 3 lines of Mode A compared (Mode C: 8); default-argument references left out: A 0, C 0

@@ -1,0 +1,9 @@
+alignment: 6 declared names of the app, 3 word pairs, 1 name classes; 0 lines whose token shapes differ between A and C
+witness table Pane: Identifiable module App differs:
+    Mode A: associated_conformance (ID: Hashable): UUID: Hashable module Foundation  <-  
+    Mode A: associated_type ID: UUID  <-  
+    Mode A: protocol witness for Swift.Identifiable.id.getter : A.ID  <-  app Main:3 App.Pane.id.getter : Foundation.UUID
+    Mode C: associated_conformance (ID: Hashable): ObjectIdentifier: Hashable module Swift  <-  
+    Mode C: associated_type ID: ObjectIdentifier  <-  
+    Mode C: protocol witness for Swift.Identifiable.id.getter : A.ID  <-  outside (extension):Swift.Identifiable< where A: AnyObject>.id.getter : Swift.ObjectIdentifier
+witnesses: 2 witness tables, 6 entries in Mode A compared, 2 of them witnessed by the app's own declarations

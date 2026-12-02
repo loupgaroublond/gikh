@@ -1,0 +1,19 @@
+alignment: 3 declared names of the app, 0 word pairs, 0 name classes; 0 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 4 references; opaque result types of wrappers mapped to their originals': 0
+Main:3: differs
+    Mode C only: Swift.String.init(_builtinStringLiteral: Builtin.RawPointer, utf8CodeUnitCount: Builtin.Word, isASCII: Builtin.Int1) -> Swift.String
+Main:4: differs
+    Mode C only: #Array._buffer
+    Mode C only: #_ArrayBuffer._storage
+    Mode C only: #_BridgeStorage.rawValue
+    Mode C only: Swift.Set.init(arrayLiteral: A...) -> Swift.Set<A>
+    Mode C only: Swift._allocateUninitializedArray<A>(Builtin.Word) -> ([A], Builtin.RawPointer)
+    Mode C only: Swift._finalizeUninitializedArray<A>(__owned [A]) -> [A]
+Main:5: differs
+    Mode C only: #Array._buffer
+    Mode C only: #_ArrayBuffer._storage
+    Mode C only: #_BridgeStorage.rawValue
+    Mode C only: Swift.Set.init(arrayLiteral: A...) -> Swift.Set<A>
+    Mode C only: Swift._allocateUninitializedArray<A>(Builtin.Word) -> ([A], Builtin.RawPointer)
+    Mode C only: Swift._finalizeUninitializedArray<A>(__owned [A]) -> [A]
+resolution: 15 references on 4 lines of Mode A compared (Mode C: 28); default-argument references left out: A 3, C 0

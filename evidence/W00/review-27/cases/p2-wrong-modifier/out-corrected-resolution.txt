@@ -1,0 +1,14 @@
+alignment: 2 declared names of the app, 0 word pairs, 0 name classes; 0 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 0 references; opaque result types of wrappers mapped to their originals': 1
+Main:3: differs
+    Mode A only: (extension):Orig.V.pad() -> some
+    Mode A only: closure #1 (<<opaque return type of (extension):Orig.V.pad() -> some>>.0) -> () in App.run() -> ()
+    Mode C only: (extension):Orig.V.frame() -> some
+    Mode C only: closure #1 (<<opaque return type of (extension):Orig.V.frame() -> some>>.0) -> () in App.run() -> ()
+Main:4: differs
+    Mode A only: (extension):Orig.V.pad() -> some
+    Mode C only: (extension):Orig.V.frame() -> some
+Main:5: differs
+    Mode A only: closure #2 (<<opaque return type of (extension):Orig.V.pad() -> some>>.0) -> () in App.run() -> ()
+    Mode C only: closure #2 (<<opaque return type of (extension):Orig.V.frame() -> some>>.0) -> () in App.run() -> ()
+resolution: 8 references on 3 lines of Mode A compared (Mode C: 8); default-argument references left out: A 0, C 0

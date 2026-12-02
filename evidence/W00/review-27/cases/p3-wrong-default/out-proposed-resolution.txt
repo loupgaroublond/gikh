@@ -1,0 +1,3 @@
+alignment: 3 declared names of the app, 0 word pairs, 0 name classes; 0 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 4 references
+resolution: 15 references on 4 lines of Mode A compared (Mode C: 15); default-argument references left out: A 3, C 0

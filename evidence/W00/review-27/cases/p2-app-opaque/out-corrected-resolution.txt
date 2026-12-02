@@ -1,0 +1,15 @@
+alignment: 14 declared names of the app, 3 word pairs, 3 name classes; 0 lines whose token shapes differ between A and C
+  one class holds several English names (a difference between them cannot be seen): c t
+  one class holds several English names (a difference between them cannot be seen): m3 m4
+  one class holds several English names (a difference between them cannot be seen): s1 s2
+default arguments of wrappers inlined in Mode C and left out: 0 references; opaque result types of wrappers mapped to their originals': 0
+Main:19: differs
+    Mode A only: closure #1 (<<opaque return type of (extension):Orig.V.card() -> some>>.0) -> () in App.run() -> ()
+    Mode C only: closure #1 (<<opaque return type of (extension):Orig.V.tile() -> some>>.0) -> () in App.run() -> ()
+Main:20: differs
+    Mode A only: closure #2 (<<opaque return type of static App.Maker.one() -> some>>.0) -> () in App.run() -> ()
+    Mode C only: closure #2 (<<opaque return type of static App.Maker.two() -> some>>.0) -> () in App.run() -> ()
+Main:21: differs
+    Mode A only: closure #3 (<<opaque return type of App.Maker.three() -> some>>.0) -> () in App.run() -> ()
+    Mode C only: closure #3 (<<opaque return type of App.Maker.four() -> some>>.0) -> () in App.run() -> ()
+resolution: 21 references on 14 lines of Mode A compared (Mode C: 21); default-argument references left out: A 0, C 0

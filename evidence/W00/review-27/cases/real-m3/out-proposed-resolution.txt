@@ -1,0 +1,6 @@
+alignment: 2 declared names of the app, 0 word pairs, 0 name classes; 0 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 0 references
+Main:2: differs
+    Mode A only: Swift.Character.uppercased() -> Swift.String
+    Mode C only: Swift.Character.lowercased() -> Swift.String
+resolution: 1 references on 1 lines of Mode A compared (Mode C: 1); default-argument references left out: A 0, C 0

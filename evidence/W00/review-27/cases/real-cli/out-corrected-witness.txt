@@ -1,0 +1,8 @@
+alignment: 9 declared names of the app, 1 word pairs, 1 name classes; 1 lines whose token shapes differ between A and C
+witness table Speed: ExpressibleByArgument module App differs:
+    Mode A: protocol witness for ArgumentParser.ExpressibleByArgument.init(argument: Swift.String) -> A?  <-  app Main:9 App.Speed.init(argument: Swift.String) -> App.Speed?
+    Mode C: protocol witness for ArgumentParser.ExpressibleByArgument.init(argument: Swift.String) -> A?  <-  outside (extension):Swift.RawRepresentable< where A: ArgumentParser.ExpressibleByArgument, A.Swift.RawRepresentable.RawValue: ArgumentParser.ExpressibleByArgument>.init(argument: Swift.String) -> A?
+witness table Tool: ParsableCommand module App differs:
+    Mode A: protocol witness for static ArgumentParser.ParsableCommand.configuration.getter : ArgumentParser.CommandConfiguration  <-  app Main:3 static App.Tool.configuration.getter : ArgumentParser.CommandConfiguration
+    Mode C: protocol witness for static ArgumentParser.ParsableCommand.configuration.getter : ArgumentParser.CommandConfiguration  <-  outside static (extension):ArgumentParser.ParsableCommand.configuration.getter : ArgumentParser.CommandConfiguration
+witnesses: 13 witness tables, 38 entries in Mode A compared, 14 of them witnessed by the app's own declarations

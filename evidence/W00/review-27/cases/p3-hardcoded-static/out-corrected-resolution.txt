@@ -1,0 +1,7 @@
+alignment: 3 declared names of the app, 0 word pairs, 0 name classes; 0 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 4 references; opaque result types of wrappers mapped to their originals': 0
+Main:3: differs
+    Mode C only: (extension):Orig.V.task(priority: Orig.Prio, label: Swift.String, _: () -> ()) -> A
+    Mode C only: static Orig.Prio.high.getter : Orig.Prio
+    Mode C only: static Orig.Prio.low.getter : Orig.Prio
+resolution: 15 references on 4 lines of Mode A compared (Mode C: 18); default-argument references left out: A 3, C 0

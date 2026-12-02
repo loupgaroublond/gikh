@@ -1,0 +1,5 @@
+alignment: 4 declared names of the app, 2 word pairs, 1 name classes; 0 lines whose token shapes differ between A and C
+witness table S: Named module App differs:
+    Mode A: protocol witness for Orig.Named.name.getter : Swift.String  <-  app Main:3 App.S.name.getter : Swift.String
+    Mode C: protocol witness for Orig.Named.name.getter : Swift.String  <-  outside (extension):Orig.Named.name.getter : Swift.String
+witnesses: 1 witness tables, 1 entries in Mode A compared, 1 of them witnessed by the app's own declarations

@@ -1,0 +1,94 @@
+alignment: 130 declared names of the app, 606 word pairs, 127 name classes; 9 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 66 references; opaque result types of wrappers mapped to their originals': 0
+Commands:118: differs
+    Mode A only: App.CaseStyle.rawValue.getter : Swift.String
+    Mode A only: App.CaseStyle.rawValue.getter : Swift.String
+    Mode A only: App.CaseStyle.rawValue.getter : Swift.String
+    Mode A only: key path getter for App.CaseStyle.rawValue : Swift.String : App.CaseStyle
+    Mode A only: key path getter for App.CaseStyle.rawValue : Swift.String : App.CaseStyle
+    Mode A only: key path getter for App.CaseStyle.rawValue : Swift.String : App.CaseStyle
+    Mode C only: #RawRepresentable.רוי־ווערט
+    Mode C only: #RawRepresentable.רוי־ווערט
+    Mode C only: #RawRepresentable.רוי־ווערט
+    Mode C only: (extension):Swift.RawRepresentable.רוי־ווערט.getter : A.RawValue
+    Mode C only: (extension):Swift.RawRepresentable.רוי־ווערט.getter : A.RawValue
+    Mode C only: (extension):Swift.RawRepresentable.רוי־ווערט.getter : A.RawValue
+    Mode C only: key path getter for (extension):Swift.RawRepresentable.רוי־ווערט : A.RawValue : App.CaseStyle
+    Mode C only: key path getter for (extension):Swift.RawRepresentable.רוי־ווערט : A.RawValue : App.CaseStyle
+    Mode C only: key path getter for (extension):Swift.RawRepresentable.רוי־ווערט : A.RawValue : App.CaseStyle
+Commands:145: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+Commands:146: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+Commands:154: differs
+    Mode A only: static (extension):Foundation.FormatStyle< where A == Foundation.Date.ISO8601FormatStyle>.iso8601.getter : Foundation.Date.ISO8601FormatStyle
+    Mode C only: static (extension):Foundation.ParseableFormatStyle< where A == Foundation.Date.ISO8601FormatStyle>.iso8601.getter : Foundation.Date.ISO8601FormatStyle
+Commands:167: differs
+    Mode A only: static (extension):Foundation.ParseStrategy< where A == Foundation.Date.ISO8601FormatStyle>.iso8601.getter : Foundation.Date.ISO8601FormatStyle
+    Mode C only: static (extension):Foundation.ParseableFormatStyle< where A == Foundation.Date.ISO8601FormatStyle>.iso8601.getter : Foundation.Date.ISO8601FormatStyle
+FileLoader:17: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+FileLoader:27: differs
+    Mode C only: #Bool._value
+    Mode C only: #ObjCBool._value
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileLoader:31: differs
+    Mode C only: #Bool._value
+    Mode C only: #ObjCBool._value
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileLoader:37: differs
+    Mode C only: #Bool._value
+    Mode C only: #ObjCBool._value
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileLoader:47: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileLoader:48: differs
+    Mode A only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+FileLoader:49: differs
+    Mode A only: #Optional.none!enumelt
+PageFetcher:20: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+PageFetcher:27: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+StringProcessing:42: differs
+    Mode A only: #Character.isWhitespace
+    Mode A only: Swift.Character.isWhitespace.getter : Swift.Bool
+    Mode A only: key path getter for Swift.Character.isWhitespace : Swift.Bool : Swift.Character
+    Mode C only: #Character.איז־פּוסטרוים
+    Mode C only: (extension):Swift.Character.איז־פּוסטרוים.getter : Swift.Bool
+    Mode C only: key path getter for (extension):Swift.Character.איז־פּוסטרוים : Swift.Bool : Swift.Character
+TextStatistics:45: differs
+    Mode A only: (extension):Swift.Collection.count.getter : Swift.Int
+    Mode C only: #Slice._endIndex
+    Mode C only: #Slice._startIndex
+    Mode C only: #Substring._slice
+    Mode C only: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
+TextStatistics:72: differs
+    Mode C only: Swift.Dictionary.subscript.getter : (_: A, default: @autoclosure () -> B) -> B
+    Mode C only: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, געוויינטלעך: @autoclosure () -> B) -> B
+    Mode C only: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.setter : (_: A, געוויינטלעך: @autoclosure () -> B) -> B
+    Mode C only: reabstraction thunk helper from @callee_guaranteed () -> (@unowned Swift.Int) to @escaping @callee_guaranteed () -> (@out Swift.Int)
+resolution: 1164 references on 252 lines of Mode A compared (Mode C: 1210); default-argument references left out: A 111, C 32

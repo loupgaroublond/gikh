@@ -1,0 +1,41 @@
+alignment: 100 declared names of the app, 663 word pairs, 98 name classes; 15 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 11 references
+BookDetailView:35: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.red.getter : SwiftUI.Color
+BookEditorView:6: differs
+    Mode A only: SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+    Mode C only: (extension):SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+BookEditorView:20: differs
+    Mode C only: #Optional.some!enumelt
+BookEditorView:41: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.red.getter : SwiftUI.Color
+BookListView:33: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.HierarchicalShapeStyle>.secondary.getter : SwiftUI.HierarchicalShapeStyle
+    Mode C only: static SwiftUI.HierarchicalShapeStyle.secondary.getter : SwiftUI.HierarchicalShapeStyle
+BookListView:47: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.HierarchicalShapeStyle>.secondary.getter : SwiftUI.HierarchicalShapeStyle
+    Mode C only: static SwiftUI.HierarchicalShapeStyle.secondary.getter : SwiftUI.HierarchicalShapeStyle
+BookListView:51: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.yellow.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.yellow.getter : SwiftUI.Color
+ContentView:6: differs
+    Mode A only: SwiftUI.EnvironmentValues.undoManager.getter : __C.NSUndoManager?
+    Mode A only: SwiftUI.EnvironmentValues.undoManager.getter : __C.NSUndoManager?
+    Mode C only: (extension):SwiftUI.EnvironmentValues.undoManager.getter : __C.NSUndoManager?
+    Mode C only: (extension):SwiftUI.EnvironmentValues.undoManager.getter : __C.NSUndoManager?
+Models:75: differs
+    Mode A only: static (extension):Foundation.FormatStyle< where A == Foundation.Date.FormatStyle>.dateTime.getter : Foundation.Date.FormatStyle
+    Mode C only: static (extension):Foundation.ParseableFormatStyle< where A == Foundation.Date.FormatStyle>.dateTime.getter : Foundation.Date.FormatStyle
+SummaryView:6: differs
+    Mode A only: SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+    Mode A only: SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+    Mode C only: (extension):SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+    Mode C only: (extension):SwiftUI.EnvironmentValues.dismiss.getter : SwiftUI.DismissAction
+SummaryView:21: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.red.getter : SwiftUI.Color
+resolution: 1282 references on 271 lines of Mode A compared (Mode C: 1283); default-argument references left out: A 42, C 24
+11 source lines resolve to other declarations in Mode C than in Mode A; first: BookDetailView:35 resolves differently (Mode A: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color; Mode C: static SwiftUI.Color.red.getter : SwiftUI.Color)
+W09d.11: 11 source lines resolve to other declarations in Mode C than in Mode A; first: BookDetailView:35 resolves differently (Mode A: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color; Mode C: static SwiftUI.Color.red.getter : SwiftUI.Color)

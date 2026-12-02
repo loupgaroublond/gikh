@@ -1,0 +1,26 @@
+--- a/scripts/examples/parity.sh
++++ b/scripts/examples/parity.sh
+@@ -62,7 +62,22 @@
+ emit_sil "$WORK/c" "$WORK/C.sil" "$WORK/C.err" \
+     || { grep -E 'error:' "$WORK/C.err" | head -n 5; fail "Mode C does not compile ($(grep -c -E ': error:' "$WORK/C.err") errors; W09.0 and W09$LETTER.7 say more): $(grep -m1 -E 'error:' "$WORK/C.err" | sed "s#$WORK/c/##" || tail -n 1 "$WORK/C.err")"; }
+ 
+-python3 -I "$W09_EXAMPLES_DIR/sil_parity.py" "$KIND" "$WORK/a" "$WORK/A.sil" "$WORK/c" "$WORK/C.sil" "$EVID/$OUTNAME" "$FLOOR" > "$WORK/parity.out" 2>&1
++# Mode C's raw SIL too: there a wrapper's default-argument generator is still a reference at the
++# call, which tells sil_parity.py which inlined references come from redeclared defaults (task 0147).
++emit_raw_sil() {
++    local files=()
++    while IFS= read -r -d '' f; do files+=("$f"); done < <(cd "$1" && find . -name '*.swift' -type f -print0 | sort -z)
++    (cd "$1" && xcrun swiftc -emit-silgen "${SWIFT_FLAGS[@]}" -module-name App -parse-as-library -g \
++        -Xllvm -sil-print-debuginfo -wmo "${files[@]}" -o "$2") > "$3" 2>&1
++}
++RAW=()
++if [ "$KIND" = resolution ]; then   # the witness comparison does not read it
++    emit_raw_sil "$WORK/c" "$WORK/C.raw.sil" "$WORK/Craw.err" \
++        || fail "Mode C's raw SIL could not be emitted: $(grep -m1 -E 'error:' "$WORK/Craw.err" || tail -n 1 "$WORK/Craw.err")"
++    RAW=("$WORK/C.raw.sil")
++fi
++
++python3 -I "$W09_EXAMPLES_DIR/sil_parity.py" "$KIND" "$WORK/a" "$WORK/A.sil" "$WORK/c" "$WORK/C.sil" "$EVID/$OUTNAME" "$FLOOR" ${RAW[@]+"${RAW[@]}"} > "$WORK/parity.out" 2>&1
+ status=$?
+ tail -n 40 "$WORK/parity.out"
+ [ "$status" -eq 0 ] || fail "W09$LETTER.$W09_CHECK_NUMBER: $(tail -n 1 "$WORK/parity.out")"

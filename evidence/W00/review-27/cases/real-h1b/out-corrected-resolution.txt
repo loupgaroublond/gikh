@@ -1,0 +1,7 @@
+alignment: 2 declared names of the app, 0 word pairs, 0 name classes; 1 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 1 references; opaque result types of wrappers mapped to their originals': 1
+Main:4: differs
+    Mode A only: (extension):SwiftUI.View.overlay<A where A1: SwiftUI.ShapeStyle>(_: A1, ignoresSafeAreaEdges: SwiftUI.Edge.Set) -> some
+    Mode C only: (extension):SwiftUI.View.frame() -> some
+    Mode C only: (extension):SwiftUI.View.overlay<A where A1: SwiftUI.View>(_: A1, alignment: SwiftUI.Alignment) -> some
+resolution: 8 references on 1 lines of Mode A compared (Mode C: 9); default-argument references left out: A 1, C 0

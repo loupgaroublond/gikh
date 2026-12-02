@@ -1,0 +1,14 @@
+alignment: 3 declared names of the app, 0 word pairs, 0 name classes; 0 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 4 references; opaque result types of wrappers mapped to their originals': 0
+Main:4: differs
+    Mode C only: #Int._value
+    Mode C only: #Int._value
+    Mode C only: Orig.load(_: Swift.String, options: Swift.Set<Swift.Int>) -> Swift.Int
+Main:5: differs
+    Mode C only: #Int._value
+    Mode C only: #Int._value
+    Mode C only: Orig.load(_: Swift.String, options: Swift.Set<Swift.Int>) -> Swift.Int
+Main:6: differs
+    Mode A only: #Int._value
+    Mode A only: #Int._value
+resolution: 15 references on 4 lines of Mode A compared (Mode C: 19); default-argument references left out: A 3, C 0

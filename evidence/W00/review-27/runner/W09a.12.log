@@ -1,0 +1,5 @@
+alignment: 130 declared names of the app, 606 word pairs, 127 name classes; 9 lines whose token shapes differ between A and C
+witnesses: 102 witness tables, 261 entries in Mode A compared, 119 of them witnessed by the app's own declarations
+Mode C witnesses every requirement as Mode A does
+evidence: ~/.claude/jobs/7b2fa5e1/tmp/rev-p1p4/evout/W09a.12/cli/witnesses.txt
+W09a.12: every protocol requirement of Examples/cli is witnessed in Mode C by the declaration that witnesses it in Mode A
