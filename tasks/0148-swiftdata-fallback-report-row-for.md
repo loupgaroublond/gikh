@@ -1,0 +1,22 @@
++++
+id = "0148"
+title = "W09d.10 on swiftdata: the report row for the label `for`, and the fallback table in PROGRESS.md"
+status = "open"
+waypoint = "W09"
+kind = "bug"
+priority = 1
+owner = ""
+depends_on = []
+created = 2026-12-02T04:10:00Z
+updated = 2026-12-02T04:10:00Z
+evidence = ["evidence/W09/swiftdata-checks-first-run.log"]
+closed_reason = ""
++++
+
+## Acceptance criteria
+
+Check W09d.10 on the converted `Examples/swiftdata` (D-0117) has two problems. (1) The fallback report has a row `LibraryStore:37: for` (the label of `ModelContainer(for:configurations:)`, a variadic initializer, task 0140), and the check's independent tokenizer does not count `for` as a Latin token of Mode C because it is a keyword: 68 report tokens against 67 counted. (2) PROGRESS.md has no `<!-- W09-fallbacks:begin -->` table.
+
+- Decide which side is right for a keyword used as an argument label and say why; fix the report, or propose a lock change to `scripts/examples/check-10.sh`, tests first either way.
+- The orchestrator adds the table to PROGRESS.md from the check's own counts once (1) is settled (swiftdata today: requirement 10/2, variadic 3/3, macro 40/11, macro-argument 15/7).
+- W09d.10 passes for swiftdata.

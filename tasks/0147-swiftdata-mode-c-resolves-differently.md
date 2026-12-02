@@ -1,0 +1,23 @@
++++
+id = "0147"
+title = "W09d.11 on swiftdata: 58 source lines resolve to other declarations in Mode C than in Mode A"
+status = "open"
+waypoint = "W09"
+kind = "bug"
+priority = 1
+owner = ""
+depends_on = []
+created = 2026-12-02T04:10:00Z
+updated = 2026-12-02T04:10:00Z
+evidence = ["evidence/W09/swiftdata-checks-first-run.log"]
+closed_reason = ""
++++
+
+## Acceptance criteria
+
+Check W09d.11 on the converted `Examples/swiftdata` (D-0117) reports 58 lines (1282 references on 271 lines compared). Classes seen in `.build/check-logs/W09d.11.log`: a back deployment thunk in Mode C where Mode A has the function itself (`Date.now`); `(extension):SwiftUI.EnvironmentValues.dismiss` in Mode C for the original's getter; `SwiftUI.Color.red` in Mode C where Mode A reaches `ShapeStyle where Self == Color` `.red`; closures that differ only in a nested type name; default-argument references (`Alignment.center`, `TaskPriority.userInitiated`) present only in Mode C; `_allocateUninitializedArray` only in Mode C.
+
+- Every one of the 58 lines is put in a class with its cause, in a report.
+- A class that is a real difference of meaning or of the declaration reached (the `.red` case looks like one) is fixed in the transpiler or the generator, tests first.
+- A class that is an artefact of the comparison (wrapper inlining, thunks, default arguments) is shown to be one; if the locked helper `scripts/examples/check-11.sh` has to change, that is proposed as a lock change with its reasoning, not done.
+- W09d.11 passes for swiftdata.
