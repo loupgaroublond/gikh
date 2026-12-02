@@ -1,0 +1,26 @@
+import _יסוד
+import _גיך_ו_י
+
+enum ״סטיל: ״שטריקל, ״פֿאַל־איטערירבאַר {
+    case פּשוט = "p"
+    case loud = "l"
+}
+
+struct ״עטיקעט {
+    var נאָמען: ״שטריקל
+}
+
+struct ״בוך {
+    var טיטל: ״שטריקל
+    var זײַט־צאָל: ״גאַנץ
+    var עטיקעטן: [״עטיקעט]
+}
+
+struct Panel {
+    @״סביבה(\.dismiss) private var אַוועקשיקן
+    @״סביבה(\.layoutDirection) var אויסלײג־ריכטונג
+}
+
+@״הויפּט־אַקטיאָר func tilted() -> some ״בליק {
+    ״טעקסט("a").סביבה(\.layoutDirection, .רעכטס־צו־לינקס)
+}

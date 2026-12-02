@@ -1,0 +1,6 @@
+import _יסוד
+
+let shelves = [Shelf(צאָל: 5, איגרעק: 1)]
+print(shelves.מאַפּירן(\.צאָל), shelves.מאַפּירן(\Shelf.איגרעק))
+print(["ab"].מאַפּירן(\.צאָל))
+print(zzProbe(\ק״ג־פּונקט.y), zzProbe(\Shelf.איגרעק))

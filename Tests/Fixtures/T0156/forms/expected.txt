@@ -1,0 +1,10 @@
+["p", "l"]
+3
+stored at 8
+stored at 0
+[3]
+[Optional(2)]
+["xy"]
+[7] ["abc"]
+true
+1

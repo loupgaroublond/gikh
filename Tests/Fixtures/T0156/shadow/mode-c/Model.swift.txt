@@ -1,0 +1,6 @@
+import _יסוד
+
+struct Shelf {
+    var צאָל: ״גאַנץ
+    var איגרעק: ״גאַנץ
+}

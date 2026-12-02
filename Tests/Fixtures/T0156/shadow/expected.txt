@@ -1,0 +1,3 @@
+[5] [1]
+[2]
+stored at 8 stored at 8
