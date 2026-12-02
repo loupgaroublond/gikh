@@ -1,0 +1,28 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: געצייג, english: kit, note: placeholder}
+  - {yiddish: סטיל, english: style, note: placeholder}
+  - {yiddish: צייכן, english: mark, note: placeholder}
+  - {yiddish: טינט, english: ink, note: placeholder}
+  - {yiddish: פארב, english: paint, note: placeholder}
+  - {yiddish: פינטל, english: dot, note: placeholder}
+  - {yiddish: פאליצע, english: shelf, note: placeholder}
+  - {yiddish: הענטל, english: handle, note: placeholder}
+  - {yiddish: שופלאד, english: drawer, note: placeholder}
+  - {yiddish: רויט, english: red, note: placeholder}
+  - {yiddish: בלוי, english: blue, note: placeholder}
+  - {yiddish: בלאס, english: faint, note: placeholder}
+  - {yiddish: סטאנדארט, english: standard, note: placeholder}
+  - {yiddish: איינציק, english: only, note: placeholder}
+  - {yiddish: געפארבט, english: tinted, note: placeholder}
+  - {yiddish: משפחה, english: family, note: placeholder}
+  - {yiddish: זאכן, english: items, note: placeholder}
+  - {yiddish: צעטל, english: label, note: placeholder}
+  - {yiddish: צאל, english: count, note: placeholder}
+  - {yiddish: געוויינטלעך, english: default, note: placeholder}
+  - {yiddish: ביי, english: at, note: placeholder}
+  - {yiddish: גרענעץ, english: limit, note: placeholder}
+  - {yiddish: ווערט, english: value, note: placeholder}
+  - {yiddish: אינהאלט, english: contents, note: placeholder}
+# Tasks 0157 and 0158 fixture lexicon. Every word is a placeholder for testing only.

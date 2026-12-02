@@ -1,0 +1,28 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Style}
+  - {namespace: Kit, english: Mark}
+  - {namespace: Kit, english: Ink}
+  - {namespace: Kit, english: Paint}
+  - {namespace: Kit, english: Dot}
+  - {namespace: Kit, english: Shelf}
+  - {namespace: Kit, english: Handle}
+  - {namespace: Kit, english: Drawer}
+  - {namespace: Kit.Style, english: red}
+  - {namespace: Kit.Style, english: faint}
+  - {namespace: Kit.Style, english: standard}
+  - {namespace: Kit.Style, english: only}
+  - {namespace: Kit.Style, english: "tinted(_:)"}
+  - {namespace: Kit.Style, english: family}
+  - {namespace: Kit.Mark, english: dot}
+  - {namespace: Kit.Ink, english: red}
+  - {namespace: Kit.Ink, english: blue}
+  - {namespace: Kit.Shelf, english: items}
+  - {namespace: Kit.Shelf, english: label}
+  - {namespace: Kit.Shelf, english: count}
+  - {namespace: Kit.Shelf, english: "subscript(_:default:)"}
+  - {namespace: Kit.Shelf, english: "subscript(at:)"}
+  - {namespace: Kit.Shelf, english: limit}
+  - {namespace: Kit.Handle, english: value}
+  - {namespace: Kit.Drawer, english: contents}
+# Tasks 0157 and 0158 fixture selection.

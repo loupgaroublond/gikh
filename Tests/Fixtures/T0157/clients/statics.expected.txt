@@ -1,0 +1,10 @@
+red: Style.red | Style.red
+faint: Style.faint | Style.faint
+standard, whole: Style<Ink>.standard | Style<Ink>.standard
+standard, real: Style<Paint>.standard | Style<Paint>.standard
+only: Style.only | Style.only
+tinted: Style.tinted 3 | Style.tinted 3
+dot: Mark.dot | Mark.dot
+own red: Ink.red | Ink.red
+own blue: Ink.blue | Ink.blue
+family: Style.family | Style.family

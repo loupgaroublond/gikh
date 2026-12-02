@@ -1,0 +1,6 @@
++=, key missing: 1 | 1
++=, key present: 0 | 0
+assign, key missing: 1 | 1
+read, key missing: 1 | 1
+append keeps the buffer: true | true
+grouped: [2, 4, 6] [1, 3, 5]

@@ -1,0 +1,86 @@
+// Task 0158: each line prints a count or a fact for the original member and for its wrapper.
+// A placeholder in guillemets (namespace, the English name, then optionally a number) stands for the wrapper's
+// Yiddish name, or with a number N for its N-th argument label.
+import Kit
+
+func address(_ array: [Int]) -> UnsafeRawPointer? { array.withUnsafeBufferPointer { UnsafeRawPointer($0.baseAddress) } }
+
+/// An array whose buffer has room: appending to it in place never reallocates.
+func roomy() -> [Int] {
+    var array: [Int] = []
+    array.reserveCapacity(64)
+    array.append(1)
+    return array
+}
+
+func defaults(_ body: (inout Shelf) -> Void, present: Bool) -> Int {
+    var shelf = Shelf()
+    if present { shelf["k", default: []] = [1] }
+    Probe.reset()
+    body(&shelf)
+    return Probe.defaults
+}
+
+func accesses(_ body: (inout Shelf) -> Void) -> String {
+    var shelf = Shelf()
+    shelf.items = [1]
+    Probe.reset()
+    body(&shelf)
+    return "\(Probe.gets) get \(Probe.sets) set"
+}
+
+// How often the default expression runs.
+print("append, key missing: \(defaults({ $0["k", default: Probe.empty()].append(1) }, present: false)) | \(defaults({ $0["k", «Kit.Shelf subscript(_:default:) 1»: Probe.empty()].append(1) }, present: false))")
+print("append, key present: \(defaults({ $0["k", default: Probe.empty()].append(1) }, present: true)) | \(defaults({ $0["k", «Kit.Shelf subscript(_:default:) 1»: Probe.empty()].append(1) }, present: true))")
+print("assign, key missing: \(defaults({ $0["k", default: Probe.empty()] = [2] }, present: false)) | \(defaults({ $0["k", «Kit.Shelf subscript(_:default:) 1»: Probe.empty()] = [2] }, present: false))")
+print("read, key missing: \(defaults({ _ = $0["k", default: Probe.empty()] }, present: false)) | \(defaults({ _ = $0["k", «Kit.Shelf subscript(_:default:) 1»: Probe.empty()] }, present: false))")
+
+// Whether a mutation in place keeps the value's buffer.
+func keptBySubscript(_ body: (inout Shelf) -> Void) -> Bool {
+    var shelf = Shelf()
+    shelf["k", default: []] = roomy()
+    let before = address(shelf["k", default: []])
+    body(&shelf)
+    return address(shelf["k", default: []]) == before
+}
+print("subscript keeps the buffer: \(keptBySubscript { $0["k", default: []].append(2) }) | \(keptBySubscript { $0["k", «Kit.Shelf subscript(_:default:) 1»: []].append(2) })")
+
+func keptByProperty(_ body: (inout Shelf) -> Void) -> Bool {
+    var shelf = Shelf()
+    shelf.items = roomy()
+    let before = address(shelf.items)
+    body(&shelf)
+    return address(shelf.items) == before
+}
+print("stored property keeps the buffer: \(keptByProperty { $0.items.append(2) }) | \(keptByProperty { $0.«Kit.Shelf items».append(2) })")
+
+func keptByStatic(_ body: () -> Void) -> Bool {
+    Shelf.limit = roomy()
+    let before = address(Shelf.limit)
+    body()
+    return address(Shelf.limit) == before
+}
+print("static property keeps the buffer: \(keptByStatic { Shelf.limit.append(2) }) | \(keptByStatic { Shelf.«Kit.Shelf limit».append(2) })")
+
+func keptByClass(_ body: (Drawer) -> Void) -> Bool {
+    let drawer = Drawer()
+    drawer.contents = roomy()
+    let before = address(drawer.contents)
+    body(drawer)
+    return address(drawer.contents) == before
+}
+print("class property keeps the buffer: \(keptByClass { $0.contents.append(2) }) | \(keptByClass { $0.«Kit.Drawer contents».append(2) })")
+
+// An original with a getter and a setter is read and written as often as before.
+print("computed property, +=: \(accesses { $0.label += "x" }) | \(accesses { $0.«Kit.Shelf label» += "x" })")
+print("computed property, =: \(accesses { $0.label = "x" }) | \(accesses { $0.«Kit.Shelf label» = "x" })")
+print("computed property, read: \(accesses { _ = $0.label }) | \(accesses { _ = $0.«Kit.Shelf label» })")
+print("get/set subscript, +=: \(accesses { $0[at: 0] += 1 }) | \(accesses { $0[«Kit.Shelf subscript(at:) 0»: 0] += 1 })")
+print("get/set subscript, =: \(accesses { $0[at: 0] = 5 }) | \(accesses { $0[«Kit.Shelf subscript(at:) 0»: 0] = 5 })")
+
+// A `nonmutating set` original is mutated through a constant.
+let first = Handle()
+first.value.append(7)
+let second = Handle()
+second.«Kit.Handle value».append(7)
+print("nonmutating: \(first.value) | \(second.«Kit.Handle value»)")

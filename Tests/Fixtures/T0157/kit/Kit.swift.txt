@@ -1,0 +1,146 @@
+// Tasks 0157 and 0158, the fixture library `Kit` (Tests/Fixtures/T0157/kit/Kit.swift.txt). `Kit.swiftinterface`
+// beside it is what `swiftc -emit-module-interface -enable-library-evolution` writes for this file; the run tests
+// compile this file, the generator reads the interface.
+//
+// Every static says in its value which declaration it is, so a program can tell which one a wrapper reached.
+
+// MARK: Task 0157: statics of `extension P where Self == T`
+
+/// Stands for `ShapeStyle` and `FormatStyle`: a protocol with associated types.
+public protocol Style {
+    associatedtype Input
+    associatedtype Output
+    var origin: String { get }
+}
+
+/// Stands for `ParseableFormatStyle`: a refining protocol that declares the same statics again.
+public protocol ParsingStyle: Style {}
+
+/// Stands for `PickerStyle`: a protocol without associated types.
+public protocol Mark {
+    var origin: String { get }
+}
+
+public struct Ink: ParsingStyle {
+    public typealias Input = Int
+    public typealias Output = String
+    public var origin: String
+    public init(origin: String) { self.origin = origin }
+    /// The concrete type's own static of a name the protocol extension has too (`Color.red`).
+    public static var red: Ink { Ink(origin: "Ink.red") }
+    /// Only on the concrete type.
+    public static var blue: Ink { Ink(origin: "Ink.blue") }
+    public static func tinted(_ level: Int) -> Ink { Ink(origin: "Ink.tinted \(level)") }
+}
+
+public struct Paint: ParsingStyle {
+    public typealias Input = Double
+    public typealias Output = String
+    public var origin: String
+    public init(origin: String) { self.origin = origin }
+}
+
+public struct Dot: Mark {
+    public var origin: String
+    public init(origin: String) { self.origin = origin }
+    public static var dot: Dot { Dot(origin: "Dot.dot") }
+}
+
+extension Style where Self == Ink {
+    /// `ShapeStyle.red`: the concrete type has it too.
+    public static var red: Ink { Ink(origin: "Style.red") }
+    /// `FormatStyle.dateTime`: a refining protocol has it too.
+    public static var faint: Ink { Ink(origin: "Style.faint") }
+    /// `FormatStyle.iso8601`: a refining protocol has it too, and so has another `Self ==` type.
+    public static var standard: Ink { Ink(origin: "Style<Ink>.standard") }
+    /// Declared nowhere else.
+    public static var only: Ink { Ink(origin: "Style.only") }
+    public static func tinted(_ level: Int) -> Ink { Ink(origin: "Style.tinted \(level)") }
+}
+
+extension Style where Self == Paint {
+    public static var standard: Paint { Paint(origin: "Style<Paint>.standard") }
+}
+
+extension ParsingStyle where Self == Ink {
+    public static var faint: Ink { Ink(origin: "ParsingStyle.faint") }
+    public static var standard: Ink { Ink(origin: "ParsingStyle<Ink>.standard") }
+}
+
+extension ParsingStyle where Self == Paint {
+    public static var standard: Paint { Paint(origin: "ParsingStyle<Paint>.standard") }
+}
+
+extension Style {
+    /// An unconstrained extension: no `Self ==`.
+    public static var family: String { "Style.family" }
+}
+
+extension Mark where Self == Dot {
+    public static var dot: Dot { Dot(origin: "Mark.dot") }
+}
+
+/// What an English call site looks like (`foregroundStyle(_:)`).
+public func describe<S: Style>(_ style: S) -> String { style.origin }
+/// `Date.formatted(_:)`: the call site fixes an associated type.
+public func describeWhole<S: Style>(_ style: S) -> String where S.Input == Int { style.origin }
+public func describeReal<S: Style>(_ style: S) -> String where S.Input == Double { style.origin }
+public func describeMark<M: Mark>(_ mark: M) -> String { mark.origin }
+
+// MARK: Task 0158: settable members
+
+/// Counts what the accessors below are asked to do.
+public enum Probe {
+    public static var gets = 0
+    public static var sets = 0
+    public static var defaults = 0
+    public static func reset() { (gets, sets, defaults) = (0, 0, 0) }
+    /// A default value with a side effect.
+    public static func empty() -> [Int] {
+        defaults += 1
+        return []
+    }
+}
+
+public struct Shelf {
+    var storage: [String: [Int]] = [:]
+    var text = ""
+    public init() {}
+    /// A stored property.
+    public var items: [Int] = []
+    /// A computed property with a getter and a setter.
+    public var label: String {
+        get { Probe.gets += 1; return text }
+        set { Probe.sets += 1; text = newValue }
+    }
+    /// Not settable.
+    public var count: Int { items.count }
+    /// `Dictionary.subscript(_:default:)`: a getter and `_modify`, no setter.
+    public subscript(key: String, default fallback: @autoclosure () -> [Int]) -> [Int] {
+        get { storage[key] ?? fallback() }
+        _modify { yield &storage[key, default: fallback()] }
+    }
+    /// A subscript with a getter and a setter.
+    public subscript(at index: Int) -> Int {
+        get { Probe.gets += 1; return items[index] }
+        set { Probe.sets += 1; items[index] = newValue }
+    }
+    /// A static stored property.
+    public static var limit: [Int] = []
+}
+
+/// A reference behind a struct: `nonmutating set`.
+public struct Handle {
+    final class Box { var value: [Int] = [] }
+    let box = Box()
+    public init() {}
+    public var value: [Int] {
+        get { box.value }
+        nonmutating set { box.value = newValue }
+    }
+}
+
+public final class Drawer {
+    public init() {}
+    public var contents: [Int] = []
+}

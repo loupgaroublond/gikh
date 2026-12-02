@@ -1,0 +1,14 @@
+append, key missing: 1 | 1
+append, key present: 0 | 0
+assign, key missing: 1 | 1
+read, key missing: 1 | 1
+subscript keeps the buffer: true | true
+stored property keeps the buffer: true | true
+static property keeps the buffer: true | true
+class property keeps the buffer: true | true
+computed property, +=: 1 get 1 set | 1 get 1 set
+computed property, =: 0 get 1 set | 0 get 1 set
+computed property, read: 1 get 0 set | 1 get 0 set
+get/set subscript, +=: 1 get 1 set | 1 get 1 set
+get/set subscript, =: 0 get 1 set | 0 get 1 set
+nonmutating: [7] | [7]

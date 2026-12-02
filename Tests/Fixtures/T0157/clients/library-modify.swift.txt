@@ -1,0 +1,43 @@
+// Task 0158, against the real ביבליאָטעק: the wrapper of `Dictionary.subscript(_:default:)` beside the original.
+// A placeholder in guillemets (namespace, the English name, a number N) stands for the wrapper's N-th argument
+// label, from the compiled manifest.
+
+nonisolated(unsafe) var evaluations = 0
+func zero() -> Int {
+    evaluations += 1
+    return 0
+}
+func none() -> [Int] {
+    evaluations += 1
+    return []
+}
+func count(_ body: (inout [String: Int]) -> Void, present: Bool) -> Int {
+    var dictionary: [String: Int] = present ? ["k": 5] : [:]
+    evaluations = 0
+    body(&dictionary)
+    return evaluations
+}
+func address(_ array: [Int]) -> UnsafeRawPointer? { array.withUnsafeBufferPointer { UnsafeRawPointer($0.baseAddress) } }
+func kept(_ body: (inout [String: [Int]]) -> Void) -> Bool {
+    var array: [Int] = []
+    array.reserveCapacity(64)
+    array.append(1)
+    var dictionary = ["k": array]
+    array = []
+    let before = address(dictionary["k"]!)
+    body(&dictionary)
+    return address(dictionary["k"]!) == before
+}
+
+@main enum Main {
+    static func main() {
+        print("+=, key missing: \(count({ $0["k", default: zero()] += 1 }, present: false)) | \(count({ $0["k", «Swift.Dictionary subscript(_:default:) 1»: zero()] += 1 }, present: false))")
+        print("+=, key present: \(count({ $0["k", default: zero()] += 1 }, present: true)) | \(count({ $0["k", «Swift.Dictionary subscript(_:default:) 1»: zero()] += 1 }, present: true))")
+        print("assign, key missing: \(count({ $0["k", default: zero()] = 1 }, present: false)) | \(count({ $0["k", «Swift.Dictionary subscript(_:default:) 1»: zero()] = 1 }, present: false))")
+        print("read, key missing: \(count({ _ = $0["k", default: zero()] }, present: false)) | \(count({ _ = $0["k", «Swift.Dictionary subscript(_:default:) 1»: zero()] }, present: false))")
+        print("append keeps the buffer: \(kept { $0["k", default: none()].append(2) }) | \(kept { $0["k", «Swift.Dictionary subscript(_:default:) 1»: none()].append(2) })")
+        var grouped: [String: [Int]] = [:]
+        for number in 1...6 { grouped[number % 2 == 0 ? "even" : "odd", «Swift.Dictionary subscript(_:default:) 1»: []].append(number) }
+        print("grouped: \(grouped["even"] ?? []) \(grouped["odd"] ?? [])")
+    }
+}

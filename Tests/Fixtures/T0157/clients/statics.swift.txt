@@ -1,0 +1,16 @@
+// Tasks 0157: each line prints what the English implicit member reaches and what the wrapper reaches.
+// A placeholder in guillemets (namespace, then the English name) stands for the wrapper's Yiddish name, from
+// the fixture's manifest.
+import Kit
+
+print("red: \(describe(.red)) | \(describe(.«Kit.Style red»))")
+print("faint: \(describe(.faint)) | \(describe(.«Kit.Style faint»))")
+print("standard, whole: \(describeWhole(.standard)) | \(describeWhole(.«Kit.Style standard»))")
+print("standard, real: \(describeReal(.standard)) | \(describeReal(.«Kit.Style standard»))")
+print("only: \(describe(.only)) | \(describe(.«Kit.Style only»))")
+print("tinted: \(describe(.tinted(3))) | \(describe(.«Kit.Style tinted(_:)»(3)))")
+print("dot: \(describeMark(.dot)) | \(describeMark(.«Kit.Mark dot»))")
+// Named on the type, the type's own member is meant, in English and through the wrapper alike.
+print("own red: \(Ink.red.origin) | \(Ink.«Kit.Ink red».origin)")
+print("own blue: \(Ink.blue.origin) | \(Ink.«Kit.Ink blue».origin)")
+print("family: \(Ink.family) | \(Ink.«Kit.Style family»)")

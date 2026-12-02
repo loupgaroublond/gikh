@@ -1,0 +1,130 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public protocol Style {
+  associatedtype Input
+  associatedtype Output
+  var origin: Swift::String { get }
+}
+public protocol ParsingStyle : Kit::Style {
+}
+public protocol Mark {
+  var origin: Swift::String { get }
+}
+public struct Ink : Kit::ParsingStyle {
+  public typealias Input = Swift::Int
+  public typealias Output = Swift::String
+  public var origin: Swift::String
+  public init(origin: Swift::String)
+  public static var red: Kit::Ink {
+    get
+  }
+  public static var blue: Kit::Ink {
+    get
+  }
+  public static func tinted(_ level: Swift::Int) -> Kit::Ink
+}
+public struct Paint : Kit::ParsingStyle {
+  public typealias Input = Swift::Double
+  public typealias Output = Swift::String
+  public var origin: Swift::String
+  public init(origin: Swift::String)
+}
+public struct Dot : Kit::Mark {
+  public var origin: Swift::String
+  public init(origin: Swift::String)
+  public static var dot: Kit::Dot {
+    get
+  }
+}
+extension Kit::Style where Self == Kit::Ink {
+  public static var red: Kit::Ink {
+    get
+  }
+  public static var faint: Kit::Ink {
+    get
+  }
+  public static var standard: Kit::Ink {
+    get
+  }
+  public static var only: Kit::Ink {
+    get
+  }
+  public static func tinted(_ level: Swift::Int) -> Kit::Ink
+}
+extension Kit::Style where Self == Kit::Paint {
+  public static var standard: Kit::Paint {
+    get
+  }
+}
+extension Kit::ParsingStyle where Self == Kit::Ink {
+  public static var faint: Kit::Ink {
+    get
+  }
+  public static var standard: Kit::Ink {
+    get
+  }
+}
+extension Kit::ParsingStyle where Self == Kit::Paint {
+  public static var standard: Kit::Paint {
+    get
+  }
+}
+extension Kit::Style {
+  public static var family: Swift::String {
+    get
+  }
+}
+extension Kit::Mark where Self == Kit::Dot {
+  public static var dot: Kit::Dot {
+    get
+  }
+}
+public func describe<S>(_ style: S) -> Swift::String where S : Kit::Style
+public func describeWhole<S>(_ style: S) -> Swift::String where S : Kit::Style, S.Input == Swift::Int
+public func describeReal<S>(_ style: S) -> Swift::String where S : Kit::Style, S.Input == Swift::Double
+public func describeMark<M>(_ mark: M) -> Swift::String where M : Kit::Mark
+public enum Probe {
+  public static var gets: Swift::Int
+  public static var sets: Swift::Int
+  public static var defaults: Swift::Int
+  public static func reset()
+  public static func empty() -> [Swift::Int]
+}
+public struct Shelf {
+  public init()
+  public var items: [Swift::Int]
+  public var label: Swift::String {
+    get
+    set
+  }
+  public var count: Swift::Int {
+    get
+  }
+  public subscript(key: Swift::String, default fallback: @autoclosure () -> [Swift::Int]) -> [Swift::Int] {
+    get
+    _modify
+  }
+  public subscript(at index: Swift::Int) -> Swift::Int {
+    get
+    set
+  }
+  public static var limit: [Swift::Int]
+}
+public struct Handle {
+  public init()
+  public var value: [Swift::Int] {
+    get
+    nonmutating set
+  }
+}
+final public class Drawer {
+  public init()
+  final public var contents: [Swift::Int]
+  @objc deinit
+}
