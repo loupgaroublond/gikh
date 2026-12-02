@@ -1,0 +1,14 @@
+format: 1
+symbols:
+  - {namespace: Base, english: Scalar}
+  - {namespace: Base, english: Size}
+  - {namespace: Base.Size, english: height}
+  - {namespace: Plain, english: Note}
+  - {namespace: Plain, english: ScalarField}
+  - {namespace: Plain.Note, english: field}
+  - {namespace: Plain.Note, english: text}
+  - {namespace: Graphics, english: Canvas}
+  - {namespace: Graphics.Canvas, english: scale}
+  - {namespace: Plots, english: Plot}
+  - {namespace: Plots.Plot, english: width}
+# Task 0151 fixture selection.

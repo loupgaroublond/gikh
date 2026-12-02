@@ -1,0 +1,32 @@
+// Task 0151 fixture: a client of ביבליאָטעק (Tests/Fixtures/T0151/held/T0151_2_Library.swift.txt). The test writes
+// `import <module>` and `import ביבליאָטעק` before this text and replaces every placeholder (namespace and English
+// signature between guillemets) by the Yiddish name of that entry of the compiled manifest (with a number after
+// them: by the argument label of that index), so that no
+// Yiddish word is pinned here. Used: the wrappers of the Foundation wrapper module whose bodies read or write a
+// C field of type CGFloat (CGSize.width and height, CGPoint.x and y), each getter and each setter, and their
+// neighbours that do not (the initializers, CGRect.origin, CGFloat.infinity).
+
+func measure() -> [String] {
+    var size = CGSize(«Foundation.CGSize init(width:height:) 0»: 3, «Foundation.CGSize init(width:height:) 1»: 4)
+    size.«Foundation.CGSize width» = size.«Foundation.CGSize width» + 1
+    size.«Foundation.CGSize height» = size.«Foundation.CGSize height» * 2
+    var point = CGPoint(«Foundation.CGPoint init(x:y:) 0»: 1, «Foundation.CGPoint init(x:y:) 1»: 2)
+    point.«Foundation.CGPoint x» = point.«Foundation.CGPoint y» + 5
+    point.«Foundation.CGPoint y» = -1
+    var rect = CGRect()
+    rect.«Foundation.CGRect origin» = point
+    rect.«Foundation.CGRect origin».«Foundation.CGPoint x» += 1
+    let limit: CGFloat = .«Foundation.CGFloat infinity»
+    return [
+        "size \(size.width) \(size.height)",
+        "point \(point.x) \(point.y)",
+        "rect \(rect.origin.x) \(rect.«Foundation.CGRect origin».«Foundation.CGPoint y»)",
+        "infinity \(limit > size.«Foundation.CGSize width»)",
+    ]
+}
+
+@main struct Program {
+    static func main() {
+        for line in measure() { print(line) }
+    }
+}

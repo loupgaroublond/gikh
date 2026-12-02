@@ -1,0 +1,18 @@
+format: 1
+tier: suggested
+entries:
+  - {yiddish: באזע, english: base, note: placeholder}
+  - {yiddish: פשוט, english: plain, note: placeholder}
+  - {yiddish: גראפיק, english: graphics, note: placeholder}
+  - {yiddish: דיאגראמען, english: plots, note: placeholder}
+  - {yiddish: סקאלאר, english: scalar, note: placeholder}
+  - {yiddish: גרייס, english: size, note: placeholder}
+  - {yiddish: צעטל, english: note, note: placeholder}
+  - {yiddish: פעלד, english: field, note: placeholder}
+  - {yiddish: לייוונט, english: canvas, note: placeholder}
+  - {yiddish: דיאגראם, english: plot, note: placeholder}
+  - {yiddish: הייך, english: height, note: placeholder}
+  - {yiddish: מאס, english: scale, note: placeholder}
+  - {yiddish: ברייט, english: width, note: placeholder}
+  - {yiddish: טעקסט, english: text, note: placeholder}
+# Task 0151 fixture lexicon. Every word is a placeholder for testing only.

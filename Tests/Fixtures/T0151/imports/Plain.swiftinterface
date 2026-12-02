@@ -1,0 +1,13 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macos27.0 -enable-objc-interop -enable-library-evolution -language-mode 6 -module-name Plain
+import Swift
+import Base
+public struct ScalarField {
+  public init()
+}
+public struct Note {
+  public var field: Plain::ScalarField
+  public var text: Swift::String
+  public init()
+}

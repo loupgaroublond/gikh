@@ -1,0 +1,24 @@
+format: 1
+deploymentTarget: "27.0"
+umbrella: ביבליאטעק
+groups:
+  - {english: Base, modules: [Base], reexports: []}
+  - {english: Plain, modules: [Plain], reexports: [Base]}
+  - {english: Graphics, modules: [Graphics], reexports: [Base]}
+  - {english: Plots, modules: [Plots], reexports: [Graphics]}
+interfaces:
+  - {module: Base, file: Base.swiftinterface}
+  - {module: Plain, file: Plain.swiftinterface}
+  - {module: Graphics, file: Graphics.swiftinterface}
+  - {module: Plots, file: Plots.swiftinterface}
+fallbackTasks:
+  - {class: requirement, task: "0901"}
+  - {class: override, task: "0902"}
+  - {class: enum-case-pattern, task: "0903"}
+  - {class: variadic, task: "0904"}
+  - {class: untranslated, task: "0905"}
+  - {class: unsupported, task: "0906"}
+# Task 0151 fixture. Base stands for the Foundation group (it declares Scalar and the struct whose field has that
+# type, as CoreFoundation declares CGFloat and CGSize), Graphics for CoreGraphics (the module that must be loaded when
+# a wrapper touching such a field is compiled), Plain for a group that never names the type, Plots for a group whose
+# interface already imports Graphics.
