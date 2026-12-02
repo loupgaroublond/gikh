@@ -3750,3 +3750,32 @@ Newest entries are at the bottom. IDs are never reused.
   cross-file case is documented as a known regression and becomes a condition of `w09-done`
   under task 0167. A false refusal is acceptable, a silent difference is not. The amendment
   follows the lane's report.
+
+## D-0129 — Tasks 0146 and 0155 implemented and merged; the implementer's seven choices
+
+- **Date:** 2026-12-02
+- **Decided by:** orchestrator, on `evidence/W09/0146-0155-impl-report.md` (§6); accepted as
+  written there
+  1. Each affected declaration gets its own anchor row; one read from two interfaces gets one.
+  2. The manifest writer escapes `"` and `\` in a declaration line (none occurs today); no new
+     error case, because a locked helper switches over the cases exhaustively.
+  3. A target's imports are read through the Mode B parser, not by a line search; a file that
+     cannot be lexed contributes none.
+  4. Top-level and static originals get top-level and static anchors (not exercised today).
+  5. A repeated or valueless `--manifest` exits 64; an unreadable manifest exits 1.
+  6. The plugin's `xcodeDependsOnBibliotek` is deleted (it was always false under Xcode).
+  7. Under `--if-importable` the anchors' own `import` is unconditional, as the locked expected
+     file pins.
+- **Detection as implemented:** a `func` with `@_alwaysEmitIntoClient` or
+  `@export(implementation)`, `some` in its result type and `#available` or `#unavailable` in
+  its interface body, read from the syntax tree. It records exactly `tag` and `task`; the
+  locked `nm` cross-check agrees.
+- **Regeneration:** only `bibliotek/manifest.yaml` and the compiled manifest changed, three
+  lines each; no wrapper source; `gikh bridge --generate --check` passes (the lane's run).
+- **Evidence:** the lane's runs at its commit: 1028 tests pass; W09.1, W04.0 to W04.12,
+  W07.1 to W07.11, W08.1 to W08.4 pass with no golden changed; W09d.7 and W09e.7 pass (the
+  swiftdata app links, the viewer builds). W04.4b (GUI) not run. The orchestrator's run after
+  merging onto the head: 1082 tests, the failing ones are exactly the suites red by design
+  (`T0151_*`, `T0156_*`, `T0163_*`, `T0164_*`); the checks are rerun on the merged tree
+  (`evidence/W09/0146-merged-checks.log`).
+- **Review:** an independent review of this change is owed before `w09-done` (task 0170).

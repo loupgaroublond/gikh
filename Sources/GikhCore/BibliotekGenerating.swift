@@ -335,6 +335,21 @@ enum BibliotekGenerating {
             fallbackTasks: fallbackTasks, entries: entries, unwrapped: unwrapped, typeCorrections: appliedCorrections)
         manifest.unwrappedOverloads = familyResult.unwrappedOverloads
         manifest.incompleteFamilies = familyResult.gaps
+        // D-0122 items 1 and 2: one row per affected original that is wrapped, in the order of the
+        // entries; the same declaration read from two interfaces is one row.
+        var anchorShapes: Set<String> = []
+        for outcome in wrapped {
+            guard let entry = outcome.entry, entry.kind == .function else { continue }
+            for declaration in outcome.declarations where declaration.needsAnchor {
+                let module = prepared.interfaces[declaration.interfaceIndex].module
+                let group = config.groups.first { $0.modules.contains(module) } ?? config.groups[0]
+                guard anchorShapes.insert(BibliotekEmitter.anchor(declaration, name: "_").joined(separator: "\n")).inserted
+                else { continue }
+                manifest.anchors.append(BibliotekAnchor(
+                    group: group.english, namespace: entry.namespace, english: entry.english,
+                    declaration: BibliotekEmitter.anchor(declaration, name: "\(BibliotekAnchor.namePrefix)\(manifest.anchors.count)")))
+            }
+        }
         let files = BibliotekEmitter.files(prepared, modules: modules, wrapped: wrapped)
         return BibliotekGeneration(files: files, manifest: manifest)
     }
@@ -483,6 +498,36 @@ enum BibliotekEmitter {
             if let value = p.defaultValue { text += " = " + value }
             return text
         }.joined(separator: ", ")
+    }
+
+    /// D-0122 item 2: the declaration that names an affected original in the module that uses it,
+    /// line by line. It is the wrapper's block (BG §7.3) under `name`, with the original's own
+    /// labels, without default values, `@_transparent`, `@_disfavoredOverload` and an access
+    /// modifier (internal: a `private` one is removed without whole-module compilation).
+    static func anchor(_ d: ReadDeclaration, name: String) -> [String] {
+        let m = d.declaringModule
+        let topLevel = d.typePath.isEmpty
+        let indent = topLevel ? "" : "    "
+        var lines: [String] = []
+        if !topLevel {
+            lines.append("extension \(m)::\(d.typePath.joined(separator: "."))" + (d.extensionWhere.map { " " + $0 } ?? "") + " {")
+        }
+        lines += d.attributes.map { indent + $0 }
+        var plain = d.parameters
+        for i in plain.indices { plain[i].defaultValue = nil }
+        var signature = indent + d.modifiers.map { $0 + " " }.joined() + "func \(name)\(d.genericClause ?? "")("
+        signature += parameters(plain, yiddishLabels: plain.map(\.label)) + ")"
+        if let effects = d.effects { signature += " " + effects }
+        if let result = d.result { signature += " -> " + result }
+        if let whereClause = d.whereClause { signature += " " + whereClause }
+        lines.append(signature + " {")
+        let receiver = topLevel ? m + "::" : (d.isStatic ? "Self." : "self.")
+        lines.append(
+            indent + "    " + (d.isThrowing ? "try " : "") + (d.isAsync ? "await " : "") + receiver
+                + d.declaration.english.baseName + "(" + arguments(d.parameters) + ")")
+        lines.append(indent + "}")
+        if !topLevel { lines.append("}") }
+        return lines
     }
 
     static func render(_ d: ReadDeclaration, yiddish: Signature, types: [String: ReadType]) -> String {

@@ -470,7 +470,7 @@ func compile(_ arguments: [String]) -> Int32 {
     if let library {
         let implicitFile = temporary.appendingPathComponent("_GikhImplicitImports.swift")
         do {
-            try writeFile(implicitImportsText(), to: implicitFile)
+            try writeFile(implicitImportsText(sources: inputs.compactMap { readText($0) }), to: implicitFile)
         } catch {
             printError("gikh: cannot write \(implicitFile.path): \(error.localizedDescription)")
             return 1

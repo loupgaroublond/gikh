@@ -819,6 +819,12 @@ and `incompleteFamilies:` with items
 scalar order; `gap` is one of `missing-words`, `ambiguous-words`, `keyword-word`,
 `disfavored-original`, `variadic`, `unsupported-feature`, `deprecated`). Their items do start
 with `{namespace:` (the locked fixture pins it): a line reader of `entries` stops at `unwrapped:`.
+The last section of all, after `typeCorrections`, is `anchors:` (D-0122, §16.1a), written only when
+the generator found an affected original, one item per original in the order of `entries`:
+`- {group: "SwiftUI", namespace: "SwiftUI.View", english: "tag(_:includeOptional:)", declaration: ["extension SwiftUICore::View {", "…", "}"]}`,
+where `group` is the English name of the group whose wrapper module holds the wrapper
+(`modules[].english`) and `declaration` is the anchor's Swift text line by line (§16.1a). In a
+declaration line the writer escapes `\` and `"` with a `\`; no line of today's library has either.
 `fallbackTasks` lists only
 the classes used in `entries` or `unwrapped`, in `FallbackClass` order. `entries` and
 `unwrapped` are each in the §7.4 order. The text ends with `\n`.
@@ -1175,6 +1181,10 @@ B→C needs only `NameMap`s and two small lookups, all from texts:
    Mode C line 2 or appended at the end of the file (both compile, but both add tokens that are
    not in Mode B, which source-map invariant 2 forbids and C→B would copy into Mode B).
    `gikh to-hybrid` prints the Mode C file alone; it is for reading, not for compiling.
+   **Amended by D-0122 (tasks 0146, 0155):** the same file also carries the anchors of §16.1a, and
+   an Xcode build gets it for every target with `.gikh` files, under the name
+   `.GikhImplicitImports.swift` and with the import between `#if canImport(…)` and `#endif`
+   (§16.1a has the command and the reasons).
 4. **Fallback contexts:** `manifest.fallbackContexts(of:in:)` says whether a Yiddish name in a
    namespace must be English in conformance (`requirement`), `override` or pattern
    (`enum-case-pattern`) context. Deciding *which* namespace applies (the protocols a type
@@ -1187,6 +1197,85 @@ B→C needs only `NameMap`s and two small lookups, all from texts:
    member's base name; requirement initializers such as `init(from:)` keep the manifest's
    context only and are matched by B→C from `fallbackContexts`). `FallbackTable.builtIn` is built
    from it at run time, from the embedded manifest; no second generated file.
+
+### 16.1a Anchors: originals the app module must name itself (D-0120, D-0122; tasks 0146, 0155)
+
+**The problem.** Some SDK functions are emitted into their client (the framework exports no symbol
+for them) and return an opaque type whose underlying type depends on availability
+(`if #available(…) { return A } return B`). Every module that uses such a function needs its
+*opaque type descriptor*, and the compiler emits the descriptor only in a module whose own source
+names the function. A call that arrives through an inlined wrapper of another module leaves an
+undefined reference: `Undefined symbols: opaque type descriptor for <<opaque return type of
+(extension in SwiftUI):SwiftUI.View.tag(_:includeOptional:)>>`. The wrapper module's own copy does
+not help, because it is local to that module's object (evidence/W09/0146-diagnosis-report.md).
+The wrappers stay `@_transparent` (§7.3); instead, the module that uses them names the originals
+once, in a generated file.
+
+**Which originals (the generator's rule).** A declaration is *affected* when all of these hold,
+read from the interface's syntax:
+
+1. it is a function (a `func`; a property of that kind cannot be used at all, even in English);
+2. it has the attribute `@_alwaysEmitIntoClient` or `@export(implementation)`;
+3. its result type contains `some`;
+4. the body the interface prints contains `#available` or `#unavailable`, anywhere in it.
+
+Only wrapped originals are recorded. The rule can name an original that does not need an anchor
+(an availability condition that does not change the result's type); such an anchor costs one
+unused internal function. It can miss one whose condition is hidden in a called inlinable
+helper. The cross-check is exact: the library's objects define the opaque type descriptor of an
+SDK declaration exactly when the library had to emit it itself (`nm` on the wrapper objects,
+symbols ending in `QOMQ` that are not a wrapper's own; test `T0146_2`). With the SDK of Xcode 27.2
+both the rule and `nm` give two: `SwiftUI.View.tag(_:includeOptional:)` and
+`SwiftUI.View.task(name:priority:file:line:_:)`.
+
+**The record.** One row of the manifest's `anchors:` per affected original (§9.1). When one
+(namespace, signature) has several affected declarations, each gets a row; a declaration read from
+two interfaces gets one. `declaration` is the wrapper's block of §7.3 with these differences: the
+name is `_gikh_anchor_<n>` (n: the row's index from 0), the labels are the original's own, there
+are no default values, no `@_transparent`, no `@_disfavoredOverload` and no access modifier. The
+anchor is internal: a `private` one is removed unless the module is compiled as a whole.
+
+```swift
+extension SwiftUICore::View {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    nonisolated func _gikh_anchor_0<V>(_ tag: V, includeOptional: Swift::Bool) -> some SwiftUICore::View where V : Swift::Hashable {
+        self.tag(tag, includeOptional: includeOptional)
+    }
+}
+```
+
+**The file.** `gikh implicit-imports <output.swift> [--if-importable] [--manifest <file>]
+[<file.gikh|dir>...]` writes the file of §16.1 item 3. The first argument that is not an option is
+the output; the others are the target's `.gikh` files (a directory is searched as
+`gikh target-facts` does). The text is:
+
+1. `// GENERATED by gikh. Do not edit.`;
+2. when the manifest has a `Swift` group: `@_exported import <its compiled wrapper module>`; with
+   `--if-importable` that line stands between `#if canImport(<module>)` and `#endif`;
+3. for the rows of `anchors:` whose group the files import: `import <the group's compiled wrapper
+   module>` once per group, in the order of the first such row;
+4. each such row's declaration after an empty line, in manifest order.
+
+A row's group is imported when a file has an `import` of the group's Yiddish module name, of a
+group that re-exports it (directly or not), or of the umbrella. The imports are read from the
+parsed Mode B text, so a comment or a string is not an import; a file that cannot be lexed
+contributes none (its own conversion reports the error). Without `.gikh` arguments, and for a
+target that imports no such group, the text is items 1 and 2 only: no anchor, and no framework is
+imported that the target did not import itself (the anchors import the wrapper module, never the
+framework). The text depends on the manifest, the options and the set of imports only, so it is
+the same for the files in any order. The file is written only when its text changes. `--manifest`
+names a manifest to use in place of the compiled one. An unknown option exits 64; a path that does
+not exist, or a file that is not `.gikh`, exits 1.
+
+**Who writes it.** The build plugin (docs/b-to-c.md §9.1b) and `gikh compile` (docs/b-to-c.md
+§8.2), with the same text for the same files.
+
+**The limit.** Anchors come from Gikh's build. Someone who links ביבליאָטעק from plain Swift,
+without the plugin and without `gikh compile`, and calls the Yiddish wrapper of an affected
+original gets the link error above. The remedy is to add the anchors by hand: run
+`gikh implicit-imports <file.swift> <the .gikh files or none>` or copy the rows' declarations from
+`bibliotek/manifest.yaml` into one Swift file of the module (with `import` of the wrapper module),
+or to call the English original once anywhere in the module.
 
 ### 16.2 W06 (A↔B) and W08 (tooling)
 
@@ -1323,3 +1412,10 @@ Points this document left open, or that the real SDK showed to need a rule, as t
     fallback class also covers an initializer whose variadic overload has no wrapper beside
     wrapped ones (§10, docs/b-to-c.md §4.7). The run reads 25 interfaces and gives 871 wrapped
     and 25 unwrapped symbols.
+24. **Tasks 0146 and 0155 (D-0120, D-0122).** Originals that are emitted into the client and return
+    an opaque type that depends on availability are recorded in the manifest's `anchors:` (§9.1),
+    and the implicit-imports file names them in the app module (§16.1a); the wrappers and their
+    form do not change. `gikh implicit-imports` takes the target's `.gikh` files,
+    `--if-importable` and `--manifest`; the plugin runs it in every Xcode build of a target with
+    `.gikh` files, because Xcode 27.2 does not tell a plugin which package products a target
+    uses. The run records two anchors.

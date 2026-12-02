@@ -1,15 +1,15 @@
 +++
 id = "0146"
 title = "The Yiddish swiftdata app links: wrappers of originals that are emitted into the client and return an opaque type"
-status = "open"
+status = "review"
 waypoint = "W09"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "impl-0146"
 depends_on = []
 created = 2026-12-02T04:10:00Z
 updated = 2026-12-02T04:10:00Z
-evidence = ["evidence/W09/swiftdata-checks-first-run.log"]
+evidence = ["evidence/W09/0146-0155-impl-report.md", "evidence/W09/swiftdata-checks-first-run.log"]
 closed_reason = ""
 +++
 
@@ -25,3 +25,5 @@ Check W09d.7 on the converted `Examples/swiftdata` (D-0117) fails at link: `opaq
 ## Notes
 
 2026-12-02: diagnosed (`evidence/W09/0146-diagnosis-report.md`), fix decided (D-0120), interface decided and tests locked (D-0122): 23 tests with task 0155, 13 red at the head; check W09.1.
+
+2026-12-02T11:25:00Z: implemented and merged (D-0129); W09.1, W09d.7 and W09e.7 pass in the lane's run; independent review is task 0170.

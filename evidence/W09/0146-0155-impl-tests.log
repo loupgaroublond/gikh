@@ -1,0 +1,9 @@
+swift build --build-tests -Xswiftc -warnings-as-errors: Build complete
+swift test --skip-build: exit 0
+◇ Suite T0146_2_AnchorsLink started.
+◇ Suite T0155_1_ImplicitImportsCommand started.
+◇ Suite T0146_1_AnchorRecord started.
+✔ Suite T0146_2_AnchorsLink passed.
+✔ Suite T0155_1_ImplicitImportsCommand passed.
+✔ Suite T0146_1_AnchorRecord passed.
+✔ Test run with 1028 tests in 145 suites passed after 22.863 seconds.

@@ -924,7 +924,10 @@ finds it:
   after `-o <tmp>/executable` and before the caller's `--` arguments,
   `<tmp>/_GikhImplicitImports.swift -I <dir> -L <dir> -l<umbrella>`. The implicit import is added
   whenever the library is linked, never by guessing which names the program uses. No Mode C line
-  moves, and the file is never named in diagnostics.
+  moves, and the file is never named in diagnostics. The text is the one
+  `gikh implicit-imports <file> <the inputs>` writes: after the import, the anchors of the wrapper
+  modules the inputs import (docs/bibliotek-generator.md §16.1a; D-0122 item 6), without which a
+  program that calls the wrapper of `tag(_:includeOptional:)` or `task(…)` does not link.
 - **`--bibliotek <dir>` without the library** exits 1 before B→C and before the compiler, with one
   line: `gikh: --bibliotek <dir>: no built ביבליאָטעק there (no <missing file>); build it with
   'swift build --product ביבליאָטעק' in the Gikh package and pass its bin directory ('swift build
@@ -1030,6 +1033,26 @@ stamp is a Swift file of comments, compiled into the target like `_GikhImplicitI
 Both names start with a dot: the work directory otherwise holds exactly `<stem>.swift` and
 `<stem>.gikhmap` per `.gikh` file (D-0015 item 3; the locked check W04.10 lists it, ignoring dot
 files), and no `.gikh` stem needs to be reserved for them.
+
+**9.1b The implicit imports and the anchors (D-0122 item 5; tasks 0146, 0155).** One more command
+per target, `gikh implicit-imports` (docs/bibliotek-generator.md §16.1 item 3 and §16.1a):
+
+- SwiftPM, only when the target depends (directly or through targets) on the `ביבליאָטעק` product:
+  arguments `implicit-imports <workdir>/_GikhImplicitImports.swift <every .gikh file of the
+  target>`;
+- Xcode, for every target with `.gikh` files: arguments `implicit-imports --if-importable
+  <workdir>/.GikhImplicitImports.swift <every .gikh file of the target>`;
+- `inputFiles`: every `.gikh` file; `outputFiles`: the Swift file, which is compiled into the
+  target.
+
+Xcode 27.2 gives a build-tool plugin no package-product dependencies of an Xcode target
+(`XcodeTarget.dependencies` is empty for them), so the plugin cannot see whether the target links
+the library. Hence the file is always generated there and its import is conditional
+(`#if canImport(_גיך)`): a target that does not link the library compiles the file to nothing.
+The Xcode name starts with a dot for the reason given in 9.1a (check W04.10 allows nothing else
+without a dot in an Xcode work directory); the SwiftPM name is the one check W07.2 pins. The
+command rewrites its file only when the text changes, so a change in a `.gikh` file that adds no
+import recompiles nothing else.
 
 The command also writes `<workdir>/<stem>.gikhmap`, **undeclared**: SwiftPM treats a build-tool
 output that is not a source file as a resource, which would give the target a resource bundle.

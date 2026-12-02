@@ -98,6 +98,9 @@ public struct BibliotekManifest: Hashable, Sendable {
     /// Overloads without a wrapper that a call could confuse with a selected or wrapped one
     /// (D-0084, task 0110). Written only when non-empty.
     public var incompleteFamilies: [FamilyGap] = []
+    /// Originals a module that uses them must name in its own source (D-0120, D-0122), in the
+    /// order of ``entries``. Written only when non-empty, as the last section.
+    public var anchors: [BibliotekAnchor] = []
 
     public init(
         sdkVersion: String, inputs: [String], modules: [WrapperModule], umbrella: String,
@@ -236,5 +239,28 @@ public struct BibliotekManifest: Hashable, Sendable {
             add(item.namespace, item.english, wrappedFirst: true)
         }
         return result
+    }
+}
+
+/// One affected original of D-0122 item 1 and the declaration that names it (task 0146). The
+/// original is emitted into its client and returns an opaque type that depends on availability,
+/// so the compiler needs the opaque type's descriptor in every module that uses it and emits it
+/// only in a module whose own source names the original; a call through a wrapper does not count.
+public struct BibliotekAnchor: Hashable, Sendable {
+    /// Every anchor is named `_gikh_anchor_<its row's index>`.
+    public static let namePrefix = "_gikh_anchor_"
+
+    /// The English name of the group whose wrapper module wraps the original (``WrapperModule/english``).
+    public var group: String
+    public var namespace: Namespace
+    public var english: Signature
+    /// The anchor's Swift text, line by line: an internal function that forwards to the original.
+    public var declaration: [String]
+
+    public init(group: String, namespace: Namespace, english: Signature, declaration: [String]) {
+        self.group = group
+        self.namespace = namespace
+        self.english = english
+        self.declaration = declaration
     }
 }

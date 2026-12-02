@@ -23,6 +23,7 @@ user writes canonical.
 | `gikh --version`, `gikh help` | version, usage | `Sources/gikh/main.swift` (W00/W01) |
 | `gikh transpile-for-build` | B→C for the build plugin | BC §8.1; build-form check FV §7 |
 | `gikh compile` | B→C→swiftc for one file, links ביבליאטעק | BC §8.2; FV §7; BG §16.1 (ביבליאטעק flags) |
+| `gikh implicit-imports` | a target's generated file: the implicit import of the stdlib wrapper and the anchors | BG §16.1 item 3, §16.1a; the plugin's use BC §9.1b |
 | `gikh fallbacks --check` | checks fallback tables and their tasks | BC §8.3 |
 | `gikh fmt` | the official form | FV §10 |
 | `gikh verify` | fmt-form check + byte-exact B→C→B | FV §6.5 |

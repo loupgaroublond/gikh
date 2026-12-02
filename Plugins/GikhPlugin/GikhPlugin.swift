@@ -18,7 +18,8 @@ struct GikhPlugin: BuildToolPlugin {
         try Self.rejectBaseNameProblems(inputs)
         var commands = Self.commands(gikh: gikh, inputs: inputs, workDirectory: context.pluginWorkDirectoryURL)
         if !inputs.isEmpty, Self.dependsOnBibliotek(target.dependencies) {
-            commands.append(Self.implicitImportsCommand(gikh: gikh, workDirectory: context.pluginWorkDirectoryURL))
+            commands.append(
+                Self.implicitImportsCommand(gikh: gikh, inputs: inputs, workDirectory: context.pluginWorkDirectoryURL, xcode: false))
         }
         return commands
     }
@@ -53,15 +54,24 @@ struct GikhPlugin: BuildToolPlugin {
         }
     }
 
-    /// `gikh implicit-imports <workdir>/_GikhImplicitImports.swift`: `@_exported import` of the
-    /// Swift group's wrapper, so every file of the target sees the Yiddish standard-library names.
-    static func implicitImportsCommand(gikh: URL, workDirectory: URL) -> Command {
-        let output = workDirectory.appendingPathComponent(implicitImportsName + ".swift")
+    /// The file's name in an Xcode build. Xcode gives a plugin no package-product dependencies of a
+    /// target, so the command runs for every target with `.gikh` files; the name starts with a dot
+    /// because such a work directory otherwise holds exactly `<stem>.swift` and `<stem>.gikhmap`
+    /// per `.gikh` file (check W04.10), as `targetFactsName` below (D-0122 item 5).
+    static let xcodeImplicitImportsName = ".GikhImplicitImports"
+
+    /// `gikh implicit-imports [--if-importable] <workdir>/<name>.swift <every .gikh file of the
+    /// target>`: `@_exported import` of the Swift group's wrapper, so every file of the target sees
+    /// the Yiddish standard-library names, and the anchors of the wrapper modules the files import
+    /// (docs/bibliotek-generator.md §16.1a). Under Xcode the import is conditional
+    /// (`--if-importable`), because the target may not link the library.
+    static func implicitImportsCommand(gikh: URL, inputs: [URL], workDirectory: URL, xcode: Bool) -> Command {
+        let output = workDirectory.appendingPathComponent((xcode ? xcodeImplicitImportsName : implicitImportsName) + ".swift")
         return .buildCommand(
             displayName: "gikh implicit-imports",
             executable: gikh,
-            arguments: ["implicit-imports", output.path],
-            inputFiles: [],
+            arguments: ["implicit-imports"] + (xcode ? ["--if-importable"] : []) + [output.path] + inputs.map(\.path),
+            inputFiles: inputs,
             outputFiles: [output]
         )
     }
@@ -151,20 +161,13 @@ extension GikhPlugin: XcodeBuildToolPlugin {
         let inputs = target.inputFiles.filter { $0.url.pathExtension == "gikh" }.map(\.url)
         try Self.rejectBaseNameProblems(inputs)
         var commands = Self.commands(gikh: gikh, inputs: inputs, workDirectory: context.pluginWorkDirectoryURL)
-        if !inputs.isEmpty, Self.xcodeDependsOnBibliotek(target.dependencies) {
-            commands.append(Self.implicitImportsCommand(gikh: gikh, workDirectory: context.pluginWorkDirectoryURL))
+        // `target.dependencies` is empty for a package product in Xcode 27.2, so the plugin cannot
+        // see whether the target links ביבליאָטעק: the file is always generated (D-0122 item 5).
+        if !inputs.isEmpty {
+            commands.append(
+                Self.implicitImportsCommand(gikh: gikh, inputs: inputs, workDirectory: context.pluginWorkDirectoryURL, xcode: true))
         }
         return commands
-    }
-
-    static func xcodeDependsOnBibliotek(_ dependencies: [XcodeTargetDependency]) -> Bool {
-        dependencies.contains { dependency in
-            switch dependency {
-            case .product(let product): return product.name.unicodeScalars.elementsEqual(bibliotekProduct.unicodeScalars)
-            case .target(let target): return xcodeDependsOnBibliotek(target.dependencies)
-            @unknown default: return false
-            }
-        }
     }
 }
 #endif

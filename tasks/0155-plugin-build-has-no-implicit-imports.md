@@ -1,15 +1,15 @@
 +++
 id = "0155"
 title = "The build plugin adds no implicit imports: a .gikh file without an import does not see the Yiddish standard names"
-status = "open"
+status = "review"
 waypoint = "W09"
 kind = "bug"
 priority = 1
-owner = ""
+owner = "impl-0146"
 depends_on = []
 created = 2026-12-02T05:50:00Z
 updated = 2026-12-02T05:50:00Z
-evidence = ["evidence/W09/viewer-build-after-0152.log"]
+evidence = ["evidence/W09/0146-0155-impl-report.md", "evidence/W09/viewer-build-after-0152.log"]
 closed_reason = ""
 +++
 
@@ -34,3 +34,5 @@ theirs imports something.
 ## Notes
 
 2026-12-02: corrected by the tests author (D-0122): under SwiftPM the plugin already adds the implicit imports; the gap is under Xcode, where the plugin cannot see that the target uses the library. Tests locked with task 0146; check W09.1 parts A and B.
+
+2026-12-02T11:25:00Z: implemented and merged (D-0129); W09.1, W09d.7 and W09e.7 pass in the lane's run; independent review is task 0170.

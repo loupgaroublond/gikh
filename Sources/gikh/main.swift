@@ -32,7 +32,7 @@ let usage = """
            gikh bridge --generate [--check] | --missing-words | --forms [<dir>] | --verify-dictionary
                        | --lexicon-check | --coverage | --diff <old> <new> [--module <name>]
                        | --package-interface ArgumentParser   [--sdk <path>]
-           gikh implicit-imports <output.swift>
+           gikh implicit-imports <output.swift> [--if-importable] [--manifest <file>] [<file.gikh|dir>...]
            gikh --version
     """
 

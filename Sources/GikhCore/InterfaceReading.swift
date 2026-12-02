@@ -79,6 +79,10 @@ struct ReadDeclaration {
     var parentIsPropertyWrapper = false
     /// Identity of the declaration's shape for removing duplicates across interfaces.
     var shapeKey = ""
+    /// D-0122 item 1: a function emitted into the client (`@_alwaysEmitIntoClient` or
+    /// `@export(implementation)`) with an opaque result whose body in the interface holds an
+    /// availability condition. A module that uses it must name it in its own source (task 0146).
+    var needsAnchor = false
 }
 
 /// One type declared in an interface (for nested type aliases, initializers of classes and
@@ -530,6 +534,25 @@ final class Reader {
 
     static func hasSPI(_ attributes: AttributeListSyntax) -> Bool {
         attributes.contains { $0.as(AttributeSyntax.self).map { attributeName($0) == "_spi" } ?? false }
+    }
+
+    /// D-0122 item 1. The three conditions are read from the syntax: the attribute, a `some` in the
+    /// result type, and `#available` or `#unavailable` anywhere in the body the interface prints.
+    static func needsAnchor(_ function: FunctionDeclSyntax) -> Bool {
+        let clientEmitted = function.attributes.contains { element in
+            guard let attribute = element.as(AttributeSyntax.self) else { return false }
+            switch attributeName(attribute) {
+            case "_alwaysEmitIntoClient": return true
+            case "export":
+                return attribute.arguments.map { $0.tokens(viewMode: .sourceAccurate).map(\.text) == ["implementation"] } ?? false
+            default: return false
+            }
+        }
+        guard clientEmitted, let result = function.signature.returnClause?.type, let body = function.body else { return false }
+        guard result.tokens(viewMode: .sourceAccurate).contains(where: { $0.tokenKind == .keyword(.some) }) else { return false }
+        return body.tokens(viewMode: .sourceAccurate).contains {
+            $0.tokenKind == .poundAvailable || $0.tokenKind == .poundUnavailable
+        }
     }
 
     static func isPropertyWrapper(_ attributes: AttributeListSyntax) -> Bool {
@@ -1065,6 +1088,7 @@ final class Reader {
             read.isThrowing = effects.throwsClause != nil
         }
         read.result = function.signature.returnClause.map { InterfaceReading.fragment($0.type) }
+        read.needsAnchor = Reader.needsAnchor(function)
         finish(&read, types: parameters.map(\.type) + [read.result ?? ""],
                variadic: function.signature.parameterClause.parameters.contains { $0.ellipsis != nil })
         append(read)

@@ -1,0 +1,39 @@
+# Checks of tasks 0146 and 0155 at e92bc56a plus the working copy, 2026-12-02.
+# W09.1 through: NO_COLOR=1 GIKH_MODE_A_DIR=<main checkout>/.mode-a scripts/check.sh --only W09.1
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+PASS W09.1 a plugin build gets the implicit imports and the anchors: a .gikh file with no import builds through SwiftPM and Xcode, and a target that calls the wrappers of tag/task links in Debug and Release (tasks 0155 and 0146, D-0120)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# The others by running scripts/checks/<id>.sh directly with check.sh's environment (GIKH_ROOT, NO_COLOR=1,
+# GIT_NO_REPLACE_OBJECTS=1, GIKH_MODE_A_DIR), one after another, so that the GUI check W04.4b is left out.
+PASS W04.0 a $ inside an identifier keeps the name whole (task 0041) (40 s)
+PASS W04.1 B→C on the fixture corpus matches the locked golden Mode C files, and every golden type-checks (6 s)
+PASS W04.2 the body fallback applies only in conformance context, and every fallback-table entry references a task file of kind fallback (14 s)
+PASS W04.3 Mode C maps every line with #sourceLocation, and the source map in .build/ maps every Mode C token back to its .gikh position and Yiddish word (71 s)
+PASS W04.4 a Mode B hello (Yiddish keywords, ״ and ־ in names, a Yiddish-named module) builds and runs through swift build and gikh compile (53 s)
+PASS W04.5 a deliberate error at line N, column M is reported as <file>.gikh:N:M with the Yiddish name through gikh, and as <file>.gikh:N through xcodebuild (88 s)
+PASS W04.6 no generated file exists outside .build/ after swift build, gikh compile or xcodebuild of the W04 fixtures (157 s)
+PASS W04.7 gikh compile resolves relative -o, -I and -L against the caller's directory and leaves nothing in it except what -o names (D-0039, task 0072) (7 s)
+PASS W04.8 a diagnostic's quoted keyword word is left alone only where the file uses it as a name and never as a keyword (the W04_7_ rewriter tests; D-0039, task 0073) (16 s)
+PASS W04.9 the detail of a declaration modifier (private(set), unowned(safe), nonisolated(unsafe)) is written in English in Mode C and restored by C to B; a program using it compiles, runs and verifies (D-0041, task 0075) (32 s)
+PASS W04.10 two .gikh files of one target with the same base name (any case, any normalization) or the reserved name are refused with one error naming them, through swift build and xcodebuild; nested folders with different base names build and run (task 0016) (227 s)
+PASS W04.11 gikh compile links the built ביבליאָטעק (found next to the tool or given with --bibliotek) and adds the implicit stdlib import; a one-file program with wrapped names runs, programs without them behave as before, a missing library is reported with its remedy (task 0104) (39 s)
+PASS W04.12 gikh compile finds ביבליאָטעק only when every wrapper module is there (an incomplete or empty library is refused, or treated as not found, and never leaks the implicit-imports file name); a Swift.print written by A→B as ״גיך.דרוקן compiles and means Swift's, also next to an own print (task 0120, F2 and F4) (25 s)
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them (112 s)
+PASS W09d.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/swiftdata's .gikh files, and the generated Mode C is gikh to-hybrid's (102 s)
+PASS W09e.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/viewer's .gikh files, and the generated Mode C is gikh to-hybrid's (69 s)
+PASS W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor) (246 s)
+PASS W07.3 dictionary 2 derived from the generated sources equals the manifest, with no duplicates per namespace or signature (16 s)
+PASS W07.4 every Yiddish word in the generated names and in dictionary 5 is in canonical or suggested (5 s)
+PASS W07.5 every symbol the examples use is wrapped or has a fallback task (16 s)
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures (14 s)
+PASS W07.7 the SDK diff of two fixture versions of an interface lists exactly the added and removed symbols (8 s)
+PASS W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous (80 s)
+PASS W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded (23 s)
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name (15 s)
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init() (85 s)
+PASS W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection (178 s)
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical (11 s)
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture (67 s)
+PASS W08.4 gikh bridge --generate --check finds the committed ביבליאטעק byte-identical to what the generator makes, also under another locale, time zone and checkout path, and writes nothing (430 s)
+NOT RUN W04.4b (GUI check: launches an app; not allowed in this job)

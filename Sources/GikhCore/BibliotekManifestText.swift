@@ -68,13 +68,25 @@ enum BibliotekManifestText {
                     + "kind: \(c.kind.rawValue), type: \(quoted(c.type)), cgfloat: [\(c.cgfloat.map(String.init).joined(separator: ", "))]}\n"
             }
         }
+        // D-0122 item 2; absent when empty, so a manifest without affected originals is unchanged.
+        // A declaration line is Swift text: `\` and `"` are escaped (no line has one today).
+        if !m.anchors.isEmpty {
+            t += "anchors:\n"
+            for a in m.anchors {
+                let lines = a.declaration.map { line in
+                    quoted(String(line.flatMap { $0 == "\\" || $0 == "\"" ? ["\\", $0] : [$0] }))
+                }
+                t += "  - {group: \(quoted(a.group)), namespace: \(quoted(a.namespace.path)), english: \(quoted(a.english.text)), "
+                    + "declaration: [\(lines.joined(separator: ", "))]}\n"
+            }
+        }
         return t
     }
 
     static func load(_ source: SourceText) throws(BibliotekError) -> BibliotekManifest {
         let file = try BibliotekYAML(source)
         let keys = ["format", "sdkVersion", "inputs", "modules", "umbrella", "fallbackTasks", "entries", "unwrapped"]
-        let top = try file.topLevel(known: keys + ["unwrappedOverloads", "incompleteFamilies", "typeCorrections"], required: keys)
+        let top = try file.topLevel(known: keys + ["unwrappedOverloads", "incompleteFamilies", "typeCorrections", "anchors"], required: keys)
         let sdkVersion = try file.scalar(top["sdkVersion"]!, key: "sdkVersion")
         let inputs = try file.strings(top["inputs"]!, key: "inputs")
         let umbrella = try file.scalar(top["umbrella"]!, key: "umbrella")
@@ -245,6 +257,15 @@ enum BibliotekManifestText {
             entries: entries, unwrapped: unwrapped, typeCorrections: typeCorrections)
         manifest.unwrappedOverloads = overloads
         manifest.incompleteFamilies = gaps
+        if let node = top["anchors"] {
+            for item in try file.items(node, key: "anchors") {
+                let keys = ["group", "namespace", "english", "declaration"]
+                try item.checkKeys(known: keys, required: keys)
+                manifest.anchors.append(BibliotekAnchor(
+                    group: try item.string("group") ?? "", namespace: try namespace(item),
+                    english: try signature(item, "english"), declaration: try item.strings("declaration") ?? []))
+            }
+        }
         return manifest
     }
 
