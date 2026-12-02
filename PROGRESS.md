@@ -137,6 +137,25 @@ An independent reviewer agreed on W03.1–W03.6 after about 80 probes of its own
 splitting the name (task 0041), and asked for the implementer's readings to be recorded, which
 is now D-0025. Follow-up tasks: 0038–0043.
 
+## Percent done
+
+**Measure:** exit checks that pass, out of all exit checks of W00 to W12 as the handover and
+`scripts/checks/` list them today: 166 (W00 to W08: 89; W09: 64; W10: 6, W11: 3, W12: 4, not
+scripted yet). A waypoint's checks count as passed from its tag on; W09's by the last run of
+each check on the head. It is a count of checks, not of effort: the checks still open in W09
+are the hard ones, and the total moves when checks are added. A row is added at every waypoint
+tag, at every merge that changes the count, and at least once a day.
+
+| When (UTC) | Passed | Of | Percent | What changed |
+|---|---|---|---|---|
+| 2026-11-28T03:19Z | 7 | 166 | 4 % | W00 tagged |
+| 2026-11-28T05:05Z | 33 | 166 | 20 % | W01, W02 tagged |
+| 2026-11-28T06:18Z | 42 | 166 | 25 % | W03 tagged |
+| 2026-11-29T02:20Z | 65 | 166 | 39 % | W04, W05 tagged |
+| 2026-11-29T18:29Z | 74 | 166 | 45 % | W06 tagged |
+| 2026-12-01T09:49Z | 89 | 166 | 54 % | W07, W08 tagged (W09's own checks not counted in the rows up to here) |
+| 2026-12-02T16:26Z | 121 | 166 | 73 % | W09: 32 of 64 pass (all five apps build in Yiddish). Open in W09: .2 and .3 of every app (10; question I8), .10 (5; task 0148), .11 (5), .8 and .9 of the GUI apps and W09a.8 (9; screen locked, task 0154), W09b.12, W09e.5 (task 0150), W09.13 (task 0156, in work) |
+
 ## How far there is to go
 
 Observed pace under the unattended loop (from 20:30Z on 2026-11-28): a design takes an agent
