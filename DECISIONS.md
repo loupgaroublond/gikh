@@ -28,18 +28,23 @@ assigned them from each entry's title and decision text; the user has not checke
 A `checks` entry is `output` when it changes what a check or test accepts, and `execution` when it
 only concerns the machinery (the lock, the runner, when something is locked).
 
-**Human review** is `false` until the user has reviewed the entry.
+**Human review** is `false` until the user has reviewed the entry, then `true`.
 
+The table is written by `python3 -I tools/decisions_table.py`, which counts the entries themselves; run it
+after adding an entry or changing an attribute (`--check` only reports whether the table is current).
+
+<!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | 0 | 18 | 2 | 20 |
-| checks | 23 | 9 | 0 | 32 |
-| design | 45 | 0 | 1 | 46 |
-| code | 32 | 0 | 4 | 36 |
-| examples | 5 | 0 | 0 | 5 |
-| **All** | **105** | **27** | **7** | **139** |
+| process | (0/0) | (0/18) | (0/2) | (0/20) |
+| checks | (0/23) | (0/9) | (0/0) | (0/32) |
+| design | (0/45) | (0/0) | (0/1) | (0/46) |
+| code | (0/32) | (0/0) | (0/4) | (0/36) |
+| examples | (0/5) | (0/0) | (0/0) | (0/5) |
+| **All** | **(0/105)** | **(0/27)** | **(0/7)** | **(0/139)** |
 
-Counts as of D-0139; update the table when an entry is added.
+Each cell is (reviewed by the user / entries). Counted through D-0139 by `tools/decisions_table.py`.
+<!-- decisions-table:end -->
 
 ## Entry template
 
