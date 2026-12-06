@@ -224,7 +224,7 @@ background agents.
 **Red at the head on purpose** (tests locked before their fixes): 21 tests of the suites
 `T0157_*` and `T0158_*` (D-0132). Everything else passes: 1115 tests in all; 1226 locked files.
 
-**Tasks:** 68 open, 19 in review, 96 done, 4 withdrawn. Seven files that still said "in
+**Tasks:** 66 open, 19 in review, 96 done, 4 withdrawn. Seven files that still said "in
 progress" or "blocked" for waypoints tagged long ago were corrected on 2026-12-06 (0018, 0048,
 0056, 0076, 0081, 0109 closed; 0079 moved to review with one point unverified).
 
