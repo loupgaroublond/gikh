@@ -38,12 +38,12 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (0/**45**) | (0/**0**) | (0/**1**) | (0/**46**) |
+| design | (1/**46**) | (0/**0**) | (0/**1**) | (1/**47**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(0/**105**)* | *(0/**27**)* | *(0/**7**)* | *(0/**139**)* |
+| *All* | *(1/**106**)* | *(0/**27**)* | *(0/**7**)* | *(1/**140**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0139 by `tools/decisions_table.py`.
+Each cell is (reviewed by the user / entries). Counted through D-0141 by `tools/decisions_table.py`.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4555,3 +4555,36 @@ Each cell is (reviewed by the user / entries). Counted through D-0139 by `tools/
   the user.
 - **Tasks:** 0183 carries the tests and the implementation; 0175 is closed unimplemented; its
   69 held tests and lock-change patches (`evidence/W08/0172-*`) are not used.
+
+## D-0141 — Double vav, double yud and vav-yud are written as the ligatures װ ײ ױ (the user's ruling on question A1)
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **Date:** 2026-12-06
+- **Decided by:** the user ("option 2"), after the key map of Apple's Yiddish – QWERTY layout was
+  read from the system and shown to them; recorded by the orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0186-ligatures-everywhere.md; closes `QUESTIONS.md` A1
+- **Decision:** the official spelling of every Gikh word writes the digraphs as one character:
+  װ (U+05F0), ײ (U+05F2), ױ (U+05F1). The two-letter spelling becomes the variant that `gikh fmt`
+  rewrites. This replaces the default in use since W02 (each word as its entry was written).
+- **Why:** on Apple's Yiddish – QWERTY layout the keys V, J and Shift-O type the ligatures and no
+  key types the two-letter form (U twice gives two vavs), so the ligature is what a person types;
+  it is also the standard-orthography form. Unicode gives the two spellings no equivalence, so
+  exactly one must be official.
+- **Alternatives:** two letters everywhere (matches the keyword list as first written; then nearly
+  everything typed differs from the official form until `fmt` runs); per word.
+- **Not settled by the ruling, the orchestrator's reading, tentative:**
+  1. Only a pair that is a digraph becomes a ligature. A consonant yud before a vowel yud stays
+     two letters (ייִדיש), as does a vav before וּ. A run of three or more of ו and י
+     (אַסאָציִאַטיוויטעט: װי, not ו and ױ) is decided per word, not by a mechanical rule, and the
+     words where the split is not obvious are listed for the user.
+  2. ײַ stays the ligature plus a combining pasekh (what the Y key types), not the precomposed
+     U+FB1F.
+- **What it touches (not started; the build is paused):** six words of `lexicon/canonical.yaml`
+  (וואַרטן, וואַרפֿט, וואַרפֿן, וועקסל, פּריוואַט with וו; אויב with וי), which only the user
+  changes; the suggested and candidates tiers (hundreds of words); the compiled keyword and
+  spelling tables; the generated library; every `.gikh` file; locked fixtures and goldens, by
+  reviewed lock changes. Question A1 counted five canonical words because it counted double vav
+  only.
+

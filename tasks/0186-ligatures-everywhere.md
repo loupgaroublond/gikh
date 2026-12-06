@@ -1,0 +1,28 @@
++++
+id = "0186"
+title = "The ligatures װ ײ ױ become the official spelling everywhere (D-0141)"
+status = "open"
+waypoint = "W09"
+kind = "feature"
+priority = 2
+owner = ""
+depends_on = []
+created = 2026-12-06T21:30:00Z
+updated = 2026-12-06T21:30:00Z
+evidence = []
+closed_reason = ""
++++
+
+## Acceptance criteria
+
+The user's ruling on question A1 (D-0141): digraphs are written as one character.
+
+- A proposed respelling of every lexicon word that holds וו, יי or וי, with the words whose split is not obvious (three or more of ו and י in a row; a consonant yud before a vowel yud) listed apart for the user. At the ruling: canonical 6 words, suggested 145/259/172 and candidates 161/56/169 words with וו/יי/וי.
+- `lexicon/canonical.yaml` is changed by the user or on their explicit word for the exact six respellings (וואַרטן, וואַרפֿט, וואַרפֿן, וועקסל, פּריוואַט, אויב); its pinned SHA-256 changes with it, everywhere it is recorded.
+- The two-letter spelling is a variant of each word; `gikh fmt` rewrites it to the ligature and `gikh verify` reports it. Tests first.
+- The compiled tables and the library are regenerated, every `.gikh` file is regenerated or passed through `fmt`, and the locked fixtures and goldens that change go through reviewed lock changes.
+- Every check that passed before passes after.
+
+## Notes
+
+Not started; the build is paused. This reaches every Yiddish file in the repository, so it is done in one piece, when no other lane has converted apps or goldens in flight.

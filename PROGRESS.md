@@ -224,7 +224,7 @@ background agents.
 **Red at the head on purpose** (tests locked before their fixes): 21 tests of the suites
 `T0157_*` and `T0158_*` (D-0132). Everything else passes: 1115 tests in all; 1226 locked files.
 
-**Tasks:** 65 open, 19 in review, 96 done, 4 withdrawn. Seven files that still said "in
+**Tasks:** 68 open, 19 in review, 96 done, 4 withdrawn. Seven files that still said "in
 progress" or "blocked" for waypoints tagged long ago were corrected on 2026-12-06 (0018, 0048,
 0056, 0076, 0081, 0109 closed; 0079 moved to review with one point unverified).
 
@@ -253,25 +253,26 @@ The story of each waypoint (what was merged where, what each review found) is in
 
 ## Decisions
 
-All 139 entries of [`DECISIONS.md`](DECISIONS.md) are classified since 2026-12-06 (its section
+All entries of [`DECISIONS.md`](DECISIONS.md) are classified since 2026-12-06 (its section
 "How entries are classified"): what each addresses, whether it is about the output or only about
-carrying out the work, and whether the user has reviewed it (none yet).
+carrying out the work, and whether the user has reviewed it.
 
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (0/**45**) | (0/**0**) | (0/**1**) | (0/**46**) |
+| design | (1/**46**) | (0/**0**) | (0/**1**) | (1/**47**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(0/**105**)* | *(0/**27**)* | *(0/**7**)* | *(0/**139**)* |
+| *All* | *(1/**106**)* | *(0/**27**)* | *(0/**7**)* | *(1/**140**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0139 by `tools/decisions_table.py`.
+Each cell is (reviewed by the user / entries). Counted through D-0141 by `tools/decisions_table.py`.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0141](DECISIONS.md) **your ruling:** double vav, double yud and vav-yud are written as the ligatures װ ײ ױ (task 0186)
 - [D-0139](DECISIONS.md) the own-initializer corner is settled by an English-labelled twin (D-0133 and D-0137 withdrawn)
 - [D-0138](DECISIONS.md) task 0175 held; the twin is evaluated first
 - [D-0136](DECISIONS.md) lock change: the fallbacks check knows the class `key-path`
@@ -291,7 +292,7 @@ with examples, options, the default in use and the cost of changing it later. In
 
 | | Question | Default in use |
 |---|---|---|
-| A1 | װ / ײ ligatures, or two letters? | as each entry was written; the other form is a variant |
+| A1 | װ / ײ ligatures, or two letters? | **answered 2026-12-06: ligatures (D-0141); not yet carried out, task 0186; the six canonical words wait for your word** |
 | A2 | How much pointing in the canonical keywords? | exactly as your list spells them |
 | A3 | ביבליאָטעק or ביבליאטעק? An English name for the library? | pointed; no English name |
 | A4 | Words ending in a p- or f-sound vs "always a final form" | pointed last letters are left alone |

@@ -14,7 +14,9 @@ parallel agents** — [D-0024](DECISIONS.md).
 
 ## A. Orthography
 
-### A1. Double vav and double yud: ligature or two letters?
+### A1. Double vav and double yud: ligature or two letters? (answered: ligatures, D-0141)
+
+**Answered on 2026-12-06: option 2, ligatures everywhere (D-0141; the work is task 0186).** The text below is kept as asked.
 
 The keyword list in the design doc spells every double vav as two separate letters:
 וועקסל (`switch`), וואַרטן (`await`), וואַרפֿן (`throw`), פּריוואַט (`private`). The design doc
