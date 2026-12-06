@@ -45,7 +45,7 @@ def entries(text):
 def table(found):
     def cell(rows, total=False):
         n, count = sum(1 for r in rows if r[3]), len(rows)
-        return f"*({n}/{count})*" if total else f"({n}/**{count}**)"
+        return f"*({n}/**{count}**)*" if total else f"({n}/**{count}**)"
     lines = ["| Addresses | " + " | ".join(KINDS) + " | All |", "|---|" + "---|" * (len(KINDS) + 1)]
     for a in ADDRESSES:
         mine = [r for r in found if r[1] == a]
