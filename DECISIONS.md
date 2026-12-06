@@ -4,11 +4,51 @@ Every decision an agent makes that [`gikh-design_5.md`](gikh-design_5.md) and
 [`gikh-handover.md`](gikh-handover.md) don't settle is recorded here. The user reviews this log.
 Newest entries are at the bottom. IDs are never reused.
 
+## How entries are classified
+
+Every entry carries three attributes, added on 2026-12-06 at the user's request. The orchestrator
+assigned them from each entry's title and decision text; the user has not checked them.
+
+**Addresses** is the one thing the entry is mostly about, from furthest from the product to nearest:
+
+| Value | What it covers |
+|---|---|
+| `process` | How the build is run: branches, workspaces, how many agents work at once, the order of work, when a waypoint is tagged, when tests are locked |
+| `checks` | The checks, the test lock, test tooling and fixtures: what counts as evidence. Every lock change is here |
+| `design` | What Gikh is and does where the design document is silent: language rules, file formats, what a command accepts, refuses or prints |
+| `code` | How the implementation does it: internal interfaces, where a rule lives, an implementer's readings that no user would notice |
+| `examples` | The example apps: their conventions, layout and conversion |
+
+**Kind** says whether the entry outlives the build:
+
+- `output`: it fixes something in what is delivered (the tool, the library, the apps, the documents, or what a test or check accepts as correct). It still matters when the build is finished.
+- `execution`: it is only about how the work is carried out. It is moot once the output is complete.
+- `mixed`: one entry records both, usually a review's findings together with what waits on them.
+
+A `checks` entry is `output` when it changes what a check or test accepts, and `execution` when it
+only concerns the machinery (the lock, the runner, when something is locked).
+
+**Human review** is `false` until the user has reviewed the entry.
+
+| Addresses | output | execution | mixed | All |
+|---|---|---|---|---|
+| process | 0 | 18 | 2 | 20 |
+| checks | 23 | 9 | 0 | 32 |
+| design | 45 | 0 | 1 | 46 |
+| code | 32 | 0 | 4 | 36 |
+| examples | 5 | 0 | 0 | 5 |
+| **All** | **105** | **27** | **7** | **139** |
+
+Counts as of D-0139; update the table when an entry is added.
+
 ## Entry template
 
 ```markdown
 ## D-NNNN — Short title
 
+- **Addresses:** process | checks | design | code | examples
+- **Kind:** output | execution | mixed
+- **Human review:** false
 - **Date:** YYYY-MM-DD
 - **Decided by:** agent label (model)
 - **Tasks:** tasks/NNNN-slug.md
@@ -21,6 +61,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0001 — Working branch `attempt-003`, checked out in a worktree
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0001-package-skeleton.md
@@ -33,6 +76,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0002 — `check.sh` layout and Python for repository scripts
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0002-check-script.md
@@ -49,6 +95,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0003 — Test lock mechanism
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0003-test-lock.md
@@ -72,6 +121,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0004 — `tasks/TEMPLATE.md` is validated for shape only
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0004-task-validator.md
@@ -83,6 +135,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0005 — How W00.6 (and later waypoint tags) are checked
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0006-push-and-tag-w00.md
@@ -97,6 +152,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0006 — W00.1 also builds the test targets
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0001-package-skeleton.md
@@ -106,6 +164,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0007 — jj-native workflow in the main checkout (supersedes D-0001's worktree)
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** the user, in session; recorded by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0001-package-skeleton.md
@@ -123,6 +184,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0008 — Swift Testing for tests
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0001-package-skeleton.md
@@ -133,6 +197,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0009 — Task validator rules beyond the handover's minimum
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0004-task-validator.md
@@ -148,6 +215,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0010 — Lock and check runner hardened after the W00 review
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00 (claude-sonnet) findings
 - **Tasks:** tasks/0007-harden-lock-after-review.md
@@ -183,6 +253,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0011 — Lock change: checks become standalone scripts; second-review fixes
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00b (claude-sonnet) findings
 - **Tasks:** tasks/0007-harden-lock-after-review.md
@@ -225,6 +298,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0012 — Lock change: runner guards against checks that tamper, and pins the verifier
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00b (claude-sonnet) findings
 - **Tasks:** tasks/0007-harden-lock-after-review.md
@@ -257,6 +333,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0013 — W01 agents share the main checkout on disjoint paths
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0009-w01-checks-and-launch-helper.md, tasks/0010-spike-yiddish-names.md
@@ -274,6 +353,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0014 — Yiddish module names: SwiftPM mangles ״ and ־; spike uses `-module-alias` (question for the user)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from spike-w01 (claude-opus) findings
 - **Tasks:** tasks/0010-spike-yiddish-names.md, tasks/0017-decide-module-name-mechanism.md
@@ -307,6 +389,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0015 — Smaller choices made in the W01 spike
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** spike-w01 (claude-opus) and checks-w01 (claude-sonnet); recorded by orchestrator
 - **Tasks:** tasks/0011-spike-build-plugin.md, tasks/0013-spike-xcode-apps.md,
@@ -338,6 +423,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0016 — Start W02 preparation while W01.6 and W01.8 wait for an unlocked screen
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0013-spike-xcode-apps.md, tasks/0014-review-tag-w01.md
@@ -353,6 +441,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0017 — W02 design: lexicon format, orthography rules and GikhCore API
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** design-w02 (claude-opus); reviewed and accepted by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0019-w02-design.md
@@ -393,6 +484,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0018 — Lock change: a self-contradictory count in a W02.1 test
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), reported by impl-w02 (claude-opus)
 - **Tasks:** tasks/0025-fix-w02-1-sweep-count.md
@@ -415,6 +509,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0019 — Choices made while implementing W02
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** impl-w02 (claude-opus); recorded by orchestrator after the W02 review found
   them unrecorded
@@ -442,6 +539,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0020 — W02 review follow-ups; W01.1 is not "met as written"
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w02 (claude-opus) findings
 - **Tasks:** tasks/0017-decide-module-name-mechanism.md and tasks 0026–0032
@@ -471,6 +571,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0021 — W03 design: Mode B lexer, keyword table, parsing roles
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** design-w03 (claude-opus); reviewed and accepted by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0033-w03-design.md
@@ -522,6 +625,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0022 — Module names: B→C writes the mangled module name (the user's ruling)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** the user, in session ("for module names, if the suggestion is 0 cost at
   runtime, do it"); recorded by orchestrator (claude-fable-5-2)
@@ -550,6 +656,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0023 — W01 and W02 are tagged at the commit where W02 was completed
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0014-review-tag-w01.md, tasks/0023-review-tag-w02.md
@@ -570,6 +679,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0024 — Parallel agents work in jj workspaces (the user's instruction)
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** the user, in session ("use jj workspaces for parallelism"); recorded by
   orchestrator (claude-fable-5-2)
@@ -586,6 +698,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0025 — Choices made while implementing W03; W03 review follow-ups
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** impl-w03 (claude-opus); recorded by orchestrator (claude-fable-5-2) after
   reviewer-w03 (claude-opus) found them unrecorded
@@ -632,6 +747,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0026 — Tentative answers to four W02 review findings (tasks 0026–0029); a real-lexicon check (0030)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2). **Tentative**: the user was away; to be reviewed
   after the attempt.
@@ -658,6 +776,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0027 — W01, W02 and W03 are tagged; where `w03-done` points; tag checks
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0014-review-tag-w01.md, tasks/0023-review-tag-w02.md,
@@ -693,6 +814,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0028 — Lock change: the verifier locks `Spikes/` and rejects a shallow or grafted repository
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), prepared by prep-lockchg (claude-opus)
 - **Tasks:** tasks/0008-reject-shallow-repository.md, tasks/0032-lock-spike-fixtures.md
@@ -760,6 +884,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0029 — Lock change: `nonsending` joins the keyword list (115 spellings)
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), prepared by prep-lockchg (claude-opus)
 - **Tasks:** tasks/0038-nonsending-keyword.md
@@ -796,6 +923,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0030 — W04 design: B→C, the source map, diagnostics, fallbacks, the build paths
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** design-w04 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (marked below).
@@ -844,6 +974,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0031 — The build system's "no rule to process file .gikh" warning (task 0018)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from spike-0018's investigation
   (`evidence/W04/0018-warning-investigation.md`). **Tentative**: the SwiftPM half is a question
@@ -873,6 +1006,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0032 — W04's check scripts are locked after their first run against a real implementation
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0047-w04-checks.md, tasks/0046-w04-implementation.md
@@ -893,6 +1029,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0033 — W07 design: the ביבליאטעק generator, its modules, dictionaries 2 and 5
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-28
 - **Decided by:** design-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** throughout: several points are the user's to judge (`QUESTIONS.md` D1–D8).
@@ -938,6 +1077,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0034 — Tests prepared ahead join the main line only when their waypoint is next
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0063-w07-locked-tests.md, tasks/0048-review-tag-w04.md, tasks/0056-gui-queue.md
@@ -960,6 +1102,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0035 — W05 design: the official form, the annotator, `fmt`, `verify`, C→B
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** design-w05 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (`QUESTIONS.md` E1–E7).
@@ -1002,6 +1147,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0036 — Lock change: two W04 app fixtures and two W01 spike fixtures, found by the first real build
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-w04's findings (claude-opus)
 - **Tasks:** tasks/0046-w04-implementation.md, tasks/0018-no-rule-to-process-gikh-warning.md
@@ -1047,6 +1195,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0037 — The lock verifier's pin moves to the commit of its last reviewed change
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from a note in review 9
 - **Tasks:** tasks/0046-w04-implementation.md, tasks/0048-review-tag-w04.md
@@ -1070,6 +1221,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0038 — Choices made while implementing W04
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** impl-w04 (claude-opus), accepted by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0046-w04-implementation.md, tasks/0016-plugin-output-name-collisions.md
@@ -1102,6 +1256,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0039 — Two fixes from the W04 review: where swiftc runs, and which names a diagnostic rewrites
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w04's findings S1 and S2
   (`evidence/W04/review.md`). **Tentative** for item 2, which changes a rule of the W04 design.
@@ -1135,6 +1292,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0040 — W08 design: `scan`, `audit`, the lexicon subcommands, `to-hybrid`
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** design-w08 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (`QUESTIONS.md` F1–F5).
@@ -1177,6 +1337,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0041 — W06 design: English to Yiddish and back
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** design-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (`QUESTIONS.md` G1–G6).
@@ -1236,6 +1399,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0042 — Lock change: the six spike `.gikh` files are written by `gikh fmt`
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from the W05 design (D-0035 item 8) and
   impl-w05's work (claude-opus)
@@ -1273,6 +1439,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0043 — Choices made while implementing W05
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** impl-w05 (claude-opus), accepted by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0071-w05-implementation.md, tasks/0070-w05-checks.md,
@@ -1307,6 +1476,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0044 — Amendment to the W07 design: senses, two more modules, hidden protocols, the round trip
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** design-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** throughout, as D-0033 (`QUESTIONS.md` D9–D12).
@@ -1346,6 +1518,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0045 — `gikh fmt` does not turn a word into a keyword by fixing its spelling
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w05's finding F1
   (`evidence/W05/review.md`). **Tentative**: this is a question about the language for the user
@@ -1377,6 +1552,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0046 — The detail of a declaration modifier is a keyword use (`private(set)`)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** impl-0075 (claude-opus), accepted by orchestrator (claude-fable-5-2); the rule
   itself comes from the W06 design (D-0041) and the W05 review (finding F2)
@@ -1405,6 +1583,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0047 — A project lexicon's words are spelled by the compiled spelling table (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), on a question from impl-w06 (claude-opus);
   tentative, to be revisited with the user after the first build
@@ -1430,6 +1611,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0048 — Lock change: one expected message in the W05 `verify` test, which D-0045 made wrong
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-0085's finding (claude-opus)
 - **Tasks:** tasks/0085-fmt-must-not-create-keywords.md
@@ -1457,6 +1641,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0049 — D-0045 also holds for the `#` keywords (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-0085's report (claude-opus);
   tentative with D-0045 (`QUESTIONS.md` E8)
@@ -1477,6 +1664,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0050 — Lock change: check W05.4 takes a spelling row that is no keyword's variant
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2); fix prepared by checks-w05 (claude-sonnet),
   the script's author
@@ -1503,6 +1693,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0051 — A↔B never makes or reads a keyword through a spelling change; no dictionary entry for an operator
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w06's findings F1, F2 and F4
   (`evidence/W06/review.md`); items 1–5 follow D-0045 and are tentative with it
@@ -1534,6 +1727,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0052 — W06 implementation choices accepted
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** impl-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2) after the
   independent review (`evidence/W06/review.md`, F3)
@@ -1558,6 +1754,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0053 — A→B writes a translated name in official spelling, also inside a compound (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** impl-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2); tentative
   with D-0045 (`QUESTIONS.md` E8)
@@ -1580,6 +1779,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0054 — A project lexicon whose words become one word after respelling is refused (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w06's finding R2
   (`evidence/W06/review-2.md`); tentative, a question about project lexicons for the user
@@ -1599,6 +1801,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0055 — Lock change: three `Package.resolved` files gain the swift-argument-parser pin
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-w07's finding (claude-opus)
 - **Tasks:** tasks/0064-w07-implementation.md
@@ -1630,6 +1835,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0056 — W07 implementation choices accepted
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** impl-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2); the
   independent review of W07 is still to come and may reopen any of them
@@ -1678,6 +1886,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0057 — A wrapper never changes how an existing call is resolved (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's findings F2, F3, F4 and
   F1 (`evidence/W07/review.md`); item 1 is tentative and for the user: it uses an attribute
@@ -1710,6 +1921,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0058 — A static wrapper in a class extension forwards through the type's name, not `Self`
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from tests-w07's finding while writing the
   tests of task 0105 (`evidence/W07/0105-tests-report.md`)
@@ -1732,6 +1946,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0059 — Lock change: `@_disfavoredOverload` in two expected wrapper files and one test; check W07.8's sweep corrected
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by tests-w07 (claude-opus), the
   author of all four files
@@ -1772,6 +1989,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0060 — A disfavored original stays English until the user decides how it gets a Yiddish form (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-w07's report on task 0105; a
   question for the user (`QUESTIONS.md` H7)
@@ -1799,6 +2019,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0061 — A wrapper mirrors its original: language mode, and "disfavored" only where needed (tentative; replaces D-0057 item 1)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's second review
   (`evidence/W07/review-2.md`, G1 and G2); tentative with D-0057, question H7
@@ -1834,6 +2057,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0062 — Lock change: the mirror rule (D-0061) in one test, two expected wrapper files, a test line pair, and check W07.8
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by tests-w07 (claude-opus), the
   author of all six files
@@ -1883,6 +2109,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0063 — Lock change: check W07.5 reads every name the apps' symbol lists use; check W07.2 checks the language modes
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by checks-w07 (claude-sonnet), the
   author of both scripts
@@ -1917,6 +2146,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0064 — W08 design brought up to W06 and W07; `gikh lexicon --add` keeps the word as written (tentative for the last item)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from tests-w08's report
   (`evidence/W08/tests-update-report.md` §6) on bringing the held W08 tests up to the head
@@ -1947,6 +2179,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0065 — Overloads that a call can confuse are wrapped together or not at all (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's third review
   (`evidence/W07/review-3.md`, H1 and H3); tentative, for the user with H7
@@ -1974,6 +2209,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0066 — The build plugin names a generated file after its path within the target (tentative in its details)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); the exact encoding is fixed by the tests of
   task 0016
@@ -1995,6 +2233,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0067 — Two `.gikh` files with the same base name in one target are an error; D-0066's renaming is withdrawn (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's finding
   (`evidence/W04/0016-tests-report.md` §0)
@@ -2036,6 +2277,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0068 — What the W08 implementation settled (13 choices)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from the implementers' report
   (`evidence/W08/implementation-report.md` §8; impl-w08 and impl-w08b, claude-opus)
@@ -2071,6 +2315,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0069 — `gikh scan` adds enclosing types only on request; what a regenerated selection may drop (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the implementer's analysis
   (`evidence/W08/implementation-report.md` §7)
@@ -2104,6 +2351,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0070 — The W06 small points: an unusable index store, an empty project dictionary, platform names, warning positions, numbers in the English scan (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's recommendations
   (`evidence/W06/0091-tests-report.md` §2, §5, §6)
@@ -2139,6 +2389,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0071 — `gikh compile` links ביבליאָטעק when the built library is beside the tool or named with `--bibliotek`; the three fallback contexts in B→C (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's measured proposal
   (`evidence/W04/0104-tests-report.md` §1, §3, §6)
@@ -2178,6 +2431,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0072 — From the W08 review: `lexicon --add` refuses a keyword's word; the audit's initializer filter keeps spelled labels; an audit over no Mode C fails (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the independent review
   (`evidence/W08/review.md` F1, F2, F3, F5)
@@ -2202,6 +2458,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0073 — The W09 plan is adopted with its 30 tentative answers
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the design agent's plan
   (`docs/w09-test-plan.md`; report `evidence/W09/design-report.md`; design-w09, claude-opus)
@@ -2242,6 +2501,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0074 — The W07 review's smaller points: where each rule lives (tentative)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's report
   (`evidence/W07/0106-tests-report.md`)
@@ -2274,6 +2536,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0076 — Lock change: every check runs with `NO_COLOR=1`
 
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by colour-0111 (claude-opus), who
   took over from the retired author of the W04 checks
@@ -2304,6 +2569,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0077 — Task 0116: the unreachable respelling paths of `lexicon --add` are removed; an argument label may be a keyword's word (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's report
   (`evidence/W08/0116-tests-report.md` §4, §6)
@@ -2334,6 +2602,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0078 — What the task 0104 implementation settled (tentative)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from the implementer's report
   (`evidence/W04/0104-implementation-report.md` §2; impl-0104, claude-opus)
@@ -2360,6 +2631,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0079 — The example apps lay out right to left
 
+- **Addresses:** examples
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** the user, on seeing the launch screenshots of the English originals ("the
   apps aren't also RTL, namely the sidebar is still on the left side, and not flipped, which
@@ -2381,6 +2655,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0080 — Task 0104 review: fallback rules get a target-wide set of declared names
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), on the independent review
   `evidence/W04/0104-review.md` (accept with follow-ups, no must-fix)
@@ -2405,6 +2682,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0081 — Task 0116 implementation: six choices
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W08/0116-implementation-report.md` §5
 - **Tasks:** tasks/0116-w08-review-follow-ups.md; applies D-0072, D-0074 F5, D-0077
@@ -2429,6 +2709,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0082 — W09 B→C tests (P7 to P12): nine choices, and D-0071 item 6 amended
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W09/btoc-tests-report.md` §6
 - **Tasks:** the W09 B→C lane (docs/w09-test-plan.md P7 to P12); amends D-0071 item 6
@@ -2465,6 +2748,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0083 — Task 0116 review: D-0081 items 2, 5 and 6 corrected; goldens locked after task 0121
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), on the independent review
   `evidence/W08/0116-review.md` (accept with follow-ups, no must-fix)
@@ -2490,6 +2776,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0084 — Overload families (task 0110): completed, withheld together, never an error; D-0061 item 2 amended
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W07/0110-tests-report.md`
 - **Tasks:** tasks/0110-yiddish-call-takes-a-sibling-overload.md, 0107 (recording half), 0122,
@@ -2526,6 +2815,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0086 — The W08 goldens are locked after the apps' English sources are final (0119) and after 0121
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative)
 - **Tasks:** 0119, 0121; amends D-0083 item 4
@@ -2544,6 +2836,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0088 — Task 0120 tests: the target-wide lists live in the W09 prepass; check W04.12
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W09/btoc-tests-report.md` §7
 - **Tasks:** tasks/0120-0104-review-follow-ups.md; applies D-0080
@@ -2567,6 +2862,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0089 — How the example apps lay out right to left: `AppleTextDirection` set in the app's `init()`
 
+- **Addresses:** examples
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W09/rtl-report.md` and its screenshots,
   which the orchestrator looked at; settles the mechanism D-0079 left open
@@ -2593,6 +2891,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0087 — Lock change: the held W09 facts fixture and its suite header gain the task 0120 lists
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-20-d0087.md`
@@ -2613,6 +2914,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0090 — Task 0121 tests: five choices; `w07-done` waits for every W07 check to pass
 
+- **Addresses:** code
+- **Kind:** mixed
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W08/0121-tests-report.md` §5
 - **Tasks:** tasks/0121-0116-review-follow-ups.md; 0106, 0110
@@ -2637,6 +2941,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0091 — Parallel lanes: safe for correctness; at most 4 heavy builds and 2 full check runs at once
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W00/parallel-builds-report.md` (task
   0112), after the user asked that unexplained failures be understood and that nothing block
@@ -2667,6 +2974,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0075 — Lock change: W07.8 does not treat an `@autoclosure` last parameter as a trailing closure
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30 (number reserved earlier; applied with the task 0106 merge)
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-17-d0075.md`
@@ -2684,6 +2994,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0092 — Task 0106 implementation: eight choices; the CGFloat finding
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W07/0106-implementation-report.md`
 - **Tasks:** tasks/0106-w07-review-should-fix.md; applies D-0074
@@ -2709,6 +3022,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0093 — Task 0121 implementation: four choices; count files for activated held suites
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W08/0121-implementation-report.md` §5
 - **Tasks:** tasks/0121-0116-review-follow-ups.md; applies D-0083, D-0090
@@ -2737,6 +3053,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0094 — About two working lanes at a time (the user's instruction to throttle)
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the user ("When you come back, throttle yourself a bit"), after the usage
   allowance ran out and cut off every lane for the fourth time in a day; the number is the
@@ -2752,6 +3071,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0095 — W09 screen checks: a sheet is allowed only on rows marked as sheet rows (tentative)
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the orchestrator, on the re-review's finding R1
   (`evidence/W09/checks-rereview.md`)
@@ -2778,6 +3100,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0085 — Lock change: an override whose label needs no internal name gets the English label inserted (task 0124)
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-11-30 (reviewed), applied 2026-12-01 with the W09 B→C merge
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-19-d0085.md`
@@ -2799,6 +3124,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0096 — W09 B→C implementation: eleven choices (tentative until the independent review)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (impl-w09-btoc), accepted by the orchestrator; full text in
   `evidence/W09/btoc-implementation-report.md` §4
@@ -2841,6 +3169,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0097 — Review of tasks 0106 and 0121: closed with follow-ups; rule H2 is wrong and does not hold up `w07-done` (tentative)
 
+- **Addresses:** code
+- **Kind:** mixed
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on the independent review (reviewer-0106-0121;
   `evidence/W07/0106-review.md`, `evidence/W08/0121-review.md`; both AGREES WITH FOLLOW-UPS)
@@ -2865,6 +3196,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0098 — Review of the W09 B→C merge: three must-fix findings; no app is converted before they are fixed
 
+- **Addresses:** code
+- **Kind:** mixed
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on the independent review (reviewer-btoc;
   `evidence/W09/btoc-review.md`, AGREES WITH FOLLOW-UPS)
@@ -2888,6 +3222,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0099 — The W09 checks are locked before any app is converted; what that does to check runs
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator; reviewed three times by reviewer-w09-checks
   (`evidence/W09/checks-prelock-review.md`, `evidence/W09/checks-rereview.md`: VERDICT: LOCK)
@@ -2905,6 +3242,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0100 — Task 0134 tests: five choices; two new target-facts line kinds
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the tests author (tests-0134), accepted by the orchestrator;
   `evidence/W09/0134-tests-report.md` §4 and §5
@@ -2932,6 +3272,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0101 — Task 0134 implementation: six choices
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (impl-0134), accepted by the orchestrator;
   `evidence/W09/0134-implementation-report.md` §4
@@ -2958,6 +3301,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0102 — The `Examples/` skeletons: conventions (tentative until the first converted app is reviewed)
 
+- **Addresses:** examples
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the app integrator (examples-l6), accepted by the orchestrator;
   `evidence/W09/examples-skeleton-report.md` §2, §3 and §6
@@ -2993,6 +3339,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0103 — Check W09.0 built an index store of one file; scan refuses an incomplete store (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on a finding of the tests author of task 0130 (tests-0130)
 - **Finding:** task 0130 F2 ("`gikh scan` reports an app's own extension method as a framework
@@ -3030,6 +3379,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0104 — Lock change: check W09.0 indexes every source file of an app (task 0130, D-0103)
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-21-d0104.md`
@@ -3052,6 +3404,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0105 — Lock change: check W07.9 holds floors and tests each record against the SDK, not an exact count of 22
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-22-d0105.md`
@@ -3079,6 +3434,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0106 — Generator round of tasks 0110, 0125 and 0127: six choices (tentative until reviewed)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (gen-0110), accepted by the orchestrator;
   `evidence/W07/0110-0125-implementation-report.md` §6 and §7
@@ -3106,6 +3464,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0107 — Task 0130 implementation: seven choices
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (impl-0130), accepted by the orchestrator;
   `evidence/W08/0130-implementation-report.md` §6
@@ -3122,6 +3483,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0108 — Lock change: the W08 goldens regenerated after the generator round and D-0102's edits
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-23-d0108.md`
@@ -3189,6 +3553,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0109 — Review of the generator round and the scan fix: closed with follow-ups
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on the independent review (reviewer-gen;
   `evidence/W07/gen-round-review.md`, AGREES WITH FOLLOW-UPS, no must-fix)
@@ -3209,6 +3576,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0110 — One agent lane at a time; the W07 and W08 tags wait for the screen; task 0141 tests
 
+- **Addresses:** process
+- **Kind:** mixed
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **One lane:** the usage allowance ran out again at 10:14Z, under three hours after the reset,
@@ -3233,6 +3603,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0111 — Tasks 0138 to 0140: the causes, the fixes chosen, and red tests locked (tentative until implemented and reviewed)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the tests author (tests-gen2), by measurement, accepted by the orchestrator;
   `evidence/W07/gen2-tests-report.md` §§2 to 4 and §11
@@ -3270,6 +3643,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0115 — Tasks 0138 to 0141 implemented: the apps' Mode C compiles; seven choices (tentative until reviewed)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (impl-gen2), accepted by the orchestrator;
   `evidence/W07/gen2-implementation-report.md` §4 and §9
@@ -3302,6 +3678,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0112 — Lock change: check W07.8 reads a parameter written with one name
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-24-d0112.md`
@@ -3323,6 +3702,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0113 — Lock change: check W09.0 computes the target facts before converting to Mode C
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-25-d0113.md`
@@ -3342,6 +3724,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0114 — Lock change: the W08 goldens after the generator round of tasks 0138 to 0140
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-26-d0114.md`
@@ -3394,6 +3779,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0116 — `gikh to-hybrid` on a directory without target facts: it computes them (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on review 25's follow-up
 - **Problem:** `gikh to-hybrid <dir>` without `--target-facts` runs silently with empty facts
@@ -3412,6 +3800,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0117 — Task 0145 tests: finished and corrected by the orchestrator; swiftdata's first conversion
 
+- **Addresses:** examples
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **Problem:** the tests author of task 0145 was cut off by the usage limit with its fixtures,
@@ -3443,6 +3834,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0118 — Task 0145 implemented: the implementer's choices; the other four apps converted
 
+- **Addresses:** examples
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the implementer's report (`evidence/W09/0145-impl-report.md`)
 - **Problem:** the implementation of D-0116 settled seven points the task left open.
@@ -3468,6 +3862,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0119 — `w07-done` and `w08-done` are tagged at `486d64c`
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator; the user opened the screen for the GUI checks
 - **Decision:** both tags are on `486d64c13e07`. At that commit, on a clean tree: every non-GUI
@@ -3485,6 +3882,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0120 — Task 0146: the app's build names the affected originals itself (tentative)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the diagnosis `evidence/W09/0146-diagnosis-report.md`
 - **Problem:** the Yiddish swiftdata app does not link. `SwiftUI.View.tag(_:includeOptional:)`
@@ -3520,6 +3920,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0121 — Up to four lanes until 2026-12-02T16:20Z, then one again
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** the user ("you can go faster during this usage limit window and the next one,
   until the reset at 8:20am pacific time, then back to slow pace"), 06:40Z
@@ -3530,6 +3933,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0122 — Tasks 0146 and 0155: the interface of the anchors and of the implicit imports; tests locked
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0146-0155-tests-report.md` §3)
 - **Problem:** D-0120 chose anchors in the app module and left their form open; task 0155 said
@@ -3570,6 +3976,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0123 — Task 0151: a wrapper module that names CGFloat imports CoreGraphics; check W09.0b; tests locked
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0151-tests-report.md`)
 - **Problem:** swift-frontend 6.4.2 crashes on the Mode C of swiftui and charts. Cause, confirmed
@@ -3600,6 +4009,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0124 — Lock change: the W09x.11 and W09x.12 helpers leave out four kinds of artefact
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **Paths:** `scripts/examples/sil_parity.py`, `scripts/examples/parity.sh`, `Tests/tests.lock`
@@ -3635,6 +4047,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0125 — The review of tasks 0138 to 0141 disagrees on 0140; the tags stand; fix before w09-done
 
+- **Addresses:** code
+- **Kind:** mixed
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W08/0138-0141-review.md` (reviewer-0138,
   independent)
@@ -3655,6 +4070,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0126 — Task 0163: an own initializer on a library type gets the English labels too; tests locked
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W08/0163-tests-report.md`)
 - **Problem:** D-0125, finding F1. Confirmed on a second type with runnable programs: silent for
@@ -3686,6 +4104,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0127 — Task 0156 (tentative): a key-path component of a library member is written in English in Mode C; tests locked
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0156-tests-report.md`);
   tentative where marked, because it adds a fallback class and a dictionary section
@@ -3730,6 +4151,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0128 — After the cut-off of 08:00Z: three lanes, not four; D-0126 is being amended
 
+- **Addresses:** process
+- **Kind:** mixed
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **What happened:** with four lanes (D-0121) the usage allowance of the window that began about
@@ -3753,6 +4177,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0129 — Tasks 0146 and 0155 implemented and merged; the implementer's seven choices
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W09/0146-0155-impl-report.md` (§6); accepted as
   written there
@@ -3782,6 +4209,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0130 — Task 0151 implemented and merged onto the anchors; the implementer's choices
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W09/0151-impl-report.md`; accepted as written
   1. "Names the type" is a whole-token search in the text of each generated declaration of the
@@ -3809,6 +4239,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0131 — D-0126 amended: the own-initializer rule covers every form that names the type; an implicit .init is refused; tasks 0163 and 0164 merged
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W08/0163-impl-report.md` and its probes
   (`evidence/W08/0163-impl-probes/`, p1 to p8)
@@ -3848,6 +4281,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0132 — Tasks 0157 and 0158: the wrapper forms; tests locked; a lock change of four W07 files is ahead
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report
   (`evidence/W09/0157-0158-tests-report.md` §3, ten choices; accepted as written there)
@@ -3890,6 +4326,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0133 — The own-initializer rule is replaced: B→C refuses the declaration (D-0126 and D-0131 points 1 to 3 superseded)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on review 28's findings on the merged rule (in work;
   `evidence/W09/review-28-0146-0151-0163.md` when it lands) and the comparison in
@@ -3938,6 +4377,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0134 — Second cut-off (13:45Z); from 16:20Z one lane at a time
 
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **What happened:** with three lanes (D-0128) the window that began at 11:20Z was used up by
@@ -3951,6 +4393,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0135 — Task 0156 merged: key-path components of library members stay English (D-0127 carried out)
 
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W09/0156-impl-report.md` and my own runs
   (`evidence/W09/0156-merged-checks.log`)
@@ -3981,6 +4426,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0136 — Lock change: `scripts/examples/fallbacks.py` learns the class `key-path`
 
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-0170, independent of the author of task 0156
@@ -3994,6 +4442,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0137 — Amendment to D-0133: an initializer a library type gets through a protocol extension
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on review 28 (its paragraph on D-0133; now in
   `evidence/W09/review-28-0146-0151-0163.md`) and the probes of tests-0171b and tests-0171c
@@ -4027,6 +4478,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0138 — Task 0175 is held: review 29 finds ten more silent programs; an English-labelled twin is evaluated first
 
+- **Addresses:** design
+- **Kind:** mixed
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W08/review-29-0175-lock-change.md`
 - **What the review says:** the three lock-change patches are legitimate and the 69 tests
@@ -4061,6 +4515,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## D-0139 — The own-initializer corner is settled: an English-labelled twin (D-0133 and D-0137 withdrawn; D-0126 and D-0131 points 1 to 3 replaced)
 
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W08/0183-twin-report.md` and
   `evidence/W08/0183-table.md` (tests-0183, the evaluation D-0138 ordered)

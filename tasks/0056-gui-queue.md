@@ -1,16 +1,16 @@
 +++
 id = "0056"
 title = "GUI queue: everything that waits for the GUI hold to lift"
-status = "blocked"
+status = "done"
 waypoint = "W09"
 kind = "chore"
 priority = 0
 owner = "orchestrator (claude-fable-5-2)"
 depends_on = []
 created = 2026-11-28T20:59:30Z
-updated = 2026-11-29T02:21:34Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-06T20:45:00Z
+evidence = ["evidence/W04/check.log", "evidence/W05/check.log", "evidence/W06/check.log", "evidence/W08/check-gui-486d64c.log"]
+closed_reason = "The queue is empty: w04-done to w08-done are tagged and pushed (D-0119); the W09 screen checks are tracked in PROGRESS.md"
 +++
 
 The user put GUI testing on hold on 2026-11-28 ("hold off on the gui testing for now, so i can use
@@ -43,3 +43,5 @@ they do, and the screen is unlocked, run this queue in order and save the eviden
 Added 2026-11-29: after `w05-done`, tag `w06-done` on `6ba4e1f` (every non-GUI check passes there; W06 has no GUI check of its own, but the full `check.sh --log` run must pass at the tag).
 
 Added 2026-11-30: after `w06-done`, tag `w07-done` on `08925bb` or a later commit where the full `check.sh --log` passes (W07 has no GUI check of its own).
+
+2026-12-06T20:45:00Z: Status corrected on 2026-12-06; the file had been left as it stood before the tag.
