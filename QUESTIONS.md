@@ -39,7 +39,9 @@ drafted keywords: ײ for double yud, וו for double vav), with the other spelli
 variant. **Cost of changing later:** small. It is a respelling of lexicon entries, and every
 `.gikh` file is regenerated or passed through `fmt`.
 
-### A2. How much pointing do the canonical keywords keep?
+### A2. How much pointing do the canonical keywords keep? (answered: full YIVO pointing, as the keyboard types it, D-0142)
+
+**Answered on 2026-12-06: full YIVO pointing, limited to and stored as what the Yiddish – QWERTY keyboard types (D-0142; the work is task 0187).** This reverses the design's spelling rule 1. The text below is kept as asked.
 
 The design says: "Pointing is required only where Yiddish needs it for precision… Where a point is
 not needed, the official spelling omits it." Your keyword list is fully pointed in the YIVO

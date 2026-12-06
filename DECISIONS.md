@@ -38,12 +38,12 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (1/**46**) | (0/**0**) | (0/**1**) | (1/**47**) |
+| design | (2/**47**) | (0/**0**) | (0/**1**) | (2/**48**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(1/**106**)* | *(0/**27**)* | *(0/**7**)* | *(1/**140**)* |
+| *All* | *(2/**107**)* | *(0/**27**)* | *(0/**7**)* | *(2/**141**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0141 by `tools/decisions_table.py`.
+Each cell is (reviewed by the user / entries). Counted through D-0142 by `tools/decisions_table.py`.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4587,4 +4587,44 @@ Each cell is (reviewed by the user / entries). Counted through D-0141 by `tools/
   spelling tables; the generated library; every `.gikh` file; locked fixtures and goldens, by
   reviewed lock changes. Question A1 counted five canonical words because it counted double vav
   only.
+
+## D-0142 — Official spellings carry full YIVO pointing, as the Yiddish – QWERTY keyboard types it (the user's ruling on question A2)
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **Date:** 2026-12-06
+- **Decided by:** the user ("stick to using yivo pointing, because this is a programming language
+  and we don't want imprecision, but also, we follow what's available on the keyboard
+  specifically, because that's what developers will use"); recorded by the orchestrator
+  (claude-fable-5-2)
+- **Tasks:** tasks/0187-yivo-pointing-audit.md; closes `QUESTIONS.md` A2
+- **Decision:** every official spelling is pointed as the YIVO standard points the word. This
+  **reverses spelling rule 1 of `gikh-design_5.md`** ("pointing is required only where Yiddish
+  needs it for precision… where a point is not needed, the official spelling omits it") and the
+  phrase "pointing only where needed" wherever the documents repeat it. The unpointed spelling of
+  a word is a variant that `gikh fmt` rewrites to the pointed one.
+- **The keyboard is the limit and the stored form.** A spelling uses only what the Yiddish –
+  QWERTY layout types, stored as it types it: a base letter followed by its point, the ligatures
+  as single characters, ײַ as the ligature plus a pasekh. This part is unchanged: it is the
+  design's sixteen pointed letters and spelling rule 4, and the layout read from the system on
+  2026-12-06 types exactly those sixteen.
+- **Why:** the user's words above: a programming language should not leave a word's reading open,
+  and developers type on that keyboard.
+- **Alternatives:** point only to tell words apart (needs a ruling per word); no pointing in
+  keywords.
+- **The orchestrator's readings, tentative:**
+  1. Five of the sixteen keyboard letters are not letters of the YIVO standard (בּ דּ גּ on shift,
+     תֿ כֿ on option). They stay allowed in names, since the keyboard types them, but no official
+     spelling in the lexicon uses them unless the user puts one there. No lexicon word uses one
+     today.
+  2. Question A4's default already agrees with YIVO (a final p is פּ, a final f is plain ף) and
+     stays as it is; A4 itself is not answered by this ruling.
+  3. D-0141's two readings (which pairs are digraphs; ײַ as typed) are the YIVO ones and stand.
+- **What it touches:** little in the lexicon, which was drafted fully pointed: the 31 canonical
+  spellings already follow the rule; of about 2,100 suggested and candidate spellings two have an
+  unpointed פ (`הטטפור״ל`, `סופאויב`) and the rest need one read against the standard for points
+  that are missing where no mechanical test finds them (a bare א, ו or י). The documents that
+  state the old rule are corrected. `gikh-design_5.md` is the user's document; it is not edited
+  without their word, and until then this entry is what holds.
 

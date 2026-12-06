@@ -224,7 +224,7 @@ background agents.
 **Red at the head on purpose** (tests locked before their fixes): 21 tests of the suites
 `T0157_*` and `T0158_*` (D-0132). Everything else passes: 1115 tests in all; 1226 locked files.
 
-**Tasks:** 66 open, 19 in review, 96 done, 4 withdrawn. Seven files that still said "in
+**Tasks:** 67 open, 19 in review, 96 done, 4 withdrawn. Seven files that still said "in
 progress" or "blocked" for waypoints tagged long ago were corrected on 2026-12-06 (0018, 0048,
 0056, 0076, 0081, 0109 closed; 0079 moved to review with one point unverified).
 
@@ -262,16 +262,17 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (1/**46**) | (0/**0**) | (0/**1**) | (1/**47**) |
+| design | (2/**47**) | (0/**0**) | (0/**1**) | (2/**48**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(1/**106**)* | *(0/**27**)* | *(0/**7**)* | *(1/**140**)* |
+| *All* | *(2/**107**)* | *(0/**27**)* | *(0/**7**)* | *(2/**141**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0141 by `tools/decisions_table.py`.
+Each cell is (reviewed by the user / entries). Counted through D-0142 by `tools/decisions_table.py`.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0142](DECISIONS.md) **your ruling:** official spellings carry full YIVO pointing, as the Yiddish – QWERTY keyboard types it (task 0187)
 - [D-0141](DECISIONS.md) **your ruling:** double vav, double yud and vav-yud are written as the ligatures װ ײ ױ (task 0186)
 - [D-0139](DECISIONS.md) the own-initializer corner is settled by an English-labelled twin (D-0133 and D-0137 withdrawn)
 - [D-0138](DECISIONS.md) task 0175 held; the twin is evaluated first
@@ -293,7 +294,7 @@ with examples, options, the default in use and the cost of changing it later. In
 | | Question | Default in use |
 |---|---|---|
 | A1 | װ / ײ ligatures, or two letters? | **answered 2026-12-06: ligatures (D-0141); not yet carried out, task 0186; the six canonical words wait for your word** |
-| A2 | How much pointing in the canonical keywords? | exactly as your list spells them |
+| A2 | How much pointing in the canonical keywords? | **answered 2026-12-06: full YIVO pointing, as the keyboard types it (D-0142); task 0187. It reverses the design's spelling rule 1: say if the design document itself should be edited** |
 | A3 | ביבליאָטעק or ביבליאטעק? An English name for the library? | pointed; no English name |
 | A4 | Words ending in a p- or f-sound vs "always a final form" | pointed last letters are left alone |
 | A5 | Acronyms: final form after ״? | yes (רמב״ם) |
