@@ -5,7 +5,7 @@
     python3 -I tools/decisions_table.py --check   change nothing; exit 1 if a table is out of date
 
 Each cell reads (N/count): count entries have that Addresses and Kind, N of them have
-`Human review: true`. The table stands between the two marker comments in each file. The script
+`Human review: true`. The count is bold; the bottom row, the sums, is in italics. The table stands between the two marker comments in each file. The script
 fails on an entry that lacks an attribute or has a value outside the lists below.
 """
 import pathlib, re, sys
@@ -43,13 +43,14 @@ def entries(text):
 
 
 def table(found):
-    def cell(rows):
-        return f"({sum(1 for r in rows if r[3])}/{len(rows)})"
+    def cell(rows, total=False):
+        n, count = sum(1 for r in rows if r[3]), len(rows)
+        return f"*({n}/{count})*" if total else f"({n}/**{count}**)"
     lines = ["| Addresses | " + " | ".join(KINDS) + " | All |", "|---|" + "---|" * (len(KINDS) + 1)]
     for a in ADDRESSES:
         mine = [r for r in found if r[1] == a]
         lines.append(f"| {a} | " + " | ".join(cell([r for r in mine if r[2] == k]) for k in KINDS) + f" | {cell(mine)} |")
-    lines.append("| **All** | " + " | ".join(f"**{cell([r for r in found if r[2] == k])}**" for k in KINDS) + f" | **{cell(found)}** |")
+    lines.append("| *All* | " + " | ".join(cell([r for r in found if r[2] == k], total=True) for k in KINDS) + f" | {cell(found, total=True)} |")
     last = max(found, key=lambda r: r[0])[0]
     lines += ["", f"Each cell is (reviewed by the user / entries). Counted through {last} by `tools/decisions_table.py`."]
     return "\n".join(lines)

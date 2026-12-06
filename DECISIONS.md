@@ -36,12 +36,12 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/0) | (0/18) | (0/2) | (0/20) |
-| checks | (0/23) | (0/9) | (0/0) | (0/32) |
-| design | (0/45) | (0/0) | (0/1) | (0/46) |
-| code | (0/32) | (0/0) | (0/4) | (0/36) |
-| examples | (0/5) | (0/0) | (0/0) | (0/5) |
-| **All** | **(0/105)** | **(0/27)** | **(0/7)** | **(0/139)** |
+| process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
+| checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
+| design | (0/**45**) | (0/**0**) | (0/**1**) | (0/**46**) |
+| code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
+| examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
+| *All* | *(0/105)* | *(0/27)* | *(0/7)* | *(0/139)* |
 
 Each cell is (reviewed by the user / entries). Counted through D-0139 by `tools/decisions_table.py`.
 <!-- decisions-table:end -->
