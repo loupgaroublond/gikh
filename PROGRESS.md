@@ -268,6 +268,7 @@ carrying out the work, and whether the user has reviewed it.
 | *All* | *(4/**109**)* | *(0/**27**)* | *(0/**7**)* | *(4/**143**)* |
 
 Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/decisions_table.py`.
+In effect: 104 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

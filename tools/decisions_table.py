@@ -33,9 +33,13 @@ def entries(text):
             sys.exit(f"{head.group(1)}: Addresses `{values['Addresses']}` is not one of {ADDRESSES}")
         if values["Kind"] not in KINDS:
             sys.exit(f"{head.group(1)}: Kind `{values['Kind']}` is not one of {KINDS}")
+        effect = re.findall(r"^- \*\*In effect:\*\* (.*)$", body, re.M)
+        if len(effect) != 1 or not re.match(r"(yes$|partly \(|no \()", effect[0]):
+            sys.exit(f"{head.group(1)}: expected one `In effect` line reading yes, partly (...) or no (...)")
+        values["In effect"] = effect[0].split(" ")[0]
         if values["Human review"] not in ("true", "false"):
             sys.exit(f"{head.group(1)}: Human review `{values['Human review']}` is not true or false")
-        found.append((head.group(1), values["Addresses"], values["Kind"], values["Human review"] == "true"))
+        found.append((head.group(1), values["Addresses"], values["Kind"], values["Human review"] == "true", values["In effect"]))
     ids = [e[0] for e in found]
     if len(ids) != len(set(ids)):
         sys.exit("a decision id occurs twice")
@@ -52,7 +56,9 @@ def table(found):
         lines.append(f"| {a} | " + " | ".join(cell([r for r in mine if r[2] == k]) for k in KINDS) + f" | {cell(mine)} |")
     lines.append("| *All* | " + " | ".join(cell([r for r in found if r[2] == k], total=True) for k in KINDS) + f" | {cell(found, total=True)} |")
     last = max(found, key=lambda r: r[0])[0]
-    lines += ["", f"Each cell is (reviewed by the user / entries). Counted through {last} by `tools/decisions_table.py`."]
+    eff = {k: sum(1 for r in found if r[4] == k) for k in ("yes", "partly", "no")}
+    lines += ["", f"Each cell is (reviewed by the user / entries). Counted through {last} by `tools/decisions_table.py`.",
+              f"In effect: {eff['yes']} fully, {eff['partly']} partly, {eff['no']} not."]
     return "\n".join(lines)
 
 

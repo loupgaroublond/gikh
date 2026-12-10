@@ -6,8 +6,9 @@ Newest entries are at the bottom. IDs are never reused.
 
 ## How entries are classified
 
-Every entry carries three attributes, added on 2026-12-06 at the user's request. The orchestrator
-assigned them from each entry's title and decision text; the user has not checked them.
+Every entry carries four attributes, added on 2026-12-06 and 2026-12-09 at the user's request. The
+orchestrator assigned the first three from each entry's title and decision text; an agent that read
+every entry in full assigned the fourth. The user has not checked them.
 
 **Addresses** is the one thing the entry is mostly about, from furthest from the product to nearest:
 
@@ -30,6 +31,12 @@ only concerns the machinery (the lock, the runner, when something is locked).
 
 **Human review** is `false` until the user has reviewed the entry, then `true`.
 
+**In effect** says whether the decision still holds: `yes`; `partly (…)`, naming each part a later
+entry replaced, amended or withdrew, and that entry; or `no (…)`. The text that no longer holds is
+~~crossed out~~ where it stands and never deleted. Where an entry only accepts a design report's
+numbered choices, the choice that was replaced is named in the attribute line, since its text is not
+in this file. When a new entry replaces an older one, the older entry is marked in the same change.
+
 The table is written by `python3 -I tools/decisions_table.py`, which counts the entries themselves; run it
 after adding an entry or changing an attribute (`--check` only reports whether the table is current).
 
@@ -44,6 +51,7 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | *All* | *(4/**109**)* | *(0/**27**)* | *(0/**7**)* | *(4/**143**)* |
 
 Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/decisions_table.py`.
+In effect: 104 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -54,6 +62,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process | checks | design | code | examples
 - **Kind:** output | execution | mixed
 - **Human review:** false
+- **In effect:** yes | partly (what, replaced by D-NNNN) | no (replaced by D-NNNN)
 - **Date:** YYYY-MM-DD
 - **Decided by:** agent label (model)
 - **Tasks:** tasks/NNNN-slug.md
@@ -69,12 +78,13 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** partly (the orchestrator's git worktree replaced by D-0007: it works in the main checkout with jj; subagent git worktrees replaced by jj workspaces under `.worktrees/`, D-0024)
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0001-package-skeleton.md
-- **Decision:** The working branch is `attempt-003`, off `main` at `18fae58`. The orchestrator's own
-  checkout of it lives at `.claude/worktrees/attempt-003` (gitignored), not in the user's main
-  checkout. Subagent worktrees go under `.worktrees/` as the handover says.
+- **Decision:** The working branch is `attempt-003`, off `main` at `18fae58`. ~~The orchestrator's own~~
+  ~~checkout of it lives at `.claude/worktrees/attempt-003` (gitignored), not in the user's main~~
+  ~~checkout.~~ (superseded by D-0007) Subagent worktrees go under `.worktrees/` as the handover says.
 - **Alternatives:** Switch the user's main checkout to `attempt-003`.
 - **Why:** The orchestrator runs as a background session and must not disturb the user's working
   copy, which stays on `main`.
@@ -84,11 +94,12 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** partly (checks as shell functions in one file per waypoint replaced by D-0011 item 1: one standalone script per check)
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0002-check-script.md
-- **Decision:** `scripts/check.sh` is a runner; each waypoint's checks are shell functions in
-  `scripts/checks/<waypoint>.sh`, registered with `register <ID> "<name>" <function>`. A waypoint's
+- **Decision:** `scripts/check.sh` is a runner; ~~each waypoint's checks are shell functions in~~
+  ~~`scripts/checks/<waypoint>.sh`, registered with `register <ID> "<name>" <function>`.~~ (replaced by D-0011 item 1) A waypoint's
   check file is added when work on that waypoint starts, so the runner always runs every waypoint
   reached so far. Full output of each check goes to `.build/check-logs/<ID>.log`. Repository
   scripts that need real parsing (TOML, checksums, git history) are Python 3.11+ using only the
@@ -103,6 +114,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** partly (rules 3 to 5: "since `main`" amended by D-0010 item 3 to the pinned commit `18fae58`; the lock itself was extended, not replaced, by D-0010, D-0011, D-0012 and D-0028)
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0003-test-lock.md
@@ -129,6 +141,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0004-task-validator.md
@@ -143,6 +156,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0006-push-and-tag-w00.md
@@ -160,6 +174,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0001-package-skeleton.md
@@ -172,6 +187,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** the user, in session; recorded by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0001-package-skeleton.md
@@ -192,6 +208,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0001-package-skeleton.md
@@ -205,6 +222,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0004-task-validator.md
@@ -223,6 +241,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** partly (point 7's "directories named `Fixtures`" replaced by D-0011 item 6; point 8's count file and "at least" replaced by D-0011 item 5; point 9 dropped by D-0011 item 4)
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00 (claude-sonnet) findings
 - **Tasks:** tasks/0007-harden-lock-after-review.md
@@ -243,12 +262,12 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   6. **Symlinks under `Tests/` or `scripts/` are rejected.**
   7. **Every `.swift` file under `Tests/` must be compiled by a test target** (checked against
      `swift package describe`), so `exclude:` in `Package.swift` cannot switch a test off.
-     Fixtures and golden files, including `.swift` ones, live in directories named `Fixtures`
-     under `Tests/`, where they are locked but not compiled.
-  8. **New check W00.7** runs `swift test` and requires at least the number of tests in
-     `scripts/checks/expected-test-count` (locked; raised whenever tests are locked).
-  9. **Required check IDs.** Each waypoint lists its IDs in `scripts/checks/<waypoint>.ids`.
-     `check.sh` fails if an ID listed now, or at any `w*-done` tag, is no longer registered.
+     ~~Fixtures and golden files, including `.swift` ones, live in directories named `Fixtures`~~
+     ~~under `Tests/`, where they are locked but not compiled.~~ (replaced by D-0011 item 6)
+  8. **New check W00.7** runs `swift test` and ~~requires at least the number of tests in~~
+     ~~`scripts/checks/expected-test-count` (locked; raised whenever tests are locked).~~ (replaced by D-0011 item 5)
+  9. ~~**Required check IDs.** Each waypoint lists its IDs in `scripts/checks/<waypoint>.ids`.~~
+     ~~`check.sh` fails if an ID listed now, or at any `w*-done` tag, is no longer registered.~~ (dropped by D-0011 item 4)
   10. **W00.6** also requires the pushed branch to contain the tag's commit; the output of
       `git ls-remote --tags origin` is saved as evidence when a waypoint is tagged.
 - **Alternatives:** Tag W00 as reviewed and record the gaps as accepted risks.
@@ -261,6 +280,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00b (claude-sonnet) findings
 - **Tasks:** tasks/0007-harden-lock-after-review.md
@@ -306,6 +326,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w00b (claude-sonnet) findings
 - **Tasks:** tasks/0007-harden-lock-after-review.md
@@ -341,15 +362,16 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** no (replaced by D-0024)
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0009-w01-checks-and-launch-helper.md, tasks/0010-spike-yiddish-names.md
-- **Decision:** For W01, two subagents work at the same time in the main checkout: `spike-w01`
-  (opus) owns `Spikes/`, `Sources/`, `Plugins/` and `Package.swift`; `checks-w01` (sonnet) owns
-  only new files `scripts/checks/W01.*.sh` and `scripts/launch-app.sh`. Neither runs a
-  state-changing jj or git command; the orchestrator commits each agent's paths separately
-  (`jj commit <paths>`). The checks agent writes from the contract (`Spikes/README.md`) and may
-  not edit fixtures; the fixtures agent may not edit checks.
+- **Decision:** ~~For W01, two subagents work at the same time in the main checkout: `spike-w01`~~
+  ~~(opus) owns `Spikes/`, `Sources/`, `Plugins/` and `Package.swift`; `checks-w01` (sonnet) owns~~
+  ~~only new files `scripts/checks/W01.*.sh` and `scripts/launch-app.sh`. Neither runs a~~
+  ~~state-changing jj or git command; the orchestrator commits each agent's paths separately~~
+  ~~(`jj commit <paths>`). The checks agent writes from the contract (`Spikes/README.md`) and may~~
+  ~~not edit fixtures; the fixtures agent may not edit checks.~~ (replaced by D-0024)
 - **Alternatives:** A jj workspace per agent (the user left workspaces "tbd", D-0007); running
   the two one after the other.
 - **Why:** The paths do not overlap, so the earlier attempts' collisions (two workers editing
@@ -361,6 +383,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** no (the provisional decision was corrected by D-0020 item 1 and settled by D-0022; "the orchestrator picks" in the last line withdrawn by D-0020 item 1)
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from spike-w01 (claude-opus) findings
 - **Tasks:** tasks/0010-spike-yiddish-names.md, tasks/0017-decide-module-name-mechanism.md
@@ -371,10 +394,10 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   `-module-alias ״יסוד=_יסוד`, which in SwiftPM needs `unsafeFlags`. Tried and failed: no
   flags; `-module-name ״…` on the library; that plus an alias; SwiftPM's own `moduleAliases:`;
   the old native build system. Details: `evidence/W01/spike-report.md`.
-- **Decision (provisional):** W01.1 and W01.2 are met as written, through `-module-alias`: a
-  second target does import the module by its Yiddish name, and the check log prints the real
-  module name and the flags so nothing is hidden. The mechanism the real system uses is **not**
-  settled here; it is task 0017, to be decided before W04 builds real Mode B.
+- **Decision (provisional):** ~~W01.1 and W01.2 are met as written, through `-module-alias`: a~~
+  ~~second target does import the module by its Yiddish name, and the check log prints the real~~
+  ~~module name and the flags so nothing is hidden. The mechanism the real system uses is **not**~~
+  ~~settled here; it is task 0017, to be decided before W04 builds real Mode B.~~ (corrected by D-0020 item 1; settled by D-0022)
 - **Why this is flagged:** the design doc says `אימפּאָרט ״יסוד` "compiles as `import ״יסוד` in
   Mode C with no translation". That is only true with the alias flag on every importing target.
   The options, for the user:
@@ -397,6 +420,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** spike-w01 (claude-opus) and checks-w01 (claude-sonnet); recorded by orchestrator
 - **Tasks:** tasks/0011-spike-build-plugin.md, tasks/0013-spike-xcode-apps.md,
@@ -431,6 +455,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0013-spike-xcode-apps.md, tasks/0014-review-tag-w01.md
@@ -449,6 +474,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 7's "a maqaf marks a case hump only" and choice 7 of `evidence/W02/design-report.md`, a lexicon word holds no maqaf, replaced by D-0144 item 2; item 6 and choice 13 of the report, final forms applied mechanically, amended by D-0144 item 1: an entry may be canonically non-final)
 - **Date:** 2026-11-28
 - **Decided by:** design-w02 (claude-opus); reviewed and accepted by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0019-w02-design.md
@@ -473,7 +499,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   6. **Final forms apply mechanically to bare letters only**; a pointed last letter is left
      alone (see the gap below).
   7. **Word splitting** of English names is defined exactly (underscores, digit runs, acronym
-     runs, humps); a maqaf marks a case hump only.
+     runs, humps); ~~a maqaf marks a case hump only.~~ (replaced by D-0144 item 2)
   8. **W02.6 is read as applying to the dictionary name maps** (namespace + declaration
      signature), not to lexicon words, because the design explicitly lets several English words
      share one Yiddish word.
@@ -492,6 +518,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), reported by impl-w02 (claude-opus)
 - **Tasks:** tasks/0025-fix-w02-1-sweep-count.md
@@ -517,6 +544,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** impl-w02 (claude-opus); recorded by orchestrator after the W02 review found
   them unrecorded
@@ -547,6 +575,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w02 (claude-opus) findings
 - **Tasks:** tasks/0017-decide-module-name-mechanism.md and tasks 0026–0032
@@ -579,6 +608,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 5: the 114 spellings are 115 since D-0029, and a compound keyword may also be an entry of its own, D-0144 item 3; item 10's rule for a literal `/(` and choice 7 of `evidence/W03/design-report.md` replaced by D-0144 item 6; choice 12 of the report, a keyword's word shared with another English word is only reported, replaced by D-0144 item 8)
 - **Date:** 2026-11-28
 - **Decided by:** design-w03 (claude-opus); reviewed and accepted by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0033-w03-design.md
@@ -600,7 +630,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      (`Sources/GikhCore/Generated/CompiledKeywordTable.swift`), written by
      `gikh lexicon --keyword-table lexicon`, with a check that it is current. A build plugin
      was rejected (the `gikh` tool is itself built by a plugin in consumers' builds).
-  5. **The table covers a fixed list of 114 keyword spellings.** Compound, capitalized and `#`
+  5. **The table covers a fixed list of ~~114~~ (115 since D-0029) keyword spellings.** Compound, capitalized and `#`
      keywords are built from lexicon words by W02's name conversion (`willSet` = will + set,
      `Self` = ״ + self); the lexicon needs no new fields.
   6. **Canonical and suggested words both feed the table**, canonical first; each row records
@@ -618,9 +648,9 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      become painful (W09 or later).
   10. **Provisional rules for two contradictions in the design doc** (questions 1 and 2 for the
       user; no locked W03 test depends on them): Mode B regex literals are written only in the
-      extended form `#/…/#`, because a bare `/…/` cannot be told from a flipped key path; and a
-      literal `/(` in string text must be written with an escape, because `/(` is the flipped
-      interpolation.
+      extended form `#/…/#`, because a bare `/…/` cannot be told from a flipped key path; ~~and a~~
+      ~~literal `/(` in string text must be written with an escape, because `/(` is the flipped~~
+      ~~interpolation.~~ (replaced by D-0144 item 6)
 - **Gaps found in the design doc:** listed in the report (ten items), among them: the bidi rule
   cannot hold for line comments or for lines inside multi-line strings and comments (a W05
   matter), and where attributes such as `@escaping` are translated.
@@ -633,6 +663,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** the user, in session ("for module names, if the suggestion is 0 cost at
   runtime, do it"); recorded by orchestrator (claude-fable-5-2)
@@ -664,6 +695,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0014-review-tag-w01.md, tasks/0023-review-tag-w02.md
@@ -687,6 +719,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** the user, in session ("use jj workspaces for parallelism"); recorded by
   orchestrator (claude-fable-5-2)
@@ -706,6 +739,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 8 reversed by D-0029)
 - **Date:** 2026-11-28
 - **Decided by:** impl-w03 (claude-opus); recorded by orchestrator (claude-fable-5-2) after
   reviewer-w03 (claude-opus) found them unrecorded
@@ -731,10 +765,10 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   7. **`SlashFlip.toModeB` converts a Mode C bare regex literal as if its slashes were
      division** (`/abc/` becomes `\abc\`), silently. Under the provisional rule for question B1
      this should be reported instead; fixing it waits for the user's answer to B1 (task 0042).
-  8. **The drafted suggestion for `nonsending` lost its `keyword: true` flag** (by the
-     orchestrator): it is a real Swift 6.2 keyword, but not one of the 114 spellings the design
-     pins, and the flag made the real keyword table impossible to generate. Adding it to the
-     list is a lock change (task 0038).
+  8. ~~**The drafted suggestion for `nonsending` lost its `keyword: true` flag** (by the~~
+     ~~orchestrator): it is a real Swift 6.2 keyword, but not one of the 114 spellings the design~~
+     ~~pins, and the flag made the real keyword table impossible to generate. Adding it to the~~
+     ~~list is a lock change (task 0038).~~ (reversed by D-0029)
   9. **Build cost, measured** (the acceptance point of task 0035): a clean debug build of the
      root package takes 20 s with swift-syntax; a clean `Spikes/plugin-hello` build 21 s; a
      clean `Spikes/xcode-hello/build.sh` 32 s. A full `check.sh` run now takes roughly ten
@@ -755,6 +789,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2). **Tentative**: the user was away; to be reviewed
   after the attempt.
@@ -784,6 +819,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0014-review-tag-w01.md, tasks/0023-review-tag-w02.md,
@@ -822,6 +858,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), prepared by prep-lockchg (claude-opus)
 - **Tasks:** tasks/0008-reject-shallow-repository.md, tasks/0032-lock-spike-fixtures.md
@@ -892,6 +929,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), prepared by prep-lockchg (claude-opus)
 - **Tasks:** tasks/0038-nonsending-keyword.md
@@ -931,6 +969,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** design-w04 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (marked below).
@@ -982,6 +1021,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2), from spike-0018's investigation
   (`evidence/W04/0018-warning-investigation.md`). **Tentative**: the SwiftPM half is a question
@@ -1014,6 +1054,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-28
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0047-w04-checks.md, tasks/0046-w04-implementation.md
@@ -1037,6 +1078,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 4: the umbrella module ביבליאָטעק and choice 30 of `evidence/W07/design-report.md` replaced by D-0143; item 4's import in every Mode C file and choice 9 of the report replaced by D-0044 item 5; choice 28 of the report, wrapper modules in Swift 6 mode, replaced by D-0061 item 1; choice 7 of the report, `Self.` as the receiver, amended by D-0058 for static members of classes)
 - **Date:** 2026-11-28
 - **Decided by:** design-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** throughout: several points are the user's to judge (`QUESTIONS.md` D1–D8).
@@ -1056,8 +1098,8 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      extensions, one member per extension block, every call fully qualified, in a fixed order
      so regeneration is byte-identical (items 7, 10, 11).
   4. **Modules:** one Yiddish-named wrapper module per configured framework group
-     (`bibliotek/config.yaml`), plus the umbrella ביבליאָטעק; B→C adds an import of the
-     standard-library wrapper to every Mode C file, as Swift implicitly imports `Swift`
+     (`bibliotek/config.yaml`), ~~plus the umbrella ביבליאָטעק;~~ (replaced by D-0143) ~~B→C adds an import of the~~
+     ~~standard-library wrapper to every Mode C file, as Swift implicitly imports `Swift`~~ (replaced by D-0044 item 5)
      (items 4, 9, 30).
   5. **Dictionary 2** reaches B→C as the generator's manifest, compiled into the `gikh` binary;
      a check derives the same mapping from the generated sources and requires equality
@@ -1085,6 +1127,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0063-w07-locked-tests.md, tasks/0048-review-tag-w04.md, tasks/0056-gui-queue.md
@@ -1110,6 +1153,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 6 amended by D-0043 item 1: C→B also restores the `#` + word keywords)
 - **Date:** 2026-11-29
 - **Decided by:** design-w05 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (`QUESTIONS.md` E1–E7).
@@ -1155,6 +1199,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-w04's findings (claude-opus)
 - **Tasks:** tasks/0046-w04-implementation.md, tasks/0018-no-rule-to-process-gikh-warning.md
@@ -1203,6 +1248,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from a note in review 9
 - **Tasks:** tasks/0046-w04-implementation.md, tasks/0048-review-tag-w04.md
@@ -1229,6 +1275,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** impl-w04 (claude-opus), accepted by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0046-w04-implementation.md, tasks/0016-plugin-output-name-collisions.md
@@ -1264,6 +1311,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w04's findings S1 and S2
   (`evidence/W04/review.md`). **Tentative** for item 2, which changes a rule of the W04 design.
@@ -1300,6 +1348,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** design-w08 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (`QUESTIONS.md` F1–F5).
@@ -1345,6 +1394,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (choice 11 of `evidence/W06/design-report.md`, `/(` in string text rewritten as `\u{2F}(`, replaced by D-0144 item 6; the bare-regex half of that choice stands)
 - **Date:** 2026-11-29
 - **Decided by:** design-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (`QUESTIONS.md` G1–G6).
@@ -1407,6 +1457,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from the W05 design (D-0035 item 8) and
   impl-w05's work (claude-opus)
@@ -1447,6 +1498,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** impl-w05 (claude-opus), accepted by orchestrator (claude-fable-5-2)
 - **Tasks:** tasks/0071-w05-implementation.md, tasks/0070-w05-checks.md,
@@ -1484,6 +1536,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 6 changed by D-0056 item 12)
 - **Date:** 2026-11-29
 - **Decided by:** design-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** throughout, as D-0033 (`QUESTIONS.md` D9–D12).
@@ -1511,7 +1564,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      Mode C. Every placement inside the Mode C file either does not compile or breaks "Mode B
      line L is Mode C line L + 1" (item 11). This replaces D-0033 item 4's "adds an import to
      every Mode C file".
-  6. **W04's built-in fallback table is computed from the generator's manifest** (item 12).
+  6. ~~**W04's built-in fallback table is computed from the generator's manifest** (item 12).~~ (changed by D-0056 item 12)
 - **What it asks of other waypoints:** W04's plugin and `gikh compile` write the implicit-imports
   file and reject a `.gikh` file of that name; B→C writes the `fallback` entries of item 4; the
   held W07 tests and check scripts are amended by their authors before they are locked (the
@@ -1526,6 +1579,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w05's finding F1
   (`evidence/W05/review.md`). **Tentative**: this is a question about the language for the user
@@ -1560,6 +1614,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** impl-0075 (claude-opus), accepted by orchestrator (claude-fable-5-2); the rule
   itself comes from the W06 design (D-0041) and the W05 review (finding F2)
@@ -1591,6 +1646,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), on a question from impl-w06 (claude-opus);
   tentative, to be revisited with the user after the first build
@@ -1619,6 +1675,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-0085's finding (claude-opus)
 - **Tasks:** tasks/0085-fmt-must-not-create-keywords.md
@@ -1649,6 +1706,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-0085's report (claude-opus);
   tentative with D-0045 (`QUESTIONS.md` E8)
@@ -1672,6 +1730,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2); fix prepared by checks-w05 (claude-sonnet),
   the script's author
@@ -1701,6 +1760,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w06's findings F1, F2 and F4
   (`evidence/W06/review.md`); items 1–5 follow D-0045 and are tentative with it
@@ -1735,6 +1795,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** impl-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2) after the
   independent review (`evidence/W06/review.md`, F3)
@@ -1762,6 +1823,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** impl-w06 (claude-opus), accepted by orchestrator (claude-fable-5-2); tentative
   with D-0045 (`QUESTIONS.md` E8)
@@ -1787,6 +1849,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w06's finding R2
   (`evidence/W06/review-2.md`); tentative, a question about project lexicons for the user
@@ -1809,6 +1872,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-w07's finding (claude-opus)
 - **Tasks:** tasks/0064-w07-implementation.md
@@ -1843,6 +1907,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** impl-w07 (claude-opus), accepted by orchestrator (claude-fable-5-2); the
   independent review of W07 is still to come and may reopen any of them
@@ -1894,6 +1959,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 1 replaced by D-0061 item 2)
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's findings F2, F3, F4 and
   F1 (`evidence/W07/review.md`); item 1 is tentative and for the user: it uses an attribute
@@ -1901,11 +1967,11 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Tasks:** tasks/0105-w07-review-must-fix.md
 - **Decision:** "renames only" also means that importing ביבליאָטעק changes nothing for code
   that does not use a Yiddish name. As built, it does: `Text("a")` no longer compiles.
-  1. Every forwarding wrapper (function, initializer, subscript, property) is declared
-     `@_disfavoredOverload`, so that where a call fits both the original and its wrapper the
-     compiler takes the original; a call that writes a Yiddish name or label fits only the
-     wrapper. Where the original itself is disfavored, or where this does not settle a call,
-     the wrapper is not generated and the symbol gets the reason `unsupported-feature`.
+  1. ~~Every forwarding wrapper (function, initializer, subscript, property) is declared~~
+     ~~`@_disfavoredOverload`, so that where a call fits both the original and its wrapper the~~
+     ~~compiler takes the original; a call that writes a Yiddish name or label fits only the~~
+     ~~wrapper. Where the original itself is disfavored, or where this does not settle a call,~~
+     ~~the wrapper is not generated and the symbol gets the reason `unsupported-feature`.~~ (replaced by D-0061 item 2)
   2. A symbol that two interfaces of a module declare is one symbol also when the two differ
      only in an ownership word (`__shared`, `__owned`, `borrowing`, `consuming` on a
      parameter); the generator refuses to write the same wrapper twice, and deriving
@@ -1929,6 +1995,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from tests-w07's finding while writing the
   tests of task 0105 (`evidence/W07/0105-tests-report.md`)
@@ -1954,6 +2021,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 2 reverted by D-0062 item 2; item 3's new step replaced by D-0062 item 3; item 1's placement holds only where D-0061 item 2 puts the attribute)
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by tests-w07 (claude-opus), the
   author of all four files
@@ -1970,19 +2038,19 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      `@_transparent public` or `public`, after any attribute lines copied from the original,
      exactly once, and on no other line. This placement is what the locked `W07_8_` tests and
      step 4 of check W07.8 enforce.
-  2. **The expected files.** Six locked W07 tests compare the generator's output byte for
-     byte with two expected wrapper files that had no attribute; no generator could satisfy
-     them and D-0057. Seventeen lines change (13, 2, and the 2 lines of `W07_4_Senses.swift`
-     that look a wrapper line up by its text); each only gains the prefix. No line is added or
-     removed and no assertion changes; the tests now also pin the attribute.
+  2. ~~**The expected files.** Six locked W07 tests compare the generator's output byte for~~
+     ~~byte with two expected wrapper files that had no attribute; no generator could satisfy~~
+     ~~them and D-0057. Seventeen lines change (13, 2, and the 2 lines of `W07_4_Senses.swift`~~
+     ~~that look a wrapper line up by its text); each only gains the prefix. No line is added or~~
+     ~~removed and no assertion changes; the tests now also pin the attribute.~~ (reverted by D-0062 item 2)
   3. **Check W07.8.** Its sweep for label-free initializer calls looked for lines beginning
      `@_transparent public … init`; with the placement of item 1 it matched nothing and passed
      having tested nothing (found by the reviewer; the script had been locked an hour earlier,
      before anyone asked whether it survives the fix it checks). The pattern accepts the
      prefix; the sweep fails below 50 wrappers considered or 6 calls synthesised (87 and 11
-     today). A new step requires the attribute, placed as in item 1, on every forwarding
-     declaration of the generated library (719 today, counted the same by the reviewer's own
-     scanner) and refuses a wrapper of an original that is itself disfavored. Every other
+     today). ~~A new step requires the attribute, placed as in item 1, on every forwarding~~
+     ~~declaration of the generated library (719 today, counted the same by the reviewer's own~~
+     ~~scanner) and refuses a wrapper of an original that is itself disfavored.~~ (replaced by D-0062 item 3) Every other
      step is byte-identical.
 - **Alternatives:** the attribute on a line of its own (four locked test files change instead
   of one); a generator switch that omits the attribute under test (special-casing).
@@ -1997,6 +2065,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (its 84 symbols narrowed to 22 by D-0061 item 2, see D-0065; they are recorded in the manifest since D-0084 item 3)
 - **Date:** 2026-11-29
 - **Decided by:** orchestrator (claude-fable-5-2), from impl-w07's report on task 0105; a
   question for the user (`QUESTIONS.md` H7)
@@ -2027,13 +2096,14 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 2 amended by D-0084 item 5 and narrowed for `@autoclosure` by D-0074 item 4; item 1's "every framework today except ObjectiveC" corrected by D-0062 item 4)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's second review
   (`evidence/W07/review-2.md`, G1 and G2); tentative with D-0057, question H7
 - **Tasks:** tasks/0108-w07-review-2.md, tasks/0107-fallback-disfavored-original.md
 - **Decision:**
   1. **Language mode.** A wrapper module is built in the language mode of the framework
-     interface it wraps (mode 5 for every framework today except ObjectiveC), set per target in
+     interface it wraps ~~(mode 5 for every framework today except ObjectiveC)~~ (corrected by D-0062 item 4), set per target in
      `Package.swift` by the generator's manifest. Built in Swift 6 mode, a wrapper's parameter
      of type `@MainActor () -> Void` demanded a Sendable closure where the original does not,
      so a Yiddish call refused what the English call accepts.
@@ -2065,6 +2135,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by tests-w07 (claude-opus), the
   author of all six files
@@ -2117,6 +2188,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by checks-w07 (claude-sonnet), the
   author of both scripts
@@ -2154,6 +2226,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 4 withdrawn by D-0077)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from tests-w08's report
   (`evidence/W08/tests-update-report.md` §6) on bringing the held W08 tests up to the head
@@ -2168,10 +2241,10 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      and signature only. The API is `ScanReport.yamlText(selection:)`.
   3. The fixture package of check W08.3's build step uses a copy of the wrapper whose name is
      spelled as `gikh fmt` writes it (`אַדרעס`), not the plan's unpointed one.
-  4. (Tentative; for the user with F1.) `gikh lexicon --add <english> <yiddish>` stores the
-     Yiddish as written, after normalization, as D-0047 says of project dictionaries, and
-     prints a note when the spelling table would write the word differently in Mode B. It
-     refuses the word when adding it would merge two entries after respelling (D-0054).
+  4. ~~(Tentative; for the user with F1.) `gikh lexicon --add <english> <yiddish>` stores the~~
+     ~~Yiddish as written, after normalization, as D-0047 says of project dictionaries, and~~
+     ~~prints a note when the spelling table would write the word differently in Mode B. It~~
+     ~~refuses the word when adding it would merge two entries after respelling (D-0054).~~ (withdrawn by D-0077)
   5. W06's `CompilerIndexOccurrence` and W08's `IndexOccurrence` stay two public types over
      the one internal reader (`IndexStoreLibrary`), as W06 left them; task 0079's "one reader"
      is met at that level.
@@ -2187,6 +2260,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (the open point, error or warning, settled by D-0084 item 4; "reports the family as incomplete" replaced by D-0084 items 1 to 3: completed, withheld together, or recorded)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from reviewer-w07's third review
   (`evidence/W07/review-3.md`, H1 and H3); tentative, for the user with H7
@@ -2199,9 +2273,9 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   one base name on one type that a single call shape can reach form a family; the generator
   wraps a family whole, and when it cannot (a member is not selected, lacks words, or is one
   of the 22 overloads D-0061 leaves unwrapped), it reports the family as incomplete, by name,
-  in the manifest and in `gikh bridge`'s output. Whether an incomplete family is an error or
-  a warning is decided with the tests of task 0110; until then nothing changes in the
-  library, and the eleven families the reviewer found are a known limit. Also: the 22
+  in the manifest and in `gikh bridge`'s output. ~~Whether an incomplete family is an error or~~
+  ~~a warning is decided with the tests of task 0110; until then nothing changes in the~~
+  ~~library, and the eleven families the reviewer found are a known limit.~~ (settled by D-0084) Also: the 22
   overloads D-0061 leaves unwrapped are listed in the manifest (they are overloads of symbols
   whose other overloads are wrapped, so no symbol count shows them); task 0107 is about
   those 22, no longer about 84.
@@ -2217,19 +2291,20 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** no (withdrawn by D-0067)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); the exact encoding is fixed by the tests of
   task 0016
 - **Tasks:** tasks/0016-plugin-output-name-collisions.md
-- **Decision:** the plugin writes each `.gikh` file's Mode C as `<base name>.swift` in its work
-  directory (D-0015 item 3), so `A/x.gikh` and `B/x.gikh` in one target overwrite each other.
-  The generated file's name is now derived from the `.gikh` file's path relative to the
-  target's directory, by an encoding that gives two different paths two different names
-  whatever characters the folder names hold, and is the same on every build. A file directly
-  in the target's directory keeps `<base name>.swift`, as the locked W04 tests and fixtures
-  expect. The source map sits beside it under the same name. Diagnostics are unaffected:
-  they name the `.gikh` file through the line directive. `gikh transpile-for-build` given an
-  output directory follows the same rule; given an output file it writes that file.
+- **Decision:** ~~the plugin writes each `.gikh` file's Mode C as `<base name>.swift` in its work~~
+  ~~directory (D-0015 item 3), so `A/x.gikh` and `B/x.gikh` in one target overwrite each other.~~
+  ~~The generated file's name is now derived from the `.gikh` file's path relative to the~~
+  ~~target's directory, by an encoding that gives two different paths two different names~~
+  ~~whatever characters the folder names hold, and is the same on every build. A file directly~~
+  ~~in the target's directory keeps `<base name>.swift`, as the locked W04 tests and fixtures~~
+  ~~expect. The source map sits beside it under the same name. Diagnostics are unaffected:~~
+  ~~they name the `.gikh` file through the line directive. `gikh transpile-for-build` given an~~
+  ~~output directory follows the same rule; given an output file it writes that file.~~ (withdrawn by D-0067)
 - **Alternatives:** a hash of the path (unique, unreadable in build logs); mirroring the folder
   tree in the work directory (SwiftPM build-tool plugins must declare flat output files per
   command; nested outputs are possible but two targets' conventions differ between SwiftPM
@@ -2241,6 +2316,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's finding
   (`evidence/W04/0016-tests-report.md` §0)
@@ -2285,6 +2361,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 7 narrowed by D-0072 item 2)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from the implementers' report
   (`evidence/W08/implementation-report.md` §8; impl-w08 and impl-w08b, claude-opus)
@@ -2323,6 +2400,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 4's `Foundation.CGPoint y` corrected by D-0072 item 4)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the implementer's analysis
   (`evidence/W08/implementation-report.md` §7)
@@ -2359,6 +2437,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's recommendations
   (`evidence/W06/0091-tests-report.md` §2, §5, §6)
@@ -2397,6 +2476,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 6's last clause amended by D-0082 item 1; item 1's test of "found" tightened by D-0080 item 4 and D-0088 item 5)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's measured proposal
   (`evidence/W04/0104-tests-report.md` §1, §3, §6)
@@ -2419,8 +2499,8 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      from the compiled lexicon (`ModeCDictionaries.variadics`), not from a new manifest field.
   6. **The three fallback contexts** (`override`, `enum-case-pattern`, `variadic`) are applied
      by B→C as the report's §3 states, including: the English signature all candidates share
-     when no namespace decides; names the file declares itself are skipped; an override whose
-     differing label has no internal name is left Yiddish for the compiler to report.
+     when no namespace decides; names the file declares itself are skipped; ~~an override whose~~
+     ~~differing label has no internal name is left Yiddish for the compiler to report.~~ (amended by D-0082 item 1)
 - **Why:**
   - Option B is the only candidate under which a one-file program using wrapped names compiles
     with no extra flag after `swift build`, while the locked W01.5 and W04.7 hello programs
@@ -2439,6 +2519,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 1 narrowed to base names by D-0077 item 2 and made exact by D-0083 item 3)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the independent review
   (`evidence/W08/review.md` F1, F2, F3, F5)
@@ -2466,6 +2547,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the design agent's plan
   (`docs/w09-test-plan.md`; report `evidence/W09/design-report.md`; design-w09, claude-opus)
@@ -2509,6 +2591,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's report
   (`evidence/W07/0106-tests-report.md`)
@@ -2544,6 +2627,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2); prepared by colour-0111 (claude-opus), who
   took over from the retired author of the W04 checks
@@ -2577,6 +2661,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 1's last sentence corrected by D-0083 item 5; item 4 amended by D-0083 item 4 and D-0086)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), on the tests author's report
   (`evidence/W08/0116-tests-report.md` §4, §6)
@@ -2587,8 +2672,8 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      respelling (D-0064 item 4). With a lexicon the compiled spelling table was generated from,
      neither can happen: the compiled table is byte-identical to one regenerated from
      `lexicon/`, and no lexicon word is a recorded variant. They fire only with a lexicon the
-     tool was not built from. `--lexicon` on a foreign lexicon is still refused by D-0054's own
-     check.
+     tool was not built from. ~~`--lexicon` on a foreign lexicon is still refused by D-0054's own~~
+     ~~check.~~ (corrected by D-0083 item 5)
   2. D-0072 item 1 applies to the base name of an entry, not to its argument labels. A label
      that is a keyword's word is accepted: Swift's own labels are often keywords (`in:`, `for:`,
      `where:`), their Yiddish words are the keywords' words, and A→B writes labels by another
@@ -2598,7 +2683,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      table); the exit statuses and message prefixes the tests require; exact wording left to
      the implementer.
   4. **Order for W08's goldens:** the five apps' expected scan outputs are regenerated and
-     locked once, after both the library regeneration and the task 0116 fix have merged,
+     locked once, ~~after both the library regeneration and the task 0116 fix have merged,~~ (amended by D-0083 item 4 and D-0086)
      because the fix removes the rows that come from argument labels (D-0072 item 4). `w08-done`
      follows that lock and a full check.
 - **Why:** item 1: code that cannot run cannot be tested, and the note was also wrong for a
@@ -2610,6 +2695,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 1 corrected by D-0080 items 1 and 3)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (claude-fable-5-2), from the implementer's report
   (`evidence/W04/0104-implementation-report.md` §2; impl-0104, claude-opus)
@@ -2639,6 +2725,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** examples
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** the user, on seeing the launch screenshots of the English originals ("the
   apps aren't also RTL, namely the sidebar is still on the left side, and not flipped, which
@@ -2663,6 +2750,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), on the independent review
   `evidence/W04/0104-review.md` (accept with follow-ups, no must-fix)
@@ -2690,6 +2778,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 5 withdrawn by D-0083 item 1; item 6 widened by D-0083 item 2; item 2 made exact by D-0083 item 3)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W08/0116-implementation-report.md` §5
 - **Tasks:** tasks/0116-w08-review-follow-ups.md; applies D-0072, D-0074 F5, D-0077
@@ -2704,8 +2793,8 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
      `add` tests keep their inputs.
   4. `gikh audit` exits 2 whenever no Mode C file is found under `--compiled`, whatever the
      cause; the wording is the implementer's.
-  5. For the audit's initializer rows: an unlabelled first trailing closure must start on the
-     line of the call or its `)`; later labelled closures may follow on later lines.
+  5. ~~For the audit's initializer rows: an unlabelled first trailing closure must start on the~~
+     ~~line of the call or its `)`; later labelled closures may follow on later lines.~~ (withdrawn by D-0083 item 1)
   6. The syntactic scan unwraps a generic specialization only at the callee or member base; a
      module-qualified one (`Swift.Array<Int>(…)`) is still not seen. Known gap.
 - **Known doubt:** item 1 rests on how Swift 6.4.2's index records property uses; a toolchain
@@ -2717,6 +2806,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W09/btoc-tests-report.md` §6
 - **Tasks:** the W09 B→C lane (docs/w09-test-plan.md P7 to P12); amends D-0071 item 6
@@ -2756,6 +2846,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 4 amended by D-0086)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), on the independent review
   `evidence/W08/0116-review.md` (accept with follow-ups, no must-fix)
@@ -2784,6 +2875,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (item 5 applied more narrowly by D-0106 choice 2)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W07/0110-tests-report.md`
 - **Tasks:** tasks/0110-yiddish-call-takes-a-sibling-overload.md, 0107 (recording half), 0122,
@@ -2823,6 +2915,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative)
 - **Tasks:** 0119, 0121; amends D-0083 item 4
@@ -2844,6 +2937,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W09/btoc-tests-report.md` §7
 - **Tasks:** tasks/0120-0104-review-follow-ups.md; applies D-0080
@@ -2870,6 +2964,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** examples
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W09/rtl-report.md` and its screenshots,
   which the orchestrator looked at; settles the mechanism D-0079 left open
@@ -2899,6 +2994,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-20-d0087.md`
@@ -2922,6 +3018,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** mixed
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W08/0121-tests-report.md` §5
 - **Tasks:** tasks/0121-0116-review-follow-ups.md; 0106, 0110
@@ -2949,6 +3046,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** partly (item 1's cap of four heavy builds narrowed by D-0094 to about two lanes, then by D-0110 and D-0134 to one)
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W00/parallel-builds-report.md` (task
   0112), after the user asked that unexplained failures be understood and that nothing block
@@ -2966,7 +3064,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
     editor watching `.worktrees/` are suspected, not measured.
   - 4 clean builds at once take 1.25 times as long as one; 6 take 1.8 times.
 - **Decision:**
-  1. At most 4 heavy builds at once and at most 2 full check runs at once. Lanes that read,
+  1. ~~At most 4 heavy builds at once~~ (narrowed by D-0094, D-0110 and D-0134) and at most 2 full check runs at once. Lanes that read,
      write tests or review do not count until they build; the orchestrator staggers the
      builders.
   2. Disk budget per building lane: about 1 GB for the build, up to 4 GB transient during a
@@ -2982,6 +3080,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30 (number reserved earlier; applied with the task 0106 merge)
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-17-d0075.md`
@@ -3002,6 +3101,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W07/0106-implementation-report.md`
 - **Tasks:** tasks/0106-w07-review-should-fix.md; applies D-0074
@@ -3030,6 +3130,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30
 - **Decided by:** orchestrator (tentative), from `evidence/W08/0121-implementation-report.md` §5
 - **Tasks:** tasks/0121-0116-review-follow-ups.md; applies D-0083, D-0090
@@ -3061,14 +3162,15 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** no (replaced by D-0110: one lane; later counts in D-0121, D-0128 and D-0134)
 - **Date:** 2026-12-01
 - **Decided by:** the user ("When you come back, throttle yourself a bit"), after the usage
   allowance ran out and cut off every lane for the fourth time in a day; the number is the
   orchestrator's reading of "a bit"
 - **Replaces:** the earlier "limits removed, go hardcore"; narrows D-0091's cap of four builds
-- **Decision:** about two working lanes run at a time, on the critical path; reviewers and tests
-  authors count. The rest wait in the order written in PROGRESS.md. Briefs ask for economy: no
-  exploratory work beyond the task, one build at a time.
+- **Decision:** ~~about two working lanes run at a time, on the critical path; reviewers and tests~~
+  ~~authors count. The rest wait in the order written in PROGRESS.md. Briefs ask for economy: no~~
+  ~~exploratory work beyond the task, one build at a time.~~ (replaced by D-0110)
 - **Order now:** (1) the W09 B→C lane finishes its rebase and regeneration, then merges;
   (2) the W08 goldens' final regeneration, lock and `w08-done`; then (3) the W09 checks' fixes
   and their re-review; (4) the independent review of tasks 0106 and 0121; (5) the generator lane
@@ -3079,6 +3181,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** the orchestrator, on the re-review's finding R1
   (`evidence/W09/checks-rereview.md`)
@@ -3108,6 +3211,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-11-30 (reviewed), applied 2026-12-01 with the W09 B→C merge
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-locks (claude-opus), independent; `evidence/W00/review-19-d0085.md`
@@ -3132,6 +3236,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (choice 2 amended by D-0116)
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (impl-w09-btoc), accepted by the orchestrator; full text in
   `evidence/W09/btoc-implementation-report.md` §4
@@ -3139,7 +3244,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   1. The build plugin's prepass declares a Swift stamp `.GikhTargetFacts.swift` and passes the
      facts in `.GikhTargetFacts.txt`; both are dot files because check W04.10 fixes what else a
      work directory may hold. `gikh target-facts --stamp` writes both only when they change.
-  2. `to-hybrid` never runs the prepass; it takes `--target-facts`. `gikh compile` always runs it.
+  2. ~~`to-hybrid` never runs the prepass; it takes `--target-facts`.~~ (amended by D-0116) `gikh compile` always runs it.
   3. `gikh compile` with several files names each `<stem>.swift` (top-level code belongs in
      `main.gikh`) and accepts directories; `gikh target-facts` takes `--fallbacks`.
   4. Which fallback-table entries the manifest overrides (D-0082 item 3 made precise): an entry
@@ -3177,6 +3282,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** mixed
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on the independent review (reviewer-0106-0121;
   `evidence/W07/0106-review.md`, `evidence/W08/0121-review.md`; both AGREES WITH FOLLOW-UPS)
@@ -3204,6 +3310,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** mixed
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on the independent review (reviewer-btoc;
   `evidence/W09/btoc-review.md`, AGREES WITH FOLLOW-UPS)
@@ -3230,6 +3337,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator; reviewed three times by reviewer-w09-checks
   (`evidence/W09/checks-prelock-review.md`, `evidence/W09/checks-rereview.md`: VERDICT: LOCK)
@@ -3250,6 +3358,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** the tests author (tests-0134), accepted by the orchestrator;
   `evidence/W09/0134-tests-report.md` §4 and §5
@@ -3280,6 +3389,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (impl-0134), accepted by the orchestrator;
   `evidence/W09/0134-implementation-report.md` §4
@@ -3309,6 +3419,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** examples
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** the app integrator (examples-l6), accepted by the orchestrator;
   `evidence/W09/examples-skeleton-report.md` §2, §3 and §6
@@ -3347,6 +3458,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on a finding of the tests author of task 0130 (tests-0130)
 - **Finding:** task 0130 F2 ("`gikh scan` reports an app's own extension method as a framework
@@ -3387,6 +3499,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-21-d0104.md`
@@ -3412,6 +3525,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-22-d0105.md`
@@ -3442,6 +3556,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (gen-0110), accepted by the orchestrator;
   `evidence/W07/0110-0125-implementation-report.md` §6 and §7
@@ -3472,6 +3587,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (choice 6 withdrawn by D-0109)
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (impl-0130), accepted by the orchestrator;
   `evidence/W08/0130-implementation-report.md` §6
@@ -3481,8 +3597,8 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   under `--compiled` skips dot directories, `.xcodeproj` directories and package manifests, so
   other checkouts under `.worktrees/` are not refused by mistake; the cost is that
   `--compiled <package>` does not check plugin outputs in `.build`, while `--compiled .build`
-  does; (5) and (6) how the syntactic path reads an extended type and matches own static
-  members; (7) `IndexStoreCompleteness` is public in GikhCore.
+  does; (5) and (6) how the syntactic path reads an extended type ~~and matches own static~~
+  ~~members~~ (choice 6 withdrawn by D-0109); (7) `IndexStoreCompleteness` is public in GikhCore.
 - **Known limit (D-0103):** two targets under one top-level directory of which only one was
   built are refused.
 
@@ -3491,6 +3607,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-23-d0108.md`
@@ -3561,6 +3678,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on the independent review (reviewer-gen;
   `evidence/W07/gen-round-review.md`, AGREES WITH FOLLOW-UPS, no must-fix)
@@ -3584,6 +3702,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** mixed
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **One lane:** the usage allowance ran out again at 10:14Z, under three hours after the reset,
@@ -3611,6 +3730,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** the tests author (tests-gen2), by measurement, accepted by the orchestrator;
   `evidence/W07/gen2-tests-report.md` §§2 to 4 and §11
@@ -3651,6 +3771,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** the implementer (impl-gen2), accepted by the orchestrator;
   `evidence/W07/gen2-implementation-report.md` §4 and §9
@@ -3686,6 +3807,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-24-d0112.md`
@@ -3710,6 +3832,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-25-d0113.md`
@@ -3732,6 +3855,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-d0104 (claude-fable), independent; `evidence/W00/review-26-d0114.md`
@@ -3787,6 +3911,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-01
 - **Decided by:** orchestrator, on review 25's follow-up
 - **Problem:** `gikh to-hybrid <dir>` without `--target-facts` runs silently with empty facts
@@ -3808,6 +3933,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** examples
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **Problem:** the tests author of task 0145 was cut off by the usage limit with its fixtures,
@@ -3842,6 +3968,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** examples
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the implementer's report (`evidence/W09/0145-impl-report.md`)
 - **Problem:** the implementation of D-0116 settled seven points the task left open.
@@ -3870,6 +3997,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator; the user opened the screen for the GUI checks
 - **Decision:** both tags are on `486d64c13e07`. At that commit, on a clean tree: every non-GUI
@@ -3890,6 +4018,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the diagnosis `evidence/W09/0146-diagnosis-report.md`
 - **Problem:** the Yiddish swiftdata app does not link. `SwiftUI.View.tag(_:includeOptional:)`
@@ -3928,19 +4057,21 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** no (four lanes narrowed to three by D-0128; the window ended, one lane since D-0134)
 - **Date:** 2026-12-02
 - **Decided by:** the user ("you can go faster during this usage limit window and the next one,
   until the reset at 8:20am pacific time, then back to slow pace"), 06:40Z
-- **Decision:** until 16:20Z (8:20am Pacific) up to four agent lanes run at once (the machine's
-  cap for heavy builds, D-0091). No new lane is started after about 15:30Z unless it is the only
-  one; from 16:20Z the rule of D-0110 (one lane) holds again. Every lane still writes its report
-  early, because a cut-off inside the window is still possible.
+- **Decision:** ~~until 16:20Z (8:20am Pacific) up to four agent lanes run at once (the machine's~~
+  ~~cap for heavy builds, D-0091). No new lane is started after about 15:30Z unless it is the only~~
+  ~~one; from 16:20Z the rule of D-0110 (one lane) holds again. Every lane still writes its report~~
+  ~~early, because a cut-off inside the window is still possible.~~ (replaced by D-0128 and D-0134)
 
 ## D-0122 — Tasks 0146 and 0155: the interface of the anchors and of the implicit imports; tests locked
 
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0146-0155-tests-report.md` §3)
 - **Problem:** D-0120 chose anchors in the app module and left their form open; task 0155 said
@@ -3984,6 +4115,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0151-tests-report.md`)
 - **Problem:** swift-frontend 6.4.2 crashes on the Mode C of swiftui and charts. Cause, confirmed
@@ -4017,6 +4149,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **Paths:** `scripts/examples/sil_parity.py`, `scripts/examples/parity.sh`, `Tests/tests.lock`
@@ -4055,6 +4188,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** mixed
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W08/0138-0141-review.md` (reviewer-0138,
   independent)
@@ -4078,6 +4212,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** no (amended by D-0131, superseded by D-0133, replaced by D-0139)
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W08/0163-tests-report.md`)
 - **Problem:** D-0125, finding F1. Confirmed on a second type with runnable programs: silent for
@@ -4086,12 +4221,12 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Rejected:** leaving the call Yiddish when an own initializer has the call's labels. It makes
   two programs wrong that are right today (an initializer in a protocol extension; an own
   initializer with one more defaulted parameter): in both the English reaches the framework's.
-- **Decision (the report's choice 1):** where rule B writes a variadic entry's labels in
-  English, an own initializer declared in an extension of that library type whose labels are
-  all labels of the entry is written with the English labels in Mode C as well. The compiler
-  then chooses between the two as it does in the English. The rule is local to the file of the
-  declaration, needs no change of the target facts, and is right with `--no-target-facts`.
-  C→B gives back the Mode B text.
+- **Decision (the report's choice 1):** ~~where rule B writes a variadic entry's labels in~~
+  ~~English, an own initializer declared in an extension of that library type whose labels are~~
+  ~~all labels of the entry is written with the English labels in Mode C as well. The compiler~~
+  ~~then chooses between the two as it does in the English. The rule is local to the file of the~~
+  ~~declaration, needs no change of the target facts, and is right with `--no-target-facts`.~~
+  ~~C→B gives back the Mode B text.~~ (replaced by D-0139)
 - **Left open, and it is still a silent case:** the extension written on an own typealias
   (`typealias Setup = ModelConfiguration; extension Setup { init… }`, called through the
   type's name), and a declaration in another module the target imports (not probed). Task 0167,
@@ -4112,6 +4247,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0156-tests-report.md`);
   tentative where marked, because it adds a fallback class and a dictionary section
@@ -4159,25 +4295,26 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** mixed
 - **Human review:** false
+- **In effect:** no (three lanes replaced by D-0134: one lane; the amendment of D-0126 it announces was written as D-0131 and replaced by D-0139)
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **What happened:** with four lanes (D-0121) the usage allowance of the window that began about
   06:20Z was gone by 08:00Z. impl-0146, impl-0151, impl-0163 and tests-0157 were cut off
   mid-work; no report had a final verdict. The window reset at 11:20Z.
-- **Decision:** until 16:20Z I run at most three lanes, and from then one (D-0110), as the user
-  said. Three because the cut-off costs a restart of every lane, and the three implementers
-  are the ones near their end. They were resumed at 11:21Z from their own transcripts;
-  tests-0157 waits for the first of them to deliver. This is narrower than the user allowed
-  (four); it is my reading of what "faster" is for.
+- **Decision:** ~~until 16:20Z I run at most three lanes, and from then one (D-0110), as the user~~
+  ~~said. Three because the cut-off costs a restart of every lane, and the three implementers~~
+  ~~are the ones near their end. They were resumed at 11:21Z from their own transcripts;~~
+  ~~tests-0157 waits for the first of them to deliver. This is narrower than the user allowed~~
+  ~~(four); it is my reading of what "faster" is for.~~ (replaced by D-0134)
 - **D-0126 needs an amendment, not yet written:** impl-0163 found before the cut-off that the
   rule as decided makes call forms silently wrong that are right at the head
   (`Type.init(…)`, implicit `.init(…)`, `Self(…)` and `self.init(…)` inside the extension, the
   initializer reference): the own initializer loses its Yiddish labels while those calls keep
-  them. My answer to the lane: extend the rule to every form that names the type; an implicit
-  `.init(…)` is refused loudly where the tool cannot tell the type, in the declaring file and,
-  if no locked golden or facts format has to change, across the target; otherwise the
-  cross-file case is documented as a known regression and becomes a condition of `w09-done`
-  under task 0167. A false refusal is acceptable, a silent difference is not. The amendment
+  them. ~~My answer to the lane: extend the rule to every form that names the type; an implicit~~
+  ~~`.init(…)` is refused loudly where the tool cannot tell the type, in the declaring file and,~~
+  ~~if no locked golden or facts format has to change, across the target; otherwise the~~
+  ~~cross-file case is documented as a known regression and becomes a condition of `w09-done`~~
+  ~~under task 0167.~~ (written as D-0131; replaced by D-0139) A false refusal is acceptable, a silent difference is not. The amendment
   follows the lane's report.
 
 ## D-0129 — Tasks 0146 and 0155 implemented and merged; the implementer's seven choices
@@ -4185,6 +4322,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W09/0146-0155-impl-report.md` (§6); accepted as
   written there
@@ -4217,6 +4355,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W09/0151-impl-report.md`; accepted as written
   1. "Names the type" is a whole-token search in the text of each generated declaration of the
@@ -4247,6 +4386,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** partly (points 1 to 3 replaced by D-0139; rule B's call forms of point 1 are kept, D-0133 item 3 and D-0139 item 2)
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W08/0163-impl-report.md` and its probes
   (`evidence/W08/0163-impl-probes/`, p1 to p8)
@@ -4256,21 +4396,21 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   right at the head and would have reached the framework's initializer silently. Found by the
   implementer with runnable probes before anything was merged.
 - **Decision:**
-  1. Rule B and the own-initializer rule apply to every call form that names the type: the
+  1. Rule B ~~and the own-initializer rule~~ (replaced by D-0139) apply to every call form that names the type: the
      bare call, the module-qualified call, `Type.init(…)`, the reference, and the three `Self`
      forms lexically inside an extension of the type. An extension written with the module
      name is covered too (it was silent at the head).
-  2. An implicit `.init(…)` whose labels are those of such an own initializer, in the same
-     file or, by the target facts' existing `ownMembers`, anywhere in the target, is REFUSED:
-     the tool cannot tell the type. The match is by labels, so a false refusal is possible and
-     accepted; the user writes the type's name.
-  3. **Tentative, the mechanism of the refusal:** B→C writes the call's first label as
-     `gikh_writeTheTypeNameBeforeInit_task0163`, which no initializer has, so the compiler
-     rejects the call at the `.gikh` line and the label says what to do. `gikh to-hybrid`
-     itself exits 0. A real B→C error needs a new error case, and a locked test helper
-     (`Tests/GikhCoreTests/W04Support.swift`) switches over the cases exhaustively. Loud is
-     what is required and this is loud; the proper diagnostic is task 0171, with a reviewed
-     lock change of that helper.
+  2. ~~An implicit `.init(…)` whose labels are those of such an own initializer, in the same~~
+     ~~file or, by the target facts' existing `ownMembers`, anywhere in the target, is REFUSED:~~
+     ~~the tool cannot tell the type. The match is by labels, so a false refusal is possible and~~
+     ~~accepted; the user writes the type's name.~~ (replaced by D-0139 item 4)
+  3. ~~**Tentative, the mechanism of the refusal:** B→C writes the call's first label as~~
+     ~~`gikh_writeTheTypeNameBeforeInit_task0163`, which no initializer has, so the compiler~~
+     ~~rejects the call at the `.gikh` line and the label says what to do. `gikh to-hybrid`~~
+     ~~itself exits 0. A real B→C error needs a new error case, and a locked test helper~~
+     ~~(`Tests/GikhCoreTests/W04Support.swift`) switches over the cases exhaustively. Loud is~~
+     ~~what is required and this is loud; the proper diagnostic is task 0171, with a reviewed~~
+     ~~lock change of that helper.~~ (replaced by D-0139 item 4)
   4. **Still silent, task 0167:** an implicit `.init(…)` in another file when the conversion
      runs without target facts (probe p7); the alias extension; another module's initializer.
   5. The new call forms and the refusal rest on probes, not on locked tests: task 0171.
@@ -4289,6 +4429,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report
   (`evidence/W09/0157-0158-tests-report.md` §3, ten choices; accepted as written there)
@@ -4334,6 +4475,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** no (withdrawn by D-0139)
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on review 28's findings on the merged rule (in work;
   `evidence/W09/review-28-0146-0151-0163.md` when it lands) and the comparison in
@@ -4349,29 +4491,29 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
   `.init(for: 3)`). That was merged by me on the lane's own evidence, before the review; the
   review came after, again the weaker order.
 - **Decision (the report's choice A, with A1, "any label", and the alias fact):**
-  1. An initializer the program declares in an extension of a library type that has a variadic
-     initializer entry (today `ModelContainer`, `Schema`, `ModelConfiguration`), ANY of whose
-     labels is a label of ANY such entry of that type, is a B→C error at its `init` keyword:
-     a new error case, exit 1, nothing written for that file, the message telling the user to
-     give it another label or make it a static factory. `gikh verify` reports it too.
-  2. Removed: the own-initializer label rewriting, the refusal of implicit `.init`, the label
-     `gikh_writeTheTypeNameBeforeInit_task0163` and its table.
-  3. Kept from D-0131: rule B's call forms that name the type (`T.init(…)`, the
-     module-qualified call, the reference, the `Self` forms). With no own initializer left
-     that has an entry's label, a call written with English labels has exactly the candidates
-     of the English call.
-  4. An extension written on the program's own typealias of such a type is recognised, in the
-     file and across the target by a new target-facts line kind `library-alias` (absent unless
-     such an alias exists, so today's facts keep their bytes).
-  5. **Accepted cost:** valid programs that declare such an initializer are refused (the
-     cases n3, n7 and r3 of the reports, right today). The refusal is confined to extensions
-     of the three types, stands at the declaration, and names the remedy. The narrower variant
-     A2 is not taken: it leaves a hole.
-  6. **Limits, to be documented:** with `--no-target-facts`, an extension written on an alias
-     declared in another file; an extension in another module the target imports (an English
-     module: implicit `.init` and a metatype call stay silent). A member another English
-     module adds to a library type with labels of no variadic entry is silent in every form;
-     that is wider than this rule: task 0174.
+  1. ~~An initializer the program declares in an extension of a library type that has a variadic~~
+     ~~initializer entry (today `ModelContainer`, `Schema`, `ModelConfiguration`), ANY of whose~~
+     ~~labels is a label of ANY such entry of that type, is a B→C error at its `init` keyword:~~
+     ~~a new error case, exit 1, nothing written for that file, the message telling the user to~~
+     ~~give it another label or make it a static factory. `gikh verify` reports it too.~~
+  2. ~~Removed: the own-initializer label rewriting, the refusal of implicit `.init`, the label~~
+     ~~`gikh_writeTheTypeNameBeforeInit_task0163` and its table.~~
+  3. ~~Kept from D-0131: rule B's call forms that name the type (`T.init(…)`, the~~
+     ~~module-qualified call, the reference, the `Self` forms). With no own initializer left~~
+     ~~that has an entry's label, a call written with English labels has exactly the candidates~~
+     ~~of the English call.~~
+  4. ~~An extension written on the program's own typealias of such a type is recognised, in the~~
+     ~~file and across the target by a new target-facts line kind `library-alias` (absent unless~~
+     ~~such an alias exists, so today's facts keep their bytes).~~
+  5. ~~**Accepted cost:** valid programs that declare such an initializer are refused (the~~
+     ~~cases n3, n7 and r3 of the reports, right today). The refusal is confined to extensions~~
+     ~~of the three types, stands at the declaration, and names the remedy. The narrower variant~~
+     ~~A2 is not taken: it leaves a hole.~~
+  6. ~~**Limits, to be documented:** with `--no-target-facts`, an extension written on an alias~~
+     ~~declared in another file; an extension in another module the target imports (an English~~
+     ~~module: implicit `.init` and a metatype call stay silent). A member another English~~
+     ~~module adds to a library type with labels of no variadic entry is silent in every form;~~
+     ~~that is wider than this rule: task 0174.~~ (withdrawn by D-0139)
 - **Lock changes this needs, each to be reviewed before it is applied:**
   `Tests/GikhCoreTests/W04Support.swift` (one line, the new error case);
   `T0163_1_OwnInitializerRuleB.swift` (five tests) and `T0163_2_OwnInitializerMeaning.swift`
@@ -4385,6 +4527,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** process
 - **Kind:** execution
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **What happened:** with three lanes (D-0128) the window that began at 11:20Z was used up by
@@ -4401,6 +4544,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** code
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W09/0156-impl-report.md` and my own runs
   (`evidence/W09/0156-merged-checks.log`)
@@ -4434,6 +4578,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** checks
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator
 - **Reviewed by:** reviewer-0170, independent of the author of task 0156
@@ -4450,6 +4595,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** no (withdrawn by D-0139)
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on review 28 (its paragraph on D-0133; now in
   `evidence/W09/review-28-0146-0151-0163.md`) and the probes of tests-0171b and tests-0171c
@@ -4457,22 +4603,22 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **The hole:** `extension P { init(for kind: Item.Type) }` with `extension ModelConfiguration: P {}`.
   The English reaches the own initializer in every call form; Mode C under D-0133 alone, and
   before `7e0039ee`, silently reaches the framework's in some.
-- **Decision (the narrow variant; the lane had recommended the broad one):** an initializer
-  declared in an extension of a protocol, any of whose labels is a label of a variadic
-  initializer entry of a library type T, is the same B→C error at its `init` keyword WHEN the
-  target makes T conform to that protocol: directly, through an own protocol that inherits
-  from it, or with the conformance written on an alias of T. The message names the conforming
-  type. Without such a conformance the initializer is left alone. The broad variant (refuse it
-  in every own protocol's extension) would refuse programs that never touch the library types,
-  which is what review 28 objected to in the rule being replaced.
+- **Decision (the narrow variant; the lane had recommended the broad one):** ~~an initializer~~
+  ~~declared in an extension of a protocol, any of whose labels is a label of a variadic~~
+  ~~initializer entry of a library type T, is the same B→C error at its `init` keyword WHEN the~~
+  ~~target makes T conform to that protocol: directly, through an own protocol that inherits~~
+  ~~from it, or with the conformance written on an alias of T. The message names the conforming~~
+  ~~type. Without such a conformance the initializer is left alone. The broad variant (refuse it~~
+  ~~in every own protocol's extension) would refuse programs that never touch the library types,~~
+  ~~which is what review 28 objected to in the rule being replaced.~~ (withdrawn by D-0139)
 - **Choices of the lane, accepted:**
-  1. The error case carries the conforming type's Mode B name as a second, optional payload.
-  2. `where` clauses of the protocol extension are not read. So `where Self == T` (right
-     today) is refused, and so is `where Self == Box` on an own type when T also conforms to
-     the protocol. Both are false refusals, loud, at the declaration, with the remedy named;
-     reading constraints would make the rule depend on resolving them. **Tentative.**
-  3. Across files: a target-facts line kind `library-conformance`, the closed relation, one
-     line per own protocol and library type, written last and absent unless needed.
+  1. ~~The error case carries the conforming type's Mode B name as a second, optional payload.~~
+  2. ~~`where` clauses of the protocol extension are not read. So `where Self == T` (right~~
+     ~~today) is refused, and so is `where Self == Box` on an own type when T also conforms to~~
+     ~~the protocol. Both are false refusals, loud, at the declaration, with the remedy named;~~
+     ~~reading constraints would make the rule depend on resolving them. **Tentative.**~~
+  3. ~~Across files: a target-facts line kind `library-conformance`, the closed relation, one~~
+     ~~line per own protocol and library type, written last and absent unless needed.~~ (withdrawn by D-0139)
 - **Cost in locked tests:** the fixture `Tests/Fixtures/T0163/meaning/protocol-extension` has
   exactly this shape, so its test must expect the refusal: three expectations of `T0163_2`
   change in all, four tests of `T0163_1`, one line of `W04Support.swift`. The patches are in
@@ -4486,6 +4632,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** mixed
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W08/review-29-0175-lock-change.md`
 - **What the review says:** the three lock-change patches are legitimate and the 69 tests
@@ -4523,6 +4670,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
+- **In effect:** yes
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on `evidence/W08/0183-twin-report.md` and
   `evidence/W08/0183-table.md` (tests-0183, the evaluation D-0138 ordered)
@@ -4561,6 +4709,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** true
+- **In effect:** yes
 - **Date:** 2026-12-06
 - **Decided by:** the user ("option 2"), after the key map of Apple's Yiddish – QWERTY layout was
   read from the system and shown to them; recorded by the orchestrator (claude-fable-5-2)
@@ -4593,6 +4742,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** true
+- **In effect:** yes
 - **Date:** 2026-12-06
 - **Decided by:** the user ("stick to using yivo pointing, because this is a programming language
   and we don't want imprecision, but also, we follow what's available on the keyboard
@@ -4633,6 +4783,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** true
+- **In effect:** yes
 - **Date:** 2026-12-09
 - **Decided by:** the user ("i think we get rid of it as much as possible, and in the few cases
   it's needed, we stick to the english spelling 'bibliotek', just note the decision for now");
@@ -4662,6 +4813,7 @@ Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** true
+- **In effect:** yes
 - **Date:** 2026-12-09
 - **Decided by:** the user, answering `QUESTIONS.md` in one message; recorded by the orchestrator
   (claude-fable-5-2). Each item gives the ruling, then what the orchestrator reads into it
