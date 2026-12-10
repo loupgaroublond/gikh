@@ -8,7 +8,7 @@ priority = 2
 owner = ""
 depends_on = []
 created = 2026-12-06T21:30:00Z
-updated = 2026-12-06T21:30:00Z
+updated = 2026-12-10T00:00:00Z
 evidence = []
 closed_reason = ""
 +++
@@ -26,3 +26,5 @@ The user's ruling on question A1 (D-0141): digraphs are written as one character
 ## Notes
 
 Not started; the build is paused. This reaches every Yiddish file in the repository, so it is done in one piece, when no other lane has converted apps or goldens in flight.
+
+2026-12-10: the same pass changes the canonical word of `guard` from היטער to היתר, on the user's instruction (D-0145). That one edit has the user's word; the six respellings still wait for it.

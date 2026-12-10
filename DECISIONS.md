@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (4/**49**) | (0/**0**) | (0/**1**) | (4/**50**) |
+| design | (5/**50**) | (0/**0**) | (0/**1**) | (5/**51**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(4/**109**)* | *(0/**27**)* | *(0/**7**)* | *(4/**143**)* |
+| *All* | *(5/**110**)* | *(0/**27**)* | *(0/**7**)* | *(5/**144**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/decisions_table.py`.
-In effect: 104 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0145 by `tools/decisions_table.py`.
+In effect: 105 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4872,4 +4872,27 @@ In effect: 104 fully, 30 partly, 9 not.
 - **Still open from that message:** B1 (the user asked for an analysis of reversing the slashes
   in regex literals as a fourth option); which keyword the user meant by "heter" in C1 (no
   suggested keyword is spelled היתר).
+
+## D-0145 — The keyword `guard` is היתר, the Hebrew word, not היטער (the user's ruling)
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-10
+- **Decided by:** the user ("היטער is haiter, but heter means 'permission' in religious hebrew,
+  so use the hebrew word here"); recorded by the orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0186-ligatures-everywhere.md (the same pass over the canonical lexicon)
+- **Decision:** the Yiddish word of the Swift keyword `guard` is היתר (heter, "permission"),
+  replacing the canonical היטער ("guardian"). This also answers what was open in D-0144: the
+  "heter" the user had liked in the keyword list was this entry, read as the Hebrew word.
+- **Why:** the user's words above. It also removes the translator's doubt that היטער is a noun
+  among verb keywords in a different way: a `guard` statement grants passage when its condition
+  holds.
+- **Spelling (the orchestrator's reading, tentative):** היתר, unpointed, as the YIVO standard
+  writes words of Hebrew origin in their Hebrew spelling; it ends in ר, which has no final form.
+- **Not carried out yet:** the entry is in `lexicon/canonical.yaml`, whose checksum is pinned and
+  whose words reach every Yiddish file. The edit is made on the user's instruction above, in the
+  same pass as the six respellings of D-0141 (which still wait for the user's word), when the
+  build resumes. No other lexicon word is היתר today.
 

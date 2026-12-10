@@ -262,17 +262,18 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (4/**49**) | (0/**0**) | (0/**1**) | (4/**50**) |
+| design | (5/**50**) | (0/**0**) | (0/**1**) | (5/**51**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(4/**109**)* | *(0/**27**)* | *(0/**7**)* | *(4/**143**)* |
+| *All* | *(5/**110**)* | *(0/**27**)* | *(0/**7**)* | *(5/**144**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/decisions_table.py`.
-In effect: 104 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0145 by `tools/decisions_table.py`.
+In effect: 105 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0145](DECISIONS.md) **your ruling:** the keyword `guard` is היתר, the Hebrew word (carried out with task 0186)
 - [D-0144](DECISIONS.md) **your rulings of 2026-12-09** on A4 to A8, B2 to B13 and C1 (tasks 0189, 0190)
 - [D-0143](DECISIONS.md) **your ruling:** the name ביבליאָטעק goes away wherever it can; English `bibliotek` where a name is needed (noted only; task 0188)
 - [D-0142](DECISIONS.md) **your ruling:** official spellings carry full YIVO pointing, as the Yiddish – QWERTY keyboard types it (task 0187)

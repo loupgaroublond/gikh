@@ -8,7 +8,7 @@ priority = 3
 owner = ""
 depends_on = []
 created = 2026-12-09T00:00:00Z
-updated = 2026-12-09T00:00:00Z
+updated = 2026-12-10T00:00:00Z
 evidence = []
 closed_reason = ""
 +++
@@ -24,3 +24,5 @@ The user on 2026-12-09 (D-0144 item 10): `default` needs more options, a loan wo
 ## Notes
 
 Not started; the build is paused.
+
+2026-12-10: "heter" is answered (D-0145: `guard` is היתר); the last criterion falls away.
