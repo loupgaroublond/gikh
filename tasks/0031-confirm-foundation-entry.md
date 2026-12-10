@@ -9,7 +9,7 @@ owner = ""
 depends_on = []
 created = 2026-11-28T05:50:00Z
 updated = 2026-12-09T00:00:00Z
-evidence = ["DECISIONS.md"]
+evidence = ["evidence/W03/0031-user-confirmation.md"]
 closed_reason = "The user confirmed on 2026-12-09: יסוד is the word for foundation in every use (D-0144 item 4)"
 +++
 
