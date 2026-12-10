@@ -38,12 +38,12 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (2/**47**) | (0/**0**) | (0/**1**) | (2/**48**) |
+| design | (3/**48**) | (0/**0**) | (0/**1**) | (3/**49**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(2/**107**)* | *(0/**27**)* | *(0/**7**)* | *(2/**141**)* |
+| *All* | *(3/**108**)* | *(0/**27**)* | *(0/**7**)* | *(3/**142**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0142 by `tools/decisions_table.py`.
+Each cell is (reviewed by the user / entries). Counted through D-0143 by `tools/decisions_table.py`.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4627,4 +4627,33 @@ Each cell is (reviewed by the user / entries). Counted through D-0142 by `tools/
   that are missing where no mechanical test finds them (a bare א, ו or י). The documents that
   state the old rule are corrected. `gikh-design_5.md` is the user's document; it is not edited
   without their word, and until then this entry is what holds.
+
+## D-0143 — The name ביבליאָטעק goes away wherever it can; where a name is needed it is the English `bibliotek` (the user's ruling; closes question A3)
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **Date:** 2026-12-09
+- **Decided by:** the user ("i think we get rid of it as much as possible, and in the few cases
+  it's needed, we stick to the english spelling 'bibliotek', just note the decision for now");
+  recorded by the orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0188-bibliotek-name.md; closes `QUESTIONS.md` A3
+- **Decision:** the wrapper layer has no Yiddish name of its own that a coder meets. Nobody is
+  asked to import it: a file imports the module of the framework it uses (`״יסוד`, `״גיך־ו״י`).
+  Where the layer still needs a name (the link product the apps depend on, folders, flags, the
+  documents) the name is `bibliotek`, in Latin letters.
+- **Why:** in the 47 Yiddish source files of the five apps no file imports the umbrella; every
+  import names a framework's module. The umbrella module came in with one sentence of the v5
+  design and nothing since has needed it as an import. A Yiddish product name is possible (the
+  product `ביבליאָטעק` builds and links today), so this is a choice, not a limit of the tools.
+- **Alternatives:** keep `ביבליאָטעק` as the product's and the layer's name and only stop
+  presenting it as an import; keep things as they are.
+- **Supersedes:** the design's sentence "An umbrella module `ביבליאטעק` re-exports all of them"
+  and its record of `ביבליאָטעק` as an approved translation (the word may stay in the lexicon as
+  the translation of the English word "library"; it is no longer the layer's name). Question A3
+  (pointed or not; an English name) is answered: no Yiddish name, English `bibliotek`.
+- **Noted only; nothing is changed yet.** To settle when it is carried out (the orchestrator's
+  list, not rulings): whether one link product stays (renamed `bibliotek`) or the apps name the
+  modules they use; the folder `Sources/ביבליאָטעק`; the wording in `gikh-design_5.md`, which is
+  the user's document.
 

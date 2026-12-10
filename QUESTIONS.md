@@ -66,7 +66,9 @@ The question is where "needed for precision" stops. For example:
 **Default in use:** exactly as your list spells them, and the drafted suggestions follow the
 same full-pointing style so the lexicon is consistent. **Cost of changing later:** small, as A1.
 
-### A3. ביבליאָטעק or ביבליאטעק? And does the library have an English name?
+### A3. ביבליאָטעק or ביבליאטעק? And does the library have an English name? (answered: the Yiddish name goes; English `bibliotek` where one is needed, D-0143)
+
+**Answered on 2026-12-09: the name is removed wherever it can be, and where a name is needed it is the English `bibliotek` (D-0143; task 0188; noted only, not carried out).** The text below is kept as asked.
 
 You approved the library name pointed, **ביבליאָטעק** (over ביבליאָטעקן). Everywhere else the
 design doc writes it unpointed, ביבליאטעק, including as the umbrella module's name. One of them
