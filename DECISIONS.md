@@ -38,12 +38,12 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (3/**48**) | (0/**0**) | (0/**1**) | (3/**49**) |
+| design | (4/**49**) | (0/**0**) | (0/**1**) | (4/**50**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(3/**108**)* | *(0/**27**)* | *(0/**7**)* | *(3/**142**)* |
+| *All* | *(4/**109**)* | *(0/**27**)* | *(0/**7**)* | *(4/**143**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0143 by `tools/decisions_table.py`.
+Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/decisions_table.py`.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4656,4 +4656,68 @@ Each cell is (reviewed by the user / entries). Counted through D-0143 by `tools/
   list, not rulings): whether one link product stays (renamed `bibliotek`) or the apps name the
   modules they use; the folder `Sources/ביבליאָטעק`; the wording in `gikh-design_5.md`, which is
   the user's document.
+
+## D-0144 — The user's rulings of 2026-12-09 on questions A4 to A8, B2 to B13 and C1
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **Date:** 2026-12-09
+- **Decided by:** the user, answering `QUESTIONS.md` in one message; recorded by the orchestrator
+  (claude-fable-5-2). Each item gives the ruling, then what the orchestrator reads into it
+  (marked "reading"; tentative).
+- **Tasks:** tasks/0189-rulings-of-2026-12-09.md, tasks/0190-more-candidates-for-default-and-init.md
+- **Rulings:**
+  1. **A5, final forms.** The last letter of a word takes its final form by default. A term can
+     be defined as canonically non-final where convention wants it ("the choice to do final or
+     not is stylistic and convention, especially when it comes from Hebrew"). Normalizing a file
+     switches non-final to final and the reverse, as each word's official spelling warrants,
+     "like everything else". *Reading:* this holds for every word, not only acronyms; the
+     official spelling in the lexicon is what decides, and a word that is in no lexicon gets the
+     default. An entry that ends in a non-final letter on purpose says so in the entry, so the
+     lexicon check can tell it from a mistake.
+  2. **A6, one English word that is a compound in Yiddish.** Not a problem: `fallthrough` is
+     דורך־פֿאַלן, one to one ("durchfallen and fall-through are not right anyways"). This
+     **reverses the default** "one English word is one Yiddish word with no maqaf". *Reading:* a
+     lexicon entry may hold a maqaf and stand for one English word; converting to English matches
+     the longest entry first, so דורך־פֿאַלן reads back as `fallthrough`, not `throughFall`. A
+     name whose words would be written exactly like such an entry is reported by the lexicon
+     check. No second joiner character is needed.
+  3. **B4, compound keywords.** No longer a separate question after item 2: a compound keyword is
+     built from its words by the ordinary rules, and one that reads better as its own phrase
+     (`willSet` פֿאַרן־שטעלן) is simply an entry of the kind item 2 allows. Which keywords get one
+     is lexicon content (question C3).
+  4. **A7.** יסוד is the Yiddish of the English word `foundation` in every use, not only as the
+     module's name. The canonical entry's `english: foundation` stands. Task 0031 closes.
+  5. **A8, invisible characters.** The user expects the normalized form to hold no invisible
+     character inside a name. The default stands: U+061C, U+00AD and U+FEFF are forbidden in
+     names like the design's three ranges (D-0026 item 1). Whether `gikh fmt` deletes such a
+     character or refuses the file is question E1, still open; the default there is to refuse.
+  6. **B2.** Option 2: in Mode B `\(` inside a string is a literal `/(`, the mirror image of
+     Swift. Every round trip is exact. This amends the design's sentence that the text inside
+     string literals is never changed, for this one escape.
+  7. **B3.** `_`, the `#file` family and attribute names are not keywords and are treated as what
+     they are (through the macro and selector dictionary). The design's "all keywords, no
+     exceptions" means none may be skipped, not that these become keywords. The default stands.
+  8. **B5.** Option 2: a reserved keyword's Yiddish word may not be used for any other English
+     word ("grab the thesaurus if it bothers you that a word is reserved"). The lexicon check
+     refuses it. This reverses the default (sharing allowed, backticks needed). No word is shared
+     today (95 keyword words against 948 others in the canonical and suggested tiers).
+  9. **B7 to B13.** Fine as they are; the defaults stand (D-0031 for B13 among them).
+  10. **C1, keyword suggestions.** הפֿקר for `unowned` pleases the user. `default` needs more
+      options, a loan word among them. `init` needs more options and a word of its own, distinct
+      from `create` (which can also be מאַכן). Nothing is moved to the canonical tier by this;
+      only the user does that.
+- **The orchestrator's conclusions, not rulings:**
+  - **A4.** Asked what the keyboard can type: P gives פּ, F gives פֿ, Shift-F gives a plain ף,
+    Shift-P a plain פ; there is no key for a pointed final pe (ףֿ, ףּ) and no key that types a
+    point on its own. Under D-0142 (YIVO pointing, only what the keyboard types) that leaves
+    option 1, the default: קאָפּ ends in פּ, a final f is plain ף. Treated as settled unless
+    the user objects.
+  - **B6.** The user was not sure what is asked. It is whether unapproved (suggested) words may
+    be used in builds until the user approves words; the default (yes, each row marked with its
+    tier) stands.
+- **Still open from that message:** B1 (the user asked for an analysis of reversing the slashes
+  in regex literals as a fourth option); which keyword the user meant by "heter" in C1 (no
+  suggested keyword is spelled היתר).
 

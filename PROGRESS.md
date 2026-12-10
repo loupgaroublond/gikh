@@ -224,7 +224,7 @@ background agents.
 **Red at the head on purpose** (tests locked before their fixes): 21 tests of the suites
 `T0157_*` and `T0158_*` (D-0132). Everything else passes: 1115 tests in all; 1226 locked files.
 
-**Tasks:** 68 open, 19 in review, 96 done, 4 withdrawn. Seven files that still said "in
+**Tasks:** 69 open, 19 in review, 97 done, 4 withdrawn. Seven files that still said "in
 progress" or "blocked" for waypoints tagged long ago were corrected on 2026-12-06 (0018, 0048,
 0056, 0076, 0081, 0109 closed; 0079 moved to review with one point unverified).
 
@@ -262,16 +262,17 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (3/**48**) | (0/**0**) | (0/**1**) | (3/**49**) |
+| design | (4/**49**) | (0/**0**) | (0/**1**) | (4/**50**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(3/**108**)* | *(0/**27**)* | *(0/**7**)* | *(3/**142**)* |
+| *All* | *(4/**109**)* | *(0/**27**)* | *(0/**7**)* | *(4/**143**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0143 by `tools/decisions_table.py`.
+Each cell is (reviewed by the user / entries). Counted through D-0144 by `tools/decisions_table.py`.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0144](DECISIONS.md) **your rulings of 2026-12-09** on A4 to A8, B2 to B13 and C1 (tasks 0189, 0190)
 - [D-0143](DECISIONS.md) **your ruling:** the name ביבליאָטעק goes away wherever it can; English `bibliotek` where a name is needed (noted only; task 0188)
 - [D-0142](DECISIONS.md) **your ruling:** official spellings carry full YIVO pointing, as the Yiddish – QWERTY keyboard types it (task 0187)
 - [D-0141](DECISIONS.md) **your ruling:** double vav, double yud and vav-yud are written as the ligatures װ ײ ױ (task 0186)
@@ -290,37 +291,19 @@ difference (2026-12-06; tasks 0184, 0185). D-0140 is reserved for the lock chang
 ## Waiting for the user
 
 Ten W09 checks wait for question I8; nothing else is blocked by a question. **Every open question is explained in [`QUESTIONS.md`](QUESTIONS.md)**,
-with examples, options, the default in use and the cost of changing it later. In short:
+with examples, options, the default in use and the cost of changing it later. That file now opens with what needs your response, what is worth a look and what can wait; answered questions are at its end. In short:
 
 | | Question | Default in use |
 |---|---|---|
-| A1 | װ / ײ ligatures, or two letters? | **answered 2026-12-06: ligatures (D-0141); not yet carried out, task 0186; the six canonical words wait for your word** |
-| A2 | How much pointing in the canonical keywords? | **answered 2026-12-06: full YIVO pointing, as the keyboard types it (D-0142); task 0187. It reverses the design's spelling rule 1: say if the design document itself should be edited** |
-| A3 | ביבליאָטעק or ביבליאטעק? An English name for the library? | **answered 2026-12-09: the Yiddish name goes wherever it can; English `bibliotek` where a name is needed (D-0143); noted only, task 0188** |
-| A4 | Words ending in a p- or f-sound vs "always a final form" | pointed last letters are left alone |
-| A5 | Acronyms: final form after ״? | yes (רמב״ם) |
-| A6 | One English word as a Yiddish compound | one word, no maqaf |
-| A7 | יסוד as the Yiddish of the English word `foundation` | yes |
-| A8 | Forbid U+061C, U+00AD, U+FEFF in names too? | yes |
-| B1 | Bare regex literals vs flipped key-path slashes | Mode B regexes only as `#/…/#` |
-| B2 | A literal `/(` inside string text | must be written with an escape |
-| B3 | Which spellings are "all Swift keywords"; where attributes go | 114 keywords; attributes via dictionary 5 |
-| B4 | Compound keywords built from words, or their own words? | built from words |
-| B5 | A name sharing a reserved keyword's Yiddish word | allowed; needs backticks |
-| B6 | Suggested words in the compiled keyword table | canonical first, then suggested |
-| B7 | Code that refers to a fallback member (`x.גוף`) | not renamed yet; only the declaration is |
-| B8 | What the column in `file.gikh:N:M` counts | Unicode scalars, markers included |
-| B9 | A project file `gikh-fallbacks.yaml` | allowed |
-| B10 | Markers typed inside string text | kept in Mode C |
-| B11 | `gikh compile` and modules before W07 | flags after `--` |
-| B12 | `@main` and other attributes | wait for dictionary 5 (W07) |
-| B13 | A placeholder Swift file in SwiftPM packages to silence one build warning | no placeholder; the warning stays there |
+| A1–A3 | Ligatures; pointing; the library's name | **answered** (D-0141, D-0142, D-0143); to be carried out: tasks 0186, 0187, 0188 |
+| A4–A8, B2–B13 | Final forms, compounds, `foundation`, invisible characters, the string escape, what a keyword is, reserved words, the smaller B defaults | **answered 2026-12-09** (D-0144); to be carried out: task 0189 |
+| B1 | Regex literals: extended form only, or flip their slashes too? | open; `#/…/#` only |
 | D1–D12 | The wrapper library: wrap everything or a selection; what renames cannot translate; module names; macros; senses per symbol | see `QUESTIONS.md` section D |
 | E1–E8 | The official form: stray markers, what builds check, numbers, comment lines, isolates, regexes, blank lines, **a keyword typed without its points** | see `QUESTIONS.md` section E |
 | F1–F5 | The tools: what `lexicon --add` adds, grouping in `scan`, `--suggest`, underscored protocols, `to-hybrid` | see `QUESTIONS.md` section F |
 | G1–G6 | English↔Yiddish: file names, choosing a sense, `#if DEBUG`, ambiguity, **visible text in the apps**, regexes | see `QUESTIONS.md` section G |
 | H1–H6 | The example apps' visible text: 252 translated strings to review; English that remains at run time; typing pointed flag names | see `QUESTIONS.md` section H |
-| C1 | Review the 66 keyword suggestions | in use as placeholders |
+| C1 | Review the 66 keyword suggestions | in use as placeholders; more options for `default` and `init` are owed to you (task 0190) |
 | C2 | Accepted risks in the test lock | see D-0011, D-0012 |
 | C3 | Review the 18 words for the compound keywords (`will` → פֿאַרן first) | in use as placeholders |
 | C4 | Review 221 common API words | in use as placeholders |
