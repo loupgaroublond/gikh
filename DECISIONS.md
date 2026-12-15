@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**57**) | (0/**0**) | (0/**1**) | (10/**58**) |
+| design | (10/**58**) | (0/**0**) | (0/**1**) | (10/**59**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**121**)* | *(0/**27**)* | *(1/**9**)* | *(11/**157**)* |
+| *All* | *(10/**122**)* | *(0/**27**)* | *(1/**9**)* | *(11/**158**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0157 by `tools/decisions_table.py`.
-In effect: 117 fully, 31 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0158 by `tools/decisions_table.py`.
+In effect: 118 fully, 31 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5349,4 +5349,33 @@ In effect: 117 fully, 31 partly, 9 not.
 - **Known gaps:** 8 of 23 mutants survive the tests (the cross-file half of 0193, choice 4, the
   order of the two new fact lines); stale comments in `ModeBParser.swift` and one line of
   `docs/mode-b-lexer.md`. Task 0205.
+
+## D-0158 — Part 2 of the spelling pass after its review: the build refuses a word not in its final form; `fmt` never joins two names; a local name written like a compound entry
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2), tentative, on the review of rev-0189
+  (`evidence/W09/0189-review.md`, `VERDICT: APPROVE WITH CHANGES`)
+- **Tasks:** tasks/0189-rulings-of-2026-12-09.md, tasks/0206-part-2-review-changes.md
+- **Decision:**
+  1. **The build refuses a word whose last letter is not in its official form** (review F2).
+     The lane had the build accept `נעצ` and `נעץ` as two names while `gikh fmt` silently made
+     them one: formatting could change what a program means. The design says the build accepts
+     only the official form; after the user's A5 ruling the official form of a word of two
+     letters or more ends in the final letter unless its lexicon entry is marked non-final. So
+     the build form refuses the other spelling with its position, as it refuses every
+     non-official form, and `verify` reports it. This replaces the lane's choice 1.
+  2. **`gikh fmt` never joins two different names.** When putting a file in official form would
+     make two names that differ today the same (final forms, removed invisible characters,
+     ligatures), `fmt` reports both places and leaves the file unchanged.
+  3. **A name written like a compound lexicon entry is reported on the first run and for local
+     names too** (review F1, high: `takeover` and `overTake` both became one Yiddish name and
+     the program printed `1 1` for `2 1`). English to Yiddish must not write two different
+     English names of one scope as one Yiddish name; it keeps the colliding own name English
+     with a warning, as it already does for a keyword's compound.
+  4. The six proposed lock changes of the lane are approved by the reviewer as they stand and
+     are locked when the fixes land.
 

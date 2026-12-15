@@ -200,7 +200,8 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0189-impl | part 2 of the spelling pass against the locked held tests (task 0189; D-0144, D-0146, D-0156) | `.worktrees/t0189-impl` | 2026-12-15 |
+| t0206-tests | held tests for the changes the review of part 2 requires (task 0206, D-0158); part 2 itself is delivered and reviewed, not merged | `.worktrees/rev-0189` | 2026-12-15 |
+| t0204-tests | held tests for the accepted regression and the review's test gaps (tasks 0204, 0205) | `.worktrees/t0204-tests` | 2026-12-15 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -271,17 +272,18 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**57**) | (0/**0**) | (0/**1**) | (10/**58**) |
+| design | (10/**58**) | (0/**0**) | (0/**1**) | (10/**59**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**121**)* | *(0/**27**)* | *(1/**9**)* | *(11/**157**)* |
+| *All* | *(10/**122**)* | *(0/**27**)* | *(1/**9**)* | *(11/**158**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0157 by `tools/decisions_table.py`.
-In effect: 117 fully, 31 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0158 by `tools/decisions_table.py`.
+In effect: 118 fully, 31 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0158](DECISIONS.md) part 2 of the spelling pass after review: the build refuses a non-final last letter, `fmt` never joins two names, compound-entry collisions
 - [D-0157](DECISIONS.md) the fixes of tasks 0193, 0194, 0197 merged after review; one loud regression accepted (task 0204)
 - [D-0156](DECISIONS.md) part 2 of the spelling pass: a one-letter name keeps its letter; the choices its held tests pin
 - [D-0155](DECISIONS.md) lock change: the W08.1 golden inputs regenerated for SDK 27.3; the SDK change turned out to be a reordering only
