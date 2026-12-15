@@ -198,8 +198,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| spell2 (successor of spell, which stopped at its context limit with a handover) | the spelling pass, part 1: lexicon and spelling (tasks 0186, 0187; D-0141, D-0142, D-0145, D-0148) | `.worktrees/spell` | 2026-12-14 |
-| t0193-impl | the fixes for the two key-path bugs and the keyword-label defect, against the locked held tests (tasks 0193, 0194, 0197) | `.worktrees/t0193-impl` | 2026-12-15 |
+| rev-0193 | independent review of the fixes for tasks 0193, 0194, 0197 (delivered by lane t0193-impl, not merged) | `.worktrees/rev-0193` | 2026-12-15 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -281,6 +280,7 @@ In effect: 114 fully, 30 partly, 9 not.
 
 The latest:
 
+- [D-0153](DECISIONS.md) lock change: the spelling pass, part 1 (ligatures, YIVO pointing), reviewed and merged
 - [D-0140](DECISIONS.md) reviewed lock change: the fallbacks check counts a keyword-table word that stands as an argument label; W09x.10 passes on all five apps
 - [D-0152](DECISIONS.md) the spelling pass: `condition` is NOT yet צושטאַנד (it is already the word of `state`; your call); three smaller points
 - [D-0151](DECISIONS.md) **the build resumes** at your word; resolution parity passes on a reviewed list of known differences; צושטאַנד as the weather sense of `condition` (tentative)
