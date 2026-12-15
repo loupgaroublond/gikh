@@ -1,15 +1,15 @@
 +++
 id = "0201"
 title = "Regenerate everything that is generated from the SDK against macOS SDK 27.3"
-status = "open"
+status = "review"
 waypoint = "W09"
 kind = "chore"
 priority = 1
-owner = ""
+owner = "sdk273"
 depends_on = []
 created = 2026-12-15T00:00:00Z
-updated = 2026-12-15T00:00:00Z
-evidence = []
+updated = 2026-12-15T11:22:55Z
+evidence = ["evidence/W09/0201-sdk-report.md"]
 closed_reason = ""
 +++
 
@@ -24,4 +24,4 @@ D-0154. The full check run of 2026-12-15 is `evidence/W09/2026-12-15-full-check-
 
 ## Notes
 
-Not started.
+Report: `evidence/W09/0201-sdk-report.md`. The W08.1 goldens are a proposed lock change, not re-locked. Two defects found and not fixed (the report, "Defects found"): they need tasks.

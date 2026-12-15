@@ -1,0 +1,165 @@
+ADDED	AppKit	swift.property	NSWindow.disablesDirectTouchSystemGestures	var disablesDirectTouchSystemGestures: Bool { get set }
+ADDED	ArgumentParser	swift.func.op	ArgumentVisibility.==(_:_:)	static func == (a: ArgumentVisibility, b: ArgumentVisibility) -> Bool
+ADDED	ArgumentParser	swift.method	ArgumentVisibility.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	ArgumentParser	swift.property	ArgumentVisibility.hashValue	var hashValue: Int { get }
+ADDED	ArgumentParser	swift.func.op	ArgumentArrayParsingStrategy.==(_:_:)	static func == (a: ArgumentArrayParsingStrategy, b: ArgumentArrayParsingStrategy) -> Bool
+ADDED	ArgumentParser	swift.method	ArgumentArrayParsingStrategy.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	ArgumentParser	swift.property	ArgumentArrayParsingStrategy.hashValue	var hashValue: Int { get }
+ADDED	ArgumentParser	swift.typealias	ArgumentHelp.StringLiteralType	typealias StringLiteralType = String
+ADDED	ArgumentParser	swift.typealias	ArgumentHelp.StringInterpolation	typealias StringInterpolation = DefaultStringInterpolation
+ADDED	ArgumentParser	swift.typealias	ArgumentHelp.UnicodeScalarLiteralType	typealias UnicodeScalarLiteralType = String
+ADDED	ArgumentParser	swift.typealias	ArgumentHelp.ExtendedGraphemeClusterLiteralType	typealias ExtendedGraphemeClusterLiteralType = String
+ADDED	ArgumentParser	swift.func.op	FlagInversion.==(_:_:)	static func == (a: FlagInversion, b: FlagInversion) -> Bool
+ADDED	ArgumentParser	swift.method	FlagInversion.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	ArgumentParser	swift.property	FlagInversion.hashValue	var hashValue: Int { get }
+ADDED	ArgumentParser	swift.typealias	CompletionShell.AllCases	typealias AllCases = [CompletionShell]
+ADDED	ArgumentParser	swift.typealias	CompletionShell.RawValue	typealias RawValue = String
+ADDED	ArgumentParser	swift.func.op	FlagExclusivity.==(_:_:)	static func == (a: FlagExclusivity, b: FlagExclusivity) -> Bool
+ADDED	ArgumentParser	swift.method	FlagExclusivity.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	ArgumentParser	swift.property	FlagExclusivity.hashValue	var hashValue: Int { get }
+ADDED	ArgumentParser	swift.typealias	NameSpecification.StringLiteralType	typealias StringLiteralType = String
+ADDED	ArgumentParser	swift.typealias	NameSpecification.ArrayLiteralElement	typealias ArrayLiteralElement = NameSpecification.Element
+ADDED	ArgumentParser	swift.typealias	NameSpecification.StringInterpolation	typealias StringInterpolation = DefaultStringInterpolation
+ADDED	ArgumentParser	swift.typealias	NameSpecification.UnicodeScalarLiteralType	typealias UnicodeScalarLiteralType = String
+ADDED	ArgumentParser	swift.typealias	NameSpecification.ExtendedGraphemeClusterLiteralType	typealias ExtendedGraphemeClusterLiteralType = String
+ADDED	ArgumentParser	swift.typealias	NameSpecification.Element.StringLiteralType	typealias StringLiteralType = String
+ADDED	ArgumentParser	swift.typealias	NameSpecification.Element.StringInterpolation	typealias StringInterpolation = DefaultStringInterpolation
+ADDED	ArgumentParser	swift.typealias	NameSpecification.Element.UnicodeScalarLiteralType	typealias UnicodeScalarLiteralType = String
+ADDED	ArgumentParser	swift.func.op	NameSpecification.Element.==(_:_:)	static func == (a: NameSpecification.Element, b: NameSpecification.Element) -> Bool
+ADDED	ArgumentParser	swift.typealias	NameSpecification.Element.ExtendedGraphemeClusterLiteralType	typealias ExtendedGraphemeClusterLiteralType = String
+ADDED	ArgumentParser	swift.method	NameSpecification.Element.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	ArgumentParser	swift.property	NameSpecification.Element.hashValue	var hashValue: Int { get }
+ADDED	ArgumentParser	swift.func.op	ArrayParsingStrategy.==(_:_:)	static func == (a: ArrayParsingStrategy, b: ArrayParsingStrategy) -> Bool
+ADDED	ArgumentParser	swift.method	ArrayParsingStrategy.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	ArgumentParser	swift.property	ArrayParsingStrategy.hashValue	var hashValue: Int { get }
+ADDED	ArgumentParser	swift.property	SingleValueParsingStrategy.hashValue	var hashValue: Int { get }
+ADDED	ArgumentParser	swift.func.op	SingleValueParsingStrategy.==(_:_:)	static func == (a: SingleValueParsingStrategy, b: SingleValueParsingStrategy) -> Bool
+ADDED	ArgumentParser	swift.method	SingleValueParsingStrategy.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	ArgumentParser	swift.func.op	DefaultAsFlagParsingStrategy.==(_:_:)	static func == (a: DefaultAsFlagParsingStrategy, b: DefaultAsFlagParsingStrategy) -> Bool
+ADDED	ArgumentParser	swift.method	DefaultAsFlagParsingStrategy.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	ArgumentParser	swift.property	DefaultAsFlagParsingStrategy.hashValue	var hashValue: Int { get }
+ADDED	ArgumentParser	swift.typealias	ExitCode.RawValue	typealias RawValue = Int32
+ADDED	Foundation	swift.enum.case	NSGrammaticalCase.instrumental	case instrumental
+ADDED	Foundation	swift.enum	URLSessionTaskMetrics.EarlyDataStatus	enum EarlyDataStatus
+ADDED	Foundation	swift.enum.case	URLSessionTaskMetrics.EarlyDataStatus.attempted	case attempted
+ADDED	Foundation	swift.enum.case	URLSessionTaskMetrics.EarlyDataStatus.attemptedAndAccepted	case attemptedAndAccepted
+ADDED	Foundation	swift.enum.case	URLSessionTaskMetrics.EarlyDataStatus.notAttempted	case notAttempted
+ADDED	Foundation	swift.type.property	NSAttributedString.Key.possessorMorphology	static let possessorMorphology: NSAttributedString.Key
+ADDED	Foundation	swift.property	URLSessionTaskTransactionMetrics.earlyDataStatus	var earlyDataStatus: URLSessionTaskMetrics.EarlyDataStatus { get }
+ADDED	Foundation	swift.enum.case	Morphology.GrammaticalCase.instrumental	case instrumental
+ADDED	Foundation	swift.enum	AttributeScopes.FoundationAttributes.PossessorMorphologyAttribute	@frozen enum PossessorMorphologyAttribute
+ADDED	Foundation	swift.type.property	AttributeScopes.FoundationAttributes.PossessorMorphologyAttribute.markdownName	static let markdownName: String
+ADDED	Foundation	swift.type.property	AttributeScopes.FoundationAttributes.PossessorMorphologyAttribute.name	static let name: String
+ADDED	Foundation	swift.typealias	AttributeScopes.FoundationAttributes.PossessorMorphologyAttribute.Value	typealias Value = Morphology
+ADDED	Foundation	swift.property	AttributeScopes.FoundationAttributes.possessorMorphology	var possessorMorphology: AttributeScopes.FoundationAttributes.PossessorMorphologyAttribute { get }
+ADDED	Foundation	swift.init	URLSessionTaskMetrics.EarlyDataStatus.init(rawValue:)	init?(rawValue: Int)
+ADDED	SwiftUI	swift.struct	ScrollGestureAxisLock	struct ScrollGestureAxisLock
+ADDED	SwiftUI	swift.type.property	ScrollGestureAxisLock.directional	static var directional: ScrollGestureAxisLock { get }
+ADDED	SwiftUI	swift.func.op	ScrollGestureAxisLock.==(_:_:)	static func == (a: ScrollGestureAxisLock, b: ScrollGestureAxisLock) -> Bool
+ADDED	SwiftUI	swift.method	ScrollGestureAxisLock.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	SwiftUI	swift.type.property	ScrollGestureAxisLock.disabled	static var disabled: ScrollGestureAxisLock { get }
+ADDED	SwiftUI	swift.type.property	ScrollGestureAxisLock.automatic	static var automatic: ScrollGestureAxisLock { get }
+ADDED	SwiftUI	swift.property	ScrollGestureAxisLock.hashValue	var hashValue: Int { get }
+ADDED	SwiftUI	swift.struct	ToolbarContainerBehavior	struct ToolbarContainerBehavior
+ADDED	SwiftUI	swift.func.op	ToolbarContainerBehavior.==(_:_:)	static func == (a: ToolbarContainerBehavior, b: ToolbarContainerBehavior) -> Bool
+ADDED	SwiftUI	swift.method	ToolbarContainerBehavior.hash(into:)	func hash(into hasher: inout Hasher)
+ADDED	SwiftUI	swift.type.property	ToolbarContainerBehavior.automatic	static let automatic: ToolbarContainerBehavior
+ADDED	SwiftUI	swift.property	ToolbarContainerBehavior.hashValue	var hashValue: Int { get }
+ADDED	SwiftUI@SwiftUICore	swift.method	View.scrollGestureAxisLock(_:)	@MainActor @preconcurrency func scrollGestureAxisLock(_ lock: ScrollGestureAxisLock) -> some View
+
+ADDED	SwiftUI@SwiftUICore	swift.method	View.toolbarContainerBehavior(_:)	nonisolated func toolbarContainerBehavior(_ behavior: ToolbarContainerBehavior) -> some View
+
+ADDED	SwiftUI@SwiftUICore	swift.method	View.directTouchSystemGesturesDisabled(_:)	@MainActor @preconcurrency func directTouchSystemGesturesDisabled(_ prefersDisabled: Bool = true) -> some View
+
+ADDED	SwiftUI@SwiftUICore	swift.method	View.draggable(_:containerNamespace:preview:)	nonisolated func draggable<Item, Preview>(_ item: @autoclosure @escaping () -> Item, containerNamespace: Namespace.ID, @ContentBuilder preview: () -> Preview) -> some View where Item : Transferable, Item : Identifiable, Preview : View, Item.ID : Sendable
+
+ADDED	SwiftUI@SwiftUICore	swift.method	View.draggable(_:containerNamespace:)	nonisolated func draggable<Item>(_ item: @autoclosure @escaping () -> Item, containerNamespace: Namespace.ID) -> some View where Item : Transferable, Item : Identifiable, Item.ID : Sendable
+
+ADDED	SwiftUI@SwiftUICore	swift.method	View.draggable(_:preview:)	nonisolated func draggable<Item, Preview>(_ item: @autoclosure @escaping () -> Item, @ContentBuilder preview: () -> Preview) -> some View where Item : Transferable, Item : Identifiable, Preview : View, Item.ID : Sendable
+
+ADDED	SwiftUI@SwiftUICore	swift.method	View.draggable(_:)	nonisolated func draggable<Item>(_ item: @autoclosure @escaping () -> Item) -> some View where Item : Transferable, Item : Identifiable, Item.ID : Sendable
+
+CHANGED:av	AppKit	swift.property	NSTextField.borderShape
+	27.2: [{"domain": "macOS", "introduced": {"major": 26, "minor": 0}}]
+	27.3: [{"domain": "macOS", "introduced": {"major": 26, "minor": 1}}]
+CHANGED:path	AppKit@Foundation	swift.init	NSString.init(pasteboardPropertyList:ofType:)
+	27.2: NSString.init(pasteboardPropertyList:ofType:)
+	27.3: NSAttributedString.init(pasteboardPropertyList:ofType:)
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.localizedStringArgumentAttributes
+	27.2: let localizedStringArgumentAttributes: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes
+	27.3: var localizedStringArgumentAttributes: AttributeScopes.FoundationAttributes.LocalizedStringArgumentAttributes { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.localizedStringArgumentAttributes
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.morphology
+	27.2: let morphology: AttributeScopes.FoundationAttributes.MorphologyAttribute
+	27.3: var morphology: AttributeScopes.FoundationAttributes.MorphologyAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.morphology
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.referentConcept
+	27.2: let referentConcept: AttributeScopes.FoundationAttributes.ReferentConceptAttribute
+	27.3: var referentConcept: AttributeScopes.FoundationAttributes.ReferentConceptAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.referentConcept
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.agreementConcept
+	27.2: let agreementConcept: AttributeScopes.FoundationAttributes.AgreementConceptAttribute
+	27.3: var agreementConcept: AttributeScopes.FoundationAttributes.AgreementConceptAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.agreementConcept
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.agreementArgument
+	27.2: let agreementArgument: AttributeScopes.FoundationAttributes.AgreementArgumentAttribute
+	27.3: var agreementArgument: AttributeScopes.FoundationAttributes.AgreementArgumentAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.agreementArgument
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.listItemDelimiter
+	27.2: let listItemDelimiter: AttributeScopes.FoundationAttributes.ListItemDelimiterAttribute
+	27.3: var listItemDelimiter: AttributeScopes.FoundationAttributes.ListItemDelimiterAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.listItemDelimiter
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.presentationIntent
+	27.2: let presentationIntent: AttributeScopes.FoundationAttributes.PresentationIntentAttribute
+	27.3: var presentationIntent: AttributeScopes.FoundationAttributes.PresentationIntentAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.presentationIntent
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.inflectionAlternative
+	27.2: let inflectionAlternative: AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute
+	27.3: var inflectionAlternative: AttributeScopes.FoundationAttributes.InflectionAlternativeAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.inflectionAlternative
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.localizedNumberFormat
+	27.2: let localizedNumberFormat: AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute
+	27.3: var localizedNumberFormat: AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.localizedNumberFormat
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.markdownSourcePosition
+	27.2: let markdownSourcePosition: AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute
+	27.3: var markdownSourcePosition: AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.markdownSourcePosition
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.inlinePresentationIntent
+	27.2: let inlinePresentationIntent: AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute
+	27.3: var inlinePresentationIntent: AttributeScopes.FoundationAttributes.InlinePresentationIntentAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.inlinePresentationIntent
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	Foundation	swift.property	AttributeScopes.FoundationAttributes.inflect
+	27.2: let inflect: AttributeScopes.FoundationAttributes.InflectionRuleAttribute
+	27.3: var inflect: AttributeScopes.FoundationAttributes.InflectionRuleAttribute { get }
+CHANGED:ext	Foundation	swift.property	AttributeScopes.FoundationAttributes.inflect
+	27.2: {}
+	27.3: {"extendedModule": "Foundation", "typeKind": "swift.struct"}
+CHANGED:decl	SwiftUICore	swift.struct	ArrangementViewStyleConfiguration.Primary
+	27.2: @MainActor @preconcurrency struct Primary
+	27.3: nonisolated struct Primary
+CHANGED:decl	SwiftUICore	swift.struct	ArrangementViewStyleConfiguration.Secondary
+	27.2: @MainActor @preconcurrency struct Secondary
+	27.3: nonisolated struct Secondary

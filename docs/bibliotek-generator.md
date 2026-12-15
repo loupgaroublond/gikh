@@ -64,7 +64,7 @@ edited by hand.
 
 ### 3.1 Apple's Swift interfaces
 
-The SDK is `xcrun --sdk macosx --show-sdk-path` (Xcode 27.2: `…/MacOSX27.2.sdk`). **Not** plain
+The SDK is `xcrun --sdk macosx --show-sdk-path` (Xcode 27.3: `…/MacOSX27.3.sdk`; 27.2 until D-0154). **Not** plain
 `xcrun --show-sdk-path`: on this machine that returns the Command Line Tools SDK (E1). The CLI
 always passes `--sdk macosx`, or takes `--sdk <path>`.
 
@@ -1183,7 +1183,7 @@ All paths are relative to the repository root (the current directory).
 
 **Host and SDK.** `gikh bridge` reads one SDK: the one `--sdk <path>` names, or else the selected
 Xcode's macOS SDK (`xcrun --sdk macosx --show-sdk-path`), and records its `Version` from
-`SDKSettings.json` as the manifest's `sdkVersion` (`"27.2"` today, Xcode 27.2). Whatever the host,
+`SDKSettings.json` as the manifest's `sdkVersion` (`"27.3"` today, Xcode 27.3; D-0154). Whatever the host,
 it reads the `arm64e-apple-macos` interface files that `bibliotek/config.yaml` names, and it
 synthesizes the Clang modules and type-checks the `CGFloat` probes (§3.2) with
 `-target arm64-apple-macos<deploymentTarget>`, so the generated files are the arm64 view of the SDK

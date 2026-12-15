@@ -1,0 +1,26 @@
+namespace	english	module	line in 27.2	line in 27.3
+SwiftUI.Button	init(_:action:)	SwiftUI	29740	3388
+SwiftUI.Button	init(_:action:)	SwiftUI	29744	3392
+SwiftUI.DragGesture	init(minimumDistance:coordinateSpace:)	SwiftUI	4885	8301
+SwiftUI.ForEach	init(_:content:)	SwiftUI	13514	25703
+SwiftUI.ForEach	init(_:content:)	SwiftUI	13517	25706
+SwiftUI.ForEach	init(_:content:)	SwiftUI	28679	27180
+SwiftUI.ForEach	init(_:content:)	SwiftUI	28689	27190
+SwiftUI.ForEach	init(_:content:)	SwiftUICore	22285	8626
+SwiftUI.ForEach	init(_:content:)	Charts	75	75
+SwiftUI.Group	init(content:)	SwiftUI	13529	25718
+SwiftUI.Group	init(content:)	SwiftUI	13530	25719
+SwiftUI.Group	init(content:)	SwiftUI	19143	30197
+SwiftUI.Group	init(content:)	SwiftUI	26651	30285
+SwiftUI.Group	init(content:)	SwiftUI	29457	30335
+SwiftUI.LabeledContent	init(_:content:)	SwiftUI	5359	12371
+SwiftUI.LabeledContent	init(_:content:)	SwiftUI	5363	12375
+SwiftUI.Section	init(_:content:)	SwiftUI	5473	22150
+SwiftUI.Section	init(_:content:)	SwiftUI	5479	22159
+SwiftUI.Section	init(_:content:)	SwiftUI	14771	27254
+SwiftUI.Section	init(_:content:)	SwiftUI	14780	27260
+SwiftUI.Section	init(content:)	SwiftUI	5480	27261
+SwiftUI.SpatialTapGesture	init(count:coordinateSpace:)	SwiftUI	31091	24013
+SwiftUI.WindowGroup	init(_:makeContent:)	SwiftUI	31208	32277
+SwiftUI.WindowGroup	init(_:makeContent:)	SwiftUI	31223	32292
+SwiftUI.WindowGroup	init(_:makeContent:)	SwiftUI	31227	32296
