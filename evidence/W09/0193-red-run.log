@@ -1,0 +1,126 @@
+# Red run of the held suites of tasks 0193, 0194, 0197 on the current code
+
+Parent commit fadbe12d (Apple Swift 6.4.2). The five files of Tests/Fixtures/T0193/held/ were copied to
+Tests/GikhCoreTests/ without `.txt`, built with `swift build --build-tests`, run, and removed again.
+
+Command: swift test --skip-build --no-parallel --filter 'T0193_|T0194_|T0197_'
+
+Expectation per test: a test whose name begins with `control_` passes today and must keep passing; every other test
+fails today. A parameterized test fails today in EVERY argument (checked below: arguments with an issue / arguments).
+
+The console output of swift-testing is condensed here: the result line of each test and suite, and for a failing test
+the first line of each distinct failing expectation. (The raw output joins lines after long compiler messages, so it
+was read without line anchors; the issue counts of the result lines are swift-testing's own.)
+
+## Results (in run order)
+
+✘ Test modeCMeansTheOwnMember(_:) with 7 test cases failed with 7 issues   [expected: fails today]
+✘ Test theComponentStaysYiddishAndIsNotReported(_:) with 7 test cases failed with 18 issues   [expected: fails today]
+✘ Test aRootFromDictionary5StandsBackToo() failed with 4 issues   [expected: fails today]
+✘ Test withoutTargetFactsToo() failed with 3 issues   [expected: fails today]
+✔ Test control_modeCMeansTheSame(_:) with 5 test cases passed   [expected: control, passes today]
+✔ Test control_theComponentStaysYiddish(_:) with 5 test cases passed   [expected: control, passes today]
+✔ Test control_whatIsNotAMemberDoesNotStandBack() passed   [expected: control, passes today]
+✔ Test control_anIfElsewhereInTheFileChangesNothing() passed   [expected: control, passes today]
+✘ Suite T0193_1_ExtensionMembersUnderIf failed with 32 issues
+✘ Test modeCCompilesAndMeansTheSame(_:) with 8 test cases failed with 8 issues   [expected: fails today]
+✘ Test theLabelStaysYiddishAndIsNotReported(_:) with 8 test cases failed with 44 issues   [expected: fails today]
+✘ Test theTwoStepsCarryTheLabels() failed with 2 issues   [expected: fails today]
+✔ Test control_modeCMeansTheSame(_:) with 2 test cases passed   [expected: control, passes today]
+✔ Test control_withoutTargetFactsOnlyTheFileStandsBack() passed   [expected: control, passes today]
+✔ Test control_aParameterLabelOfAnotherFileIsNotATupleLabel() passed   [expected: control, passes today]
+✘ Suite T0194_1_TupleLabelsAcrossFiles failed with 54 issues
+✘ Test modeCCompilesAndMeansTheSame(_:) with 8 test cases failed with 8 issues   [expected: fails today]
+✘ Test twoFilesWithoutTargetFacts() failed with 1 issue   [expected: fails today]
+✘ Test theNameHasTheLabelsOfTheDeclaration() failed with 3 issues   [expected: fails today]
+✘ Test aReservedWordIsWrittenAsInTheCall(_:) with 52 test cases failed with 156 issues   [expected: fails today]
+✘ Test theProgramOfEveryKeywordMeansTheSame() failed with 1 issue   [expected: fails today]
+✔ Test control_modeCMeansTheSame(_:) with 3 test cases passed   [expected: control, passes today]
+✔ Test control_aContextualWordIsWrittenAsInTheCall(_:) with 50 test cases passed   [expected: control, passes today]
+✔ Test control_theListsAreTheKeywordTable() passed   [expected: control, passes today]
+✔ Test control_theProgramOfTheContextualWordsMeansTheSame() passed   [expected: control, passes today]
+✔ Test control_declarationsAndCallsOfEveryKeywordKeepTheirLabels() passed   [expected: control, passes today]
+✘ Suite T0197_1_KeywordLabelsInCompoundNames failed with 169 issues
+✘ Test aReservedWordInACompoundNameIsAName(_:) with 51 test cases failed with 153 issues   [expected: fails today]
+✘ Test theWordOfLetInACompoundNameIsAName() failed with 1 issue   [expected: fails today]
+✔ Test control_aContextualWordInACompoundNameIsAName(_:) with 50 test cases passed   [expected: control, passes today]
+✔ Test control_declarationAndCall(_:) with 6 test cases passed   [expected: control, passes today]
+✘ Suite T0197_2_KeywordLabelRules failed with 154 issues
+Test run with 28 tests in 4 suites failed after 166.954 seconds with 409 issues
+
+28 tests: 14 fail, 14 pass; not as expected: 0
+
+## Parameterized tests that fail: arguments with an issue / arguments started
+
+T0193_1_ExtensionMembersUnderIf/modeCMeansTheOwnMember(_:): 7 distinct arguments with an issue: conditions-the-tool-cannot-evaluate else-branch elseif-branch if-true-standard-library nested-if-literal-first review-f1 second-extension-and-a-chain
+T0193_1_ExtensionMembersUnderIf/theComponentStaysYiddishAndIsNotReported(_:): 7 distinct arguments with an issue: conditions-the-tool-cannot-evaluate else-branch elseif-branch if-true-standard-library nested-if-literal-first review-f1 second-extension-and-a-chain
+T0194_1_TupleLabelsAcrossFiles/modeCCompilesAndMeansTheSame(_:): 7 distinct arguments with an issue: function-result generic-argument-optional-closure-type nested-typealiases review-f2 stored-property-nested-tuple three-files-under-if typealias-and-written-root
+T0194_1_TupleLabelsAcrossFiles/theLabelStaysYiddishAndIsNotReported(_:): 8 distinct arguments with an issue: function-result generic-argument-optional-closure-type nested-typealiases review-f2 stored-property-nested-tuple three-files-under-if tuple-literal typealias-and-written-root
+T0197_1_KeywordLabelsInCompoundNames/aReservedWordIsWrittenAsInTheCall(_:): 52 distinct arguments with an issue: Any Self as associatedtype break case catch class continue default defer deinit do else enum extension fallthrough false fileprivate for func guard if import in init internal is let nil operator precedencegroup private protocol public repeat rethrows return self static struct subscript super switch throw throws true try typealias var where while
+T0197_1_KeywordLabelsInCompoundNames/modeCCompilesAndMeansTheSame(_:): 8 distinct arguments with an issue: free-function-and-enum-case inside-the-type library-member library-requirement on-the-type review-mover single-label-overloads two-files
+T0197_2_KeywordLabelRules/aReservedWordInACompoundNameIsAName(_:): 51 distinct arguments with an issue: Any Self as associatedtype break case catch class continue default defer deinit do else enum extension fallthrough false fileprivate for func guard if import in init internal is nil operator precedencegroup private protocol public repeat rethrows return self static struct subscript super switch throw throws true try typealias var where while
+
+Note: `modeCCompilesAndMeansTheSame` exists in two suites with 8 arguments each (16 started). For T0194 the output shows
+7 distinct arguments by name; the eighth (`tuple-literal`) lost its line in the console output. The result line counts
+8 issues for 8 cases and the test records exactly one issue per failing case, so all 8 fail; `tuple-literal` was also
+run by hand (swiftc: "value of tuple type '(…)' has no member 'count'").
+
+## Why each failing test fails (first line of each distinct expectation, per test)
+
+T0193_1_ExtensionMembersUnderIf.swift:302 modeCMeansTheOwnMember(_:) [review-f1]: Expectation failed: got.modeC == .printed(program.prints)
+    ↳ review-f1: Mode C printed "DismissAction(_presentationMode: SwiftUI.Binding<SwiftUI.PresentationMode>(transaction: SwiftUI.Transaction(plist: (plist)), location: SwiftUI.LocationBox<SwiftUI.ConstantLocation<SwiftUI.PresentationMod
+T0193_1_ExtensionMembersUnderIf.swift:308 theComponentStaysYiddishAndIsNotReported(_:) [review-f1]: Expectation failed: !T0145.has(lines, ".\(english)\(end)")
+    ↳ review-f1/main: `.dismiss]` in Mode C
+T0193_1_ExtensionMembersUnderIf.swift:308 theComponentStaysYiddishAndIsNotReported(_:) [review-f1]: Expectation failed: converted.keyPathRows(english).isEmpty
+    ↳ review-f1: [GikhCoreTests.T0193.Row(file: "main", line: "12", fallbackClass: "key-path", english: "dismiss", yiddish: "<the Yiddish word>")]
+T0193_1_ExtensionMembersUnderIf.swift:314 aRootFromDictionary5StandsBackToo(): Expectation failed: !T0145.has(lines, ".\(english)\(end)")
+    ↳ roots-from-dictionary-5/main: `.dismiss)` in Mode C
+T0193_1_ExtensionMembersUnderIf.swift:314 aRootFromDictionary5StandsBackToo(): Expectation failed: converted.keyPathRows(english).isEmpty
+    ↳ roots-from-dictionary-5: [GikhCoreTests.T0193.Row(file: "main", line: "10", fallbackClass: "key-path", english: "dismiss", yiddish: "<the Yiddish word>")]
+T0193_1_ExtensionMembersUnderIf.swift:319 withoutTargetFactsToo(): Expectation failed: got.modeC == .printed(program.prints)
+    ↳ else-branch: Mode C printed "2.0\n1.0\n"
+T0193_1_ExtensionMembersUnderIf.swift:320 withoutTargetFactsToo(): Expectation failed: !T0145.has(lines, ".\(english)\(end)")
+    ↳ else-branch/main: `.y]` in Mode C
+T0193_1_ExtensionMembersUnderIf.swift:320 withoutTargetFactsToo(): Expectation failed: converted.keyPathRows(english).isEmpty
+    ↳ else-branch: [GikhCoreTests.T0193.Row(file: "main", line: "9", fallbackClass: "key-path", english: "y", yiddish: "איגרעק")]
+T0194_1_TupleLabelsAcrossFiles.swift:178 modeCCompilesAndMeansTheSame(_:) [review-f2]: Expectation failed: got.modeC == .printed(program.prints)
+    ↳ review-f2: Mode C refused at swiftc: <tmp>/b/main.gikh:2:33: error: value of tuple type 'Stat' (aka '(צאָל: Int, נאָמען: String)') has
+T0194_1_TupleLabelsAcrossFiles.swift:183 theLabelStaysYiddishAndIsNotReported(_:) [review-f2]: Expectation failed: !T0145.has(lines, ".\(english)\(end)")
+    ↳ review-f2/main: `.count)` in Mode C
+T0194_1_TupleLabelsAcrossFiles.swift:183 theLabelStaysYiddishAndIsNotReported(_:) [review-f2]: Expectation failed: converted.keyPathRows(english).isEmpty
+    ↳ review-f2: [GikhCoreTests.T0193.Row(file: "main", line: "2", fallbackClass: "key-path", english: "count", yiddish: "צאָל"), GikhCoreTests.T0193.Row(file: "main", line: "3", fallbackClass: "key-path", english: "count", yiddish: "צא
+T0194_1_TupleLabelsAcrossFiles.swift:198 theTwoStepsCarryTheLabels(): Expectation failed: !T0145.has(main, ".count)")
+    ↳ !T0145.has(main, ".count)") → true
+T0194_1_TupleLabelsAcrossFiles.swift:199 theTwoStepsCarryTheLabels(): Expectation failed: !T0145.has(main, ".last)")
+    ↳ !T0145.has(main, ".last)") → true
+T0197_1_KeywordLabelsInCompoundNames.swift:281 modeCCompilesAndMeansTheSame(_:) [review-mover]: Expectation failed: got.modeC == .printed(program.prints)
+    ↳ review-mover: Mode C refused at swiftc: <tmp>/b/main.gikh:5:13: error: value of type 'Mover' has no member 'רוקן(פֿון:in:for:)'
+T0197_1_KeywordLabelsInCompoundNames.swift:286 twoFilesWithoutTargetFacts(): Expectation failed: got.modeC == .printed(program.prints)
+    ↳ two-files: Mode C refused at swiftc: <tmp>/b/main.gikh:1:17: error: value of type 'Mover' has no member 'רוקן(פֿון:in:for:)'
+T0197_1_KeywordLabelsInCompoundNames.swift:298 theNameHasTheLabelsOfTheDeclaration(): Expectation failed: name.split(separator: ":").map(String.init) == labels
+    ↳ the compound name is פֿון:in:for:
+T0197_1_KeywordLabelsInCompoundNames.swift:299 theNameHasTheLabelsOfTheDeclaration(): Expectation failed: !T0145.has(main, "in:")
+    ↳ !T0145.has(main, "in:") → true
+T0197_1_KeywordLabelsInCompoundNames.swift:300 theNameHasTheLabelsOfTheDeclaration(): Expectation failed: !T0145.has(main, "for:")
+    ↳ !T0145.has(main, "for:") → true
+T0197_1_KeywordLabelsInCompoundNames.swift:308 aReservedWordIsWrittenAsInTheCall(_:) ["associatedtype"]: Expectation failed: labels.named == labels.called
+    ↳ associatedtype: the name has ["associatedtype", "associatedtype"], the call ["מיטטיפּ", "מיטטיפּ"]
+T0197_1_KeywordLabelsInCompoundNames.swift:309 aReservedWordIsWrittenAsInTheCall(_:) ["associatedtype"]: Expectation failed: labels.named == labels.declared
+    ↳ associatedtype: the name has ["associatedtype", "associatedtype"], the declaration ["מיטטיפּ", "מיטטיפּ"]
+T0197_1_KeywordLabelsInCompoundNames.swift:310 aReservedWordIsWrittenAsInTheCall(_:) ["associatedtype"]: Expectation failed: !labels.named.contains(word)
+    ↳ associatedtype is written in English
+T0197_2_KeywordLabelRules.swift:49 aReservedWordInACompoundNameIsAName(_:) ["associatedtype"]: Expectation failed: a == e
+    ↳ Mode C code line 1 scalars differ: got [6C 65 74 20 5E7 20 3D 20 5D0 2E 5D1 28 61 73 73 6F 63 69 61 74 65 64 74 79 70 65 3A 5D2 3A 61 73 73 6F 63 69 61 74 65 64 74 79 70 65 3A 29], expected [6C 65 74 20 5E7 20 3D 20 5D0 2E 5D1 28 
+T0197_2_KeywordLabelRules.swift:49 aReservedWordInACompoundNameIsAName(_:) ["associatedtype"]: Expectation failed: labels.allSatisfy { $0.kind == .name && W08R.sameScalars($0.swiftText, word) }
+    ↳ associatedtype: ["keyword 2:16 1:14 «associatedtype»<61 73 73 6F 63 69 61 74 65 64 74 79 70 65> «מיטטיפּ»<5DE 5D9 5D8 5D8 5D9 5E4 5BC>", "keyword 2:34 1:24 «associatedtype»<61 73 73 6F 63 69 61 74 65 64 74 79 70 65> «מיטטיפּ»<5DE 
+T0197_2_KeywordLabelRules.swift:58 theWordOfLetInACompoundNameIsAName(): Expectation failed: a == e
+    ↳ Mode C code line 1 scalars differ: got [6C 65 74 20 5E7 20 3D 20 5D0 2E 5D1 28 6C 65 74 3A 29], expected [6C 65 74 20 5E7 20 3D 20 5D0 2E 5D1 28 5DC 5D0 5B8 5D6 3A 29]
+
+## The whole suite with the held suites active
+
+Command: swift test --skip-build   (parallel)
+
+Test run with 1143 tests in 164 suites failed after 91.122 seconds with 485 issues
+Failing suites: T0157_1_ProtocolStatics T0157_2_ProtocolStaticsRun T0157_3_Forms T0157_4_Library T0158_1_ModifyAccessors T0158_2_ModifyRun T0158_3_Library T0193_1_ExtensionMembersUnderIf T0194_1_TupleLabelsAcrossFiles T0197_1_KeywordLabelsInCompoundNames T0197_2_KeywordLabelRules
+Failing tests outside the held suites: 21, all in: T0157_1_ProtocolStatics T0157_2_ProtocolStaticsRun T0157_3_Forms T0157_4_Library T0158_1_ModifyAccessors T0158_2_ModifyRun T0158_3_Library
+1143 tests = the 1115 of the tree + the 28 held ones. The 21 are the red-by-design tests of T0157_* and T0158_*.

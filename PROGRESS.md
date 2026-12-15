@@ -199,7 +199,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | spell2 (successor of spell, which stopped at its context limit with a handover) | the spelling pass, part 1: lexicon and spelling (tasks 0186, 0187; D-0141, D-0142, D-0145, D-0148) | `.worktrees/spell` | 2026-12-14 |
-| t0193-tests | held tests for the two key-path bugs and the keyword-label defect (tasks 0193, 0194, 0197) | `.worktrees/t0193-tests` | 2026-12-15 |
+| t0193-impl | the fixes for the two key-path bugs and the keyword-label defect, against the locked held tests (tasks 0193, 0194, 0197) | `.worktrees/t0193-impl` | 2026-12-15 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time

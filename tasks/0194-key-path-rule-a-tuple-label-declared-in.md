@@ -21,3 +21,5 @@ closed_reason = ""
 ## Notes
 
 From the independent reviews of 2026-12-14 (`evidence/W09/0177-review.md`, `evidence/W09/0148-lock-change-review.md`).
+
+2026-12-15: held tests written and locked (`Tests/Fixtures/T0193/held/`; report `evidence/W09/0193-tests-report.md`; red run: 15 fail, 13 controls pass). Implementation: lane t0193-impl.
