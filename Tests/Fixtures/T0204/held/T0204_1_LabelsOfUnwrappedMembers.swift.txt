@@ -223,11 +223,28 @@ enum T0204Programs {
         try T0204.expectAll(test.program, labels: test.labels)
     }
 
-    /// The same when the facts are not computed (`--no-target-facts`): the repair must not hang
-    /// on what the other files declare for a program of one file.
-    @Test func withoutTargetFactsToo() throws {
+    /// Without the facts (`--no-target-facts`) the rule does not apply at all (the ruling on
+    /// review finding F1, tentative D-0161; task 0211): the tool cannot know the members the
+    /// other files of the target declare. No label is restored and none is reported; B→C→B and
+    /// B→A stay exact; the English program prints, and its Mode C prints the same or is refused
+    /// by the compiler, never something else. (Before the ruling this test,
+    /// `withoutTargetFactsToo`, required the labels to be restored under the opt-out too.)
+    @Test func withoutTargetFactsTheRuleDoesNotApply() throws {
         let test = T0204Programs.failing[1]
-        try T0204.expectAll(test.program, labels: test.labels, [T0145.optOut])
+        let converted = try #require(try T0193.converted(test.program, [T0145.optOut]))
+        let restored = converted.rows.filter { $0.fallbackClass == "untranslated" && test.labels.contains($0.english) }
+        #expect(restored.isEmpty, "\(restored)")
+        for (_, lines) in converted.code {
+            for line in lines {
+                for label in test.labels { #expect(try T0204.count(label, in: line) == 0, "\(label): \(line)") }
+            }
+        }
+        try T0204.expectRoundTrips(test.program, [T0145.optOut])
+        let got = try T0193.outcomes(test.program, [T0145.optOut])
+        #expect(got.english == .printed(test.program.prints), "\(got.english)")
+        var refused = false
+        if case .refused(let step, _) = got.modeC { refused = step == "swiftc" }
+        #expect(got.modeC == .printed(test.program.prints) || refused, "\(got.modeC)")
     }
 
     /// The same through the build plugin's two steps (`target-facts`, then `--target-facts`).

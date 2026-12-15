@@ -30,3 +30,14 @@ reads it from Mode C or from the facts file.
 
 Reports: `evidence/W09/0204-tests-report.md`; red run: `evidence/W09/0204-red-run.log`; mutation
 run of task 0205: `evidence/W09/0205-mutation-run.md`.
+
+## Corrected after the review of the fix (task 0211)
+
+`T0204_1` `withoutTargetFactsToo` is replaced by `withoutTargetFactsTheRuleDoesNotApply`: the
+orchestrator ruled on review finding F1 (tentative D-0161) that under `--no-target-facts` the
+label rule of docs/b-to-c.md §4.18 does not apply at all. The old test required the labels to be
+restored under the opt-out; the new one requires that none is restored or reported, that B→C→B
+and B→A are exact, and that Mode C prints what English prints or is refused by the compiler.
+On the code of the fix (`mswssuok`), which restores under the opt-out, the new test **fails**
+(the other seven of `T0204_1` pass there); it passes once the ruling is implemented. The copy
+that was activated in `Tests/GikhCoreTests/` before this correction still has the old test.
