@@ -9,6 +9,8 @@
 //    the file (R3, R25), the labels of a compound name (R5), an `own-case` of another file (R7),
 //    an `own-case` that a function explains (R8), a parameter left out (R14), several unlabelled
 //    arguments for one parameter (R21);
+//  * a trailing closure counted as an argument (R13), the labels of further trailing closures
+//    (R20);
 //  * a label without a certain reading stays as written (R19);
 //  * §4.9 item 3 for `self.init(…)`, `Self.init(…)` and `T<…>.init(…)` (R16).
 //
@@ -217,6 +219,51 @@ enum T0211Programs {
         // The labels are the only rows of the class, and the labels have no row of another class.
         let labels = ["while", "from", "in", "options", "locale"]
         #expect(converted.rows.filter { labels.contains($0.english) && $0.fallbackClass != "untranslated" }.isEmpty, "\(converted.rows)")
+    }
+
+    // MARK: the labels the rule reads in a call (R13, R20)
+
+    /// The rule reads the text: these two programs name members that nothing declares with those
+    /// arguments, so they are converted and not compiled (no member of the library that stands in
+    /// English in Mode B takes a label AND a trailing closure, measured for this test).
+    ///
+    /// A trailing closure is an argument: `zzm(from: 1) { … }` cannot be the own `zzm(from:)` of
+    /// the other file, which takes one argument, so its label is restored; `zzm(from: 2)` can,
+    /// and keeps its label.
+    @Test func aTrailingClosureIsAnArgumentOfTheCall() throws {
+        let program = T0193Program(
+            name: "trailing-closure-counts",
+            files: [
+                "Bag": "struct Bag { func zzm(from n: Int) -> Int { n } }\n",
+                "main": #"""
+                let xs = [3, 1, 2]
+                print(xs.zzm(from: 1) { 2 })
+                print(Bag().zzm(from: 2))
+
+                """#,
+            ], prints: "")
+        let converted = try #require(try T0211.converted(program))
+        #expect(T0211.restored(converted) == ["2 from"], "\(converted.restored)")
+    }
+
+    /// The labels of further trailing closures are labels of the call: each is restored, with
+    /// its row at the label.
+    @Test func theLabelsOfFurtherTrailingClosuresAreRestored() throws {
+        let program = T0193Program(
+            name: "further-trailing-closures",
+            files: [
+                "main": #"""
+                let xs = [3, 1, 2]
+                print(xs.zzm(from: 1) { 1 } to: { 2 } by: { 3 })
+
+                """#
+            ], prints: "")
+        let converted = try #require(try T0211.converted(program))
+        #expect(T0211.restored(converted) == ["2 from", "2 to", "2 by"], "\(converted.restored)")
+        for row in converted.restored { #expect(T0211.isAtItsLabel(row, in: converted), "\(row)") }
+        for label in ["from", "to", "by"] {
+            #expect(try T0204.count(label, in: converted.code["main"]?[1] ?? "") == 1, "\(label)")
+        }
     }
 
     // MARK: a label without a certain reading (R19)
