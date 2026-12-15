@@ -51,7 +51,7 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | *All* | *(10/**121**)* | *(0/**27**)* | *(1/**9**)* | *(11/**157**)* |
 
 Each cell is (reviewed by the user / entries). Counted through D-0157 by `tools/decisions_table.py`.
-In effect: 118 fully, 30 partly, 9 not.
+In effect: 117 fully, 31 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4247,7 +4247,7 @@ In effect: 118 fully, 30 partly, 9 not.
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
-- **In effect:** yes
+- **In effect:** partly (item 8, the first limit, an own extension in another file, replaced by D-0157 item 8)
 - **Date:** 2026-12-02
 - **Decided by:** orchestrator, on the tests author's report (`evidence/W09/0156-tests-report.md`);
   tentative where marked, because it adds a fallback class and a dictionary section
@@ -4278,8 +4278,8 @@ In effect: 118 fully, 30 partly, 9 not.
   6. With `--no-target-facts` only the file's own declarations stand back; documented, as the
      other rules under the opt-out (D-0116).
   7. `gikh verify` and `fmt` are not affected.
-  8. Limits recorded in `docs/b-to-c.md`: an own extension, in another file, of a library root
-     declaring the same Yiddish word as a library member of that root; a name another module
+  8. Limits recorded in `docs/b-to-c.md`: ~~an own extension, in another file, of a library root~~
+     ~~declaring the same Yiddish word as a library member of that root;~~ (replaced by D-0157 item 8) a name another module
      of the project declares; an own property that is a renamed requirement.
 - **Locked** (20 files; 1203 locked in all): `Tests/Fixtures/T0156/`,
   `Tests/GikhCoreTests/T0156_1_KeyPathForms.swift`, `T0156_2_KeyPathRules.swift`,
