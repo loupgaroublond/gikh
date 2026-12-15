@@ -262,17 +262,19 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (6/**51**) | (0/**0**) | (0/**1**) | (6/**52**) |
+| design | (8/**53**) | (0/**0**) | (0/**1**) | (8/**54**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(6/**111**)* | *(0/**27**)* | *(0/**7**)* | *(6/**145**)* |
+| *All* | *(8/**113**)* | *(0/**27**)* | *(0/**7**)* | *(8/**147**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0146 by `tools/decisions_table.py`.
-In effect: 106 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0148 by `tools/decisions_table.py`.
+In effect: 108 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0148](DECISIONS.md) **your rulings of 2026-12-14** on C2, C3, D1 to D12 and H3 (the command line stays English in ASCII)
+- [D-0147](DECISIONS.md) **your rulings of 2026-12-14:** regex literals stay in the extended form (option 4 is backlog); no umbrella product, each app names the modules it imports
 - [D-0146](DECISIONS.md) **your rulings of 2026-12-14:** `fmt` removes invisible characters in names (E1); the English evidence may be public (I8); the design document may be edited
 - [D-0145](DECISIONS.md) **your ruling:** the keyword `guard` is היתר, the Hebrew word (carried out with task 0186)
 - [D-0144](DECISIONS.md) **your rulings of 2026-12-09** on A4 to A8, B2 to B13 and C1 (tasks 0189, 0190)
@@ -293,14 +295,14 @@ difference (2026-12-06; tasks 0184, 0185). D-0140 is reserved for the lock chang
 
 ## Waiting for the user
 
-Ten W09 checks wait for question I8; nothing else is blocked by a question. **Every open question is explained in [`QUESTIONS.md`](QUESTIONS.md)**,
+Ten W09 checks wait for question I8; nothing else is blocked by a question. **Every open question is explained in [`QUESTIONS.md`](QUESTIONS.md)**; word and translation reviews are apart, in [`LEXICON-REVIEW.md`](LEXICON-REVIEW.md),
 with examples, options, the default in use and the cost of changing it later. That file now opens with what needs your response, what is worth a look and what can wait; answered questions are at its end. In short:
 
 | | Question | Default in use |
 |---|---|---|
 | A1–A3 | Ligatures; pointing; the library's name | **answered** (D-0141, D-0142, D-0143); to be carried out: tasks 0186, 0187, 0188 |
 | A4–A8, B2–B13 | Final forms, compounds, `foundation`, invisible characters, the string escape, what a keyword is, reserved words, the smaller B defaults | **answered 2026-12-09** (D-0144); to be carried out: task 0189 |
-| B1 | Regex literals: extended form only, or flip their slashes too? | open; `#/…/#` only |
+| B1 | Regex literals: extended form only, or flip their slashes too? | **answered 2026-12-14: extended form only; flipping is backlog (D-0147, task 0191)** |
 | D1–D12 | The wrapper library: wrap everything or a selection; what renames cannot translate; module names; macros; senses per symbol | see `QUESTIONS.md` section D |
 | E1–E8 | The official form: stray markers, what builds check, numbers, comment lines, isolates, regexes, blank lines, **a keyword typed without its points** | see `QUESTIONS.md` section E |
 | F1–F5 | The tools: what `lexicon --add` adds, grouping in `scan`, `--suggest`, underscored protocols, `to-hybrid` | see `QUESTIONS.md` section F |
@@ -316,9 +318,9 @@ with examples, options, the default in use and the cost of changing it later. Th
 | H7 | Framework calls with no Yiddish form (a title given as a `String`) | the original stays English |
 | I1–I3 | Screenshots of interactive states; Yiddish `.gikh` file names; Yiddish product names | see `QUESTIONS.md` section I |
 | I5 | Charts: should time run right to left? | the system's behaviour is kept |
-| I6 | A screenshot with your `~/Documents` folder names is in the pushed history | left as it is; removing it needs a history rewrite, which is yours to order |
+| I6 | A screenshot with your `~/Documents` folder names is in the pushed history | **answered 2026-12-14: not approved, nothing sensitive; history left as it is** (no rewrite without your explicit order) |
 | I7 | May an agent open the viewer's Open panel to learn how a file panel looks to the screenshot helper? | no; the helper does without it |
-| I8 | May the English originals' final evidence go into the public repository? | **answered 2026-12-14: yes (D-0146); committed** |
+| I8 | May the English originals' final evidence go into the public repository? | **answered 2026-12-14: yes (D-0146); committed.** The ten checks still fail: the evidence is of the originals as they were on 2026-12-01, and the originals have changed since (their source hashes differ). The evidence is redone after the spelling pass, which changes the originals again; the GUI part needs the screen |
 | I9 | A generated "anchor" file in each app's build for two SwiftUI calls | yes |
 | I10 | `wrappedValue` stays English in Mode B when written out | yes |
 | I11 | How sound must Gikh be on an own initializer on `ModelContainer`, `Schema`, `ModelConfiguration`? | the twin (D-0139), with five documented limits |

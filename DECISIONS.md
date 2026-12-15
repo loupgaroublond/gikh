@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (6/**51**) | (0/**0**) | (0/**1**) | (6/**52**) |
+| design | (8/**53**) | (0/**0**) | (0/**1**) | (8/**54**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(6/**111**)* | *(0/**27**)* | *(0/**7**)* | *(6/**145**)* |
+| *All* | *(8/**113**)* | *(0/**27**)* | *(0/**7**)* | *(8/**147**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0146 by `tools/decisions_table.py`.
-In effect: 106 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0148 by `tools/decisions_table.py`.
+In effect: 108 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4917,4 +4917,54 @@ In effect: 106 fully, 30 partly, 9 not.
   3. **The design document** ("you may touch design doc"): `gikh-design_5.md` may be edited to
      say what the rulings say (D-0141 to D-0146). Each edit names its decision in the commit.
   4. **The six canonical respellings** of D-0141 need no further word; the ruling permits them.
+
+## D-0147 — The user's rulings of 2026-12-14: regex literals stay in the extended form; no umbrella product, each app names the modules it imports
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-14
+- **Decided by:** the user; recorded by the orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0188-bibliotek-name.md, tasks/0191-flip-regex-slashes-backlog.md
+- **Rulings:**
+  1. **B1** ("i accept status quo, backlog option 4"): in Mode B a regex literal is written only
+     in the extended form `#/…/#`; a bare one in imported English code is converted and reported.
+     This confirms the default of D-0021 item 10 and D-0025 item 7. Flipping the slashes of regex
+     literals too (the user's option 4) is a backlog item, task 0191.
+  2. **The wrapper layer's product** ("each app lists module it imports"): there is no umbrella
+     module and no umbrella product. Each wrapper module is its own product, and an app depends
+     on exactly the modules its files import. This settles the point D-0143 left open; with it
+     the name ביבליאָטעק leaves the apps' projects and `Package.swift`'s products altogether.
+
+## D-0148 — The user's rulings of 2026-12-14 on C2, C3, D1 to D12 and H3
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-14
+- **Decided by:** the user, in one message; recorded by the orchestrator (claude-fable-5-2).
+  "Reading" marks what the orchestrator reads into a ruling; tentative.
+- **Tasks:** tasks/0189-rulings-of-2026-12-09.md
+- **Rulings:**
+  1. **C2** (risks accepted in the test lock): accepted; the user had taken it as accepted already.
+  2. **C3** (the 18 words for the compound keywords): accepted. *Reading:* the words move to the
+     canonical tier in the spelling pass, respelled under D-0141 and D-0142; a ruling that accepts
+     words permits that edit.
+  3. **D1:** the example apps exist to target the symbols most likely needed for now, before the
+     full set; the selection list stands.
+  4. **D2:** things a rename cannot translate are what Mode C is for; the default stands.
+  5. **D4:** accepted. **D5** (English parameter names inside the wrappers): accepted, and
+     flagged by the user for reconsideration later.
+  6. **D6, D7, D9, D10, D11, D12:** the defaults stand ("sure").
+  7. **D8** (two symbols colliding on one Yiddish signature come to the user): not an open
+     question at all; the default stands.
+  8. **H3:** the command-line interface stays 100% English in ASCII characters. *Reading:* the
+     cli example's command, subcommand and flag names as a person types them in a terminal are
+     English; this reverses the Yiddish command and flag names drafted for it. Its source code
+     stays Yiddish like every other app.
+  9. "use tzushtand for weather": צושטאַנד. The user, asked back: "tzushtand is condition, not weather itself". The
+     English word `condition` (the weather condition of the charts app) is צושטאַנד. Carried out
+     in the spelling pass (task 0186), with the apps regenerated.
 

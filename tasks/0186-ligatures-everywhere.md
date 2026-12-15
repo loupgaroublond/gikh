@@ -30,3 +30,5 @@ Not started; the build is paused. This reaches every Yiddish file in the reposit
 2026-12-10: the same pass changes the canonical word of `guard` from היטער to היתר, on the user's instruction (D-0145). That one edit has the user's word; the six respellings still wait for it.
 
 2026-12-14: the user confirmed that the ruling itself permits the six respellings ("can you think of any reason why that permission isn't already implied?"). All seven canonical edits (the six and `guard`, D-0145) are made in this task without asking again.
+
+2026-12-14: the same pass sets the word of `condition` to צושטאַנד (the user, D-0148 item 9), moves the 18 compound-keyword words of C3 to the canonical tier (D-0148 item 2), and makes the cli's command and flag names English again (D-0148 item 8).

@@ -8,7 +8,7 @@ priority = 3
 owner = ""
 depends_on = []
 created = 2026-12-09T00:00:00Z
-updated = 2026-12-09T00:00:00Z
+updated = 2026-12-14T00:00:00Z
 evidence = []
 closed_reason = ""
 +++
@@ -25,3 +25,5 @@ The user's ruling of 2026-12-09 (D-0143). Noted only; not to be started before t
 ## Notes
 
 `bibliotek/` (the configuration folder), `gikh bridge` and the flag `--bibliotek` already use the English spelling.
+
+2026-12-14: the user ruled (D-0147 item 2): no umbrella; each wrapper module is its own product and each app's `project.yml` lists the modules its files import. The open point above is settled. May be started with the spelling pass when the build resumes.
