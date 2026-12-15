@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
-| checks | (0/**25**) | (0/**9**) | (1/**2**) | (1/**36**) |
+| checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
 | design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**118**)* | *(0/**27**)* | *(1/**9**)* | *(11/**154**)* |
+| *All* | *(10/**119**)* | *(0/**27**)* | *(1/**9**)* | *(11/**155**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0154 by `tools/decisions_table.py`.
-In effect: 115 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0155 by `tools/decisions_table.py`.
+In effect: 116 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5221,3 +5221,58 @@ In effect: 115 fully, 30 partly, 9 not.
   build breaks on a point release is a finding for D-0149/D-0150: the shipped library must
   either be generated on the user's machine or tolerate SDK differences.
 
+## D-0155 — Lock change: the pinned inputs of the W08.1 goldens regenerated against SDK 27.3; what the SDK change was
+
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2); the work by lane sdk273
+- **Tasks:** tasks/0201-sdk-27-3-regeneration.md
+- **Reviewed by:** the orchestrator, by reproduction: `scripts/w08-goldens.sh --replace` run again
+  in the main checkout on top of the lane's commit leaves no file changed. No expected output
+  of any test changed; the 30 files are inputs the script copies (manifest, config, macro and
+  selector tables and three lexicon copies for each of the five apps), which now carry SDK
+  27.3, the respelled lexicon (D-0153) and the config keys added since task 0156.
+- **What the lane found** (`evidence/W09/0201-sdk-report.md`): of the ten failures D-0154 named,
+  four were the SDK and only on the surface. 27.3 orders the SwiftUI interfaces differently
+  (65 line numbers and `sdkVersion` in the manifest; eight blocks moved in one wrapper file);
+  all 25 `disfavored-original` overloads are still marked; no declaration the library selects
+  or the apps use was removed or changed, so no Yiddish call resolves differently. W08.4 failed
+  on stale files and W09a.10 to W09e.10 on a stale app build, not on the SDK.
+- **Said plainly:** the three regenerated library files came into commit `7313e15c` unreviewed.
+  Check W08.4's probe `gikh bridge --generate --no-such-option` is not refused and rewrote them
+  in the main checkout during the full run, and the orchestrator committed the whole working
+  copy. The lane found them correct for 27.3 (`--check`: current). Task 0202.
+- **The 30 changed paths:**
+  - `Tests/Fixtures/W08/apps/charts/config.yaml`
+  - `Tests/Fixtures/W08/apps/charts/lexicon/candidates.yaml`
+  - `Tests/Fixtures/W08/apps/charts/lexicon/canonical.yaml`
+  - `Tests/Fixtures/W08/apps/charts/lexicon/suggested.yaml`
+  - `Tests/Fixtures/W08/apps/charts/macros-and-selectors.yaml`
+  - `Tests/Fixtures/W08/apps/charts/manifest.yaml`
+  - `Tests/Fixtures/W08/apps/cli/config.yaml`
+  - `Tests/Fixtures/W08/apps/cli/lexicon/candidates.yaml`
+  - `Tests/Fixtures/W08/apps/cli/lexicon/canonical.yaml`
+  - `Tests/Fixtures/W08/apps/cli/lexicon/suggested.yaml`
+  - `Tests/Fixtures/W08/apps/cli/macros-and-selectors.yaml`
+  - `Tests/Fixtures/W08/apps/cli/manifest.yaml`
+  - `Tests/Fixtures/W08/apps/swiftdata/config.yaml`
+  - `Tests/Fixtures/W08/apps/swiftdata/lexicon/candidates.yaml`
+  - `Tests/Fixtures/W08/apps/swiftdata/lexicon/canonical.yaml`
+  - `Tests/Fixtures/W08/apps/swiftdata/lexicon/suggested.yaml`
+  - `Tests/Fixtures/W08/apps/swiftdata/macros-and-selectors.yaml`
+  - `Tests/Fixtures/W08/apps/swiftdata/manifest.yaml`
+  - `Tests/Fixtures/W08/apps/swiftui/config.yaml`
+  - `Tests/Fixtures/W08/apps/swiftui/lexicon/candidates.yaml`
+  - `Tests/Fixtures/W08/apps/swiftui/lexicon/canonical.yaml`
+  - `Tests/Fixtures/W08/apps/swiftui/lexicon/suggested.yaml`
+  - `Tests/Fixtures/W08/apps/swiftui/macros-and-selectors.yaml`
+  - `Tests/Fixtures/W08/apps/swiftui/manifest.yaml`
+  - `Tests/Fixtures/W08/apps/viewer/config.yaml`
+  - `Tests/Fixtures/W08/apps/viewer/lexicon/candidates.yaml`
+  - `Tests/Fixtures/W08/apps/viewer/lexicon/canonical.yaml`
+  - `Tests/Fixtures/W08/apps/viewer/lexicon/suggested.yaml`
+  - `Tests/Fixtures/W08/apps/viewer/macros-and-selectors.yaml`
+  - `Tests/Fixtures/W08/apps/viewer/manifest.yaml`

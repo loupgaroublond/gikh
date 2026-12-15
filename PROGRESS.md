@@ -200,7 +200,6 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0193b | independent review of the fixes for tasks 0193, 0194, 0197 (successor of rev-0193, stopped by the usage limit) | `.worktrees/rev-0193` | 2026-12-15 |
-| sdk273 | everything generated from the SDK regenerated against 27.3 (task 0201, D-0154) | `.worktrees/sdk273` | 2026-12-15 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -270,18 +269,19 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
-| checks | (0/**25**) | (0/**9**) | (1/**2**) | (1/**36**) |
+| checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
 | design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**118**)* | *(0/**27**)* | *(1/**9**)* | *(11/**154**)* |
+| *All* | *(10/**119**)* | *(0/**27**)* | *(1/**9**)* | *(11/**155**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0154 by `tools/decisions_table.py`.
-In effect: 115 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0155 by `tools/decisions_table.py`.
+In effect: 116 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0155](DECISIONS.md) lock change: the W08.1 golden inputs regenerated for SDK 27.3; the SDK change turned out to be a reordering only
 - [D-0154](DECISIONS.md) the macOS SDK moved to 27.3 under the build; ten checks fail on it; regeneration is task 0201
 - [D-0153](DECISIONS.md) lock change: the spelling pass, part 1 (ligatures, YIVO pointing), reviewed and merged
 - [D-0140](DECISIONS.md) reviewed lock change: the fallbacks check counts a keyword-table word that stands as an argument label; W09x.10 passes on all five apps
