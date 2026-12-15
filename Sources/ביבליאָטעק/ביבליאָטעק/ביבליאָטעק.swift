@@ -2,7 +2,7 @@
 // ביבליאָטעק: every Yiddish wrapper module.
 
 @_exported import _גיך
-@_exported import _אָביעקטיוו_צע
+@_exported import _אָביעקטיװ_צע
 @_exported import _יסוד
 @_exported import _באַאָבאַכטונג
 @_exported import _קערן_גראַפֿיק

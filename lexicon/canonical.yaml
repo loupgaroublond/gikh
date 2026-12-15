@@ -33,10 +33,11 @@ entries:
     keyword: true
     note: Swift keyword `return`.
 
-  - yiddish: אויב
+  - yiddish: אױב
     english: if
     keyword: true
     note: Swift keyword `if`.
+    variants: [אויב]
 
   - yiddish: אַנדערש
     english: else
@@ -73,15 +74,16 @@ entries:
     keyword: true
     note: Swift keyword `protocol`.
 
-  - yiddish: היטער
+  - yiddish: היתר
     english: guard
     keyword: true
     note: Swift keyword `guard`.
 
-  - yiddish: וועקסל
+  - yiddish: װעקסל
     english: switch
     keyword: true
     note: Swift keyword `switch`.
+    variants: [וועקסל]
 
   - yiddish: פֿאַל
     english: case
@@ -108,35 +110,39 @@ entries:
     keyword: true
     note: Swift keyword `catch`.
 
-  - yiddish: וואַרפֿן
+  - yiddish: װאַרפֿן
     english: throw
     keyword: true
     note: Swift keyword `throw`.
+    variants: [וואַרפֿן]
 
-  - yiddish: וואַרפֿט
+  - yiddish: װאַרפֿט
     english: throws
     keyword: true
     note: Swift keyword `throws`.
+    variants: [וואַרפֿט]
 
   - yiddish: אַסינכראָן
     english: async
     keyword: true
     note: Swift keyword `async`.
 
-  - yiddish: וואַרטן
+  - yiddish: װאַרטן
     english: await
     keyword: true
     note: Swift keyword `await`.
+    variants: [וואַרטן]
 
   - yiddish: סטאַטיש
     english: static
     keyword: true
     note: Swift keyword `static`.
 
-  - yiddish: פּריוואַט
+  - yiddish: פּריװאַט
     english: private
     keyword: true
     note: Swift keyword `private`.
+    variants: [פּריוואַט]
 
   - yiddish: עפֿנטלעך
     english: public
@@ -165,3 +171,89 @@ entries:
   - yiddish: יסוד
     english: foundation
     note: Foundation, as the name of the Yiddish-named wrapper module for Apple's Foundation framework.
+
+  # ---- The words of the compound keywords (question C3; accepted by the user on 2026-12-14, D-0148) ----
+
+  - yiddish: פֿאַראַן
+    english: available
+    note: "Available, present: the word in `#available` and in names such as `isAvailable`."
+    variants: [פאראן]
+
+  - yiddish: נישטאָ
+    english: unavailable
+    note: "Unavailable, not present: the word in `#unavailable`."
+    variants: [נישטא]
+
+  - yiddish: קאָליר
+    english: color
+    note: "Color (SwiftUI `Color`, `#colorLiteral`, `foregroundColor`)."
+    variants: [קאליר]
+
+  - yiddish: ליטעראַל
+    english: literal
+    note: "A literal written in the source (`#colorLiteral`, `ExpressibleByStringLiteral`)."
+    variants: [ליטעראל]
+
+  - yiddish: אַנדערשאױב
+    english: elseif
+    note: "The `#elseif` directive. One English word, so one Yiddish word with no maqaf (question A6)."
+    variants: [אנדערשאויב, אַנדערשאויב, אנדערשאױב]
+
+  - yiddish: ענדאױב
+    english: endif
+    note: "The `#endif` directive. One English word, so one Yiddish word with no maqaf (question A6)."
+    variants: [ענדאויב]
+
+  - yiddish: טעקע
+    english: file
+    note: "A file (`#fileLiteral`, `FileManager`, `fileURL`). Same word as in the suggested `fileprivate` (טעקעפּריװאַט)."
+
+  - yiddish: בילד
+    english: image
+    note: "An image or picture (`#imageLiteral`, SwiftUI `Image`, `UIImage`)."
+
+  - yiddish: שליסל
+    english: key
+    note: "A key: of a dictionary, a key path, a keyboard key (`#keyPath`, `keys`, `KeyPath`)."
+
+  - yiddish: װעג
+    english: path
+    note: "A path: a key path, a file path, a navigation path (`#keyPath`, `NavigationPath`, `Path`)."
+    variants: [וועג]
+
+  - yiddish: סעלעקטאָר
+    english: selector
+    note: "An Objective-C selector (`#selector`, `Selector`)."
+    variants: [סעלעקטאר]
+
+  - yiddish: מקור
+    english: source
+    note: "A source: of code, of data, of a location (`#sourceLocation`, `source`)."
+
+  - yiddish: אָרט
+    english: location
+    note: "A location, place (`#sourceLocation`, CoreLocation `location`)."
+    variants: [ארט]
+
+  - yiddish: פֿאַרן
+    english: will
+    note: "'will' in callback names: `willSet`, `viewWillAppear`, `applicationWillTerminate`: something is about to happen."
+    variants: [פארן]
+
+  - yiddish: נאָכן
+    english: did
+    note: "'did' in callback names: `didSet`, `viewDidAppear`, `didReceive…`: something has just happened."
+    variants: [נאכן]
+
+  - yiddish: העכער
+    english: higher
+    note: "Higher (the precedence-group relation `higherThan`)."
+
+  - yiddish: נידעריקער
+    english: lower
+    note: "Lower (the precedence-group relation `lowerThan`; also `lowerBound`)."
+
+  - yiddish: װי
+    english: than
+    note: "'than' after a comparative (`higherThan`, `lowerThan`)."
+    variants: [ווי]

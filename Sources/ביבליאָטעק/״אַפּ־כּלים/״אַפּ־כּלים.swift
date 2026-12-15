@@ -32,10 +32,10 @@ public typealias נ״ס־ענדערבאַר־פּאַראַגראַף־סטיל 
 public typealias נ״ס־בלעטערן־בליק = AppKit::NSScrollView
 
 @available(macOS 10.0, *)
-public typealias נ״ס־טעקסט־אויסגלײַכונג = AppKit::NSTextAlignment
+public typealias נ״ס־טעקסט־אױסגלײַכונג = AppKit::NSTextAlignment
 
 @available(macOS 10.0, *)
-public typealias נ״ס־טעקסט־אויפֿבאַוואַרונג = AppKit::NSTextStorage
+public typealias נ״ס־טעקסט־אױפֿבאַװאַרונג = AppKit::NSTextStorage
 
 public typealias נ״ס־טעקסט־בליק = AppKit::NSTextView
 
@@ -61,7 +61,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    public static var צווײטראַנגיק־צעטל־קאָליר: AppKit.NSColor {
+    public static var צװײטראַנגיק־צעטל־קאָליר: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.secondaryLabelColor
         }
@@ -88,7 +88,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    public static var סיסטעם־ראָזעווע: AppKit.NSColor {
+    public static var סיסטעם־ראָזעװע: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.systemPink
         }
@@ -106,7 +106,7 @@ extension AppKit::NSColor {
 
 extension AppKit::NSColor {
     @available(macOS 10.10, *)
-    public static var סיסטעם־רויט: AppKit.NSColor {
+    public static var סיסטעם־רױט: AppKit.NSColor {
         @_transparent get {
             AppKit.NSColor.systemRed
         }
@@ -131,12 +131,12 @@ extension AppKit::NSColor {
 }
 
 extension AppKit::NSFont {
-    public typealias ״געוויכט = AppKit::NSFont.Weight
+    public typealias ״געװיכט = AppKit::NSFont.Weight
 }
 
 extension AppKit::NSFont {
     @available(macOS 10.15, *)
-    @_transparent public static func גלײַכברײט־סיסטעם־שריפֿט(פֿונעם־גרײס fontSize: CoreFoundation.CGFloat, געוויכט weight: AppKit.NSFont.Weight) -> AppKit.NSFont {
+    @_transparent public static func גלײַכברײט־סיסטעם־שריפֿט(פֿונעם־גרײס fontSize: CoreFoundation.CGFloat, געװיכט weight: AppKit.NSFont.Weight) -> AppKit.NSFont {
         AppKit.NSFont.monospacedSystemFont(ofSize: fontSize, weight: weight)
     }
 }
@@ -161,7 +161,7 @@ extension AppKit::NSFont.Weight {
 
 extension AppKit::NSMutableParagraphStyle {
     @available(macOS 10.0, *)
-    public var אויסגלײַכונג: AppKit.NSTextAlignment {
+    public var אױסגלײַכונג: AppKit.NSTextAlignment {
         @_transparent get {
             self.alignment
         }
@@ -196,7 +196,7 @@ extension AppKit::NSMutableParagraphStyle {
 }
 
 extension AppKit::NSScrollView {
-    public var אויטאָבאַהאַלט־בלעטערערס: Swift.Bool {
+    public var אױטאָבאַהאַלט־בלעטערערס: Swift.Bool {
         @_transparent get {
             self.autohidesScrollers
         }
@@ -218,7 +218,7 @@ extension AppKit::NSScrollView {
 }
 
 extension AppKit::NSScrollView {
-    public var האָט־ווערטיקאַל־בלעטערער: Swift.Bool {
+    public var האָט־װערטיקאַל־בלעטערער: Swift.Bool {
         @_transparent get {
             self.hasVerticalScroller
         }
@@ -229,7 +229,7 @@ extension AppKit::NSScrollView {
 }
 
 extension AppKit::NSText {
-    public var אויסגלײַכונג: AppKit.NSTextAlignment {
+    public var אױסגלײַכונג: AppKit.NSTextAlignment {
         @_transparent get {
             self.alignment
         }
@@ -272,7 +272,7 @@ extension AppKit::NSTextView {
 
 extension AppKit::NSTextView {
     @available(macOS 10.5, *)
-    public var איז־אויטאָמאַטיש־פֿאַרבינדער־דערקענונג־אײַנגעשאַלטן: Swift.Bool {
+    public var איז־אױטאָמאַטיש־פֿאַרבינדער־דערקענונג־אײַנגעשאַלטן: Swift.Bool {
         @_transparent get {
             self.isAutomaticLinkDetectionEnabled
         }
@@ -294,7 +294,7 @@ extension AppKit::NSTextView {
 }
 
 extension AppKit::NSTextView {
-    public var איז־אויסקלײַבבאַר: Swift.Bool {
+    public var איז־אױסקלײַבבאַר: Swift.Bool {
         @_transparent get {
             self.isSelectable
         }
@@ -323,7 +323,7 @@ extension AppKit::NSTextView {
 }
 
 extension AppKit::NSTextView {
-    public var טעקסט־אויפֿבאַוואַרונג: AppKit.NSTextStorage? {
+    public var טעקסט־אױפֿבאַװאַרונג: AppKit.NSTextStorage? {
         @_transparent get {
             self.textStorage
         }

@@ -5,7 +5,7 @@
 @_exported import CoreFoundation
 @_exported import _DarwinFoundation1
 @_exported import _גיך
-@_exported import _אָביעקטיוו_צע
+@_exported import _אָביעקטיװ_צע
 @_exported import _באַאָבאַכטונג
 import Combine
 import CoreGraphics
@@ -24,7 +24,7 @@ import string_h
 public typealias ״בינטל = Foundation::Bundle
 
 @available(macOS 10.0, macCatalyst 13.0, iOS 2.0, watchOS 1.0, tvOS 9.0, *)
-public typealias ק״ג־שוועבצאָל = CoreFoundation::CGFloat
+public typealias ק״ג־שװעבצאָל = CoreFoundation::CGFloat
 
 public typealias ק״ג־פּונקט = CoreFoundation::CGPoint
 
@@ -59,16 +59,16 @@ public typealias ״דאַטע־משך = Foundation::DateInterval
 
 public typealias ״טעקע־הענטל = Foundation::FileHandle
 
-public typealias ״טעקע־פֿאַרוואַלטער = Foundation::FileManager
+public typealias ״טעקע־פֿאַרװאַלטער = Foundation::FileManager
 
 @available(macOS 10.0, *)
-public typealias ״טעקע־אײַנוויקל = Foundation::FileWrapper
+public typealias ״טעקע־אײַנװיקל = Foundation::FileWrapper
 
 @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
 public typealias ״פֿאָרמאַט־סטיל = Foundation::FormatStyle
 
 @available(macOS 10.2, *)
-public typealias הטטפור״ל־ענטפֿער = Foundation::HTTPURLResponse
+public typealias הטטפּור״ל־ענטפֿער = Foundation::HTTPURLResponse
 
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 public typealias ״אינדעקס־מענגע = Foundation::IndexSet
@@ -91,7 +91,7 @@ public typealias נ״ס־אַטריבוטירט־שטריקל = Foundation::NSAt
 @available(macOS 10.0, *)
 public typealias נ״ס־ענדערבאַר־אַטריבוטירט־שטריקל = Foundation::NSMutableAttributedString
 
-public typealias נ״ס־אינטערוואַל = Foundation::NSRange
+public typealias נ״ס־אינטערװאַל = Foundation::NSRange
 
 public typealias נ״ס־גרײס = Foundation::NSSize
 
@@ -115,7 +115,7 @@ public typealias ור״ל = Foundation::URL
 public typealias ור״ל־רעסורס־שליסל = Foundation::URLResourceKey
 
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-public typealias ור״ל־רעסורס־ווערטן = Foundation::URLResourceValues
+public typealias ור״ל־רעסורס־װערטן = Foundation::URLResourceValues
 
 @available(macOS 10.2, *)
 public typealias ור״ל־ענטפֿער = Foundation::URLResponse
@@ -126,7 +126,7 @@ public typealias ור״ל־זיצונג = Foundation::URLSession
 @available(macOS 10.8, iOS 6.0, tvOS 9.0, watchOS 2.0, *)
 public typealias וּוּי״ד = Foundation::UUID
 
-public typealias ״באַניצער־געוויינטלעכקייטן = Foundation::UserDefaults
+public typealias ״באַניצער־געװײנטלעכקײטן = Foundation::UserDefaults
 
 @available(macOS 10.9, iOS 7.0, watchOS 2.0, tvOS 9.0, visionOS 1.0, *)
 @_transparent public func סינוס(_ x: Swift::Float) -> Swift::Float {
@@ -139,7 +139,7 @@ public typealias ״באַניצער־געוויינטלעכקייטן = Foundati
 }
 
 extension Foundation::Bundle {
-    public static var הויפּט: Foundation.Bundle {
+    public static var הױפּט: Foundation.Bundle {
         @_transparent get {
             Foundation.Bundle.main
         }
@@ -246,7 +246,7 @@ extension Foundation::Calendar {
 extension Foundation::Calendar {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @available(iOS 8.0, *)
-    @_transparent public func דאַטע(דורך־צולײגנדיק component: Foundation::Calendar.Foundation::Component, ווערט value: Swift::Int, צו date: Foundation::Date, אַרומדרײענדיק־באַשטאַנדטײלן wrappingComponents: Swift::Bool = false) -> Foundation::Date? {
+    @_transparent public func דאַטע(דורך־צולײגנדיק component: Foundation::Calendar.Foundation::Component, װערט value: Swift::Int, צו date: Foundation::Date, אַרומדרײענדיק־באַשטאַנדטײלן wrappingComponents: Swift::Bool = false) -> Foundation::Date? {
         self.date(byAdding: component, value: value, to: date, wrappingComponents: wrappingComponents)
     }
 }
@@ -303,7 +303,7 @@ extension Foundation::CharacterSet {
 
 extension Foundation::CharacterSet {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public static var פּוסטרוימען: Foundation::CharacterSet {
+    public static var פּוסטרױמען: Foundation::CharacterSet {
         @_transparent get {
             Self.whitespaces
         }
@@ -332,7 +332,7 @@ extension Foundation::CocoaError.Code {
 }
 
 extension Foundation::ComparisonResult {
-    public static var געאָרדנט־אַרויפֿגײענדיק: Self {
+    public static var געאָרדנט־אַרױפֿגײענדיק: Self {
         @_transparent get {
             .orderedAscending
         }
@@ -452,7 +452,7 @@ extension Foundation::Date.FormatStyle.Symbol.Month {
 
 extension Foundation::Date.FormatStyle.Symbol.Month {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var אויסגעשפּרײט: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Month {
+    public static var אױסגעשפּרײט: Foundation::Date.Foundation::FormatStyle.Foundation::Symbol.Foundation::Month {
         @_transparent get {
             Self.wide
         }
@@ -461,7 +461,7 @@ extension Foundation::Date.FormatStyle.Symbol.Month {
 
 extension Foundation::Date.FormatStyle.TimeStyle {
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
-    public static var אויסגעלאָזט: Foundation::Date.Foundation::FormatStyle.Foundation::TimeStyle {
+    public static var אױסגעלאָזט: Foundation::Date.Foundation::FormatStyle.Foundation::TimeStyle {
         @_transparent get {
             Self.omitted
         }
@@ -500,7 +500,7 @@ extension Foundation::DateComponents {
 
 extension Foundation::DateComponents {
     @available(macOS 10.9, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_disfavoredOverload @_transparent public init(קאַלענדאַר calendar: Foundation::Calendar? = nil, צײַט־זאָנע timeZone: Foundation::TimeZone? = nil, תּקופֿה era: Swift::Int? = nil, יאָר year: Swift::Int? = nil, חודש month: Swift::Int? = nil, טאָג day: Swift::Int? = nil, שעה hour: Swift::Int? = nil, מינוט minute: Swift::Int? = nil, סעקונדע second: Swift::Int? = nil, נאַנאָסעקונדע nanosecond: Swift::Int? = nil, וואָכנטאָג weekday: Swift::Int? = nil, וואָכנטאָג־אָרדינאַל weekdayOrdinal: Swift::Int? = nil, פֿערטל quarter: Swift::Int? = nil, וואָך־פֿונעם־חודש weekOfMonth: Swift::Int? = nil, וואָך־פֿונעם־יאָר weekOfYear: Swift::Int? = nil, יאָר־פֿאַר־וואָך־פֿונעם־יאָר yearForWeekOfYear: Swift::Int? = nil) {
+    @_disfavoredOverload @_transparent public init(קאַלענדאַר calendar: Foundation::Calendar? = nil, צײַט־זאָנע timeZone: Foundation::TimeZone? = nil, תּקופֿה era: Swift::Int? = nil, יאָר year: Swift::Int? = nil, חודש month: Swift::Int? = nil, טאָג day: Swift::Int? = nil, שעה hour: Swift::Int? = nil, מינוט minute: Swift::Int? = nil, סעקונדע second: Swift::Int? = nil, נאַנאָסעקונדע nanosecond: Swift::Int? = nil, װאָכנטאָג weekday: Swift::Int? = nil, װאָכנטאָג־אָרדינאַל weekdayOrdinal: Swift::Int? = nil, פֿערטל quarter: Swift::Int? = nil, װאָך־פֿונעם־חודש weekOfMonth: Swift::Int? = nil, װאָך־פֿונעם־יאָר weekOfYear: Swift::Int? = nil, יאָר־פֿאַר־װאָך־פֿונעם־יאָר yearForWeekOfYear: Swift::Int? = nil) {
         self.init(calendar: calendar, timeZone: timeZone, era: era, year: year, month: month, day: day, hour: hour, minute: minute, second: second, nanosecond: nanosecond, weekday: weekday, weekdayOrdinal: weekdayOrdinal, quarter: quarter, weekOfMonth: weekOfMonth, weekOfYear: weekOfYear, yearForWeekOfYear: yearForWeekOfYear)
     }
 }
@@ -558,11 +558,11 @@ extension Foundation::DateInterval {
 
 extension Foundation::FileManager {
     @available(macOS 10.6, *)
-    public typealias ״אָרדנער־אויסרעכענונג־אָפּציעס = Foundation::FileManager.DirectoryEnumerationOptions
+    public typealias ״אָרדנער־אױסרעכענונג־אָפּציעס = Foundation::FileManager.DirectoryEnumerationOptions
 }
 
 extension Foundation::FileManager {
-    public typealias ״אָרדנער־אויסרעכענער = Foundation::FileManager.DirectoryEnumerator
+    public typealias ״אָרדנער־אױסרעכענער = Foundation::FileManager.DirectoryEnumerator
 }
 
 extension Foundation::FileManager {
@@ -581,13 +581,13 @@ extension Foundation::FileManager {
 
 extension Foundation::FileManager {
     @available(macOS 10.7, *)
-    @_transparent public func באַשאַפֿן־אָרדנער(בײַ url: Foundation.URL, מיט־צווישנדיק־אָרדנערס createIntermediates: Swift.Bool, אַטריבוטן attributes: [Foundation.FileAttributeKey : Any]? = nil) throws {
+    @_transparent public func באַשאַפֿן־אָרדנער(בײַ url: Foundation.URL, מיט־צװישנדיק־אָרדנערס createIntermediates: Swift.Bool, אַטריבוטן attributes: [Foundation.FileAttributeKey : Any]? = nil) throws {
         try self.createDirectory(at: url, withIntermediateDirectories: createIntermediates, attributes: attributes)
     }
 }
 
 extension Foundation::FileManager {
-    public static var געוויינטלעך: Foundation.FileManager {
+    public static var געװײנטלעך: Foundation.FileManager {
         @_transparent get {
             Foundation.FileManager.default
         }
@@ -595,20 +595,20 @@ extension Foundation::FileManager {
 }
 
 extension Foundation::FileManager {
-    @_transparent public func טעקע־עקזיסטירט(בײַ־וועג path: Swift.String) -> Swift.Bool {
+    @_transparent public func טעקע־עקזיסטירט(בײַ־װעג path: Swift.String) -> Swift.Bool {
         self.fileExists(atPath: path)
     }
 }
 
 extension Foundation::FileManager {
-    @_transparent public func טעקע־עקזיסטירט(בײַ־וועג path: Swift.String, איז־אָרדנער isDirectory: Swift.UnsafeMutablePointer<ObjectiveC.ObjCBool>?) -> Swift.Bool {
+    @_transparent public func טעקע־עקזיסטירט(בײַ־װעג path: Swift.String, איז־אָרדנער isDirectory: Swift.UnsafeMutablePointer<ObjectiveC.ObjCBool>?) -> Swift.Bool {
         self.fileExists(atPath: path, isDirectory: isDirectory)
     }
 }
 
 extension Foundation::FileManager {
     @available(macOS 10.6, *)
-    @_transparent public func אַוועקנעמען־זאַך(בײַ URL: Foundation.URL) throws {
+    @_transparent public func אַװעקנעמען־זאַך(בײַ URL: Foundation.URL) throws {
         try self.removeItem(at: URL)
     }
 }
@@ -624,7 +624,7 @@ extension Foundation::FileManager {
 
 extension Foundation::FileManager {
     @available(macOS 10.12, *)
-    public var צײַטווײַליק־אָרדנער: Foundation.URL {
+    public var צײַטװײַליק־אָרדנער: Foundation.URL {
         @_transparent get {
             self.temporaryDirectory
         }
@@ -834,7 +834,7 @@ extension Foundation::JSONDecoder {
 
 extension Foundation::JSONEncoder {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public typealias ״אַרויסגאַב־פֿאָרמאַטירונג = Foundation::JSONEncoder.OutputFormatting
+    public typealias ״אַרױסגאַב־פֿאָרמאַטירונג = Foundation::JSONEncoder.OutputFormatting
 }
 
 extension Foundation::JSONEncoder {
@@ -846,7 +846,7 @@ extension Foundation::JSONEncoder {
 
 extension Foundation::JSONEncoder {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var אַרויסגאַב־פֿאָרמאַטירונג: Foundation::JSONEncoder.Foundation::OutputFormatting {
+    public var אַרױסגאַב־פֿאָרמאַטירונג: Foundation::JSONEncoder.Foundation::OutputFormatting {
         @_transparent get {
             self.outputFormatting
         }
@@ -908,7 +908,7 @@ extension Foundation::NSAttributedString {
 }
 
 extension Foundation::NSMutableAttributedString {
-    @_transparent public func צולײגן־אַטריבוט(_ name: Foundation.NSAttributedString.Key, ווערט value: Any, אינטערוואַל range: Foundation.NSRange) {
+    @_transparent public func צולײגן־אַטריבוט(_ name: Foundation.NSAttributedString.Key, װערט value: Any, אינטערװאַל range: Foundation.NSRange) {
         self.addAttribute(name, value: value, range: range)
     }
 }
@@ -1314,14 +1314,14 @@ extension Foundation::URL {
     @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use appending(path:directoryHint:) instead")
     @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use appending(path:directoryHint:) instead")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use appending(path:directoryHint:) instead")
-    @_transparent public func אָנהענגענדיק־וועג־באַשטאַנדטײל(_ pathComponent: Swift::String) -> Foundation::URL {
+    @_transparent public func אָנהענגענדיק־װעג־באַשטאַנדטײל(_ pathComponent: Swift::String) -> Foundation::URL {
         self.appendingPathComponent(pathComponent)
     }
 }
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func אויסמעקנדיק־לעצטער־וועג־באַשטאַנדטײל() -> Foundation::URL {
+    @_transparent public func אױסמעקנדיק־לעצטער־װעג־באַשטאַנדטײל() -> Foundation::URL {
         self.deletingLastPathComponent()
     }
 }
@@ -1333,7 +1333,7 @@ extension Foundation::URL {
     @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
     @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @_transparent public init(טעקע־ור״ל־מיט־וועג path: __shared Swift::String) {
+    @_transparent public init(טעקע־ור״ל־מיט־װעג path: __shared Swift::String) {
         self.init(fileURLWithPath: path)
     }
 }
@@ -1345,7 +1345,7 @@ extension Foundation::URL {
     @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
     @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use init(filePath:directoryHint:relativeTo:) instead")
-    @_transparent public init(טעקע־ור״ל־מיט־וועג path: __shared Swift::String, איז־אָרדנער isDirectory: Swift::Bool) {
+    @_transparent public init(טעקע־ור״ל־מיט־װעג path: __shared Swift::String, איז־אָרדנער isDirectory: Swift::Bool) {
         self.init(fileURLWithPath: path, isDirectory: isDirectory)
     }
 }
@@ -1359,7 +1359,7 @@ extension Foundation::URL {
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var לעצטער־וועג־באַשטאַנדטײל: Swift::String {
+    public var לעצטער־װעג־באַשטאַנדטײל: Swift::String {
         @_transparent get {
             self.lastPathComponent
         }
@@ -1373,7 +1373,7 @@ extension Foundation::URL {
     @available(tvOS, introduced: 9.0, deprecated: 100000.0, message: "Use path(percentEncoded:) instead")
     @available(watchOS, introduced: 2.0, deprecated: 100000.0, message: "Use path(percentEncoded:) instead")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Use path(percentEncoded:) instead")
-    public var וועג: Swift::String {
+    public var װעג: Swift::String {
         @_transparent get {
             self.path
         }
@@ -1382,7 +1382,7 @@ extension Foundation::URL {
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    public var וועג־פֿאַרלענגערונג: Swift::String {
+    public var װעג־פֿאַרלענגערונג: Swift::String {
         @_transparent get {
             self.pathExtension
         }
@@ -1391,7 +1391,7 @@ extension Foundation::URL {
 
 extension Foundation::URL {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func רעסורס־ווערטן(פֿאַר־שליסלען keys: Swift::Set<Foundation::URLResourceKey>) throws -> Foundation::URLResourceValues {
+    @_transparent public func רעסורס־װערטן(פֿאַר־שליסלען keys: Swift::Set<Foundation::URLResourceKey>) throws -> Foundation::URLResourceValues {
         try self.resourceValues(forKeys: keys)
     }
 }
@@ -1633,7 +1633,7 @@ extension Swift::StringProtocol {
 
 extension Swift::StringProtocol {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
-    @_transparent public func פֿאַרבײַטנדיק־פֿאָרקומענישן<Target, Replacement>(פֿונעם target: Target, מיט replacement: Replacement, אָפּציעס options: Swift::String.Foundation::CompareOptions = [], אינטערוואַל searchRange: Swift::Range<Self.Index>? = nil) -> Swift::String where Target : Swift::StringProtocol, Replacement : Swift::StringProtocol {
+    @_transparent public func פֿאַרבײַטנדיק־פֿאָרקומענישן<Target, Replacement>(פֿונעם target: Target, מיט replacement: Replacement, אָפּציעס options: Swift::String.Foundation::CompareOptions = [], אינטערװאַל searchRange: Swift::Range<Self.Index>? = nil) -> Swift::String where Target : Swift::StringProtocol, Replacement : Swift::StringProtocol {
         self.replacingOccurrences(of: target, with: replacement, options: options, range: searchRange)
     }
 }

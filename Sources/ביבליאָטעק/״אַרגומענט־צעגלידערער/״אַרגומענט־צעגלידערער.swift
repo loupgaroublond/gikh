@@ -13,7 +13,7 @@ public typealias ״אַסינכראָן־צעגלידערבאַר־באַפֿע�
 
 public typealias ״באַפֿעל־קאָנפֿיגוראַציע = ArgumentParser::CommandConfiguration
 
-public typealias ״אויסדריקבאַר־דורך־אַרגומענט = ArgumentParser::ExpressibleByArgument
+public typealias ״אױסדריקבאַר־דורך־אַרגומענט = ArgumentParser::ExpressibleByArgument
 
 public typealias ״פֿענדל<Value> = ArgumentParser::Flag<Value>
 
@@ -41,19 +41,19 @@ extension ArgumentParser::Argument {
 
 extension ArgumentParser::AsyncParsableCommand {
     @available(macOS 10.15, macCatalyst 13, iOS 13, tvOS 13, watchOS 6, *)
-    @_transparent public mutating func לויפֿן() async throws {
+    @_transparent public mutating func לױפֿן() async throws {
         try await self.run()
     }
 }
 
 extension ArgumentParser::CommandConfiguration {
-    @_disfavoredOverload @_transparent public init(באַפֿעל־נאָמען commandName: Swift::String? = nil, תּמצית abstract: Swift::String = "", באַניץ usage: Swift::String? = nil, דיסקוסיע discussion: Swift::String = "", ווערסיע version: Swift::String = "", זאָל־פֿאָרווײַזן shouldDisplay: Swift::Bool = true, אונטערבאַפֿעלן ungroupedSubcommands: [any ArgumentParser::ParsableCommand.Type] = [], גרופּירט־אונטערבאַפֿעלן groupedSubcommands: [ArgumentParser::CommandGroup] = [], געוויינטלעך־אונטערבאַפֿעל defaultSubcommand: (any ArgumentParser::ParsableCommand.Type)? = nil, הילף־נעמען helpNames: ArgumentParser::NameSpecification? = nil, צונעמען aliases: [Swift::String] = []) {
+    @_disfavoredOverload @_transparent public init(באַפֿעל־נאָמען commandName: Swift::String? = nil, תּמצית abstract: Swift::String = "", באַניץ usage: Swift::String? = nil, דיסקוסיע discussion: Swift::String = "", װערסיע version: Swift::String = "", זאָל־פֿאָרװײַזן shouldDisplay: Swift::Bool = true, אונטערבאַפֿעלן ungroupedSubcommands: [any ArgumentParser::ParsableCommand.Type] = [], גרופּירט־אונטערבאַפֿעלן groupedSubcommands: [ArgumentParser::CommandGroup] = [], געװײנטלעך־אונטערבאַפֿעל defaultSubcommand: (any ArgumentParser::ParsableCommand.Type)? = nil, הילף־נעמען helpNames: ArgumentParser::NameSpecification? = nil, צונעמען aliases: [Swift::String] = []) {
         self.init(commandName: commandName, abstract: abstract, usage: usage, discussion: discussion, version: version, shouldDisplay: shouldDisplay, subcommands: ungroupedSubcommands, groupedSubcommands: groupedSubcommands, defaultSubcommand: defaultSubcommand, helpNames: helpNames, aliases: aliases)
     }
 }
 
 extension ArgumentParser::Flag where Value : ArgumentParser::EnumerableFlag {
-    @_disfavoredOverload @_transparent public init(wrappedValue: Value, אויסשליסלעכקײט exclusivity: ArgumentParser::FlagExclusivity = .exclusive, הילף help: ArgumentParser::ArgumentHelp? = nil) {
+    @_disfavoredOverload @_transparent public init(wrappedValue: Value, אױסשליסלעכקײט exclusivity: ArgumentParser::FlagExclusivity = .exclusive, הילף help: ArgumentParser::ArgumentHelp? = nil) {
         self.init(wrappedValue: wrappedValue, exclusivity: exclusivity, help: help)
     }
 }

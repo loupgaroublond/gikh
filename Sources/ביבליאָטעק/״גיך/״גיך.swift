@@ -7,7 +7,7 @@
 import SwiftShims
 
 @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-public typealias ״אַבי־רעגעקס־אַרויסגאַב = _StringProcessing::AnyRegexOutput
+public typealias ״אַבי־רעגעקס־אַרױסגאַב = _StringProcessing::AnyRegexOutput
 
 public typealias ״רײע<Element> = Swift::Array<Element>
 
@@ -19,7 +19,7 @@ public typealias ״פֿאַל־איטערירבאַר = Swift::CaseIterable
 
 public typealias ״אות = Swift::Character
 
-public typealias ״פֿאַרמאַכט־אינטערוואַל<Bound> = Swift::ClosedRange<Bound> where Bound : Swift::Comparable
+public typealias ״פֿאַרמאַכט־אינטערװאַל<Bound> = Swift::ClosedRange<Bound> where Bound : Swift::Comparable
 
 public typealias ״קאָדירבאַר = Swift::Codable
 
@@ -31,7 +31,7 @@ public typealias ״באַפֿעל־ליניע = Swift::CommandLine
 
 public typealias ״פֿאַרגלײַכבאַר = Swift::Comparable
 
-public typealias ״ווערטערבוך<Key, Value> = Swift::Dictionary<Key, Value> where Key : Swift::Hashable
+public typealias ״װערטערבוך<Key, Value> = Swift::Dictionary<Key, Value> where Key : Swift::Hashable
 
 public typealias ״טאָפּל = Swift::Double
 
@@ -39,7 +39,7 @@ public typealias ״גלײַכבאַר = Swift::Equatable
 
 public typealias ״טעות = Swift::Error
 
-public typealias ״שוועבנדיק־פּונקט־אָפּקײַלעכונג־כּלל = Swift::FloatingPointRoundingRule
+public typealias ״שװעבנדיק־פּונקט־אָפּקײַלעכונג־כּלל = Swift::FloatingPointRoundingRule
 
 public typealias ״האַשירבאַר = Swift::Hashable
 
@@ -48,16 +48,16 @@ public typealias ״אידענטיפֿיצירבאַר = Swift::Identifiable
 
 public typealias ״גאַנץ = Swift::Int
 
-public typealias ״שליסל־וועג<Root, Value> = Swift::KeyPath<Root, Value>
+public typealias ״שליסל־װעג<Root, Value> = Swift::KeyPath<Root, Value>
 
 @available(macOS 10.15, iOS 13.0, watchOS 6.0, tvOS 13.0, *)
-public typealias ״הויפּט־אַקטיאָר = _Concurrency::MainActor
+public typealias ״הױפּט־אַקטיאָר = _Concurrency::MainActor
 
 public typealias ״אָפּציאָנעל<Wrapped> = Swift::Optional<Wrapped> where Wrapped : ~Copyable, Wrapped : ~Escapable
 
-public typealias ״אינטערוואַל<Bound> = Swift::Range<Bound> where Bound : Swift::Comparable
+public typealias ״אינטערװאַל<Bound> = Swift::Range<Bound> where Bound : Swift::Comparable
 
-public typealias ״רוי־פֿאָרשטעלבאַר = Swift::RawRepresentable
+public typealias ״רױ־פֿאָרשטעלבאַר = Swift::RawRepresentable
 
 @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
 public typealias ״רעגעקס<Output> = _StringProcessing::Regex<Output>
@@ -142,7 +142,7 @@ extension Swift::Array {
 
 extension Swift::Array {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען(בײַ index: Swift::Int) -> Element {
+    @_transparent public mutating func אַװעקנעמען(בײַ index: Swift::Int) -> Element {
         self.remove(at: index)
     }
 }
@@ -155,7 +155,7 @@ extension Swift::BidirectionalCollection where Self.SubSequence == Swift::Substr
 }
 
 extension Swift::BidirectionalCollection where Self.Element == Swift::String {
-    @_transparent public func צונויפֿגעבונדן(אָפּטײלער separator: Swift::String = "") -> Swift::String {
+    @_transparent public func צונױפֿגעבונדן(אָפּטײלער separator: Swift::String = "") -> Swift::String {
         self.joined(separator: separator)
     }
 }
@@ -224,7 +224,7 @@ extension Swift::Character {
 }
 
 extension Swift::Character {
-    public var איז־פּוסטרוים: Swift::Bool {
+    public var איז־פּוסטרױם: Swift::Bool {
         @_transparent get {
             self.isWhitespace
         }
@@ -238,7 +238,7 @@ extension Swift::Character {
 }
 
 extension Swift::Character {
-    @_transparent public func גרויסגעשריבן() -> Swift::String {
+    @_transparent public func גרױסגעשריבן() -> Swift::String {
         self.uppercased()
     }
 }
@@ -288,7 +288,7 @@ extension Swift::Collection where Self.Element : Swift::Equatable {
 }
 
 extension Swift::Collection {
-    @_transparent public func ערשטער־אינדעקס(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Index? {
+    @_transparent public func ערשטער־אינדעקס(װוּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Index? {
         try self.firstIndex(where: predicate)
     }
 }
@@ -323,13 +323,13 @@ extension Swift::Collection {
 
 extension Swift::Collection where Self.Element : Swift::Equatable {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-    @_transparent public func אינטערוואַלן<C>(פֿונעם other: C) -> [Swift::Range<Self.Index>] where C : Swift::Collection, Self.Element == C.Element {
+    @_transparent public func אינטערװאַלן<C>(פֿונעם other: C) -> [Swift::Range<Self.Index>] where C : Swift::Collection, Self.Element == C.Element {
         self.ranges(of: other)
     }
 }
 
 extension Swift::Collection {
-    @_transparent public consuming func צעשפּאַלטן(מאַקסימום־צעשפּאַלטונגען maxSplits: Swift::Int = Int.max, אויסלאָזנדיק־לײדיק־אונטערסדרות omittingEmptySubsequences: Swift::Bool = true, וווּ־אָפּטײלער isSeparator: (Self.Element) throws -> Swift::Bool) rethrows -> [Self.SubSequence] {
+    @_transparent public consuming func צעשפּאַלטן(מאַקסימום־צעשפּאַלטונגען maxSplits: Swift::Int = Int.max, אױסלאָזנדיק־לײדיק־אונטערסדרות omittingEmptySubsequences: Swift::Bool = true, װוּ־אָפּטײלער isSeparator: (Self.Element) throws -> Swift::Bool) rethrows -> [Self.SubSequence] {
         try self.split(maxSplits: maxSplits, omittingEmptySubsequences: omittingEmptySubsequences, whereSeparator: isSeparator)
     }
 }
@@ -341,13 +341,13 @@ extension Swift::Dictionary {
 }
 
 extension Swift::Dictionary {
-    @_transparent public func מאַפּירן־ווערטן<T, E>(_ transform: (Value) throws(E) -> T) throws(E) -> Swift::Dictionary<Key, T> where E : Swift::Error {
+    @_transparent public func מאַפּירן־װערטן<T, E>(_ transform: (Value) throws(E) -> T) throws(E) -> Swift::Dictionary<Key, T> where E : Swift::Error {
         try self.mapValues(transform)
     }
 }
 
 extension Swift::Dictionary {
-    public subscript(_ key: Key, געוויינטלעך defaultValue: @autoclosure () -> Value) -> Value {
+    public subscript(_ key: Key, געװײנטלעך defaultValue: @autoclosure () -> Value) -> Value {
         @_transparent get {
             self[key, default: defaultValue()]
         }
@@ -380,7 +380,7 @@ extension Swift::FloatingPointRoundingRule {
 }
 
 extension Swift::FloatingPointRoundingRule {
-    public static var אַרויף: Self {
+    public static var אַרױף: Self {
         @_transparent get {
             .up
         }
@@ -460,21 +460,21 @@ extension Swift::Range {
 }
 
 extension Swift::RangeReplaceableCollection {
-    @_transparent public mutating func אַוועקנעמען־אַלע(וווּ shouldBeRemoved: (Self.Element) throws -> Swift::Bool) rethrows {
+    @_transparent public mutating func אַװעקנעמען־אַלע(װוּ shouldBeRemoved: (Self.Element) throws -> Swift::Bool) rethrows {
         try self.removeAll(where: shouldBeRemoved)
     }
 }
 
 extension Swift::RangeReplaceableCollection where Self : Swift::BidirectionalCollection {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען־לעצטער() -> Self.Element {
+    @_transparent public mutating func אַװעקנעמען־לעצטער() -> Self.Element {
         self.removeLast()
     }
 }
 
 extension Swift::RangeReplaceableCollection where Self : Swift::BidirectionalCollection, Self == Self.SubSequence {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען־לעצטער() -> Self.Element {
+    @_transparent public mutating func אַװעקנעמען־לעצטער() -> Self.Element {
         self.removeLast()
     }
 }
@@ -501,7 +501,7 @@ extension Swift::RangeReplaceableCollection where Self.SubSequence == Swift::Sub
 }
 
 extension Swift::RawRepresentable {
-    public var רוי־ווערט: Self.RawValue {
+    public var רױ־װערט: Self.RawValue {
         @_transparent get {
             self.rawValue
         }
@@ -522,7 +522,7 @@ extension _StringProcessing::Regex {
 
 extension _StringProcessing::Regex.Match {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
-    public var אַרויסגאַב: Output {
+    public var אַרױסגאַב: Output {
         @_transparent get {
             self.output
         }
@@ -546,7 +546,7 @@ extension Swift::Sequence where Self.Element : Swift::Equatable {
 }
 
 extension Swift::Sequence {
-    @_transparent public func אַנטהאַלט(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Swift::Bool {
+    @_transparent public func אַנטהאַלט(װוּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Swift::Bool {
         try self.contains(where: predicate)
     }
 }
@@ -558,25 +558,25 @@ extension Swift::Sequence {
 }
 
 extension Swift::Sequence {
-    @_transparent public func ערשטער(וווּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Element? {
+    @_transparent public func ערשטער(װוּ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Self.Element? {
         try self.first(where: predicate)
     }
 }
 
 extension Swift::Sequence where Self.Element : Swift::Sequence {
-    @_transparent public consuming func צונויפֿגעבונדן() -> Swift::FlattenSequence<Self> {
+    @_transparent public consuming func צונױפֿגעבונדן() -> Swift::FlattenSequence<Self> {
         self.joined()
     }
 }
 
 extension Swift::Sequence where Self.Element : Swift::Sequence {
-    @_transparent public consuming func צונויפֿגעבונדן<Separator>(אָפּטײלער separator: Separator) -> Swift::JoinedSequence<Self> where Separator : Swift::Sequence, Separator.Element == Self.Element.Element {
+    @_transparent public consuming func צונױפֿגעבונדן<Separator>(אָפּטײלער separator: Separator) -> Swift::JoinedSequence<Self> where Separator : Swift::Sequence, Separator.Element == Self.Element.Element {
         self.joined(separator: separator)
     }
 }
 
 extension Swift::Sequence where Self.Element : Swift::StringProtocol {
-    @_transparent public func צונויפֿגעבונדן(אָפּטײלער separator: Swift::String = "") -> Swift::String {
+    @_transparent public func צונױפֿגעבונדן(אָפּטײלער separator: Swift::String = "") -> Swift::String {
         self.joined(separator: separator)
     }
 }
@@ -602,7 +602,7 @@ extension Swift::Sequence where Self.Element : Swift::Comparable {
 }
 
 extension Swift::Sequence {
-    @_transparent public func צונויפֿלײגן<Result>(_ initialResult: Result, _ nextPartialResult: (_ partialResult: Result, Self.Element) throws -> Result) rethrows -> Result {
+    @_transparent public func צונױפֿלײגן<Result>(_ initialResult: Result, _ nextPartialResult: (_ partialResult: Result, Self.Element) throws -> Result) rethrows -> Result {
         try self.reduce(initialResult, nextPartialResult)
     }
 }
@@ -649,14 +649,14 @@ extension Swift::Set where Element == Swift::AnyHashable {
 
 extension Swift::Set {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען(_ member: Element) -> Element? {
+    @_transparent public mutating func אַװעקנעמען(_ member: Element) -> Element? {
         self.remove(member)
     }
 }
 
 extension Swift::Set where Element == Swift::AnyHashable {
     @discardableResult
-    @_transparent public mutating func אַוועקנעמען<ConcreteElement>(_ member: ConcreteElement) -> ConcreteElement? where ConcreteElement : Swift::Hashable {
+    @_transparent public mutating func אַװעקנעמען<ConcreteElement>(_ member: ConcreteElement) -> ConcreteElement? where ConcreteElement : Swift::Hashable {
         self.remove(member)
     }
 }
@@ -725,7 +725,7 @@ extension Swift::String {
 }
 
 extension Swift::String {
-    @_transparent public func גרויסגעשריבן() -> Swift::String {
+    @_transparent public func גרױסגעשריבן() -> Swift::String {
         self.uppercased()
     }
 }
@@ -780,7 +780,7 @@ extension Swift::Unicode.Scalar {
 }
 
 extension Swift::Unicode.Scalar {
-    public var ווערט: Swift::UInt32 {
+    public var װערט: Swift::UInt32 {
         @_transparent get {
             self.value
         }
@@ -796,7 +796,7 @@ extension Swift::Unicode.Scalar.Properties {
 }
 
 extension Swift::Unicode.Scalar.Properties {
-    public var איז־געוויינטלעך־איגנאָרירבאַר־קאָד־פּונקט: Swift::Bool {
+    public var איז־געװײנטלעך־איגנאָרירבאַר־קאָד־פּונקט: Swift::Bool {
         @_transparent get {
             self.isDefaultIgnorableCodePoint
         }
@@ -804,7 +804,7 @@ extension Swift::Unicode.Scalar.Properties {
 }
 
 extension Swift::Unicode.Scalar.Properties {
-    public var איז־פּוסטרוים: Swift::Bool {
+    public var איז־פּוסטרױם: Swift::Bool {
         @_transparent get {
             self.isWhitespace
         }

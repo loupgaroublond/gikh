@@ -65,7 +65,7 @@ extension SwiftData::FetchDescriptor {
 extension SwiftData::ModelConfiguration {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_disfavoredOverload @_transparent public init(_ name: Swift::String? = nil, סכעמע schema: SwiftData::Schema? = nil, איז־געשפּײַכלערט־אין־זכּרון־בלויז isStoredInMemoryOnly: Swift::Bool = false, דערלויבט־אויפֿהיטן allowsSave: Swift::Bool = true, גרופּע־באַהעלטער groupContainer: SwiftData::ModelConfiguration.SwiftData::GroupContainer = .automatic, וואָלקן־כּלים־דאַטנבאַזע cloudKitDatabase: SwiftData::ModelConfiguration.SwiftData::CloudKitDatabase = .automatic) {
+    @_disfavoredOverload @_transparent public init(_ name: Swift::String? = nil, סכעמע schema: SwiftData::Schema? = nil, איז־געשפּײַכלערט־אין־זכּרון־בלױז isStoredInMemoryOnly: Swift::Bool = false, דערלױבט־אױפֿהיטן allowsSave: Swift::Bool = true, גרופּע־באַהעלטער groupContainer: SwiftData::ModelConfiguration.SwiftData::GroupContainer = .automatic, װאָלקן־כּלים־דאַטנבאַזע cloudKitDatabase: SwiftData::ModelConfiguration.SwiftData::CloudKitDatabase = .automatic) {
         self.init(name, schema: schema, isStoredInMemoryOnly: isStoredInMemoryOnly, allowsSave: allowsSave, groupContainer: groupContainer, cloudKitDatabase: cloudKitDatabase)
     }
 }
@@ -73,7 +73,7 @@ extension SwiftData::ModelConfiguration {
 extension SwiftData::ModelConfiguration {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_disfavoredOverload @_transparent public init(איז־געשפּײַכלערט־אין־זכּרון־בלויז isStoredInMemoryOnly: Swift::Bool = false) {
+    @_disfavoredOverload @_transparent public init(איז־געשפּײַכלערט־אין־זכּרון־בלױז isStoredInMemoryOnly: Swift::Bool = false) {
         self.init(isStoredInMemoryOnly: isStoredInMemoryOnly)
     }
 }
@@ -100,7 +100,7 @@ extension SwiftData::ModelContainer {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
     @_Concurrency::MainActor
-    public var הויפּט־קאָנטעקסט: SwiftData::ModelContext {
+    public var הױפּט־קאָנטעקסט: SwiftData::ModelContext {
         @_transparent get {
             self.mainContext
         }
@@ -110,7 +110,7 @@ extension SwiftData::ModelContainer {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public func אויסמעקן<T>(_ model: T) where T : SwiftData::PersistentModel {
+    @_transparent public func אױסמעקן<T>(_ model: T) where T : SwiftData::PersistentModel {
         self.delete(model)
     }
 }
@@ -150,7 +150,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_transparent public func אויפֿהיטן() throws {
+    @_transparent public func אױפֿהיטן() throws {
         try self.save()
     }
 }
@@ -158,7 +158,7 @@ extension SwiftData::ModelContext {
 extension SwiftData::ModelContext {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    public var צוריקדרײען־פֿאַרוואַלטער: Foundation::UndoManager? {
+    public var צוריקדרײען־פֿאַרװאַלטער: Foundation::UndoManager? {
         @_transparent get {
             self.undoManager
         }
@@ -220,7 +220,7 @@ extension SwiftData::Schema {
 extension SwiftData::Schema {
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    @_disfavoredOverload @_transparent public convenience init(_ types: [any SwiftData::PersistentModel.Type], ווערסיע version: SwiftData::Schema.SwiftData::Version = Version(1, 0, 0)) {
+    @_disfavoredOverload @_transparent public convenience init(_ types: [any SwiftData::PersistentModel.Type], װערסיע version: SwiftData::Schema.SwiftData::Version = Version(1, 0, 0)) {
         self.init(types, version: version)
     }
 }
@@ -250,7 +250,7 @@ extension SwiftData::Schema.Relationship {
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
     @available(swift 5.9)
     @available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
-    public typealias ״אויסמעקן־כּלל = SwiftData::Schema.Relationship.DeleteRule
+    public typealias ״אױסמעקן־כּלל = SwiftData::Schema.Relationship.DeleteRule
 }
 
 extension SwiftData::Schema.Relationship.DeleteRule {
