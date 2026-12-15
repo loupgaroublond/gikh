@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
-| checks | (0/**23**) | (0/**9**) | (1/**1**) | (1/**33**) |
+| checks | (0/**24**) | (0/**9**) | (1/**1**) | (1/**34**) |
 | design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**116**)* | *(0/**27**)* | *(1/**8**)* | *(11/**151**)* |
+| *All* | *(10/**117**)* | *(0/**27**)* | *(1/**8**)* | *(11/**152**)* |
 
 Each cell is (reviewed by the user / entries). Counted through D-0152 by `tools/decisions_table.py`.
-In effect: 112 fully, 30 partly, 9 not.
+In effect: 113 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4703,6 +4703,65 @@ In effect: 112 fully, 30 partly, 9 not.
   the user.
 - **Tasks:** 0183 carries the tests and the implementation; 0175 is closed unimplemented; its
   69 held tests and lock-change patches (`evidence/W08/0172-*`) are not used.
+
+## D-0140 — Lock change: W09x.10 counts a keyword-table word that stands as an argument label
+
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-14
+- **Decided by:** orchestrator (claude-fable-5-2); version 1 of the patch by the orchestrator,
+  version 2 prepared by lane fb0148 (claude-fable-5-2) from the review's required changes
+- **Tasks:** tasks/0148-swiftdata-fallback-report-row-for.md; the B→C defect the review found is
+  task 0197
+- **Reviewed by:** review2, independent of the patch's author;
+  `evidence/W09/0148-lock-change-review.md` (`VERDICT: APPROVE WITH CHANGES`); the changes are in
+  `evidence/W09/0148-lock-change-v2.md`
+- **Locked paths changed:** `scripts/examples/fallbacks.py` (SHA-256 `f43b72aa…` → `d1f8d35e…`)
+- **Problem:** W09x.10's independent tokenizer skipped every word of the keyword table wherever
+  it stood. `for`, `in` and `keyPath` are in that table (`#keyPath` loses its `#`), so the check
+  could not see them as the English argument labels they are in `ModelContainer(for: …)`,
+  `func path(in bounds: …)` and `$0[keyPath: …]`. The fallback report rightly has rows for them
+  (classes `variadic`, `requirement`, `builtin-label`), and the check failed on swiftui (3 rows),
+  charts (5) and swiftdata (1) with "report rows name no Latin token of Mode C". It also passed
+  a report that left such a row out. The check contradicted its own plan: P9 creates the class
+  `builtin-label` for `keyPath:` and §2.2 says W09x.10 counts it.
+- **Decision:**
+  1. In `fallbacks.py` a word of the keyword table is counted as a Latin token of Mode C where it
+     stands as an argument label: after `(`, `,` or `[` and before `:` (a call or subscript);
+     after `(`, `,` or `[` and before a word and `:` (a declaration, before the parameter's own
+     name); between two colons (inside a compound name, `f(a:in:for:)`). The words `self`,
+     `Self`, `nil`, `true`, `false` and `super` are never taken for a label. Everywhere else the
+     keyword table's English is left out as before.
+  2. **`docs/w09-test-plan.md` §2.2 is amended by this entry.** Its first exclusion, "the English
+     side of the compiled keyword table", now reads: the English side of the compiled keyword
+     table, except where such a word stands after `.` as a member name (already so since review
+     S1) or as an argument label as in item 1. Such a word is English text in Mode C at a place
+     where a name stands, and needs a report row like any other.
+  3. **Still missed:** a keyword-table word as the label of a trailing closure
+     (`} in: { … }`): the token before it is `}`. No API the apps use has such a label. A
+     fallback of that form would be hidden from this check until it is extended.
+  4. **Known false failures**, all loud (the check fails; nothing is hidden): `[try x: 1]`,
+     `[await x: 2]` and the type `[any P: Int]` count `try`, `await` and `any` as labels,
+     because a keyword, a word and a colon after `[` or `,` look like `(in bounds: …)`. None is in
+     the apps. If one appears, the check fails with "hidden English" naming the keyword, and the
+     fix is a further reviewed lock change, not a report row. (A `default:` straight after an
+     empty `case x:` is counted too, but that switch does not compile.)
+  5. Outside this change and unchanged by it: the bare word of a `#` or `@` keyword (`keyPath`,
+     `selector`) used as an ordinary name in Mode C is not counted. W09x.5 catches it in Mode B.
+- **Alternatives:** (a) Drop the report's rows for these labels: rejected, the rows are true and
+  the design document counts an argument label the compiler forces to English as a fallback.
+  (b) Count every keyword-table word everywhere: rejected, every `for` loop would need a row.
+  (c) Version 1 without the compound-name case: rejected by the review, because the tool writes
+  `רוקן(פֿון:in:for:)` today with no report row (task 0197) and version 1 passes it.
+- **Why:** the change can only add tokens to the independent list, so "a Latin token without a
+  report row" gets stricter; "a report row without a token" is relaxed only for a word that is
+  English text standing as a label. Evidence (`evidence/W09/0148-lock-change-v2.md`): all five
+  apps pass W09x.10 with the counts of PROGRESS.md unchanged; six constructed cases that must
+  fail do fail, two of which (a removed `for` row; a keyword label in a compound name) passed
+  the locked script's hidden-English comparison; no token counted before is dropped, on the five
+  apps and on a synthetic file.
 
 ## D-0141 — Double vav, double yud and vav-yud are written as the ligatures װ ײ ױ (the user's ruling on question A1)
 

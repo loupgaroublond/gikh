@@ -1,0 +1,52 @@
+--- a/scripts/examples/fallbacks.py
++++ b/scripts/examples/fallbacks.py
+@@ -13,6 +13,14 @@
+ #    _GikhImplicitImports.swift. That list must equal the report's rows: the same multiset of
+ #    (file stem, line, English token), line counted as in the .gikh file (Mode C line minus its
+ #    one-line #sourceLocation header). A Latin token without a report row is a hidden English name.
++#    A word of the keyword table is still counted (task 0148, D-0140) where it stands as a name:
++#    after `.` (except `self`, `Type`, `Protocol`, `init`), and as an argument label: in a call
++#    or subscript (`(for: …)`, `[keyPath: …]`), in a declaration before the parameter's own name
++#    (`(in bounds: …)`) and inside a compound name (`f(a:in:for:)`). `self`, `Self`, `nil`,
++#    `true`, `false` and `super` are never taken for a label.
++#    Still missed: a keyword-table word as the label of a trailing closure (`} in: { … }`).
++#    Known false failures, all loud (the check fails, nothing is hidden): `[try x: 1]`,
++#    `[await x: 2]` and the type `[any P: Int]` count `try`, `await` and `any` as labels.
+ # 4. PROGRESS.md holds, between <!-- W09-fallbacks:begin --> and <!-- W09-fallbacks:end -->, a
+ #    table with a header row `| App | <class> | … |` and one row per app whose cells are
+ #    `occurrences/distinct`; the app's row must equal what this run computed.
+@@ -94,6 +102,12 @@
+         prev_sig[i] = last
+         if t.kind not in ("ws", "nl", "marker", "line_comment", "block_comment"):
+             last = t
++    next_sig = {}
++    last = None
++    for i in range(len(toks) - 1, -1, -1):
++        next_sig[i] = last
++        if toks[i].kind not in ("ws", "nl", "marker", "line_comment", "block_comment"):
++            last = i
+     for i, t in enumerate(toks):
+         if t.kind not in ("word", "pound"):
+             continue
+@@ -105,7 +119,20 @@
+         # A keyword's English is skipped, but never after `.` (review S1): `.open(…)`, `.none`, `.set`
+         # are member names, not keywords, except these four.
+         after_dot = prev_sig[i] is not None and prev_sig[i].text == "."
+-        if (t.text in keywords or word in keywords) and (not after_dot or word in ("self", "Type", "Protocol", "init")):
++        # Nor where it stands as an argument label (task 0148, D-0140): in a call `(for: …)`,
++        # `[keyPath: …]`, or in a declaration before the parameter's own name, `(in bounds: …)`.
++        # A keyword that can be a value (`[self: 1]`) is left out of that.
++        n1 = next_sig[i]
++        n2 = next_sig[n1] if n1 is not None else None
++        as_label = (prev_sig[i] is not None and prev_sig[i].text in ("(", ",", "[")
++                    and word not in ("self", "Self", "nil", "true", "false", "super")
++                    and n1 is not None
++                    and (toks[n1].text == ":"
++                         or (toks[n1].kind == "word" and n2 is not None and toks[n2].text == ":")))
++        # Or between two colons, inside a compound name: `f(a:in:for:)` (review of task 0148).
++        as_label = as_label or (prev_sig[i] is not None and prev_sig[i].text == ":" and n1 is not None
++                                and toks[n1].text == ":" and word not in ("self", "Self", "nil", "true", "false", "super"))
++        if (t.text in keywords or word in keywords) and not as_label and (not after_dot or word in ("self", "Type", "Protocol", "init")):
+             continue
+         if t.line in import_lines:
+             continue  # module names on import lines (and attributes such as @_exported on them)
