@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
-| checks | (0/**24**) | (0/**9**) | (1/**1**) | (1/**34**) |
+| checks | (0/**25**) | (0/**9**) | (1/**1**) | (1/**35**) |
 | design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**117**)* | *(0/**27**)* | *(1/**8**)* | *(11/**152**)* |
+| *All* | *(10/**118**)* | *(0/**27**)* | *(1/**8**)* | *(11/**153**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0152 by `tools/decisions_table.py`.
-In effect: 113 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0153 by `tools/decisions_table.py`.
+In effect: 114 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5128,4 +5128,71 @@ In effect: 113 fully, 30 partly, 9 not.
      ("everywhere"), in the second part of the pass, which changes the English originals anyway
      (the command line's names, D-0148 item 8). The originals' hashes and evidence are redone
      after it.
+
+## D-0153 — Lock change: the spelling pass (ligatures, YIVO pointing) in locked fixtures, expectations and checks; how runs of ו and י are joined
+
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2); the pass by lanes spell, spell2 and spell3
+- **Tasks:** tasks/0186-ligatures-everywhere.md, tasks/0187-yivo-pointing-audit.md
+- **Reviewed by:** rev-spell, independent of the lanes; `evidence/W09/0186-review.md`
+  (`VERDICT: APPROVE WITH CHANGES`; the four required changes are made, three by lane spell3 and
+  the fourth by this entry)
+- **Locked paths changed:** 32 files changed and 3 new, listed with their reasons in
+  `evidence/W09/0186-spelling-report.md` section 3. 30 are the mechanical respelling of
+  `tools/respell/respell.py apply`, which the reviewer re-ran and found byte-identical.
+  Not mechanical: two column numbers in `Tests/Fixtures/T0156/forms/key-path-rows.tsv` (the
+  words before them are shorter; the numbers are what the tool prints); part (b) of
+  `scripts/checks/W05.10.sh`; new `T0186_KeywordTwoLetterForms.swift`,
+  `T0187_LexiconSpelling.swift` and `scripts/test-counts/T0186-spelling`.
+- **The 32 changed paths:**
+  - `Tests/Fixtures/T0145/meaning/gikh/Model.gikh`
+  - `Tests/Fixtures/T0145/meaning/gikh/main.gikh`
+  - `Tests/Fixtures/T0145/other-facts.txt`
+  - `Tests/Fixtures/T0145/target/Model.gikh`
+  - `Tests/Fixtures/T0145/target/main.gikh`
+  - `Tests/Fixtures/T0146/client/yiddish.swift`
+  - `Tests/Fixtures/T0146/expected/kit-manifest.yaml`
+  - `Tests/Fixtures/T0146/lexicon/suggested.yaml`
+  - `Tests/Fixtures/T0146/real/yiddish.swift`
+  - `Tests/Fixtures/T0155/anchors/Sources/views/main.gikh`
+  - `Tests/Fixtures/T0156/forms/gikh/Model.gikh`
+  - `Tests/Fixtures/T0156/forms/gikh/main.gikh`
+  - `Tests/Fixtures/T0156/forms/key-path-rows.tsv`
+  - `Tests/Fixtures/T0156/forms/mode-c/Model.swift.txt`
+  - `Tests/Fixtures/T0156/forms/mode-c/main.swift.txt`
+  - `Tests/Fixtures/T0163/meaning/control/gikh/main.gikh`
+  - `Tests/Fixtures/T0163/meaning/defaulted-parameter/gikh/main.gikh`
+  - `Tests/Fixtures/T0163/meaning/other-file/gikh/Ext.gikh`
+  - `Tests/Fixtures/T0163/meaning/other-file/gikh/main.gikh`
+  - `Tests/Fixtures/T0163/meaning/other-label/gikh/main.gikh`
+  - `Tests/Fixtures/T0163/meaning/protocol-extension/gikh/main.gikh`
+  - `Tests/Fixtures/T0163/meaning/same-file/gikh/main.gikh`
+  - `Tests/Fixtures/W04/bibliotek-compile/error.gikh`
+  - `Tests/Fixtures/W04/bibliotek-compile/main.gikh`
+  - `Tests/Fixtures/W08/audit-build/Sources/קליענט/main.gikh`
+  - `Tests/Fixtures/W08/audit-build/Sources/״פרוב/Wrap.swift`
+  - `Tests/GikhCoreTests/T0145_1_ToHybridComputesFacts.swift`
+  - `Tests/GikhCoreTests/T0145_2_Meaning.swift`
+  - `Tests/GikhCoreTests/T0146_1_AnchorRecord.swift`
+  - `Tests/GikhCoreTests/T0156_1_KeyPathForms.swift`
+  - `scripts/checks/W05.10.sh`
+  - `scripts/checks/W08.3.sh`
+- **The one behavioural change:** W05.10 part (b) allows a candidate to become a keyword's text
+  when it is that text with its ligatures written in two letters, which D-0152 item 3 requires
+  of `fmt`. The reviewer showed two wider rules still fail the check.
+- **Decided on the way, tentative:**
+  1. **Runs of three or more ו or י** are joined greedily from the left as the word map
+     records; the 59 words are listed for the user in `evidence/W09/0186-three-in-a-row.md`
+     with the other possible join of each. The reviewer read all 59 and found none wrong.
+  2. **Acronyms are not joined** (וּוּי״ד, וווי״ד): their letters stand for words.
+  3. **193 other locked files keep old spellings** (31 in `Tests/Fixtures/W08`, 124 other
+     fixtures and one script, 38 test files). They carry their own word tables or placeholder
+     lexicons, their tests pass, and none tests something that no longer exists.
+- **Known gaps, tasks 0198 to 0200:** a word that mixes a ligature with a two-letter digraph is
+  neither rewritten nor reported (41 words, four of them keywords); no test pins `guard` =
+  היתר; the full read of the lexicon against YIVO for a missing וּ or יִ is not done.
 

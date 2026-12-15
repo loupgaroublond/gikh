@@ -25,3 +25,5 @@ The user's ruling on question A2 (D-0142).
 ## Notes
 
 Not started; the build is paused.
+
+2026-12-15: part 1 of the spelling pass delivered, reviewed (APPROVE WITH CHANGES, changes made) and merged; lock change D-0153. Reports: `evidence/W09/0186-spelling-report.md`, `evidence/W09/0186-review.md`, `evidence/W09/0186-three-in-a-row.md`.
