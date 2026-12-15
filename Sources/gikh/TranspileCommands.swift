@@ -148,6 +148,17 @@ private func printKeywordVariants(_ variants: [KeywordVariant], file: String) {
     }
 }
 
+/// One error line per place of each group of names `gikh fmt` would join (D-0158 item 2). True if
+/// there was one: the file is then not converted.
+func printJoinedNames(_ joined: [JoinedNames], file: String) -> Bool {
+    for group in joined {
+        for place in group.places {
+            printError("\(file):\(place.position.line):\(place.position.column): error: \(group.message(at: place))")
+        }
+    }
+    return !joined.isEmpty
+}
+
 /// One warning line per invisible character fmt deleted from inside a name (D-0146 item 1).
 private func printRemoved(_ removed: [RemovedMarker], file: String) {
     for found in removed {
@@ -326,6 +337,7 @@ func toYiddishFromModeA(_ arguments: [String]) -> Int32 {
             do {
                 let result = try AToB.transpile(text, module: setup.module, dictionaries: setup.dictionaries)
                 for warning in result.warnings { printError(warning.line(file: file.display)) }
+                for collision in result.compoundCollisions { printError(collision.line(file: file.display)) }
                 // A keyword's variant left in the output (a name kept as written), at its place in
                 // the output file, as `gikh fmt` would report it there (D-0051 item 2).
                 printKeywordVariants(
@@ -337,7 +349,7 @@ func toYiddishFromModeA(_ arguments: [String]) -> Int32 {
                         case .untranslatedWord, .ambiguousWord, .keywordCollision, .compilationCondition: return true
                         default: return false
                         }
-                    }.map(\.position.offset)
+                    }.map(\.position.offset) + result.compoundCollisions.map(\.position.offset)
                 ).count
                 for word in result.untranslatedWords where !untranslated.contains(word) { untranslated.append(word) }
                 for entry in result.projectAdditions where !additions.contains(where: {
@@ -364,6 +376,10 @@ func toYiddishFromModeA(_ arguments: [String]) -> Int32 {
                 // What `gikh fmt` writes and prints (D-0051 item 2).
                 let formatted = try ModeBFormatter.format(
                     text, spellings: setup.dictionaries.spellings, keywords: setup.dictionaries.keywords)
+                if printJoinedNames(formatted.joinedNames, file: file.display) {
+                    failed = true
+                    continue
+                }
                 printRemoved(formatted.removed, file: file.display)
                 printKeywordVariants(formatted.keywordVariants, file: file.display)
                 modeB = formatted.text
@@ -490,6 +506,11 @@ func toEnglishCommand(_ arguments: [String]) -> Int32 {
         do {
             let result = try BToA.transpile(
                 modeB, gikhPath: gikhPath, module: setup.module, dictionaries: setup.dictionaries, index: index)
+            // Two names of the file would be one after formatting (D-0158 item 2): nothing is written.
+            if printJoinedNames(result.joinedNames, file: file.display) {
+                failed = true
+                continue
+            }
             // The keyword variants B→A read as names (D-0051 item 3), as `gikh verify` reports them.
             printRemoved(result.removed, file: file.display)
             printKeywordVariants(result.keywordVariants, file: file.display)
@@ -565,6 +586,16 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
         printError("\(path):1:1: error: no such file or directory")
         failed = true
     }
+    // D-0158 item 1: a `.gikh` input with a word that is not in its official final form is refused,
+    // as the build refuses it, before anything is written.
+    for file in files where file.url.pathExtension == "gikh" {
+        guard let text = readText(file.url) else { continue }
+        if let word = try? BuildForm.firstWordNotInFinalForm(text) {
+            printError(BuildForm.errorLine(input: file.display, word: word))
+            failed = true
+        }
+    }
+    if failed, missing.isEmpty { return 1 }
     if options.targetFacts == nil, !options.noTargetFacts {
         // D-0116: the `.gikh` files given are one target. Without its facts nothing is written:
         // a conversion with part of them would be wrong without saying so.

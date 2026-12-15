@@ -461,11 +461,21 @@ whole name `[.unsupportedName]`, returned unchanged.
   the same on what is left to each side. Then the rules above apply. So `דורך־פֿאַלן` is
   `fallthrough` even when `דורך` and `פֿאַלן` have entries of their own.
 - The cost: a name whose words are written exactly like a compound entry (a project's
-  `throughFall`, were `through` דורך and `fall` פֿאַלן) reads back as the entry's English.
-  `LexiconCheck.namesWrittenLikeCompoundEntries` finds such names of a project dictionary, and
-  `to-yiddish`, `to-english` and `to-hybrid` print for each, on standard error, without changing
-  the exit status:
+  `throughFall`, were `through` דורך and `fall` פֿאַלן) would read back as the entry's English,
+  and in Mode B it would be the same name as the entry's own (`throughFall` and `fallthrough`
+  one Yiddish name). **A→B does not write such a name** (D-0158 item 3, task 0206; AB §4.2
+  step 4a): it stays English, with a warning at every place it stands, on every run, whatever
+  kind of name it is (local, global, a label, a member, a type, a case, a generic parameter).
+  The same holds when the compound stands inside a longer name (`countThroughFall`).
+- A name that an entry of the project dictionary writes so by hand is not changed by A→B (the
+  entry is the person's choice and B→A reads it back by the entry).
+  `LexiconCheck.namesWrittenLikeCompoundEntries` finds such entries, and `to-yiddish`,
+  `to-english` and `to-hybrid` print for each, on standard error, without changing the exit
+  status:
   `<dictionary>:<line>: warning: "<english>" is written <yiddish>, which holds a compound entry of the lexicon and reads back as "<other english>"`.
+  What Mode B then holds when the entry's own name stands in the same scope is not checked.
+- `gikh lexicon --check` does not report a compound entry whose words are entries of their own;
+  that is no conflict in the lexicon, only in a program that uses both names.
 
 ### 5.3 Round-trip guarantee
 
@@ -694,7 +704,9 @@ Callers pass the entries of dictionary 1 (`Lexicon.keywordEntries`), dictionary 
   `<its location>: error: <word> is the word of the reserved keyword <keyword> (<location>) and may not stand for another English word: …`,
   and exit status 1. Only this command refuses: `Lexicon.load` and `KeywordTable.generate` accept
   such a lexicon as before (the generator lists it as `sharedYiddish`, ML §7.2), so fixtures that
-  share a word still load. Contextual keywords are not covered. The lexicon of this repository
+  share a word still load. Contextual keywords are not covered; `open`, `borrowing`, `consuming`
+  and `nonisolated` are covered, because the reserved set is every spelling of `SwiftKeywords.all`
+  before its `#` keywords and they stand there among the declaration keywords. The lexicon of this repository
   has no such sharing.
 - **A marked entry whose final typing is another word** (`LexiconCheck.nonFinalClashes(in:)`): an
   entry marked `non-final: true` whose last word, typed with a final letter, is the official word

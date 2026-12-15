@@ -93,6 +93,11 @@ func fmtCommand(_ arguments: [String]) -> Int32 {
         do {
             let result = try ModeBFormatter.format(
                 text, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled)
+            // D-0158 item 2: fmt never joins two names. Both places are said, the file is left.
+            if printJoinedNames(result.joinedNames, file: file.display) {
+                failed = true
+                continue
+            }
             printKeywordVariants(result, path: file.display)
             formatted = result.text
         } catch {
@@ -122,6 +127,8 @@ private func fmtStandardInput() -> Int32 {
     do {
         let result = try ModeBFormatter.format(
             text, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled)
+        // D-0158 item 2: nothing is written to standard output.
+        if printJoinedNames(result.joinedNames, file: "<stdin>") { return 1 }
         printKeywordVariants(result, path: "<stdin>")
         FileHandle.standardOutput.write(Data(result.text.utf8))
         return 0
@@ -295,8 +302,14 @@ func modeCToModeB(_ text: String, input: URL) -> Result<String, CommandFailure> 
 /// exits 1 without writing anything.
 func requireBuildForm(_ source: String, input: URL) {
     do {
-        guard let position = try BuildForm.firstDifference(source) else { return }
-        printError(BuildForm.errorLine(input: input.path, position: position))
+        if let position = try BuildForm.firstDifference(source) {
+            printError(BuildForm.errorLine(input: input.path, position: position))
+        } else if let word = try BuildForm.firstWordNotInFinalForm(source) {
+            // D-0158 item 1: the official form of a word ends in its final letter.
+            printError(BuildForm.errorLine(input: input.path, word: word))
+        } else {
+            return
+        }
     } catch {
         // The lexer's error, worded as B→C reports it (docs/b-to-c.md §8.1).
         let failure = BToCError.modeB(error)

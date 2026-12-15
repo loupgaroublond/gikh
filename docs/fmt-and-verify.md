@@ -47,16 +47,17 @@ fmt form ──B→C (W04)──► Mode C + source map ──C→B (§5)──�
    rule (§2) are placed.
 
 It never changes whitespace, line ends, string text, comments, regex literals, numbers,
-operators, punctuation, Latin text, ״ or `"`. It does not flip slashes (§3.4) and does not apply
-final forms (§3.5).
+operators, punctuation, Latin text, ״ or `"`. It does not flip slashes (§3.4). Final forms are
+part of step 2 (§3.5). It never writes two names of a file as one (§3.5a).
 
 Two forms follow from this:
 
 - **fmt form** = the output of `fmt` with the compiled spelling table (all three steps). What
   `gikh fmt` writes and what `gikh verify` requires.
 - **build form** = the output of `fmt` with an empty spelling table (steps 1, 3 and
-  normalization). What `gikh transpile-for-build` (the build plugin) and `gikh compile` require
-  (§7). Every file in fmt form is in build form.
+  normalization), in which every word also ends in its official last letter (§7.1, D-0158
+  item 1). What `gikh transpile-for-build` (the build plugin), `gikh compile` and `gikh to-hybrid`
+  require (§7). Every file in fmt form is in build form.
 
 ---
 
@@ -393,10 +394,53 @@ is (D-0152 item 3), also after a `#`; the exception of D-0045 stays for recorded
 Each rewrite is a `FormatChange` of kind `spellingVariant(variant:official:)` at the word's first
 scalar, and `verify` reports it with that kind's message (§6.2).
 
-Final forms belong to spelling, so they are **not part of the build form** (§5.2, D-0035 item 7):
 `SpellingTable.none` gives no word a final form, and C→B, which formats with it, gives back
 exactly the names of the Mode C file. Every other table, `SpellingTable(rows: [])` included,
-applies the default.
+applies the default. **The build does not repair a last letter, it refuses it** (§7.1, D-0158
+item 1, which replaces the choice of task 0189 that final forms are no part of the build form):
+otherwise the build would keep `נעצ` and `נעץ` apart as two names and `fmt` would make them one.
+
+### 3.5a `fmt` never joins two names (D-0158 item 2)
+
+Putting a file in official form can write two names alike that differ in the input: by a final
+form (`בלאנ`, `בלאן`), a removed invisible character (§4.1), a presentation form, mark order or a
+recorded variant. `ModeBFormatter.format(_:spellings:keywords:)` lists each such group in
+`FormattedModeB.joinedNames` (`JoinedNames`: the official spelling, and one `Place` per different
+spelling with its position in the input). When the list is not empty, `gikh fmt` writes nothing
+for that file, prints one line per place on standard error,
+
+```
+<file>:<line>:<column>: error: formatting would join two names: "בלאנ" and "בלאן" (2:6) would both be written "בלאן"; the file is left as it is
+```
+
+(an invisible character in a name is shown as `<U+200B>`), and exits 1; the other files of the
+call are still formatted. `gikh fmt -` writes nothing to standard output. `to-yiddish` and
+`to-english` of a Mode B file, which format on their way, print the same lines, write no output
+for that file and exit 1. The person decides which name is meant and types it so.
+
+What counts as two names (the decision names no rule; this one is the implementer's, for
+`DECISIONS.md`):
+
+- A name is a whole `word` token, compared by exact scalars without its backticks, anywhere in
+  the file. Scopes are not looked at: two local names of two functions count.
+- Two spellings that come out alike are two names when **both are declared in the file** (a
+  variable, function, type, case, parameter, argument label, generic parameter …: the
+  occurrences `ModeBParser` reads as declarations in the formatted text), or when **both are
+  spellings the build accepts** (they differ by a recorded variant only, §7), since a program
+  that builds today may hold both, declared in this file or in another.
+- A spelling that is only used, never declared, and that the build refuses as written (an
+  invisible character inside it, a last letter not in final form, a presentation form) is the
+  same name typed carelessly. It is put right as before. So a file that declares `אבגד` once and
+  uses it with a pasted U+200B in one place is formatted, with the removal line of §4.1.
+- A word that comes out as a keyword's word outside backticks (alone, or with the `#` directly
+  before it) is never counted: `אינ` beside `אין` is the keyword typed two ways (D-0152 item 3).
+
+Limits: names in two files of one module that `fmt` would write alike are not seen (each file is
+formatted alone), unless both spellings stand in one file. So a file that holds only a recorded
+variant is rewritten even when another file of the target declares the variant and the official
+spelling as two names (that other file is refused); and a careless spelling used in one file and
+declared so in another is put right in both. `format(_:spellings:)` without a keyword table lists
+nothing.
 
 ### 3.6 ״ and `"`
 
@@ -445,7 +489,8 @@ The reference implementation confirms it on 33 lexable W03/W04 fixtures and all 
   records such scalars instead of throwing, deletes them, and lexes the rest again. The result is
   byte for byte `fmt` of the text without them. They are listed in `FormattedModeB.removed`
   (`RemovedMarker`, positions in the input), and positions of changes and keyword variants refer
-  to the input too. The CLI prints one line per character on standard error,
+  to the input too. The CLI prints one line per character on standard error (once each, also
+  for the word after `#`, which the lexer reads twice),
   `<file>:<line>:<column>: warning: removed the invisible character U+2066 (LRI) from inside a name`
   (the name in brackets only for the five markers), and the exit status stays 0. `gikh fmt -`,
   `to-yiddish` on a Mode B file and `to-english` print the same lines.
@@ -457,6 +502,8 @@ The reference implementation confirms it on 33 lexable W03/W04 fixtures and all 
   forbidden character) and fails. *The build form is strict:* with `SpellingTable.none` nothing
   is deleted and the error is thrown, so `BuildForm.firstDifference`, `transpile-for-build` and
   `compile` refuse the file as before.
+- *When deleting would join two names* (the name with the character and the name without it are
+  both declared in the file), nothing is deleted and the file is left: §3.5a.
 
 ### 4.2 The repairing lexer (new API, for `verify`)
 
@@ -764,6 +811,34 @@ table. Reasons:
 
 `gikh compile` checks too, so all three build paths accept the same files.
 
+### 7.1 The last letter of a word (D-0158 item 1)
+
+After the check above, the build tools call `BuildForm.firstWordNotInFinalForm(text)` (marks from
+the compiled spelling table). It returns the first Yiddish word in code (`HebrewText.wordRanges`
+of every `word` token: names, keyword words, backticked words, the word after `#`, words in an
+interpolation; never string text, comments or regex literals) that
+
+- has two letters or more and ends in a bare כ מ נ פ צ, unless it is exactly the official
+  spelling of a lexicon entry marked `non-final: true` (the table's row for that entry, §9, maps
+  the word typed with a final letter back to it); or
+- is such a marked entry's word typed with a final letter (`קם` for a marked `קמ`).
+
+A word of one letter keeps its letter (D-0156 item 1), also inside a longer name (`נעץ־מ`). On a
+find they write nothing and exit 1 with
+
+```
+<input>:<line>:<column>: error: "נעצ" is not in its official form "נעץ" (the last letter of a word takes its final form unless its lexicon entry is marked non-final); run: gikh fmt <input>
+```
+
+at the word's first scalar, where `gikh verify` reports the same word (§6.2). `gikh to-hybrid`
+makes this check for every `.gikh` input before it writes anything (it prints the path as it
+was given). Nothing is rewritten: the build form is still `fmt` with no spelling. Recorded
+variants are still accepted by the build, for the reasons above.
+
+The marks are those of the lexicon compiled into the binary. A command given `--lexicon <dir>`
+still uses the compiled table for spelling (AB §3.2), so a mark that exists only in that
+directory is not honoured: see `docs/a-to-b.md` §8.
+
 ---
 
 ## 8. Files already in the repository
@@ -883,6 +958,8 @@ gikh compile …                     unchanged arguments; build-form check first
   failed, 64 for usage. No `--check`: `gikh verify` is the check. (Implementation: a path that
   does not exist gets `<path>:1:1: error: no such file or directory` on standard error and makes
   the exit status 1; the other files are still formatted.)
+  A file in which formatting would join two names (§3.5a) is left alone too, with one error
+  line per place.
 - **`gikh fmt -`**: reads standard input, writes the result to standard output (keyword-variant
   warnings as above on standard error, with `<stdin>` as the file); on an error
   writes nothing to standard output, the error line (with `<stdin>` as the file) to standard

@@ -481,7 +481,10 @@ suggested entries that survived tier precedence, LF §4). Candidates never take 
    *reserved* keyword (`LexiconCheck.reservedWordSharings`: the spellings of `SwiftKeywords.all`
    before the `#` keywords). `KeywordTable.generate` still only reports it, for every keyword, so
    a table can be built from a fixture lexicon that shares a word; the contextual keywords
-   (`get`, `set`, `open`, …) may still share theirs.
+   (`get`, `set`, `some`, …) may still share theirs. For this check `open`, `borrowing`,
+   `consuming` and `nonisolated` are reserved: they stand among the declaration keywords of
+   `SwiftKeywords.all`, so a lexicon that shares the word of `open` is refused, although Swift
+   reads `open` as a name where its grammar allows.
 
 Issues are ordered by the keyword's position in `SwiftKeywords.all`; a keyword has at most one
 issue (`noRow` or `sharedYiddish`).

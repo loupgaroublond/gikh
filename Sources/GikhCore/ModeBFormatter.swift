@@ -67,13 +67,54 @@ public struct FormattedModeB: Sendable {
     /// in input order, each with its position in the input.
     public let removed: [RemovedMarker]
 
+    /// Every group of names that differ in the input and that `text` writes alike (D-0158 item 2),
+    /// in input order of each group's first place (only from
+    /// ``ModeBFormatter/format(_:spellings:keywords:)``, which can tell a declaration and a
+    /// keyword). `gikh fmt` writes no file that has one.
+    public let joinedNames: [JoinedNames]
+
     public init(
-        text: String, changes: [FormatChange], keywordVariants: [KeywordVariant] = [], removed: [RemovedMarker] = []
+        text: String, changes: [FormatChange], keywordVariants: [KeywordVariant] = [], removed: [RemovedMarker] = [],
+        joinedNames: [JoinedNames] = []
     ) {
         self.text = text
         self.changes = changes
         self.keywordVariants = keywordVariants
         self.removed = removed
+        self.joinedNames = joinedNames
+    }
+}
+
+/// Two or more names that are different in the input (exact scalars, the backticks around a name
+/// not counted) and that the official form writes as one (D-0158 item 2): by a final form, a
+/// removed invisible character, a presentation form, mark order or a recorded variant. Which
+/// spellings are names of their own: ``ModeBFormatter/joinedNames(input:repaired:spelled:formatted:spellings:keywords:)``. Formatting
+/// such a file could change what the program means, so `gikh fmt` reports it and leaves the file.
+public struct JoinedNames: Hashable, Sendable {
+    public struct Place: Hashable, Sendable {
+        /// The name as written in the input (invisible characters included, no backticks).
+        public var written: String
+        /// The position of the name's first scalar where it is declared so, or else at the first
+        /// place it is written so.
+        public var position: TextPosition
+    }
+    /// What all of them would be written as.
+    public var official: String
+    /// One place per different spelling, in input order; two or more.
+    public var places: [Place]
+
+    /// What `gikh fmt` says after `<file>:<line>:<column>: error: ` at `place`.
+    public func message(at place: Place) -> String {
+        let others = places.filter { $0 != place }.map { "\"\(Self.visible($0.written))\" (\($0.position.line):\($0.position.column))" }
+        return "formatting would join two names: \"\(Self.visible(place.written))\" and \(others.joined(separator: ", ")) "
+            + "would both be written \"\(official)\"; the file is left as it is"
+    }
+
+    /// `name` with every invisible format character written as `<U+XXXX>`.
+    static func visible(_ name: String) -> String {
+        name.unicodeScalars.map {
+            $0.properties.generalCategory == .format ? "<\(ScalarName.codePoint($0))>" : String($0)
+        }.joined()
     }
 }
 
@@ -126,15 +167,126 @@ public enum ModeBFormatter {
     ) throws(ModeBError) -> FormattedModeB {
         let repaired = try lexForFormatting(text, strict: !spellings.isSpelling)
         let spelled = spell(repaired.lexed.tokens, spellings: spellings, keywords: keywords)
+        let formatted = annotate(spelled.bareTokens)
         return FormattedModeB(
-            text: annotate(spelled.bareTokens),
+            text: formatted,
             changes: spelled.changes.map { FormatChange(kind: $0.kind, position: repaired.inputPosition(of: $0.position)) },
             keywordVariants: spelled.keywordVariants.map {
                 var variant = $0
                 variant.position = repaired.inputPosition(of: $0.position)
                 return variant
             },
-            removed: repaired.removed)
+            removed: repaired.removed,
+            joinedNames: joinedNames(
+                input: text, repaired: repaired, spelled: spelled, formatted: formatted, spellings: spellings, keywords: keywords))
+    }
+
+    /// The names of the input that differ there and are written alike in `formatted` (D-0158
+    /// item 2). A name is a whole `word` token, compared without its backticks, wherever it stands
+    /// in the file: scopes are not looked at. Two spellings that come out alike are two names when
+    ///
+    /// - both are declared in the file (a variable, function, type, case, parameter, label, …, as
+    ///   ``ModeBParser`` reads the formatted text), or
+    /// - both are spellings the build accepts (they differ by a recorded variant only), so a
+    ///   program that builds today may hold both, declared here or elsewhere.
+    ///
+    /// A spelling that is only used, and that the build refuses as written (an invisible character
+    /// inside it, a last letter not in final form, a presentation form), is the same name typed
+    /// carelessly: it is put right, as before. A word that comes out as a keyword's word outside
+    /// backticks (alone, or with the `#` directly before it) is never counted: that is the keyword
+    /// typed another way (D-0152 item 3).
+    static func joinedNames(
+        input text: String, repaired: RepairedLexing, spelled: Spelled, formatted: String, spellings: SpellingTable,
+        keywords: KeywordTable
+    ) -> [JoinedNames] {
+        let tokens = repaired.lexed.tokens.filter { $0.kind != .marker }
+        guard !spelled.changes.isEmpty || !repaired.removed.isEmpty, tokens.count == spelled.bareTokens.count else { return [] }
+        let input = Array(text.unicodeScalars)
+        var keywordWords = Set<[Unicode.Scalar]>()
+        for row in keywords.rows { keywordWords.insert(Array(row.yiddish.unicodeScalars)) }
+        func bare(_ scalars: [Unicode.Scalar]) -> (name: [Unicode.Scalar], backticked: Bool) {
+            if scalars.count >= 2, scalars.first == "`", scalars.last == "`" { return (Array(scalars.dropFirst().dropLast()), true) }
+            return (scalars, false)
+        }
+        struct Spelling {
+            var written: [Unicode.Scalar]
+            /// Token indices (into `tokens`) and the input position of the name there.
+            var places: [(token: Int, position: TextPosition)]
+            var acceptedByTheBuild: Bool
+        }
+        var order: [[Unicode.Scalar]] = []
+        var groups: [[Unicode.Scalar]: [Spelling]] = [:]
+        for (k, token) in tokens.enumerated() where token.kind == .word && token.range.end.offset > token.range.start.offset {
+            let from = repaired.inputOffsets[token.range.start.offset]
+            let to = repaired.inputOffsets[token.range.end.offset - 1] + 1
+            let written = bare(Array(input[from..<to]))
+            let official = bare(Array(spelled.bareTokens[k].text.unicodeScalars))
+            if !official.backticked {
+                if keywordWords.contains(official.name) { continue }
+                if k > 0, tokens[k - 1].kind == .punctuation, Array(tokens[k - 1].text.unicodeScalars) == ["#"],
+                    tokens[k - 1].range.end.offset == token.range.start.offset, keywordWords.contains(["#"] + official.name)
+                {
+                    continue
+                }
+            }
+            let start = repaired.inputPositions[from]
+            // The name starts after the opening backtick.
+            let position =
+                written.backticked
+                ? TextPosition(offset: start.offset + 1, utf8Offset: start.utf8Offset + 1, line: start.line, column: start.column + 1)
+                : start
+            if groups[official.name] == nil { order.append(official.name) }
+            if let index = groups[official.name]?.firstIndex(where: { $0.written == written.name }) {
+                groups[official.name]![index].places.append((k, position))
+            } else {
+                // What the build accepts: nothing removed, already normalized, final letters right.
+                let lexedName = bare(Array(token.text.unicodeScalars)).name
+                let accepted =
+                    lexedName == written.name && spellWord(lexedName, spellings: .none).scalars == lexedName
+                    && !HebrewText.wordRanges(lexedName).contains { range in
+                        let typed = Array(lexedName[range])
+                        guard let final = finalForm(typed) else { return false }
+                        return spellings.official(forVariantScalars: final).map { Array($0.unicodeScalars) != typed } ?? true
+                    }
+                groups[official.name, default: []].append(
+                    Spelling(written: written.name, places: [(k, position)], acceptedByTheBuild: accepted))
+            }
+        }
+        let candidates = order.filter { (groups[$0]?.count ?? 0) >= 2 }
+        guard !candidates.isEmpty else { return [] }
+
+        // The declarations of the formatted text, as indices into `tokens` (fmt keeps the order
+        // and number of the tokens that are not markers).
+        var declared = Set<Int>()
+        if let parsed = try? ModeBParser.parse(formatted, keywords: keywords),
+            let relexed = try? lexer.lex(formatted).tokens.filter({ $0.kind != .marker }), relexed.count == tokens.count
+        {
+            var indexAtOffset: [Int: Int] = [:]
+            for (k, token) in relexed.enumerated() where token.kind == .word { indexAtOffset[token.range.start.offset] = k }
+            for name in parsed.names where name.occurrence == .declaration {
+                if let k = indexAtOffset[name.range.start.offset] { declared.insert(k) }
+            }
+        }
+        var result: [JoinedNames] = []
+        for official in candidates {
+            let spellings = groups[official] ?? []
+            let declaredOnes = spellings.filter { $0.places.contains { declared.contains($0.token) } }
+            let accepted = spellings.filter(\.acceptedByTheBuild)
+            // The spellings that are names of their own, in input order.
+            let names = spellings.filter { spelling in
+                (declaredOnes.count >= 2 && declaredOnes.contains { $0.written == spelling.written })
+                    || (accepted.count >= 2 && spelling.acceptedByTheBuild)
+            }
+            guard names.count >= 2 else { continue }
+            result.append(
+                JoinedNames(
+                    official: HebrewText.string(official),
+                    places: names.map { spelling in
+                        let place = spelling.places.first { declared.contains($0.token) } ?? spelling.places[0]
+                        return JoinedNames.Place(written: HebrewText.string(spelling.written), position: place.position)
+                    }))
+        }
+        return result
     }
 
     /// Step 1 of fmt. Strict (the build form): the lexer's errors as they are. Otherwise an
@@ -163,7 +315,7 @@ public enum ModeBFormatter {
             inputOffsets.append(offset)
         }
         inputOffsets.append(input.count)
-        let removed = core.nameRepairs.sorted().map { RemovedMarker(marker: input[$0], position: inputPositions[$0]) }
+        let removed = dropped.sorted().map { RemovedMarker(marker: input[$0], position: inputPositions[$0]) }
         do {
             return RepairedLexing(
                 lexed: try lexer.lex(HebrewText.string(kept)), removed: removed, inputOffsets: inputOffsets,
@@ -593,6 +745,67 @@ public enum BuildForm {
         var index = 0
         while index < given.count, index < wanted.count, given[index] == wanted[index] { index += 1 }
         return ModeBCharacters.positions(given)[index]
+    }
+
+    /// A word of a name or keyword that is not in its official final form (D-0158 item 1).
+    public struct WordNotInFinalForm: Hashable, Sendable {
+        /// The word as written, e.g. `נעצ`.
+        public var written: String
+        /// Its official form, e.g. `נעץ`.
+        public var official: String
+        /// The position of the word's first scalar in the text (where `gikh verify` reports it).
+        public var position: TextPosition
+    }
+
+    /// The first Yiddish word in the code of `text` (names, keyword words, backticked words, the
+    /// word after `#`, interpolations included; never string text, comments or regex literals) that
+    /// has two letters or more and ends in a bare כ מ נ פ צ, unless it is exactly the official
+    /// spelling of an entry marked `non-final: true` (D-0144 item 1, D-0158 item 1); or that is such
+    /// an entry's word typed with a final letter. Nil if there is none. A word of one letter keeps
+    /// its letter (D-0156 item 1).
+    ///
+    /// `marks` says which words are marked: a table generated from the lexicon holds, for each
+    /// marked entry, the row (the word typed with a final letter → the word as the entry spells
+    /// it), and only such a row excuses a word. The build tools pass the compiled table. The build
+    /// form still rewrites nothing: this is a refusal, not a repair. Throws the lexer's error.
+    public static func firstWordNotInFinalForm(
+        _ text: String, marks: SpellingTable = .compiled
+    ) throws(ModeBError) -> WordNotInFinalForm? {
+        for token in try ModeBFormatter.lexer.lex(text).tokens where token.kind == .word {
+            let scalars = Array(token.text.unicodeScalars)
+            for range in HebrewText.wordRanges(scalars) {
+                let typed = Array(scalars[range])
+                let official: [Unicode.Scalar]
+                if let final = ModeBFormatter.finalForm(typed) {
+                    if let marked = marks.official(forVariantScalars: final), Array(marked.unicodeScalars) == typed { continue }
+                    official = final
+                } else if let marked = marks.official(forVariantScalars: typed).map({ Array($0.unicodeScalars) }),
+                    ModeBFormatter.finalForm(marked) == typed
+                {
+                    // The other way round: a marked entry's word typed with a final letter.
+                    official = marked
+                } else {
+                    continue
+                }
+                let start = token.range.start
+                let utf8 = scalars[..<range.lowerBound].reduce(0) { $0 + UTF8.width($1) }
+                return WordNotInFinalForm(
+                    written: HebrewText.string(typed), official: HebrewText.string(official),
+                    position: TextPosition(
+                        offset: start.offset + range.lowerBound, utf8Offset: start.utf8Offset + utf8, line: start.line,
+                        column: start.column + range.lowerBound))
+            }
+        }
+        return nil
+    }
+
+    /// `<input>:<line>:<column>: error: "נעצ" is not in its official form "נעץ" (the last letter
+    /// of a word takes its final form unless its lexicon entry is marked non-final); run: gikh fmt
+    /// <input>` (no line end).
+    public static func errorLine(input: String, word: WordNotInFinalForm) -> String {
+        "\(input):\(word.position.line):\(word.position.column): error: \"\(word.written)\" is not in its official form "
+            + "\"\(word.official)\" (the last letter of a word takes its final form unless its lexicon entry is marked non-final); "
+            + "run: gikh fmt \(input)"
     }
 
     /// `<input>:<line>:<column>: error: this file is not in gikh fmt form; run: gikh fmt <input>`

@@ -338,6 +338,17 @@ struct ABWords {
         NameConversionAlgorithm.toEnglish(name) { entries($0) }
     }
 
+    /// What `name` reads back as when a run of its words is a compound entry (D-0144 item 2), or
+    /// nil if no compound entry takes part: the reading with the longest entry first, when it
+    /// differs from the reading word by word. `איבער־נעמען` gives `takeover` when that is an entry.
+    func compoundReading(_ name: String) -> String? {
+        let joined = toEnglish(name).text
+        let wordByWord = NameConversionAlgorithm.toEnglish(name) { word in
+            word.unicodeScalars.contains(Orthography.maqaf) ? [] : entries(word)
+        }.text
+        return HebrewText.sameScalars(joined, wordByWord) ? nil : joined
+    }
+
     /// The same, with the first English reading of every ambiguous word (lexicon order).
     func firstReadings(_ name: String) -> String {
         NameConversionAlgorithm.toEnglish(name) { word in entries(word).first.map { [$0] } ?? [] }.text

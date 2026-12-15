@@ -20,15 +20,50 @@ public struct AToBResult: Sendable {
     /// (positions in the Mode B output, where `verify` reports them)
     public let keywordVariants: [KeywordVariant]
 
+    /// Every name kept English because its Yiddish would be read back as a compound lexicon entry
+    /// of another English name (D-0158 item 3), one per place the name stands, in input order.
+    public let compoundCollisions: [CompoundNameCollision]
+
     public init(
         text: String, warnings: [ABWarning], untranslatedWords: [String], projectAdditions: [DictionaryEntry],
-        keywordVariants: [KeywordVariant] = []
+        keywordVariants: [KeywordVariant] = [], compoundCollisions: [CompoundNameCollision] = []
     ) {
         self.text = text
         self.warnings = warnings
         self.untranslatedWords = untranslatedWords
         self.projectAdditions = projectAdditions
         self.keywordVariants = keywordVariants
+        self.compoundCollisions = compoundCollisions
+    }
+}
+
+/// A name A→B kept English: word by word it would be written `yiddish`, which holds a compound
+/// entry of the lexicon and so reads back as `readsAs`, another name (D-0158 item 3). Written in
+/// Yiddish, `overTake` and `takeover` would be one name in Mode B.
+public struct CompoundNameCollision: Hashable, Sendable {
+    /// The English name as written in Mode A.
+    public var name: String
+    /// What the name would have been written as.
+    public var yiddish: String
+    /// What that Yiddish reads back as.
+    public var readsAs: String
+    /// Where in the Mode A input.
+    public var position: TextPosition
+
+    public init(name: String, yiddish: String, readsAs: String, position: TextPosition) {
+        self.name = name
+        self.yiddish = yiddish
+        self.readsAs = readsAs
+        self.position = position
+    }
+
+    public var message: String {
+        "\"\(name)\" would be written \"\(yiddish)\", which holds a compound lexicon entry and reads back as \"\(readsAs)\"; the name stays English"
+    }
+
+    /// `<file>:<line>:<column>: warning: <message>`.
+    public func line(file: String) -> String {
+        "\(file):\(position.line):\(position.column): warning: \(message)"
     }
 }
 
@@ -65,13 +100,20 @@ public struct BToAResult: Sendable {
     /// positions in the Mode B input.
     public let removed: [RemovedMarker]
 
+    /// The names step 1's fmt would join (D-0158 item 2), with their positions in the Mode B
+    /// input. If there is one, `text` was read from a file in which two names became one: the
+    /// command line writes nothing then.
+    public let joinedNames: [JoinedNames]
+
     public init(
-        text: String, warnings: [ABWarning], keywordVariants: [KeywordVariant] = [], removed: [RemovedMarker] = []
+        text: String, warnings: [ABWarning], keywordVariants: [KeywordVariant] = [], removed: [RemovedMarker] = [],
+        joinedNames: [JoinedNames] = []
     ) {
         self.text = text
         self.warnings = warnings
         self.keywordVariants = keywordVariants
         self.removed = removed
+        self.joinedNames = joinedNames
     }
 }
 

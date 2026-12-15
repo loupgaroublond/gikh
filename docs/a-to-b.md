@@ -169,6 +169,21 @@ For each name, in this order:
    as in English.) A name A→B leaves exactly as written (a non-ASCII Mode A name) is not tested:
    it gets its `untranslatedWord` warning, and if it is a keyword's variant, the formatting step
    reports it (§4.6).
+4a. **A compound entry** (D-0158 item 3, task 0206). A name converted word by word (step 3; no
+   dictionary entry gave it) whose Yiddish, as `fmt` will write it, holds the Yiddish of a compound
+   lexicon entry (LF §5.2) would be read back by B→A as that entry's name: `overTake` as
+   `takeover`, when `takeover` is איבער־נעמען. Written so, two English names would be one Yiddish
+   name, and a program that holds both would mean something else. The test is
+   `ABWords.compoundReading`: the name read back with the longest entry first differs from the
+   name read back word by word, and is not the name itself. Such a name **stays English**,
+   at every place it stands, with one line per place on standard error
+   (`AToBResult.compoundCollisions`, `CompoundNameCollision`; it is no `ABWarning` kind):
+   `<file>:<line>:<column>: warning: "<n>" would be written "<y>", which holds a compound lexicon entry and reads back as "<e>"; the name stays English`.
+   The rule looks at the name alone, not at its scope or at whether the entry's name is used in
+   the program, so the result is the same on the first run and on every later one, with and
+   without `--project`, and no dictionary-3 entry is added for the name (§5.2: a base left as
+   written gets none). The entry's own name (`takeover`) is written as the compound and nothing is
+   said. The exit status does not change.
 5. **Written form.** A translated name is written in official spelling (every recorded variant
    rewritten, also inside a compound name such as `איז־אָפֿן`, where it cannot be read as a
    keyword), so the output holds no variant that `gikh verify` would report.
@@ -497,6 +512,15 @@ Otherwise `-o <dir>` is required (exit 64 without it) and each result is written
 Common options: `--project <dir>` (dictionary 3, §5.3), `--module <English name>` (required with
 `--project`; default `Main`), `--lexicon <dir>` (words, §3.2).
 
+**A `--lexicon` gives words, not spelling facts** (known limit, tasks 0189 and 0206). The
+commands format with the compiled spelling table whatever lexicon is given, because `gikh fmt`,
+`gikh verify` and the build tools take no lexicon and must accept what A→B writes. So an entry
+marked `non-final: true` only in the directory given is written with a final letter in Mode B
+(`grep` גרעפ comes out as גרעף); B→A reads it back, so the round trip is exact, and only the
+mark is not honoured. Honouring it would need the same option on `fmt`, `verify`,
+`transpile-for-build` and `compile` (and a way for the build plugin to pass it), or else
+`to-yiddish --lexicon` would write files those commands rewrite or refuse (FV §7.1).
+
 **A `--lexicon` that respelling would merge is refused** (D-0054, task 0102). Right after the
 `--lexicon` is loaded, before any input is read, `LexiconCheck.respellingMerges(in:spellings:)` runs
 with the compiled spelling table. Two entries whose words differ as written but are the same word
@@ -664,7 +688,8 @@ Points this document left open or stated slightly differently, as the code does 
    (child-of relations), so a dictionary-2 symbol of an SDK module is found the same way as a
    project declaration.
 8. **The summary of `to-yiddish`** counts names that keep an English word (one per name token with
-   an `untranslatedWord`, `ambiguousWord`, `keywordCollision` or `compilationCondition` warning).
+   an `untranslatedWord`, `ambiguousWord`, `keywordCollision` or `compilationCondition` warning,
+   or kept English by §4.2 step 4a).
    Additions with no `--project` are printed one per line (`gikh: to-yiddish: warning: needs a
    project dictionary entry …`) and the command exits 1.
 9. **`gikh to-yiddish` with one Mode C file and no option** keeps W05's behaviour byte for byte;

@@ -1,0 +1,116 @@
+$ swift test   (lines of failed tests, suites and the summary; 2026-12-15)
+✘ Suite T0157_1_ProtocolStatics failed after 102.595 seconds with 14 issues.
+✘ Suite T0157_2_ProtocolStaticsRun failed after 102.586 seconds with 14 issues.
+✘ Suite T0157_3_Forms failed after 102.587 seconds with 7 issues.
+✘ Suite T0157_4_Library failed after 102.594 seconds with 2 issues.
+✘ Suite T0158_1_ModifyAccessors failed after 102.593 seconds with 17 issues.
+✘ Suite T0158_2_ModifyRun failed after 102.594 seconds with 12 issues.
+✘ Suite T0158_3_Library failed after 102.587 seconds with 10 issues.
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() failed after 102.550 seconds with 3 issues.
+✘ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() failed after 102.552 seconds with 2 issues.
+✘ Test aProtocolWithoutAssociatedTypesHasNoRequirement() failed after 102.552 seconds with 1 issue.
+✘ Test aSettablePropertyHasGetSetAndModify(_:) with 5 test cases failed after 102.551 seconds with 5 issues.
+✘ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() failed after 102.552 seconds with 1 issue.
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) with 3 test cases failed after 102.551 seconds with 3 issues.
+✘ Test aSubscriptWithGetAndSetHasModifyToo() failed after 102.550 seconds with 1 issue.
+✘ Test everySetHasItsModifyAndNothingElseHasOne() failed after 102.550 seconds with 10 issues.
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() failed after 102.120 seconds with 3 issues.
+✘ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() failed after 102.551 seconds with 1 issue.
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) with 2 test cases failed after 102.551 seconds with 12 issues.
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) with 2 test cases failed after 101.806 seconds with 14 issues.
+✘ Test everyWrapperReferencesWhatTheEnglishReferences() failed after 102.556 seconds with 1 issue.
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() failed after 102.552 seconds with 5 issues.
+✘ Test run with 1199 tests in 172 suites failed after 140.186 seconds with 76 issues.
+✘ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() failed after 102.120 seconds with 1 issue.
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) with 2 test cases failed after 102.121 seconds with 6 issues.
+✘ Test theExpectedWrapperHasNoViolation() failed after 102.121 seconds with 1 issue.
+✘ Test theGeneratedWrapperIsTheExpectedFile() failed after 102.552 seconds with 2 issues.
+✘ Test theSubscriptWithADefaultYieldsTheOriginalsElement() failed after 102.551 seconds with 1 issue.
+✘ Test theThreeStatementsAreAForwardingFunctionBody() failed after 102.121 seconds with 1 issue.
+✘ Test theThreeStatementsAreAForwardingGetter() failed after 102.121 seconds with 2 issues.
+✘ Test run with 1199 tests in 172 suites failed after 140.186 seconds with 76 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)
+
+$ filtered runs and the lock check
+== --filter \.T0206_
+✔ Test run with 34 tests in 5 suites passed after 61.674 seconds.
+== --filter \.T0189_
+✔ Test run with 39 tests in 5 suites passed after 15.487 seconds.
+== --filter T015[78]_
+✘ Test run with 33 tests in 7 suites failed after 2.385 seconds with 76 issues.
+== --skip T015[78]_
+✔ Test run with 1166 tests in 165 suites passed after 92.563 seconds.
+locked file changed without a manifest update: Tests/Fixtures/W06/corpus/rewrites.gikh.expected
+locked file changed without a manifest update: Tests/GikhCoreTests/W02_0_LexiconLoading.swift
+locked file changed without a manifest update: Tests/GikhCoreTests/W05_2_Markers.swift
+locked file changed without a manifest update: Tests/GikhCoreTests/W06_1_Golden.swift
+locked file changed without a manifest update: Tests/GikhCoreTests/W06_2_RoundTrip.swift
+file is not locked: Tests/Fixtures/T0206/README.md
+file is not locked: Tests/Fixtures/T0206/held/T0206Support.swift.txt
+file is not locked: Tests/Fixtures/T0206/held/T0206_1_CompoundNameCollisions.swift.txt
+file is not locked: Tests/Fixtures/T0206/held/T0206_2_BuildFormFinalLetters.swift.txt
+file is not locked: Tests/Fixtures/T0206/held/T0206_3_FmtNeverJoinsNames.swift.txt
+file is not locked: Tests/Fixtures/T0206/held/T0206_4_InvisibleCharacterLines.swift.txt
+file is not locked: Tests/Fixtures/T0206/held/T0206_5_FinalFormMarks.swift.txt
+file is not locked: Tests/GikhCoreTests/T0189Support.swift
+file is not locked: Tests/GikhCoreTests/T0189_1_FinalForms.swift
+file is not locked: Tests/GikhCoreTests/T0189_2_CompoundEntries.swift
+file is not locked: Tests/GikhCoreTests/T0189_3_StringEscape.swift
+file is not locked: Tests/GikhCoreTests/T0189_4_ReservedKeywordWords.swift
+file is not locked: Tests/GikhCoreTests/T0189_5_InvisibleCharacters.swift
+file is not locked: Tests/GikhCoreTests/T0206Support.swift
+file is not locked: Tests/GikhCoreTests/T0206_1_CompoundNameCollisions.swift
+file is not locked: Tests/GikhCoreTests/T0206_2_BuildFormFinalLetters.swift
+file is not locked: Tests/GikhCoreTests/T0206_3_FmtNeverJoinsNames.swift
+file is not locked: Tests/GikhCoreTests/T0206_4_InvisibleCharacterLines.swift
+file is not locked: Tests/GikhCoreTests/T0206_5_FinalFormMarks.swift
+uncommitted new file under a locked directory: Tests/GikhCoreTests/T0206Support.swift
+uncommitted new file under a locked directory: Tests/GikhCoreTests/T0206_1_CompoundNameCollisions.swift
+uncommitted new file under a locked directory: Tests/GikhCoreTests/T0206_2_BuildFormFinalLetters.swift
+uncommitted new file under a locked directory: Tests/GikhCoreTests/T0206_3_FmtNeverJoinsNames.swift
+uncommitted new file under a locked directory: Tests/GikhCoreTests/T0206_4_InvisibleCharacterLines.swift
+uncommitted new file under a locked directory: Tests/GikhCoreTests/T0206_5_FinalFormMarks.swift
+commit ab3683480 changes test files together with non-test files (PROGRESS.md)
+lock: 31 problem(s); first: locked file changed without a manifest update: Tests/Fixtures/W06/corpus/rewrites.gikh.expected
+
+$ regress.sh (to-english, to-yiddish, fmt, to-hybrid per app) with the built gikh
+cli Sources to-english exit 0 0 warnings; 0 ambiguous places
+cli Sources: Mode A identical to the original (7 files)
+cli Sources to-yiddish exit 0
+cli Sources fmt exit 0
+cli Sources: Mode B identical to the committed .gikh (7 files)
+cli to-hybrid exit 0 (14 files)
+swiftui Sources to-english exit 0 0 warnings; 0 ambiguous places
+swiftui Sources: Mode A identical to the original (8 files)
+swiftui Sources to-yiddish exit 0
+swiftui Sources fmt exit 0
+swiftui Sources: Mode B identical to the committed .gikh (8 files)
+swiftui to-hybrid exit 0 (16 files)
+charts Sources to-english exit 0 0 warnings; 0 ambiguous places
+charts Sources: Mode A identical to the original (8 files)
+charts Sources to-yiddish exit 0
+charts Sources fmt exit 0
+charts Sources: Mode B identical to the committed .gikh (8 files)
+charts Sources: project dictionary unchanged
+charts to-hybrid exit 0 (16 files)
+swiftdata Sources to-english exit 0 0 warnings; 0 ambiguous places
+swiftdata Sources: Mode A identical to the original (10 files)
+swiftdata Sources to-yiddish exit 0
+swiftdata Sources fmt exit 0
+swiftdata Sources: Mode B identical to the committed .gikh (10 files)
+swiftdata Sources: project dictionary unchanged
+swiftdata to-hybrid exit 0 (20 files)
+viewer Sources to-english exit 0 0 warnings; 0 ambiguous places
+viewer Sources: Mode A identical to the original (9 files)
+viewer Sources to-yiddish exit 0
+viewer Sources fmt exit 0
+viewer Sources: Mode B identical to the committed .gikh (9 files)
+viewer Sources: project dictionary unchanged
+viewer Harness to-english exit 0 0 warnings; 0 ambiguous places
+viewer Harness: Mode A identical to the original (1 files)
+viewer Harness to-yiddish exit 0
+viewer Harness fmt exit 0
+viewer Harness: Mode B identical to the committed .gikh (1 files)
+viewer Harness: project dictionary unchanged
+viewer to-hybrid exit 0 (18 files)

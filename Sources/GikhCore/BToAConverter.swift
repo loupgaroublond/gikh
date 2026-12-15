@@ -42,7 +42,8 @@ enum BToAConverter {
         // refers to the input (D-0070 item 4, AB §7). `indexNotUsable` is at 1:1 of both.
         let map = InputPositions(input: modeB, formatted: formatted.text)
         let converted = converter.warnings.map { ABWarning(kind: $0.kind, position: map.inInput($0.position)) }
-        return BToAResult(text: text, warnings: warnings + converted, keywordVariants: formatted.keywordVariants, removed: formatted.removed)
+        return BToAResult(text: text, warnings: warnings + converted, keywordVariants: formatted.keywordVariants, removed: formatted.removed,
+            joinedNames: formatted.joinedNames)
     }
 
     /// Maps a position in B→A's formatted text back to the input. fmt changes only the spelling of

@@ -81,9 +81,12 @@ enum AToBConverter {
         } catch {
             throw .slashes(error)
         }
+        let collisions = pass.compoundCollisions.map {
+            CompoundNameCollision(name: $0.1, yiddish: $0.2, readsAs: $0.3, position: originalPositions[origin[$0.0]])
+        }
         return AToBResult(
             text: formatted.text, warnings: ordered, untranslatedWords: pass.untranslatedWords,
-            projectAdditions: additions, keywordVariants: variants)
+            projectAdditions: additions, keywordVariants: variants, compoundCollisions: collisions)
     }
 
     static func scalarIndexByUTF8(_ positions: [TextPosition]) -> [Int: Int] {
@@ -179,6 +182,8 @@ enum AToBConverter {
         /// (scalar offset in the rewritten text, kind), in token order.
         var warnings: [(Int, ABWarning.Kind)] = []
         var untranslatedWords: [String] = []
+        /// (scalar offset in the rewritten text, name, the Yiddish not written, what it reads as).
+        var compoundCollisions: [(Int, String, String, String)] = []
         /// Bare Yiddish written for each name or keyword token, by its start offset.
         var writtenAt: [Int: String] = [:]
 
@@ -341,6 +346,16 @@ enum AToBConverter {
                 let keyword = spelling.keyword(readingName: yiddish, afterPound: true), keyword.english != "#" + bare
             {
                 warnings.append((at, .keywordCollision(name: bare, yiddish: keyword.yiddish, keyword: keyword.english)))
+                yiddish = bare
+            }
+            // 5. A compound entry (D-0158 item 3): a name written word by word that holds the Yiddish
+            // of a compound lexicon entry reads back as that entry's name (`overTake` as `takeover`),
+            // so in Mode B it would be the same name as the entry's. It stays English, wherever it
+            // stands and on every run. A name a dictionary entry gives is read back by that entry.
+            if candidates.isEmpty, !HebrewText.sameScalars(yiddish, bare),
+                let reading = words.compoundReading(spelling.formatted(yiddish)), !HebrewText.sameScalars(reading, bare)
+            {
+                compoundCollisions.append((at, bare, spelling.official(yiddish), reading))
                 yiddish = bare
             }
             // `writtenAt` keeps the lexicon's spelling (dictionary-3 entries are checked against the
