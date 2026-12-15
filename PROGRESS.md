@@ -160,6 +160,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-06T20:50Z | 124 | 166 | 75 % | No change. All agent work stopped on 2026-12-02T19:05Z (usage limit, until 2026-12-08 17:00 Pacific); paused by the user on 2026-12-06. W09b.8 and W09c.8 passed in a run of 2026-12-02 whose evidence is not committed, so they are not counted |
 | 2026-12-15T07:40Z | 127 | 166 | 77 % | W09b.10, W09c.10 and W09d.10 pass (the reviewed lock change D-0140 on the fallbacks check). Open in W09: 26 |
 | 2026-12-15T10:30Z | 116 | 166 | 70 % | Full run on the merged spelling pass: 112 passed. Lost: W00.3 (the orchestrator's mixed commit ab368348), W07.1, W07.9, W08.1, W08.4, W09a.10 to W09e.10 and one more W09 line (the SDK moved to 27.3, D-0154). Kept as before: three GUI checks not run (screen locked), W00.7 (red by design) |
+| 2026-12-15T12:05Z | 125 | 166 | 75 % | W07.1, W07.9, W08.1, W08.4 and W09a.10 to W09e.10 pass again in the main checkout at 74ea4427 (SDK 27.3 golden inputs, D-0155; fresh app builds). W09a.7 failed once (xcodebuild killed on its first call after the Xcode update, `evidence/spurious/`), passed on rerun. Still lost: W00.3 (commit ab368348) and one W09 line not yet traced |
 
 ## English fallbacks left in the example apps
 
@@ -200,6 +201,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0193b | independent review of the fixes for tasks 0193, 0194, 0197 (successor of rev-0193, stopped by the usage limit) | `.worktrees/rev-0193` | 2026-12-15 |
+| spell-b | the spelling pass, part 2: compound entries, final forms, the string escape, reserved keyword words, invisible characters, the cli's names in English (tasks 0189, 0186 rest; D-0144, D-0146, D-0148, D-0152) | `.worktrees/spell-b` | 2026-12-15 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time

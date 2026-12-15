@@ -1,0 +1,17 @@
+# 2026-12-15T11:48Z W09a.7 (cli, Mode B build) failed in the orchestrator's re-run of 14 checks at 74ea4427
+# xcodebuild -showBuildSettings was killed (signal 9) on the first xcodebuild call of the run; the log says CoreSimulator is out of date.
+# Xcode was updated on this Mac (SDK 27.2 -> 27.3). W09b.7, W09c.7, W09d.7 passed afterwards in the same run through the same script.
+# Cause not established. Rerun follows; its result is recorded in PROGRESS.md.
+
+build.sh: Version: 2.49.0, Xcode 27.3 Build version 27C47 
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at ~/Documents/Projects/gikh/Examples/cli/.build/xcode/טעקסט־געצײַג.xcodeproj
+~/Documents/Projects/gikh/scripts/examples/build.sh: line 89:  3919 Killed: 9                  xcodebuild -project "$PROJECT" -scheme "$TARGET" -configuration Debug -derivedDataPath "$DD" -showBuildSettings -json > "$WORK/settings.json" 2> "$WORK/settings.err"
+Domain: DVTCoreSimulatorAdditionsErrorDomain
+Code: 3
+--
+2026-12-15 03:48:05.993 xcodebuild[3919:59331225]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).}). Simulator device support disabled.
+xcodebuild -showBuildSettings failed
+build.sh cli mode-b failed: xcodebuild -showBuildSettings failed
