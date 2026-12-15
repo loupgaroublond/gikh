@@ -1,0 +1,98 @@
+# Red run of the held suites of tasks 0204 and 0205 on the current code
+
+Parent commit a387fab4 (Apple Swift 6.4.4). The four files of Tests/Fixtures/T0204/held/ were copied to
+Tests/GikhCoreTests/ without `.txt` (cmp: identical), built with `swift build --build-tests`, run, and removed again.
+`jj diff Sources` was empty before the run.
+
+Command: swift test --skip-build --no-parallel --filter 'T0204_|T0205_'
+
+Expectation per test:
+  T0204_* (task 0204): a test whose name begins with `control_` passes today and must keep passing; every other
+    test fails today. A parameterized test fails today in EVERY argument (listed below).
+  T0205_1 (task 0205): every test passes today.
+
+The console output of swift-testing is condensed: the result line of each test and suite, then per failing test or
+argument the expectation that failed, then the compiler's messages counted over the whole run.
+
+## Results (in run order)
+
+✘ Test modeCCompilesAndMeansTheSame(_:) with 7 test cases failed with 7 issues.   [expected: fails today]
+✘ Test withoutTargetFactsToo() failed with 1 issue.   [expected: fails today]
+✘ Test throughTheTwoStepsToo() failed with 1 issue.   [expected: fails today]
+✘ Test theWrappedMemberBesideItKeepsItsYiddishForm() failed with 1 issue.   [expected: fails today]
+✔ Test control_thePremise() passed.   [expected: control, passes today]
+✔ Test control_wrappedMembers() passed.   [expected: control, passes today]
+✔ Test control_ownDeclarationsMeanTheSame(_:) with 2 test cases passed.   [expected: control, passes today]
+✔ Test control_ownDeclarationsKeepTheirYiddishLabels(_:) with 2 test cases passed.   [expected: control, passes today]
+✘ Suite T0204_1_LabelsOfUnwrappedMembers failed with 10 issues.
+✘ Test modeCCompilesAndMeansTheSame(_:) with 3 test cases failed with 3 issues.   [expected: fails today]
+✘ Test theNameHasTheLabelsOfTheCall() failed with 1 issue.   [expected: fails today]
+✘ Test withoutTargetFactsToo() failed with 1 issue.   [expected: fails today]
+✔ Test control_modeCMeansTheSame(_:) with 3 test cases passed.   [expected: control, passes today]
+✔ Test control_aDeclaredInitKeepsItsLabel(_:) with 2 test cases passed.   [expected: control, passes today]
+✘ Suite T0204_2_MemberwiseCompoundNames failed with 5 issues.
+✔ Test anExtensionMemberOfAnotherFileIsTheOwnMember(_:) with 2 test cases passed.   [expected: T0205: passes today]
+✔ Test theComponentStaysYiddishAndTheOtherMemberDoesNot() passed.   [expected: T0205: passes today]
+✔ Test theFactsFileCarriesTheExtensionMembers() passed.   [expected: T0205: passes today]
+✔ Test theFactsFileCarriesAMemberUnderIf() passed.   [expected: T0205: passes today]
+✔ Test control_withoutTargetFactsTheOtherFileIsNotSeen() passed.   [expected: T0205: passes today]
+✔ Test ownLabelsOfAnotherFileKeepTheTupleLabelRuleBack() passed.   [expected: T0205: passes today]
+✔ Test onlyTheDeclaredLabelStandsBack() passed.   [expected: T0205: passes today]
+✔ Test control_withoutTargetFactsTheLabelIsWrittenInEnglish() passed.   [expected: T0205: passes today]
+✔ Test theFactsFileHasBothKindsInOrderAndSorted() passed.   [expected: T0205: passes today]
+✔ Test theTextOfFactsWithBothKinds() passed.   [expected: T0205: passes today]
+✔ Test parseRefuses(_:_:) with 7 test cases passed.   [expected: T0205: passes today]
+✔ Test aTupleLabelDoesNotKeepR1Back(_:) with 2 test cases passed.   [expected: T0205: passes today]
+✔ Test aTupleLabelIsNoExtensionPropertyInTheFacts() passed.   [expected: T0205: passes today]
+✔ Test anUnderscoreIsNoTupleLabel() passed.   [expected: T0205: passes today]
+✔ Suite T0205_1_SurvivingMutants passed.
+✘ Test run with 27 tests in 3 suites failed with 15 issues.
+
+## The failing expectation, per test and argument
+
+  modeCCompilesAndMeansTheSame → review-f1-compound-names  T0204_1_LabelsOfUnwrappedMembers.swift:223  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → calls-keyword-labels  T0204_1_LabelsOfUnwrappedMembers.swift:223  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → compound-names-keyword-labels  T0204_1_LabelsOfUnwrappedMembers.swift:223  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → ordinary-labels  T0204_1_LabelsOfUnwrappedMembers.swift:223  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → wrapped-beside-unwrapped  T0204_1_LabelsOfUnwrappedMembers.swift:223  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → two-files  T0204_1_LabelsOfUnwrappedMembers.swift:223  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → own-member-with-other-labels  T0204_1_LabelsOfUnwrappedMembers.swift:223  Expectation failed: got.modeC == .printed(program.prints)
+  withoutTargetFactsToo  T0204_1_LabelsOfUnwrappedMembers.swift:230  Expectation failed: got.modeC == .printed(program.prints)
+  throughTheTwoStepsToo  T0204_1_LabelsOfUnwrappedMembers.swift:238  Expectation failed: got.modeC == .printed(program.prints)
+  theWrappedMemberBesideItKeepsItsYiddishForm  T0204_1_LabelsOfUnwrappedMembers.swift:246  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → review-observation  T0204_2_MemberwiseCompoundNames.swift:116  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → forms  T0204_2_MemberwiseCompoundNames.swift:116  Expectation failed: got.modeC == .printed(program.prints)
+  modeCCompilesAndMeansTheSame → three-files  T0204_2_MemberwiseCompoundNames.swift:116  Expectation failed: got.modeC == .printed(program.prints)
+  theNameHasTheLabelsOfTheCall  T0204_2_MemberwiseCompoundNames.swift:128  Expectation failed: name.count == 2 && name == call
+  withoutTargetFactsToo  T0204_2_MemberwiseCompoundNames.swift:135  Expectation failed: got.modeC == .printed(program.prints)
+
+## The compiler's messages in the run (count, message): each is the defect's own
+
+   26  incorrect argument label in call (have 'בשעת:', expected 'while:')
+   24  value of type
+   24  no exact matches in call to instance method 'drop'
+   24  incorrect argument label in call (have
+   16  value of type '[Int]' has no member 'drop(בשעת:)'
+   14  type '״זאַך' has no member 'init(אײַדי:נאָמען:)'
+   12  no exact matches in call to instance method
+   12  incorrect argument label in call (have 'דורך:', expected 'by:')
+   12  value of type 'Data' has no member 'subdata(אין:)'
+   10  value of type '״דאַטן' (aka 'Data') has no member 'subdata(אין:)'
+   10  type
+    8  failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+    6  generic parameter
+    6  type '״זאַך' has no member 'init(נאָמען:אײַדי:)'
+    6  incorrect argument label in call (have 'אײַדי:נאָמען:', expected 'id:נאָמען:')
+    4  value of type 'FileManager' has no member 'urls(פֿאַר:אין:)'
+    4  incorrect argument label in call (have 'אין:', expected 'in:')
+    4  extraneous argument label 'פֿון:' in call
+    4  value of type '[Int]' has no member 'suffix(פֿון:)'
+    4  type 'Box<״שטריקל>' (aka 'Box<String>') has no member 'init(אײַדי:װערט:)'
+    2  value of type 'FileManager' has no
+    2  converting non-escaping value to
+    2  converting non-escaping value to '(A, B) -> R' may allow it to escape
+    2  generic parameter 'A' could not be inferred
+    2  generic parameter 'B' could not be inferred
+    2  generic parameter 'R' could not be inferred
+    2  value of type '״דאַטן' (aka
+    2  extraneous argument label
