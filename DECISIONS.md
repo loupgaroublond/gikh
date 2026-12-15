@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**61**) | (0/**0**) | (0/**1**) | (10/**62**) |
+| design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(1/**9**)* | *(11/**161**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**10**)* | *(12/**162**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0161 by `tools/decisions_table.py`.
-In effect: 121 fully, 31 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0162 by `tools/decisions_table.py`.
+In effect: 120 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5355,7 +5355,7 @@ In effect: 121 fully, 31 partly, 9 not.
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
-- **In effect:** yes
+- **In effect:** partly (item 1 withdrawn by the user, D-0162)
 - **Date:** 2026-12-15
 - **Decided by:** orchestrator (claude-fable-5-2), tentative, on the review of rev-0189
   (`evidence/W09/0189-review.md`, `VERDICT: APPROVE WITH CHANGES`)
@@ -5419,7 +5419,7 @@ In effect: 121 fully, 31 partly, 9 not.
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
-- **In effect:** yes
+- **In effect:** partly (item 1 withdrawn by the user, D-0162)
 - **Date:** 2026-12-15
 - **Decided by:** orchestrator (claude-fable-5-2), tentative, on the review of rev-0206
   (`evidence/W09/0206-review.md` in the lane's workspace until the merge,
@@ -5469,4 +5469,32 @@ In effect: 121 fully, 31 partly, 9 not.
      loud regression, `bag.zzq(items: 1, 2, 3)`).
   4. Both of items 1 and 2 give up repairs to exclude a silent wrong meaning. Facts of
      dependency targets would win them back; that is part of task 0207.
+
+## D-0162 — The user's rulings of 2026-12-15: the build enforces no spelling style; the weather word stays; the release phase starts now; the lock history is repaired
+
+- **Addresses:** design
+- **Kind:** mixed
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** the user; the readings are the orchestrator's (claude-fable-5-2) and are marked
+- **Tasks:** tasks/0192-*.md, tasks/0212-build-no-last-letter-check.md
+- **The user's words:** "you may split the commit / just go with the current word for weather
+  for now / what is the word that is not in official final form? we don't want the transpiler
+  enforcing arbitrary style rules, either the word is a symbol in something or not valid /
+  are you using fable for all subagents? can you try to be more efficient and use other
+  models? / get started on WR now, i need to see this in action"
+- **Decision:**
+  1. **The build makes no last-letter check** (D-0158 item 1 and D-0160 item 1 are withdrawn).
+     Reading: the build does not refuse a name for how it is spelled; a name either resolves
+     to a symbol (a lexicon word, a dictionary entry, a declaration) or it does not, and then
+     the compiler says so. `נעצ` and `נעץ` are two names to the build. Final forms stay what
+     `gikh fmt` writes (the user's A5 ruling) and what `verify` reports; `fmt` never joins two
+     names (D-0158 item 2, D-0160 item 3 stand). D-0156 item 1 (a one-letter name) is settled
+     by the same words as far as the build goes.
+  2. **`condition` keeps its current word**, באַדינג, for now (D-0152 item 1 stays as it is).
+  3. **The release phase starts now**, before W09 is closed (D-0149 said after W09).
+  4. **Commit `ab368348` is split** into a tests-only commit and the rest, and `attempt-003`
+     was force-pushed once for it. `testlock.py verify` is clean again; W00.3 can pass.
+  5. Lanes run on cheaper models where the work allows (the orchestrator's choice per lane).
 

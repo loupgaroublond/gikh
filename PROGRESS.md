@@ -200,7 +200,8 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0206-impl | the changes the second review requires of part 2, against held tests (task 0210, D-0160) | `.worktrees/rev-0206` | 2026-12-15 |
+| rev-0210 | third review of part 2 of the spelling pass (task 0210) | `.worktrees/rev-0210` | 2026-12-15 |
+| wr-design | the release phase: its design and exit checks, then packaging (task 0192, D-0162) | `.worktrees/wr` | 2026-12-15 |
 | t0204-tests | held tests for the changes the review requires of the 0204 fix (task 0211, D-0161) | `.worktrees/rev-0204` | 2026-12-15 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
@@ -272,17 +273,18 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**61**) | (0/**0**) | (0/**1**) | (10/**62**) |
+| design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(1/**9**)* | *(11/**161**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**10**)* | *(12/**162**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0161 by `tools/decisions_table.py`.
-In effect: 121 fully, 31 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0162 by `tools/decisions_table.py`.
+In effect: 120 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0162](DECISIONS.md) the user: the build enforces no spelling style; the weather word stays; the release phase starts now; commit `ab368348` split and the branch force-pushed once
 - [D-0161](DECISIONS.md) the label-restoring rule of 0204 stands back in a file importing an unknown module and under the facts opt-out (a silent case the review built)
 - [D-0160](DECISIONS.md) part 2 after its second review: the build and `fmt` agree, one `fmt` call is one program, a project dictionary with two names on one word is an error
 - [D-0159](DECISIONS.md) the repair of 0204 is in Yiddish to compiler for member forms; the facts opt-out unchanged; when `fmt` counts two names; held tests are corrected by their author

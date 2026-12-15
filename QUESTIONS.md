@@ -13,7 +13,7 @@ Answered so far: **module names** (D-0022); **jj workspaces** (D-0024); **right-
 
 Sorted on 2026-12-14 after your answers. 30 questions are open, all with a default in use; 39 are answered and at the bottom of this file. Words and translations are in [`LEXICON-REVIEW.md`](LEXICON-REVIEW.md).
 
-**Needs your response:** one point, asked on 2026-12-14: should צושטאַנד replace `condition` everywhere, or only in the weather sense (a second sense of the word)?
+**Needs your response:** nothing at the moment. (`condition` keeps its current word for now, the user on 2026-12-15, D-0162.)
 
 **Worth a look, the default is in use and changing it later costs more as the apps grow:**
 
