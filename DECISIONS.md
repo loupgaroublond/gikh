@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (8/**53**) | (0/**0**) | (0/**1**) | (8/**54**) |
+| design | (9/**54**) | (0/**0**) | (0/**1**) | (9/**55**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(8/**113**)* | *(0/**27**)* | *(0/**7**)* | *(8/**147**)* |
+| *All* | *(9/**114**)* | *(0/**27**)* | *(0/**7**)* | *(9/**148**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0148 by `tools/decisions_table.py`.
-In effect: 108 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0149 by `tools/decisions_table.py`.
+In effect: 109 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4967,4 +4967,29 @@ In effect: 108 fully, 30 partly, 9 not.
   9. "use tzushtand for weather": צושטאַנד. The user, asked back: "tzushtand is condition, not weather itself". The
      English word `condition` (the weather condition of the charts app) is צושטאַנד. Carried out
      in the spelling pass (task 0186), with the apps regenerated.
+
+## D-0149 — A release phase comes after W09: Gikh is packaged so that a fresh session can install it and build the five apps from a spec (the user's instruction); the build resumes
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-14
+- **Decided by:** the user; recorded by the orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0192-release-phase.md
+- **Decision:** after W09 is done and before W10, a new phase: "we package and make this
+  funhouse ready to ship and release". Its acceptance criterion, in the user's words: "you spin
+  up a claude session in tmux, in a separate dir, its tasks are to implement the 5 example
+  programs, from a spec, and in order to do so, that session needs to install the gikh toolchain
+  and integrate it into the swift build process, using some kind of package install method".
+- **Open, the user's question:** what the installable artifact is. The orchestrator's thoughts
+  were given in the session; nothing is chosen. Its leaning: one tagged Swift package (the
+  build plugin, the wrapper modules as source, the `gikh` tool as a prebuilt binary attached to
+  the release), with a Homebrew tap for the command-line tool as a second door.
+- **Tentative, the orchestrator's:** the phase is called WR in `PROGRESS.md` until the user
+  names it; its exit checks are written when W09 is tagged and are added to the percent's total
+  then; the session under test gets the spec of the five apps and the public install
+  instructions, and nothing else from this repository's working tree.
+- **Also:** the user ended the pause of 2026-12-06 ("yes"). Work resumes at one agent lane
+  (D-0134), beginning with the spelling pass (tasks 0186, 0187, 0189, 0188).
 

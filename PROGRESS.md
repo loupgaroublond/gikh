@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-12-06T20:50Z. **The build is paused at the user's word (2026-12-06); nothing is running.**
+Last updated: 2026-12-06T20:50Z. **Resumed on 2026-12-14 at the user's word, one agent lane at a time.**
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -26,6 +26,7 @@ Run every check: `scripts/check.sh`.
 | **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (23 lines) |
 | **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (8 lines) |
 | **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .5 (task 0150), .8, .9 (screen), .11 (8 lines) |
+| **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | not started; comes after W09. What the installable artifact is, is the user's open question |
 | **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | not started |
 | **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
@@ -192,8 +193,10 @@ At one agent lane at a time this is days, not hours.
 
 ## Running right now
 
-**Nothing. The build is paused** (the user, 2026-12-06: "pause for the time being"). The
-15-minute loop is cancelled, no agent lane and no check run is alive. Pushed head: `857a7fa` or
+**Resumed on 2026-12-14** (the user: "yes"; D-0149). The 15-minute loop runs again. No lane is
+running yet: the first one to start is the spelling pass (tasks 0186, 0187, 0189, 0188; rulings
+D-0141 to D-0148), then the list below. Since the pause: 39 questions answered, the decisions
+classified and marked for what is still in effect, `LEXICON-REVIEW.md` split off. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
 (D-0110, D-0134), with the orchestrator's own shell runs beside it.
 
@@ -262,17 +265,18 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (8/**53**) | (0/**0**) | (0/**1**) | (8/**54**) |
+| design | (9/**54**) | (0/**0**) | (0/**1**) | (9/**55**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(8/**113**)* | *(0/**27**)* | *(0/**7**)* | *(8/**147**)* |
+| *All* | *(9/**114**)* | *(0/**27**)* | *(0/**7**)* | *(9/**148**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0148 by `tools/decisions_table.py`.
-In effect: 108 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0149 by `tools/decisions_table.py`.
+In effect: 109 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0149](DECISIONS.md) **your instruction:** a release phase after W09 (a fresh session installs Gikh and builds the five apps from a spec); the build resumes
 - [D-0148](DECISIONS.md) **your rulings of 2026-12-14** on C2, C3, D1 to D12 and H3 (the command line stays English in ASCII)
 - [D-0147](DECISIONS.md) **your rulings of 2026-12-14:** regex literals stay in the extended form (option 4 is backlog); no umbrella product, each app names the modules it imports
 - [D-0146](DECISIONS.md) **your rulings of 2026-12-14:** `fmt` removes invisible characters in names (E1); the English evidence may be public (I8); the design document may be edited
