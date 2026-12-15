@@ -1,0 +1,130 @@
+Task 0210: the red run of the held suites T0210_*, on 4cdba7ab (change qlkplpsvrnkr, the reviewed tree),
+with the seven files active in Tests/GikhCoreTests/. Command: swift test --skip-build --filter '\.T0210_'
+Declared: a test named control_... passes today; every other test fails today, a parameterized one in every argument.
+
+Summary line: ✘ Test run with 32 tests in 6 suites failed with 228 issues.
+
+as declared: aHandMadeEntryWrittenLikeACompoundEntryIsRefused: declared fails, fails; 15 arguments, 15 of them with an issue; 30 issues
+as declared: control_aDictionaryWithoutSuchAPairWorksAsBefore: declared passes, passes
+as declared: control_aKeywordTypedTwoWaysIsNoPairOfNames: declared passes, passes
+as declared: control_aSpellingTheBuildRefusesIsPutRightUnlessBothAreDeclared: declared passes, passes
+as declared: control_convertingAModeBFileInWhichNothingIsJoinedWritesIt: declared passes, passes; 2 arguments
+as declared: control_convertingAModeBFileWritesNothingWhenItWouldJoinTwoNames: declared passes, passes; 2 arguments
+as declared: control_fmtFormatsAFileWithAKeywordTypedTwoWays: declared passes, passes
+as declared: control_fmtOfStandardInputFormatsATextInWhichNothingIsJoined: declared passes, passes
+as declared: control_fmtOfStandardInputWritesNothingWhenItWouldJoinTwoNames: declared passes, passes
+as declared: control_oneFileGivenAloneIsFormattedAsBefore: declared passes, passes
+as declared: control_severalFilesWithNothingToJoinAreFormatted: declared passes, passes
+as declared: control_theBuildAndFmtAgreeOnEveryOtherWord: declared passes, passes
+as declared: control_theBuildCheckRefusesAMarkedEntrysWordTypedWithAFinalLetter: declared passes, passes
+as declared: control_theBuildCheckTakesAMarkedEntrysWordAsItIsSpelled: declared passes, passes
+as declared: control_theCollisionsAreCountedAmongTheNamesThatStayEnglish: declared passes, passes; 10 arguments
+as declared: control_theFileThatDeclaresBothIsRefusedAlone: declared passes, passes
+as declared: control_theListsAreWhatTheySay: declared passes, passes
+as declared: control_theMarksAreWhatTheySay: declared passes, passes
+as declared: control_theOfficialSpellingsAreBuilt: declared passes, passes
+as declared: control_thePairIsTwoNamesTheBuildAccepts: declared passes, passes
+as declared: control_theProgramsAreConvertedWithoutADictionary: declared passes, passes
+as declared: control_toYiddishSaysACollisionOnceForEachPlace: declared passes, passes; 10 arguments
+as declared: control_toYiddishSaysACollisionOnceForEachPlaceOfThreeFiles: declared passes, passes
+as declared: control_twoEntriesOfOneNamespaceWithOneYiddishNameAreRefused: declared passes, passes; 3 arguments
+as declared: control_twoSpellingsTheBuildAcceptsAreTwoNamesWhereverTheyAreDeclared: declared passes, passes; 4 arguments
+as declared: control_withAHarmlessNameNeitherCommandSaysAnything: declared passes, passes; 10 arguments
+as declared: fmtOfSeveralFilesWritesNoneWhenTwoNamesOfTheCallWouldBeJoined: declared fails, fails; 10 arguments, 10 of them with an issue; 24 issues
+as declared: theBuildAndFmtAgreeOnTheLastLetterOfEveryWord: declared fails, fails; 32 issues
+as declared: theBuildTakesAVariantThatFmtLeaves: declared fails, fails; 6 arguments, 6 of them with an issue; 14 issues
+as declared: theOfficialFormTheBuildNamesIsTheOneFmtWrites: declared fails, fails; 42 arguments, 42 of them with an issue; 84 issues
+as declared: toHybridOfAnEnglishFileSaysTheCollisionsThatToYiddishSays: declared fails, fails; 10 arguments, 10 of them with an issue; 37 issues
+as declared: toHybridOfThreeEnglishFilesSaysTheCollisionsOfEach: declared fails, fails; 7 issues
+
+32 tests: 7 fail, 25 pass; not as declared: 0
+
+The arguments of the red parameterized tests, each with at least one issue:
+  aHandMadeEntryWrittenLikeACompoundEntryIsRefused (15):
+    c → a member, command → to-hybrid of the English file
+    c → a member, command → to-hybrid of the Mode B file
+    c → a member, command → to-yiddish
+    c → a name of the module, command → to-hybrid of the English file
+    c → a name of the module, command → to-hybrid of the Mode B file
+    c → a name of the module, command → to-yiddish
+    c → a program that uses neither name, command → to-hybrid of the English file
+    c → a program that uses neither name, command → to-hybrid of the Mode B file
+    c → a program that uses neither name, command → to-yiddish
+    c → a type name, command → to-hybrid of the English file
+    c → a type name, command → to-hybrid of the Mode B file
+    c → a type name, command → to-yiddish
+    c → another English word altogether, command → to-hybrid of the English file
+    c → another English word altogether, command → to-hybrid of the Mode B file
+    c → another English word altogether, command → to-yiddish
+  fmtOfSeveralFilesWritesNoneWhenTwoNamesOfTheCallWouldBeJoined (10):
+    shape → a directory
+    shape → a directory with a subdirectory
+    shape → a file and a directory
+    shape → a name with an invisible character and the name without, declared in two files
+    shape → the two accepted spellings declared in two files, used in a third
+    shape → the two accepted spellings only used, in two files
+    shape → three files in another order
+    shape → three files, one of them only unformatted
+    shape → two files, the declaring one first
+    shape → two files, the declaring one last
+  theBuildTakesAVariantThatFmtLeaves (6):
+    name → bare מיטטיפ, command → compile
+    name → bare מיטטיפ, command → to-hybrid
+    name → bare מיטטיפ, command → transpile-for-build
+    name → in backticks מיטטיפ, command → compile
+    name → in backticks מיטטיפ, command → to-hybrid
+    name → in backticks מיטטיפ, command → transpile-for-build
+  theOfficialFormTheBuildNamesIsTheOneFmtWrites (42):
+    name → bare אפ, command → compile
+    name → bare אפ, command → to-hybrid
+    name → bare אפ, command → transpile-for-build
+    name → bare אראפ, command → compile
+    name → bare אראפ, command → to-hybrid
+    name → bare אראפ, command → transpile-for-build
+    name → bare טיפ, command → compile
+    name → bare טיפ, command → to-hybrid
+    name → bare טיפ, command → transpile-for-build
+    name → bare קאפ, command → compile
+    name → bare קאפ, command → to-hybrid
+    name → bare קאפ, command → transpile-for-build
+    name → bare קלאפ, command → compile
+    name → bare קלאפ, command → to-hybrid
+    name → bare קלאפ, command → transpile-for-build
+    name → bare קנופ, command → compile
+    name → bare קנופ, command → to-hybrid
+    name → bare קנופ, command → transpile-for-build
+    name → bare קניפ, command → compile
+    name → bare קניפ, command → to-hybrid
+    name → bare קניפ, command → transpile-for-build
+    name → in backticks אפ, command → compile
+    name → in backticks אפ, command → to-hybrid
+    name → in backticks אפ, command → transpile-for-build
+    name → in backticks אראפ, command → compile
+    name → in backticks אראפ, command → to-hybrid
+    name → in backticks אראפ, command → transpile-for-build
+    name → in backticks טיפ, command → compile
+    name → in backticks טיפ, command → to-hybrid
+    name → in backticks טיפ, command → transpile-for-build
+    name → in backticks קאפ, command → compile
+    name → in backticks קאפ, command → to-hybrid
+    name → in backticks קאפ, command → transpile-for-build
+    name → in backticks קלאפ, command → compile
+    name → in backticks קלאפ, command → to-hybrid
+    name → in backticks קלאפ, command → transpile-for-build
+    name → in backticks קנופ, command → compile
+    name → in backticks קנופ, command → to-hybrid
+    name → in backticks קנופ, command → transpile-for-build
+    name → in backticks קניפ, command → compile
+    name → in backticks קניפ, command → to-hybrid
+    name → in backticks קניפ, command → transpile-for-build
+  toHybridOfAnEnglishFileSaysTheCollisionsThatToYiddishSays (10):
+    c → a compound of three words
+    c → a compound written with a variant spelling
+    c → a local name alone
+    c → a local name and a global one
+    c → local names of two functions
+    c → the compound inside a longer name
+    c → two argument labels of one function
+    c → two global names
+    c → two local names of one function
+    c → two members of one type
