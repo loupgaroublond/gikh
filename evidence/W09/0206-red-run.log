@@ -1,0 +1,89 @@
+# Red run of the held suites of task 0206 on the delivered part 2
+
+Parent commit b4c200c2 (part 2 of the spelling pass and its review). The six files of Tests/Fixtures/T0206/held/ were
+copied to Tests/GikhCoreTests/ without `.txt`, built with `swift build --build-tests`, run, and removed again
+(2026-12-15, 14:20 UTC).
+
+Command: swift test --skip-build --filter '\.T0206_'
+
+Expectation per test: a test whose name begins with `control_` passes today and must keep passing; every other test
+fails today. A parameterized test that is expected to fail fails today in EVERY argument (checked below: arguments
+with an issue / arguments). A red-declared test that passes, or a green-declared test that fails, would be a defect
+in the test: there is none.
+
+The console output of swift-testing is condensed here by a script: per test its declared and its measured result;
+for each failing test the first issue of each distinct source line (temporary paths shortened); then the suite lines
+and the run line as printed.
+
+## Per test
+
+as declared | declared fails today  | failed | compileRefusesAWordNotInItsFinalForm (20 cases); arguments with an issue: 20/20 | with 60 issues
+    T0206_2_BuildFormFinalLetters.swift:69 [alone שטאכ]: Expectation failed: result.status != 0
+    T0206_2_BuildFormFinalLetters.swift:70 [alone שטאכ]: Expectation failed: !FileManager.default.fileExists(atPath: work.appending(path: "program").path)
+    T0206_2_BuildFormFinalLetters.swift:71 [alone שטאכ]: Expectation failed: Self.saysWhere(result.standardError, typing, in: text)
+as declared | declared passes today | passed | control_aFileInWhichNothingIsJoinedIsFormattedAsBefore (1 case) | 
+as declared | declared passes today | passed | control_aMarkedEntryIsInOfficialFormAsItIsSpelled (1 case) | 
+as declared | declared passes today | passed | control_aMarkerAtTheEdgeOfANameIsReplacedAndNothingIsSaid (5 cases) | 
+as declared | declared passes today | passed | control_aWordOfOneLetterKeepsItsLetterAndIsBuilt (1 case) | 
+as declared | declared passes today | passed | control_anInvisibleCharacterAtTheEdgeOfANameIsStillAnError (9 cases) | 
+as declared | declared passes today | passed | control_fmtDeletesAnInvisibleCharacterInABacktickedName (6 cases) | 
+as declared | declared passes today | passed | control_fmtRewritesAKeywordTypedNonFinalAndTheProgramRuns (1 case) | 
+as declared | declared passes today | passed | control_oneLineForEachCharacterOfOrdinaryNames (1 case) | 
+as declared | declared passes today | passed | control_theEntrysOwnNameIsWrittenAsTheCompoundAndNotReported (1 case) | 
+as declared | declared passes today | passed | control_theFormatterRewritesEveryKeywordTypedNonFinal (1 case) | 
+as declared | declared passes today | passed | control_theLexiconCheckRefusesAMarkedEntryWhoseFinalTypingIsAnotherSpelling (4 cases) | 
+as declared | declared passes today | passed | control_theMarkIsRefusedOnAWordThatEndsInAFinalLetter (5 cases) | 
+as declared | declared passes today | passed | control_theMarkIsRefusedOnAWordWithNoBareLastLetter (5 cases) | 
+as declared | declared passes today | passed | control_theNamesAreFree (1 case) | 
+as declared | declared passes today | passed | control_theOfficialFormIsBuilt (1 case) | 
+as declared | declared passes today | passed | control_thePairsAreDifferentNamesThatComeOutAlike (1 case) | 
+as declared | declared passes today | passed | control_theSameProgramWithAnotherNameRoundTripsAndRuns (10 cases) | 
+as declared | declared passes today | passed | control_theTypingsAreWhatTheySay (1 case) | 
+as declared | declared passes today | passed | control_theVocabulariesAreSound (1 case) | 
+as declared | declared passes today | passed | control_twoNamesThatStayDifferentAreFormatted (1 case) | 
+as declared | declared passes today | passed | control_verifyReportsAWordNotInItsFinalForm (20 cases) | 
+as declared | declared passes today | passed | control_yiddishToEnglishReadsACompoundOfThreeWords (1 case) | 
+as declared | declared fails today  | failed | fmtLeavesAFileInWhichALigatureWouldJoinTwoNames (1 case) | with 4 issues
+    T0206_3_FmtNeverJoinsNames.swift:79: Expectation failed: got.result.status != 0
+as declared | declared fails today  | failed | fmtLeavesAFileInWhichItWouldJoinTwoNames (14 cases); arguments with an issue: 14/14 | with 49 issues
+    T0206_3_FmtNeverJoinsNames.swift:75 [5]: Expectation failed: got.result.status != 0
+as declared | declared fails today  | failed | fmtOfSeveralFilesLeavesTheOneItWouldJoin (1 case) | with 3 issues
+    T0206_3_FmtNeverJoinsNames.swift:120: Expectation failed: got.status != 0
+    T0206_3_FmtNeverJoinsNames.swift:121: Expectation failed: try T0189.bytes(work.appending(path: "d/x.gikh")) == Array(text.utf8)
+    T0206_3_FmtNeverJoinsNames.swift:122: Expectation failed: T0206.mentionsAPlace(of: pair.first, in: text, file: "d/x.gikh", output: got.standardError + got.standardOutput)
+as declared | declared fails today  | failed | theCollidingOwnNameStaysEnglish (7 cases); arguments with an issue: 7/7 | with 16 issues
+    T0206_1_CompoundNameCollisions.swift:313 [a local name and a global one]: Expectation failed: T0189.contains(modeB, c.own)
+    T0206_1_CompoundNameCollisions.swift:315 [a local name and a global one]: Expectation failed: T0206.places(of: compound, in: modeB).count == T0206.places(of: Self.entryName(c), in: c.source).count
+as declared | declared fails today  | failed | theCollisionIsSaidOnTheFirstRun (10 cases); arguments with an issue: 10/10 | with 12 issues
+    T0206_1_CompoundNameCollisions.swift:299 [a local name and a global one]: Expectation failed: said
+as declared | declared fails today  | failed | theProgramComesBackAndPrintsTheSame (10 cases); arguments with an issue: 10/10 | with 22 issues
+    T0206_1_CompoundNameCollisions.swift:241 [two local names of one function]: Issue recorded
+    T0206_1_CompoundNameCollisions.swift:276 [two local names of one function]: Expectation failed: got.back == Array(source.utf8)
+as declared | declared fails today  | failed | theProgramComesBackAndPrintsTheSameWithoutAProject (2 cases); arguments with an issue: 2/2 | with 4 issues
+    T0206_1_CompoundNameCollisions.swift:241 [two local names of one function]: Issue recorded
+    T0206_1_CompoundNameCollisions.swift:283 [two local names of one function]: Expectation failed: got.back == Array(source.utf8)
+as declared | declared fails today  | failed | theRemovalLineForAKeywordAfterHashIsPrintedOnce (5 cases); arguments with an issue: 5/5 | with 10 issues
+    T0206_4_InvisibleCharacterLines.swift:67 [8203]: Expectation failed: lines.count == 1
+    T0206_4_InvisibleCharacterLines.swift:69 [8203]: Expectation failed: Self.fileLines(got.result.standardError).count == 1
+as declared | declared fails today  | failed | theRemovalLineForAnyWordAfterHashIsPrintedOnce (2 cases); arguments with an issue: 2/2 | with 4 issues
+    T0206_4_InvisibleCharacterLines.swift:86 [8203]: Expectation failed: lines.count == 1
+    T0206_4_InvisibleCharacterLines.swift:89 [8203]: Expectation failed: Self.fileLines(got.result.standardError).count == 2
+as declared | declared fails today  | failed | toHybridRefusesAWordNotInItsFinalForm (20 cases); arguments with an issue: 20/20 | with 60 issues
+    T0206_2_BuildFormFinalLetters.swift:81 [alone שטאכ]: Expectation failed: result.status != 0
+    T0206_2_BuildFormFinalLetters.swift:82 [alone שטאכ]: Expectation failed: !FileManager.default.fileExists(atPath: work.appending(path: "c/x.swift").path)
+    T0206_2_BuildFormFinalLetters.swift:83 [alone שטאכ]: Expectation failed: Self.saysWhere(result.standardError, typing, in: text)
+as declared | declared fails today  | failed | transpileForBuildRefusesAWordNotInItsFinalForm (20 cases); arguments with an issue: 20/20 | with 60 issues
+    T0206_2_BuildFormFinalLetters.swift:93 [alone שטאכ]: Expectation failed: result.status != 0
+    T0206_2_BuildFormFinalLetters.swift:94 [alone שטאכ]: Expectation failed: !FileManager.default.fileExists(atPath: work.appending(path: "out.swift").path)
+    T0206_2_BuildFormFinalLetters.swift:95 [alone שטאכ]: Expectation failed: Self.saysWhere(result.standardError, typing, in: text)
+
+34 tests: 12 declared to fail today, 22 declared to pass today (control_); not as declared: 0
+
+## Suites and run, as printed
+
+✘ Suite T0206_1_CompoundNameCollisions failed after 47.802 seconds with 54 issues.
+✔ Suite T0206_5_FinalFormMarks passed after 47.834 seconds.
+✘ Suite T0206_2_BuildFormFinalLetters failed after 48.097 seconds with 180 issues.
+✘ Suite T0206_3_FmtNeverJoinsNames failed after 50.798 seconds with 56 issues.
+✘ Suite T0206_4_InvisibleCharacterLines failed after 52.668 seconds with 14 issues.
+✘ Test run with 34 tests in 5 suites failed after 52.668 seconds with 304 issues.
