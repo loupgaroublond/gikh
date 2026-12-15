@@ -1,0 +1,46 @@
+# swift test after the first two commits of the spelling pass (locked tests not yet touched)
+✘ Test run with 1115 tests in 160 suites failed after 26.349 seconds with 122 issues.
+# failed tests:
+aDirectoryConvertedByDefaultMeansWhatTheEnglishMeans()
+aMemberTheFileDeclaresInAnExtensionStaysYiddish()
+aModifyAccessorThatYieldsTheSettersTargetForwards()
+aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType()
+anInitializerInAProtocolExtensionDoesNotTakeTheFrameworksCall()
+anOwnAttributeOfThatNameGivesNoRoot()
+anOwnInitializerWithAnotherLabelAndTheFrameworksCallBesideIt()
+anOwnInitializerWithOneMoreDefaultedParameterDoesNotTakeTheFrameworksCall()
+aProtocolWithoutAssociatedTypesHasNoRequirement()
+aRewrittenInitializerLabelIsReportedInClassVariadic()
+aRootKnownFromDictionary5BeatsANameTheTargetDeclares()
+aSettablePropertyHasGetSetAndModify(_:) with 5 test cases
+aSingleFileIsConvertedWithItsOwnFacts()
+aStaticFunctionGoesThroughTheProtocolWithItsArguments()
+aStaticPropertyGoesThroughTheProtocol(_:) with 3 test cases
+aSubscriptWithGetAndSetHasModifyToo()
+compileOfAFileThatCallsTheAffectedWrappersLinks(_:) with 2 test cases
+everyComponentWrittenInEnglishIsInTheFallbackReport(_:) with 2 test cases
+everySetHasItsModifyAndNothingElseHasOne()
+everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes()
+everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm()
+everyWrapperCountsAndCopiesAsItsOriginal(optimized:) with 2 test cases
+everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) with 2 test cases
+everyWrapperReferencesWhatTheEnglishReferences()
+exactlyTheSevenWrappersOfThatShapeHaveTheForm()
+fromEnglishAndBack(_:) with 2 test cases
+modeCIsTheGolden(_:) with 2 test cases
+run with 1115 tests in 160 suites
+theCompoundAssignmentReferencesWhatTheEnglishReferences()
+theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) with 2 test cases
+theExpectedWrapperHasNoViolation()
+theFactsAreThoseOfTheFilesGivenOnly()
+theFallbackReportIsThatOfTheConversionWithFacts()
+theGeneratedWrapperIsTheExpectedFile()
+theOptOutGivesTheConversionWithEmptyFacts()
+theProgramInModeCPrintsWhatTheEnglishProgramPrints(_:) with 2 test cases
+theRealLibrarysWrappersOfTagAndTaskLinkWithTheAnchorsAndGiveTheEnglishTypes(_:) with 4 test cases
+theRealProgramWithoutTheAnchorsDoesNotLink()
+theSubscriptWithADefaultYieldsTheOriginalsElement()
+theThreeStatementsAreAForwardingFunctionBody()
+theThreeStatementsAreAForwardingGetter()
+withoutAnOwnInitializerTheFallbackStillFires()
+withoutTheFactsTheSameSourceCompilesAndMeansSomethingElse()
