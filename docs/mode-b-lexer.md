@@ -62,7 +62,7 @@ swift-syntax decide whether it is used as a keyword or as a name.** It never cla
   `identifier("…")`; verified with swift-syntax 604.0.0). So "is this converted word a name?" is
   "did swift-syntax make it an identifier?" (§8.4).
 - For W04 (B→C) every token keeps its Mode B text, so a converted word that turned out to be a
-  name is written back in Yiddish in Mode C (`func עפעס(אין וועלכער: …)` stays Yiddish), and one
+  name is written back in Yiddish in Mode C (`func עפעס(אין װעלכער: …)` stays Yiddish), and one
   used as a keyword is written in English. For W05 (B→C→B), C→B is then a plain table lookup on
   English keyword tokens. Nothing in the lexer is lossy: the tokens cover the source exactly
   (§3.3).
@@ -97,7 +97,7 @@ token and its exact line and column. `#sourceLocation` directives need only `lin
 | Kind | What | Output |
 |---|---|---|
 | `word` | identifier-shaped: a name or a keyword spelling; `$`-words; backticked words | text, or the English keyword spelling (§6) |
-| `poundKeyword` | `#` + word, when that is a keyword table key (`#אויב`) | English spelling (`#if`) |
+| `poundKeyword` | `#` + word, when that is a keyword table key (`#אױב`) | English spelling (`#if`) |
 | `number` | numeric literal | text |
 | `operator` | run of operator characters | text with every `\` → `/` |
 | `punctuation` | one of `( ) [ ] { } , : ; @ # . $` | text |
@@ -182,7 +182,7 @@ of an interpolation), **string body**, and inside a comment or regex literal (co
   scalar would continue the token, the first skipped marker is the error, at that marker's
   position. In other words: a marker **in code state** is an error exactly when deleting it would
   join the scalars on its two sides into one token. `דאט⟨RLM⟩ן` (a name), `לא⟨RLM⟩ז` (a keyword),
-  `1⟨RLM⟩2`, `=⟨PDI⟩=`, `#⟨LRI⟩אויב`, `#⟨FSI⟩"…"#`, `/⟨RLM⟩/` and `ב⟨LRI⟩Foo⟨PDI⟩` are all
+  `1⟨RLM⟩2`, `=⟨PDI⟩=`, `#⟨LRI⟩אױב`, `#⟨FSI⟩"…"#`, `/⟨RLM⟩/` and `ב⟨LRI⟩Foo⟨PDI⟩` are all
   errors. So are a marker between the `#`s of a delimiter (`#⟨RLM⟩#"…"##`), between the dots of
   `..` or `...` (`.⟨RLM⟩.`), and between the parts of a decimal number (`1⟨RLM⟩.5`, `1.⟨RLM⟩5`)
   (D-0025 point 4). W03.2's "a marker inside a name" is the word case.
@@ -385,8 +385,8 @@ can reuse the reverse.
   0029), equals a row's `yiddish` gets `keywordSpelling = row.english` and output `row.english`.
   Rows whose `english` starts with `#` are matched only by rule 10 (`poundKeyword`), whose text is
   `#` + the word.
-- **Whole tokens only.** `וועט־שטעל` (one word, with maqaf) matches the row for `willSet`;
-  `שטעל־ווערט` does not match `set`. `$שטעל` is one word and never matches.
+- **Whole tokens only.** `װעט־שטעל` (one word, with maqaf) matches the row for `willSet`;
+  `שטעל־װערט` does not match `set`. `$שטעל` is one word and never matches.
 - **Backticked words** match on the text between the backticks; the output keeps the backticks:
   `` `קלאס` `` → `` `class` ``, `keywordSpelling = "class"`. (Mode A's `` `class` `` is the
   same token; swift-syntax makes it an identifier either way.)
@@ -448,7 +448,7 @@ suggested entries that survived tier precedence, LF §4). Candidates never take 
    otherwise K gets `KeywordIssue.noRow(keyword: K, reasons: <the conversion's issues>)`.
    - `func` → the `func` entry; `Self` → ״ + the word for `self` (``״זיך``); `Any` → ״ + the word
      for `any`; `Type` → ״ + the word for `type` (an ordinary entry; `type` is not a keyword);
-     `willSet` → the word for `will` ־ the word for `set` (`וועט־שטעל`); `#if` → `#` + the word
+     `willSet` → the word for `will` ־ the word for `set` (`װעט־שטעל`); `#if` → `#` + the word
      for `if`; `#elseif` → `#` + the word for the English word `elseif` (one word, no hump);
      `#colorLiteral` → `#` + color ־ literal.
    - So compound and capitalized keywords need **no new lexicon fields**: they are names made of

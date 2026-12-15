@@ -187,13 +187,13 @@ word that is the `detail` of a `DeclModifierDetailSyntax` in the parse text and 
 `private(set)`, kind `keyword`. This is the one exception to §3.1's "a keyword word that
 swift-syntax made a name is a name". Not affected:
 
-- a detail that is not a keyword row's word (`פּריוואַט(אנדערע)`) stays as written, kind `name`;
+- a detail that is not a keyword row's word (`פּריװאַט(אנדערע)`) stays as written, kind `name`;
 - the same word used as an ordinary name anywhere else (a variable, a member, an argument) is a
   name as before;
 - `get`/`set` in accessor position are keyword tokens already.
 
 C→B restores the detail by its role (fmt-and-verify §5.3 step 3.3), not from the map. A detail
-typed in Latin in Mode B (`פּריוואַט(set)`) therefore comes back in Yiddish, and `verify` reports it
+typed in Latin in Mode B (`פּריװאַט(set)`) therefore comes back in Yiddish, and `verify` reports it
 like any keyword typed in Latin. In diagnostics (§6) the new `keyword` entries mean a quoted `'set'`
 in a message about a file that uses `private(set)` is shown with the Yiddish word, as for every
 other keyword the file uses.
@@ -492,7 +492,7 @@ signature**, not by its base name. Code: `Sources/GikhCore/ModeCRequirements.swi
   signature. A function whose base name is a requirement's but whose labels are not is an
   overload and stays Yiddish.
 - **What is written.** The base name in English, and each label that differs: replaced where the
-  parameter has a separate internal name (`וועג(אין גרענעצן:)` → `path(in גרענעצן:)`), otherwise
+  parameter has a separate internal name (`װעג(אין גרענעצן:)` → `path(in גרענעצן:)`), otherwise
   the English label is inserted before it with one space (`גוף(אינהאַלט:)` →
   `body(content אינהאַלט:)`; §5.1a), so the body's uses of the Yiddish name stay valid. When a
   differing label is `_` on either side nothing of the declaration is written in English.
@@ -620,7 +620,7 @@ extension of protocol 'Collection' and cannot be referenced from a 'where' claus
 - its base is `Self`, a generic parameter of an enclosing declaration, or itself such an
   associated type (a bare one, or a component that qualifies in turn).
 
-`וווּ ״אַלע־פֿאַלן.״אינדעקס == ״גאַנץ` → `where ״אַלע־פֿאַלן.Index == ״גאַנץ`;
+`װוּ ״אַלע־פֿאַלן.״אינדעקס == ״גאַנץ` → `where ״אַלע־פֿאַלן.Index == ״גאַנץ`;
 `״זיך.״אַלע־פֿאַלן.״אינדעקס` → `Self.AllCases.Index`; `ז.״אינדעקס` → `ז.Index` for a generic parameter
 `ז`. A bare first component stays Yiddish (the compiler accepts it), as do components outside
 `where` clauses and components over a project type. Not handled: a constrained extension of a
@@ -669,7 +669,7 @@ and needs no English. The names come from dictionary 5's `implicit-names:` (BG �
 - A `catch` with no catch item gets ` let <error>` directly after the keyword:
   `} כאַפּן {` → `} catch let טעות {`.
 - A `set` or `willSet` without a parameter gets `(<newValue>)`, a `didSet` without one
-  `(<oldValue>)`, directly after the keyword: `שטעלן {` → `set(נײַ־ווערט) {`. A `get` gets nothing.
+  `(<oldValue>)`, directly after the keyword: `שטעלן {` → `set(נײַ־װערט) {`. A `get` gets nothing.
 - Only when the body refers to the name: a bare reference (not after a dot, not a label; inside
   closures and string interpolations too) that nothing between it and the body declares, by the
   scope rule of §4.9 item 2. So a body that declares the name itself, or uses it only inside a
@@ -684,7 +684,7 @@ Code for §4.13 to §4.16: `Sources/GikhCore/ModeCBuiltins.swift`.
 ### 4.14 Built-in attributes (W09 P10; plan Q5; class `attribute`)
 
 An attribute (on a declaration or in a type) whose name is a plain identifier equal to the Yiddish
-of an `attributes:` entry of dictionary 5 is written in English: `@אַנטלויפֿנדיק` → `@escaping`.
+of an `attributes:` entry of dictionary 5 is written in English: `@אַנטלױפֿנדיק` → `@escaping`.
 Not in a file that declares a type of that name (a project property wrapper), not when any file
 of the target declares that name (`declaredNames`, §4.9a: a type, and also a function or a
 property, D-0100 item 3), and not the same word anywhere else.
@@ -692,7 +692,7 @@ property, D-0100 item 3), and not the same word anywhere else.
 ### 4.15 The compiler's `subscript(keyPath:)` (W09 P9; plan Q7; class `builtin-label`)
 
 A subscript call with exactly one argument (and no trailing closure) whose label is the Yiddish
-of a `builtin-labels:` entry gets the English label: `ר[שליסל־וועג: ק]` → `ר[keyPath: ק]`. Not in a
+of a `builtin-labels:` entry gets the English label: `ר[שליסל־װעג: ק]` → `ר[keyPath: ק]`. Not in a
 file that declares a subscript whose first parameter has that label, and not when any file of the
 target does (`ownSubscriptLabels`, §4.9a): the call could be the program's own subscript, and
 the compiler's would silently be called instead. Other subscripts, function
@@ -716,7 +716,7 @@ members (`.עלעמענט`) stay. Nothing is written
 
 ### 4.17 Key-path components of library members (task 0156; D-0127; class `key-path`)
 
-A key path cannot be inlined. `\.אויסגאַנג` compiles in Mode C, but it is the key path of the
+A key path cannot be inlined. `\.אױסגאַנג` compiles in Mode C, but it is the key path of the
 wrapper's computed property: it reads the same value, and it is unequal to the original's, hashes
 differently, has no `MemoryLayout` offset and no KVC string (so nothing for KVO or
 `NSSortDescriptor(keyPath:)`). So inside a key-path literal a property component is written with
@@ -732,14 +732,14 @@ generic arguments), W its Yiddish name:
     of exactly one dictionary-2 type, and no file of the target declares that name
     (`/ק״ג־פּונקט.איגרעק`); or
   - (b) the literal has no root and is the first argument, unlabelled, of an attribute or of a
-    method call listed in dictionary 5's `key-path-roots:` (BG §12.1b): `@״סביבה(/.אַוועקשיקן)`,
-    `.סביבה(/.אויסלײג־ריכטונג, …)`. The attribute is a plain name without generic arguments that
+    method call listed in dictionary 5's `key-path-roots:` (BG §12.1b): `@״סביבה(/.אַװעקשיקן)`,
+    `.סביבה(/.אױסלײג־ריכטונג, …)`. The attribute is a plain name without generic arguments that
     no file of the target declares (an own property wrapper of that name gives no root). The
     method is called through a member access, without a trailing closure, with exactly the
     entry's labels, and no file of the target declares its base name.
 
   If dictionary 2 has a `var` W in exactly that type's namespace, its English name is written,
-  **also when the target declares W elsewhere** (`@״סביבה(\.dismiss) private var אַוועקשיקן`). Not
+  **also when the target declares W elsewhere** (`@״סביבה(\.dismiss) private var אַװעקשיקן`). Not
   when this file declares a property W in an extension: an own extension member of a library
   type wins over the wrapper of the same name, and the English name would silently mean the
   library's member.
@@ -758,12 +758,12 @@ components with generic arguments. A member access outside a key-path literal is
 
 | Mode B | Mode C | Rule |
 |---|---|---|
-| `מאַפּירן(/.רוי־ווערט)` | `מאַפּירן(\.rawValue)` | R2 |
+| `מאַפּירן(/.רױ־װערט)` | `מאַפּירן(\.rawValue)` | R2 |
 | `/ק״ג־פּונקט.איגרעק` | `\ק״ג־פּונקט.y` | R1 (a) |
 | `/.טיטל.צאָל` (own `טיטל`) | `\.טיטל.count` | R2 on the second component |
 | `/.עטיקעטן.ערשטער?.נאָמען.צאָל` | `\.עטיקעטן.first?.נאָמען.count` | R2 |
-| `@״סביבה(/.אַוועקשיקן) … באַשטימען אַוועקשיקן` | `@״סביבה(\.dismiss) … var אַוועקשיקן` | R1 (b) |
-| `[שליסל־וועג: /.אויסלײג־ריכטונג]`, the target declares the word | unchanged | root unknown, R2 stands back |
+| `@״סביבה(/.אַװעקשיקן) … באַשטימען אַװעקשיקן` | `@״סביבה(\.dismiss) … var אַװעקשיקן` | R1 (b) |
+| `[שליסל־װעג: /.אױסלײג־ריכטונג]`, the target declares the word | unchanged | root unknown, R2 stands back |
 
 Each rewrite is a `fallback` source-map entry, so C→B restores the Yiddish byte for byte with
 nothing new, and a `FallbackUse` of class `key-path` whose task is the manifest's `fallbackTasks`

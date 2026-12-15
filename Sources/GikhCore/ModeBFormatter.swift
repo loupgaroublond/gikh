@@ -25,7 +25,8 @@ public struct FormatChange: Hashable, Sendable {
 }
 
 /// A recorded variant of a keyword's Yiddish word, found in a code word outside backticks
-/// (task 0085, D-0045): fmt does not rewrite it, it warns.
+/// (task 0085, D-0045): fmt does not rewrite it, it warns. The two-letter spelling of the word's
+/// ligatures is not one: fmt rewrites it (D-0152 item 3).
 public struct KeywordVariant: Hashable, Sendable {
     /// The variant as written (stored form).
     public var variant: String
@@ -93,7 +94,9 @@ public enum ModeBFormatter {
     /// `gikh fmt` as the command line runs it (docs/fmt-and-verify.md §3.1, D-0045): as
     /// ``format(_:spellings:)``, except that a Yiddish word whose official spelling is a keyword's
     /// Yiddish word (``KeywordRow/yiddish``, exact scalars) is never rewritten, so formatting never
-    /// turns a name into a keyword. Unless its token is backticked, each such word is listed in
+    /// turns a name into a keyword; except when the word as written is that keyword's word with
+    /// its ligatures in two letters (``isTwoLetterSpelling(_:of:)``, D-0141, D-0152 item 3), which
+    /// is rewritten like any other variant. Unless its token is backticked, each such word is listed in
     /// ``FormattedModeB/keywordVariants`` (input order); in backticks it is neither rewritten nor
     /// listed. Every other variant is rewritten as before, inside backticks too.
     public static func format(
@@ -132,8 +135,8 @@ public enum ModeBFormatter {
     }
 
     /// Step 2. With `keywords`, a Yiddish word whose official spelling is a keyword's word is
-    /// left as written and, outside backticks, listed (D-0045); without, every variant is
-    /// rewritten.
+    /// left as written and, outside backticks, listed (D-0045), unless it is the two-letter
+    /// spelling of that word's ligatures (D-0152 item 3); without, every variant is rewritten.
     static func spell(_ tokens: [ModeBToken], spellings: SpellingTable, keywords: KeywordTable? = nil) -> Spelled {
         var keywordWords: [[Unicode.Scalar]: String] = [:]
         for row in keywords?.rows ?? [] {
@@ -189,7 +192,8 @@ public enum ModeBFormatter {
     /// them). If `#` + the name with every recorded variant rewritten (and normalized) is exactly a
     /// `#` keyword row's Yiddish text, and `#` + the name as written is not, the name is a keyword
     /// variant: `variant` is `#` + the name as written, `official` and `keyword` the row's texts
-    /// (with `#`), the position the `#`'s. A backticked name is never one.
+    /// (with `#`), the position the `#`'s. A backticked name is never one, and neither is the
+    /// two-letter spelling of the row's ligatures (D-0152 item 3: it is rewritten word by word).
     static func hashKeywordVariant(
         _ name: ModeBToken, after pound: ModeBToken, spellings: SpellingTable,
         keywordWords: [[Unicode.Scalar]: String]
@@ -214,7 +218,8 @@ public enum ModeBFormatter {
     /// One word normalized and its variants rewritten, with the changes as (scalar index in the
     /// input word, kind), ordered by index and then by kind (presentation form, mark order,
     /// variant). A variant whose official spelling is a key of `keywordWords` (a keyword's Yiddish
-    /// word → its English word) is not rewritten but returned in `keywordVariants`.
+    /// word → its English word) is not rewritten but returned in `keywordVariants`, unless it is
+    /// the two-letter spelling of that word's ligatures.
     static func spellWord(
         _ input: [Unicode.Scalar], spellings: SpellingTable, keywordWords: [[Unicode.Scalar]: String] = [:]
     ) -> (

@@ -462,6 +462,8 @@ in the input) is not an `ABWarning`; it is a `KeywordVariant` (D-0045) in
 `AToBResult.keywordVariants` / `BToAResult.keywordVariants`, and the commands print it as `gikh fmt`
 does: `<file>:<line>:<column>: warning: "<variant>" is a spelling variant of the keyword "<word>"
 (<keyword>); write it as "<word>" if the keyword is meant, or in backticks if it is a name`.
+The two-letter spelling of a keyword's ligatures is not such a variant: it is rewritten
+(fmt-and-verify §3.2, D-0152 item 3).
 
 ### 7.4 Summary lines
 

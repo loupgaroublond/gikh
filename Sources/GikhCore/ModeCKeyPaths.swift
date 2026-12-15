@@ -1,5 +1,5 @@
 // Internal: B→C's rule for key-path literals (docs/b-to-c.md §4.17; task 0156; D-0127). A key path
-// cannot be inlined, so `\.אויסגאַנג` in Mode C would be the key path of the wrapper's computed
+// cannot be inlined, so `\.אױסגאַנג` in Mode C would be the key path of the wrapper's computed
 // property: unequal to the original's, without a stored-property offset or a KVC string. Where the
 // text alone tells the original, a property component is written with the original's name, as a
 // fallback of class `key-path`. swift-syntax types never appear in the public API.

@@ -3,7 +3,7 @@
 
 /// What B→C did with a token.
 public enum SourceMapEntryKind: String, Hashable, Sendable, CaseIterable {
-    /// A Yiddish keyword written in English (`לאז` → `let`, `#אויב` → `#if`, and `״סארט` →
+    /// A Yiddish keyword written in English (`לאז` → `let`, `#אױב` → `#if`, and `״סארט` →
     /// `Type` after a `.`).
     case keyword
     /// A word copied as written (a name, or a word that is not a keyword table key).

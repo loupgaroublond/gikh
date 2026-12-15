@@ -37,7 +37,7 @@ public enum ModeBTokenKind: Hashable, Sendable {
     /// output is the English spelling and ``ModeBToken/keywordSpelling`` is set.
     case word
     /// `#` immediately followed by a word, where `#` + word is a key of the keyword table
-    /// (`#אויב` → `#if`). Output is the English spelling.
+    /// (`#אױב` → `#if`). Output is the English spelling.
     case poundKeyword
     /// A numeric literal. Output equals text.
     case number

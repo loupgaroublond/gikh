@@ -72,7 +72,7 @@ Gikh defines its own spelling standard. The goal for this first pass is minimal 
 
 ### Spelling rules
 
-1. **Pointing is required only where Yiddish needs it for precision.** Each word has exactly one official spelling, recorded in the canonical lexicon. Where a point is not needed, the official spelling omits it.
+1. **Full YIVO pointing, and the digraphs as ligatures.** Each word has exactly one official spelling, recorded in the lexicon. It is pointed as the YIVO standard points the word, using only what the Yiddish – QWERTY layout types, and it writes the digraphs as the single characters װ ױ ײ (ײַ is ײ followed by a pasekh). A consonant yud before a vowel yud stays two letters (ייִדיש). The unpointed spelling and the two-letter spelling (וו, וי, יי) are variants.
 2. **Alternative spellings are rewritten.** When a word has a well-known alternative spelling (pointed vs unpointed, ligature vs two letters, or another common variant), `gikh fmt` rewrites it to the official spelling. Variants are recorded in the lexicon entry.
 3. **Final forms:** the last letter of each word takes its final form, including before a maqaf (`נעץ־זיצונג`, not `נעצ־זיצונג`). The transpiler produces final forms when it converts English camelCase into Yiddish words.
 4. **Stored form:** exactly what the keyboard types. A pointed letter is stored as the base letter followed by its point (for example U+05D0 U+05B7 for אַ), never as the single-code-point "presentation form" (U+FB2E). When a letter carries more than one mark, the marks are stored in Unicode's canonical order. The transpiler and `gikh fmt` normalize every input to this form.
@@ -237,18 +237,18 @@ All Swift keywords are translated, with no exceptions. That includes contextual 
 - Whether a keyword's Yiddish word may also be used as a name follows Swift's own rules for that keyword.
 - The keyword table is compiled into the transpiler binary, generated from the canonical lexicon.
 
-The v4.1 keyword list below is treated as **canonical, pending a review of its spelling under the v5 orthography** (maqaf, pointing only where needed). The rest of the keywords start as suggestions.
+The v4.1 keyword list below is treated as **canonical, pending a review of its spelling under the v5 orthography** (maqaf, full pointing, ligatures). The rest of the keywords start as suggestions.
 
 ```text
 פֿונקציע: func         לאָז: let              באַשטימען: var
-צוריק: return          אויב: if               אַנדערש: else
+צוריק: return          אױב: if               אַנדערש: else
 פֿאַר: for              אין: in                בשעת: while
 סטרוקטור: struct       קלאַס: class           פּראָטאָקאָל: protocol
-היטער: guard           וועקסל: switch         פֿאַל: case
+היתר: guard            װעקסל: switch         פֿאַל: case
 ברעכן: break           ממשיכן: continue       טאָן: do
-כאַפּן: catch           וואַרפֿן: throw         וואַרפֿט: throws
-אַסינכראָן: async       וואַרטן: await         סטאַטיש: static
-פּריוואַט: private      עפֿנטלעך: public        אינערלעך: internal
+כאַפּן: catch           װאַרפֿן: throw          װאַרפֿט: throws
+אַסינכראָן: async       װאַרטן: await          סטאַטיש: static
+פּריװאַט: private       עפֿנטלעך: public        אינערלעך: internal
 פֿאַרלענגערונג: extension                      אימפּאָרט: import
 ```
 
@@ -458,7 +458,8 @@ Dependencies:
 | Joiner | maqaf ־ |
 | Capitals | Leading gershayim ״ |
 | Acronyms | Decided one by one by the user. Suggestion pattern until then: Hebrew letters with a gershayim before the last letter, no leading ״ (`URL` → ור״ל); lower case drops the gershayim (`url` → ורל) |
-| Points | Single-key pointed letters on the Yiddish layout, only where needed for precision |
+| Points | Single-key pointed letters on the Yiddish layout; every official spelling fully pointed as the YIVO standard points it |
+| Digraphs | The ligatures װ ױ ײ; the two-letter spelling is a variant |
 | Spelling variants and ligatures | `fmt` rewrites to the official spelling |
 | Final forms | Always, including before a maqaf |
 | `״` vs `"` | Never swapped silently |

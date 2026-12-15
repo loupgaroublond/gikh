@@ -102,9 +102,9 @@ canonical order. `normalize` makes exactly two changes and copies every other sc
 Nothing else changes. In particular:
 
 - **Ligatures are never split and two letters are never joined.** װ and וו, ײ and יי, ײַ and
-  ייַ are different names to Swift and stay different after `normalize`. Which one is right for
-  a word is a spelling question; the lexicon records the other one as a variant and
-  `VariantRewriter` (`gikh fmt`) rewrites it. Normalization is mechanical and
+  ייַ are different names to Swift and stay different after `normalize`. The official spelling
+  of a word writes the ligature (D-0141); the lexicon records the two-letter spelling as a
+  variant and `VariantRewriter` (`gikh fmt`) rewrites it. Normalization is mechanical and
   meaning-preserving; spelling is lexical.
 - Final and non-final forms, ״ vs `"`, and every non-Hebrew scalar (including Latin letters with
   combining marks in any order) are left exactly as they are.
@@ -242,6 +242,16 @@ suggested entry conflicts with a canonical one (§4).
 unpointed (`פונקציע` for `פֿונקציע`), two letters vs ligature (`וואָך` for `װאָך`, `צייַט` for
 `צײַט`), or any other common variant. Variants are recorded explicitly; none are derived
 automatically.
+
+**The official spelling (D-0141, D-0142).** `yiddish` carries full YIVO pointing, as the Yiddish –
+QWERTY layout types it (this replaces "pointing only where needed"), and writes the digraphs as
+the ligatures װ ױ ײ (ײַ = U+05F2 U+05B7). A letter that carries a point is not half of a digraph:
+ייִדיש, רויִק and װוּ keep it as a letter of its own. Acronyms (a ״ inside the word) are not joined:
+each letter stands for itself. Every entry whose spelling holds a ligature records its two-letter
+spelling as a variant. No official spelling outside the canonical tier uses בּ דּ גּ תֿ כֿ (the
+keyboard types them, the YIVO standard does not write them), and none holds an unpointed פ.
+`Tests/GikhCoreTests/T0187_LexiconSpelling.swift` pins all of this on the real lexicon;
+`tools/respell/respell.py audit` reports it.
 
 A variant must be non-empty, in stored form and made of Hebrew script (§6.2 rules Y1, Y2,
 Y3v), but it may use pointing outside the sixteen allowed letters (`ייַ`, the two-yud spelling

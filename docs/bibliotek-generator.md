@@ -235,7 +235,7 @@ declaration (§3.2; amendment E-A5). Notes:
   `Foundation.CGPoint`, `Foundation.CGFloat` (§6.2), not `CoreGraphics.…`. CoreGraphics keeps
   `CGContext`, `CGColor`, `CGImage` and the like.
 - Module names, all converting with the current lexicon (`evidence/translations/module-name-words-report.md`):
-  `Swift` ״גיך, `ObjectiveC` ״אָביעקטיוו־צע, `Foundation` ״יסוד, `Observation` ״באַאָבאַכטונג,
+  `Swift` ״גיך, `ObjectiveC` ״אָביעקטיװ־צע, `Foundation` ״יסוד, `Observation` ״באַאָבאַכטונג,
   `CoreGraphics` ״קערן־גראַפֿיק, `UniformTypeIdentifiers` ״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן,
   `Symbols` ״סימבאָלן, `SwiftUI` ״גיך־ו״י, `Charts` ״דיאַגראַמען, `SwiftData` ״גיך־דאַטן, `AppKit`
   ״אַפּ־כּלים, `ArgumentParser` ״אַרגומענט־צעגלידערער. (Suggested words; the user reviews them.)
@@ -1117,7 +1117,7 @@ the lexicon for them. Deriving the table from the interfaces (parameters typed
 - **`arguments: english`:** inside that macro's argument list and trailing closures, every
   `member` name that is **not declared** in the Mode B sources being compiled (the project's own
   properties stay Yiddish) and whose Yiddish base name has exactly one English base name among
-  all dictionary-2 entries is written in English (`$0.נאָמען.ווערט` → `$0.נאָמען.value`); a name
+  all dictionary-2 entries is written in English (`$0.נאָמען.װערט` → `$0.נאָמען.value`); a name
   with several candidates stays Yiddish and B→C reports it.
 - **Selectors:** in `#selector(<type>.<member>)`, `<type>` is resolved through dictionary 2 to a
   type namespace *N*; `<member>`'s signature is looked up in `#selector.`*N*; Mode C keeps
@@ -1135,7 +1135,7 @@ Mode C line *L* + 1). One entry per rewritten **word token**:
 |---|---|
 | macro name (`@״מאָדעל` → `@Model`, `#״פּרעדיקאַט` → `#Predicate`) | the name word (not the `@` or `#`, which are `text`) |
 | macro argument labels (`סאָרטיר:` → `sort:`) | each label word that changes |
-| `arguments: english` members (`ווערט` → `value`) | each member word that changes |
+| `arguments: english` members (`װערט` → `value`) | each member word that changes |
 | selector member (`לאָד` → `load`, `ענדיקן(_:)` → `terminate(_:)`) | the base-name word and each label word that changes (`_` does not change) |
 
 A word that §12.3 leaves as it is gets the usual `name` entry. So no new entry kind is needed:
@@ -1461,7 +1461,7 @@ Points this document left open, or that the real SDK showed to need a rule, as t
     by namespace and English signature, because one namespace's wrappers can sit in several files
     (`Swift.String` members read from Foundation's interface go to Foundation's file).
 18. **`@main`** is written in English by B→C through dictionary 5 (`{english: main, yiddish:
-    הויפּט, module: Swift}`), like an attribute macro: A→B writes the attribute's name in Yiddish.
+    הױפּט, module: Swift}`), like an attribute macro: A→B writes the attribute's name in Yiddish.
 19. **`--lexicon <dir>` in `to-yiddish`/`to-english`** leaves dictionaries 2 and 5 out: they were
     generated with the compiled lexicon, and mixing them with another vocabulary writes names in
     two vocabularies (W06's fixtures use their own lexicon).

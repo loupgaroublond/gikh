@@ -721,7 +721,7 @@ The CLI prints `gikh: lexicon --add: <message>` to standard error and exits 1.
    rules, both on the Yiddish base name, whole and in official spelling (every variant the
    compiled spelling table records rewritten, as A→B checks a name, D-0051 item 1):
    - **a keyword's word.** The base name is the Yiddish word of a row of the compiled keyword
-     table, contextual keywords included (`פֿונקציע` func, `לאָז` let, `אויב` if, `שאַפֿן` and its
+     table, contextual keywords included (`פֿונקציע` func, `לאָז` let, `אױב` if, `שאַפֿן` and its
      variant `שאפן` init, `קריגן` get), **unless the English base name is that keyword itself**:
      `get()` = `קריגן()` is accepted, because A→B writes a name that is the keyword in English
      with the keyword's word; `fetch()` = `קריגן()`, `Get()` = `קריגן()` and `set()` = `קריגן()`

@@ -143,7 +143,7 @@ nothing is written before the multi-line token ends, and code after it is wrappe
 | left-to-right run | `⟨LRI⟩Locale⟨PDI⟩(״קענונג: קאד)` | §2.5 |
 | numbers | `1_000 + 0x1F + 1.5e3`, `0..<3`, `א.0`: no markers | §2.6 |
 | regex literal | `⟨LRI⟩#/[a-z]+/#⟨PDI⟩`, multi-line: `⟨LRI⟩#/` … `/#⟨PDI⟩` | §2.7 |
-| `#if` lines | `⟨RLM⟩⟨RLI⟩#אויב טעסט⟨PDI⟩`; Latin `⟨LRI⟩#if⟨PDI⟩ ⟨LRI⟩os⟨PDI⟩(⟨LRI⟩macOS⟨PDI⟩)` | the markers before `#` are between tokens; Mode C has none, so the directive still begins its line for the compiler (W04 type-checked this form) |
+| `#if` lines | `⟨RLM⟩⟨RLI⟩#אױב טעסט⟨PDI⟩`; Latin `⟨LRI⟩#if⟨PDI⟩ ⟨LRI⟩os⟨PDI⟩(⟨LRI⟩macOS⟨PDI⟩)` | the markers before `#` are between tokens; Mode C has none, so the directive still begins its line for the compiler (W04 type-checked this form) |
 | attributes | `@״צושטאנד` no markers; `⟨LRI⟩@objc⟨PDI⟩` | C2 |
 | backticked names | `` `שטאנדארט` `` no markers; `` ⟨LRI⟩`class`⟨PDI⟩ `` | a backticked word is one word token |
 | `$` names | `$0` none; `⟨LRI⟩$foo⟨PDI⟩` | `$0` has no letter |
@@ -240,7 +240,7 @@ RLM after the closing `"""` was tried: it helps the RTL editor and makes the fix
 
 The annotator lexes with `ModeBLexer(keywords: <an empty table>)`: markers do not depend on which
 words are keywords, and with an empty table every `#` + word is `punctuation` + `word`, so the
-token structure does not change when a spelling is rewritten (`#אױב` → `#אויב` would otherwise
+token structure does not change when a spelling is rewritten (`#אויב` → `#אױב` would otherwise
 turn two tokens into one `poundKeyword`). Algorithm (state: `atLineStart = true`,
 `isolateOpen = false`, `depth = 0`):
 
@@ -308,8 +308,23 @@ word whose official spelling equals (exact scalars) a keyword row's Yiddish word
 backticked, each such word is listed in `FormattedModeB.keywordVariants` (position of its first
 scalar, the keyword's English word, the message of §6.2) and `verify` reports it; in backticks it
 is a name: neither rewritten nor reported. Every other variant is rewritten as above (inside
-backticks too). So a keyword typed without its points (`װעקסל` for `וועקסל`) is no longer fixed
-silently: the programmer is told and writes the exact spelling. The table-only overload
+backticks too). So a keyword typed in another spelling (`װעקסל` for `וועקסל` in the placeholder table of the W05
+fixtures, where the two-letter spelling is the official one) is no longer fixed
+silently: the programmer is told and writes the exact spelling.
+
+**One exception: the two-letter spelling of a keyword's ligatures is rewritten (D-0141, D-0152
+item 3, task 0186).** When the variant is the official word with one or more of its ligatures
+written as two letters (`אויב` for `אױב`, `וואַרטן` for `װאַרטן`; exactly: the variant differs
+from the official word, and writing its digraphs as ligatures gives the official word: וו → װ,
+וי → ױ, יי → ײ, ייַ → ײַ, greedily from the left, a letter with a point never the first half of
+a pair), `fmt` rewrites it like any other variant, inside backticks too, records a
+`spellingVariant` change and lists no keyword variant; `verify` reports it with the ordinary
+message `non-official spelling "<v>"; the official spelling is "<o>"`. The official spelling
+of every Gikh word writes the ligature and the keyboard types only the ligature, so the
+two-letter spelling is never a different name on purpose. The same holds after `#`: a name
+that is a `#` keyword's name in two letters (`#אויב`, `#ענדאויב`) is rewritten. The other
+direction (a ligature where the official word has two letters) is not this case and stays
+reported. The table-only overload
 `format(text, spellings:)` keeps rewriting every variant (the build-form check and C→B use it
 with the empty table `SpellingTable.none`, where the two overloads agree). Never inside string
 text or comments.
@@ -544,7 +559,7 @@ text; every other token as its parse-text output, i.e. with slashes flipped (BC 
 | a marker anywhere `fmt` would not put it | gone | fmt's placement | `verify` requires fmt form |
 | a keyword typed in Latin (`func`, `#if`) | `func` | the Yiddish keyword | `verify` reports `B→C→B changes "func" to "פונקציע"` |
 | `Type`/`Protocol` typed in Latin after a dot | `Type` | ״סארט | same |
-| a modifier detail typed in Latin (`פּריוואַט(set)`) | `set` | the Yiddish `set` | same |
+| a modifier detail typed in Latin (`פּריװאַט(set)`) | `set` | the Yiddish `set` | same |
 | a non-stored-form or variant keyword word | a name | — | `fmt` normalizes and rewrites first; `verify` reports it |
 | `#sourceLocation` in its Mode B spelling | B→C refuses (BC §1.1) | — | `verify` reports `B→C fails: …` |
 
@@ -611,7 +626,7 @@ Printed as `<file>:<line>:<column>: <message>`, exactly:
 | `presentationForm(s, stored)` | `presentation-form letter U+FB2E in a name; the stored form is U+05D0 U+05B7` (uppercase hex, at least four digits, scalars separated by one space) |
 | `markOrder` | `marks on a letter not in canonical order` |
 | `spellingVariant(v, o)` | `non-official spelling "<v>"; the official spelling is "<o>"` |
-| `spellingVariant(v, o)` with `keyword` = `<k>` (D-0045: `o` is the Yiddish word of the keyword `<k>`, outside backticks) | `"<v>" is a spelling variant of the keyword "<o>" (<k>); write it as "<o>" if the keyword is meant, or in backticks if it is a name` |
+| `spellingVariant(v, o)` with `keyword` = `<k>` (D-0045: `o` is the Yiddish word of the keyword `<k>`, outside backticks; not when `v` is the two-letter spelling of `o`'s ligatures, §3.2) | `"<v>" is a spelling variant of the keyword "<o>" (<k>); write it as "<o>" if the keyword is meant, or in backticks if it is a name` |
 | `noMarkers` | `not formatted: the file has no bidi markers` |
 | `misplacedMarkers(found, expected)` | `bidi markers here are <found>; gikh fmt writes <expected>` — each list written as its markers' names in ⟨ ⟩ (U+27E8, U+27E9), `⟨RLM⟩⟨RLI⟩`, or the word `none` |
 | `roundTripChanges(from, to)` | `B→C→B changes "<from>" to "<to>"` |
