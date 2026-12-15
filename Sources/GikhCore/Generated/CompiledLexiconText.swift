@@ -7,10 +7,12 @@ let compiledCanonicalLexiconText = #"""
 # Only the user puts words into this file. Agents never write here.
 #
 # Status: every entry below is "canonical pending the user's spelling review" under the v5
-# orthography (maqaf, pointing only where needed). The keyword entries are transcribed exactly as
-# spelled in gikh-design_5.md, "The lexicon -> Keywords" (the v4.1 list; `property` is dropped
-# because it is not a Swift keyword). ביבליאָטעק and יסוד are the two translations the design doc
-# records as explicitly approved by the user; they too await the spelling review.
+# orthography (maqaf, full YIVO pointing, the digraphs as the ligatures װ ױ ײ: D-0141, D-0142).
+# The keyword entries are those of gikh-design_5.md, "The lexicon -> Keywords" (the v4.1 list;
+# `property` is dropped because it is not a Swift keyword), six of them respelled with their
+# ligatures on the user's ruling (D-0141) and `guard` changed to היתר (D-0145). ביבליאָטעק and
+# יסוד are the two translations the design doc records as explicitly approved by the user; they
+# too await the spelling review.
 #
 # Format: docs/lexicon-format.md.
 
