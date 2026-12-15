@@ -196,3 +196,11 @@ else depends on it.
 
 The project dictionary's file name is unpointed in the design doc, while the lexicon would
 point the word. **Default in use:** unpointed, as the design doc writes it.
+
+### D3. Words for the module names
+
+The wrapper modules are named after the frameworks (`״גיך־ו״י` for SwiftUI, a name for
+CoreGraphics, and so on), so their words (`core`, `graphics`, `observation`, `kit`, `uniform`,
+`identifiers`, `parser`, …) must be in the lexicon. **Default in use:** the drafted suggestions.
+Also yours: one Yiddish module per Apple framework, or fewer and larger ones? **Default in
+use:** one per framework the examples use.

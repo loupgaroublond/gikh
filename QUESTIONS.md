@@ -11,12 +11,9 @@ Answered so far: **module names** (D-0022); **jj workspaces** (D-0024); **right-
 
 ## What is left, in order of need
 
-Sorted on 2026-12-09 after your answers. Answered questions are at the bottom of this file.
+Sorted on 2026-12-14 after your answers. 30 questions are open, all with a default in use; 39 are answered and at the bottom of this file. Words and translations are in [`LEXICON-REVIEW.md`](LEXICON-REVIEW.md).
 
-**Needs your response** (something waits on it, or only you can do it):
-
-| | What | What waits |
-|---|---|---|
+**Needs your response:** one point, asked on 2026-12-14: should צושטאַנד replace `condition` everywhere, or only in the weather sense (a second sense of the word)?
 
 **Worth a look, the default is in use and changing it later costs more as the apps grow:**
 
@@ -37,27 +34,9 @@ Sorted on 2026-12-09 after your answers. Answered questions are at the bottom of
 
 ---
 
-## D. The framework wrapper library (ביבליאטעק), from the W07 design
-
-Each is explained, with its experiment, in `evidence/W07/design-report.md` (sections 3 to 6).
-
-### D3. Words for the module names
-
-The wrapper modules are named after the frameworks (`״גיך־ו״י` for SwiftUI, a name for
-CoreGraphics, and so on), so their words (`core`, `graphics`, `observation`, `kit`, `uniform`,
-`identifiers`, `parser`, …) must be in the lexicon. **Default in use:** the drafted suggestions.
-Also yours: one Yiddish module per Apple framework, or fewer and larger ones? **Default in
-use:** one per framework the examples use.
-
 ## E. The official form of a `.gikh` file, from the W05 design
 
 Each is explained in `evidence/W05/design-report.md` (sections 2 to 4) and `docs/fmt-and-verify.md`.
-
-### E1. A stray marker inside a name: reject or repair?
-
-**Default in use:** `fmt` rejects it and names its position, as the design doc says ("rejects
-any name containing a format character"). Repairing would delete an invisible character and
-give exactly what the reader sees. **Cost of changing later:** one line.
 
 ### E2. What the build checks
 
@@ -278,24 +257,6 @@ system file panel is drawn by another process, so it should be refused, but that
 on a screen. **Your call:** approve the one read-only look at the panel, run it yourself, or
 leave the two tests open.
 
-### I8. May the English originals' final evidence (logs and four screenshots) go into the public repository?
-
-The set is ready outside the tree (`$CLAUDE_JOB_DIR/tmp/l0-final/<app>/`): five full build logs,
-four launch logs, source hash lists, the cli transcript, and one screenshot of each GUI app. The
-checks' author and I each looked at the four screenshots: each shows only the app's own window
-(Yiddish text, right to left), no file panel, no desktop, no other app. The logs contain
-absolute scratch paths, which include the account name, as logs already in the repository do.
-My command to copy the set in, commit and push it was refused by the permission system
-("Sensitive Information Leakage") on 2026-12-01; I did not work around it.
-
-Check W09x.2 reads these files as committed evidence, so it cannot pass until they are in.
-Nothing else waits. **Your call:** approve the commit as it is; have the home-directory prefix
-in the logs replaced first; or commit it yourself.
-
-Two notes from that run for the cli lane: `run-transcript.sh` fails in a fresh copy (it writes
-`.build/build.log` before `.build` exists), and it builds the tool itself while W09x.2's rebuild
-path calls it with the executable as its argument.
-
 ### I9. Two SwiftUI calls need a generated "anchor" file in each app's build: acceptable?
 
 `tag(_:)` and `task { }` cannot be reached through any inlined wrapper without a link error (a
@@ -342,7 +303,49 @@ that uses SwiftData)?
 
 ## Answered
 
-In the order they were asked. Each heading says how it was answered; the decision named there holds.
+Nothing below needs you. The table is the summary; the full text of each follows it, as asked.
+
+| | Question | Answer |
+|---|---|---|
+| A1 | Double vav and double yud: ligature or two letters? | answered: ligatures, D-0141 |
+| A2 | How much pointing do the canonical keywords keep? | answered: full YIVO pointing, as the keyboard types it, D-0142 |
+| A3 | ביבליאָטעק or ביבליאטעק? And does the library have an English name? | answered: the Yiddish name goes; English `bibliotek` where one is needed, D-0143 |
+| A4 | Words that end in a p-sound or an f-sound | settled by D-0142 unless you object: option 1, the only form the keyboard types |
+| A5 | Acronyms: does the last letter take a final form? | answered: final by default; an entry may be canonically non-final; normalizing switches both ways |
+| A6 | One English word that is a compound in Yiddish | answered: a compound with a maqaf may stand for one English word; `fallthrough` is דורך־פֿאַלן |
+| A7 | יסוד as the Yiddish for the English word "Foundation" | answered: yes, יסוד is `foundation` in every use |
+| A8 | Other invisible characters inside names | answered: forbidden in names; delete or refuse is question E1 |
+| B2 | A literal `/(` inside a string | answered: option 2 |
+| B3 | Which words count as "all Swift keywords"? | answered: not keywords; treated as what they are |
+| B4 | Compound keywords: built from words, or their own words? | answered by A6: no separate question |
+| B5 | A name that shares its Yiddish word with a reserved keyword | answered: option 2, a reserved keyword's word is used for nothing else |
+| B6 | May suggested words appear in the compiled keyword table? | default stands; you were not sure what is asked: may unapproved words be used in builds until you approve words |
+| B7 | Code that refers to a fallback member by its Yiddish name | answered: fine as it is |
+| B8 | What the column in `<file>.gikh:N:M` counts | answered: fine as it is |
+| B9 | A project file `gikh-fallbacks.yaml` | answered: fine as it is |
+| B10 | Bidi markers typed inside string text | answered: fine as it is |
+| B11 | `gikh compile` and library modules before W07 | answered: fine as it is |
+| B12 | `@main` and other attributes | answered: fine as it is |
+| B13 | A placeholder Swift file in SwiftPM packages, to silence one build warning | answered: fine as it is |
+| I4 | Should the example apps lay out right to left? | answered: yes, D-0079 |
+| I6 | A screenshot with your `~/Documents` folder names is in the pushed history | answered: not approved, nothing sensitive; the history is left as it is |
+| B1 | Regex literals and flipped slashes cannot both be written bare | answered: the extended form only; option 4 is backlog, D-0147 |
+| C2 | Risks accepted in the test lock | answered: accepted, D-0148 |
+| C3 | Words for the 14 compound keywords | answered: accepted; the words go to the canonical tier, D-0148 |
+| D1 | Wrap everything, or only what the examples use? | answered: the selection stands, D-0148 |
+| D2 | Things a rename cannot translate | answered: that is what Mode C is for, D-0148 |
+| D4 | An implicit import in every Mode C file | answered: accepted, D-0148 |
+| D5 | English parameter names inside ביבליאטעק | answered: accepted; flagged for reconsideration later, D-0148 |
+| D6 | Yiddish macro declarations | answered: default stands, D-0148 |
+| D7 | Deprecated APIs | answered: default stands, D-0148 |
+| D8 | Two symbols that collide on one Yiddish signature | answered: not an open question, D-0148 |
+| D9 | A word's sense, chosen per wrapped symbol | answered: default stands, D-0148 |
+| D10 | `ObjectiveC` and `Symbols` as Yiddish modules of their own | answered: default stands, D-0148 |
+| D11 | `CGPoint` under Foundation | answered: default stands, D-0148 |
+| D12 | Every Gikh module re-exports the Yiddish standard-library names | answered: default stands, D-0148 |
+| H3 | Typing Yiddish command and flag names | answered: the command line stays English in ASCII, D-0148 |
+| E1 | A stray marker inside a name: reject or repair? | answered: `gikh fmt` removes it, D-0146 |
+| I8 | May the English originals' final evidence (logs and four screenshots) go into the public repository? | answered: yes; committed; the evidence itself must be redone, D-0146 |
 
 ### A1. Double vav and double yud: ligature or two letters? (answered: ligatures, D-0141)
 
@@ -764,3 +767,27 @@ After conversion the CLI's commands and flags are Yiddish (`--דזשסאָן`). 
 exactly, so a user must type them with their points in stored form; `--דזשסאן` without the
 kamats is not accepted. **Default in use:** exactly that. An alternative is to accept unpointed
 spellings as aliases, which would need code in the app.
+
+### E1. A stray marker inside a name: reject or repair? (answered: `gikh fmt` removes it, D-0146)
+
+**Default in use:** `fmt` rejects it and names its position, as the design doc says ("rejects
+any name containing a format character"). Repairing would delete an invisible character and
+give exactly what the reader sees. **Cost of changing later:** one line.
+
+### I8. May the English originals' final evidence (logs and four screenshots) go into the public repository? (answered: yes; committed; the evidence itself must be redone, D-0146)
+
+The set is ready outside the tree (`$CLAUDE_JOB_DIR/tmp/l0-final/<app>/`): five full build logs,
+four launch logs, source hash lists, the cli transcript, and one screenshot of each GUI app. The
+checks' author and I each looked at the four screenshots: each shows only the app's own window
+(Yiddish text, right to left), no file panel, no desktop, no other app. The logs contain
+absolute scratch paths, which include the account name, as logs already in the repository do.
+My command to copy the set in, commit and push it was refused by the permission system
+("Sensitive Information Leakage") on 2026-12-01; I did not work around it.
+
+Check W09x.2 reads these files as committed evidence, so it cannot pass until they are in.
+Nothing else waits. **Your call:** approve the commit as it is; have the home-directory prefix
+in the logs replaced first; or commit it yourself.
+
+Two notes from that run for the cli lane: `run-transcript.sh` fails in a fresh copy (it writes
+`.build/build.log` before `.build` exists), and it builds the tool itself while W09x.2's rebuild
+path calls it with the executable as its argument.
