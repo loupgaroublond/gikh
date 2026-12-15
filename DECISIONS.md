@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (5/**50**) | (0/**0**) | (0/**1**) | (5/**51**) |
+| design | (6/**51**) | (0/**0**) | (0/**1**) | (6/**52**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(5/**110**)* | *(0/**27**)* | *(0/**7**)* | *(5/**144**)* |
+| *All* | *(6/**111**)* | *(0/**27**)* | *(0/**7**)* | *(6/**145**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0145 by `tools/decisions_table.py`.
-In effect: 105 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0146 by `tools/decisions_table.py`.
+In effect: 106 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -1153,7 +1153,7 @@ In effect: 105 fully, 30 partly, 9 not.
 - **Addresses:** design
 - **Kind:** output
 - **Human review:** false
-- **In effect:** partly (item 6 amended by D-0043 item 1: C→B also restores the `#` + word keywords)
+- **In effect:** partly (item 6 amended by D-0043 item 1: C→B also restores the `#` + word keywords; item 4, a marker inside a name is rejected, replaced by D-0146 item 1)
 - **Date:** 2026-11-29
 - **Decided by:** design-w05 (claude-opus), accepted by orchestrator (claude-fable-5-2).
   **Tentative** where it answers a question that is the user's (`QUESTIONS.md` E1–E7).
@@ -1173,8 +1173,8 @@ In effect: 105 fully, 30 partly, 9 not.
   3. **`fmt` changes code words only:** normalization and spelling never touch string text,
      comments or regex literals. It does not flip slashes (its input is already Mode B), does
      not apply final forms, and leaves whitespace and line ends alone (items 5, 11–13).
-  4. **A marker inside a name is rejected with its position**, as the design doc says, not
-     repaired; `verify` reports every such marker through a new repairing lexer built on the
+  4. ~~**A marker inside a name is rejected with its position**, as the design doc says, not~~
+     ~~repaired;~~ (replaced by D-0146 item 1) `verify` reports every such marker through a new repairing lexer built on the
      existing one (items 15, 17; task 0043).
   5. **Spellings come from a table compiled into the binary** (`gikh lexicon
      --spelling-table`), like the keyword table, so `fmt` works in a project without the
@@ -4895,4 +4895,26 @@ In effect: 105 fully, 30 partly, 9 not.
   whose words reach every Yiddish file. The edit is made on the user's instruction above, in the
   same pass as the six respellings of D-0141 (which still wait for the user's word), when the
   build resumes. No other lexicon word is היתר today.
+
+## D-0146 — The user's rulings of 2026-12-14: invisible characters in names are removed by `gikh fmt`; the English evidence may be public; the design document may be edited
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-14
+- **Decided by:** the user; recorded by the orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0189-rulings-of-2026-12-09.md
+- **Rulings:**
+  1. **E1** ("let's just lint those out, no need to be strict"): `gikh fmt` deletes an invisible
+     format character that stands inside a name, and the file goes on. This replaces D-0035
+     item 4 and the default named in D-0144 item 5 (refuse the file). *Reading, tentative:* `fmt`
+     says what it removed and where; `gikh verify` reports such a character as it reports any
+     file not in official form; the build, which accepts only the official form, is unchanged.
+  2. **I8** ("approved"): the final evidence of the English originals (five build logs, four
+     launch logs, the cli transcript, the source hash lists and one screenshot of each GUI app)
+     goes into the public repository as it is. Each screenshot shows only the app's own window.
+  3. **The design document** ("you may touch design doc"): `gikh-design_5.md` may be edited to
+     say what the rulings say (D-0141 to D-0146). Each edit names its decision in the commit.
+  4. **The six canonical respellings** of D-0141 need no further word; the ruling permits them.
 

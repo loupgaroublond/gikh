@@ -262,17 +262,18 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (5/**50**) | (0/**0**) | (0/**1**) | (5/**51**) |
+| design | (6/**51**) | (0/**0**) | (0/**1**) | (6/**52**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(5/**110**)* | *(0/**27**)* | *(0/**7**)* | *(5/**144**)* |
+| *All* | *(6/**111**)* | *(0/**27**)* | *(0/**7**)* | *(6/**145**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0145 by `tools/decisions_table.py`.
-In effect: 105 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0146 by `tools/decisions_table.py`.
+In effect: 106 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0146](DECISIONS.md) **your rulings of 2026-12-14:** `fmt` removes invisible characters in names (E1); the English evidence may be public (I8); the design document may be edited
 - [D-0145](DECISIONS.md) **your ruling:** the keyword `guard` is היתר, the Hebrew word (carried out with task 0186)
 - [D-0144](DECISIONS.md) **your rulings of 2026-12-09** on A4 to A8, B2 to B13 and C1 (tasks 0189, 0190)
 - [D-0143](DECISIONS.md) **your ruling:** the name ביבליאָטעק goes away wherever it can; English `bibliotek` where a name is needed (noted only; task 0188)
@@ -317,7 +318,7 @@ with examples, options, the default in use and the cost of changing it later. Th
 | I5 | Charts: should time run right to left? | the system's behaviour is kept |
 | I6 | A screenshot with your `~/Documents` folder names is in the pushed history | left as it is; removing it needs a history rewrite, which is yours to order |
 | I7 | May an agent open the viewer's Open panel to learn how a file panel looks to the screenshot helper? | no; the helper does without it |
-| **I8** | **May the English originals' final evidence go into the public repository?** | **not committed; 10 checks wait** |
+| I8 | May the English originals' final evidence go into the public repository? | **answered 2026-12-14: yes (D-0146); committed** |
 | I9 | A generated "anchor" file in each app's build for two SwiftUI calls | yes |
 | I10 | `wrappedValue` stays English in Mode B when written out | yes |
 | I11 | How sound must Gikh be on an own initializer on `ModelContainer`, `Schema`, `ModelConfiguration`? | the twin (D-0139), with five documented limits |
