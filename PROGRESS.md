@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-12-06T20:50Z. **Resumed on 2026-12-14 at the user's word (D-0151), one agent lane at a time.**
+Last updated: 2026-12-06T20:50Z. **Resumed on 2026-12-14 at the user's word (D-0151), two agent lanes at a time.**
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -198,8 +198,9 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | spell | the spelling pass, part 1: lexicon and spelling (tasks 0186, 0187; D-0141, D-0142, D-0145, D-0148) | `.worktrees/spell` | 2026-12-14 |
+| review | independent review of the proposed fallbacks lock change (task 0148, D-0140 reserved) and of task 0177 | `.worktrees/review2` | 2026-12-14 |
 
-After it: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
+Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
 (D-0110, D-0134), with the orchestrator's own shell runs beside it.
 

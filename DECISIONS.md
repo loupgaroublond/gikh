@@ -5039,4 +5039,8 @@ In effect: 111 fully, 30 partly, 9 not.
   3. **Tentative, the orchestrator's:** the user's צושטאַנד (D-0148 item 9) is applied as a
      second sense of `condition`, for the weather condition; באַדינג stays for the logical
      sense. The user was asked on 2026-12-14 and may widen it.
+     **Confirmed by the user on 2026-12-14** ("yes to wording").
+  4. **Two lanes, not one** (the user, 2026-12-14: "i said hounds, that means at least 2
+     threads"). This replaces the one-lane limit of D-0134 for now; the orchestrator keeps it at
+     two (the usage limit was hit repeatedly with more).
 
