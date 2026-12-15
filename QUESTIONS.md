@@ -18,7 +18,6 @@ Sorted on 2026-12-09 after your answers. Answered questions are at the bottom of
 | | What | What waits |
 |---|---|---|
 | I8 | May the English originals' final evidence (logs, four screenshots) go into the public repository? | 10 exit checks of W09 |
-| — | The six canonical respellings of D-0141 (װאַרטן, װאַרפֿט, װאַרפֿן, װעקסל, פּריװאַט, אױב): "apply those six", or edit `lexicon/canonical.yaml` yourself | the ligature pass (task 0186) |
 | B1 | Regex literals: keep the extended form only, or flip their slashes too (your option 4; analysis given in the session of 2026-12-09) | how Mode B writes a regex |
 | E1 | An invisible character inside a name: should `gikh fmt` delete it, or refuse the file? Your A8 answer suggests delete; the default refuses | one line |
 | C1 | Your pick for `default` and `init` once more candidates are drafted (task 0190). ("Heter" is answered: `guard` becomes היתר, D-0145) | two keyword words |
