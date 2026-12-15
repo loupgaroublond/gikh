@@ -1,0 +1,7 @@
+# swift test --filter T0186_ with Sources/ as before the change of D-0152 item 3 (the new tests, red first)
+◇ Test run started.
+✘ Test inBackticksItIsRewrittenLikeAnyOtherVariant() failed with 1 issue.
+✘ Test verifyReportsItAsANonOfficialSpelling() failed with 2 issues.
+✘ Test theTwoLetterSpellingOfIfIsRewritten() failed with 4 issues.
+✘ Test everyKeywordWithALigatureIsRewrittenFromItsTwoLetterSpelling() failed with 48 issues.
+✘ Test run with 6 tests in 1 suite failed with 55 issues.

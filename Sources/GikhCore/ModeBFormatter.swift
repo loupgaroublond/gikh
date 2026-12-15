@@ -201,7 +201,9 @@ public enum ModeBFormatter {
         guard scalars.first != "`" else { return nil }
         let rewritten: [Unicode.Scalar] = ["#"] + spellWord(scalars, spellings: spellings).scalars
         let written: [Unicode.Scalar] = ["#"] + scalars
-        guard rewritten != written, let english = keywordWords[rewritten] else { return nil }
+        guard rewritten != written, let english = keywordWords[rewritten],
+            !isTwoLetterSpelling(written, of: rewritten)
+        else { return nil }
         let variant = HebrewText.string(written)
         let official = HebrewText.string(rewritten)
         return KeywordVariant(
@@ -266,7 +268,9 @@ public enum ModeBFormatter {
         for range in HebrewText.wordRanges(normalized) {
             let variant = Array(normalized[range])
             guard let official = spellings.official(forVariantScalars: variant) else { continue }
-            if let keyword = keywordWords[Array(official.unicodeScalars)] {
+            if let keyword = keywordWords[Array(official.unicodeScalars)],
+                !isTwoLetterSpelling(variant, of: Array(official.unicodeScalars))
+            {
                 keywordVariants.append(
                     (origin[range.lowerBound], HebrewText.string(variant), official, keyword))
                 continue
@@ -282,6 +286,56 @@ public enum ModeBFormatter {
 
         changes.sort { ($0.index, $0.rank) < ($1.index, $1.rank) }
         return (output, changes.map { ($0.index, $0.kind) }, keywordVariants)
+    }
+
+    /// The digraphs of `word` written as the ligatures (D-0141), greedily from the left:
+    /// וו → װ, וי → ױ, יי → ײ. A letter that carries a mark is never the first half of a pair, and
+    /// the second half may carry only a pasekh, on a yud after a yud (ייַ → ײַ); so ייִ, ויִ and
+    /// ווּ keep their pointed letter. The same rule as `tools/respell/spelling.py`.
+    static func writingLigatures(_ word: [Unicode.Scalar]) -> [Unicode.Scalar] {
+        let vav: Unicode.Scalar = "\u{05D5}"
+        let yud: Unicode.Scalar = "\u{05D9}"
+        let pasekh: Unicode.Scalar = "\u{05B7}"
+        var output: [Unicode.Scalar] = []
+        output.reserveCapacity(word.count)
+        var i = 0
+        while i < word.count {
+            let first = word[i]
+            if (first == vav || first == yud), i + 1 < word.count {
+                let second = word[i + 1]
+                let after: Unicode.Scalar? = i + 2 < word.count ? word[i + 2] : nil
+                let afterIsMark = after.map(HebrewText.isMark) ?? false
+                if first == vav, second == vav, !afterIsMark {
+                    output.append("\u{05F0}")
+                    i += 2
+                    continue
+                }
+                if first == vav, second == yud, !afterIsMark {
+                    output.append("\u{05F1}")
+                    i += 2
+                    continue
+                }
+                if first == yud, second == yud {
+                    let marksEnd = word[(i + 2)...].firstIndex { !HebrewText.isMark($0) } ?? word.count
+                    let marks = Array(word[(i + 2)..<marksEnd])
+                    if marks.isEmpty || marks == [pasekh] {
+                        output.append("\u{05F2}")
+                        output.append(contentsOf: marks)
+                        i = marksEnd
+                        continue
+                    }
+                }
+            }
+            output.append(first)
+            i += 1
+        }
+        return output
+    }
+
+    /// Whether `variant` is `official` with one or more of its ligatures written as two letters
+    /// (D-0141, D-0152 item 3): the one kind of keyword variant fmt rewrites.
+    static func isTwoLetterSpelling(_ variant: [Unicode.Scalar], of official: [Unicode.Scalar]) -> Bool {
+        variant != official && writingLigatures(variant) == official
     }
 
     private static func combiningClass(_ scalar: Unicode.Scalar) -> UInt8 {
