@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
+| design | (10/**57**) | (0/**0**) | (0/**1**) | (10/**58**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**119**)* | *(0/**27**)* | *(1/**9**)* | *(11/**155**)* |
+| *All* | *(10/**120**)* | *(0/**27**)* | *(1/**9**)* | *(11/**156**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0155 by `tools/decisions_table.py`.
-In effect: 116 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0156 by `tools/decisions_table.py`.
+In effect: 117 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5276,3 +5276,35 @@ In effect: 116 fully, 30 partly, 9 not.
   - `Tests/Fixtures/W08/apps/viewer/lexicon/suggested.yaml`
   - `Tests/Fixtures/W08/apps/viewer/macros-and-selectors.yaml`
   - `Tests/Fixtures/W08/apps/viewer/manifest.yaml`
+
+## D-0156 — Part 2 of the spelling pass: one-letter names keep their letter; the choices the held tests of task 0189 pin
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2), tentative; items 2 to 6 on the report of lane
+  spell-b (`evidence/W09/0189-tests-report.md`)
+- **Tasks:** tasks/0189-rulings-of-2026-12-09.md
+- **Decision:**
+  1. **A name of one letter is not rewritten to a final form.** The user's ruling (D-0144, A5)
+     is about how a word ends; a lone כ מ נ פ צ is the letter itself, as a mathematician's or a
+     loop's name, and Yiddish names a letter in its plain form. `fmt` leaves it and `verify`
+     does not report it. The rule applies to names of two letters or more.
+  2. A canonically non-final lexicon entry is marked `non-final: true`.
+  3. The generated spelling table carries what `fmt` needs to restore a marked entry's form.
+  4. A name that would be written like a compound entry is reported with the file and line of
+     the project dictionary's entry; the wording and the exit status are the implementer's.
+  5. `fmt`'s message for a removed invisible character begins `<file>:<line>:<column>:` and
+     names the character by `U+XXXX` or by name.
+  6. The invisible characters are the 29 of the report: the five markers, the design's three
+     ranges, U+061C, U+00AD, U+FEFF and U+200E.
+  7. **Locked tests that the rulings reverse** change by a reviewed lock change when the
+     implementation lands: the ones the report's section 3 lists (the rejected marker inside a
+     name, the rejected backslash interpolation and its golden, the lexicon's refusal of a
+     maqaf, fixtures with names of two or more letters that end in a non-final letter).
+- **Not pinned by the tests** (the report's section 5), and so the reviewer's to probe:
+  contextual keywords under B5, a keyword typed non-final, a compound inside a longer name,
+  invisible characters between tokens or inside a keyword.
+

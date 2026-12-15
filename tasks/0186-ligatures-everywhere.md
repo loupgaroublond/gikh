@@ -34,3 +34,5 @@ Not started; the build is paused. This reaches every Yiddish file in the reposit
 2026-12-14: the same pass sets the word of `condition` to צושטאַנד (the user, D-0148 item 9), moves the 18 compound-keyword words of C3 to the canonical tier (D-0148 item 2), and makes the cli's command and flag names English again (D-0148 item 8).
 
 2026-12-15: part 1 of the spelling pass delivered, reviewed (APPROVE WITH CHANGES, changes made) and merged; lock change D-0153. Reports: `evidence/W09/0186-spelling-report.md`, `evidence/W09/0186-review.md`, `evidence/W09/0186-three-in-a-row.md`.
+
+2026-12-15: W09a.9 went from pass to fail with part 1: `Examples/cli/expected-transcript.txt` still holds the flag names in two-letter spelling (five lines). Not patched: the cli's names become English (D-0148 item 8) and the transcript is regenerated with that change.

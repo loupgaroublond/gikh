@@ -1,0 +1,117 @@
+# Red run of the held suites of task 0189 on the current code
+
+Parent commit 9d82ac23. The six files of Tests/Fixtures/T0189/held/ were copied to Tests/GikhCoreTests/ without
+`.txt`, built with `swift build --build-tests`, run, and removed again (2026-12-15, 12:25 UTC).
+
+Command: swift test --skip-build --filter '\.T0189_'
+
+Expectation per test: a test whose name begins with `control_` passes today and must keep passing; every other test
+fails today. A parameterized test that is expected to fail fails today in EVERY argument (checked below: arguments
+with an issue / arguments).
+
+The console output of swift-testing is condensed here by a script: the result line of each test and suite, and for a
+failing test the first text of each distinct failing expectation (file and line of the held source). The issue counts
+of the result lines are swift-testing's own. The last line is the script's own count.
+
+With the six files removed again the whole suite ran with 1126 tests, of which 21 failed, all of them in the
+red-by-design suites T0157_* and T0158_* (`swift test --skip-build`, 12:23 UTC, before the control tests were renamed
+`control_…`; the rename touched only files under Tests/Fixtures/T0189/held/, which are not compiled).
+
+## Results (in run order)
+
+✘ Test theSlashFlipMirrorsALiteralSlashParen(index:) with 8 test cases failed with 8 issues   [expected: fails today; arguments with an issue: 8/8]
+      T0189_3_StringEscape.swift:215: Caught error: .unrepresentableSlashParen(position: 1:5)
+✘ Test backslashParenTypedInModeBIsALiteralSlashParen() failed with 8 issues   [expected: fails today]
+      T0189_3_StringEscape.swift:192: Expectation failed: formatted.status == 0
+      T0189_3_StringEscape.swift:195: Expectation failed: verified.status == 0
+      T0189_3_StringEscape.swift:198: Expectation failed: toC.status == 0
+      T0189_3_StringEscape.swift:200: Expectation failed: T0189.contains(modeC, #"("a/(b \("#)
+      T0189_3_StringEscape.swift:201: Expectation failed: T0189.contains(modeC, #") /(")"#)
+      T0189_3_StringEscape.swift:204: Expectation failed: toA.status == 0
+      T0189_3_StringEscape.swift:206: Expectation failed: a == e
+      T0189_3_StringEscape.swift:208: Issue recorded
+✘ Test aStringWithALiteralSlashParenRoundTripsAndPrintsTheSame(program:) with 7 test cases failed with 7 issues   [expected: fails today; arguments with an issue: 7/7]
+      T0189_3_StringEscape.swift:151: Expectation failed: backA == Array(program.source.utf8)
+✘ Test englishToYiddishWritesTheCompound() failed with 1 issues   [expected: fails today]
+      T0189_2_CompoundEntries.swift:68: Caught error: .invalidValue(suggested.yaml:8, key: "yiddish", problem: GikhCore.ValueProblem.disallowedCharacter(scalarOffset: 5, scalar: "\u{05BE}"))
+✘ Test theLexiconCheckAcceptsACompoundEntry() failed with 2 issues   [expected: fails today]
+      T0189_2_CompoundEntries.swift:56: Caught error: .invalidValue(suggested.yaml:8, key: "yiddish", problem: GikhCore.ValueProblem.disallowedCharacter(scalarOffset: 5, scalar: "\u{05BE}"))
+      T0189_2_CompoundEntries.swift:58: Expectation failed: result.status == 0
+✘ Test aNameWrittenLikeACompoundEntryIsReported() failed with 2 issues   [expected: fails today]
+      T0189_2_CompoundEntries.swift:150: Expectation failed: T0189.names(clash.result.standardError + clash.result.standardOutput, file: clash.file, line: 3)
+      T0189_2_CompoundEntries.swift:155: Expectation failed: own.result.status == 0
+✘ Test yiddishToEnglishMatchesTheLongestEntryFirst() failed with 1 issues   [expected: fails today]
+      T0189_2_CompoundEntries.swift:77: Caught error: .invalidValue(suggested.yaml:8, key: "yiddish", problem: GikhCore.ValueProblem.disallowedCharacter(scalarOffset: 5, scalar: "\u{05BE}"))
+✔ Test control_aToBWritesAnInterpolationWithASlash() passed   [expected: control, passes today]
+✘ Test aToBMirrorsBothFormsInOneString() failed with 2 issues   [expected: fails today]
+      T0189_3_StringEscape.swift:173: Expectation failed: backA == Array(program.source.utf8)
+      T0189_3_StringEscape.swift:175: Expectation failed: T0189.contains(modeB, "(\"\\(/(\(countWord)))\")")
+✔ Test control_aMalformedCompoundIsRefused(yiddish:) with 5 test cases passed   [expected: control, passes today]
+✘ Test theCommandsWriteTheCompoundAndReadItBack() failed with 1 issues   [expected: fails today]
+      T0189_2_CompoundEntries.swift:112: Expectation failed: toB.status == 0
+✔ Test control_theRealLexiconPassesTheCheck() passed   [expected: control, passes today]
+✘ Test fallthroughIsTheCompoundInTheLexiconAndTheKeywordTable() failed with 4 issues   [expected: fails today]
+      T0189_2_CompoundEntries.swift:167: Expectation failed: a == e
+      T0189_2_CompoundEntries.swift:170: Expectation failed: a == e
+      T0189_2_CompoundEntries.swift:173: Expectation failed: KeywordTable.compiled.english(forYiddish: Self.fallthroughWord) == "fallthrough"
+      T0189_2_CompoundEntries.swift:175: Expectation failed: a == e
+✔ Test control_theMarkDoesNotExcuseAFinalLetterInsideTheWord(word:) with 4 test cases passed   [expected: control, passes today]
+✘ Test fmtDeletesAnInvisibleCharacterInsideAName(value:) with 29 test cases failed with 58 issues   [expected: fails today; arguments with an issue: 29/29]
+      T0189_5_InvisibleCharacters.swift:70: Expectation failed: got.result.status == 0
+      T0189_5_InvisibleCharacters.swift:71: Expectation failed: Array(got.text.utf8) == Array(clean.text.utf8)
+✔ Test control_theSameProgramWithoutFallthroughRoundTripsAndRuns() passed   [expected: control, passes today]
+✘ Test fmtGivesAnAcronymInNoLexiconItsFinalForm() failed with 1 issues   [expected: fails today]
+      T0189_1_FinalForms.swift:121: Expectation failed: a == e
+✔ Test control_theLexiconCheckRefusesAnUnmarkedNonFinalLastLetter(word:) with 5 test cases passed   [expected: control, passes today]
+✘ Test nameConversionWritesAMarkedEntryAsItIsSpelled() failed with 1 issues   [expected: fails today]
+      T0189_1_FinalForms.swift:52: Caught error: .unknownKey(suggested.yaml:4, key: "non-final")
+✘ Test fmtRewritesALexiconWordTypedWithANonFinalLastLetter() failed with 1 issues   [expected: fails today]
+      T0189_1_FinalForms.swift:150: Expectation failed: a == e
+✔ Test control_aStringWithoutALiteralSlashParenRoundTripsAndPrintsTheSame(program:) with 4 test cases passed   [expected: control, passes today]
+✘ Test aToBWritesALiteralSlashParenAsBackslashParen() failed with 3 issues   [expected: fails today]
+      T0189_3_StringEscape.swift:157: Expectation failed: backA == Array(program.source.utf8)
+      T0189_3_StringEscape.swift:158: Expectation failed: T0189.contains(modeB, #"("a\(b")"#)
+      T0189_3_StringEscape.swift:160: Expectation failed: !T0189.contains(modeB, "u{2F}")
+✘ Test aProgramWithFallthroughRoundTripsAndRuns() failed with 1 issues   [expected: fails today]
+      T0189_2_CompoundEntries.swift:201: Expectation failed: T0189.contains(T0189.bare(modeB), "        " + Self.fallthroughWord + "\n")
+✘ Test theLexiconCheckAcceptsAnEntryMarkedNonFinal(word:) with 5 test cases failed with 10 issues   [expected: fails today; arguments with an issue: 5/5]
+      T0189_1_FinalForms.swift:38: Caught error: .unknownKey(suggested.yaml:5, key: "non-final")
+      T0189_1_FinalForms.swift:44: Expectation failed: result.status == 0
+✘ Test theFormatterItselfDeletesIt(value:) with 6 test cases failed with 6 issues   [expected: fails today; arguments with an issue: 6/6]
+      T0189_5_InvisibleCharacters.swift:128: Caught error: .forbiddenCharacter(scalar: "\u{200D}", position: 1:8)
+✘ Test fmtRewritesAWordToItsOfficialNonFinalSpelling() failed with 1 issues   [expected: fails today]
+      T0189_1_FinalForms.swift:155: Caught error: .unknownKey(suggested.yaml:4, key: "non-final")
+✔ Test control_fmtKeepsInvisibleCharactersInStringsAndComments() passed   [expected: control, passes today]
+✔ Test control_verifyReportsAnInvisibleCharacterInsideAName(value:) with 29 test cases passed   [expected: control, passes today]
+✔ Test control_fmtLeavesALastLetterThatCarriesAPoint() passed   [expected: control, passes today]
+✔ Test control_theMadeUpWordsEndInTheFiveFinalLetters() passed   [expected: control, passes today]
+✔ Test control_theKeywordsOfTheCasesAreReservedWords() passed   [expected: control, passes today]
+✔ Test control_theLexiconCheckAcceptsTheSameLexiconWithoutTheSharing(sharing:) with 8 test cases passed   [expected: control, passes today]
+✘ Test theLexiconCheckRefusesAReservedKeywordsWordOnAnotherEnglishWord(sharing:) with 8 test cases failed with 16 issues   [expected: fails today; arguments with an issue: 8/8]
+      T0189_4_ReservedKeywordWords.swift:58: Expectation failed: result.status == 1
+      T0189_4_ReservedKeywordWords.swift:62: Expectation failed: T0189.names(output, file: "\(sharing.keywordTier).yaml", line: 5) || T0189.names(output, file: "\(sharing.otherTier).yaml", line: 
+✔ Test control_theBuildStillRefusesTheFile(value:) with 4 test cases passed   [expected: control, passes today]
+✔ Test control_noKeywordOfTheRealLexiconSharesItsWord() passed   [expected: control, passes today]
+✘ Test verifyReportsANonFinalLastLetter() failed with 2 issues   [expected: fails today]
+      T0189_1_FinalForms.swift:202: Expectation failed: result.status == 1
+      T0189_1_FinalForms.swift:203: Expectation failed: result.standardOutput.split(separator: "\n").contains { $0.hasPrefix("x.gikh:2:") }
+✘ Test fmtDeletesEveryOneSaysEachAndGoesOn() failed with 10 issues   [expected: fails today]
+      T0189_5_InvisibleCharacters.swift:106: Expectation failed: got.status == 0
+      T0189_5_InvisibleCharacters.swift:109: Expectation failed: try T0189.bytes(work.appending(path: "x.gikh")) == (try T0189.bytes(work.appending(path: "clean/x.gikh")))
+      T0189_5_InvisibleCharacters.swift:112: Expectation failed: kept.filter { $0 == 0x200D }.count == 1 && kept.contains(0x200B)
+      T0189_5_InvisibleCharacters.swift:116: Expectation failed: Self.says(got.standardError, removed: value, at: "x.gikh", position)
+      T0189_5_InvisibleCharacters.swift:122: Expectation failed: verified.status == 0
+      T0189_5_InvisibleCharacters.swift:123: Issue recorded
+✔ Test control_theNamesAreFreeAndTheListIsWhatTheHeaderSays() passed   [expected: control, passes today]
+✘ Test fmtGivesAWordInNoLexiconItsFinalForm() failed with 2 issues   [expected: fails today]
+      T0189_1_FinalForms.swift:105: Expectation failed: a == e
+      T0189_1_FinalForms.swift:106: Expectation failed: Array(got.text.utf8) == Array(expected.text.utf8)
+
+✘ Suite T0189_2_CompoundEntries failed with 12 issues.
+✘ Suite T0189_3_StringEscape failed with 28 issues.
+✘ Suite T0189_4_ReservedKeywordWords failed with 16 issues.
+✘ Suite T0189_5_InvisibleCharacters failed with 74 issues.
+✘ Suite T0189_1_FinalForms failed with 18 issues.
+✘ Test run with 39 tests in 5 suites failed after 18.852 seconds with 148 issues.
+
+39 tests: 23 expected to fail today, 16 controls; not as expected: 0
