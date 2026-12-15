@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
-| checks | (0/**25**) | (0/**9**) | (1/**1**) | (1/**35**) |
+| checks | (0/**25**) | (0/**9**) | (1/**2**) | (1/**36**) |
 | design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**118**)* | *(0/**27**)* | *(1/**8**)* | *(11/**153**)* |
+| *All* | *(10/**118**)* | *(0/**27**)* | *(1/**9**)* | *(11/**154**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0153 by `tools/decisions_table.py`.
-In effect: 114 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0154 by `tools/decisions_table.py`.
+In effect: 115 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5195,4 +5195,29 @@ In effect: 114 fully, 30 partly, 9 not.
 - **Known gaps, tasks 0198 to 0200:** a word that mixes a ligature with a two-letter digraph is
   neither rewritten nor reported (41 words, four of them keywords); no test pins `guard` =
   היתר; the full read of the lexicon against YIVO for a missing וּ or יִ is not done.
+
+## D-0154 — The macOS SDK moved from 27.2 to 27.3 under the build; everything generated from the SDK is regenerated against 27.3
+
+- **Addresses:** checks
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2), tentative
+- **Tasks:** tasks/0201-sdk-27-3-regeneration.md
+- **What happened:** Xcode was updated on this Mac while the build was paused; `xcrun --sdk
+  macosx --show-sdk-version` now says 27.3, the manifests pin 27.2. The full check run of
+  2026-12-15 (`evidence/W09/2026-12-15-full-check-run.txt`: 112 passed, 45 failed) fails on it:
+  W08.1 says so outright; W07.1 (three generated files differ), W07.9 (23 overloads recorded
+  disfavored-original that the 27.3 interface does not mark so), W08.4 and W09a.10 to W09e.10
+  (the Mode C counted differs from the build's) follow from it as far as their logs were read.
+  Confirming each is part of the task.
+- **Decision:** the build moves to SDK 27.3. Xcode with 27.2 is no longer on the machine, so
+  there is no pinning back. The wrapper library, `bibliotek/manifest.yaml`, the compiled tables
+  and every golden generated from the SDK are regenerated; what is locked changes by a reviewed
+  lock change. Whatever the 27.3 interfaces change in meaning (the 23 overloads) is reported,
+  not papered over.
+- **For later (the release phase):** a user's SDK will differ from ours as a rule. That the
+  build breaks on a point release is a finding for D-0149/D-0150: the shipped library must
+  either be generated on the user's machine or tolerate SDK differences.
 

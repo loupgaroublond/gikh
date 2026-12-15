@@ -851,16 +851,6 @@ extension SwiftUI::DismissAction {
     }
 }
 
-extension SwiftUI::DocumentGroup where Document : SwiftUI.ReferenceFileDocument {
-    @available(iOS, introduced: 14.0, deprecated: 100000.0, message: "Create a DocumentGroup with an object conforming to Document protocol instead.")
-    @available(macOS, introduced: 11.0, deprecated: 100000.0, message: "Create a DocumentGroup with an object conforming to Document protocol instead.")
-    @available(tvOS, unavailable)
-    @available(watchOS, unavailable)
-    @_transparent public nonisolated init(קוקנדיק documentType: Document.Type, @SwiftUICore.ContentBuilder קוקער viewer: @escaping (SwiftUI.ReferenceFileDocumentConfiguration<Document>) -> Content) {
-        self.init(viewing: documentType, viewer: viewer)
-    }
-}
-
 extension SwiftUI::DocumentGroup where Document : SwiftUI.FileDocument {
     @available(iOS, introduced: 14.0, deprecated: 100000.0, message: "Conform your type to Document instead.")
     @available(macOS, introduced: 11.0, deprecated: 100000.0, message: "Conform your type to Document instead.")
@@ -871,6 +861,16 @@ extension SwiftUI::DocumentGroup where Document : SwiftUI.FileDocument {
     @available(macOS, introduced: 11.0, deprecated: 100000.0, message: "Conform your type to ReadableDocument instead.")
     @available(visionOS, introduced: 1.0, deprecated: 100000.0, message: "Conform your type to ReadableDocument instead.")
     @_transparent public nonisolated init(קוקנדיק documentType: Document.Type, @SwiftUICore.ContentBuilder קוקער viewer: @escaping (SwiftUI.FileDocumentConfiguration<Document>) -> Content) {
+        self.init(viewing: documentType, viewer: viewer)
+    }
+}
+
+extension SwiftUI::DocumentGroup where Document : SwiftUI.ReferenceFileDocument {
+    @available(iOS, introduced: 14.0, deprecated: 100000.0, message: "Create a DocumentGroup with an object conforming to Document protocol instead.")
+    @available(macOS, introduced: 11.0, deprecated: 100000.0, message: "Create a DocumentGroup with an object conforming to Document protocol instead.")
+    @available(tvOS, unavailable)
+    @available(watchOS, unavailable)
+    @_transparent public nonisolated init(קוקנדיק documentType: Document.Type, @SwiftUICore.ContentBuilder קוקער viewer: @escaping (SwiftUI.ReferenceFileDocumentConfiguration<Document>) -> Content) {
         self.init(viewing: documentType, viewer: viewer)
     }
 }
@@ -1842,18 +1842,18 @@ extension SwiftUI::ScrollView {
     }
 }
 
+extension SwiftUI::Section where Parent == SwiftUICore.Text, Footer == SwiftUICore.EmptyView {
+    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
+    @_disfavoredOverload @_transparent public init(_ titleKey: SwiftUICore.LocalizedStringKey, @SwiftUICore.ContentBuilder אינהאַלט content: () -> Content) {
+        self.init(titleKey, content: content)
+    }
+}
+
 extension SwiftUI::Section where Parent : SwiftUI.TableRowContent, Content : SwiftUI.TableRowContent, Footer : SwiftUI.TableRowContent {
     @available(iOS 16.0, macOS 13.0, *)
     @available(tvOS, unavailable)
     @available(watchOS, unavailable)
     @_disfavoredOverload @_transparent public nonisolated init<V>(_ titleKey: SwiftUICore.LocalizedStringKey, @SwiftUI.TableRowBuilder<V> אינהאַלט content: () -> Content) where Parent == SwiftUI.TableHeaderRowContent<V, SwiftUICore.Text>, Footer == SwiftUI.EmptyTableRowContent<V>, V == Content.TableRowValue {
-        self.init(titleKey, content: content)
-    }
-}
-
-extension SwiftUI::Section where Parent == SwiftUICore.Text, Footer == SwiftUICore.EmptyView {
-    @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
-    @_disfavoredOverload @_transparent public init(_ titleKey: SwiftUICore.LocalizedStringKey, @SwiftUICore.ContentBuilder אינהאַלט content: () -> Content) {
         self.init(titleKey, content: content)
     }
 }
@@ -1866,15 +1866,15 @@ extension SwiftUI::Section where Parent == SwiftUICore.EmptyView, Footer == Swif
 }
 
 extension SwiftUICore::Shape {
-    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
-    @_disfavoredOverload @_transparent public nonisolated func אָנפֿילן<S>(_ content: S, סטיל style: SwiftUICore::FillStyle = FillStyle()) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle {
+    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+    @_transparent public nonisolated func אָנפֿילן<S>(_ content: S = .foreground, סטיל style: SwiftUICore::FillStyle = FillStyle()) -> SwiftUICore::_ShapeView<Self, S> where S : SwiftUICore::ShapeStyle {
         self.fill(content, style: style)
     }
 }
 
 extension SwiftUICore::Shape {
-    @available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
-    @_transparent public nonisolated func אָנפֿילן<S>(_ content: S = .foreground, סטיל style: SwiftUICore::FillStyle = FillStyle()) -> SwiftUICore::_ShapeView<Self, S> where S : SwiftUICore::ShapeStyle {
+    @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
+    @_disfavoredOverload @_transparent public nonisolated func אָנפֿילן<S>(_ content: S, סטיל style: SwiftUICore::FillStyle = FillStyle()) -> some SwiftUICore::View where S : SwiftUICore::ShapeStyle {
         self.fill(content, style: style)
     }
 }
@@ -2486,14 +2486,14 @@ extension SwiftUICore::View {
 
 extension SwiftUICore::View {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
-    @_transparent public nonisolated func קנעפּל־סטיל<S>(_ style: S) -> some SwiftUICore.View where S : SwiftUI.PrimitiveButtonStyle {
+    @_transparent public nonisolated func קנעפּל־סטיל<S>(_ style: S) -> some SwiftUICore.View where S : SwiftUI.ButtonStyle {
         self.buttonStyle(style)
     }
 }
 
 extension SwiftUICore::View {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
-    @_transparent public nonisolated func קנעפּל־סטיל<S>(_ style: S) -> some SwiftUICore.View where S : SwiftUI.ButtonStyle {
+    @_transparent public nonisolated func קנעפּל־סטיל<S>(_ style: S) -> some SwiftUICore.View where S : SwiftUI.PrimitiveButtonStyle {
         self.buttonStyle(style)
     }
 }

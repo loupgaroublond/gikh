@@ -1,0 +1,159 @@
+# check.sh 2026-12-15T09:34:31Z commit 0f3cdd8f2e245a8fad9f68c45fb76c07ecc41c57 tree clean
+FAIL LOCK Tests/ and scripts/ match Tests/tests.lock — lock: 1 problem(s); first: commit ab3683480 changes test files together with non-test files (PROGRESS.md) (full log: .build/check-logs/LOCK.log)
+FAIL LOCK-PINNED the same, judged by the newest waypoint tag's verifier — lock: 1 problem(s); first: commit ab3683480 changes test files together with non-test files (PROGRESS.md) (full log: .build/check-logs/LOCK-PINNED.log)
+PASS W00.1 swift build (with tests), warnings as errors
+PASS W00.2 check.sh prints PASS/FAIL per check and fails on any FAIL
+FAIL W00.3 lock verifier rejects edited, unlocked, missing and symlinked files — lock: 1 problem(s); first: commit ab3683480 changes test files together with non-test files (PROGRESS.md) (full log: .build/check-logs/W00.3.log)
+PASS W00.4 task files are valid
+PASS W00.5 PROGRESS.md ladder and DECISIONS.md template
+PASS W00.6 working branch pushed and w00-done tagged
+FAIL W00.7 swift test runs exactly the expected number of tests and they pass — swift test failed (full log: .build/check-logs/W00.7.log)
+PASS W01.1 a SwiftPM target named with Hebrew letters, leading ״ and internal ־ builds, and another target imports it
+PASS W01.2 a Yiddish-named module holding only "@_exported import Foundation" gives an importer Foundation's Date
+PASS W01.3 type ״דאטן and local דאטן coexist in one scope, and the Yiddish-named program runs with the expected output
+PASS W01.3b declared names with a leading ״ and an internal ־ compile and run (W01.3, first sentence)
+PASS W01.4 a package whose only source is one .gikh file builds through the plugin, runs, and leaves no new files
+PASS W01.5 gikh compile hello.gikh -o <path> produces an executable that prints the expected output, leaving nothing next to the source
+FAIL W01.6 xcodegen SwiftUI app whose only source is one .gikh builds with warnings as errors, launches, stays up 10s, screenshot saved — launch-app: screenshot failed: the screen is locked; unlock the Mac (and keep the display awake) so windows can be captured [screencapture said: could not create image from window ] (full log: .build/check-logs/W01.6.log)
+PASS W01.7 a deliberate error in a .gikh file is reported as <file>.gikh:N in both swift build and xcodebuild output
+FAIL W01.8 an Xcode app whose target and product names are Yiddish (leading ״, internal ־) builds as <name>.app and launches — launch-app: screenshot failed: the screen is locked; unlock the Mac (and keep the display awake) so windows can be captured [screencapture said: could not create image from window ] (full log: .build/check-logs/W01.8.log)
+PASS W01.tag w01-done tagged and contained in the pushed branch
+PASS W02.0 lexicon files load and every validation rule rejects what it should
+PASS W02.1 every allowed pointed letter normalizes to the stored form; normalizing is idempotent
+PASS W02.10 the real lexicon passes the lexicon check, and its keyword entries build a table with no collision and no word missing from canonical and suggested
+PASS W02.11 names reject every bidi control and default-ignorable character (task 0026)
+PASS W02.12 a project dictionary entry with Latin letters in its Yiddish fails loading (task 0027)
+PASS W02.13 a lower-case lexicon word may not contain a gershayim (task 0028)
+PASS W02.14 lexicon word lookup compares Unicode scalars (task 0029)
+PASS W02.2 a name containing a format character is rejected with its position
+PASS W02.3 final forms at the end of every word, including before a maqaf; non-final elsewhere
+PASS W02.4 English → Yiddish → English is identical for the fixture names, acronyms included
+PASS W02.5 known spelling variants rewrite to the official spelling; unknown words are untouched
+PASS W02.6 duplicate Yiddish form or signature in one namespace fails loading, naming both entries
+PASS W02.7 canonical wins over suggested, and the conflict is reported
+PASS W02.8 the lexicon check reports exactly the words missing from canonical and suggested
+PASS W02.9 the real lexicon/ loads cleanly and no suggested entry conflicts with canonical
+PASS W02.tag w02-done tagged and contained in the pushed branch
+PASS W03.0 the Mode B lexer accounts for every input scalar, reports exact positions and rejects malformed input
+PASS W03.1 every keyword converts Yiddish → English and back; the table is generated from the lexicon
+PASS W03.2 bidi markers between tokens are removed; a marker inside a name is an error
+PASS W03.3 division, key paths and the interpolation backslash flip; string text, comments and regex literals do not
+PASS W03.4 every string-literal form round-trips exactly
+PASS W03.5 swift-syntax parses the converted corpus with no errors and every name has its expected role
+PASS W03.6 contextual keywords used as names are handled as Swift handles them
+PASS W03.7 the compiled keyword table is exactly what the real lexicon/ generates
+PASS W03.tag w03-done tagged and contained in the pushed branch
+PASS W04.0 a $ inside an identifier keeps the name whole (task 0041)
+PASS W04.1 B→C on the fixture corpus matches the locked golden Mode C files, and every golden type-checks
+PASS W04.10 two .gikh files of one target with the same base name (any case, any normalization) or the reserved name are refused with one error naming them, through swift build and xcodebuild; nested folders with different base names build and run (task 0016)
+PASS W04.11 gikh compile links the built ביבליאָטעק (found next to the tool or given with --bibliotek) and adds the implicit stdlib import; a one-file program with wrapped names runs, programs without them behave as before, a missing library is reported with its remedy (task 0104)
+PASS W04.12 gikh compile finds ביבליאָטעק only when every wrapper module is there (an incomplete or empty library is refused, or treated as not found, and never leaks the implicit-imports file name); a Swift.print written by A→B as ״גיך.דרוקן compiles and means Swift's, also next to an own print (task 0120, F2 and F4)
+PASS W04.2 the body fallback applies only in conformance context, and every fallback-table entry references a task file of kind fallback
+PASS W04.3 Mode C maps every line with #sourceLocation, and the source map in .build/ maps every Mode C token back to its .gikh position and Yiddish word
+PASS W04.4 a Mode B hello (Yiddish keywords, ״ and ־ in names, a Yiddish-named module) builds and runs through swift build and gikh compile
+FAIL W04.4b the Mode B SwiftUI hello builds with xcodebuild into a .app that launches and stays up 10s, screenshot saved — launch-app: screenshot failed: the screen is locked; unlock the Mac (and keep the display awake) so windows can be captured [screencapture said: could not create image from window ] (full log: .build/check-logs/W04.4b.log)
+PASS W04.5 a deliberate error at line N, column M is reported as <file>.gikh:N:M with the Yiddish name through gikh, and as <file>.gikh:N through xcodebuild
+PASS W04.6 no generated file exists outside .build/ after swift build, gikh compile or xcodebuild of the W04 fixtures
+PASS W04.7 gikh compile resolves relative -o, -I and -L against the caller's directory and leaves nothing in it except what -o names (D-0039, task 0072)
+PASS W04.8 a diagnostic's quoted keyword word is left alone only where the file uses it as a name and never as a keyword (the W04_7_ rewriter tests; D-0039, task 0073)
+PASS W04.9 the detail of a declaration modifier (private(set), unowned(safe), nonisolated(unsafe)) is written in English in Mode C and restored by C to B; a program using it compiles, runs and verifies (D-0041, task 0075)
+PASS W05.1 gikh fmt is idempotent: running it twice gives the same bytes as running it once, on the whole corpus
+PASS W05.10 every real keyword row round-trips through the real tool, gikh fmt cannot make a keyword's text out of a spelling variant (including after a #), and the new W05_10_ suites pass
+PASS W05.2 bidi markers follow the design rule for every line kind; none inside a name, string text or comment
+PASS W05.3 B→C→B reproduces fmt output byte for byte, raw bytes, nothing stripped
+PASS W05.4 gikh verify fails on an unformatted file, a misplaced marker, a non-official spelling and a presentation-form letter, naming each; it passes on fmt output
+PASS W05.5 gikh fmt never changes ״ into " or the reverse; a mixed fixture comes out unchanged apart from markers
+PASS W05.6 the build plugin rejects an unformatted .gikh with a message that names the file and says to run gikh fmt
+PASS W05.8 the compiled spelling table is generated from the current lexicon
+PASS W05.9 gikh fmt never turns a name into a keyword through a spelling variant, verify reports the word with both remedies, and a backticked word is left alone
+PASS W06.1 A→B of the W06 corpus equals the golden Mode B byte for byte, in fmt form, with the exact warnings (W06_1_ suite, with the W06_0_ parts)
+PASS W06.2 A→B→A is byte-exact on the covered corpus: to-yiddish, verify, to-english reproduce names, syntax, senses and missing exactly
+PASS W06.3 B→A with a project that builds resolves a Yiddish word shared by two declarations through the compiler's index (SwiftPM build, --index-store)
+PASS W06.4 B→A with a project that does not build still produces output, and every ambiguous spot is warned with file:line and the candidate English names
+PASS W06.5 English words with no lexicon entry stay English in A→B and each one is reported (warnings with file:line:column, the untranslated-words summary)
+PASS W06.6 the compiled lexicon is generated from the current lexicon
+PASS W06.7 A↔B never makes or reads a keyword through a spelling change, and gikh to-yiddish asks for no project dictionary entry for an operator or a name it left as written
+PASS W06.8 a --lexicon whose words the compiled spelling table makes one word is refused before any output, and a compound holding a keyword's variant is written in official spelling, passes verify and round-trips
+PASS W06.9 to-english with an unusable --index-store warns once and goes on without the index, an empty project dictionary loads and can be appended to, and the W06_11_ small points pass
+FAIL W07.1 the generator reads every configured interface; everything it generates is a typealias or a forwarding member (no struct, class, enum or actor) — gikh bridge --generate --check failed (exit 1) (full log: .build/check-logs/W07.1.log)
+PASS W07.10 task 0106: every wrapper has its original's type (CGFloat stays CGFloat), --forms refuses a forwarding call that does not pass the wrapper's own parameters, --lexicon-check refuses a Latin letter in a name
+PASS W07.11 the apps' last library gaps (tasks 0138 to 0140): sin(Double), NSRange(_:in:), ArgumentParser's property-wrapper initializers and the variadic ModelContainer call compile in Mode C and reach the declaration the English call reaches; the scan resolves and covers sin, NSRange.init(_:in:) and App.init()
+PASS W07.2 the generated ביבליאָטעק builds warning-free; every framework module has a Yiddish name and @_exported imports its framework; the umbrella re-exports all of them
+PASS W07.3 dictionary 2 derived from the generated sources equals the manifest, with no duplicates per namespace or signature
+PASS W07.4 every Yiddish word in the generated names and in dictionary 5 is in canonical or suggested
+PASS W07.5 every symbol the examples use is wrapped or has a fallback task
+PASS W07.6 dictionary 5 (macros and selectors) is documented, loads, and is applied by B→C in the fixtures
+PASS W07.7 the SDK diff of two fixture versions of an interface lists exactly the added and removed symbols
+PASS W07.8 real calls through the built ביבליאָטעק compile and run: English calls stay unambiguous and resolve to the originals, Yiddish calls give the same values, no label-free initializer call becomes ambiguous
+FAIL W07.9 a Yiddish call resolves to the wrapper of the declaration its English twin resolves to; overload families are wrapped whole or not at all, and their gaps are recorded — W07.9 FAILED: manifest: 23 problems; first: unwrappedOverloads SwiftUI.Button init(_:action:) (System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface:29740) is recorded disfavored-original but the interface does not mark it @_disfavoredOverload; unwrappedOverloads SwiftUI.Button init(_:action:) (System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface:29744) is recorded disfavored-original but the interface does not mark it @_disfavoredOverload; unwrappedOverloads SwiftUI.DragGesture init(minimumDistance:coordinateSpace:) (System/Library/Frameworks/SwiftUI.framework/Versions/A/Modules/SwiftUI.swiftmodule/arm64e-apple-macos.swiftinterface:4885) is recorded disfavored-original but the interface does not mark it @_disfavoredOverload (full log: .build/check-logs/W07.9.log)
+FAIL W08.1 gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection — SDK changed: regenerate the W08.1 goldens (the SDK is 27.3, apps/cli/manifest.yaml pins 27.2) (full log: .build/check-logs/W08.1.log)
+PASS W08.2 gikh lexicon --add rejects a colliding entry naming the conflict, --scan lists untranslated names in .gikh files, --suggest writes only suggested and candidates and leaves canonical.yaml byte-identical
+PASS W08.3 gikh audit --compiled lists the framework symbols a real Gikh build still uses in English that ביבליאטעק does not cover, matching the fixture
+FAIL W08.4 gikh bridge --generate --check finds the committed ביבליאטעק byte-identical to what the generator makes, also under another locale, time zone and checkout path, and writes nothing — the copy of the tree does not hold the same generated files as the original (cannot compare) (full log: .build/check-logs/W08.4.log)
+FAIL W08.4 — this check changed files in the working tree; checks must leave the tree as they found it
+PASS W09.0 the gate "P1–P13 done": every example app's Mode C from its original type-checks file by file with 0 errors, gikh bridge --missing-words prints nothing, and gikh scan --format diff of the five apps has no + line
+PASS W09.0b every example app's Mode C from its original compiles past type-checking: whole module to SIL, -Onone and -O, against the library built from the tree (no compiler crash on a wrapper's serialized body)
+PASS W09.1 a plugin build gets the implicit imports and the anchors: a .gikh file with no import builds through SwiftPM and Xcode, and a target that calls the wrappers of tag/task links in Debug and Release (tasks 0155 and 0146, D-0120)
+PASS W09.13 no key-path literal of an example app's Mode C names a library wrapper's property where the text alone tells the original (task 0156), and every app's .gikh comes back byte for byte from that Mode C
+PASS W09a.1 Examples/cli/CHECKLIST.md has a row for every area the design lists, and every cited <Stem>.gikh:N location exists and holds the API names the row names
+FAIL W09a.10 every English fallback in Examples/cli's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — the Mode C counted here differs from the build's for Commands.gikh (full log: .build/check-logs/W09a.10.log)
+FAIL W09a.11 every reference in Examples/cli's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09a.11: 15 source lines resolve to other declarations in Mode C than in Mode A; first: Commands:145 resolves differently (Mode A: -; Mode C: #Optional.none!enumelt) (full log: .build/check-logs/W09a.11.log)
+PASS W09a.12 every protocol requirement of Examples/cli is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+FAIL W09a.2 the Mode A original of cli built without warnings and ran its transcript, and evidence/W09/cli/mode-a-sources.sha256 equals Examples/cli/mode-a.sha256 — evidence/W09/cli/mode-a-transcript.txt differs from Examples/cli/mode-a/expected-transcript.txt (full log: .build/check-logs/W09a.2.log)
+FAIL W09a.3 gikh to-english of Examples/cli reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — Examples/cli/mode-a.sha256 differs from evidence/W09/cli/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09a.2's evidence (§1.4) (full log: .build/check-logs/W09a.3.log)
+PASS W09a.4 the source directories of Examples/cli hold only .gikh files, git tracks no .swift there, and nothing but .build/ holds Swift or a project
+PASS W09a.5 no Latin letter in the code or comments of Examples/cli's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees
+PASS W09a.6 gikh verify passes on every .gikh file of Examples/cli and gikh fmt changes none
+PASS W09a.7 xcodebuild with warnings as errors builds the Yiddish texttool executable from Examples/cli's .gikh files, and the generated Mode C is gikh to-hybrid's
+FAIL W09a.8 the Yiddish cli runs its transcript byte for byte as expected-transcript.txt, which differs from the English transcript only by derived names — the transcript of the Yiddish build differs from Examples/cli/expected-transcript.txt (full log: .build/check-logs/W09a.8.log)
+FAIL W09a.9 the cli transcript is saved and includes --help of the root command and of every subcommand — the transcript differs from Examples/cli/expected-transcript.txt (W09a.8 says where) (full log: .build/check-logs/W09a.9.log)
+PASS W09b.1 Examples/swiftui/CHECKLIST.md has a row for every area the design lists, and every cited <Stem>.gikh:N location exists and holds the API names the row names
+FAIL W09b.10 every English fallback in Examples/swiftui's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — the Mode C counted here differs from the build's for RecipeStore.gikh (full log: .build/check-logs/W09b.10.log)
+FAIL W09b.11 every reference in Examples/swiftui's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09b.11: 10 source lines resolve to other declarations in Mode C than in Mode A; first: ContentView:72 resolves differently (Mode A: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Material>.bar.getter : SwiftUI.Material; Mode C: static SwiftUI.Material.bar.getter : SwiftUI.Material) (full log: .build/check-logs/W09b.11.log)
+FAIL W09b.12 every protocol requirement of Examples/swiftui is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default — W09b.12: 2 requirements are witnessed differently in Mode C; first: the conformance <Content where Content : View> SectionCard<Content>: View module App exists only in Mode A (full log: .build/check-logs/W09b.12.log)
+FAIL W09b.2 the Mode A original of swiftui built without warnings and launched (log, 10 s, screenshot), and evidence/W09/swiftui/mode-a-sources.sha256 equals Examples/swiftui/mode-a.sha256 — evidence/W09/swiftui/mode-a-sources.sha256 differs from Examples/swiftui/mode-a.sha256: the evidence is of another original (§1.4: redo the evidence) (full log: .build/check-logs/W09b.2.log)
+FAIL W09b.3 gikh to-english of Examples/swiftui reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — Examples/swiftui/mode-a.sha256 differs from evidence/W09/swiftui/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09b.2's evidence (§1.4) (full log: .build/check-logs/W09b.3.log)
+PASS W09b.4 the source directories of Examples/swiftui hold only .gikh files, git tracks no .swift there, and nothing but .build/ holds Swift or a project
+PASS W09b.5 no Latin letter in the code or comments of Examples/swiftui's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees
+PASS W09b.6 gikh verify passes on every .gikh file of Examples/swiftui and gikh fmt changes none
+PASS W09b.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/swiftui's .gikh files, and the generated Mode C is gikh to-hybrid's
+FAIL W09b.8 the Yiddish swiftui app launches and stays up 10 s with no crash report — NOT RUN: W09b.8 is a GUI check; set GIKH_GUI_LOCK (the GUI queue's lock directory; a user's own run sets it to any directory) to run it (full log: .build/check-logs/W09b.8.log)
+FAIL W09b.9 a screenshot of the Yiddish swiftui app's window for every row of SCREENS.md, driven by screens.tsv — NOT RUN: W09b.9 is a GUI check; set GIKH_GUI_LOCK (the GUI queue's lock directory; a user's own run sets it to any directory) to run it (full log: .build/check-logs/W09b.9.log)
+PASS W09c.1 Examples/charts/CHECKLIST.md has a row for every area the design lists, and every cited <Stem>.gikh:N location exists and holds the API names the row names
+FAIL W09c.10 every English fallback in Examples/charts's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — the Mode C counted here differs from the build's for ExplorerScreen.gikh (full log: .build/check-logs/W09c.10.log)
+FAIL W09c.11 every reference in Examples/charts's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09c.11: 23 source lines resolve to other declarations in Mode C than in Mode A; first: ComparisonScreen:19 resolves differently (Mode A: #MonthlyAverage.month; Mode C: #MonthlyAverage.חודש) (full log: .build/check-logs/W09c.11.log)
+PASS W09c.12 every protocol requirement of Examples/charts is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+FAIL W09c.2 the Mode A original of charts built without warnings and launched (log, 10 s, screenshot), and evidence/W09/charts/mode-a-sources.sha256 equals Examples/charts/mode-a.sha256 — evidence/W09/charts/mode-a-sources.sha256 differs from Examples/charts/mode-a.sha256: the evidence is of another original (§1.4: redo the evidence) (full log: .build/check-logs/W09c.2.log)
+FAIL W09c.3 gikh to-english of Examples/charts reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — Examples/charts/mode-a.sha256 differs from evidence/W09/charts/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09c.2's evidence (§1.4) (full log: .build/check-logs/W09c.3.log)
+PASS W09c.4 the source directories of Examples/charts hold only .gikh files, git tracks no .swift there, and nothing but .build/ holds Swift or a project
+PASS W09c.5 no Latin letter in the code or comments of Examples/charts's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees
+PASS W09c.6 gikh verify passes on every .gikh file of Examples/charts and gikh fmt changes none
+PASS W09c.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/charts's .gikh files, and the generated Mode C is gikh to-hybrid's
+FAIL W09c.8 the Yiddish charts app launches and stays up 10 s with no crash report — NOT RUN: W09c.8 is a GUI check; set GIKH_GUI_LOCK (the GUI queue's lock directory; a user's own run sets it to any directory) to run it (full log: .build/check-logs/W09c.8.log)
+FAIL W09c.9 a screenshot of the Yiddish charts app's window for every row of SCREENS.md, driven by screens.tsv — NOT RUN: W09c.9 is a GUI check; set GIKH_GUI_LOCK (the GUI queue's lock directory; a user's own run sets it to any directory) to run it (full log: .build/check-logs/W09c.9.log)
+PASS W09d.1 Examples/swiftdata/CHECKLIST.md has a row for every area the design lists, and every cited <Stem>.gikh:N location exists and holds the API names the row names
+FAIL W09d.10 every English fallback in Examples/swiftdata's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — the Mode C counted here differs from the build's for BookDetailView.gikh (full log: .build/check-logs/W09d.10.log)
+FAIL W09d.11 every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09d.11: 8 source lines resolve to other declarations in Mode C than in Mode A; first: BookDetailView:35 resolves differently (Mode A: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color; Mode C: static SwiftUI.Color.red.getter : SwiftUI.Color) (full log: .build/check-logs/W09d.11.log)
+PASS W09d.12 every protocol requirement of Examples/swiftdata is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+FAIL W09d.2 the Mode A original of swiftdata built without warnings and launched (log, 10 s, screenshot), and evidence/W09/swiftdata/mode-a-sources.sha256 equals Examples/swiftdata/mode-a.sha256 — evidence/W09/swiftdata/mode-a-sources.sha256 differs from Examples/swiftdata/mode-a.sha256: the evidence is of another original (§1.4: redo the evidence) (full log: .build/check-logs/W09d.2.log)
+FAIL W09d.3 gikh to-english of Examples/swiftdata reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — Examples/swiftdata/mode-a.sha256 differs from evidence/W09/swiftdata/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09d.2's evidence (§1.4) (full log: .build/check-logs/W09d.3.log)
+PASS W09d.4 the source directories of Examples/swiftdata hold only .gikh files, git tracks no .swift there, and nothing but .build/ holds Swift or a project
+PASS W09d.5 no Latin letter in the code or comments of Examples/swiftdata's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees
+PASS W09d.6 gikh verify passes on every .gikh file of Examples/swiftdata and gikh fmt changes none
+PASS W09d.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/swiftdata's .gikh files, and the generated Mode C is gikh to-hybrid's
+FAIL W09d.8 the Yiddish swiftdata app launches and stays up 10 s with no crash report — NOT RUN: W09d.8 is a GUI check; set GIKH_GUI_LOCK (the GUI queue's lock directory; a user's own run sets it to any directory) to run it (full log: .build/check-logs/W09d.8.log)
+FAIL W09d.9 a screenshot of the Yiddish swiftdata app's window for every row of SCREENS.md, driven by screens.tsv — NOT RUN: W09d.9 is a GUI check; set GIKH_GUI_LOCK (the GUI queue's lock directory; a user's own run sets it to any directory) to run it (full log: .build/check-logs/W09d.9.log)
+PASS W09e.1 Examples/viewer/CHECKLIST.md has a row for every area the design lists, and every cited <Stem>.gikh:N location exists and holds the API names the row names
+FAIL W09e.10 every English fallback in Examples/viewer's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts — the Mode C counted here differs from the build's for PaneViews.gikh (full log: .build/check-logs/W09e.10.log)
+FAIL W09e.11 every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09e.11: 8 source lines resolve to other declarations in Mode C than in Mode A; first: FileTree:24 resolves differently (Mode A: -; Mode C: #Optional.none!enumelt) (full log: .build/check-logs/W09e.11.log)
+PASS W09e.12 every protocol requirement of Examples/viewer is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+FAIL W09e.2 the Mode A original of viewer built without warnings and launched (log, 10 s, screenshot), and evidence/W09/viewer/mode-a-sources.sha256 equals Examples/viewer/mode-a.sha256 — evidence/W09/viewer/mode-a-sources.sha256 differs from Examples/viewer/mode-a.sha256: the evidence is of another original (§1.4: redo the evidence) (full log: .build/check-logs/W09e.2.log)
+FAIL W09e.3 gikh to-english of Examples/viewer reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back — Examples/viewer/mode-a.sha256 differs from evidence/W09/viewer/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09e.2's evidence (§1.4) (full log: .build/check-logs/W09e.3.log)
+PASS W09e.4 the source directories of Examples/viewer hold only .gikh files, git tracks no .swift there, and nothing but .build/ holds Swift or a project
+FAIL W09e.5 no Latin letter in the code or comments of Examples/viewer's .gikh files (strings, numbers, regex literals and a leading MARK:/TODO: excepted), and gikh lexicon --scan agrees — the English scan of Examples/viewer finds Latin letters: 51 Latin-letter tokens in 10 files (first: Harness/main.gikh:1:6: Command (comment)) (full log: .build/check-logs/W09e.5.log)
+PASS W09e.6 gikh verify passes on every .gikh file of Examples/viewer and gikh fmt changes none, and Resources/Keywords.txt matches the compiled keyword table
+PASS W09e.7 xcodebuild with warnings as errors builds the Yiddish .app from Examples/viewer's .gikh files, and the generated Mode C is gikh to-hybrid's
+FAIL W09e.8 the Yiddish viewer launches with a sample document from a copy outside ~/Documents, shows that document in its own window, and stays up 10 s with no crash report — NOT RUN: W09e.8 is a GUI check; set GIKH_GUI_LOCK (the GUI queue's lock directory; a user's own run sets it to any directory) to run it (full log: .build/check-logs/W09e.8.log)
+FAIL W09e.9 a screenshot of the Yiddish viewer app's window for every row of SCREENS.md, driven by screens.tsv — NOT RUN: W09e.9 is a GUI check; set GIKH_GUI_LOCK (the GUI queue's lock directory; a user's own run sets it to any directory) to run it (full log: .build/check-logs/W09e.9.log)
+FAIL LOCK-AFTER Tests/ and scripts/ still match after every check ran — lock: 1 problem(s); first: commit ab3683480 changes test files together with non-test files (PROGRESS.md) (full log: .build/check-logs/LOCK-AFTER.log)
+# 112 passed, 45 failed

@@ -159,6 +159,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-02T17:42Z | 124 | 166 | 75 % | W09a.10 and W09e.10 pass (the fallbacks table; lock change D-0136). Open in W09: 29 |
 | 2026-12-06T20:50Z | 124 | 166 | 75 % | No change. All agent work stopped on 2026-12-02T19:05Z (usage limit, until 2026-12-08 17:00 Pacific); paused by the user on 2026-12-06. W09b.8 and W09c.8 passed in a run of 2026-12-02 whose evidence is not committed, so they are not counted |
 | 2026-12-15T07:40Z | 127 | 166 | 77 % | W09b.10, W09c.10 and W09d.10 pass (the reviewed lock change D-0140 on the fallbacks check). Open in W09: 26 |
+| 2026-12-15T10:30Z | 116 | 166 | 70 % | Full run on the merged spelling pass: 112 passed. Lost: W00.3 (the orchestrator's mixed commit ab368348), W07.1, W07.9, W08.1, W08.4, W09a.10 to W09e.10 and one more W09 line (the SDK moved to 27.3, D-0154). Kept as before: three GUI checks not run (screen locked), W00.7 (red by design) |
 
 ## English fallbacks left in the example apps
 
@@ -198,7 +199,8 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| rev-0193 | independent review of the fixes for tasks 0193, 0194, 0197 (delivered by lane t0193-impl, not merged) | `.worktrees/rev-0193` | 2026-12-15 |
+| rev-0193b | independent review of the fixes for tasks 0193, 0194, 0197 (successor of rev-0193, stopped by the usage limit) | `.worktrees/rev-0193` | 2026-12-15 |
+| sdk273 | everything generated from the SDK regenerated against 27.3 (task 0201, D-0154) | `.worktrees/sdk273` | 2026-12-15 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -268,18 +270,19 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
-| checks | (0/**25**) | (0/**9**) | (1/**1**) | (1/**35**) |
+| checks | (0/**25**) | (0/**9**) | (1/**2**) | (1/**36**) |
 | design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**118**)* | *(0/**27**)* | *(1/**8**)* | *(11/**153**)* |
+| *All* | *(10/**118**)* | *(0/**27**)* | *(1/**9**)* | *(11/**154**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0153 by `tools/decisions_table.py`.
-In effect: 114 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0154 by `tools/decisions_table.py`.
+In effect: 115 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0154](DECISIONS.md) the macOS SDK moved to 27.3 under the build; ten checks fail on it; regeneration is task 0201
 - [D-0153](DECISIONS.md) lock change: the spelling pass, part 1 (ligatures, YIVO pointing), reviewed and merged
 - [D-0140](DECISIONS.md) reviewed lock change: the fallbacks check counts a keyword-table word that stands as an argument label; W09x.10 passes on all five apps
 - [D-0152](DECISIONS.md) the spelling pass: `condition` is NOT yet צושטאַנד (it is already the word of `state`; your call); three smaller points
