@@ -558,6 +558,9 @@ missing word. Its log lists the `noRow` and `sharedYiddish` issues for the user.
 
 Every tree token of kind `identifier` or `dollarIdentifier` starts (after its leading trivia)
 exactly where one `word` token's output starts (§3.3); that word is the **name occurrence**.
+So is a tree token of kind `keyword` that is a `DeclNameArgumentSyntax.name`, a label inside a
+compound name (`ב(אין:פֿאַר:)`): swift-syntax keeps a reserved word there as a keyword, while the
+same label of a declaration or of a call is an identifier (task 0197). Its role is rule 11 of §8.5.
 Tree tokens that start inside a `poundKeyword` token's output (swift-syntax parses `#selector`,
 `#keyPath` and the object literals as macro expansions with an identifier name) are not names.
 
@@ -565,7 +568,8 @@ Tree tokens that start inside a `poundKeyword` token's output (swift-syntax pars
 
 `ParsedModeB.keywords` lists, in source order, every Mode B token with a `keywordSpelling` that
 is **not** a name occurrence: every `poundKeyword`, and every converted `word` whose tree token is
-not an `identifier` or `dollarIdentifier` (in practice `keyword(…)`, such as `keyword(.get)`).
+not an `identifier` or `dollarIdentifier` (in practice `keyword(…)`, such as `keyword(.get)`),
+except the labels of compound names (§8.3).
 Together with the `names` whose
 `keywordSpelling` is set, these are exactly the converted tokens.
 

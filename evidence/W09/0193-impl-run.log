@@ -1,0 +1,40 @@
+# swift test, whole suite, after the fixes (condensed: suite results, failed tests, the tail)
+ ✘ Suite T0157_1_ProtocolStatics failed with 14 issues.
+ ✘ Suite T0157_2_ProtocolStaticsRun failed with 14 issues.
+ ✘ Suite T0157_3_Forms failed with 7 issues.
+ ✘ Suite T0157_4_Library failed with 2 issues.
+ ✘ Suite T0158_1_ModifyAccessors failed with 17 issues.
+ ✘ Suite T0158_2_ModifyRun failed with 12 issues.
+ ✘ Suite T0158_3_Library failed with 10 issues.
+ ✔ Suite T0193_1_ExtensionMembersUnderIf passed.
+ ✔ Suite T0194_1_TupleLabelsAcrossFiles passed.
+ ✔ Suite T0197_1_KeywordLabelsInCompoundNames passed.
+ ✔ Suite T0197_2_KeywordLabelRules passed.
+
+# failed tests (all in T0157_*/T0158_*)
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() failed  with 3 issues.
+✘ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() failed  with 1 issue.
+✘ Test theExpectedWrapperHasNoViolation() failed  with 1 issue.
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() failed  with 3 issues.
+✘ Test theThreeStatementsAreAForwardingGetter() failed  with 2 issues.
+✘ Test theThreeStatementsAreAForwardingFunctionBody() failed  with 1 issue.
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) with 2 test cases failed  with 6 issues.
+✘ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() failed  with 1 issue.
+✘ Test everyWrapperReferencesWhatTheEnglishReferences() failed  with 1 issue.
+✘ Test aSubscriptWithGetAndSetHasModifyToo() failed  with 1 issue.
+✘ Test aSettablePropertyHasGetSetAndModify(_:) with 5 test cases failed  with 5 issues.
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) with 2 test cases failed  with 14 issues.
+✘ Test theSubscriptWithADefaultYieldsTheOriginalsElement() failed  with 1 issue.
+✘ Test everySetHasItsModifyAndNothingElseHasOne() failed  with 10 issues.
+✘ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() failed  with 1 issue.
+✘ Test aProtocolWithoutAssociatedTypesHasNoRequirement() failed  with 1 issue.
+✘ Test theGeneratedWrapperIsTheExpectedFile() failed  with 2 issues.
+✘ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() failed  with 2 issues.
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) with 3 test cases failed  with 3 issues.
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() failed  with 5 issues.
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) with 2 test cases failed  with 12 issues.
+
+# tail
+✘ Test run with 1143 tests in 164 suites failed after 103.495 seconds with 76 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)

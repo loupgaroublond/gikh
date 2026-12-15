@@ -18,6 +18,9 @@ enum KeyPathRules {
         let targetNames = dictionaries.targetFacts.declaredNameSet
         own.names = file.declared.union(targetNames)
         own.typeNames = file.declaredTypes.union(targetNames)
+        // What only the facts tell: the tuple labels and the extension properties of the other files.
+        own.tupleLabels.formUnion(dictionaries.targetFacts.tupleLabelSet)
+        own.extensionMembers.formUnion(dictionaries.targetFacts.extensionPropertySet)
         let visitor = Visitor(file: file, tables: tables, own: own)
         visitor.walk(file.tree)
         return visitor.plan
@@ -83,9 +86,11 @@ enum KeyPathRules {
         var names: Set<Scalars> = []
         /// The file's types and every name the target declares (no root is read from such a name).
         var typeNames: Set<Scalars> = []
-        /// The labels of the file's tuple types and tuple literals.
+        /// The labels of the tuple types and tuple literals of the file and, through the facts,
+        /// of the other files of the target (R2 stands back for them: no rule renames a label).
         var tupleLabels: Set<Scalars> = []
-        /// The properties this file declares in extensions: such a member of a library type wins
+        /// The properties the file, and through the facts the target, declares in extensions,
+        /// also under `#if` (`OwnNames.extensionProperties`): such a member of a library type wins
         /// over the wrapper of the same name, so the original's name would mean another member
         /// (R1 stands back for it).
         var extensionMembers: Set<Scalars> = []
@@ -96,25 +101,17 @@ enum KeyPathRules {
         }
 
         override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
-            for member in node.memberBlock.members {
-                for binding in member.decl.as(VariableDeclSyntax.self)?.bindings ?? [] {
-                    if let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier {
-                        extensionMembers.insert(file.name(name))
-                    }
-                }
-            }
+            extensionMembers.formUnion(OwnNames.extensionProperties(of: node, in: file))
             return .visitChildren
         }
 
         override func visit(_ node: TupleTypeElementSyntax) -> SyntaxVisitorContinueKind {
-            if let name = node.firstName { tupleLabels.insert(file.name(name)) }
+            if let label = OwnNames.label(of: node, in: file) { tupleLabels.insert(label) }
             return .visitChildren
         }
 
         override func visit(_ node: TupleExprSyntax) -> SyntaxVisitorContinueKind {
-            for element in node.elements {
-                if let label = element.label { tupleLabels.insert(file.name(label)) }
-            }
+            tupleLabels.formUnion(OwnNames.labels(of: node, in: file))
             return .visitChildren
         }
     }
@@ -190,5 +187,51 @@ enum KeyPathRules {
             }
             return .visitChildren
         }
+    }
+}
+
+/// What a file declares that the key-path rule (§4.17) and the tuple-label rule (§4.16) stand back
+/// for, read the same way for the file itself and, in the prepass, for the target's facts (§4.9a).
+enum OwnNames {
+    typealias Scalars = [Unicode.Scalar]
+
+    /// The properties declared directly in the body of `node`: each identifier binding of a
+    /// `var`/`let` that is a member of the extension, also inside `#if` blocks at any depth
+    /// (task 0193; D-0135 choice 4 as amended). Not the members of nested types, not locals.
+    /// B→C does not evaluate compilation conditions: a member counts in every clause, also one
+    /// that is not compiled (there the wrapper's key path is written; it reads the same value).
+    static func extensionProperties(of node: ExtensionDeclSyntax, in file: ModeCRuleFile) -> Set<Scalars> {
+        var found: Set<Scalars> = []
+        func collect(_ members: MemberBlockItemListSyntax) {
+            for member in members {
+                if let variable = member.decl.as(VariableDeclSyntax.self) {
+                    for binding in variable.bindings {
+                        if let name = binding.pattern.as(IdentifierPatternSyntax.self)?.identifier {
+                            found.insert(file.name(name))
+                        }
+                    }
+                } else if let ifConfig = member.decl.as(IfConfigDeclSyntax.self) {
+                    for clause in ifConfig.clauses {
+                        if case .decls(let members)? = clause.elements { collect(members) }
+                    }
+                }
+            }
+        }
+        collect(node.memberBlock.members)
+        return found
+    }
+
+    /// The label a tuple type's element declares (`(צאָל: ״גאַנץ)`); none for `_` and for a
+    /// parameter of a function type, whose first name is no label.
+    static func label(of node: TupleTypeElementSyntax, in file: ModeCRuleFile) -> Scalars? {
+        guard let name = node.firstName, name.tokenKind != .wildcard,
+            node.parent?.keyPathInParent != \FunctionTypeSyntax.parameters
+        else { return nil }
+        return file.name(name)
+    }
+
+    /// The labels of a tuple literal.
+    static func labels(of node: TupleExprSyntax, in file: ModeCRuleFile) -> [Scalars] {
+        node.elements.compactMap { $0.label.map(file.name) }
     }
 }

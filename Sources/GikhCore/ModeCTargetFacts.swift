@@ -80,11 +80,25 @@ public struct TargetFacts: Hashable, Sendable {
     /// Unique, sorted by type, then signature, by scalar values.
     public var extensionInitializers: [ExtensionInitializer]
 
+    /// The labels of the tuple types and tuple literals of every file of the target (not `_`, not
+    /// the parameters of a function type). No rule renames a tuple label, so a key-path component
+    /// or a member access of that word may be the label (docs/b-to-c.md §4.16, §4.17 R2; task
+    /// 0194). Unique, sorted by Unicode scalar values.
+    public var tupleLabels: [String]
+    /// The properties declared in extensions, in any file: each identifier binding of a
+    /// `var`/`let` directly in an extension's body, also inside `#if` there, in every clause. Such
+    /// a member of a library type wins over the wrapper of the
+    /// same name (§4.17 R1; task 0193). Unique, sorted by Unicode scalar values.
+    public var extensionProperties: [String]
+
     public init(
         properties: [RenamedProperty] = [], memberwiseTypes: [String] = [], declaredNames: [String] = [],
         ownMembers: [OwnMember] = [], ownCases: [String] = [], ownSubscriptLabels: [String] = [],
-        extensionInitializers: [ExtensionInitializer] = []
+        extensionInitializers: [ExtensionInitializer] = [], tupleLabels: [String] = [],
+        extensionProperties: [String] = []
     ) {
+        self.tupleLabels = tupleLabels
+        self.extensionProperties = extensionProperties
         self.properties = properties
         self.memberwiseTypes = memberwiseTypes
         self.declaredNames = declaredNames
@@ -96,6 +110,10 @@ public struct TargetFacts: Hashable, Sendable {
 
     /// ``declaredNames`` as exact scalars.
     var declaredNameSet: Set<[Unicode.Scalar]> { Set(declaredNames.map { Array($0.unicodeScalars) }) }
+    /// ``tupleLabels`` as exact scalars.
+    var tupleLabelSet: Set<[Unicode.Scalar]> { Set(tupleLabels.map { Array($0.unicodeScalars) }) }
+    /// ``extensionProperties`` as exact scalars.
+    var extensionPropertySet: Set<[Unicode.Scalar]> { Set(extensionProperties.map { Array($0.unicodeScalars) }) }
 
     public static let empty = TargetFacts()
 
@@ -127,6 +145,8 @@ public struct TargetFacts: Hashable, Sendable {
         var ownMembers = Set<[Scalars]>()
         var ownCases = Set<Scalars>()
         var subscriptLabels = Set<Scalars>()
+        var tupleLabels = Set<Scalars>()
+        var extensionProperties = Set<Scalars>()
         /// A struct's stored properties that its memberwise initializer takes, in order.
         var storedProperties: [Scalars: [StoredProperty]] = [:]
         /// `[type, signature]` of every `init` in an extension, with its labels (nil for `_`).
@@ -148,6 +168,8 @@ public struct TargetFacts: Hashable, Sendable {
             ownMembers.formUnion(shared.members)
             ownCases.formUnion(shared.cases)
             subscriptLabels.formUnion(shared.subscriptLabels)
+            tupleLabels.formUnion(shared.tupleLabels)
+            extensionProperties.formUnion(shared.extensionProperties)
             for block in ModeCTypeBlock.all(in: rules) {
                 let path = Array(block.path.unicodeScalars)
                 if block.isExtension {
@@ -195,6 +217,8 @@ public struct TargetFacts: Hashable, Sendable {
         facts.declaredNames = sorted(declaredNames)
         facts.ownCases = sorted(ownCases)
         facts.ownSubscriptLabels = sorted(subscriptLabels)
+        facts.tupleLabels = sorted(tupleLabels)
+        facts.extensionProperties = sorted(extensionProperties)
         // An `init` in an extension of a memberwise type, unless its labels could also be a call
         // of the memberwise initializer: that call keeps the English label (D-0100 item 2).
         var kept = Set<[Scalars]>()
@@ -219,9 +243,10 @@ public struct TargetFacts: Hashable, Sendable {
     /// ends; the line `gikh-target-facts 1`; one line `property⟶type⟶yiddish⟶english` per renamed
     /// property; one line `memberwise⟶type` per memberwise type; then one line `declared⟶name`,
     /// `own-member⟶kind⟶signature`, `own-case⟶name`, `own-subscript⟶label` and
-    /// `extension-init⟶type⟶signature` per item of the five lists. Fields are escaped as in the
-    /// source map (`\\`, `\t`, `\n`, `\r`). Facts without the last two kinds are written as before
-    /// they existed (D-0100 item 1).
+    /// `extension-init⟶type⟶signature` per item of the five lists; then one line
+    /// `tuple-label⟶name` and `extension-property⟶name` per item of the last two. Fields are
+    /// escaped as in the source map (`\\`, `\t`, `\n`, `\r`). Facts without the last four kinds are
+    /// written as before they existed (D-0100 item 1).
     public var text: String {
         var text = Self.header + "\n"
         for property in properties {
@@ -239,13 +264,15 @@ public struct TargetFacts: Hashable, Sendable {
             text += "extension-init\t" + SourceMap.escaped(initializer.type) + "\t"
                 + SourceMap.escaped(initializer.signature) + "\n"
         }
+        for label in tupleLabels { text += "tuple-label\t" + SourceMap.escaped(label) + "\n" }
+        for name in extensionProperties { text += "extension-property\t" + SourceMap.escaped(name) + "\n" }
         return text
     }
 
     /// The line kinds in the order they are written, with their number of fields.
     private static let lineKinds: [(name: String, fields: Int)] = [
         ("property", 3), ("memberwise", 1), ("declared", 1), ("own-member", 2), ("own-case", 1),
-        ("own-subscript", 1), ("extension-init", 2),
+        ("own-subscript", 1), ("extension-init", 2), ("tuple-label", 1), ("extension-property", 1),
     ]
 
     /// Reads ``text`` back. Anything else is refused: an unknown line, a wrong number of fields, an
@@ -282,7 +309,9 @@ public struct TargetFacts: Hashable, Sendable {
                 facts.ownMembers.append(OwnMember(kind: values[0], signature: values[1]))
             case 4: facts.ownCases.append(values[0])
             case 5: facts.ownSubscriptLabels.append(values[0])
-            default: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
+            case 6: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
+            case 7: facts.tupleLabels.append(values[0])
+            default: facts.extensionProperties.append(values[0])
             }
         }
         guard lines[lines.count - 1].isEmpty else { throw .malformed(line: lines.count) }
@@ -368,6 +397,10 @@ private final class SharedDeclarations: SyntaxVisitor {
     var cases = Set<Scalars>()
     /// The first-parameter labels of the subscripts.
     var subscriptLabels = Set<Scalars>()
+    /// The labels of tuple types and tuple literals, anywhere in the file.
+    var tupleLabels = Set<Scalars>()
+    /// The properties declared in extensions (`OwnNames.extensionProperties`).
+    var extensionProperties = Set<Scalars>()
 
     init(file: ModeCRuleFile) {
         self.file = file
@@ -439,6 +472,19 @@ private final class SharedDeclarations: SyntaxVisitor {
     }
     override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind {
         declare(node.name, in: node)
+        return .visitChildren
+    }
+
+    override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
+        extensionProperties.formUnion(OwnNames.extensionProperties(of: node, in: file))
+        return .visitChildren
+    }
+    override func visit(_ node: TupleTypeElementSyntax) -> SyntaxVisitorContinueKind {
+        if let label = OwnNames.label(of: node, in: file) { tupleLabels.insert(label) }
+        return .visitChildren
+    }
+    override func visit(_ node: TupleExprSyntax) -> SyntaxVisitorContinueKind {
+        tupleLabels.formUnion(OwnNames.labels(of: node, in: file))
         return .visitChildren
     }
 

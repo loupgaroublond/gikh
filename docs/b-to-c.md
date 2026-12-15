@@ -133,6 +133,18 @@ project or a test fixture supplies itself (§9.4).
 A keyword word that swift-syntax made a name is a name: `פונקציע מאך(אין צאל: …)` keeps `אין`
 (ML §1). Backticks are kept: `` `שטאנדארט` `` is a valid Swift identifier.
 
+**A label inside a compound name is a name too** (task 0197; ML §8.3): `ב.רוקן(פֿון:אין:פֿאַר:)`
+keeps `אין` and `פֿאַר`, with a `name` map entry and no fallback, exactly as the same label of a
+call (`ב.רוקן(פֿון: 1, אין: 2, פֿאַר: 3)`) and of the declaration. swift-syntax keeps a reserved word
+in that position as a keyword token; it is counted as a name by where it stands in the tree
+(`DeclNameArgumentSyntax.name`), for every keyword-table word and every form of compound name
+(`f(אין:)`, `x.f(א:אין:)`, `T.init(פֿאַר:)`, an enum case, a library member). A compound name of a
+library member therefore names the wrapper, as the call does; this also holds for a library
+requirement an own type implements (`bar.path(in:)` in English is, in Mode C, the wrapper's
+Yiddish name with its Yiddish label, which calls the requirement). The rules that write the
+label of a **call** in English (for instance §4.9 item 3 and §4.15) were not changed and were not
+checked against compound names.
+
 ### 3.2 Fallbacks
 
 A member name listed in the fallback table, in the conformance context the table describes, is
@@ -546,8 +558,8 @@ a type that declares its own `init`.
 
 ### 4.9a The prepass: what the target declares (task 0120; D-0080 item 1; D-0088; task 0134, D-0100)
 
-The same scan records five sorted, duplicate-free lists (by Unicode scalar values) that the
-contexts of §4.7 and the rules of §4.8 and §4.14 to §4.16 consult, so that a name the program
+The same scan records seven sorted, duplicate-free lists (by Unicode scalar values) that the
+contexts of §4.7 and the rules of §4.8 and §4.14 to §4.17 consult, so that a name the program
 declares in another file is not taken for the library's or the compiler's:
 
 - **`declaredNames`** (the `variadic` rule; own protocols, §4.8; `attribute`, §4.14;
@@ -575,13 +587,24 @@ declares in another file is not taken for the library's or the compiler's:
   it carries an attribute or `lazy`. A call with such labels keeps §4.9 item 3 (the English
   label): it is then the memberwise call or does not compile, and is never silently the other
   initializer.
+- **`tupleLabels`** (`tuple-label`, §4.16; `key-path` R2, §4.17; task 0194): the label of every
+  element of a tuple type and of a tuple literal, anywhere in any file (a typealias, a function's
+  result, a property's type, a generic argument, a closure's parameter type, a local, also inside
+  `#if`). Not `_`, not the parameter names of a function type, not the labels of calls, of
+  parameters or of enum-case payloads. They are a list of their own and not part of
+  `declaredNames`, so the rules that read `declaredNames` (`variadic`, `attribute`, own
+  protocols) do not stand back for a tuple label.
+- **`extensionProperties`** (`key-path` R1, §4.17; task 0193): each identifier binding of a
+  `var`/`let` declared directly in the body of an extension, in any file, also inside `#if`
+  blocks there at any depth and in every clause (B→C does not evaluate conditions). Not the
+  members of a type nested in the extension, not locals.
 
 **The facts file.** `TargetFacts.text`: UTF-8, `\n` line ends; the line `gikh-target-facts 1`;
 then, in this order, one line each: `property⟶type⟶yiddish⟶english`, `memberwise⟶type`,
 `declared⟶name`, `own-member⟶kind⟶signature`, `own-case⟶name`, `own-subscript⟶label`,
-`extension-init⟶type⟶signature` (`⟶` is a tab; fields escaped as in the source map, §5.2). The
-header is unchanged by the last two kinds: a target with neither writes the bytes it wrote before
-they existed (D-0100 item 1). `TargetFacts.parse` reads it back and refuses anything else with
+`extension-init⟶type⟶signature`, `tuple-label⟶name`, `extension-property⟶name` (`⟶` is a tab;
+fields escaped as in the source map, §5.2). The header is unchanged by the last four kinds: a
+target with none of them writes the bytes it wrote before they existed (D-0100 item 1). `TargetFacts.parse` reads it back and refuses anything else with
 `.malformed(line:)`: an unknown line, a wrong number of fields, an empty field, a kind out of
 order, an `own-member` kind other than `func`, `init`, `var`, a last line without its line feed
 (an empty text is line 1).
@@ -708,9 +731,13 @@ members (`.עלעמענט`) stay. Nothing is written
 
 - in a file that declares the name (any declaration, or a label of a tuple type or tuple literal);
 - when another file of the target declares the name at file scope or in a member block
-  (`declaredNames`, §4.9a), each name for itself: a project property `עלעמענט` keeps its name
-  everywhere, `פֿאַררוקונג` is still rewritten. Parameters and locals of other files do not count,
-  and neither do tuple labels declared in another file (they are not in the facts);
+  (`declaredNames`, §4.9a) or as a label of a tuple type or tuple literal (`tupleLabels`, §4.9a;
+  task 0194), each name for itself: a project property `עלעמענט` keeps its name everywhere,
+  `פֿאַררוקונג` is still rewritten. Parameters and locals of other files do not count. So a
+  `typealias ״טריט = (פֿאַררוקונג: ״גאַנץ, עלעמענט: ״שטריקל)` in any file keeps `/.פֿאַררוקונג` and
+  `ז[0].עלעמענט` Yiddish in every file of the target, as in its own file. The price is the same
+  as there: in such a target the label of `enumerated()` stays Yiddish too and the compiler
+  refuses it (loudly; one word cannot be both);
 - for a word that is also the Yiddish base name of a dictionary-2 `var`, `case` or type entry:
   the access could be that member.
 
@@ -722,7 +749,7 @@ differently, has no `MemoryLayout` offset and no KVC string (so nothing for KVO 
 `NSSortDescriptor(keyPath:)`). So inside a key-path literal a property component is written with
 the original's English name wherever the text alone tells which original it is. B→C has no types;
 it knows dictionary 2 (which type has which member), dictionary 5, the file, and what the target
-declares (`declaredNames`, §4.9a).
+declares (`declaredNames`, `tupleLabels`, `extensionProperties`, §4.9a).
 
 For each property component of a key-path literal (a name without argument labels and without
 generic arguments), W its Yiddish name:
@@ -740,11 +767,19 @@ generic arguments), W its Yiddish name:
 
   If dictionary 2 has a `var` W in exactly that type's namespace, its English name is written,
   **also when the target declares W elsewhere** (`@״סביבה(\.dismiss) private var אַװעקשיקן`). Not
-  when this file declares a property W in an extension: an own extension member of a library
-  type wins over the wrapper of the same name, and the English name would silently mean the
-  library's member.
+  when a file of the target declares a property W in an extension: an own extension member of a
+  library type wins over the wrapper of the same name, and the English name would silently mean
+  the library's member. "Declares in an extension" (D-0135 choice 4, amended by task 0193) is
+  each identifier binding of a `var`/`let` that is a member of an extension: directly in its
+  body or inside `#if` blocks there, at any depth and in every clause (`#if`, `#elseif`,
+  `#else`), in this file or, through `extensionProperties`, in any other. B→C does not evaluate
+  conditions, so a member in a clause that is not compiled makes R1 stand back as well; the
+  wrapper's key path is then written, which reads the same value. The extended type is not
+  compared with the root (it can be written through a typealias): a property W in any extension
+  counts. A nested type's property and a local inside the extension are not its members.
 - **R2, any component.** If no file of the target declares W (the file's own declarations, the
-  labels of its tuple types and tuple literals, `declaredNames`), W is not a `tuple-labels:`
+  labels of its tuple types and tuple literals, `declaredNames`, and the tuple labels of the
+  other files, `tupleLabels`), W is not a `tuple-labels:`
   word of dictionary 5 (§4.16 owns those, also where it stands back), and every dictionary-2
   `var` named W has the same English base name: that name is written.
 - **Otherwise the component stays Yiddish.** That is the side that always compiles and reads the
@@ -771,19 +806,22 @@ entry for `key-path` (empty when the manifest names none; BG §9.1). Without a m
 is written. The rule comes last (§4.12): a component an earlier rule claimed (a member inside an
 `arguments: english` macro, a tuple label) keeps that rule's class.
 
-**Under `--no-target-facts`** (§8.5) only the file's own declarations stand back. A member the
-program declares in another file is then written in English when the word is also a library
-member with one original, and the program does not compile, or, with an own extension of a
-library type, means another member. This is the same nature as the other rules under the opt-out
+**Under `--no-target-facts`** (§8.5) only the file's own declarations stand back (its extension
+members under `#if` among them: that part reads the file, not the facts). A member or a tuple
+label the program declares in another file is then written in English when the word is also a
+library member with one original, and the program does not compile, or, with an own extension of
+a library type, means another member. This is the same nature as the other rules under the opt-out
 (D-0116).
 
 **Limits** (D-0127 item 8; task 0169):
 
-1. An own extension of a library root, **in another file**, that declares the same Yiddish word
-   as a library member of that root: R1 writes English and the library's member is meant.
-   Closing it needs a target fact that does not exist (the members declared in extensions).
-2. A name declared by another module of the project is not in the target's facts: R2 writes
-   English and the compiler refuses it.
+1. (Closed by task 0193: an own extension of a library root in another file of the target is
+   in the facts, `extensionProperties`. It stays open under `--no-target-facts`, and for an
+   extension in another **module** of the project, as limit 2.)
+2. A name, a tuple label or an extension member declared by another module of the project is
+   not in the target's facts: R2 writes English and the compiler refuses it, or, where the type
+   also has the library's member of that name, the library's member is meant (not constructed;
+   review 0177 F4).
 3. An own property that is a renamed requirement (`id` of an own `Identifiable`) is declared by
    the target, so it stands back in a key path: `/.איידי` stays as written, also with the own
    type as the root.
@@ -793,6 +831,10 @@ library type, means another member. This is the same nature as the other rules u
 6. A root that is not a plain name (`/מאָדול.טיפּ.x`, `/טיפּ?.x`, a nested type) is not known to R1;
    R2 still applies. A member the root's type only inherits (a protocol's member, a typealias's
    target) is not "in exactly that type" for R1; R2 still applies.
+7. Where R1 or R2 stands back for a word the program declares elsewhere (an extension member in
+   a clause that is not compiled, an extension of another type, a tuple label of another file),
+   a key path that does name the library's member is the wrapper's: same value, another
+   identity, not reported. This is the "stays Yiddish" side above, not a new one.
 
 Code: `Sources/GikhCore/ModeCKeyPaths.swift`.
 

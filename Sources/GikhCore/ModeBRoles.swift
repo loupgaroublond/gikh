@@ -46,6 +46,10 @@ enum ModeBRoles {
         for treeToken in tree.tokens(viewMode: .sourceAccurate) {
             switch treeToken.tokenKind {
             case .identifier, .dollarIdentifier: break
+            // A label inside a compound name (`ב(אין:פֿאַר:)`) is a name whatever the word is:
+            // swift-syntax keeps a reserved word there as a keyword token, where the same label
+            // of a declaration or of a call is an identifier (docs/mode-b-lexer.md §8.3; task 0197).
+            case .keyword where treeToken.keyPathInParent == \DeclNameArgumentSyntax.name: break
             default: continue
             }
             guard let index = wordAtOutputStart[treeToken.positionAfterSkippingLeadingTrivia.utf8Offset] else {

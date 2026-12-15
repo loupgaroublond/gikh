@@ -38,6 +38,7 @@ enum BuiltinRules {
         let own = OwnDeclarations(file: file)
         own.walk(file.tree)
         own.subscriptLabels.formUnion(facts.ownSubscriptLabels.map { Array($0.unicodeScalars) })
+        own.tupleLabels.formUnion(facts.tupleLabelSet)
         own.names = file.declared.union(facts.declaredNameSet)
         own.attributeNames = file.declaredTypes.union(facts.declaredNameSet)
         let visitor = Visitor(
@@ -51,6 +52,8 @@ enum BuiltinRules {
     private final class OwnDeclarations: SyntaxVisitor {
         let file: ModeCRuleFile
         var subscriptLabels: Set<Scalars> = []
+        /// The labels of the tuple types and tuple literals of the file and, through the facts,
+        /// of the other files of the target.
         var tupleLabels: Set<Scalars> = []
         /// Every name the file or the target declares (a tuple label stands back for it).
         var names: Set<Scalars> = []
@@ -68,14 +71,12 @@ enum BuiltinRules {
         }
 
         override func visit(_ node: TupleTypeElementSyntax) -> SyntaxVisitorContinueKind {
-            if let name = node.firstName { tupleLabels.insert(file.name(name)) }
+            if let label = OwnNames.label(of: node, in: file) { tupleLabels.insert(label) }
             return .visitChildren
         }
 
         override func visit(_ node: TupleExprSyntax) -> SyntaxVisitorContinueKind {
-            for element in node.elements {
-                if let label = element.label { tupleLabels.insert(file.name(label)) }
-            }
+            tupleLabels.formUnion(OwnNames.labels(of: node, in: file))
             return .visitChildren
         }
     }
