@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-12-06T20:50Z. **Resumed on 2026-12-14 at the user's word, one agent lane at a time.**
+Last updated: 2026-12-06T20:50Z. **The build is paused at the user's word (2026-12-06); nothing is running.**
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -193,10 +193,11 @@ At one agent lane at a time this is days, not hours.
 
 ## Running right now
 
-**Resumed on 2026-12-14** (the user: "yes"; D-0149). The 15-minute loop runs again. No lane is
-running yet: the first one to start is the spelling pass (tasks 0186, 0187, 0189, 0188; rulings
-D-0141 to D-0148), then the list below. Since the pause: 39 questions answered, the decisions
-classified and marked for what is still in effect, `LEXICON-REVIEW.md` split off. Pushed head: `857a7fa` or
+**Nothing. The build is paused** (the user, 2026-12-06: "pause for the time being"). The
+15-minute loop is cancelled, no agent lane and no check run is alive. On resume the first lane is
+the spelling pass (tasks 0186, 0187, 0189, 0188; rulings D-0141 to D-0148), then the list below.
+During the pause: 39 questions answered, the decisions classified and marked for what is still in
+effect, `LEXICON-REVIEW.md` split off, a release phase added after W09 (D-0149). Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
 (D-0110, D-0134), with the orchestrator's own shell runs beside it.
 
@@ -276,7 +277,7 @@ In effect: 109 fully, 30 partly, 9 not.
 
 The latest:
 
-- [D-0149](DECISIONS.md) **your instruction:** a release phase after W09 (a fresh session installs Gikh and builds the five apps from a spec); the build resumes
+- [D-0149](DECISIONS.md) **your instruction:** a release phase after W09 (a fresh session installs Gikh and builds the five apps from a spec)
 - [D-0148](DECISIONS.md) **your rulings of 2026-12-14** on C2, C3, D1 to D12 and H3 (the command line stays English in ASCII)
 - [D-0147](DECISIONS.md) **your rulings of 2026-12-14:** regex literals stay in the extended form (option 4 is backlog); no umbrella product, each app names the modules it imports
 - [D-0146](DECISIONS.md) **your rulings of 2026-12-14:** `fmt` removes invisible characters in names (E1); the English evidence may be public (I8); the design document may be edited

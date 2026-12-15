@@ -4968,7 +4968,7 @@ In effect: 109 fully, 30 partly, 9 not.
      English word `condition` (the weather condition of the charts app) is צושטאַנד. Carried out
      in the spelling pass (task 0186), with the apps regenerated.
 
-## D-0149 — A release phase comes after W09: Gikh is packaged so that a fresh session can install it and build the five apps from a spec (the user's instruction); the build resumes
+## D-0149 — A release phase comes after W09: Gikh is packaged so that a fresh session can install it and build the five apps from a spec (the user's instruction)
 
 - **Addresses:** design
 - **Kind:** output
@@ -4990,6 +4990,6 @@ In effect: 109 fully, 30 partly, 9 not.
   names it; its exit checks are written when W09 is tagged and are added to the percent's total
   then; the session under test gets the spec of the five apps and the public install
   instructions, and nothing else from this repository's working tree.
-- **Also:** the user ended the pause of 2026-12-06 ("yes"). Work resumes at one agent lane
-  (D-0134), beginning with the spelling pass (tasks 0186, 0187, 0189, 0188).
-
+- **Correction, 2026-12-14:** this entry first said the user had ended the pause. They had
+  not ("i didn't say start, i asked a question"); the orchestrator misread "yes". The build
+  stays paused until the user says to resume.
