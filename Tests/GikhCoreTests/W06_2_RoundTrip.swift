@@ -22,10 +22,11 @@ import GikhCore
         let a = try BToA.transpile(
             b.text, gikhPath: "rewrites.gikh", module: W06.corpusModule,
             dictionaries: try W06.dictionaries(project: try W06.projectP6()), index: nil)
-        let backslash = "\u{5C}"
+        // Task 0189 (D-0144 item 6; before it the two strings came back with `\u{2F}(`): a literal
+        // `/(` in string text comes back byte for byte. The regex stays rewritten.
         let expected =
-            "let path = \"a" + backslash + "u{2F}(b)\"\n"
-            + "let raw = #\"c" + backslash + "#u{2F}#(d)\"#\n"
+            "let path = \"a/(b)\"\n"
+            + "let raw = #\"c/#(d)\"#\n"
             + "let digits = #/[0-9]+/#\n"
         W06.expectBytes(a.text, expected, "rewrites: A→B→A text")
         W06.expectLines(W06.warningLines(a.warnings, file: "rewrites.gikh"), [], "rewrites: B→A warnings")

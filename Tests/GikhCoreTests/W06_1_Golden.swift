@@ -17,8 +17,8 @@ import GikhCore
         ],
         "missing": W06_5_Missing.expectedWarnings,
         "rewrites": [
-            #"rewrites.swift:1:14: warning: "/(" in string text written with \u{2F} (Mode B reads "/(" as interpolation)"#,
-            #"rewrites.swift:2:14: warning: "/(" in string text written with \u{2F} (Mode B reads "/(" as interpolation)"#,
+            // Task 0189 (D-0144 item 6): lines 1 and 2 hold a literal `/(`, which Mode B writes `\(`
+            // with no rewrite and so no warning (before: one `\u{2F}` warning each).
             #"rewrites.swift:3:14: warning: bare regex literal written as #/…/# (Mode B has no bare regex literal)"#,
         ],
     ]

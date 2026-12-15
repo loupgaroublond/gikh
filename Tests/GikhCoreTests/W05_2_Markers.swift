@@ -158,11 +158,19 @@ import GikhCore
 
     // MARK: 5. Rejected input
 
-    @Test func aMarkerInsideANameIsRejected() throws {
+    /// Task 0189 (D-0146 item 1; before it: rejected, D-0035 item 4): a marker inside a name is
+    /// deleted, the result is fmt of the text without it, and the removal is listed at its place
+    /// in the input. The build form (`SpellingTable.none`) rejects it as before.
+    @Test func aMarkerInsideANameIsRemoved() throws {
         let input = try W05.decode("לאז איק⟨LRI⟩ס = 1\n")
         let s5 = try W05.spellings()
+        let result = try ModeBFormatter.format(input, spellings: s5)
+        let clean = try ModeBFormatter.format(try W05.decode("לאז איקס = 1\n"), spellings: s5)
+        expectBytes(result.text, clean.text, "fmt of a name with a marker inside")
+        #expect(clean.removed.isEmpty)
+        #expect(result.removed == [RemovedMarker(marker: "\u{2066}", position: pos(7, 13, 1, 8))], "\(result.removed)")
         expectModeBError(.markerInsideToken(marker: "\u{2066}", position: pos(7, 13, 1, 8))) {
-            try ModeBFormatter.format(input, spellings: s5)
+            try ModeBFormatter.format(input, spellings: .none)
         }
     }
 
@@ -174,13 +182,21 @@ import GikhCore
         }
     }
 
-    @Test func aBackslashInterpolationIsRejected() throws {
+    /// Task 0189 (D-0144 item 6; before it: rejected as `backslashInterpolation`): `\(` in a Mode B
+    /// string is the literal text `/(`. fmt accepts it and changes nothing in the string; the
+    /// lexer's parse text (Mode C) holds `/(`, and the whole body is one string-text token.
+    @Test func aBackslashParenIsLiteralText() throws {
         let input = try W05.decode("לאז א = \"\\(ב)\"\n")
         #expect(scalars(input)[8...9] == [0x22, 0x5C])
         let s5 = try W05.spellings()
-        expectModeBError(.backslashInterpolation(position: pos(9, 13, 1, 10))) {
-            try ModeBFormatter.format(input, spellings: s5)
-        }
+        let result = try ModeBFormatter.format(input, spellings: s5)
+        let bare = String(String.UnicodeScalarView(result.text.unicodeScalars.filter { !W05.isMarker($0) }))
+        expectBytes(bare, input, "fmt of a string with \\( in it, without the markers")
+        let lexed = try W05.emptyLexer().lex(input)
+        expectBytes(lexed.output, try W05.decode("לאז א = \"/(ב)\"\n"), "the parse text")
+        let text = lexed.tokens.filter { $0.kind == .stringText }
+        #expect(text.count == 1 && scalars(text.first?.text ?? "") == [0x5C, 0x28, 0x05D1, 0x29], "\(text)")
+        #expect(!lexed.tokens.contains { $0.kind == .interpolationOpen })
     }
 
     // MARK: 6. Messages (FV §6.3)

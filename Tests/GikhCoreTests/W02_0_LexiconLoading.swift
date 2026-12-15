@@ -309,7 +309,9 @@ private let week = "\u{05F0}\u{05D0}\u{05B8}ך"
             e("yiddish with a Latin letter", entry(yiddish: "דאטןx"), problem("yiddish", .disallowedCharacter(scalarOffset: 4, scalar: "x"))),
             e("yiddish with a digit", entry(yiddish: "דאטן1"), problem("yiddish", .disallowedCharacter(scalarOffset: 4, scalar: "1"))),
             e("yiddish with a leading underscore", entry(yiddish: "_דאטן"), problem("yiddish", .disallowedCharacter(scalarOffset: 0, scalar: "_"))),
-            e("yiddish with a maqaf", entry(yiddish: "דאטן־זיצונג"), problem("yiddish", .disallowedCharacter(scalarOffset: 4, scalar: "\u{05BE}"))),
+            // Task 0189 (D-0144 item 2; before it: "yiddish with a maqaf", דאטן־זיצונג, refused): a maqaf
+            // between two words of an entry is allowed; one that joins nothing is still refused.
+            e("yiddish with a trailing maqaf", entry(yiddish: "דאטן־"), problem("yiddish", .disallowedCharacter(scalarOffset: 4, scalar: "\u{05BE}"))),
             e("yiddish with a leading gershayim", entry(yiddish: "״דאטן"), problem("yiddish", .disallowedCharacter(scalarOffset: 0, scalar: "\u{05F4}"))),
             e("yiddish with a trailing gershayim", entry(yiddish: "דאטן״"), problem("yiddish", .disallowedCharacter(scalarOffset: 4, scalar: "\u{05F4}"))),
             e("yiddish with a mark on the wrong letter", entry(yiddish: #""ד\u05B7""#), problem("yiddish", .disallowedCharacter(scalarOffset: 1, scalar: "\u{05B7}"))),
