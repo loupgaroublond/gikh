@@ -1,31 +1,34 @@
 format: 1
 macros:
   - {english: "Attribute(_:)", yiddish: "״אַטריבוט(_:)", module: SwiftData, arguments: english, task: "0098"}
-  - {english: main, yiddish: הויפּט, module: Swift, task: "0098"}
+  - {english: main, yiddish: הױפּט, module: Swift, task: "0098"}
   - {english: Model, yiddish: ״מאָדעל, module: SwiftData, task: "0098"}
   - {english: Observable, yiddish: ״באַאָבאַכטבאַר, module: Observation, task: "0098"}
   - {english: Predicate, yiddish: ״פּרעדיקאַט, module: Foundation, arguments: english, task: "0100"}
   - {english: Query, yiddish: ״אָנפֿרעג, module: SwiftData, task: "0098"}
   - {english: "Query(sort:)", yiddish: "״אָנפֿרעג(סאָרטירן:)", module: SwiftData, arguments: english, task: "0098"}
-  - {english: "Relationship(deleteRule:inverse:)", yiddish: "״באַציִונג(אויסמעקן־כּלל:אומגעקערט:)", module: SwiftData, arguments: english, task: "0098"}
+  - {english: "Relationship(deleteRule:inverse:)", yiddish: "״באַציִונג(אױסמעקן־כּלל:אומגעקערט:)", module: SwiftData, arguments: english, task: "0098"}
   - {english: State, yiddish: ״צושטאַנד, module: SwiftUI, task: "0098"}
   - {english: Transient, yiddish: ״דורכגײענדיק, module: SwiftData, task: "0098"}
 selectors: []
 attributes:
-  - {english: escaping, yiddish: אַנטלויפֿנדיק, task: "0127"}
-  - {english: autoclosure, yiddish: אויטאָפֿאַרשליסונג, task: "0127"}
-  - {english: discardableResult, yiddish: אַוועקוואַרפֿבאַר־רעזולטאַט, task: "0127"}
+  - {english: escaping, yiddish: אַנטלױפֿנדיק, task: "0127"}
+  - {english: autoclosure, yiddish: אױטאָפֿאַרשליסונג, task: "0127"}
+  - {english: discardableResult, yiddish: אַװעקװאַרפֿבאַר־רעזולטאַט, task: "0127"}
   - {english: Sendable, yiddish: ״שיקבאַר, task: "0127"}
   - {english: unknown, yiddish: אומבאַקאַנט, task: "0127"}
 builtin-labels:
-  - {english: keyPath, yiddish: שליסל־וועג, task: "0128"}
+  - {english: keyPath, yiddish: שליסל־װעג, task: "0128"}
 tuple-labels:
   - {english: offset, yiddish: פֿאַררוקונג, task: "0129"}
   - {english: element, yiddish: עלעמענט, task: "0129"}
 implicit-names:
   - {english: error, yiddish: טעות}
-  - {english: newValue, yiddish: נײַ־ווערט}
-  - {english: oldValue, yiddish: אַלט־ווערט}
+  - {english: newValue, yiddish: נײַ־װערט}
+  - {english: oldValue, yiddish: אַלט־װערט}
+key-path-roots:
+  - {type: SwiftUI.EnvironmentValues, english: Environment, yiddish: ״סביבה}
+  - {type: SwiftUI.EnvironmentValues, english: "environment(_:_:)", yiddish: "סביבה(_:_:)"}
 # Dictionary 5 (docs/bibliotek-generator.md §12): the macros the example apps use. Every entry is a
 # fallback: B→C writes the English name. Yiddish names are the words of the lexicon (canonical or
 # suggested), as the generator converts the same English names. Tasks: 0098 (macro),
@@ -33,3 +36,6 @@ implicit-names:
 # The sections attributes, builtin-labels, tuple-labels and implicit-names (W09, D-0082 items 6 and 8;
 # docs/b-to-c.md §4.13 to §4.16) are generated: `python3 -I evidence/W09/btoc-dictionary5-gen.py <gikh>
 # <task> <task> <task>` prints them with the names A→B writes from the compiled lexicon.
+# The section key-path-roots (task 0156, D-0127 item 4; docs/b-to-c.md §4.17) is written by hand: the
+# first argument of the attribute or the method named is a key path rooted at `type`. Each Yiddish
+# name is the one dictionary 2 (bibliotek/manifest.yaml) has for that API.
