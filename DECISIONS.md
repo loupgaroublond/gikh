@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (9/**54**) | (0/**0**) | (0/**1**) | (9/**55**) |
+| design | (10/**55**) | (0/**0**) | (0/**1**) | (10/**56**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(9/**114**)* | *(0/**27**)* | *(0/**7**)* | *(9/**148**)* |
+| *All* | *(10/**115**)* | *(0/**27**)* | *(0/**7**)* | *(10/**149**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0149 by `tools/decisions_table.py`.
-In effect: 109 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0150 by `tools/decisions_table.py`.
+In effect: 110 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -4993,3 +4993,29 @@ In effect: 109 fully, 30 partly, 9 not.
 - **Correction, 2026-12-14:** this entry first said the user had ended the pause. They had
   not ("i didn't say start, i asked a question"); the orchestrator misread "yes". The build
   stays paused until the user says to resume.
+
+## D-0150 — The release phase: two ways of distribution, no version lock, generated Xcode projects, only the tool is published (the user's rulings)
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-14
+- **Decided by:** the user; recorded by the orchestrator (claude-fable-5-2). "Reading" marks
+  what the orchestrator reads into a ruling; tentative.
+- **Tasks:** tasks/0192-release-phase.md
+- **Rulings:** these settle the question D-0149 left open.
+  1. **"we distribute in both ways":** a Swift package (the build plugin and the wrapper
+     modules) and a `gikh` command on the path (Homebrew), from one release.
+  2. **"don't version check, or if you do, only warn, let the user run different versions":**
+     a `gikh` of another version than the package never stops a build; at most a warning.
+  3. **Generated Xcode projects:** as in the user's other projects, a command-line tool
+     generates the Xcode project, so that an agent can do the whole process. The session of the
+     acceptance run does this as one of its preparations. *Reading:* XcodeGen, which the five
+     example apps here already use (`project.yml`); the release documents the `project.yml`
+     lines a Gikh app needs.
+  4. **"we do not need to publish the example apps, just the tool itself, same for the
+     viewer":** the release holds the tool, the build plugin and the wrapper modules. The five
+     example apps, the viewer among them, are not published as products. *Reading:* they stay
+     in the repository as examples and as the test of the release.
+

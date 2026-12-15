@@ -17,7 +17,8 @@ closed_reason = ""
 
 The user's instruction of 2026-12-14 (D-0149). Starts when `w09-done` is tagged; filed under W10 only because the task format has no name for the new phase.
 
-- The user chooses what the installable artifact is (open question; options were laid out in the session of 2026-12-14).
+- The artifact (the user, D-0150): a Swift package (build plugin, wrapper modules) and a `gikh` command by Homebrew, from one release; a version difference between the two warns at most; only the tool is published, not the example apps or the viewer.
+- The session under test generates its Xcode projects with a command-line generator (XcodeGen, as the example apps here do) as one of its preparations.
 - A design for the phase with its exit checks, written like a waypoint's, before any packaging work.
 - The acceptance run: a Claude session started in tmux in a separate directory, given a spec of the five example programs and the public install instructions only, installs the Gikh toolchain by a package install method, integrates it into the Swift build, and implements and builds the five programs. Evidence: its transcript, the built products, screenshots looked at before they are committed.
 

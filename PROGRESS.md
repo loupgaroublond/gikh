@@ -26,7 +26,7 @@ Run every check: `scripts/check.sh`.
 | **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (23 lines) |
 | **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (8 lines) |
 | **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .5 (task 0150), .8, .9 (screen), .11 (8 lines) |
-| **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | not started; comes after W09. What the installable artifact is, is the user's open question |
+| **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | not started; comes after W09. The artifact is settled (D-0150): a Swift package and a Homebrew command |
 | **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | not started |
 | **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
@@ -266,17 +266,18 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
-| design | (9/**54**) | (0/**0**) | (0/**1**) | (9/**55**) |
+| design | (10/**55**) | (0/**0**) | (0/**1**) | (10/**56**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(9/**114**)* | *(0/**27**)* | *(0/**7**)* | *(9/**148**)* |
+| *All* | *(10/**115**)* | *(0/**27**)* | *(0/**7**)* | *(10/**149**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0149 by `tools/decisions_table.py`.
-In effect: 109 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0150 by `tools/decisions_table.py`.
+In effect: 110 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0150](DECISIONS.md) **your rulings on the release:** Swift package and Homebrew both; version differences only warn; generated Xcode projects; only the tool is published
 - [D-0149](DECISIONS.md) **your instruction:** a release phase after W09 (a fresh session installs Gikh and builds the five apps from a spec)
 - [D-0148](DECISIONS.md) **your rulings of 2026-12-14** on C2, C3, D1 to D12 and H3 (the command line stays English in ASCII)
 - [D-0147](DECISIONS.md) **your rulings of 2026-12-14:** regex literals stay in the extended form (option 4 is backlog); no umbrella product, each app names the modules it imports
