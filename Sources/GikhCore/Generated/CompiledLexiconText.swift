@@ -203,7 +203,7 @@ entries:
   - yiddish: אַנדערשאױב
     english: elseif
     note: "The `#elseif` directive. One English word, so one Yiddish word with no maqaf (question A6)."
-    variants: [אנדערשאויב, אַנדערשאויב, אנדערשאױב]
+    variants: [אנדערשאויב, אַנדערשאויב]
 
   - yiddish: ענדאױב
     english: endif
