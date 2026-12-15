@@ -91,7 +91,7 @@ import Testing
         let output = got.result.standardError + got.result.standardOutput
         for name in [pair.first, pair.second] {
             #expect(
-                saysWhere(output, name: name, other: name == pair.first ? pair.second : pair.first, in: text),
+                saysWhere(output, name: name, other: T0189.same(name, pair.first) ? pair.second : pair.first, in: text),
                 "\(pair.kind): no place of \(T0189.values(name).map(T0206.hex)) is named: \(got.result)",
                 sourceLocation: sourceLocation)
         }
