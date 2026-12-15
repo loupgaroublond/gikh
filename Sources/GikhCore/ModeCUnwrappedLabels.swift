@@ -10,7 +10,7 @@ import SwiftSyntax
 /// The English reading of a Yiddish argument label, as B→A reads a name (docs/a-to-b.md §6.2
 /// steps 1 and 2) with dictionaries 2 and 5 and the lexicon, and without a project dictionary:
 /// the one English label the dictionaries give the word, else its words. Nothing where that
-/// reading is not certain (a word with no entry, or with several).
+/// reading is not certain (a Yiddish word with no entry, or a word with several).
 struct LabelReadings: Sendable {
     typealias Scalars = [Unicode.Scalar]
 
@@ -39,7 +39,12 @@ struct LabelReadings: Sendable {
     func english(_ yiddish: String) -> String? {
         if let found = entries[Array(yiddish.unicodeScalars)], found.count == 1 { return found[0] }
         let conversion = words.toEnglish(yiddish)
-        return conversion.issues.isEmpty ? conversion.text : nil
+        // A word A→B left in English inside the label (`uniquing־שליסלען־מיט`) stays as it is.
+        let certain = conversion.issues.allSatisfy { issue in
+            if case .untranslated(let word) = issue { return word.unicodeScalars.allSatisfy(\.isASCII) }
+            return false
+        }
+        return certain ? conversion.text : nil
     }
 }
 

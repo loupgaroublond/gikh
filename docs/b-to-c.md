@@ -868,8 +868,10 @@ limits).
 **What is written.** Each label that has a certain English reading: for a keyword-table word
 its English keyword (`בשעת` → `while`); otherwise the reading B→A would give with the compiled
 dictionaries 2 and 5, the compiled lexicon and no project dictionary: the one English label the
-dictionary entries have for the word, else the word-by-word reading when every word has exactly
-one. A label without a certain reading, and a label that is already Latin, stays as written.
+dictionary entries have for the word, else the word-by-word reading when every Yiddish word has
+exactly one (a word English→Yiddish left in English inside the label stays:
+`uniquing־שליסלען־מיט` → `uniquingKeysWith`). A label without a certain reading, and a label
+that is already Latin, stays as written.
 Each rewrite is a `fallback` source-map entry (C→B restores the Yiddish with nothing new) and a
 `FallbackUse` of class `untranslated`, task: the manifest's `fallbackTasks` entry for
 `untranslated`, empty when it names none.
