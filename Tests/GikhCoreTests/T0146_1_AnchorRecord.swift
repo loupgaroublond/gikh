@@ -25,7 +25,7 @@ import GikhCore
 
     static let transparentMark = """
         extension Kit::Shape {
-            @_transparent public func צייכן(_ value: Swift::Int) -> some Kit::Shape {
+            @_transparent public func צײכן(_ value: Swift::Int) -> some Kit::Shape {
                 self.mark(value)
             }
         }
@@ -42,7 +42,7 @@ import GikhCore
     // Control (passes before the change): D-0120 keeps every wrapper transparent.
     @Test func theWrappersOfTheAffectedOriginalsStayTransparent() throws {
         let wrapper = try T0146.wrapper()
-        #expect(T0146.blocks(of: wrapper, containing: "func צייכן(") == [Self.transparentMark])
+        #expect(T0146.blocks(of: wrapper, containing: "func צײכן(") == [Self.transparentMark])
         #expect(T0146.blocks(of: wrapper, containing: "func עטיקעט(") == [Self.transparentTag])
         #expect(!wrapper.contains("@inline(never)"), "no wrapper is @inline(never) (the rejected fix)")
         #expect(!wrapper.contains("_gikh_anchor"), "anchors are not part of the library")

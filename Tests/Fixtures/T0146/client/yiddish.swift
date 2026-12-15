@@ -3,7 +3,7 @@
 import _קיט
 
 func show<S: ״פארעם>(_ shape: S) { print(S.self, shape.describe()) }
-show(1.צייכן(5))
+show(1.צײכן(5))
 show(1.עטיקעט(5, צווייפל: true))
 show(1.עטיקעט(5))
 show(1.פשוט(5))

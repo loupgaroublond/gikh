@@ -4,7 +4,7 @@
 // Yiddish source (gikh/, `gikh to-yiddish` of english/) converted file by file with empty facts
 // prints `1 1 n` at 5a676ba3: the conformer's גוף becomes `body` while the own protocol's
 // requirement in the other file stays גוף, so the default implementation wins, and the own
-// `subscript(שליסל־וועג:)` call becomes the builtin `[keyPath:]`.
+// `subscript(שליסל־װעג:)` call becomes the builtin `[keyPath:]`.
 //
 // The default `gikh to-hybrid <dir>` must give the English program's output. The Mode C is
 // compiled as `gikh compile` compiles (the implicit imports file, ביבליאָטעק from the products

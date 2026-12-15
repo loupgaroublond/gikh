@@ -6,7 +6,7 @@
 //
 // The target (Tests/Fixtures/T0145/target): Model.gikh declares the program's own protocol
 // ״פֿאָרעם with the requirement גוף (`body`, a requirement of the framework's protocol of that
-// name), an own `subscript(שליסל־וועג:)` (`keyPath`) and a struct with the properties עלעמענט and
+// name), an own `subscript(שליסל־װעג:)` (`keyPath`) and a struct with the properties עלעמענט and
 // פֿאַררוקונג (`element`, `offset`); main.gikh and Sub/Extra.gikh use them. Without the facts of
 // the other files each use gets its English fallback.
 
@@ -15,7 +15,7 @@ import Testing
 
 @Suite struct T0145_1_ToHybridComputesFacts {
 
-    static let subscriptUse = "[שליסל־וועג: "
+    static let subscriptUse = "[שליסל־װעג: "
 
     @Test func aDirectoryIsConvertedWithTheFactsOfItsFiles() throws {
         let work = try T0145.work()
@@ -143,7 +143,7 @@ import Testing
             #expect(!T0145.has(map, "\tfallback\t\(english)\t"), "a fallback row for \(english) with the target's facts")
         }
         #expect(T0145.has(map, "\tname\tגוף\tגוף"))
-        #expect(T0145.has(map, "\tname\tשליסל־וועג\tשליסל־וועג"))
+        #expect(T0145.has(map, "\tname\tשליסל־װעג\tשליסל־װעג"))
         // C→B of the Mode C written gives the source back.
         try T0145.gikh(["to-yiddish", "default/main.swift", "-o", "back"], in: work)
         let back = try Data(contentsOf: work.root.appending(path: "back/main.gikh"))

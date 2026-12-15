@@ -11,7 +11,7 @@ entries:
   - {namespace: "Kit", english: "Shape", yiddish: "״פארעם", kind: type, generic: false}
   - {namespace: "Kit.Shape", english: "count()", yiddish: "צאל()", kind: func}
   - {namespace: "Kit.Shape", english: "exported(_:)", yiddish: "ארויסגעפירט(_:)", kind: func}
-  - {namespace: "Kit.Shape", english: "mark(_:)", yiddish: "צייכן(_:)", kind: func}
+  - {namespace: "Kit.Shape", english: "mark(_:)", yiddish: "צײכן(_:)", kind: func}
   - {namespace: "Kit.Shape", english: "plain(_:)", yiddish: "פשוט(_:)", kind: func}
   - {namespace: "Kit.Shape", english: "tag(_:twice:)", yiddish: "עטיקעט(_:צווייפל:)", kind: func}
 unwrapped: []

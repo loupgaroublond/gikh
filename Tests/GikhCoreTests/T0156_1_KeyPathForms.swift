@@ -14,7 +14,7 @@
 //  R1 the root is known from the text (written as a library type the target does not declare, or
 //     the literal is the first argument of a `key-path-roots:` entry of dictionary 5) and
 //     dictionary 2 has the `var` W in exactly that type: the first component is written in English,
-//     also when the target declares W elsewhere (`@״סביבה(\.dismiss) private var אַוועקשיקן`);
+//     also when the target declares W elsewhere (`@״סביבה(\.dismiss) private var אַװעקשיקן`);
 //  R2 otherwise, W is written in English when no file of the target declares W and every
 //     dictionary-2 `var` named W has the same English name; else it stays Yiddish (the wrapper).
 //  C→B restores each from its `fallback` source-map entry; the report's class is `key-path`.
@@ -170,10 +170,10 @@ enum T0156 {
         defer { work.remove() }
         try T0156.gikh(["to-hybrid", "f/forms/gikh", "-o", "c"], in: work)
         let model = try T0145.code(work.root.appending(path: "c/Model.swift"))
-        #expect(T0145.has(model, "@״סביבה(\\.dismiss) private var אַוועקשיקן"))
-        #expect(T0145.has(model, "@״סביבה(\\.layoutDirection) var אויסלײג־ריכטונג"))
+        #expect(T0145.has(model, "@״סביבה(\\.dismiss) private var אַװעקשיקן"))
+        #expect(T0145.has(model, "@״סביבה(\\.layoutDirection) var אױסלײג־ריכטונג"))
         #expect(T0145.has(model, ".סביבה(\\.layoutDirection, .רעכטס־צו־לינקס)"))
-        #expect(T0145.has(try T0145.code(work.root.appending(path: "c/main.swift")), "[keyPath: \\.אויסלײג־ריכטונג]"))
+        #expect(T0145.has(try T0145.code(work.root.appending(path: "c/main.swift")), "[keyPath: \\.אױסלײג־ריכטונג]"))
     }
 
     @Test func aMemberTheFileDeclaresInAnExtensionStaysYiddish() throws {
@@ -191,8 +191,8 @@ enum T0156 {
 
                 """
             ], name: "ext", in: work)["main"] ?? []
-        #expect(T0145.has(code, "@״סביבה(\\.אַוועקשיקן) var טיטל"))
-        #expect(T0145.has(code, "\\״סביבה־ווערטן.אַוועקשיקן"))
+        #expect(T0145.has(code, "@״סביבה(\\.אַװעקשיקן) var טיטל"))
+        #expect(T0145.has(code, "\\״סביבה־װערטן.אַװעקשיקן"))
     }
 
     @Test func anOwnAttributeOfThatNameGivesNoRoot() throws {
@@ -210,7 +210,7 @@ enum T0156 {
 
                 """,
             ], name: "own", in: work)["main"] ?? []
-        #expect(T0145.has(code, "@״סביבה(\\.אַוועקשיקן) var טיטל"))
+        #expect(T0145.has(code, "@״סביבה(\\.אַװעקשיקן) var טיטל"))
     }
 
     // MARK: round trips
@@ -261,7 +261,7 @@ enum T0156 {
         #expect(T0145.has(main, "\\.self)"))
         // A member access that is not in a key path keeps the wrapper's name.
         #expect(T0145.has(main, ").צאָל)"))
-        #expect(T0145.has(main, "ווערטן.אויסלײג־ריכטונג == "))
+        #expect(T0145.has(main, "װערטן.אױסלײג־ריכטונג == "))
         let own = ["זײַט־צאָל", "טיטל", "עטיקעטן", "נאָמען"]
         #expect(T0156.keyPathRows(try work.text("report.tsv")).rows.allSatisfy { row in !own.contains { row.hasSuffix("\t" + $0) } })
     }

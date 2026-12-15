@@ -3,8 +3,8 @@
 import ביבליאָטעק
 
 @MainActor func tagged() -> some ״בליק { ״טעקסט("a").עטיקעט(1, אַרײַנרעכענען־אָפּציאָנעל: true) }
-@MainActor func tasked() -> some ״בליק { ״טעקסט("a").אויפֿגאַבע { } }
-@MainActor func both() -> some ״בליק { ״טעקסט("a").עטיקעט("b").אויפֿגאַבע(פֿאָרצוג: .background) { } }
+@MainActor func tasked() -> some ״בליק { ״טעקסט("a").אױפֿגאַבע { } }
+@MainActor func both() -> some ״בליק { ״טעקסט("a").עטיקעט("b").אױפֿגאַבע(פֿאָרצוג: .background) { } }
 print(type(of: tagged()))
 print(type(of: tasked()))
 print(type(of: both()))

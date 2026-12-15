@@ -17,10 +17,10 @@ struct ״בוך {
 }
 
 struct Panel {
-    @״סביבה(\.dismiss) private var אַוועקשיקן
-    @״סביבה(\.layoutDirection) var אויסלײג־ריכטונג
+    @״סביבה(\.dismiss) private var אַװעקשיקן
+    @״סביבה(\.layoutDirection) var אױסלײג־ריכטונג
 }
 
-@״הויפּט־אַקטיאָר func tilted() -> some ״בליק {
+@״הױפּט־אַקטיאָר func tilted() -> some ״בליק {
     ״טעקסט("a").סביבה(\.layoutDirection, .רעכטס־צו־לינקס)
 }
