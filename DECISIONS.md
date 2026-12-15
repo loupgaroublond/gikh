@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**58**) | (0/**0**) | (0/**1**) | (10/**59**) |
+| design | (10/**59**) | (0/**0**) | (0/**1**) | (10/**60**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**122**)* | *(0/**27**)* | *(1/**9**)* | *(11/**158**)* |
+| *All* | *(10/**123**)* | *(0/**27**)* | *(1/**9**)* | *(11/**159**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0158 by `tools/decisions_table.py`.
-In effect: 118 fully, 31 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0159 by `tools/decisions_table.py`.
+In effect: 119 fully, 31 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5378,4 +5378,39 @@ In effect: 118 fully, 31 partly, 9 not.
      with a warning, as it already does for a keyword's compound.
   4. The six proposed lock changes of the lane are approved by the reviewer as they stand and
      are locked when the fixes land.
+
+## D-0159 — The repair of task 0204 is in Yiddish to compiler, for member forms; the facts opt-out is not changed; when `fmt` counts two spellings as two names
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2), tentative, on questions of lanes t0204-tests,
+  t0204-impl and t0206-impl
+- **Tasks:** tasks 0204, 0206; follow-ups 0207, 0208, 0209
+- **Decision:**
+  1. **A label of a library member that has no wrapper is restored by B→C, not left untranslated
+     by English to Yiddish.** Mode B stays as Yiddish as it is. Where a member's base name stands
+     in English in Mode B and the target facts show no own declaration of that name with those
+     labels, B→C writes the English label and the fallback report gets a row of class
+     `untranslated` (a missing symbol; an example app with such a member fails its fallback
+     check). An own declaration keeps its Yiddish labels; where an own and a library member have
+     the same name and labels, the own one wins (a recorded limit).
+  2. **Member forms only** (`x.f(a: …)`, `x.f(a:)`, `.f(a: …)`). A bare call of an unwrapped free
+     function or of an unwrapped type's initializer stays refused by the compiler, as before: a
+     locked test (`T0145_2`) has such a call of an own type declared in another file under the
+     opt-out. Task 0207.
+  3. **`--no-target-facts` stays "empty facts"** (D-0116). A held test that expected a program
+     to compile under the opt-out had a wrong premise and was corrected by its author before
+     locking; the implementer's offer to change the opt-out was declined.
+  4. **For `gikh fmt` (D-0158 item 2), two spellings that come out alike are two names** when
+     both are declared in the file, or when both are spellings the build accepts. A spelling
+     that is only used and that the build refuses anyway is put right as before (a locked test
+     of part 2 requires it); a keyword typed another way never counts. `fmt` sees one file: a
+     file holding only a recorded variant is rewritten although another file declares both
+     spellings as two names. That case is silent and older than this work. Task 0208.
+  5. A held test that cannot pass on any implementation, or whose premise is wrong, is corrected
+     by the lane that wrote it, never by the implementer, and the correction is in a commit of
+     its own (two cases: `T0206_3` line 94; `T0204_2` `withoutTargetFactsToo`).
 
