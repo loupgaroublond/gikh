@@ -183,7 +183,8 @@ For each name, in this order:
    the program, so the result is the same on the first run and on every later one, with and
    without `--project`, and no dictionary-3 entry is added for the name (§5.2: a base left as
    written gets none). The entry's own name (`takeover`) is written as the compound and nothing is
-   said. The exit status does not change.
+   said. The exit status does not change. `to-hybrid` of a Mode A file, which runs A→B on its
+   way, prints the same lines (D-0160 item 2).
 5. **Written form.** A translated name is written in official spelling (every recorded variant
    rewritten, also inside a compound name such as `איז־אָפֿן`, where it cannot be read as a
    keyword), so the output holds no variant that `gikh verify` would report.

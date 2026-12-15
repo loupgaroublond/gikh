@@ -83,28 +83,41 @@ func fmtCommand(_ arguments: [String]) -> Int32 {
     for path in missing {
         printError("\(path):1:1: error: no such file or directory")
     }
+    // Every file is formatted before any is written: the files of one call are one program for
+    // the rule that fmt never joins two names (D-0158 item 2, D-0160 item 3).
+    var results: [(file: GikhFile, text: String, result: FormattedModeB)] = []
     for file in files {
         guard let text = readText(file.url) else {
             printError("\(file.display):1:1: error: not valid UTF-8")
             failed = true
             continue
         }
-        let formatted: String
         do {
-            let result = try ModeBFormatter.format(
-                text, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled)
-            // D-0158 item 2: fmt never joins two names. Both places are said, the file is left.
-            if printJoinedNames(result.joinedNames, file: file.display) {
-                failed = true
-                continue
-            }
-            printKeywordVariants(result, path: file.display)
-            formatted = result.text
+            results.append(
+                (file, text, try ModeBFormatter.format(text, spellings: SpellingTable.compiled, keywords: KeywordTable.compiled)))
         } catch {
             printError("\(file.display):\(error.position.line):\(error.position.column): error: \(error.message)")
             failed = true
-            continue
         }
+    }
+    // Two spellings that come out alike are two names somewhere in these files: both places are
+    // said and no file of the call is written.
+    let joined = ModeBFormatter.joinedNames(in: results.map { (file: $0.file.display, result: $0.result) })
+    if !joined.isEmpty {
+        for group in joined {
+            for place in group.places {
+                printError(
+                    "\(place.file ?? ""):\(place.position.line):\(place.position.column): error: \(group.message(at: place))")
+            }
+        }
+        if results.count > 1 {
+            printError("gikh: fmt: no file was changed: the files of one call are formatted together or not at all")
+        }
+        return 1
+    }
+    for (file, text, result) in results {
+        printKeywordVariants(result, path: file.display)
+        let formatted = result.text
         // Only a file whose bytes change is written.
         if Array(formatted.utf8) == Array(text.utf8) { continue }
         do {

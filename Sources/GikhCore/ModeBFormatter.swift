@@ -70,25 +70,36 @@ public struct FormattedModeB: Sendable {
     /// Every group of names that differ in the input and that `text` writes alike (D-0158 item 2),
     /// in input order of each group's first place (only from
     /// ``ModeBFormatter/format(_:spellings:keywords:)``, which can tell a declaration and a
-    /// keyword). `gikh fmt` writes no file that has one.
-    public let joinedNames: [JoinedNames]
+    /// keyword). `gikh fmt` writes no file of a call that has one; over several files:
+    /// ``ModeBFormatter/joinedNames(in:)``.
+    public var joinedNames: [JoinedNames] { ModeBFormatter.joinedNames(in: [(file: nil, result: self)]) }
+
+    /// The names of the file by spelling, for ``ModeBFormatter/joinedNames(in:)``; nil without a
+    /// keyword table.
+    let names: ModeBFormatter.FileNames?
 
     public init(
-        text: String, changes: [FormatChange], keywordVariants: [KeywordVariant] = [], removed: [RemovedMarker] = [],
-        joinedNames: [JoinedNames] = []
+        text: String, changes: [FormatChange], keywordVariants: [KeywordVariant] = [], removed: [RemovedMarker] = []
+    ) {
+        self.init(text: text, changes: changes, keywordVariants: keywordVariants, removed: removed, names: nil)
+    }
+
+    init(
+        text: String, changes: [FormatChange], keywordVariants: [KeywordVariant], removed: [RemovedMarker],
+        names: ModeBFormatter.FileNames?
     ) {
         self.text = text
         self.changes = changes
         self.keywordVariants = keywordVariants
         self.removed = removed
-        self.joinedNames = joinedNames
+        self.names = names
     }
 }
 
 /// Two or more names that are different in the input (exact scalars, the backticks around a name
 /// not counted) and that the official form writes as one (D-0158 item 2): by a final form, a
 /// removed invisible character, a presentation form, mark order or a recorded variant. Which
-/// spellings are names of their own: ``ModeBFormatter/joinedNames(input:repaired:spelled:formatted:spellings:keywords:)``. Formatting
+/// spellings are names of their own: ``ModeBFormatter/joinedNames(in:)``. Formatting
 /// such a file could change what the program means, so `gikh fmt` reports it and leaves the file.
 public struct JoinedNames: Hashable, Sendable {
     public struct Place: Hashable, Sendable {
@@ -97,6 +108,9 @@ public struct JoinedNames: Hashable, Sendable {
         /// The position of the name's first scalar where it is declared so, or else at the first
         /// place it is written so.
         public var position: TextPosition
+        /// The file the place is in, as given to ``ModeBFormatter/joinedNames(in:)``; nil for the
+        /// one file of ``FormattedModeB/joinedNames``.
+        public var file: String? = nil
     }
     /// What all of them would be written as.
     public var official: String
@@ -105,7 +119,10 @@ public struct JoinedNames: Hashable, Sendable {
 
     /// What `gikh fmt` says after `<file>:<line>:<column>: error: ` at `place`.
     public func message(at place: Place) -> String {
-        let others = places.filter { $0 != place }.map { "\"\(Self.visible($0.written))\" (\($0.position.line):\($0.position.column))" }
+        let others = places.filter { $0 != place }.map { other in
+            let file = other.file != place.file ? (other.file.map { $0 + ":" } ?? "") : ""
+            return "\"\(Self.visible(other.written))\" (\(file)\(other.position.line):\(other.position.column))"
+        }
         return "formatting would join two names: \"\(Self.visible(place.written))\" and \(others.joined(separator: ", ")) "
             + "would both be written \"\(official)\"; the file is left as it is"
     }
@@ -168,6 +185,7 @@ public enum ModeBFormatter {
         let repaired = try lexForFormatting(text, strict: !spellings.isSpelling)
         let spelled = spell(repaired.lexed.tokens, spellings: spellings, keywords: keywords)
         let formatted = annotate(spelled.bareTokens)
+        let names = fileNames(input: text, repaired: repaired, spelled: spelled, spellings: spellings, keywords: keywords)
         return FormattedModeB(
             text: formatted,
             changes: spelled.changes.map { FormatChange(kind: $0.kind, position: repaired.inputPosition(of: $0.position)) },
@@ -177,30 +195,36 @@ public enum ModeBFormatter {
                 return variant
             },
             removed: repaired.removed,
-            joinedNames: joinedNames(
-                input: text, repaired: repaired, spelled: spelled, formatted: formatted, spellings: spellings, keywords: keywords))
+            names: names)
     }
 
-    /// The names of the input that differ there and are written alike in `formatted` (D-0158
-    /// item 2). A name is a whole `word` token, compared without its backticks, wherever it stands
-    /// in the file: scopes are not looked at. Two spellings that come out alike are two names when
-    ///
-    /// - both are declared in the file (a variable, function, type, case, parameter, label, …, as
-    ///   ``ModeBParser`` reads the formatted text), or
-    /// - both are spellings the build accepts (they differ by a recorded variant only), so a
-    ///   program that builds today may hold both, declared here or elsewhere.
-    ///
-    /// A spelling that is only used, and that the build refuses as written (an invisible character
-    /// inside it, a last letter not in final form, a presentation form), is the same name typed
-    /// carelessly: it is put right, as before. A word that comes out as a keyword's word outside
-    /// backticks (alone, or with the `#` directly before it) is never counted: that is the keyword
-    /// typed another way (D-0152 item 3).
-    static func joinedNames(
-        input text: String, repaired: RepairedLexing, spelled: Spelled, formatted: String, spellings: SpellingTable,
-        keywords: KeywordTable
-    ) -> [JoinedNames] {
+    /// One spelling of a name in one file: what ``joinedNames(in:)`` compares.
+    struct NameSpelling: Sendable {
+        var written: [Unicode.Scalar]
+        /// Token indices (among the tokens that are not markers) and the input position of the
+        /// name there.
+        var places: [(token: Int, position: TextPosition)]
+        /// Nothing removed, already normalized, final letters right: the build takes it as typed.
+        var acceptedByTheBuild: Bool
+    }
+
+    /// Every name of one file by the spelling the result writes it in: for each official spelling
+    /// (in input order of first use) the different spellings of the input. A word that comes out
+    /// as a keyword's word outside backticks (alone, or with the `#` directly before it) is left
+    /// out: that is the keyword typed another way (D-0152 item 3).
+    struct FileNames: Sendable {
+        var order: [[Unicode.Scalar]] = []
+        var groups: [[Unicode.Scalar]: [NameSpelling]] = [:]
+        var tokenCount = 0
+        var keywords: KeywordTable?
+    }
+
+    static func fileNames(
+        input text: String, repaired: RepairedLexing, spelled: Spelled, spellings: SpellingTable, keywords: KeywordTable
+    ) -> FileNames {
         let tokens = repaired.lexed.tokens.filter { $0.kind != .marker }
-        guard !spelled.changes.isEmpty || !repaired.removed.isEmpty, tokens.count == spelled.bareTokens.count else { return [] }
+        var names = FileNames(tokenCount: tokens.count, keywords: keywords)
+        guard tokens.count == spelled.bareTokens.count else { return names }
         let input = Array(text.unicodeScalars)
         var keywordWords = Set<[Unicode.Scalar]>()
         for row in keywords.rows { keywordWords.insert(Array(row.yiddish.unicodeScalars)) }
@@ -208,14 +232,6 @@ public enum ModeBFormatter {
             if scalars.count >= 2, scalars.first == "`", scalars.last == "`" { return (Array(scalars.dropFirst().dropLast()), true) }
             return (scalars, false)
         }
-        struct Spelling {
-            var written: [Unicode.Scalar]
-            /// Token indices (into `tokens`) and the input position of the name there.
-            var places: [(token: Int, position: TextPosition)]
-            var acceptedByTheBuild: Bool
-        }
-        var order: [[Unicode.Scalar]] = []
-        var groups: [[Unicode.Scalar]: [Spelling]] = [:]
         for (k, token) in tokens.enumerated() where token.kind == .word && token.range.end.offset > token.range.start.offset {
             let from = repaired.inputOffsets[token.range.start.offset]
             let to = repaired.inputOffsets[token.range.end.offset - 1] + 1
@@ -235,11 +251,10 @@ public enum ModeBFormatter {
                 written.backticked
                 ? TextPosition(offset: start.offset + 1, utf8Offset: start.utf8Offset + 1, line: start.line, column: start.column + 1)
                 : start
-            if groups[official.name] == nil { order.append(official.name) }
-            if let index = groups[official.name]?.firstIndex(where: { $0.written == written.name }) {
-                groups[official.name]![index].places.append((k, position))
+            if names.groups[official.name] == nil { names.order.append(official.name) }
+            if let index = names.groups[official.name]?.firstIndex(where: { $0.written == written.name }) {
+                names.groups[official.name]![index].places.append((k, position))
             } else {
-                // What the build accepts: nothing removed, already normalized, final letters right.
                 let lexedName = bare(Array(token.text.unicodeScalars)).name
                 let accepted =
                     lexedName == written.name && spellWord(lexedName, spellings: .none).scalars == lexedName
@@ -248,43 +263,91 @@ public enum ModeBFormatter {
                         guard let final = finalForm(typed) else { return false }
                         return spellings.official(forVariantScalars: final).map { Array($0.unicodeScalars) != typed } ?? true
                     }
-                groups[official.name, default: []].append(
-                    Spelling(written: written.name, places: [(k, position)], acceptedByTheBuild: accepted))
+                names.groups[official.name, default: []].append(
+                    NameSpelling(written: written.name, places: [(k, position)], acceptedByTheBuild: accepted))
+            }
+        }
+        return names
+    }
+
+    /// The names that differ in the inputs and that the results write alike (D-0158 item 2), over
+    /// the files of one `gikh fmt` call taken as one program (D-0160 item 3). A name is a whole
+    /// `word` token, compared without its backticks, wherever it stands in whichever file: scopes
+    /// are not looked at. Two spellings that come out alike are two names when
+    ///
+    /// - both are declared (a variable, function, type, case, parameter, label, …, as
+    ///   ``ModeBParser`` reads the formatted text), in one file or in two, or
+    /// - both are spellings the build accepts (they differ by a recorded variant only), so a
+    ///   program that builds today may hold both, declared anywhere.
+    ///
+    /// A spelling that is only used, and that the build refuses as written (an invisible character
+    /// inside it, a last letter not in final form, a presentation form), is the same name typed
+    /// carelessly: it is put right, as before. Each place carries the `file` label given. Results
+    /// of ``format(_:spellings:)`` (no keyword table) take no part.
+    public static func joinedNames(in files: [(file: String?, result: FormattedModeB)]) -> [JoinedNames] {
+        struct Spelling {
+            var written: [Unicode.Scalar]
+            var accepted: Bool
+            var places: [(file: Int, token: Int, position: TextPosition)]
+        }
+        var order: [[Unicode.Scalar]] = []
+        var groups: [[Unicode.Scalar]: [Spelling]] = [:]
+        for (f, entry) in files.enumerated() {
+            guard let names = entry.result.names else { continue }
+            for official in names.order {
+                if groups[official] == nil { order.append(official) }
+                for spelling in names.groups[official] ?? [] {
+                    let places = spelling.places.map { (file: f, token: $0.token, position: $0.position) }
+                    if let index = groups[official]?.firstIndex(where: { $0.written == spelling.written }) {
+                        groups[official]![index].places.append(contentsOf: places)
+                        // The same scalars are accepted by the build in every file or in none.
+                    } else {
+                        groups[official, default: []].append(
+                            Spelling(written: spelling.written, accepted: spelling.acceptedByTheBuild, places: places))
+                    }
+                }
             }
         }
         let candidates = order.filter { (groups[$0]?.count ?? 0) >= 2 }
         guard !candidates.isEmpty else { return [] }
 
-        // The declarations of the formatted text, as indices into `tokens` (fmt keeps the order
-        // and number of the tokens that are not markers).
-        var declared = Set<Int>()
-        if let parsed = try? ModeBParser.parse(formatted, keywords: keywords),
-            let relexed = try? lexer.lex(formatted).tokens.filter({ $0.kind != .marker }), relexed.count == tokens.count
-        {
-            var indexAtOffset: [Int: Int] = [:]
-            for (k, token) in relexed.enumerated() where token.kind == .word { indexAtOffset[token.range.start.offset] = k }
-            for name in parsed.names where name.occurrence == .declaration {
-                if let k = indexAtOffset[name.range.start.offset] { declared.insert(k) }
+        // The declarations of each file that holds a candidate, as token indices (fmt keeps the
+        // order and number of the tokens that are not markers).
+        var declared: [Int: Set<Int>] = [:]
+        func isDeclared(_ place: (file: Int, token: Int, position: TextPosition)) -> Bool {
+            if declared[place.file] == nil {
+                var found = Set<Int>()
+                let result = files[place.file].result
+                if let names = result.names, let keywords = names.keywords,
+                    let parsed = try? ModeBParser.parse(result.text, keywords: keywords),
+                    let relexed = try? lexer.lex(result.text).tokens.filter({ $0.kind != .marker }),
+                    relexed.count == names.tokenCount
+                {
+                    var indexAtOffset: [Int: Int] = [:]
+                    for (k, token) in relexed.enumerated() where token.kind == .word { indexAtOffset[token.range.start.offset] = k }
+                    for name in parsed.names where name.occurrence == .declaration {
+                        if let k = indexAtOffset[name.range.start.offset] { found.insert(k) }
+                    }
+                }
+                declared[place.file] = found
             }
+            return declared[place.file]?.contains(place.token) ?? false
         }
         var result: [JoinedNames] = []
         for official in candidates {
             let spellings = groups[official] ?? []
-            let declaredOnes = spellings.filter { $0.places.contains { declared.contains($0.token) } }
-            let accepted = spellings.filter(\.acceptedByTheBuild)
-            // The spellings that are names of their own, in input order.
-            let names = spellings.filter { spelling in
-                (declaredOnes.count >= 2 && declaredOnes.contains { $0.written == spelling.written })
-                    || (accepted.count >= 2 && spelling.acceptedByTheBuild)
+            let declaredPlace = spellings.map { spelling in spelling.places.first(where: isDeclared) }
+            let declaredCount = declaredPlace.filter { $0 != nil }.count
+            let acceptedCount = spellings.filter(\.accepted).count
+            var places: [JoinedNames.Place] = []
+            for (index, spelling) in spellings.enumerated()
+            where (declaredCount >= 2 && declaredPlace[index] != nil) || (acceptedCount >= 2 && spelling.accepted) {
+                let place = declaredPlace[index] ?? spelling.places[0]
+                places.append(
+                    JoinedNames.Place(
+                        written: HebrewText.string(spelling.written), position: place.position, file: files[place.file].file))
             }
-            guard names.count >= 2 else { continue }
-            result.append(
-                JoinedNames(
-                    official: HebrewText.string(official),
-                    places: names.map { spelling in
-                        let place = spelling.places.first { declared.contains($0.token) } ?? spelling.places[0]
-                        return JoinedNames.Place(written: HebrewText.string(spelling.written), position: place.position)
-                    }))
+            if places.count >= 2 { result.append(JoinedNames(official: HebrewText.string(official), places: places)) }
         }
         return result
     }
@@ -764,37 +827,28 @@ public enum BuildForm {
     /// an entry's word typed with a final letter. Nil if there is none. A word of one letter keeps
     /// its letter (D-0156 item 1).
     ///
-    /// `marks` says which words are marked: a table generated from the lexicon holds, for each
-    /// marked entry, the row (the word typed with a final letter → the word as the entry spells
-    /// it), and only such a row excuses a word. The build tools pass the compiled table. The build
-    /// form still rewrites nothing: this is a refusal, not a repair. Throws the lexer's error.
+    /// `marks` is the spelling table `gikh fmt` formats with (the compiled one for the build
+    /// tools); a table generated from the lexicon holds, for each marked entry, the row (the word
+    /// typed with a final letter → the word as the entry spells it). The check is `fmt`'s own
+    /// step 2 with `marks` and `keywords` (D-0160 item 1): a word is refused only if `fmt` would
+    /// rewrite it, and `official` is what `fmt` writes; so a recorded variant of a keyword's word
+    /// that `fmt` keeps as a name is accepted, and a recorded variant that ends in a bare letter
+    /// is refused with its recorded official spelling. The build form still rewrites nothing:
+    /// this is a refusal, not a repair. Throws the lexer's error.
     public static func firstWordNotInFinalForm(
-        _ text: String, marks: SpellingTable = .compiled
+        _ text: String, marks: SpellingTable = .compiled, keywords: KeywordTable = .compiled
     ) throws(ModeBError) -> WordNotInFinalForm? {
-        for token in try ModeBFormatter.lexer.lex(text).tokens where token.kind == .word {
-            let scalars = Array(token.text.unicodeScalars)
-            for range in HebrewText.wordRanges(scalars) {
-                let typed = Array(scalars[range])
-                let official: [Unicode.Scalar]
-                if let final = ModeBFormatter.finalForm(typed) {
-                    if let marked = marks.official(forVariantScalars: final), Array(marked.unicodeScalars) == typed { continue }
-                    official = final
-                } else if let marked = marks.official(forVariantScalars: typed).map({ Array($0.unicodeScalars) }),
-                    ModeBFormatter.finalForm(marked) == typed
-                {
-                    // The other way round: a marked entry's word typed with a final letter.
-                    official = marked
-                } else {
-                    continue
-                }
-                let start = token.range.start
-                let utf8 = scalars[..<range.lowerBound].reduce(0) { $0 + UTF8.width($1) }
-                return WordNotInFinalForm(
-                    written: HebrewText.string(typed), official: HebrewText.string(official),
-                    position: TextPosition(
-                        offset: start.offset + range.lowerBound, utf8Offset: start.utf8Offset + utf8, line: start.line,
-                        column: start.column + range.lowerBound))
-            }
+        // Exactly what `gikh fmt` would do with each word (D-0160 item 1): the same step 2, with
+        // the same tables. Only its rewrites of a last letter are refused here; a word it leaves
+        // (a keyword's recorded variant kept as a name) is not, and the official form named is
+        // the one it writes (`טיפּ` for the recorded variant `טיפ`, not `טיף`).
+        let tokens = try ModeBFormatter.lexer.lex(text).tokens
+        for change in ModeBFormatter.spell(tokens, spellings: marks, keywords: keywords).changes {
+            guard case .spellingVariant(let variant, let official) = change.kind else { continue }
+            let typed = Array(variant.unicodeScalars)
+            guard ModeBFormatter.finalForm(typed) != nil || ModeBFormatter.finalForm(Array(official.unicodeScalars)) == typed
+            else { continue }
+            return WordNotInFinalForm(written: variant, official: official, position: change.position)
         }
         return nil
     }

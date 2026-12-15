@@ -413,8 +413,14 @@ for that file, prints one line per place on standard error,
 <file>:<line>:<column>: error: formatting would join two names: "בלאנ" and "בלאן" (2:6) would both be written "בלאן"; the file is left as it is
 ```
 
-(an invisible character in a name is shown as `<U+200B>`), and exits 1; the other files of the
-call are still formatted. `gikh fmt -` writes nothing to standard output. `to-yiddish` and
+(an invisible character in a name is shown as `<U+200B>`; a place in another file of the call is
+shown as `(<file>:<line>:<column>)`), and exits 1. **The files of one `gikh fmt` call are one
+program** (D-0160 item 3): every file is formatted before any is written, the names of all of
+them are compared together (`ModeBFormatter.joinedNames(in:)`), and if there is one such group
+anywhere, **no file of the call is written**, not even one that holds neither spelling or is
+only unformatted. One more line then says so
+(`gikh: fmt: no file was changed: the files of one call are formatted together or not at all`).
+`gikh fmt -` writes nothing to standard output. `to-yiddish` and
 `to-english` of a Mode B file, which format on their way, print the same lines, write no output
 for that file and exit 1. The person decides which name is meant and types it so.
 
@@ -423,11 +429,13 @@ What counts as two names (the decision names no rule; this one is the implemente
 
 - A name is a whole `word` token, compared by exact scalars without its backticks, anywhere in
   the file. Scopes are not looked at: two local names of two functions count.
-- Two spellings that come out alike are two names when **both are declared in the file** (a
-  variable, function, type, case, parameter, argument label, generic parameter …: the
-  occurrences `ModeBParser` reads as declarations in the formatted text), or when **both are
-  spellings the build accepts** (they differ by a recorded variant only, §7), since a program
-  that builds today may hold both, declared in this file or in another.
+- Two spellings that come out alike are two names when **both are declared** (a variable,
+  function, type, case, parameter, argument label, generic parameter …: the occurrences
+  `ModeBParser` reads as declarations in the formatted text), in one file or in two files of the
+  call; or when **both are spellings the build accepts** (they differ by a recorded variant only,
+  §7), wherever they stand in the files of the call, since a program that builds today may hold
+  both. A statement label and the name in an `import` are not declarations for this rule (a
+  label joined with another is refused by Swift afterwards).
 - A spelling that is only used, never declared, and that the build refuses as written (an
   invisible character inside it, a last letter not in final form, a presentation form) is the
   same name typed carelessly. It is put right as before. So a file that declares `אבגד` once and
@@ -435,12 +443,13 @@ What counts as two names (the decision names no rule; this one is the implemente
 - A word that comes out as a keyword's word outside backticks (alone, or with the `#` directly
   before it) is never counted: `אינ` beside `אין` is the keyword typed two ways (D-0152 item 3).
 
-Limits: names in two files of one module that `fmt` would write alike are not seen (each file is
-formatted alone), unless both spellings stand in one file. So a file that holds only a recorded
-variant is rewritten even when another file of the target declares the variant and the official
-spelling as two names (that other file is refused); and a careless spelling used in one file and
-declared so in another is put right in both. `format(_:spellings:)` without a keyword table lists
-nothing.
+Limits: files formatted in separate calls are not seen together. `gikh fmt main.gikh` alone
+rewrites a recorded variant in it even when another file of the target declares the variant and
+the official spelling as two names; give `fmt` the directory. Files of two unrelated programs
+given in one call are treated as one program. `format(_:spellings:)` without a keyword table
+lists nothing. A name spelled like a keyword without its final letter (`אינ`) is made the keyword
+by `fmt` (the fourth point above); as a variable's name the file then no longer parses, and the
+name must be renamed or put in backticks by hand: nothing tells the person so but the compiler.
 
 ### 3.6 ״ and `"`
 
@@ -503,7 +512,7 @@ The reference implementation confirms it on 33 lexable W03/W04 fixtures and all 
   is deleted and the error is thrown, so `BuildForm.firstDifference`, `transpile-for-build` and
   `compile` refuse the file as before.
 - *When deleting would join two names* (the name with the character and the name without it are
-  both declared in the file), nothing is deleted and the file is left: §3.5a.
+  both declared, in the files of the call), nothing is deleted and no file is written: §3.5a.
 
 ### 4.2 The repairing lexer (new API, for `verify`)
 
@@ -813,15 +822,21 @@ table. Reasons:
 
 ### 7.1 The last letter of a word (D-0158 item 1)
 
-After the check above, the build tools call `BuildForm.firstWordNotInFinalForm(text)` (marks from
-the compiled spelling table). It returns the first Yiddish word in code (`HebrewText.wordRanges`
-of every `word` token: names, keyword words, backticked words, the word after `#`, words in an
-interpolation; never string text, comments or regex literals) that
+After the check above, the build tools call `BuildForm.firstWordNotInFinalForm(text)` (the
+compiled spelling and keyword tables). **It is `fmt`'s own step 2** (§3.2, §3.5:
+`ModeBFormatter.spell` with those tables), so the build and `fmt` agree by construction
+(D-0160 item 1): it returns the first Yiddish word in code (names, keyword words, backticked
+words, the word after `#`, words in an interpolation; never string text, comments or regex
+literals) that `fmt` would rewrite and that
 
-- has two letters or more and ends in a bare כ מ נ פ צ, unless it is exactly the official
-  spelling of a lexicon entry marked `non-final: true` (the table's row for that entry, §9, maps
-  the word typed with a final letter back to it); or
-- is such a marked entry's word typed with a final letter (`קם` for a marked `קמ`).
+- has two letters or more and ends in a bare כ מ נ פ צ; or
+- is the word of an entry marked `non-final: true` typed with a final letter (`קם` for a marked
+  `קמ`; the table's row for that entry, §9).
+
+The official form it names is the one `fmt` writes: `נעץ` for `נעצ`, but `טיפּ` for `טיפ`, which
+is a recorded variant. A word `fmt` leaves is never refused: the official spelling of a marked
+entry, and a recorded variant of a keyword's word that `fmt` keeps as a name (D-0045; today
+`מיטטיפ`, in backticks or not). What `verify` passes and `fmt` leaves unchanged, the build takes.
 
 A word of one letter keeps its letter (D-0156 item 1), also inside a longer name (`נעץ־מ`). On a
 find they write nothing and exit 1 with
@@ -958,8 +973,8 @@ gikh compile …                     unchanged arguments; build-form check first
   failed, 64 for usage. No `--check`: `gikh verify` is the check. (Implementation: a path that
   does not exist gets `<path>:1:1: error: no such file or directory` on standard error and makes
   the exit status 1; the other files are still formatted.)
-  A file in which formatting would join two names (§3.5a) is left alone too, with one error
-  line per place.
+  If formatting would join two names anywhere in the files of the call (§3.5a), no file of the
+  call is written; one error line per place.
 - **`gikh fmt -`**: reads standard input, writes the result to standard output (keyword-variant
   warnings as above on standard error, with `<stdin>` as the file); on an error
   writes nothing to standard output, the error line (with `<stdin>` as the file) to standard

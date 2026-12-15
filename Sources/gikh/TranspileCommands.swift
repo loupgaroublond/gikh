@@ -225,13 +225,15 @@ private func setup(_ options: TranspileOptions) -> Setup? {
                 printError("\(file.path):\(line):1: error: the word \(word.word) is not in the lexicon")
             }
             if !missing.isEmpty { return nil }
-            // D-0144 item 2: a name written like a compound entry of the lexicon reads back as that
-            // entry's English word. Reported; the entry itself keeps the round trip, so it goes on.
-            for clash in LexiconCheck.namesWrittenLikeCompoundEntries(
+            // D-0144 item 2, D-0160 item 4: a name the dictionary writes like a compound entry of the
+            // lexicon reads back as that entry's English word, so Mode B would hold two English
+            // names as one Yiddish name. Refused: nothing is converted.
+            let clashes = LexiconCheck.namesWrittenLikeCompoundEntries(
                 in: project, lexicon: lexicon, spellings: spellings, keywords: KeywordTable.compiled)
-            {
-                printError("\(file.path):\(clash.entry.location?.line ?? 1): warning: \(clash.message)")
+            for clash in clashes {
+                printError("\(file.path):\(clash.entry.location?.line ?? 1): error: \(clash.message)")
             }
+            if !clashes.isEmpty { return nil }
             projectText = text
         }
     }
@@ -626,6 +628,9 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
             do {
                 let result = try AToB.transpile(text, module: setup.module, dictionaries: setup.dictionaries)
                 for warning in result.warnings { printError(warning.line(file: file.display)) }
+                // The names kept English because of a compound entry, as `to-yiddish` says them
+                // (D-0160 item 2).
+                for collision in result.compoundCollisions { printError(collision.line(file: file.display)) }
                 modeB = result.text
                 gikhPath = outputURL(for: file, in: output, extension: "gikh").path
             } catch {

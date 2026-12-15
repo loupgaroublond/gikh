@@ -467,13 +467,16 @@ whole name `[.unsupportedName]`, returned unchanged.
   step 4a): it stays English, with a warning at every place it stands, on every run, whatever
   kind of name it is (local, global, a label, a member, a type, a case, a generic parameter).
   The same holds when the compound stands inside a longer name (`countThroughFall`).
-- A name that an entry of the project dictionary writes so by hand is not changed by A→B (the
-  entry is the person's choice and B→A reads it back by the entry).
-  `LexiconCheck.namesWrittenLikeCompoundEntries` finds such entries, and `to-yiddish`,
-  `to-english` and `to-hybrid` print for each, on standard error, without changing the exit
-  status:
-  `<dictionary>:<line>: warning: "<english>" is written <yiddish>, which holds a compound entry of the lexicon and reads back as "<other english>"`.
-  What Mode B then holds when the entry's own name stands in the same scope is not checked.
+- **A project dictionary entry that writes a name so by hand is an error** (D-0160 item 4): it
+  maps a second English name onto the Yiddish of the lexicon's compound entry, and a program that
+  holds both names would mean something else. `LexiconCheck.namesWrittenLikeCompoundEntries`
+  finds such entries (a base name or a label; the compound alone or inside a longer name), and
+  `to-yiddish`, `to-english` and `to-hybrid` given that `--project` print for each, on standard
+  error,
+  `<dictionary>:<line>: error: "<english>" is written <yiddish>, which holds a compound entry of the lexicon and reads back as "<other english>"`,
+  convert nothing and exit 1, whatever the program holds. An entry for the compound's own English
+  name written as the compound is no error. `transpile-for-build` and `compile` take no project
+  dictionary.
 - `gikh lexicon --check` does not report a compound entry whose words are entries of their own;
   that is no conflict in the lexicon, only in a program that uses both names.
 

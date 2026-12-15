@@ -1,0 +1,74 @@
+$ swift test   (failed tests, failed suites, summary; 2026-12-15)
+✘ Suite T0157_1_ProtocolStatics failed after 116.670 seconds with 14 issues.
+✘ Suite T0157_2_ProtocolStaticsRun failed after 116.673 seconds with 14 issues.
+✘ Suite T0157_3_Forms failed after 116.670 seconds with 7 issues.
+✘ Suite T0157_4_Library failed after 116.670 seconds with 2 issues.
+✘ Suite T0158_1_ModifyAccessors failed after 116.670 seconds with 17 issues.
+✘ Suite T0158_2_ModifyRun failed after 116.671 seconds with 12 issues.
+✘ Suite T0158_3_Library failed after 116.672 seconds with 10 issues.
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() failed after 116.638 seconds with 3 issues.
+✘ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() failed after 116.638 seconds with 2 issues.
+✘ Test aProtocolWithoutAssociatedTypesHasNoRequirement() failed after 116.638 seconds with 1 issue.
+✘ Test aSettablePropertyHasGetSetAndModify(_:) with 5 test cases failed after 116.639 seconds with 5 issues.
+✘ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() failed after 116.638 seconds with 1 issue.
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) with 3 test cases failed after 116.638 seconds with 3 issues.
+✘ Test aSubscriptWithGetAndSetHasModifyToo() failed after 116.639 seconds with 1 issue.
+✘ Test everySetHasItsModifyAndNothingElseHasOne() failed after 116.639 seconds with 10 issues.
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() failed after 116.642 seconds with 3 issues.
+✘ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() failed after 116.639 seconds with 1 issue.
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) with 2 test cases failed after 116.641 seconds with 12 issues.
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) with 2 test cases failed after 116.643 seconds with 14 issues.
+✘ Test everyWrapperReferencesWhatTheEnglishReferences() failed after 116.640 seconds with 1 issue.
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() failed after 116.638 seconds with 5 issues.
+✘ Test run with 1231 tests in 178 suites failed after 251.515 seconds with 76 issues.
+✘ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() failed after 116.642 seconds with 1 issue.
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) with 2 test cases failed after 116.642 seconds with 6 issues.
+✘ Test theExpectedWrapperHasNoViolation() failed after 116.638 seconds with 1 issue.
+✘ Test theGeneratedWrapperIsTheExpectedFile() failed after 116.639 seconds with 2 issues.
+✘ Test theSubscriptWithADefaultYieldsTheOriginalsElement() failed after 116.639 seconds with 1 issue.
+✘ Test theThreeStatementsAreAForwardingFunctionBody() failed after 116.638 seconds with 1 issue.
+✘ Test theThreeStatementsAreAForwardingGetter() failed after 116.637 seconds with 2 issues.
+✘ Test run with 1231 tests in 178 suites failed after 251.515 seconds with 76 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)
+
+$ regress.sh: to-english, to-yiddish, fmt, to-hybrid per app
+cli Sources to-english exit 0 0 warnings; 0 ambiguous places
+cli Sources: Mode A identical to the original (7 files)
+cli Sources to-yiddish exit 0
+cli Sources fmt exit 0
+cli Sources: Mode B identical to the committed .gikh (7 files)
+cli to-hybrid exit 0 (14 files)
+swiftui Sources to-english exit 0 0 warnings; 0 ambiguous places
+swiftui Sources: Mode A identical to the original (8 files)
+swiftui Sources to-yiddish exit 0
+swiftui Sources fmt exit 0
+swiftui Sources: Mode B identical to the committed .gikh (8 files)
+swiftui to-hybrid exit 0 (16 files)
+charts Sources to-english exit 0 0 warnings; 0 ambiguous places
+charts Sources: Mode A identical to the original (8 files)
+charts Sources to-yiddish exit 0
+charts Sources fmt exit 0
+charts Sources: Mode B identical to the committed .gikh (8 files)
+charts Sources: project dictionary unchanged
+charts to-hybrid exit 0 (16 files)
+swiftdata Sources to-english exit 0 0 warnings; 0 ambiguous places
+swiftdata Sources: Mode A identical to the original (10 files)
+swiftdata Sources to-yiddish exit 0
+swiftdata Sources fmt exit 0
+swiftdata Sources: Mode B identical to the committed .gikh (10 files)
+swiftdata Sources: project dictionary unchanged
+swiftdata to-hybrid exit 0 (20 files)
+viewer Sources to-english exit 0 0 warnings; 0 ambiguous places
+viewer Sources: Mode A identical to the original (9 files)
+viewer Sources to-yiddish exit 0
+viewer Sources fmt exit 0
+viewer Sources: Mode B identical to the committed .gikh (9 files)
+viewer Sources: project dictionary unchanged
+viewer Harness to-english exit 0 0 warnings; 0 ambiguous places
+viewer Harness: Mode A identical to the original (1 files)
+viewer Harness to-yiddish exit 0
+viewer Harness fmt exit 0
+viewer Harness: Mode B identical to the committed .gikh (1 files)
+viewer Harness: project dictionary unchanged
+viewer to-hybrid exit 0 (18 files)
