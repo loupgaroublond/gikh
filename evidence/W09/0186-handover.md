@@ -1,5 +1,7 @@
 # Spelling pass, part 1 (tasks 0186, 0187): handover
 
+**Superseded by `evidence/W09/0186-spelling-report.md`** (the second lane finished the brief).
+
 Written by the implementation lane when its context ran out. The pass is **not finished**. No locked
 file has been changed yet (`python3 -I scripts/testlock.py verify`: 1226 files verified).
 

@@ -1,0 +1,26 @@
+# swift test at symrklsr: failing test functions
+aModifyAccessorThatYieldsTheSettersTargetForwards()
+aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType()
+aProtocolWithoutAssociatedTypesHasNoRequirement()
+aSettablePropertyHasGetSetAndModify(_:)
+aStaticFunctionGoesThroughTheProtocolWithItsArguments()
+aStaticPropertyGoesThroughTheProtocol(_:)
+aSubscriptWithGetAndSetHasModifyToo()
+everySetHasItsModifyAndNothingElseHasOne()
+everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes()
+everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm()
+everyWrapperCountsAndCopiesAsItsOriginal(optimized:)
+everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:)
+everyWrapperReferencesWhatTheEnglishReferences()
+exactlyTheSevenWrappersOfThatShapeHaveTheForm()
+run
+theCompoundAssignmentReferencesWhatTheEnglishReferences()
+theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:)
+theExpectedWrapperHasNoViolation()
+theGeneratedWrapperIsTheExpectedFile()
+theSubscriptWithADefaultYieldsTheOriginalsElement()
+theThreeStatementsAreAForwardingFunctionBody()
+theThreeStatementsAreAForwardingGetter()
+✘ Test run with 1126 tests in 162 suites failed after 21.728 seconds with 76 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)

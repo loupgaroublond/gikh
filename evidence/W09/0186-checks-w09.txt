@@ -1,0 +1,50 @@
+PASS W06.6
+PASS W09.0
+PASS W09.0b
+PASS W09.1
+PASS W09.13
+PASS W09a.1
+PASS W09a.10
+FAIL W09a.11 — W09a.11: 15 source lines resolve to other declarations in Mode C than in Mode A; first: Commands:145 resolves differently (Mode A: -; Mode C: #Optional.none!enumelt)
+PASS W09a.12
+FAIL W09a.3 — Examples/cli/mode-a.sha256 differs from evidence/W09/cli/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09a.2's evidence (§1.4)
+PASS W09a.4
+PASS W09a.5
+PASS W09a.6
+PASS W09a.7
+PASS W09b.1
+FAIL W09b.10 — W09x.10: 1 problems; first: 3 report rows name no Latin token of Mode C; first: Styling:29: keyPath
+FAIL W09b.11 — W09b.11: 10 source lines resolve to other declarations in Mode C than in Mode A; first: ContentView:72 resolves differently (Mode A: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Material>.bar.getter : SwiftUI.Material; Mode C: static SwiftUI.Mater
+FAIL W09b.12 — W09b.12: 2 requirements are witnessed differently in Mode C; first: the conformance <Content where Content : View> SectionCard<Content>: View module App exists only in Mode A
+FAIL W09b.3 — Examples/swiftui/mode-a.sha256 differs from evidence/W09/swiftui/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09b.2's evidence (§1.4)
+PASS W09b.4
+PASS W09b.5
+PASS W09b.6
+PASS W09b.7
+PASS W09c.1
+FAIL W09c.10 — W09x.10: 1 problems; first: 5 report rows name no Latin token of Mode C; first: ExplorerScreen:35: keyPath
+FAIL W09c.11 — W09c.11: 23 source lines resolve to other declarations in Mode C than in Mode A; first: ComparisonScreen:19 resolves differently (Mode A: #MonthlyAverage.month; Mode C: #MonthlyAverage.חודש)
+PASS W09c.12
+FAIL W09c.3 — Examples/charts/mode-a.sha256 differs from evidence/W09/charts/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09c.2's evidence (§1.4)
+PASS W09c.4
+PASS W09c.5
+PASS W09c.6
+PASS W09c.7
+PASS W09d.1
+FAIL W09d.10 — W09x.10: 1 problems; first: 1 report rows name no Latin token of Mode C; first: LibraryStore:37: for
+FAIL W09d.11 — W09d.11: 8 source lines resolve to other declarations in Mode C than in Mode A; first: BookDetailView:35 resolves differently (Mode A: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color; Mode C: static SwiftUI.Color.red
+PASS W09d.12
+FAIL W09d.3 — Examples/swiftdata/mode-a.sha256 differs from evidence/W09/swiftdata/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09d.2's evidence (§1.4)
+PASS W09d.4
+PASS W09d.5
+PASS W09d.6
+PASS W09d.7
+PASS W09e.1
+PASS W09e.10
+FAIL W09e.11 — W09e.11: 8 source lines resolve to other declarations in Mode C than in Mode A; first: FileTree:24 resolves differently (Mode A: -; Mode C: #Optional.none!enumelt)
+PASS W09e.12
+FAIL W09e.3 — Examples/viewer/mode-a.sha256 differs from evidence/W09/viewer/mode-a-sources.sha256: the committed .gikh is not the original that was seen running; redo W09e.2's evidence (§1.4)
+PASS W09e.4
+FAIL W09e.5 — the English scan of Examples/viewer finds Latin letters: 51 Latin-letter tokens in 10 files (first: Harness/main.gikh:1:6: Command (comment))
+PASS W09e.6
+PASS W09e.7
