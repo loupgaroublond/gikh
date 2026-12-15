@@ -108,17 +108,9 @@ enum AToBConverter {
         static func compute(_ tree: SourceFileSyntax, scalars: [Unicode.Scalar], positions: [TextPosition]) -> Rewrites {
             final class Visitor: SyntaxVisitor {
                 var regexes: [RegexLiteralExprSyntax] = []
-                var segments: [(segment: StringSegmentSyntax, pounds: Int)] = []
                 override func visit(_ node: RegexLiteralExprSyntax) -> SyntaxVisitorContinueKind {
                     regexes.append(node)
                     return .skipChildren
-                }
-                override func visit(_ node: StringLiteralExprSyntax) -> SyntaxVisitorContinueKind {
-                    let pounds = node.openingPounds?.text.unicodeScalars.count ?? 0
-                    for segment in node.segments {
-                        if let text = segment.as(StringSegmentSyntax.self) { segments.append((text, pounds)) }
-                    }
-                    return .visitChildren
                 }
             }
             let visitor = Visitor(viewMode: .sourceAccurate)
@@ -134,23 +126,8 @@ enum AToBConverter {
                 result.edits.append(Edit(offset: close, removed: 0, inserted: ["#"]))
                 result.warnings.append((open, ABWarning(kind: .bareRegexRewritten, position: positions[open])))
             }
-            for (segment, pounds) in visitor.segments {
-                guard let start = scalarAt[segment.content.positionAfterSkippingLeadingTrivia.utf8Offset] else { continue }
-                let count = segment.content.text.unicodeScalars.count
-                var i = start
-                while i < start + count {
-                    if scalars[i] == "/" {
-                        var j = i + 1
-                        while j < start + count, scalars[j] == "#", j - i - 1 < pounds { j += 1 }
-                        if j - i - 1 == pounds, j < start + count, scalars[j] == "(" {
-                            let replacement = "\\" + String(repeating: "#", count: pounds) + "u{2F}"
-                            result.edits.append(Edit(offset: i, removed: 1, inserted: Array(replacement.unicodeScalars)))
-                            result.warnings.append((i, ABWarning(kind: .slashParenRewritten, position: positions[i])))
-                        }
-                    }
-                    i += 1
-                }
-            }
+            // A literal `/(` in string text is no rewrite any more: the slash flip writes it `\(`
+            // (D-0144 item 6), so A→B→A gives the bytes back.
             result.edits.sort { $0.offset < $1.offset }
             return result
         }

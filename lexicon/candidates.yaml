@@ -336,13 +336,21 @@ entries:
     etymology: שפּעטער (later).
     alternatives: [אָפּלײגן]
 
-  - yiddish: דורכפֿאַלן
+  - yiddish: דורך־פֿאַלן
     english: fallthrough
-    note: "Candidate placed in suggested.yaml. Literal and echoes פֿאַל (`case`); colloquially also 'to fail', as English fall through."
+    note: "Candidate placed in suggested.yaml: the user's word (D-0144 item 2), written as two words joined by a maqaf. Literal and echoes פֿאַל (`case`)."
     origin: germanic
     register: common
     etymology: דורך (through) + פֿאַלן (to fall).
-    alternatives: [אַריבערפֿאַלן]
+    alternatives: [דורכפֿאַלן, אַריבערפֿאַלן]
+
+  - yiddish: דורכפֿאַלן
+    english: fallthrough
+    note: "Candidate not placed in suggested.yaml (it was until D-0144 item 2: 'durchfallen and fall-through are not right anyways'). Written as one word; colloquially also 'to fail', as English fall through."
+    origin: germanic
+    register: common
+    etymology: דורך (through) + פֿאַלן (to fall).
+    alternatives: [דורך־פֿאַלן, אַריבערפֿאַלן]
 
   - yiddish: אַריבערפֿאַלן
     english: fallthrough

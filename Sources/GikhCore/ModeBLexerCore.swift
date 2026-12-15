@@ -20,7 +20,16 @@ struct ModeBLexerCore {
     private var outputUTF8 = 0
     private var i = 0
 
-    init(text: String, mode: Mode) {
+    /// `gikh fmt` only (D-0146 item 1): an invisible format character inside a name (a marker or a
+    /// forbidden character with a scalar of the same word on each side, or anywhere between the
+    /// backticks of a backticked word) is not an error; its offset is recorded in ``nameRepairs``
+    /// and the word is lexed as if it were not there. The caller deletes those scalars and lexes
+    /// again: the tokens of this run still hold them.
+    let repairingNames: Bool
+    private(set) var nameRepairs: [Int] = []
+
+    init(text: String, mode: Mode, repairingNames: Bool = false) {
+        self.repairingNames = repairingNames
         self.mode = mode
         self.s = Array(text.unicodeScalars)
         self.positions = C.positions(s)
@@ -243,8 +252,18 @@ struct ModeBLexerCore {
 
     /// The end of a word whose scalars so far end just before `k`. `$` continues a word, as in
     /// Swift (`a$b`); it starts one only before a word scalar (rule 13).
-    private func wordEnd(from k: Int) throws(ModeBError) -> Int {
+    private mutating func wordEnd(from k: Int) throws(ModeBError) -> Int {
         var j = k
+        if repairingNames {
+            while true {
+                var m = j
+                while m < s.count, C.isMarker(s[m]) || C.isForbidden(s[m]) { m += 1 }
+                guard m < s.count, C.isWordScalar(s[m]) || s[m] == "$" else { break }
+                nameRepairs.append(contentsOf: j..<m)
+                j = m + 1
+            }
+            return j
+        }
         while try follows(j, { C.isWordScalar($0) || $0 == "$" }) { j += 1 }
         return j
     }
@@ -360,8 +379,12 @@ struct ModeBLexerCore {
             let c = s[j]
             if c == "`" { break }
             if isLexing {
-                if C.isMarker(c) { throw .markerInsideToken(marker: c, position: positions[j]) }
-                if C.isForbidden(c) { throw .forbiddenCharacter(scalar: c, position: positions[j]) }
+                if repairingNames, C.isMarker(c) || C.isForbidden(c) {
+                    nameRepairs.append(j)
+                } else {
+                    if C.isMarker(c) { throw .markerInsideToken(marker: c, position: positions[j]) }
+                    if C.isForbidden(c) { throw .forbiddenCharacter(scalar: c, position: positions[j]) }
+                }
             }
             j += 1
         }
@@ -422,9 +445,28 @@ struct ModeBLexerCore {
         i = quote + delimiterLength
 
         var textStart: Int?
+        // The `\` of each literal `\#ⁿ(` in the text so far: Mode C writes it `/` (D-0144 item 6).
+        var mirrored: [Int] = []
         func flush(_ core: inout ModeBLexerCore) {
-            if let t = textStart, t < core.i { core.emit(.stringText, t..<core.i) }
+            if let t = textStart, t < core.i {
+                if mirrored.isEmpty {
+                    core.emit(.stringText, t..<core.i)
+                } else {
+                    var out = String.UnicodeScalarView()
+                    var next = mirrored.startIndex
+                    for k in t..<core.i {
+                        if next < mirrored.endIndex, mirrored[next] == k {
+                            out.append("/")
+                            next += 1
+                        } else {
+                            out.append(core.s[k])
+                        }
+                    }
+                    core.emit(.stringText, t..<core.i, output: String(out))
+                }
+            }
             textStart = nil
+            mirrored = []
         }
         while true {
             guard i < s.count else { throw .unterminatedString(start: positions[start]) }
@@ -454,8 +496,13 @@ struct ModeBLexerCore {
                 continue
             }
             if c == "\\", hashes(n, at: i + 1) {
-                // 4. Mode C interpolation.
-                if at(i + 1 + n, is: "(") { throw .backslashInterpolation(position: positions[i]) }
+                // 4. `\#ⁿ(` is the literal text `/#ⁿ(`, the mirror image of Swift (D-0144 item 6).
+                if at(i + 1 + n, is: "(") {
+                    if textStart == nil { textStart = i }
+                    mirrored.append(i)
+                    i += 2 + n
+                    continue
+                }
                 // 5. An escape: the `\`, the `#`s and the next scalar are text.
                 if textStart == nil { textStart = i }
                 i += 1 + n

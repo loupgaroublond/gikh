@@ -37,9 +37,9 @@ public enum AToB {
     /// Mode A → Mode B (AB §4):
     ///
     /// 1. parse with swift-syntax (a syntax error throws ``ABError/modeASyntax(message:position:)``);
-    /// 2. rewrite a bare regex literal as `#/…/#` and a literal `/(` in string text with `\u{2F}`,
-    ///    each with a warning;
-    /// 3. `SlashFlip.toModeB` on the result (errors throw ``ABError/slashes(_:)``);
+    /// 2. rewrite a bare regex literal as `#/…/#`, with a warning;
+    /// 3. `SlashFlip.toModeB` on the result (errors throw ``ABError/slashes(_:)``); a literal `/(`
+    ///    in string text becomes `\(` there (D-0144 item 6);
     /// 4. replace each keyword token by its dictionary-1 Yiddish and each name token by its
     ///    Yiddish (AB §4.2: dictionaries 5, 2, 3 by name, then the lexicon word by word);
     /// 5. `ModeBFormatter.format(_, spellings: dictionaries.spellings)`.
@@ -61,11 +61,17 @@ public struct BToAResult: Sendable {
     public let warnings: [ABWarning]
     /// step 1's keyword-aware fmt keywordVariants (positions in the Mode B input)
     public let keywordVariants: [KeywordVariant]
+    /// The invisible characters step 1's fmt deleted from inside names (D-0146 item 1), with their
+    /// positions in the Mode B input.
+    public let removed: [RemovedMarker]
 
-    public init(text: String, warnings: [ABWarning], keywordVariants: [KeywordVariant] = []) {
+    public init(
+        text: String, warnings: [ABWarning], keywordVariants: [KeywordVariant] = [], removed: [RemovedMarker] = []
+    ) {
         self.text = text
         self.warnings = warnings
         self.keywordVariants = keywordVariants
+        self.removed = removed
     }
 }
 

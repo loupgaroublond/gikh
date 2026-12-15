@@ -192,7 +192,8 @@ Both tiers use the same entry shape. Each entry is one **sense**.
 
 | Key | Required | Value |
 |---|---|---|
-| `yiddish` | yes | the official spelling: one word, stored form, allowed characters only, final forms correct (§6.2) |
+| `yiddish` | yes | the official spelling: one word, or the words of a compound joined by maqaf that together stand for the one English word (`fallthrough` דורך־פֿאַלן; D-0144 item 2); stored form, allowed characters only, final forms correct (§6.2) |
+| `non-final` | no | `true`: the entry's last letter is a bare כ מ נ פ צ on purpose (D-0144 item 1, D-0156 item 2) and is written so everywhere. Canonical and suggested tiers only. A boolean; on a word whose last letter is no bare כ מ נ פ צ it is refused (`invalidValue`, key `non-final`) |
 | `english` | yes, unless the entry is Yiddish-only | one English word; its spelling records its casing (§3.3) |
 | `sense` | only if `english` is absent, or to tell two senses of one English word apart | a short tag, e.g. `source` or `keyword` |
 | `note` | yes | which meaning is meant, in a sentence |
@@ -449,6 +450,23 @@ whole name `[.unsupportedName]`, returned unchanged.
 - A leading ״: written if the part's first token is written in Hebrew letters; otherwise
   dropped (the capital letter carries it).
 
+**Compound entries and non-final entries (task 0189, D-0144 items 1 and 2).**
+
+- `toYiddish` writes the matched entry's `yiddish` as it is when the entry is marked
+  `non-final: true`, and with final forms otherwise. A compound entry's word is written with its
+  maqaf: `fallthrough` → `דורך־פֿאַלן`, `fallthroughCount` → `דורך־פֿאַלן־צאָל`.
+- `toEnglish` joins words before it looks them up, **longest match first**: among all runs
+  `word ־ word (־ word)*` of a part whose joined text is the `yiddish` of an entry with an
+  `english`, it takes the longest (the leftmost of equal ones), treats it as one word, and does
+  the same on what is left to each side. Then the rules above apply. So `דורך־פֿאַלן` is
+  `fallthrough` even when `דורך` and `פֿאַלן` have entries of their own.
+- The cost: a name whose words are written exactly like a compound entry (a project's
+  `throughFall`, were `through` דורך and `fall` פֿאַלן) reads back as the entry's English.
+  `LexiconCheck.namesWrittenLikeCompoundEntries` finds such names of a project dictionary, and
+  `to-yiddish`, `to-english` and `to-hybrid` print for each, on standard error, without changing
+  the exit status:
+  `<dictionary>:<line>: warning: "<english>" is written <yiddish>, which holds a compound entry of the lexicon and reads back as "<other english>"`.
+
 ### 5.3 Round-trip guarantee
 
 For an English name *e* in the input grammar, if every word segment of *e* has exactly one
@@ -514,9 +532,9 @@ Applied to `yiddish` and to every item of `alternatives` (Y1–Y4), and to every
 |---|---|
 | **Y1** not empty and not only whitespace | `.empty` |
 | **Y2** in stored form: same scalars as `Orthography.normalize` of it | `.notStoredForm(storedForm:)` |
-| **Y3** every scalar is allowed: a Hebrew letter; a mark right after its base forming one of the sixteen pointed letters of §2.1 (one mark per letter); or ״ with a letter or mark right before it and a letter right after it. Everything else (Latin, digits, maqaf, `_`, space, format characters, a leading or trailing ״, a second mark, a mark on the wrong letter) is rejected at its 0-based scalar offset | `.disallowedCharacter(scalarOffset:scalar:)` |
+| **Y3** every scalar is allowed: a Hebrew letter; a mark right after its base forming one of the sixteen pointed letters of §2.1 (one mark per letter); or ״ with a letter or mark right before it and a letter right after it. A maqaf is allowed with a letter or mark right before it and a letter right after it (a compound entry, D-0144 item 2). Everything else (Latin, digits, a maqaf that joins nothing, `_`, space, format characters, a leading or trailing ״, a second mark, a mark on the wrong letter) is rejected at its 0-based scalar offset | `.disallowedCharacter(scalarOffset:scalar:)` |
 | **Y3v** (variants only, instead of Y3) every scalar is a Hebrew letter, a Hebrew mark right after a letter or another mark, or ״ with a letter or mark right before it and a letter right after it | `.disallowedCharacter(scalarOffset:scalar:)` |
-| **Y4** final forms correct: same scalars as `Orthography.applyingFinalForms` of it | `.wrongFinalForms(expected:)` |
+| **Y4** final forms correct: same scalars as `Orthography.applyingFinalForms` of it (each word of a compound by itself); for an entry marked `non-final: true`, the same with the last letter in its non-final form, so the mark excuses the last letter only | `.wrongFinalForms(expected:)` |
 
 ### 6.3 Entries, in this order
 
@@ -665,3 +683,20 @@ Each missing word appears once, in order of first use, with every entry that use
 Callers pass the entries of dictionary 1 (`Lexicon.keywordEntries`), dictionary 2, dictionary 3
 (`ProjectDictionary.load(_:).entries`) and dictionary 5. Until W07 there is no dictionary 2 or
 5; tests construct `DictionaryEntry` values for them directly.
+
+**What `gikh lexicon --check` refuses besides loader errors and conflicts (task 0189).**
+
+- **A reserved keyword's word on another English word** (the user's ruling B5, D-0144 item 8).
+  `LexiconCheck.reservedWordSharings(in:)`: for each reserved keyword (`LexiconCheck.reservedKeywords`:
+  the spellings of `SwiftKeywords.all` before the first `#` keyword) that has a Yiddish word in
+  the lexicon, every other canonical or suggested entry with exactly the same `yiddish` and a
+  different `english`, or none. One line per entry,
+  `<its location>: error: <word> is the word of the reserved keyword <keyword> (<location>) and may not stand for another English word: …`,
+  and exit status 1. Only this command refuses: `Lexicon.load` and `KeywordTable.generate` accept
+  such a lexicon as before (the generator lists it as `sharedYiddish`, ML §7.2), so fixtures that
+  share a word still load. Contextual keywords are not covered. The lexicon of this repository
+  has no such sharing.
+- **A marked entry whose final typing is another word** (`LexiconCheck.nonFinalClashes(in:)`): an
+  entry marked `non-final: true` whose last word, typed with a final letter, is the official word
+  or a variant of another entry. `fmt` could not tell the two apart, so the spelling table would
+  have no row for it (FV §9).

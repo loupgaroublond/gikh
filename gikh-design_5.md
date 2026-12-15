@@ -52,7 +52,7 @@ Mode C (.swift in .build/) ── swiftc ──► binary or .app (ביבליא�
 
 ## Orthography
 
-Gikh defines its own spelling standard. The goal for this first pass is minimal friction for someone typing on the macOS **Yiddish – QWERTY** layout. Everything in this section applies to identifiers and keywords in `.gikh` files. The text inside string literals and comments is never touched.
+Gikh defines its own spelling standard. The goal for this first pass is minimal friction for someone typing on the macOS **Yiddish – QWERTY** layout. Everything in this section applies to identifiers and keywords in `.gikh` files. The text inside string literals and comments is never touched, with one exception in strings (see [Slashes](#slashes)).
 
 ### Characters
 
@@ -74,7 +74,7 @@ Gikh defines its own spelling standard. The goal for this first pass is minimal 
 
 1. **Full YIVO pointing, and the digraphs as ligatures.** Each word has exactly one official spelling, recorded in the canonical lexicon. It is pointed as the YIVO standard points the word, using only what the Yiddish – QWERTY layout types, and it writes the digraphs as the single characters װ ױ ײ (ײַ is ײ followed by a pasekh). A consonant yud before a vowel yud stays two letters (ייִדיש). The unpointed spelling and the two-letter spelling (וו, וי, יי) are variants.
 2. **Alternative spellings are rewritten.** When a word has a well-known alternative spelling (pointed vs unpointed, ligature vs two letters, or another common variant), `gikh fmt` rewrites it to the official spelling. Variants are recorded in the lexicon entry.
-3. **Final forms:** the last letter of each word takes its final form, including before a maqaf (`נעץ־זיצונג`, not `נעצ־זיצונג`). The transpiler produces final forms when it converts English camelCase into Yiddish words.
+3. **Final forms:** the last letter of each word takes its final form, including before a maqaf (`נעץ־זיצונג`, not `נעצ־זיצונג`). The transpiler produces final forms when it converts English camelCase into Yiddish words, and `gikh fmt` gives a word typed without one its final form. A lexicon entry can be marked as non-final on purpose (`non-final: true`), where convention wants it, as for some words from Hebrew and for acronyms; that word is then written non-final everywhere, and `gikh fmt` restores it. A name of a single letter is the letter itself and keeps its form.
 4. **Stored form:** exactly what the keyboard types. A pointed letter is stored as the base letter followed by its point (for example U+05D0 U+05B7 for אַ), never as the single-code-point "presentation form" (U+FB2E). When a letter carries more than one mark, the marks are stored in Unicode's canonical order. The transpiler and `gikh fmt` normalize every input to this form.
 
 ### Why the stored form matters
@@ -88,7 +88,7 @@ Swift compares identifiers byte for byte. Each of these pairs looks identical an
 
 So every tool that reads `.gikh` normalizes first, and these rules apply:
 
-- **Invisible format characters are forbidden inside names.** Swift accepts zero-width joiners, bidi embeddings and isolates inside identifiers (U+200B–U+200D, U+202A–U+202E, U+2060–U+206F). The transpiler and `gikh fmt` reject any name that contains one. Bidi markers are only ever placed *between* tokens.
+- **Invisible format characters are forbidden inside names.** Swift accepts zero-width joiners, bidi embeddings and isolates inside identifiers (U+200B–U+200D, U+202A–U+202E, U+2060–U+206F). `gikh fmt` deletes one that stands inside a name and says what it removed and where; `gikh verify` reports it, and the build, which accepts only the official form, refuses the file. Bidi markers are only ever placed *between* tokens.
 - **`gikh fmt` never silently swaps characters that mean different things.** In particular, it never swaps the gershayim ״ and the ASCII `"`. A Yiddish typist knows the difference.
 
 ### Casing round trip
@@ -190,7 +190,7 @@ In Mode B, `/` and `\` are swapped in code, so they lean the right way when read
 - key paths (`/״מענטש.נאמען` in Mode B is `\״מענטש.נאמען` in Mode C)
 - the backslash of string interpolation (`/(נאמען)` in Mode B is `\(נאמען)` in Mode C)
 
-The text inside string literals and comments is never changed. **Regex literals are kept exactly as they are**, delimiters and contents alike: regex syntax assumes left-to-right Latin text, and how regexes should work in Gikh is parked for later.
+The text inside string literals and comments is never changed, except for one escape: because `/(` opens an interpolation in a Mode B string, the literal text `/(` is written `\(` there, the mirror image of Swift (and `\#(` for `/#(` in a raw string, with the literal's own `#`s). Every round trip of such a string is byte-exact. **Regex literals are kept exactly as they are**, delimiters and contents alike: regex syntax assumes left-to-right Latin text, and how regexes should work in Gikh is parked for later.
 
 ---
 
@@ -219,6 +219,8 @@ A lexicon entry records a **sense**: the Yiddish word, the English word, and a n
 
 - **Several English words can share one Yiddish word.** For example, the label `פון` serves for both `from` and `of`.
 - **One English word can have more than one Yiddish word** when it has different meanings.
+- **One English word can be a compound in Yiddish.** An entry may hold a maqaf and still stand for one English word: `fallthrough` is `דורך־פֿאַלן`. Converting to English matches the longest entry first, so the name reads back as `fallthrough`, and a name of the project that would be written exactly like such an entry is reported.
+- **A reserved keyword's Yiddish word stands for no other English word.** The lexicon check refuses an entry that uses it for one.
 
 The code never relies on the word alone. The compiled mapping is per **declaration signature**:
 

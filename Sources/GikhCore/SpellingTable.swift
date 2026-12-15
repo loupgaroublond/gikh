@@ -29,6 +29,10 @@ public struct SpellingTable: Sendable {
     /// Row index by the variant's exact scalars.
     private let indexByVariant: [[Unicode.Scalar]: Int]
 
+    /// False only for ``none``: the table of the build form, with which `fmt` rewrites no spelling,
+    /// gives no word its final form (D-0144 item 1) and repairs nothing (D-0146 item 1).
+    let isSpelling: Bool
+
     /// Keeps the rows in order. Throws ``SpellingTableError/duplicateVariant(first:second:)`` for
     /// the first variant (exact scalars) that appears twice.
     public init(rows: [SpellingRow]) throws(SpellingTableError) {
@@ -40,26 +44,52 @@ public struct SpellingTable: Sendable {
         }
         self.rows = rows
         self.indexByVariant = index
+        self.isSpelling = true
     }
 
-    private init(uncheckedRows rows: [SpellingRow], index: [[Unicode.Scalar]: Int]) {
+    private init(uncheckedRows rows: [SpellingRow], index: [[Unicode.Scalar]: Int], isSpelling: Bool = true) {
         self.rows = rows
         self.indexByVariant = index
+        self.isSpelling = isSpelling
     }
 
-    /// The empty table: `fmt` with it normalizes and places markers but rewrites no spelling. It
-    /// defines build form (docs/fmt-and-verify.md, "The build tools").
+    /// The empty table of the build form: `fmt` with it normalizes and places markers but rewrites
+    /// no spelling, gives no word its final form and removes no invisible character from a name;
+    /// it is strict, as the build is (docs/fmt-and-verify.md, "The build tools"). Every other
+    /// table, `SpellingTable(rows: [])` included, is a spelling table: with it `fmt` also gives
+    /// each word its final form.
     public static var none: SpellingTable { emptyTable }
 
-    private static let emptyTable = SpellingTable(uncheckedRows: [], index: [:])
+    private static let emptyTable = SpellingTable(uncheckedRows: [], index: [:], isSpelling: false)
 
     /// For each entry of `lexicon.entries` in order, for each of its `variants` in order, the row
     /// (variant, the entry's `yiddish`), skipping a variant (exact scalars) already taken by an
     /// earlier row. Candidates never take part.
+    ///
+    /// An entry marked `non-final: true` gives one more row after its variants (D-0144 item 1,
+    /// D-0156 item 3): (its last word typed with a final last letter, that word as the entry spells
+    /// it), so that `fmt` restores the official non-final form and leaves the official form alone.
+    /// The row is left out when that typing is itself a word of an entry or already a variant; the
+    /// lexicon check (``LexiconCheck/nonFinalClashes(in:)``) refuses such a lexicon.
     public static func generate(from lexicon: Lexicon) -> SpellingTable {
         var rows: [SpellingRow] = []
         var index: [[Unicode.Scalar]: Int] = [:]
+        // Every word an entry is written with (each word of a compound on its own).
+        var officialWords = Set<[Unicode.Scalar]>()
         for entry in lexicon.entries {
+            let scalars = Array(entry.yiddish.unicodeScalars)
+            for range in HebrewText.wordRanges(scalars) { officialWords.insert(Array(scalars[range])) }
+        }
+        for entry in lexicon.entries {
+            defer {
+                if let word = entry.nonFinalWord {
+                    let key = Array(word.typed.unicodeScalars)
+                    if index[key] == nil, !officialWords.contains(key) {
+                        index[key] = rows.count
+                        rows.append(SpellingRow(variant: word.typed, official: word.official))
+                    }
+                }
+            }
             for variant in entry.variants {
                 let key = Array(variant.unicodeScalars)
                 guard index[key] == nil else { continue }

@@ -54,7 +54,8 @@ public struct ABWarning: Hashable, Sendable {
         case dictionaryDisagreement(name: String, candidates: [String], wrote: String)
         /// A bare regex literal `/…/`, rewritten as `#/…/#` (question B1; task 0042).
         case bareRegexRewritten
-        /// String text containing a literal `/(`, rewritten with `\u{2F}` (question B2).
+        /// No longer reported (D-0144 item 6: a literal `/(` in string text is Mode B's `\(`, with
+        /// no rewrite). Before: string text containing a literal `/(`, rewritten with `\u{2F}`.
         case slashParenRewritten
         // B→A
         /// A Yiddish word of `name` has several English readings and neither a dictionary nor the

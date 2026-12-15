@@ -362,15 +362,41 @@ inside a `stringText`, comment or `regex` token is text and is never reported.
 
 **Decision: `fmt` does not flip slashes.** The design doc lists "flips slashes" among `fmt`'s
 steps, but `fmt`'s input and output are both Mode B, where slashes are already flipped. Flipping
-happens where text enters Mode B: A→B (W06) and C→B (§5). A Mode C interpolation `\(` typed into
-a `.gikh` file is a lexer error (`backslashInterpolation`, ML §5.3); `fmt` reports it and does
-not guess.
+happens where text enters Mode B: A→B (W06) and C→B (§5). A `\(` typed into a string of
+a `.gikh` file is the literal text `/(` (D-0144 item 6, ML §5.3; until task 0189 it was the lexer
+error `backslashInterpolation`); `fmt` leaves it as it is, like all string text.
 
 ### 3.5 Final forms
 
-**Decision: `fmt` does not apply final forms.** The design doc's list for `fmt` does not include
-them; changing `נעצ` to `נעץ` turns one Swift name into another with no lexicon evidence (unlike a
-recorded variant). A misspelled final form that is recorded as a variant is rewritten by §3.2.
+**`fmt` applies final forms** (the user's ruling A5, D-0144 item 1; task 0189. It reverses the
+earlier decision, D-0035 item 3, that `fmt` leaves them alone). In step 2, after the variant
+lookup of §3.2, each Yiddish word of a `word` token (`HebrewText.wordRanges`: words end at a
+maqaf, `_`, a digit, a leading ״ and the ends of the name) is treated so:
+
+1. A word that is a recorded variant is rewritten to its official spelling (§3.2), as before.
+2. Otherwise, if the word has two letters or more and its last scalar is a bare כ מ נ פ צ, that
+   letter takes its final form (`נעצ` → `נעץ`, `אב״מ` → `אב״ם`). A last letter that carries a
+   point (פּ, פֿ, כּ) has no final form and stays. **A word of one letter stays as it is**
+   (D-0156 item 1: a lone מ is the letter itself); this is decided word by word, so `״מ` and
+   `מ־1` keep their letter too.
+3. Unless the word is the official spelling of an entry marked `non-final: true` (LF §3). The
+   spelling table carries what is needed (§9): for such an entry it has the row (the entry's last
+   word typed with a final letter → that word as the entry spells it). So `קמ` stays, and `קם`
+   typed for it is rewritten to `קמ` by rule 1. If the final form of the typed word is itself a
+   recorded variant, the word goes to that variant's official spelling.
+
+Only the last letter is touched: a final letter typed in the middle of a word is left for
+`verify`'s reader to see (no ruling asks for more). A keyword's word typed with a non-final last
+letter (`אינ` for `אין`) is rewritten like any other word, as the two-letter spelling of a ligature
+is (D-0152 item 3), also after a `#`; the exception of D-0045 stays for recorded variants.
+
+Each rewrite is a `FormatChange` of kind `spellingVariant(variant:official:)` at the word's first
+scalar, and `verify` reports it with that kind's message (§6.2).
+
+Final forms belong to spelling, so they are **not part of the build form** (§5.2, D-0035 item 7):
+`SpellingTable.none` gives no word a final form, and C→B, which formats with it, gives back
+exactly the names of the Mode C file. Every other table, `SpellingTable(rows: [])` included,
+applies the default.
 
 ### 3.6 ״ and `"`
 
@@ -405,17 +431,32 @@ The reference implementation confirms it on 33 lexable W03/W04 fixtures and all 
 
 ### 4.1 What `fmt` does with a marker inside a token
 
-**Decision: `fmt` rejects it and names its position; it does not repair.** The design doc
-(Orthography): "Invisible format characters are forbidden inside names … The transpiler and
-`gikh fmt` reject any name that contains one" — and LRI, RLI, FSI, PDI are in U+2060–U+206F. So
-`fmt` throws the lexer's `markerInsideToken(marker:position:)` and the CLI prints
-`<file>:<line>:<column>: error: bidi marker LRI inside a token`. This answers task 0043 with "name
-its position". Repairing (deleting the marker, which gives exactly what the reader sees, since
-markers are invisible) would be friendlier; it is a question for the user (§12, Q1), and the API
-below already does the repair, so changing the answer is a one-line change in `fmt`.
+**`fmt` deletes an invisible format character that stands inside a name, says so, and goes on**
+(the user's ruling E1, D-0146 item 1: "let's just lint those out, no need to be strict"; task
+0189. It reverses D-0035 item 4, "reject and name its position").
 
-Every other lexer error is also reported, not repaired: a BOM or any other invisible character
-in code, `\(` in a string, unterminated literals.
+- *Which characters:* the five markers, and every character the lexer forbids in code (ML §4.1:
+  Default_Ignorable_Code_Point or Bidi_Control; U+200B–U+200E, U+202A–U+202E, U+2060–U+206F,
+  U+061C, U+00AD, U+FEFF among them).
+- *Inside a name:* in a `word` token (a name, a keyword's word, a `$`-word, the word after `#`)
+  with a scalar of the same word on each side of it, several in a row included; or anywhere
+  between the backticks of a backticked word.
+- *What happens:* `ModeBFormatter.format` lexes with `ModeBLexerCore(repairingNames: true)`, which
+  records such scalars instead of throwing, deletes them, and lexes the rest again. The result is
+  byte for byte `fmt` of the text without them. They are listed in `FormattedModeB.removed`
+  (`RemovedMarker`, positions in the input), and positions of changes and keyword variants refer
+  to the input too. The CLI prints one line per character on standard error,
+  `<file>:<line>:<column>: warning: removed the invisible character U+2066 (LRI) from inside a name`
+  (the name in brackets only for the five markers), and the exit status stays 0. `gikh fmt -`,
+  `to-yiddish` on a Mode B file and `to-english` print the same lines.
+- *Anywhere else* it is the error it was, reported and not repaired: at the edge of a name or
+  between tokens (`forbiddenCharacter`; a marker between tokens is simply re-placed), inside a
+  number or an operator, in `#⟨LRI⟩word` (`markerInsideToken`). So is a BOM, and an unterminated
+  literal. No ruling asks for more than names.
+- *`verify`* reports the character as before (`markerInsideToken`, or `cannot be read:` for a
+  forbidden character) and fails. *The build form is strict:* with `SpellingTable.none` nothing
+  is deleted and the error is thrown, so `BuildForm.firstDifference`, `transpile-for-build` and
+  `compile` refuse the file as before.
 
 ### 4.2 The repairing lexer (new API, for `verify`)
 
@@ -788,7 +829,12 @@ swift run gikh lexicon --spelling-table lexicon > Sources/GikhCore/Generated/Com
 
 `SpellingTable.generate(from:)`: for each entry of `Lexicon.entries` in order, for each of its
 `variants` in order, a row (variant, the entry's `yiddish`), skipping a variant already taken by
-an earlier row. `swiftSource()` writes, byte for byte (LF line ends, final newline):
+an earlier row. Then, for each entry marked `non-final: true` (task 0189, §3.5), a row (the
+entry's last word with its last letter in final form, that word as the entry spells it); the row
+is left out when that typing is the official word of an entry (or a word of a compound entry) or
+already a variant, and `gikh lexicon --check` refuses such a lexicon. `SpellingTable.none` is the
+one table with `isSpelling == false`: the build form (§5.2), which applies no final forms and
+deletes no invisible character. `swiftSource()` writes, byte for byte (LF line ends, final newline):
 
 ```
 // GENERATED by `gikh lexicon --spelling-table`. Do not edit.

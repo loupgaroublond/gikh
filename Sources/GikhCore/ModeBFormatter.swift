@@ -63,11 +63,26 @@ public struct FormattedModeB: Sendable {
     /// Every keyword variant left as written, in input order (only from
     /// ``ModeBFormatter/format(_:spellings:keywords:)``).
     public let keywordVariants: [KeywordVariant]
+    /// Every invisible format character that stood inside a name and was deleted (D-0146 item 1),
+    /// in input order, each with its position in the input.
+    public let removed: [RemovedMarker]
 
-    public init(text: String, changes: [FormatChange], keywordVariants: [KeywordVariant] = []) {
+    public init(
+        text: String, changes: [FormatChange], keywordVariants: [KeywordVariant] = [], removed: [RemovedMarker] = []
+    ) {
         self.text = text
         self.changes = changes
         self.keywordVariants = keywordVariants
+        self.removed = removed
+    }
+}
+
+extension RemovedMarker {
+    /// What `gikh fmt` says after `<file>:<line>:<column>: warning: ` when it deletes the character
+    /// (D-0156 item 5): the code point, and the name of one of the five bidi markers.
+    public var removalMessage: String {
+        let name = BidiMarker.isMarker(marker) ? " (\(BidiMarker.name(marker)))" : ""
+        return "removed the invisible character \(ScalarName.codePoint(marker))\(name) from inside a name"
     }
 }
 
@@ -75,20 +90,27 @@ public enum ModeBFormatter {
 
     /// `gikh fmt` (docs/fmt-and-verify.md §2, §3):
     ///
-    /// 1. Lex with an empty keyword table. Every ``ModeBError`` is thrown, `markerInsideToken`
-    ///    included (a marker inside a name is rejected, not repaired).
+    /// 1. Lex with an empty keyword table. An invisible format character inside a name is deleted
+    ///    and listed in ``FormattedModeB/removed`` (D-0146 item 1); every other ``ModeBError`` is
+    ///    thrown. With ``SpellingTable/none`` (the build form) nothing is deleted: the error is
+    ///    thrown, `markerInsideToken` included.
     /// 2. Each `word` token (names, keyword words, backticked words, the word after `#`, in any
     ///    code, interpolations included): `Orthography.normalize`, then each Yiddish word of the
     ///    result that is a variant in `spellings` (exact scalars) is replaced by its official
-    ///    spelling. String text, comments and regex literals are never changed.
+    ///    spelling, and any other word of two letters or more that ends in a bare כ מ נ פ צ gets
+    ///    the final form (D-0144 item 1; not with ``SpellingTable/none``). String text, comments
+    ///    and regex literals are never changed.
     /// 3. Every marker in code is dropped and the annotator places the markers of the rule.
     ///
     /// Whitespace, line ends, string text, comments, regex literals and every other token are
     /// copied exactly. Idempotent.
     public static func format(_ text: String, spellings: SpellingTable) throws(ModeBError) -> FormattedModeB {
-        let lexed = try lexer.lex(text)
-        let spelled = spell(lexed.tokens, spellings: spellings)
-        return FormattedModeB(text: annotate(spelled.bareTokens), changes: spelled.changes)
+        let repaired = try lexForFormatting(text, strict: !spellings.isSpelling)
+        let spelled = spell(repaired.lexed.tokens, spellings: spellings)
+        return FormattedModeB(
+            text: annotate(spelled.bareTokens),
+            changes: spelled.changes.map { FormatChange(kind: $0.kind, position: repaired.inputPosition(of: $0.position)) },
+            removed: repaired.removed)
     }
 
     /// `gikh fmt` as the command line runs it (docs/fmt-and-verify.md §3.1, D-0045): as
@@ -102,10 +124,53 @@ public enum ModeBFormatter {
     public static func format(
         _ text: String, spellings: SpellingTable, keywords: KeywordTable
     ) throws(ModeBError) -> FormattedModeB {
-        let lexed = try lexer.lex(text)
-        let spelled = spell(lexed.tokens, spellings: spellings, keywords: keywords)
+        let repaired = try lexForFormatting(text, strict: !spellings.isSpelling)
+        let spelled = spell(repaired.lexed.tokens, spellings: spellings, keywords: keywords)
         return FormattedModeB(
-            text: annotate(spelled.bareTokens), changes: spelled.changes, keywordVariants: spelled.keywordVariants)
+            text: annotate(spelled.bareTokens),
+            changes: spelled.changes.map { FormatChange(kind: $0.kind, position: repaired.inputPosition(of: $0.position)) },
+            keywordVariants: spelled.keywordVariants.map {
+                var variant = $0
+                variant.position = repaired.inputPosition(of: $0.position)
+                return variant
+            },
+            removed: repaired.removed)
+    }
+
+    /// Step 1 of fmt. Strict (the build form): the lexer's errors as they are. Otherwise an
+    /// invisible format character inside a name (a bidi marker or a character the lexer forbids in
+    /// code, with a scalar of the same word on each side of it) is deleted and recorded, and the
+    /// text without those characters is lexed; anywhere else such a character is the error it was.
+    static func lexForFormatting(_ text: String, strict: Bool) throws(ModeBError) -> RepairedLexing {
+        let input = Array(text.unicodeScalars)
+        let inputPositions = ModeBCharacters.positions(input)
+        if strict {
+            return RepairedLexing(
+                lexed: try lexer.lex(text), removed: [], inputOffsets: Array(0...input.count), inputPositions: inputPositions)
+        }
+        var core = ModeBLexerCore(text: text, mode: .lex(emptyKeywords), repairingNames: true)
+        try core.run()
+        if core.nameRepairs.isEmpty {
+            return RepairedLexing(
+                lexed: LexedModeB(source: text, tokens: core.tokens, output: String(core.output)), removed: [],
+                inputOffsets: Array(0...input.count), inputPositions: inputPositions)
+        }
+        let dropped = Set(core.nameRepairs)
+        var kept: [Unicode.Scalar] = []
+        var inputOffsets: [Int] = []
+        for (offset, scalar) in input.enumerated() where !dropped.contains(offset) {
+            kept.append(scalar)
+            inputOffsets.append(offset)
+        }
+        inputOffsets.append(input.count)
+        let removed = core.nameRepairs.sorted().map { RemovedMarker(marker: input[$0], position: inputPositions[$0]) }
+        do {
+            return RepairedLexing(
+                lexed: try lexer.lex(HebrewText.string(kept)), removed: removed, inputOffsets: inputOffsets,
+                inputPositions: inputPositions)
+        } catch {
+            throw error.mappingPosition { inputPositions[inputOffsets[$0.offset]] }
+        }
     }
 
     // MARK: The lexer of fmt (§2.9)
@@ -206,7 +271,8 @@ public enum ModeBFormatter {
         let rewritten: [Unicode.Scalar] = ["#"] + spellWord(scalars, spellings: spellings).scalars
         let written: [Unicode.Scalar] = ["#"] + scalars
         guard rewritten != written, let english = keywordWords[rewritten],
-            !isTwoLetterSpelling(written, of: rewritten)
+            !isTwoLetterSpelling(written, of: rewritten),
+            !(spellings.isSpelling && isTwoLetterSpellingOrSame(withFinalForms(written), of: rewritten))
         else { return nil }
         let variant = HebrewText.string(written)
         let official = HebrewText.string(rewritten)
@@ -271,13 +337,30 @@ public enum ModeBFormatter {
         output.reserveCapacity(normalized.count)
         var copied = 0
         for range in HebrewText.wordRanges(normalized) {
-            let variant = Array(normalized[range])
-            guard let official = spellings.official(forVariantScalars: variant) else { continue }
-            if let keyword = keywordWords[Array(official.unicodeScalars)],
+            let typed = Array(normalized[range])
+            var variant = typed
+            var official: String
+            if let recorded = spellings.official(forVariantScalars: typed) {
+                official = recorded
+            } else if spellings.isSpelling, let final = finalForm(typed) {
+                // D-0144 item 1: the last letter takes its final form, unless the word's official
+                // spelling is non-final (the table then maps the final typing back to it).
+                if let recorded = spellings.official(forVariantScalars: final) {
+                    if Array(recorded.unicodeScalars) == typed { continue }
+                    // The non-final typing of a recorded variant.
+                    variant = final
+                    official = recorded
+                } else {
+                    official = HebrewText.string(final)
+                }
+            } else {
+                continue
+            }
+            if let keyword = keywordWords[Array(official.unicodeScalars)], spellings.official(forVariantScalars: variant) != nil,
                 !isTwoLetterSpelling(variant, of: Array(official.unicodeScalars))
             {
                 keywordVariants.append(
-                    (origin[range.lowerBound], HebrewText.string(variant), official, keyword))
+                    (origin[range.lowerBound], HebrewText.string(typed), official, keyword))
                 continue
             }
             output.append(contentsOf: normalized[copied..<range.lowerBound])
@@ -285,7 +368,7 @@ public enum ModeBFormatter {
             copied = range.upperBound
             changes.append(
                 (origin[range.lowerBound], 2,
-                 .spellingVariant(variant: HebrewText.string(variant), official: official)))
+                 .spellingVariant(variant: HebrewText.string(typed), official: official)))
         }
         output.append(contentsOf: normalized[copied...])
 
@@ -335,6 +418,32 @@ public enum ModeBFormatter {
             i += 1
         }
         return output
+    }
+
+    /// `word` (one Yiddish word, as ``HebrewText/wordRanges(_:)`` finds it) with its last letter in
+    /// the final form (D-0144 item 1), or nil if nothing changes: the last scalar is no bare
+    /// כ מ נ פ צ (a letter that carries a point has no final form), or the word has one letter
+    /// only (D-0156 item 1: a lone letter is the letter itself).
+    static func finalForm(_ word: [Unicode.Scalar]) -> [Unicode.Scalar]? {
+        guard let last = word.last, let final = Orthography.nonFinalToFinal[last.value],
+            word.dropLast().contains(where: HebrewText.isLetter)
+        else { return nil }
+        var result = word
+        result[result.count - 1] = Unicode.Scalar(final)!
+        return result
+    }
+
+    /// Every Yiddish word of `name` with ``finalForm(_:)`` applied.
+    static func withFinalForms(_ name: [Unicode.Scalar]) -> [Unicode.Scalar] {
+        var result = name
+        for range in HebrewText.wordRanges(name) {
+            if let final = finalForm(Array(name[range])) { result.replaceSubrange(range, with: final) }
+        }
+        return result
+    }
+
+    private static func isTwoLetterSpellingOrSame(_ variant: [Unicode.Scalar], of official: [Unicode.Scalar]) -> Bool {
+        variant == official || writingLigatures(variant) == official
     }
 
     /// Whether `variant` is `official` with one or more of its ligatures written as two letters

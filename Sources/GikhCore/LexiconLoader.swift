@@ -6,7 +6,12 @@ enum LexiconRules {
     // MARK: Values
 
     /// Rules Y1–Y4 (or Y1, Y2, Y3v for a variant) of docs/lexicon-format.md 6.2.
-    static func yiddishWordProblem(_ word: String, isVariant: Bool) -> ValueProblem? {
+    ///
+    /// A word that is not a variant may be a compound (D-0144 item 2): two or more words joined by
+    /// one maqaf each, every one of them a word by these rules. `nonFinal` is the entry's
+    /// `non-final: true` (D-0144 item 1): the last letter must then be a bare כ מ נ פ צ, and every
+    /// other letter follows the final-form rule as before.
+    static func yiddishWordProblem(_ word: String, isVariant: Bool, nonFinal: Bool = false) -> ValueProblem? {
         // Y1
         if HebrewText.isBlank(word) { return .empty }
         // Y2
@@ -27,6 +32,11 @@ enum LexiconRules {
                 }
             } else if HebrewText.isGershayim(s) {
                 allowed = HebrewText.isWordScalar(scalars, at: i)
+            } else if HebrewText.isMaqaf(s), !isVariant {
+                // Between two words of one entry: a letter or mark before it, a letter after it.
+                allowed = i > 0 && i + 1 < scalars.count
+                    && (HebrewText.isLetter(scalars[i - 1]) || HebrewText.isMark(scalars[i - 1]))
+                    && HebrewText.isLetter(scalars[i + 1])
             } else {
                 allowed = false
             }
@@ -34,8 +44,18 @@ enum LexiconRules {
         }
         // Y4
         if !isVariant {
-            let expected = Orthography.applyingFinalForms(word)
-            if !HebrewText.sameScalars(expected, word) { return .wrongFinalForms(expected: expected) }
+            var expected = Array(Orthography.applyingFinalForms(word).unicodeScalars)
+            if nonFinal {
+                // The mark speaks of the last letter only: the word as the rule writes it, with the
+                // last letter back in its non-final form. (A marked word whose last letter has no
+                // final form is refused by the loader, under the key `non-final`.)
+                if let last = expected.last, let bare = Orthography.finalToNonFinal[last.value] {
+                    expected[expected.count - 1] = Unicode.Scalar(bare)!
+                }
+            }
+            if !HebrewText.sameScalars(HebrewText.string(expected), word) {
+                return .wrongFinalForms(expected: HebrewText.string(expected))
+            }
         }
         return nil
     }
@@ -80,7 +100,7 @@ enum LexiconRules {
 
     // MARK: Tier files
 
-    static let lexiconKeys: Set<String> = ["yiddish", "english", "sense", "note", "keyword", "variants"]
+    static let lexiconKeys: Set<String> = ["yiddish", "english", "sense", "note", "keyword", "variants", "non-final"]
     static let candidateKeys: Set<String> = [
         "yiddish", "english", "sense", "note", "origin", "register", "etymology", "alternatives",
     ]
@@ -100,11 +120,16 @@ enum LexiconRules {
         for key in extraRequired where !entry.has(key) { throw .missingKey(entry.location, key: key) }
     }
 
-    private static func readCommon(_ entry: YAMLEntry) throws(GikhError) -> CommonFields {
+    private static func readCommon(_ entry: YAMLEntry, nonFinal: Bool = false) throws(GikhError) -> CommonFields {
         let location = entry.location
         let yiddish = try entry.string("yiddish") ?? ""
-        if let problem = yiddishWordProblem(yiddish, isVariant: false) {
+        if let problem = yiddishWordProblem(yiddish, isVariant: false, nonFinal: nonFinal) {
             throw .invalidValue(location, key: "yiddish", problem: problem)
+        }
+        // A mark on a word whose last letter is no bare כ מ נ פ צ says nothing: refused, so that a
+        // mark never stays behind on a respelled word.
+        if nonFinal, yiddish.unicodeScalars.last.map({ Orthography.nonFinalToFinal[$0.value] == nil }) ?? true {
+            throw .invalidValue(location, key: "non-final", problem: .wrongFinalForms(expected: yiddish))
         }
         let english = try entry.string("english")
         if let english, casing(ofEnglish: english) == nil {
@@ -136,7 +161,16 @@ enum LexiconRules {
         for item in items {
             try item.checkKeys(lexiconKeys)
             try requireCommon(item, extraRequired: [])
-            let common = try readCommon(item)
+            // `non-final: true` (D-0144 item 1, D-0156 item 2): the last letter is non-final on purpose.
+            var nonFinal = false
+            if let node = item.value("non-final") {
+                switch node.scalarText {
+                case "true": nonFinal = true
+                case "false": nonFinal = false
+                default: throw .wrongType(item.location, key: "non-final", expected: .boolean)
+                }
+            }
+            let common = try readCommon(item, nonFinal: nonFinal)
             var keyword = false
             if let node = item.value("keyword") {
                 switch node.scalarText {
@@ -163,7 +197,7 @@ enum LexiconRules {
             entries.append(
                 LexiconEntry(
                     tier: tier, location: item.location, yiddish: common.yiddish, english: common.english,
-                    sense: common.sense, note: common.note, keyword: keyword, variants: variants))
+                    sense: common.sense, note: common.note, keyword: keyword, variants: variants, nonFinal: nonFinal))
         }
         try checkAcrossEntries(entries)
         return entries

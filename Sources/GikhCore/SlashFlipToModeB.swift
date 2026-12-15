@@ -160,7 +160,11 @@ struct ModeCSlashFlip {
             }
             if C.isLineEnd(c), !multiLine { throw .unterminatedString(start: positions[start]) }
             if c == "/", hashes(n, at: i + 1), at(i + 1 + n, is: "(") {
-                throw .unrepresentableSlashParen(position: positions[i])
+                // The literal text `/#ⁿ(` is Mode B `\#ⁿ(` (D-0144 item 6).
+                output.append("\\")
+                i += 1
+                copy(i..<(i + n + 1))
+                continue
             }
             if c == "\\", hashes(n, at: i + 1) {
                 if at(i + 1 + n, is: "(") {

@@ -120,9 +120,11 @@ it differs from the checked-in one (the W03.7 / W05.8 pattern).
    `#/…/#` (a `#` before and after the literal, text unchanged) and warns. Same regex; the round
    trip then gives back `#/…/#`, so the file is outside the byte-exact corpus (§9). The example
    apps use only `#/…/#` (R§7).
-3. **A literal `/(` in string text** would be read as Mode B's interpolation (QUESTIONS B2). A→B
-   rewrites the `/` as `\u{2F}` (with the literal's `#`s after the backslash, `\#u{2F}`, in a raw
-   string) and warns. Same string value; not byte-exact (§9). None in the example apps.
+3. **A literal `/(` in string text** would be read as Mode B's interpolation (QUESTIONS B2). Since
+   D-0144 item 6 (task 0189) it is no rewrite: the slash flip of step 4 writes it `\(` (`\#(` in
+   a raw string), Mode B's spelling of that text, with no warning, and A→B→A gives the bytes back.
+   (Before: rewritten as `\u{2F}(` with the warning `slashParenRewritten`, which is no longer
+   given.)
 4. **Flip slashes**: `SlashFlip.toModeB` on the text after the rewrites. It maps scalars one to
    one, so token offsets stay valid. Its errors (`slashFormsComment`, an unterminated literal)
    throw `ABError.slashes`.
@@ -436,7 +438,7 @@ whitespace (fmt changes only word spellings and markers in code, never the token
 | `compilationCondition(n)` | `"<n>" is a compilation condition; it stays English` |
 | `dictionaryDisagreement(n, c, w)` | `dictionary entries give "<n>" several Yiddish names (<c₁>, <c₂>, …); wrote "<w>"` |
 | `bareRegexRewritten` | `bare regex literal written as #/…/# (Mode B has no bare regex literal)` |
-| `slashParenRewritten` | `"/(" in string text written with \u{2F} (Mode B reads "/(" as interpolation)` |
+| `slashParenRewritten` (no longer given since task 0189, step 3 of §3; the case remains) | `"/(" in string text written with \u{2F} (Mode B reads "/(" as interpolation)` |
 
 `<w>` is the word as it appears in the name (`Widget`, `http`, `HTTP`); lists are separated by
 `, `; senses are listed in lexicon order. `AToBResult.untranslatedWords` lists each missing word

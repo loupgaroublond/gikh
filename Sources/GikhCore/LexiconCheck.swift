@@ -167,3 +167,177 @@ extension LexiconCheck {
         }
     }
 }
+
+// MARK: Task 0189 (D-0144 items 1, 2 and 8)
+
+/// A reserved keyword's Yiddish word that is also the word of an entry for another English word
+/// (D-0144 item 8: refused by `gikh lexicon --check`).
+public struct ReservedWordSharing: Hashable, Sendable {
+    /// The reserved keyword, as in ``SwiftKeywords/all``.
+    public var keyword: String
+    /// Its Yiddish word.
+    public var yiddish: String
+    /// The entry the keyword's word comes from; nil if the keyword's row is built another way.
+    public var keywordEntry: EntryReference?
+    /// The entry that uses the word for something else.
+    public var other: EntryReference
+
+    public init(keyword: String, yiddish: String, keywordEntry: EntryReference?, other: EntryReference) {
+        self.keyword = keyword
+        self.yiddish = yiddish
+        self.keywordEntry = keywordEntry
+        self.other = other
+    }
+
+    /// `<yiddish> is the word of the reserved keyword <keyword>[ (<file>:<line>)] and may not stand
+    /// for another English word: <file>:<line> [<tier>] <yiddish> = <english>`.
+    public var message: String {
+        let at = keywordEntry.map { " (\($0.location))" } ?? ""
+        var text = "\(yiddish) is the word of the reserved keyword \(keyword)\(at) and may not stand for another English word: "
+        text += "\(other.location) [\(other.tier.rawValue)] \(other.yiddish)"
+        if let english = other.english { text += " = \(english)" }
+        if let sense = other.sense { text += " (sense: \(sense))" }
+        return text
+    }
+}
+
+/// An entry marked `non-final: true` whose word, typed with a final last letter, is already a word
+/// or a variant of the lexicon: `gikh fmt` could not tell the two apart (D-0144 item 1).
+public struct NonFinalClash: Hashable, Sendable {
+    /// The marked entry.
+    public var entry: EntryReference
+    /// Its last word with a final last letter.
+    public var typed: String
+    /// The entry that has `typed` as a word or lists it as a variant.
+    public var other: EntryReference
+
+    public init(entry: EntryReference, typed: String, other: EntryReference) {
+        self.entry = entry
+        self.typed = typed
+        self.other = other
+    }
+
+    public var message: String {
+        "the entry \(entry.yiddish) is marked non-final, and with a final last letter it is \(typed), a spelling of "
+            + "\(other.location) [\(other.tier.rawValue)] \(other.yiddish)" + (other.english.map { " = \($0)" } ?? "")
+    }
+}
+
+/// A name of a dictionary entry that is written like a compound lexicon entry without being that
+/// entry's English word: read back word by word it gives another English name (D-0144 item 2).
+public struct CompoundNameClash: Hashable, Sendable {
+    /// The dictionary entry (its `location` is where it is reported).
+    public var entry: DictionaryEntry
+    /// The English name or label, and its Yiddish as the entry gives it.
+    public var english: String
+    public var yiddish: String
+    /// What the Yiddish name reads back as, by the lexicon's words.
+    public var readsAs: String
+
+    public init(entry: DictionaryEntry, english: String, yiddish: String, readsAs: String) {
+        self.entry = entry
+        self.english = english
+        self.yiddish = yiddish
+        self.readsAs = readsAs
+    }
+
+    public var message: String {
+        "\"\(english)\" is written \(yiddish), which holds a compound entry of the lexicon and reads back as \"\(readsAs)\""
+    }
+}
+
+extension LexiconCheck {
+
+    /// The reserved keywords of Swift: the spellings of ``SwiftKeywords/all`` before its `#`
+    /// keywords (declarations, statements, expressions and types). The contextual keywords, which
+    /// Swift lets a program use as names, are not reserved.
+    public static let reservedKeywords: Set<String> = Set(SwiftKeywords.all.prefix { !$0.hasPrefix("#") })
+
+    /// D-0144 item 8: every entry of `lexicon.entries` whose word (exact scalars) is the Yiddish
+    /// word of a reserved keyword and whose `english` is another word, or missing. The keyword's
+    /// word is the row ``KeywordTable/generate(from:)`` builds for it; if the table cannot be built,
+    /// the word of the keyword's own `keyword: true` entry. Ordered by keyword (``SwiftKeywords/all``),
+    /// then by entry.
+    public static func reservedWordSharings(in lexicon: Lexicon) -> [ReservedWordSharing] {
+        var words: [(keyword: String, yiddish: String)] = []
+        if let build = try? KeywordTable.generate(from: lexicon) {
+            words = build.table.rows.filter { reservedKeywords.contains($0.english) }.map { ($0.english, $0.yiddish) }
+        } else {
+            for keyword in SwiftKeywords.all where reservedKeywords.contains(keyword) {
+                if let entry = lexicon.entries.first(where: { $0.keyword && $0.english == keyword }) {
+                    words.append((keyword, entry.yiddish))
+                }
+            }
+        }
+        var result: [ReservedWordSharing] = []
+        for (keyword, yiddish) in words {
+            let scalars = Array(yiddish.unicodeScalars)
+            let own = lexicon.entries.first { $0.english == keyword && Array($0.yiddish.unicodeScalars) == scalars }
+            for entry in lexicon.entries
+            where Array(entry.yiddish.unicodeScalars) == scalars && entry.english != keyword {
+                result.append(
+                    ReservedWordSharing(keyword: keyword, yiddish: yiddish, keywordEntry: own?.reference, other: entry.reference))
+            }
+        }
+        return result
+    }
+
+    /// D-0144 item 1: every marked entry whose last word, typed with a final last letter, is a word
+    /// of another entry (a word of a compound counts) or a variant some entry lists.
+    public static func nonFinalClashes(in lexicon: Lexicon) -> [NonFinalClash] {
+        var result: [NonFinalClash] = []
+        for entry in lexicon.entries {
+            guard let word = entry.nonFinalWord else { continue }
+            let typed = Array(word.typed.unicodeScalars)
+            let other = lexicon.entries.first { other in
+                let scalars = Array(other.yiddish.unicodeScalars)
+                return HebrewText.wordRanges(scalars).contains { Array(scalars[$0]) == typed }
+                    || other.variants.contains { Array($0.unicodeScalars) == typed }
+            }
+            if let other { result.append(NonFinalClash(entry: entry.reference, typed: word.typed, other: other.reference)) }
+        }
+        return result
+    }
+
+    /// D-0144 item 2: the names (base name and argument labels) of `entries` whose Yiddish holds a
+    /// compound entry of `lexicon` and, read back word by word with the longest entry first, do not
+    /// give the entry's English name. `איבער־נעמען` for a declaration `overTake`, when `takeover`
+    /// is איבער־נעמען, is one; the same name for the declaration `takeover` is not. Each entry is
+    /// listed once, for its first such name. With `spellings` and `keywords`, the lexicon's words
+    /// and the names are compared in the spelling `gikh fmt` gives them (as B→A reads a file).
+    public static func namesWrittenLikeCompoundEntries(
+        in entries: [DictionaryEntry], lexicon: Lexicon, spellings: SpellingTable? = nil, keywords: KeywordTable? = nil
+    ) -> [CompoundNameClash] {
+        let spelling = spellings.map { ABSpelling(spellings: $0, keywords: keywords ?? ModeBFormatter.emptyKeywords) }
+        func respell(_ text: String) -> String { spelling?.formatted(text) ?? text }
+        var byYiddish: [[Unicode.Scalar]: [LexiconEntry]] = [:]
+        var hasCompound = false
+        for entry in lexicon.entries where entry.english != nil {
+            let key = Array(respell(entry.yiddish).unicodeScalars)
+            byYiddish[key, default: []].append(entry)
+            if key.contains(Orthography.maqaf) { hasCompound = true }
+        }
+        guard hasCompound else { return [] }
+        func read(_ name: String, compounds: Bool) -> String {
+            NameConversionAlgorithm.toEnglish(name) { word in
+                let key = Array(word.unicodeScalars)
+                return !compounds && key.contains(Orthography.maqaf) ? [] : (byYiddish[key] ?? [])
+            }.text
+        }
+        var result: [CompoundNameClash] = []
+        for entry in entries {
+            let english = [entry.english.baseName] + (entry.english.argumentLabels ?? [])
+            let yiddish = [entry.yiddish.baseName] + (entry.yiddish.argumentLabels ?? [])
+            guard english.count == yiddish.count else { continue }
+            for (e, y) in zip(english, yiddish) where y != "_" && !y.isEmpty {
+                let name = respell(y)
+                let withCompounds = read(name, compounds: true)
+                if withCompounds != read(name, compounds: false), withCompounds != e {
+                    result.append(CompoundNameClash(entry: entry, english: e, yiddish: y, readsAs: withCompounds))
+                    break
+                }
+            }
+        }
+        return result
+    }
+}

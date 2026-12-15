@@ -38,7 +38,7 @@ extension KeywordTable {
         KeywordRow(english: "defer", yiddish: "\u{05D0}\u{05B8}\u{05E4}\u{05BC}\u{05DC}\u{05F2}\u{05D2}\u{05DF}", tier: .suggested),
         KeywordRow(english: "do", yiddish: "\u{05D8}\u{05D0}\u{05B8}\u{05DF}", tier: .canonical),
         KeywordRow(english: "else", yiddish: "\u{05D0}\u{05B7}\u{05E0}\u{05D3}\u{05E2}\u{05E8}\u{05E9}", tier: .canonical),
-        KeywordRow(english: "fallthrough", yiddish: "\u{05D3}\u{05D5}\u{05E8}\u{05DB}\u{05E4}\u{05BF}\u{05D0}\u{05B7}\u{05DC}\u{05DF}", tier: .suggested),
+        KeywordRow(english: "fallthrough", yiddish: "\u{05D3}\u{05D5}\u{05E8}\u{05DA}\u{05BE}\u{05E4}\u{05BF}\u{05D0}\u{05B7}\u{05DC}\u{05DF}", tier: .suggested),
         KeywordRow(english: "for", yiddish: "\u{05E4}\u{05BF}\u{05D0}\u{05B7}\u{05E8}", tier: .canonical),
         KeywordRow(english: "guard", yiddish: "\u{05D4}\u{05D9}\u{05EA}\u{05E8}", tier: .canonical),
         KeywordRow(english: "if", yiddish: "\u{05D0}\u{05F1}\u{05D1}", tier: .canonical),

@@ -3,7 +3,9 @@ import GikhCore
 
 /// `gikh lexicon --check <directory>`: loads the three tier files of `directory`, prints every
 /// load error or tier conflict on its own line (`<file>:<line>: ...` where the location is
-/// known), and returns 0 only if the lexicon loads with no error and no conflict.
+/// known), then every entry that uses a reserved keyword's word for another English word and every
+/// non-final entry whose final typing is another entry's spelling (D-0144 items 8 and 1), and
+/// returns 0 only if there is none of these.
 func lexiconCommand(_ arguments: [String]) -> Int32 {
     switch arguments.first {
     case "--add": return lexiconAddCommand(Array(arguments.dropFirst()))
@@ -33,6 +35,17 @@ func lexiconCommand(_ arguments: [String]) -> Int32 {
         print(describe(conflict))
     }
     if !lexicon.conflicts.isEmpty { return 1 }
+    // D-0144 item 8: a reserved keyword's word stands for no other English word.
+    let sharings = LexiconCheck.reservedWordSharings(in: lexicon)
+    for sharing in sharings {
+        print("\(sharing.other.location): error: \(sharing.message)")
+    }
+    // D-0144 item 1: a non-final entry whose final typing is another entry's spelling.
+    let clashes = LexiconCheck.nonFinalClashes(in: lexicon)
+    for clash in clashes {
+        print("\(clash.entry.location): error: \(clash.message)")
+    }
+    if !sharings.isEmpty || !clashes.isEmpty { return 1 }
     print(
         "\(directory.path): \(lexicon.entries.count) entries, \(lexicon.candidates.count) candidates, no conflicts")
     return 0

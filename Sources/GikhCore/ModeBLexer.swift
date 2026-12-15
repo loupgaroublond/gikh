@@ -52,7 +52,9 @@ public enum ModeBTokenKind: Hashable, Sendable {
     // String literals
     /// The opening delimiter: optional `#`s, then `"` or `"""`. Output equals text.
     case stringOpen
-    /// Literal text between delimiters and interpolations, escapes included. Output equals text.
+    /// Literal text between delimiters and interpolations, escapes included. Output equals text,
+    /// except that `\` + the literal's `#`s + `(`, Mode B's spelling of the literal text `/#ⁿ(`
+    /// (D-0144 item 6), is written `/` + the same `#`s + `(`.
     case stringText
     /// `/` + the literal's `#`s + `(`. Output: `\` + the same `#`s + `(`.
     case interpolationOpen
@@ -144,12 +146,11 @@ public enum ModeBError: Error, Hashable, Sendable {
     case unterminatedRegex(start: TextPosition)
     /// A backtick with no closing backtick on the same line. `start` is the opening backtick.
     case unterminatedBacktick(start: TextPosition)
-    /// In a Mode B string body: `\` followed by the literal's `#`s and `(`. Mode B writes an
-    /// interpolation as `/(`; Mode C's `\(` has no Mode B meaning. `position` is the `\`.
+    /// No longer thrown (D-0144 item 6): in a Mode B string body `\` followed by the literal's `#`s
+    /// and `(` is the literal text `/#ⁿ(`. The case stays for the callers that name it.
     case backslashInterpolation(position: TextPosition)
-    /// In a Mode C string body (``SlashFlip/toModeB(_:)`` only): literal text `/` followed by the
-    /// literal's `#`s and `(`, which Mode B cannot write (it would read as an interpolation).
-    /// `position` is the `/`.
+    /// No longer thrown (D-0144 item 6): the literal text `/` + the literal's `#`s + `(` of a Mode C
+    /// string body is written `\#ⁿ(` in Mode B. The case stays for the callers that name it.
     case unrepresentableSlashParen(position: TextPosition)
     /// Flipping slashes in code would create or destroy a comment delimiter: an operator whose
     /// flipped text contains `//`, `/*` or `*/`, or ends in `/` right before a `/` or `*`.
@@ -181,9 +182,10 @@ public struct ModeBLexer: Sendable {
 public enum SlashFlip {
 
     /// Mode B → Mode C slashes: in code `\` → `/` and `/` → `\` (comment delimiters excepted);
-    /// in string bodies `/` + n `#` + `(` → `\` + n `#` + `(`; string text, comments and regex
-    /// literals otherwise unchanged. Throws ``ModeBError/backslashInterpolation(position:)``,
-    /// ``ModeBError/slashFormsComment(position:)`` and the `unterminated…` errors.
+    /// in string bodies `/` + n `#` + `(` → `\` + n `#` + `(` (an interpolation) and `\` + n `#` +
+    /// `(` → `/` + n `#` + `(` (literal text, D-0144 item 6); string text, comments and regex
+    /// literals otherwise unchanged. Throws ``ModeBError/slashFormsComment(position:)`` and the
+    /// `unterminated…` errors.
     public static func toModeC(_ modeB: String) throws(ModeBError) -> String {
         var core = ModeBLexerCore(text: modeB, mode: .flip)
         try core.run()
@@ -193,7 +195,6 @@ public enum SlashFlip {
     /// The inverse: for every `b` that ``toModeC(_:)`` accepts, `toModeB(toModeC(b))` has exactly
     /// the scalars of `b`. Input is Mode C without bare `/…/` regex literals (every code `/` that
     /// is not a comment delimiter is taken as an operator character). Throws
-    /// ``ModeBError/unrepresentableSlashParen(position:)``,
     /// ``ModeBError/slashFormsComment(position:)`` and the `unterminated…` errors.
     public static func toModeB(_ modeC: String) throws(ModeBError) -> String {
         var flip = ModeCSlashFlip(text: modeC)

@@ -52,7 +52,6 @@ extension SpellingTable {
         SpellingRow(variant: "\u{05D0}\u{05E4}\u{05DC}\u{05F2}\u{05D2}\u{05DF}", official: "\u{05D0}\u{05B8}\u{05E4}\u{05BC}\u{05DC}\u{05F2}\u{05D2}\u{05DF}"),
         SpellingRow(variant: "\u{05D0}\u{05B8}\u{05E4}\u{05BC}\u{05DC}\u{05D9}\u{05D9}\u{05D2}\u{05DF}", official: "\u{05D0}\u{05B8}\u{05E4}\u{05BC}\u{05DC}\u{05F2}\u{05D2}\u{05DF}"),
         SpellingRow(variant: "\u{05D0}\u{05E4}\u{05DC}\u{05D9}\u{05D9}\u{05D2}\u{05DF}", official: "\u{05D0}\u{05B8}\u{05E4}\u{05BC}\u{05DC}\u{05F2}\u{05D2}\u{05DF}"),
-        SpellingRow(variant: "\u{05D3}\u{05D5}\u{05E8}\u{05DB}\u{05E4}\u{05D0}\u{05DC}\u{05DF}", official: "\u{05D3}\u{05D5}\u{05E8}\u{05DB}\u{05E4}\u{05BF}\u{05D0}\u{05B7}\u{05DC}\u{05DF}"),
         SpellingRow(variant: "\u{05D5}\u{05D5}\u{05D5}", official: "\u{05F0}\u{05D5}\u{05BC}"),
         SpellingRow(variant: "\u{05F0}\u{05D5}", official: "\u{05F0}\u{05D5}\u{05BC}"),
         SpellingRow(variant: "\u{05D5}\u{05D5}\u{05D5}\u{05BC}", official: "\u{05F0}\u{05D5}\u{05BC}"),

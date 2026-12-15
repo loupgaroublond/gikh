@@ -399,11 +399,10 @@ entries:
     keyword: true
     variants: [אפלײגן, אָפּלייגן, אפלייגן]
 
-  - yiddish: דורכפֿאַלן
+  - yiddish: דורך־פֿאַלן
     english: fallthrough
-    note: "Swift keyword `fallthrough`: continue into the next switch case. Suggested, for the user to review."
+    note: "Swift keyword `fallthrough`: continue into the next switch case. The user's word (D-0144 item 2): a compound, two words joined by a maqaf, for the one English word."
     keyword: true
-    variants: [דורכפאלן]
 
   - yiddish: איבערחזרן
     english: repeat

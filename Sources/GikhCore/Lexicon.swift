@@ -44,7 +44,8 @@ public struct LexiconEntry: Hashable, Sendable {
     public var tier: Tier
     /// The line of the entry's `-`.
     public var location: SourceLocation
-    /// The official spelling: one word, stored form, final forms correct.
+    /// The official spelling, stored form, final forms correct: one word, or the words of a
+    /// compound joined by maqaf, which together stand for the one English word (D-0144 item 2).
     public var yiddish: String
     /// The English word, whose spelling records its casing; nil for a Yiddish-only entry.
     public var english: String?
@@ -56,10 +57,13 @@ public struct LexiconEntry: Hashable, Sendable {
     public var keyword: Bool
     /// Recorded alternative spellings, rewritten to `yiddish` by ``VariantRewriter``.
     public var variants: [String]
+    /// True for an entry marked `non-final: true`: its last letter is a bare כ מ נ פ צ on purpose
+    /// and is written so everywhere (D-0144 item 1).
+    public var nonFinal: Bool
 
     public init(
         tier: Tier, location: SourceLocation, yiddish: String, english: String?, sense: String?,
-        note: String, keyword: Bool, variants: [String]
+        note: String, keyword: Bool, variants: [String], nonFinal: Bool = false
     ) {
         self.tier = tier
         self.location = location
@@ -69,6 +73,20 @@ public struct LexiconEntry: Hashable, Sendable {
         self.note = note
         self.keyword = keyword
         self.variants = variants
+        self.nonFinal = nonFinal
+    }
+
+    /// For an entry marked non-final: its last word (the whole word, unless the entry is a
+    /// compound) as it is spelled, and as a person types it who gives the last letter its final
+    /// form. `gikh fmt` rewrites `typed` to `official`. Nil for an unmarked entry.
+    public var nonFinalWord: (typed: String, official: String)? {
+        guard nonFinal else { return nil }
+        let all = Array(yiddish.unicodeScalars)
+        let word = Array(all[((all.lastIndex(of: Orthography.maqaf) ?? -1) + 1)...])
+        guard let last = word.last, let final = Orthography.nonFinalToFinal[last.value] else { return nil }
+        var typed = word
+        typed[typed.count - 1] = Unicode.Scalar(final)!
+        return (HebrewText.string(typed), HebrewText.string(word))
     }
 
     /// `.word` or `.acronym` according to `english`; nil when `english` is nil.

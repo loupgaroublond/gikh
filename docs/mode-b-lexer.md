@@ -256,7 +256,9 @@ In the **string body**, at each position:
    until a `)` at paren depth 0, which is `interpolationClose`. Inside, everything in §4.2 applies,
    including nested strings, comments, markers and keywords. Reaching the end of the text first is
    `unterminatedString` of the enclosing string.
-4. `\` + n `#` + `(` → error `backslashInterpolation` at the `\` (§5.3).
+4. `\` + n `#` + `(` → string text; these scalars are written `/` + n `#` + `(` in the output
+   (§5.3, D-0144 item 6; until task 0189 the error `backslashInterpolation`). The body's text
+   stays one `stringText` token, whose output differs from its text in those `\` only.
 5. `\` + n `#` → an escape: the `\`, the `#`s and the next scalar are text (so `\"`, `\\`, a
    line-continuation `\` before a line end, and `\u{…}`'s first scalar never end the string).
 6. Anything else is text.
@@ -347,7 +349,14 @@ Mode B writes interpolation `/(`. What, then, is Mode C's literal text `/(` (a s
 parenthesis, not an interpolation) in Mode B? The design doc says string text is never changed, so
 it cannot be rewritten, and written unchanged it would read as an interpolation. Options:
 
-- **S0 (adopted):** in Mode B, `\(` (with the literal's `#`s) in a string body is an error
+**S1 is in effect** (the user's ruling B2, "option 2", D-0144 item 6; task 0189): in a Mode B
+string body `\` + n `#` + `(` is the literal text `/` + n `#` + `(`, and `SlashFlip.toModeB`
+writes that literal text of a Mode C string so. A→B needs no rewrite and gives no warning, and
+A→B→A, B→C→B are byte-exact for such strings. `\u{2F}(` stays a valid way to write the same
+text. The cases `backslashInterpolation` and `unrepresentableSlashParen` are no longer thrown.
+What follows is the record of the choice as it stood before.
+
+- **S0 (adopted until task 0189):** in Mode B, `\(` (with the literal's `#`s) in a string body is an error
   (`backslashInterpolation`), and literal text `/(` is not writable as such; write `\u{2F}(`
   instead (an ordinary Swift escape, unchanged by every step). No string text is ever changed,
   which is what W03.3 says, and B→C→B is exact. Cost: A→B of a Mode A string containing `/(`
@@ -368,7 +377,7 @@ contents are not re-read as code, so one containing no slash is unchanged (D-002
 can reuse the reverse.
 
 - `toModeC(b)`: code `/` (not a comment delimiter) → `\`; code `\` → `/`; string body
-  `/`+n`#`+`(` → `\`+n`#`+`(`; everything else copied. Errors: `backslashInterpolation`,
+  `/`+n`#`+`(` → `\`+n`#`+`(` and `\`+n`#`+`(` → `/`+n`#`+`(`; everything else copied. Errors:
   `slashFormsComment`, the `unterminated…` errors.
 - `toModeB(c)`: the inverse. Code `\` → `/`; code `/` that is not a comment delimiter and not part
   of a `#`ⁿ`/` regex opening → `\`; string body `\`+n`#`+`(` → `/`+n`#`+`(`; string body
@@ -468,6 +477,11 @@ suggested entries that survived tier precedence, LF §4). Candidates never take 
    then behaves like the keyword in Mode B: `לאז פאר = 1` is `let for = 1`, a syntax error, so a
    variable named `before` must be written `` `פאר` ``. The design doc allows one Yiddish word for
    several English words; this report is how the user sees the cost (§13).
+   **Since D-0144 item 8 (task 0189)** `gikh lexicon --check` refuses such a sharing for a
+   *reserved* keyword (`LexiconCheck.reservedWordSharings`: the spellings of `SwiftKeywords.all`
+   before the `#` keywords). `KeywordTable.generate` still only reports it, for every keyword, so
+   a table can be built from a fixture lexicon that shares a word; the contextual keywords
+   (`get`, `set`, `open`, …) may still share theirs.
 
 Issues are ordered by the keyword's position in `SwiftKeywords.all`; a keyword has at most one
 issue (`noRow` or `sharedYiddish`).

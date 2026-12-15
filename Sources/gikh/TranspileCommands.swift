@@ -148,6 +148,13 @@ private func printKeywordVariants(_ variants: [KeywordVariant], file: String) {
     }
 }
 
+/// One warning line per invisible character fmt deleted from inside a name (D-0146 item 1).
+private func printRemoved(_ removed: [RemovedMarker], file: String) {
+    for found in removed {
+        printError("\(file):\(found.position.line):\(found.position.column): warning: \(found.removalMessage)")
+    }
+}
+
 // MARK: The dictionaries (AB §3.2)
 
 /// What a command needs besides the files: the dictionaries and the project dictionary's text.
@@ -207,6 +214,13 @@ private func setup(_ options: TranspileOptions) -> Setup? {
                 printError("\(file.path):\(line):1: error: the word \(word.word) is not in the lexicon")
             }
             if !missing.isEmpty { return nil }
+            // D-0144 item 2: a name written like a compound entry of the lexicon reads back as that
+            // entry's English word. Reported; the entry itself keeps the round trip, so it goes on.
+            for clash in LexiconCheck.namesWrittenLikeCompoundEntries(
+                in: project, lexicon: lexicon, spellings: spellings, keywords: KeywordTable.compiled)
+            {
+                printError("\(file.path):\(clash.entry.location?.line ?? 1): warning: \(clash.message)")
+            }
             projectText = text
         }
     }
@@ -350,6 +364,7 @@ func toYiddishFromModeA(_ arguments: [String]) -> Int32 {
                 // What `gikh fmt` writes and prints (D-0051 item 2).
                 let formatted = try ModeBFormatter.format(
                     text, spellings: setup.dictionaries.spellings, keywords: setup.dictionaries.keywords)
+                printRemoved(formatted.removed, file: file.display)
                 printKeywordVariants(formatted.keywordVariants, file: file.display)
                 modeB = formatted.text
             } catch {
@@ -476,6 +491,7 @@ func toEnglishCommand(_ arguments: [String]) -> Int32 {
             let result = try BToA.transpile(
                 modeB, gikhPath: gikhPath, module: setup.module, dictionaries: setup.dictionaries, index: index)
             // The keyword variants B→A read as names (D-0051 item 3), as `gikh verify` reports them.
+            printRemoved(result.removed, file: file.display)
             printKeywordVariants(result.keywordVariants, file: file.display)
             for warning in result.warnings {
                 printError(warning.line(file: file.display))

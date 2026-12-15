@@ -134,6 +134,10 @@ private func fmtStandardInput() -> Int32 {
 /// One warning line on standard error per keyword variant fmt left as written (D-0045,
 /// docs/fmt-and-verify.md §10). They do not change the exit status.
 private func printKeywordVariants(_ result: FormattedModeB, path: String) {
+    // What fmt deleted (D-0146 item 1): one line per invisible character that stood inside a name.
+    for removed in result.removed {
+        printError("\(path):\(removed.position.line):\(removed.position.column): warning: \(removed.removalMessage)")
+    }
     for found in result.keywordVariants {
         printError("\(path):\(found.position.line):\(found.position.column): warning: \(found.message)")
     }

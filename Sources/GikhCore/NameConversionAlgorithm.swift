@@ -82,7 +82,8 @@ enum NameConversionAlgorithm {
                 let matches = lookup(key)
                 switch matches.count {
                 case 1:
-                    return Orthography.applyingFinalForms(matches[0].yiddish)
+                    // An entry marked non-final is written as it is spelled (D-0144 item 1).
+                    return matches[0].nonFinal ? matches[0].yiddish : Orthography.applyingFinalForms(matches[0].yiddish)
                 case 0:
                     issues.append(.untranslated(word: text))
                     return nil
@@ -158,6 +159,44 @@ enum NameConversionAlgorithm {
         return (leading, tokens)
     }
 
+    /// `tokens` with every run `word ־ word (־ word)…` that is the `yiddish` of a lexicon entry
+    /// replaced by one word token (its text keeps the maqafs). The longest run anywhere in the
+    /// name is taken first, the leftmost of equally long ones; then the same on each side of it.
+    /// So with `takeover` איבער־נעמען in the lexicon, איבער־איבער־נעמען is `over`, `takeover`.
+    private static func joiningCompounds(_ tokens: [Token], lookup: (String) -> [LexiconEntry]) -> [Token] {
+        func text(_ token: Token) -> String? {
+            switch token {
+            case .word(let word): return word
+            case .maqaf: return String(Orthography.maqaf)
+            case .latin, .digits: return nil
+            }
+        }
+        func isWord(_ token: Token) -> Bool { if case .word = token { return true } else { return false } }
+        func join(_ range: Range<Int>) -> [Token] {
+            guard range.count >= 3 else { return Array(tokens[range]) }
+            // A run of n words covers 2n − 1 tokens.
+            var length = range.count % 2 == 1 ? range.count : range.count - 1
+            while length >= 3 {
+                var start = range.lowerBound
+                while start + length <= range.upperBound {
+                    let span = start..<(start + length)
+                    if isWord(tokens[start]), isWord(tokens[span.upperBound - 1]),
+                        let parts = Optional(tokens[span].map(text)), !parts.contains(where: { $0 == nil })
+                    {
+                        let joined = parts.compactMap { $0 }.joined()
+                        if !lookup(joined).isEmpty {
+                            return join(range.lowerBound..<start) + [.word(joined)] + join(span.upperBound..<range.upperBound)
+                        }
+                    }
+                    start += 1
+                }
+                length -= 2
+            }
+            return Array(tokens[range])
+        }
+        return join(0..<tokens.count)
+    }
+
     private static func capitalized(_ word: String) -> String {
         guard let first = word.unicodeScalars.first else { return word }
         return String(first).uppercased() + String(word.unicodeScalars.dropFirst())
@@ -177,7 +216,9 @@ enum NameConversionAlgorithm {
         var issues: [ConversionIssue] = []
         for (partIndex, part) in parts.enumerated() {
             if partIndex > 0 { output += "_" }
-            let tokens = part.tokens
+            // Compound entries first, the longest first (D-0144 item 2): a run of words joined by
+            // maqaf that is one lexicon entry is one word of the name.
+            let tokens = joiningCompounds(part.tokens, lookup: lookup)
             // Render every token; `inHebrew` records which ones stay in Hebrew letters.
             var rendered: [String] = []
             var inHebrew: [Bool] = []
