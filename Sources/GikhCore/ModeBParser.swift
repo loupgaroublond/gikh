@@ -41,7 +41,9 @@ public enum NameOccurrence: String, Hashable, Sendable {
 }
 
 /// One name occurrence: a token that swift-syntax parsed as an identifier (`identifier` or
-/// `dollarIdentifier` token kind).
+/// `dollarIdentifier` token kind), or a label inside a compound name (`ב(אין:פֿאַר:)`), which is a
+/// name whatever the word is: swift-syntax keeps a reserved word there as a `keyword` token
+/// (docs/mode-b-lexer.md §8.3; task 0197).
 public struct NameUse: Hashable, Sendable {
     /// The Mode B text of the token (Yiddish, or Latin if untranslated; backticks included).
     public var text: String
@@ -50,7 +52,8 @@ public struct NameUse: Hashable, Sendable {
     public var role: NameRole
     public var occurrence: NameOccurrence
     /// Set when the lexer converted this word because it is a keyword table key (a contextual
-    /// keyword, or a keyword after `.` or as a label, used as a name): the English spelling.
+    /// keyword, or a keyword after `.` or as a label, used as a name; a reserved word as a label
+    /// inside a compound name is such a name too): the English spelling.
     public var keywordSpelling: String?
 
     public init(

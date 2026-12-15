@@ -708,7 +708,10 @@ Each: what, alternatives, why.
    W05).
 2. **Keyword uses vs names are read from swift-syntax's token kinds** (`identifier`/
    `dollarIdentifier` = name). Alt: a Gikh list of positions. Why: swift-syntax already remaps
-   keywords to identifiers in name positions.
+   keywords to identifiers in name positions. **One position is an exception** (task 0197,
+   D-0157; §8.3, §8.4): a label inside a compound name (`ב(אין:פֿאַר:)`, a
+   `DeclNameArgumentSyntax.name`) is a name although swift-syntax keeps a reserved word there
+   as a `keyword` token; it is told by its place in the tree, not by its token kind.
 3. **Token model is lossless** (trivia, markers and comments are tokens; each token has source
    range and output range). Alt: strip trivia. Why: W04's source map, W05's verify.
 4. **Positions in four units** (scalar offset, UTF-8 offset, line, scalar column). Alt: one unit.

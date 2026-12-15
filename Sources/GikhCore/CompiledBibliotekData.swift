@@ -39,11 +39,21 @@ public enum CompiledBibliotek {
     public static let variadics: [DictionaryEntry] = manifest.variadicEntries(
         converter: NameConverter(lexicon: CompiledLexicon.lexicon))
 
-    /// The B→C dictionaries with dictionaries 2 and 5 and the variadic table compiled in.
+    /// How B→C reads a Yiddish argument label back (docs/b-to-c.md §4.18; task 0204): as B→A does
+    /// with the compiled dictionaries 2 and 5, the compiled lexicon and no project dictionary.
+    static let labelReadings = LabelReadings(
+        ABDictionaries(
+            keywords: KeywordTable.compiled, lexicon: CompiledLexicon.lexicon, bibliotek: manifest.dictionaryEntries,
+            project: [], macrosAndSelectors: macrosAndSelectors.map(\.entry), spellings: SpellingTable.compiled))
+
+    /// The B→C dictionaries with dictionaries 2 and 5, the variadic table and the label readings
+    /// compiled in.
     public static func modeCDictionaries(keywords: KeywordTable, fallbacks: FallbackTable) -> ModeCDictionaries {
-        ModeCDictionaries(
+        var dictionaries = ModeCDictionaries(
             keywords: keywords, fallbacks: fallbacks, bibliotek: manifest, macros: macrosAndSelectors,
             variadics: variadics)
+        dictionaries.labelReadings = labelReadings
+        return dictionaries
     }
 }
 

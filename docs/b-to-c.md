@@ -141,9 +141,13 @@ in that position as a keyword token; it is counted as a name by where it stands 
 (`f(אין:)`, `x.f(א:אין:)`, `T.init(פֿאַר:)`, an enum case, a library member). A compound name of a
 library member therefore names the wrapper, as the call does; this also holds for a library
 requirement an own type implements (`bar.path(in:)` in English is, in Mode C, the wrapper's
-Yiddish name with its Yiddish label, which calls the requirement). The rules that write the
-label of a **call** in English (for instance §4.9 item 3 and §4.15) were not changed and were not
-checked against compound names.
+Yiddish name with its Yiddish label, which calls the requirement).
+
+Two rules write a label of a compound name in English, each as it writes the same label of the
+call: §4.9 item 3 (`T.init(X:…)` of a memberwise type with a renamed property) and §4.18 (a
+member whose name stands in English in Mode B because the library has no wrapper for it:
+`xs.drop(בשעת:)` is written `xs.drop(while:)`). §4.15 concerns a subscript call and has no
+compound name.
 
 ### 3.2 Fallbacks
 
@@ -548,10 +552,13 @@ What the per-file conversion writes in English with them (class `requirement`):
    `let X = X` reads the property); or the implicit name of an enclosing `catch`, `set`, `willSet`
    or `didSet` (§4.13). The scopes of those bindings are in §4.9b;
 3. the argument label X of a call whose callee names a memberwise type T: `T(…)`, `T<…>(…)`,
-   `T.init(…)`, and `Self(…)` inside T. Not when the call's argument labels, in order and with
-   `_` for an argument without one, are the signature of a recorded `init` in an extension of T
-   (`extensionInitializers`, §4.9a): that call is the extension's initializer, whose declaration
-   stays Yiddish, and it keeps all its labels (task 0135; D-0100).
+   `T.init(…)`, `Self(…)` inside T, and `self.init(…)` inside an extension of T (its
+   initializers delegate that way); and the label X of a compound name of the initializer,
+   `T.init(X:נאָמען:)`, `T<…>.init(…)`, `Self.init(…)` (task 0204): the name has the labels of
+   the call. Not when the argument labels, in order and with `_` for an argument without one,
+   are the signature of a recorded `init` in an extension of T (`extensionInitializers`, §4.9a):
+   that call or name is the extension's initializer, whose declaration stays Yiddish, and it
+   keeps all its labels (task 0135; D-0100).
 
 Reads through other values (`x.X`) stay Yiddish: they compile through the wrapper. So do calls of
 a type that declares its own `init`.
@@ -559,7 +566,7 @@ a type that declares its own `init`.
 ### 4.9a The prepass: what the target declares (task 0120; D-0080 item 1; D-0088; task 0134, D-0100)
 
 The same scan records seven sorted, duplicate-free lists (by Unicode scalar values) that the
-contexts of §4.7 and the rules of §4.8 and §4.14 to §4.17 consult, so that a name the program
+contexts of §4.7 and the rules of §4.8 and §4.14 to §4.18 consult, so that a name the program
 declares in another file is not taken for the library's or the compiler's:
 
 - **`declaredNames`** (the `variadic` rule; own protocols, §4.8; `attribute`, §4.14;
@@ -567,10 +574,10 @@ declares in another file is not taken for the library's or the compiler's:
   member block of any type, extension or nested type (also inside `#if` there): functions, each
   identifier binding of a `var`/`let`, enum cases, types, typealiases, associated types. Not
   parameters, locals, closure parameters or generic parameters.
-- **`ownMembers`** (the `override` rule): each member without `override` (an `init`: without
+- **`ownMembers`** (the `override` rule; the `func` members also §4.18): each member without `override` (an `init`: without
   `override`/`required`), as kind (`func`, `init`, `var`) and the Yiddish signature of §4.7;
   sorted by kind, then signature.
-- **`ownCases`** (the `enum-case-pattern` rule): the names of enum cases and of `static`/`class`
+- **`ownCases`** (the `enum-case-pattern` rule; §4.18): the names of enum cases and of `static`/`class`
   variables and functions in member blocks.
 - **`ownSubscriptLabels`** (the `builtin-label` rule, §4.15): the label of the first parameter of
   every `subscript` declared anywhere in the target, when it has one. A subscript parameter has
@@ -664,6 +671,7 @@ the Mode B line and column (scalars), the class, the task, `english` (the Mode C
 | `macro-argument` | members inside an `arguments: english` macro | the macro's `task` |
 | `attribute`, `builtin-label`, `tuple-label` | §4.14 to §4.16 | the entry's `task` |
 | `key-path` | §4.17 | the manifest's `fallbackTasks` for `key-path`; empty when it names none |
+| `untranslated` | §4.18 | the manifest's `fallbackTasks` for `untranslated`; empty when it names none |
 
 The spelled-out bindings of §4.13 are not fallbacks and have no row. `module` entries are not
 fallbacks either.
@@ -677,7 +685,7 @@ line, then column; fields escaped as in the source map; the empty text when ther
 
 A word token is written by the first rule that claims it: dictionary 5's macros and selectors;
 then the fallback table (§4.2) and module names (§3.3); then the contexts of §4.7; then §4.8 to
-§4.10; then §4.13 to §4.16; then §4.17. In practice they do not meet (an attribute that is a macro
+§4.10; then §4.13 to §4.16; then §4.17; then §4.18. In practice they do not meet (an attribute that is a macro
 entry is a macro, not a built-in attribute), with one exception: a key-path component inside an
 `arguments: english` macro is a `macro-argument`, and a tuple label in a key path is a
 `tuple-label`, not a `key-path` fallback.
@@ -837,6 +845,87 @@ a library type, means another member. This is the same nature as the other rules
    identity, not reported. This is the "stays Yiddish" side above, not a new one.
 
 Code: `Sources/GikhCore/ModeCKeyPaths.swift`.
+
+### 4.18 The labels of a member whose name stands in English (task 0204; D-0159; class `untranslated`)
+
+A member the lexicon has no word for keeps its English name in Mode B (`xs.drop`, `urls`,
+`subdata`): the library has no wrapper for it, and the name means the original. English→Yiddish
+still translates its argument labels, so Mode B says `xs.drop(בשעת: …)`, which names nothing.
+Mode B stays that way (the label is Yiddish there); **B→C writes the labels back in English**
+and reports each one: a label B→C restores is a symbol the library is missing.
+
+**Where.** A member written after a dot whose base name, in Mode B, has only ASCII characters
+(backticks apart) and at least one letter:
+
+- a call `x.f(a: …, b: …)`, `.f(a: …)`, also with trailing closures (the labels of the further
+  trailing closures count as labels);
+- a compound name `x.f(a:b:)`, `.f(a:)`.
+
+Not a bare call `f(a: …)` or `T(a: …)`, not `T.init(a: …)`, not a subscript, not an attribute or
+macro argument list, not a method component of a key path: those are left as written (see the
+limits).
+
+**What is written.** Each label that has a certain English reading: for a keyword-table word
+its English keyword (`בשעת` → `while`); otherwise the reading B→A would give with the compiled
+dictionaries 2 and 5, the compiled lexicon and no project dictionary: the one English label the
+dictionary entries have for the word, else the word-by-word reading when every word has exactly
+one. A label without a certain reading, and a label that is already Latin, stays as written.
+Each rewrite is a `fallback` source-map entry (C→B restores the Yiddish with nothing new) and a
+`FallbackUse` of class `untranslated`, task: the manifest's `fallbackTasks` entry for
+`untranslated`, empty when it names none.
+
+**When the rule stands back** (the labels stay Yiddish, as before the rule existed):
+
+- dictionary 2 has an entry with that Yiddish base name (the member has a wrapper);
+- the file declares a type of that name (`x.T(a: …)` is its initializer);
+- the file declares, at any depth, a function or an enum case with a payload of that name, or
+  the target declares a member function of that name (`ownMembers`, kind `func`, §4.9a), **with
+  those labels**: for a compound name the same labels; for a call, labels the call could be a
+  call of (the same labels in order, where the declaration may have further parameters between
+  and after them, a trailing closure stands for any parameter, and several unlabelled arguments
+  may stand for one unlabelled parameter). So an own `drop(ערשטער:)` beside the library's
+  `drop(while:)` keeps its label and the library's is restored;
+- the target declares an enum case or a `static`/`class` member of that name (`ownCases`), and
+  neither the file nor `ownMembers` has a function of that name that explains the entry: the
+  facts carry no labels for those.
+
+| Mode B | Mode C |
+|---|---|
+| `xs.drop(בשעת: { … })` | `xs.drop(while: { … })` |
+| `xs.drop(בשעת:)` | `xs.drop(while:)` |
+| `״טעקע־פֿאַרװאַלטער.געװײנטלעך.urls(פֿאַר:אין:)` | `….urls(for:in:)` |
+| `xs.suffix(פֿון: 1)` | `xs.suffix(from: 1)` |
+| `bag.drop(ערשטער: 1)`, the file declares `drop(ערשטער:)` | unchanged |
+| `xs.ערשטער(װוּ: …)` (a wrapped member) | unchanged |
+
+Without the label readings (`ModeCDictionaries` built without the compiled data, as `gikh verify`
+does) nothing is written.
+
+**Limits** (all loud: the compiler refuses the line; none changes a meaning except 4):
+
+1. **An own member and a library member with the same name and the same labels in one target**
+   (an own `Bag.drop(בשעת:)` beside `xs.drop(while:)`): the own one wins, as elsewhere when the
+   rules stand back; the library's call keeps its Yiddish label and is refused. B→C has no
+   types and cannot tell the receivers apart. The same when the library's call could be a call
+   of the own declaration with parameters left out.
+2. Bare names are not covered: a free function or an initializer of a type the library does not
+   wrap (`f(פֿאַר: …)`, `T(פֿאַר: …)`, `T.init(פֿאַר:)`) keeps its Yiddish labels and is refused, as
+   before. A bare name is far more often the program's own, and a type of another file is not
+   known under `--no-target-facts`.
+3. A member whose base name has a lexicon word (`xs.prefix(while:)`, where only `prefix(_:)` has
+   a wrapper) is Yiddish in Mode B, base name and all: this rule does not see it.
+4. A declaration of the program that the rule cannot see: a member of **another module** of the
+   project, or of another file under `--no-target-facts`; an `override` in another file (not in
+   `ownMembers`); a free function of another file called with the module's name before it; a
+   nested type of another file called through its outer type; a property whose type has
+   `callAsFunction` with labels. Its call gets English labels and is refused, where before the
+   rule it compiled. Where the receiver's type also has a library member of that name and those
+   labels, that member is called instead, without a report other than the label's rows (not
+   constructed).
+5. A label the project dictionary reads otherwise than the compiled dictionaries, and a label
+   with an ambiguous word, is not restored or is restored as the compiled dictionaries read it.
+
+Code: `Sources/GikhCore/ModeCUnwrappedLabels.swift`.
 
 ---
 
@@ -1149,7 +1238,7 @@ choice 2).** Three cases:
 - `--no-target-facts` (no value): empty facts, each file converted on its own, for a caller
   whose paths are not one target. This is what `to-hybrid` did before D-0116 when no facts file
   was given. Every rule that stands back for a name another file declares then sees only the
-  file's own (§4.14 to §4.17; for key paths see §4.17, "Under `--no-target-facts`").
+  file's own (§4.14 to §4.18; for key paths see §4.17, "Under `--no-target-facts`").
 
 `--target-facts` together with `--no-target-facts` is a usage error (exit 64, nothing written).
 When the prepass fails, nothing is written and the exit status is 1, with one line per `.gikh`

@@ -612,8 +612,9 @@ enum RequirementRules {
         }
     }
 
-    /// §4.9 rule 3: calls whose callee names a type (`T(…)`, `T<…>(…)`, `T.init(…)`, and `Self(…)`
-    /// inside a type), with their label tokens.
+    /// §4.9 rule 3: calls whose callee names a type (`T(…)`, `T<…>(…)`, `T.init(…)`, `Self(…)`
+    /// inside a type, `self.init(…)` in an initializer) and the compound names `T.init(a:b:)`, with
+    /// their label tokens.
     private final class MemberwiseCalls: SyntaxVisitor {
         let file: ModeCRuleFile
         let blockPaths: [SyntaxIdentifier: Scalars]
@@ -643,13 +644,39 @@ enum RequirementRules {
             if let specialization = expression.as(GenericSpecializationExprSyntax.self) {
                 return typePath(specialization.expression)
             }
-            if let access = expression.as(MemberAccessExprSyntax.self), let base = access.base,
-                access.declName.argumentNames == nil, let path = typePath(base)
-            {
-                if access.declName.baseName.tokenKind == .keyword(.`init`) { return path }
+            if let access = expression.as(MemberAccessExprSyntax.self), let base = access.base {
+                let isInit = access.declName.baseName.tokenKind == .keyword(.`init`)
+                // `self.init(…)` in an initializer of an extension of T is T's initializer.
+                if isInit, base.as(DeclReferenceExprSyntax.self)?.baseName.tokenKind == .keyword(.`self`) {
+                    return enclosingType(access)
+                }
+                // The labels of a compound name belong to `init` alone: `T.init(a:b:)`.
+                guard access.declName.argumentNames == nil || isInit, let path = typePath(base) else { return nil }
+                if isInit { return path }
                 return file.modeB(access.declName.baseName).map { path + "." + $0 }
             }
             return nil
+        }
+
+        /// A compound name of an initializer, `T.init(a:b:)`: its labels are those of the call
+        /// `T.init(a: …, b: …)` (task 0204).
+        override func visit(_ node: MemberAccessExprSyntax) -> SyntaxVisitorContinueKind {
+            if node.declName.baseName.tokenKind == .keyword(.`init`), let names = node.declName.argumentNames,
+                let path = typePath(ExprSyntax(node))
+            {
+                var signature: Scalars = ["("]
+                var labels: [TokenSyntax] = []
+                for argument in names.arguments {
+                    if argument.name.tokenKind == .wildcard {
+                        signature += ["_", ":"]
+                    } else {
+                        signature += file.name(argument.name) + [":"]
+                        labels.append(argument.name)
+                    }
+                }
+                if !labels.isEmpty { found.append((Array(path.unicodeScalars), signature + [")"], labels)) }
+            }
+            return .visitChildren
         }
 
         override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {

@@ -22,6 +22,9 @@ public struct ModeCDictionaries: Sendable {
     /// What the per-target prepass found in all the `.gikh` files of the target (docs/b-to-c.md
     /// §4.9; W09 P7(d)). ``TargetFacts/empty``: B→C knows only the file it converts.
     public var targetFacts: TargetFacts
+    /// The English readings of argument labels, for the labels of a name that stands in English
+    /// in Mode B (docs/b-to-c.md §4.18; task 0204). Nil: that rule writes nothing.
+    var labelReadings: LabelReadings?
 
     public init(
         keywords: KeywordTable, fallbacks: FallbackTable, bibliotek: BibliotekManifest? = nil,
@@ -73,7 +76,7 @@ public struct FallbackUse: Hashable, Sendable {
     public var line: Int
     public var column: Int
     /// `requirement`, `override`, `enum-case-pattern`, `variadic`, `macro`, `macro-argument`,
-    /// `selector`, `attribute`, `builtin-label` or `tuple-label`.
+    /// `selector`, `attribute`, `builtin-label`, `tuple-label`, `key-path` or `untranslated`.
     public var fallbackClass: String
     /// The id of the task that tracks it; empty when no table names one.
     public var task: String
