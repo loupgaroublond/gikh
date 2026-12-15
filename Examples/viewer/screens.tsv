@@ -3,5 +3,5 @@
 1	document-window	wait 1
 2	rtl-rendering	wait 1	same
 3	highlighting	click-row ״זאַך.gikh
-4	file-tree	click-row בליק ; click-row ״הויפּט־בליק.gikh
+4	file-tree	click-row בליק ; click-row ״הױפּט־בליק.gikh
 5	tiling	click-button צולײגן אַ שויב ; click-row ״ליסטע.gikh ; click-button צולײגן אַ שויב ; click-row ״זאַך.gikh

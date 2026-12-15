@@ -2,7 +2,7 @@ format: 1
 names:
   - namespace: GikhViewer.Workspace
     english: "openSelection()"
-    yiddish: "עפֿענען־אויסוואַל()"
+    yiddish: "עפֿענען־אױסװאַל()"
   - namespace: GikhViewer.Workspace
     english: "open(_:)"
     yiddish: "עפֿענען(_:)"

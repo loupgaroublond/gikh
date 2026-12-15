@@ -2091,15 +2091,8 @@ entries:
 
   - yiddish: באַדינג
     english: condition
-    sense: logical
-    note: "condition in the logical sense: something that must hold. Suggested, for the user to review."
+    note: "condition (a weather condition). Suggested, for the user to review."
     variants: [באדינג]
-
-  - yiddish: צושטאַנד
-    english: condition
-    sense: weather
-    note: "condition as a state: the weather condition of the charts app (the user's word, D-0148 item 9). Suggested, for the user to review."
-    variants: [צושטאנד]
 
   - yiddish: באַדינגען
     english: conditions

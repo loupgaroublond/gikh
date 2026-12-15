@@ -82,18 +82,8 @@ def cmd_lexicon():
         clines.pop()
     clines += ["", "  # ---- The words of the compound keywords (question C3; accepted by the user on 2026-12-14, D-0148) ----", ""]
     clines += "\n\n".join(moved).split("\n") + [""]
-    # 2. `condition` gets a second sense (D-0148 item 9, D-0151 item 3).
-    slines = files["suggested"][1]
-    for e in tiers.read(slines):
-        if tiers.value(slines, e, "english") == "condition":
-            slines[e.start:e.end] = [
-                e.indent + "- yiddish: באַדינג", e.indent + "  english: condition", e.indent + "  sense: logical",
-                e.indent + '  note: "condition in the logical sense: something that must hold. Suggested, for the user to review."',
-                e.indent + "  variants: [באדינג]", "",
-                e.indent + "- yiddish: צושטאַנד", e.indent + "  english: condition", e.indent + "  sense: weather",
-                e.indent + '  note: "condition as a state: the weather condition of the charts app (the user\'s word, D-0148 item 9). Suggested, for the user to review."',
-                e.indent + "  variants: [צושטאנד]"]
-            break
+    # (`condition` -> צושטאַנד, D-0148 item 9, is not applied here: צושטאַנד is already `state`;
+    # see evidence/W09/0186-spelling-report.md.)
     # 3. Respell every tier; record variants in canonical and suggested.
     officials, taken = {}, {}
     for tier in ("canonical", "suggested", "candidates"):
