@@ -1,7 +1,7 @@
 +++
 id = "0194"
 title = "Key-path rule: a tuple label declared in another file of the target makes Mode C not compile (review 0177 F2)"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
@@ -9,8 +9,8 @@ owner = ""
 depends_on = []
 created = 2026-12-14T00:00:00Z
 updated = 2026-12-14T00:00:00Z
-evidence = []
-closed_reason = ""
+evidence = ["evidence/W09/0193-impl-report.md", "evidence/W09/0193-review.md"]
+closed_reason = "fixed, reviewed (PASS WITH FINDINGS), merged; follow-ups 0204, 0205; D-0157"
 +++
 
 ## Acceptance criteria

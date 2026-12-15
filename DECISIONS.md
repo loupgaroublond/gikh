@@ -46,12 +46,12 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
 | design | (10/**57**) | (0/**0**) | (0/**1**) | (10/**58**) |
-| code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
+| code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**120**)* | *(0/**27**)* | *(1/**9**)* | *(11/**156**)* |
+| *All* | *(10/**121**)* | *(0/**27**)* | *(1/**9**)* | *(11/**157**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0156 by `tools/decisions_table.py`.
-In effect: 117 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0157 by `tools/decisions_table.py`.
+In effect: 118 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5307,4 +5307,46 @@ In effect: 117 fully, 30 partly, 9 not.
 - **Not pinned by the tests** (the report's section 5), and so the reviewer's to probe:
   contextual keywords under B5, a keyword typed non-final, a compound inside a longer name,
   invisible characters between tokens or inside a keyword.
+
+## D-0157 — The fixes of tasks 0193, 0194 and 0197: seven choices, a closed limit, and a regression accepted as loud
+
+- **Addresses:** code
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2), tentative; the choices by lane t0193-impl
+  (`evidence/W09/0193-impl-report.md`), examined by reviewer rev-0193b
+  (`evidence/W09/0193-review.md`, `VERDICT: PASS WITH FINDINGS`)
+- **Tasks:** tasks 0193, 0194, 0197; follow-ups 0204, 0205
+- **Choices:**
+  1. **A member under `#if` counts in every clause** (0193), also in one that is not compiled;
+     a locked test requires it. B→C does not evaluate conditions. Standing back never changes a
+     value; the cost is the wrapper's key path, another identity, without a report row.
+  2. **Any extension counts**, whatever type it extends (D-0135 choice 4 amended): the extended
+     type can be written through a typealias.
+  3. **Tuple labels reach other files by a new target fact** `tuple-label` (0194), not by
+     `declaredNames`.
+  4. **An own `offset`/`element` label in another file** is treated as one in the same file
+     (§4.16). In a target that declares `offset` as a tuple label anywhere,
+     `enumerated().map(\.offset)` no longer compiles; before, the own label's line did not.
+     Loud both ways.
+  5. **A library requirement named by a compound name** takes the wrapper's Yiddish name and
+     label, as its call does (0197).
+  6. **The text of a compound name of a library member** is the Mode B text, as in a call.
+  7. **`#selector(f(for:in:))` is not treated specially**; whether its string may differ from
+     the English program's is open and unverified.
+  8. **Limit 1 of §4.17 is closed**, unasked (D-0127 item 8 replaced in this point): an own
+     extension member of a library root in another file makes the key-path rule stand back,
+     through the new fact `extension-property`. The reviewer found it sound: it turns a silent
+     wrong value into the right one. It has no test yet (task 0205).
+- **Accepted regression, loud:** a compound name of a library member that has no wrapper
+  (`xs.drop(while:)`, `FileManager.default.urls(for:in:)`) compiled before and is now refused
+  by the compiler, because Mode C writes Yiddish labels the library does not have. The cause is
+  older: English to Yiddish translates the label of an unwrapped member, and the call of the
+  same member was already refused. The fix repairs silently wrong programs and own declarations
+  that did not compile; what it breaks fails at compile time. Task 0204, priority 1.
+- **Known gaps:** 8 of 23 mutants survive the tests (the cross-file half of 0193, choice 4, the
+  order of the two new fact lines); stale comments in `ModeBParser.swift` and one line of
+  `docs/mode-b-lexer.md`. Task 0205.
 
