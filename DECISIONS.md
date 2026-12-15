@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
-| checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
+| checks | (0/**23**) | (0/**9**) | (1/**1**) | (1/**33**) |
 | design | (10/**55**) | (0/**0**) | (0/**1**) | (10/**56**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**115**)* | *(0/**27**)* | *(0/**7**)* | *(10/**149**)* |
+| *All* | *(10/**115**)* | *(0/**27**)* | *(1/**8**)* | *(11/**150**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0150 by `tools/decisions_table.py`.
-In effect: 110 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0151 by `tools/decisions_table.py`.
+In effect: 111 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5018,4 +5018,25 @@ In effect: 110 fully, 30 partly, 9 not.
      viewer":** the release holds the tool, the build plugin and the wrapper modules. The five
      example apps, the viewer among them, are not published as products. *Reading:* they stay
      in the repository as examples and as the test of the release.
+
+## D-0151 — The build resumes; resolution parity passes on "no unexplained difference"; צושטאַנד is the weather sense of `condition`
+
+- **Addresses:** checks
+- **Kind:** mixed
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-14
+- **Decided by:** the user (items 1 and 2); the orchestrator, tentative (item 3)
+- **Tasks:** tasks/0184, tasks/0185, tasks/0186
+- **Decision:**
+  1. **The pause of 2026-12-06 ends** (the user: "unleash the hounds of war"). One agent lane
+     at a time (D-0134); the 15-minute loop runs again. First the spelling pass (D-0141 to
+     D-0148), then the twin (task 0183), the parity list, the overdue reviews, the GUI checks.
+  2. **Resolution parity (W09x.11)**, the user on 2026-12-06: the check passes when every
+     difference between the English original's references and compiler-facing Swift's is on a
+     reviewed list of known differences, each with its reason (task 0184); bringing the list to
+     zero is a backlog item (task 0185). The change to the locked check is a reviewed lock change.
+  3. **Tentative, the orchestrator's:** the user's צושטאַנד (D-0148 item 9) is applied as a
+     second sense of `condition`, for the weather condition; באַדינג stays for the logical
+     sense. The user was asked on 2026-12-14 and may widen it.
 

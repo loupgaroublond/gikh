@@ -2,7 +2,7 @@
 
 Working branch: **`attempt-003`** (a jj bookmark, off `main` at `18fae58`; this is a colocated jj
 repository and work is jj-native, see D-0007). Orchestrator: claude-fable-5-2.
-Last updated: 2026-12-06T20:50Z. **The build is paused at the user's word (2026-12-06); nothing is running.**
+Last updated: 2026-12-06T20:50Z. **Resumed on 2026-12-14 at the user's word (D-0151), one agent lane at a time.**
 
 What to build: [`gikh-design_5.md`](gikh-design_5.md). How: [`gikh-handover.md`](gikh-handover.md).
 Decisions: [`DECISIONS.md`](DECISIONS.md). Tasks: [`tasks/`](tasks/). Evidence: [`evidence/`](evidence/).
@@ -193,11 +193,13 @@ At one agent lane at a time this is days, not hours.
 
 ## Running right now
 
-**Nothing. The build is paused** (the user, 2026-12-06: "pause for the time being"). The
-15-minute loop is cancelled, no agent lane and no check run is alive. On resume the first lane is
-the spelling pass (tasks 0186, 0187, 0189, 0188; rulings D-0141 to D-0148), then the list below.
-During the pause: 39 questions answered, the decisions classified and marked for what is still in
-effect, `LEXICON-REVIEW.md` split off, a release phase added after W09 (D-0149). Pushed head: `857a7fa` or
+**Resumed on 2026-12-14** (D-0151). The 15-minute loop runs again.
+
+| Lane | Task | Workspace | Started |
+|---|---|---|---|
+| spell | the spelling pass, part 1: lexicon and spelling (tasks 0186, 0187; D-0141, D-0142, D-0145, D-0148) | `.worktrees/spell` | 2026-12-14 |
+
+After it: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
 (D-0110, D-0134), with the orchestrator's own shell runs beside it.
 
@@ -265,18 +267,19 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
-| checks | (0/**23**) | (0/**9**) | (0/**0**) | (0/**32**) |
+| checks | (0/**23**) | (0/**9**) | (1/**1**) | (1/**33**) |
 | design | (10/**55**) | (0/**0**) | (0/**1**) | (10/**56**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**115**)* | *(0/**27**)* | *(0/**7**)* | *(10/**149**)* |
+| *All* | *(10/**115**)* | *(0/**27**)* | *(1/**8**)* | *(11/**150**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0150 by `tools/decisions_table.py`.
-In effect: 110 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0151 by `tools/decisions_table.py`.
+In effect: 111 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0151](DECISIONS.md) **the build resumes** at your word; resolution parity passes on a reviewed list of known differences; צושטאַנד as the weather sense of `condition` (tentative)
 - [D-0150](DECISIONS.md) **your rulings on the release:** Swift package and Homebrew both; version differences only warn; generated Xcode projects; only the tool is published
 - [D-0149](DECISIONS.md) **your instruction:** a release phase after W09 (a fresh session installs Gikh and builds the five apps from a spec)
 - [D-0148](DECISIONS.md) **your rulings of 2026-12-14** on C2, C3, D1 to D12 and H3 (the command line stays English in ASCII)
