@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**59**) | (0/**0**) | (0/**1**) | (10/**60**) |
+| design | (10/**60**) | (0/**0**) | (0/**1**) | (10/**61**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**123**)* | *(0/**27**)* | *(1/**9**)* | *(11/**159**)* |
+| *All* | *(10/**124**)* | *(0/**27**)* | *(1/**9**)* | *(11/**160**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0159 by `tools/decisions_table.py`.
-In effect: 119 fully, 31 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0160 by `tools/decisions_table.py`.
+In effect: 120 fully, 31 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5413,4 +5413,34 @@ In effect: 119 fully, 31 partly, 9 not.
   5. A held test that cannot pass on any implementation, or whose premise is wrong, is corrected
      by the lane that wrote it, never by the implementer, and the correction is in a commit of
      its own (two cases: `T0206_3` line 94; `T0204_2` `withoutTargetFactsToo`).
+
+## D-0160 — Part 2 of the spelling pass after its second review: the build and `fmt` agree; the files of one `fmt` call are one program; a project dictionary with two names on one word is an error
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2), tentative, on the review of rev-0206
+  (`evidence/W09/0206-review.md` in the lane's workspace until the merge,
+  `VERDICT: APPROVE WITH CHANGES`)
+- **Tasks:** tasks/0206-part-2-review-changes.md, tasks/0210-part-2-second-review-changes.md,
+  tasks/0208-fmt-across-files.md
+- **Decision:**
+  1. **The build and `gikh fmt` agree on the last letter** (review F1). What `verify` passes and
+     `fmt` leaves unchanged, the build accepts; where the build refuses, its message names the
+     form `fmt` writes. The fix of D-0158 item 1 refused a recorded variant of a keyword's word
+     used as a name in backticks, which the tool built before.
+  2. **`to-hybrid` of a Mode A file prints the compound-collision lines** `to-yiddish` prints
+     (review F2).
+  3. **The files of one `gikh fmt` call are one program for the no-join rule** (review F3; this
+     closes D-0159 item 4's limit for one call and task 0208): if two spellings that come out
+     alike are two names anywhere in the files of the call, no file of the call is rewritten.
+     Files formatted in separate calls are still not seen together.
+  4. **A project dictionary that maps two different English names to one Yiddish name is an
+     error** (review F4): the conversion refuses it and writes nothing. Until now it was written
+     with a warning and the program meant something else.
+  5. Not changed: the wording of the join message for three names, and a name spelled like a
+     keyword without its final letter, which `fmt` makes the keyword (the build then fails,
+     loudly).
 
