@@ -132,7 +132,7 @@ them as they are. No locked test needed any other kind of change.
 
 ### 3. Locked files that still hold old spellings, on purpose
 
-`respell.py apply` would still change words in about 60 other locked files (`Tests/Fixtures/`
+`respell.py apply` would still change words in 193 other locked files: 31 in `Tests/Fixtures/W08`, 124 other fixtures and one script, 38 test files (corrected by the review, finding 1; this said "about 60") (`Tests/Fixtures/`
 T0104, T0120, T0134, T0138–T0140, T0157, W02–W09, W08R and the test files beside them; 4,846 of
 the words are in `Tests/Fixtures/W08`, pinned copies of the old lexicon). They are not changed:
 their tests pass, they carry their own keyword tables or lexicons (placeholder words), and many
