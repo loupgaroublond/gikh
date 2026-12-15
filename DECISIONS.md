@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**60**) | (0/**0**) | (0/**1**) | (10/**61**) |
+| design | (10/**61**) | (0/**0**) | (0/**1**) | (10/**62**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**124**)* | *(0/**27**)* | *(1/**9**)* | *(11/**160**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(1/**9**)* | *(11/**161**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0160 by `tools/decisions_table.py`.
-In effect: 120 fully, 31 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0161 by `tools/decisions_table.py`.
+In effect: 121 fully, 31 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5443,4 +5443,30 @@ In effect: 120 fully, 31 partly, 9 not.
   5. Not changed: the wording of the join message for three names, and a name spelled like a
      keyword without its final letter, which `fmt` makes the keyword (the build then fails,
      loudly).
+
+## D-0161 — The label-restoring rule of task 0204 after its review: it stands back where the tool cannot know the program's own members
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-15
+- **Decided by:** orchestrator (claude-fable-5-2), tentative, on the review of rev-0204
+  (`evidence/W09/0204-review.md` in the lane's workspace until the merge,
+  `VERDICT: APPROVE WITH CHANGES`)
+- **Tasks:** tasks/0204-*.md, tasks/0211-0204-review-changes.md, tasks/0207-unwrapped-members-wider.md
+- **Decision:**
+  1. **The rule of D-0159 item 1 does not apply in a file that imports a module the library
+     does not know** (another module of the project, a third party's). The review built the
+     silent case: a second module extends `Array` with its own `drop(while:)`; English prints
+     the program's own result, the fixed tool wrote the English label and the program compiled
+     and called the library's member. There the program stays as before the rule: the Yiddish
+     label, which the compiler refuses or which names the own member.
+  2. **The rule does not apply under `--no-target-facts`.** Without the facts the tool cannot
+     know the target's own members; the same silent case arose between two files of one target.
+     A held test that expected restored labels under the opt-out is corrected by its author.
+  3. **An own member with a labelled variadic parameter keeps its Yiddish label** (the review's
+     loud regression, `bag.zzq(items: 1, 2, 3)`).
+  4. Both of items 1 and 2 give up repairs to exclude a silent wrong meaning. Facts of
+     dependency targets would win them back; that is part of task 0207.
 

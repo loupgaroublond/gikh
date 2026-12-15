@@ -200,8 +200,8 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0210-tests | held tests for the changes the second review requires of part 2 (task 0210, D-0160) | `.worktrees/rev-0206` | 2026-12-15 |
-| rev-0204 | independent review of the fix for the regression of D-0157 (tasks 0204, 0205) | `.worktrees/rev-0204` | 2026-12-15 |
+| t0206-impl | the changes the second review requires of part 2, against held tests (task 0210, D-0160) | `.worktrees/rev-0206` | 2026-12-15 |
+| t0204-tests | held tests for the changes the review requires of the 0204 fix (task 0211, D-0161) | `.worktrees/rev-0204` | 2026-12-15 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -272,17 +272,18 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
-| design | (10/**60**) | (0/**0**) | (0/**1**) | (10/**61**) |
+| design | (10/**61**) | (0/**0**) | (0/**1**) | (10/**62**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**124**)* | *(0/**27**)* | *(1/**9**)* | *(11/**160**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(1/**9**)* | *(11/**161**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0160 by `tools/decisions_table.py`.
-In effect: 120 fully, 31 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0161 by `tools/decisions_table.py`.
+In effect: 121 fully, 31 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0161](DECISIONS.md) the label-restoring rule of 0204 stands back in a file importing an unknown module and under the facts opt-out (a silent case the review built)
 - [D-0160](DECISIONS.md) part 2 after its second review: the build and `fmt` agree, one `fmt` call is one program, a project dictionary with two names on one word is an error
 - [D-0159](DECISIONS.md) the repair of 0204 is in Yiddish to compiler for member forms; the facts opt-out unchanged; when `fmt` counts two names; held tests are corrected by their author
 - [D-0158](DECISIONS.md) part 2 of the spelling pass after review: the build refuses a non-final last letter, `fmt` never joins two names, compound-entry collisions
