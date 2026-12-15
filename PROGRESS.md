@@ -198,7 +198,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | spell2 (successor of spell, which stopped at its context limit with a handover) | the spelling pass, part 1: lexicon and spelling (tasks 0186, 0187; D-0141, D-0142, D-0145, D-0148) | `.worktrees/spell` | 2026-12-14 |
-| review | independent review of the proposed fallbacks lock change (task 0148, D-0140 reserved) and of task 0177 | `.worktrees/review2` | 2026-12-14 |
+| fb0148 | the second version of the fallbacks lock change, as the review requires (task 0148) | `.worktrees/fb0148` | 2026-12-14 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time

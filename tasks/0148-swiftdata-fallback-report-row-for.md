@@ -38,3 +38,5 @@ misses `for`, `keyPath` and `in` where they are argument labels reaching a frame
 `evidence/W09/0148-proposed-lock-change/fallbacks.py.patch`. Trial from a scratch copy: all five apps
 pass (`evidence/W09/0148-trial.log`). Its author is the orchestrator, so it needs an independent review
 before it is applied (to be D-0140).
+
+2026-12-14: independent review of the proposed lock change: APPROVE WITH CHANGES (`evidence/W09/0148-lock-change-review.md`). Required: (1) count a keyword label inside a compound name; (2) the script's header and the D-0140 text (amendment of test plan 2.2, the remaining miss, three loud false failures); (3) task 0197. Lane fb0148 prepares the second version of the patch.
