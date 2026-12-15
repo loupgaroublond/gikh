@@ -1,0 +1,191 @@
+✘ Test theThreeStatementsAreAForwardingFunctionBody() failed after 30.255 seconds with 1 issue.
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() failed after 30.255 seconds with 3 issues.
+✘ Test theThreeStatementsAreAForwardingGetter() failed after 30.255 seconds with 2 issues.
+✘ Test theExpectedWrapperHasNoViolation() failed after 30.255 seconds with 1 issue.
+✘ Test aSettablePropertyHasGetSetAndModify(_:) with 5 test cases failed after 30.255 seconds with 5 issues.
+✘ Test theSubscriptWithADefaultYieldsTheOriginalsElement() failed after 30.255 seconds with 1 issue.
+✘ Test everySetHasItsModifyAndNothingElseHasOne() failed after 30.255 seconds with 10 issues.
+✘ Test aSubscriptWithGetAndSetHasModifyToo() failed after 30.255 seconds with 1 issue.
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() failed after 30.251 seconds with 3 issues.
+✘ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() failed after 30.251 seconds with 1 issue.
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) with 2 test cases failed after 30.251 seconds with 6 issues.
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) with 2 test cases failed after 30.258 seconds with 14 issues.
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) with 3 test cases failed after 37.506 seconds with 3 issues.
+✘ Test theGeneratedWrapperIsTheExpectedFile() failed after 37.506 seconds with 2 issues.
+✘ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() failed after 37.506 seconds with 2 issues.
+✘ Test aProtocolWithoutAssociatedTypesHasNoRequirement() failed after 37.506 seconds with 1 issue.
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() failed after 37.506 seconds with 5 issues.
+✘ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() failed after 37.506 seconds with 1 issue.
+✘ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() failed after 37.507 seconds with 1 issue.
+✘ Test everyWrapperReferencesWhatTheEnglishReferences() failed after 37.520 seconds with 1 issue.
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) with 2 test cases failed after 37.528 seconds with 12 issues.
+✔ Suite T0141_OwnNameSyntactic passed after 37.957 seconds.
+✔ Suite W06_10_LexiconMergesCheck passed after 37.957 seconds.
+✔ Suite W05_4_Verify passed after 37.957 seconds.
+✔ Suite W02_14_ScalarExactLookup passed after 37.957 seconds.
+✔ Suite W08_1_Words passed after 37.957 seconds.
+✔ Suite T0186_KeywordTwoLetterForms passed after 37.957 seconds.
+✔ Suite W07_2_ModuleNames passed after 37.957 seconds.
+✘ Suite T0157_3_Forms failed after 37.957 seconds with 7 issues.
+✔ Suite T0139_2_PropertyWrapperFamilies passed after 37.957 seconds.
+✔ Suite W05_9_KeywordVariants passed after 37.957 seconds.
+✔ Suite T0130_6_AuditIncompleteStore passed after 37.957 seconds.
+✔ Suite T0197_2_KeywordLabelRules passed after 37.957 seconds.
+✔ Suite T0130_5_ScanIncompleteStore passed after 37.957 seconds.
+✔ Suite W03_0_Lexer passed after 37.957 seconds.
+✔ Suite W07_7_SDKDiff passed after 37.957 seconds.
+✔ Suite W08_2_Suggest passed after 37.957 seconds.
+✔ Suite T0164_OwnNestedSyntactic passed after 37.957 seconds.
+✔ Suite W09_5_TupleLabels passed after 37.957 seconds.
+✘ Suite T0158_1_ModifyAccessors failed after 37.957 seconds with 17 issues.
+✔ Suite W04_10b_BaseNameFolding passed after 37.957 seconds.
+✔ Suite W09_3_BuiltinLabel passed after 37.957 seconds.
+✔ Suite T0130_1_OwnExtensionIndex passed after 37.958 seconds.
+✔ Suite T0155_1_ImplicitImportsCommand passed after 37.957 seconds.
+✔ Suite W07_9_LanguageModeAPI passed after 37.957 seconds.
+✔ Suite T0121_6_AddPoundKeyword passed after 37.957 seconds.
+✔ Suite W02_8_LexiconCheck passed after 37.957 seconds.
+✔ Suite W07_11_Families passed after 37.957 seconds.
+✔ Suite W08_2_Append passed after 37.957 seconds.
+✔ Suite W07_10_LatinLetters passed after 37.957 seconds.
+✔ Suite W09_1_RequirementContexts passed after 37.957 seconds.
+✔ Suite W03_5_Corpus passed after 37.957 seconds.
+✔ Suite W09_6_FallbackReport passed after 37.957 seconds.
+✔ Suite W04_0_DollarInIdentifier passed after 37.957 seconds.
+✔ Suite T0138_2_OverlayModule passed after 37.957 seconds.
+✔ Suite W05_8_SpellingTable passed after 37.957 seconds.
+✔ Suite W03_2_Markers passed after 37.957 seconds.
+✔ Suite W06_11_SmallPoints passed after 37.957 seconds.
+✔ Suite W09_1_TargetFacts passed after 37.957 seconds.
+✔ Suite W04_1_Golden passed after 37.957 seconds.
+✔ Suite W04_10_BaseNames passed after 37.957 seconds.
+✔ Suite W07_6_MacrosAndSelectors passed after 37.957 seconds.
+✔ Suite T0121_4_ScanTypeSugar passed after 37.957 seconds.
+✔ Suite W06_2_RoundTrip passed after 37.957 seconds.
+✔ Suite W02_7_TierPrecedence passed after 37.957 seconds.
+✘ Suite T0158_3_Library failed after 37.957 seconds with 10 issues.
+✔ Suite W05_10_VerifyByteComparison passed after 37.957 seconds.
+✔ Suite W04_2_Fallbacks passed after 37.957 seconds.
+✔ Suite T0139_3_Library passed after 37.957 seconds.
+✔ Suite T0120_OwnStaticMembers passed after 37.957 seconds.
+✔ Suite W08R_2_AuditNoModeC passed after 37.957 seconds.
+✔ Suite W02_11_OtherInvisibleCharacters passed after 37.957 seconds.
+✔ Suite W06_3_Index passed after 37.957 seconds.
+✔ Suite W03_1_KeywordTable passed after 37.957 seconds.
+✔ Suite W07_5_Coverage passed after 37.957 seconds.
+✔ Suite W08_1_SymbolTable passed after 37.957 seconds.
+✔ Suite W08_1_Merge passed after 37.957 seconds.
+✔ Suite W07_6_BToC passed after 37.957 seconds.
+✔ Suite W07_0_Loaders passed after 37.957 seconds.
+✔ Suite T0104_EnumCasePatternFallback passed after 37.957 seconds.
+✔ Suite W02_6_StrictMaps passed after 37.957 seconds.
+✔ Suite T0120_QualifiedVariadic passed after 37.957 seconds.
+✔ Suite W06_4_BestEffort passed after 37.957 seconds.
+✔ Suite W07_9_Mirror passed after 37.957 seconds.
+✔ Suite W04_3_SourceMap passed after 37.957 seconds.
+✔ Suite W07_3_Derivation passed after 37.957 seconds.
+✔ Suite W08R_6_Resolution passed after 37.958 seconds.
+✔ Suite W07_10_ConstantRange passed after 37.958 seconds.
+✔ Suite W09_2_ImplicitNames passed after 37.958 seconds.
+✔ Suite T0121_2_AuditTypeSugar passed after 37.958 seconds.
+✔ Suite T0130_3_OwnExtensionSyntactic passed after 37.958 seconds.
+✔ Suite T0134_4_MemberwiseExtensionInit passed after 37.958 seconds.
+✔ Suite W08_1_Senses passed after 37.958 seconds.
+✔ Suite W08_2_Scan passed after 37.958 seconds.
+✔ Suite T0138_1_HiddenTypeAlias passed after 37.958 seconds.
+✔ Suite W06_7_KeywordVariants passed after 37.958 seconds.
+✔ Suite W06_1_Golden passed after 37.958 seconds.
+✔ Suite W03_3_Slashes passed after 37.958 seconds.
+✘ Suite T0157_2_ProtocolStaticsRun failed after 37.958 seconds with 14 issues.
+✔ Suite T0134_1_Shadowing passed after 37.958 seconds.
+✔ Suite W05_1_Idempotence passed after 37.958 seconds.
+✔ Suite W07_10_FormArguments passed after 37.958 seconds.
+✔ Suite W07_4_Senses passed after 37.959 seconds.
+✔ Suite W06_10_LexiconMerges passed after 37.959 seconds.
+✔ Suite W04_7_RewriterKeywordUses passed after 37.959 seconds.
+✔ Suite W07_8_Disfavored passed after 37.959 seconds.
+✔ Suite W07_8_StaticReceivers passed after 37.959 seconds.
+✔ Suite W07_4_Words passed after 37.959 seconds.
+✔ Suite T0130_2_OwnExtensionFormats passed after 37.959 seconds.
+✔ Suite W07_10_Autoclosure passed after 37.959 seconds.
+✔ Suite W02_13_GershayimInLowercaseWord passed after 37.959 seconds.
+✔ Suite W08_1_Formats passed after 37.959 seconds.
+✔ Suite W02_5_SpellingVariants passed after 37.959 seconds.
+✔ Suite T0163_1_OwnInitializerRuleB passed after 37.961 seconds.
+✔ Suite W09_4_Attributes passed after 37.959 seconds.
+✔ Suite T0121_1_AuditNextLineClosure passed after 37.959 seconds.
+✔ Suite T0120_TargetDeclarations passed after 37.959 seconds.
+✔ Suite W07_8_Ownership passed after 37.959 seconds.
+✔ Suite W08_1_IndexDump passed after 37.959 seconds.
+✔ Suite W06_5_Missing passed after 37.960 seconds.
+✔ Suite W02_1_Normalizer passed after 37.960 seconds.
+✔ Suite W06_8_Operators passed after 37.960 seconds.
+✔ Suite T0134_2_OwnProtocolAcrossFiles passed after 37.960 seconds.
+✔ Suite W07_9_LanguageMode passed after 37.960 seconds.
+✔ Suite W02_12_LatinInProjectDictionary passed after 37.960 seconds.
+✔ Suite T0104_OverrideFallback passed after 37.960 seconds.
+✔ Suite W09_1_ManifestParents passed after 37.960 seconds.
+✔ Suite W08_3_Audit passed after 37.960 seconds.
+✔ Suite T0124_OverrideInsertedLabel passed after 37.962 seconds.
+✔ Suite W03_4_Strings passed after 37.960 seconds.
+✔ Suite T0134_3_BuiltinsAcrossFiles passed after 37.960 seconds.
+✔ Suite T0146_1_AnchorRecord passed after 37.960 seconds.
+✔ Suite T0145_2_Meaning passed after 37.960 seconds.
+✔ Suite T0138_3_Library passed after 37.960 seconds.
+✔ Suite W05_5_Gershayim passed after 37.960 seconds.
+✘ Suite T0157_1_ProtocolStatics failed after 37.960 seconds with 14 issues.
+✔ Suite W08_2_CommonWords passed after 37.960 seconds.
+✔ Suite T0163_2_OwnInitializerMeaning passed after 37.960 seconds.
+✔ Suite W07_1_Reader passed after 37.960 seconds.
+✔ Suite T0165_LexiconCheckException passed after 37.960 seconds.
+✔ Suite W06_7_KeywordVariantsResults passed after 37.960 seconds.
+✔ Suite T0151_2_Library passed after 37.961 seconds.
+✔ Suite W05_6_BuildForm passed after 37.960 seconds.
+✔ Suite T0146_2_AnchorsLink passed after 37.960 seconds.
+✔ Suite W08R_3_AddKeywordWords passed after 37.960 seconds.
+✘ Suite T0157_4_Library failed after 37.961 seconds with 2 issues.
+✔ Suite W08R_5_ArgumentLabels passed after 37.960 seconds.
+✔ Suite W03_6_ContextualKeywords passed after 37.961 seconds.
+✔ Suite T0187_LexiconSpelling passed after 37.961 seconds.
+✔ Suite W04_5_Diagnostics passed after 37.961 seconds.
+✔ Suite W08_2_Add passed after 37.961 seconds.
+✔ Suite W02_4_CasingRoundTrip passed after 37.957 seconds.
+✔ Suite W08R_4_GenericSpecialization passed after 37.961 seconds.
+✔ Suite W02_0_LexiconLoading passed after 37.961 seconds.
+✔ Suite T0140_VariadicInitializer passed after 37.961 seconds.
+✔ Suite T0151_1_TypeImports passed after 37.961 seconds.
+✔ Suite W07_8_Mutability passed after 37.961 seconds.
+✔ Suite T0104_VariadicFallback passed after 37.961 seconds.
+✔ Suite W05_3_RoundTrip passed after 37.961 seconds.
+✔ Suite W07_1_Generate passed after 37.961 seconds.
+✔ Suite T0121_5_AddKeywordException passed after 37.961 seconds.
+✘ Suite T0158_2_ModifyRun failed after 37.961 seconds with 12 issues.
+✔ Suite W08R_1_AuditInitializers passed after 37.961 seconds.
+✔ Suite W06_9_Compounds passed after 37.961 seconds.
+✔ Suite W05_10_HashKeywordVariants passed after 37.961 seconds.
+✔ Suite W05_2_Markers passed after 37.961 seconds.
+✔ Suite T0134_5_FactsFormat passed after 37.961 seconds.
+✔ Suite W02_3_FinalForms passed after 37.961 seconds.
+✔ Suite W02_2_FormatCharacters passed after 37.961 seconds.
+✔ Suite W07_8_FormsAndDerivation passed after 37.961 seconds.
+✔ Suite W08_1_Syntactic passed after 37.961 seconds.
+✔ Suite W05_9_KeywordVariantsFmt passed after 37.961 seconds.
+✔ Suite W06_0_Parts passed after 37.961 seconds.
+✔ Suite T0156_2_KeyPathRules passed after 37.961 seconds.
+✔ Suite T0139_1_PropertyWrapperExtensions passed after 37.961 seconds.
+✔ Suite W07_1_Forms passed after 37.962 seconds.
+✔ Suite W08R_7_ScanInterpolation passed after 37.959 seconds.
+✔ Suite W04_9_ModifierDetails passed after 37.959 seconds.
+✔ Suite T0121_3_AuditEndToEnd passed after 37.963 seconds.
+✔ Suite W08_1_Resolve passed after 37.959 seconds.
+✔ Suite W07_8_ProtocolAliases passed after 37.959 seconds.
+✔ Suite T0130_4_OwnExtensionAudit passed after 37.959 seconds.
+✔ Suite T0145_1_ToHybridComputesFacts passed after 37.961 seconds.
+✔ Suite T0156_1_KeyPathForms passed after 39.131 seconds.
+✔ Suite T0197_1_KeywordLabelsInCompoundNames passed after 115.669 seconds.
+✔ Suite T0194_1_TupleLabelsAcrossFiles passed after 140.412 seconds.
+✔ Suite T0204_2_MemberwiseCompoundNames passed after 141.250 seconds.
+✔ Suite T0193_1_ExtensionMembersUnderIf passed after 157.319 seconds.
+✔ Suite T0205_1_SurvivingMutants passed after 170.417 seconds.
+✔ Suite T0204_1_LabelsOfUnwrappedMembers passed after 224.334 seconds.
+✘ Test run with 1181 tests in 169 suites failed after 224.338 seconds with 76 issues.
