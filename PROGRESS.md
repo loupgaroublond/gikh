@@ -197,7 +197,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| spell | the spelling pass, part 1: lexicon and spelling (tasks 0186, 0187; D-0141, D-0142, D-0145, D-0148) | `.worktrees/spell` | 2026-12-14 |
+| spell2 (successor of spell, which stopped at its context limit with a handover) | the spelling pass, part 1: lexicon and spelling (tasks 0186, 0187; D-0141, D-0142, D-0145, D-0148) | `.worktrees/spell` | 2026-12-14 |
 | review | independent review of the proposed fallbacks lock change (task 0148, D-0140 reserved) and of task 0177 | `.worktrees/review2` | 2026-12-14 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
@@ -269,17 +269,18 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (1/**1**) | (1/**33**) |
-| design | (10/**55**) | (0/**0**) | (0/**1**) | (10/**56**) |
+| design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**115**)* | *(0/**27**)* | *(1/**8**)* | *(11/**150**)* |
+| *All* | *(10/**116**)* | *(0/**27**)* | *(1/**8**)* | *(11/**151**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0151 by `tools/decisions_table.py`.
-In effect: 111 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0152 by `tools/decisions_table.py`.
+In effect: 112 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0152](DECISIONS.md) the spelling pass: `condition` is NOT yet צושטאַנד (it is already the word of `state`; your call); three smaller points
 - [D-0151](DECISIONS.md) **the build resumes** at your word; resolution parity passes on a reviewed list of known differences; צושטאַנד as the weather sense of `condition` (tentative)
 - [D-0150](DECISIONS.md) **your rulings on the release:** Swift package and Homebrew both; version differences only warn; generated Xcode projects; only the tool is published
 - [D-0149](DECISIONS.md) **your instruction:** a release phase after W09 (a fresh session installs Gikh and builds the five apps from a spec)

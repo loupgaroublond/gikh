@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
 | checks | (0/**23**) | (0/**9**) | (1/**1**) | (1/**33**) |
-| design | (10/**55**) | (0/**0**) | (0/**1**) | (10/**56**) |
+| design | (10/**56**) | (0/**0**) | (0/**1**) | (10/**57**) |
 | code | (0/**32**) | (0/**0**) | (0/**4**) | (0/**36**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**115**)* | *(0/**27**)* | *(1/**8**)* | *(11/**150**)* |
+| *All* | *(10/**116**)* | *(0/**27**)* | *(1/**8**)* | *(11/**151**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0151 by `tools/decisions_table.py`.
-In effect: 111 fully, 30 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0152 by `tools/decisions_table.py`.
+In effect: 112 fully, 30 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5043,4 +5043,30 @@ In effect: 111 fully, 30 partly, 9 not.
   4. **Two lanes, not one** (the user, 2026-12-14: "i said hounds, that means at least 2
      threads"). This replaces the one-lane limit of D-0134 for now; the orchestrator keeps it at
      two (the usage limit was hit repeatedly with more).
+
+## D-0152 — The spelling pass: four points its first lane raised
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-14
+- **Decided by:** orchestrator (claude-fable-5-2), tentative, on the report of lane spell
+  (`evidence/W09/0186-handover.md`)
+- **Decision:**
+  1. **`condition` is not yet צושטאַנד.** צושטאַנד is already the word of `state`; with it as a
+     sense of `condition` too, the charts app's type `Condition` gets the same Yiddish name as
+     SwiftUI's `State`, and Yiddish to English has nine ambiguous places. D-0148 item 9 and
+     D-0151 item 3 are not carried out; באַדינג stays until the user chooses (another word for
+     `condition`, or another word for `state`). Asked on 2026-12-14.
+  2. **A respelled canonical entry records its old two-letter spelling as a variant.** D-0141
+     says the two-letter form is a variant that `fmt` rewrites; a variant exists only if the
+     entry lists it, so the ruling entails this edit of the canonical tier.
+  3. **`fmt` rewrites the two-letter spelling of a keyword too**, as D-0141 says. The locked
+     tests of task 0085 that pin "reported, not rewritten" for this one case change by a
+     reviewed lock change.
+  4. **Yiddish text inside strings and comments of the example apps is respelled as well**
+     ("everywhere"), in the second part of the pass, which changes the English originals anyway
+     (the command line's names, D-0148 item 8). The originals' hashes and evidence are redone
+     after it.
 
