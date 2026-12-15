@@ -9,7 +9,10 @@
 // label that B→C writes has its report row. Not pinned: the class of that row.
 //
 // Measured on `a387fab4` (evidence/W09/0204-red-run.log): the tests under "the defect" fail, the
-// controls pass.
+// controls pass. Corrected afterwards, not re-run by the tests' author: the former
+// `withoutTargetFactsToo` required the program to compile under `--no-target-facts`, which the
+// documented opt-out never gave (the plain memberwise call is refused there too); it is now
+// `control_withoutTargetFactsTheCompilerRefuses`.
 
 import Foundation
 import Testing
@@ -129,13 +132,27 @@ enum T0204Memberwise {
         try T0204.expectEnglishLabelsAreReported(test.program, labels: test.labels)
     }
 
-    /// Without the facts of the target a program of one file is converted the same.
-    @Test func withoutTargetFactsToo() throws {
-        let test = T0204Memberwise.failing[0]
-        try T0204.expectAll(test.program, labels: test.labels, [T0145.optOut])
-    }
-
     // MARK: controls (pass today and must keep passing)
+
+    /// The documented opt-out (docs/b-to-c.md §8.5; D-0116): under `--no-target-facts` the facts
+    /// are empty, so nothing of §4.9 applies. The declaration of `id` is still written in English
+    /// (the conformance is in the file), but no label of a memberwise call or compound name is,
+    /// and the compiler refuses the program, already for the plain call `Item(id: 4, name: "d")`.
+    /// The opt-out is not changed by task 0204. Pinned: the conversions succeed and round-trip
+    /// (B→C→B, B→A), and Mode C is refused by the compiler: it never compiles into a program
+    /// that prints something else. That the same program WITH the facts means what the English
+    /// means is `modeCCompilesAndMeansTheSame` (`review-observation`).
+    @Test func control_withoutTargetFactsTheCompilerRefuses() throws {
+        let program = T0204Memberwise.failing[0].program
+        try T0204.expectRoundTrips(program, [T0145.optOut])
+        let got = try T0193.outcomes(program, [T0145.optOut])
+        #expect(got.english == .printed(program.prints), "\(program.name): the English program")
+        if case .refused(let step, _) = got.modeC {
+            #expect(step == "swiftc", "\(program.name): refused at \(step), not by the compiler: \(got.modeC)")
+        } else {
+            Issue.record("\(program.name): Mode C under --no-target-facts is not refused: \(got.modeC)")
+        }
+    }
 
     @Test(arguments: T0204Memberwise.controls) func control_modeCMeansTheSame(_ program: T0193Program) throws {
         try T0204.expectAll(program, labels: ["id"])

@@ -8,7 +8,7 @@ at its 21 red-by-design tests.
 |---|---|---|---|
 | `T0204Support.swift.txt` | both | | `T0204`: B→A round trip, the report condition for English labels, the facts file of a program |
 | `T0204_1_LabelsOfUnwrappedMembers.swift.txt` | 0204 | **red** (4 tests fail, 4 controls pass) | calls and compound names of library members without a wrapper |
-| `T0204_2_MemberwiseCompoundNames.swift.txt` | 0204 | **red** (3 tests fail, 2 controls pass) | `Item.init(id:name:)` on a memberwise type with a renamed property |
+| `T0204_2_MemberwiseCompoundNames.swift.txt` | 0204 | **red** (2 tests fail, 3 controls pass) | `Item.init(id:name:)` on a memberwise type with a renamed property |
 | `T0205_1_SurvivingMutants.swift.txt` | 0205 | **green** (14 tests pass) | what the review's surviving mutants of the 0193/0194 fixes showed untested |
 
 ## How to activate
@@ -16,7 +16,7 @@ at its 21 red-by-design tests.
 - **Task 0205 (green, can be activated and locked at once):** copy `T0204Support.swift.txt` and
   `T0205_1_SurvivingMutants.swift.txt`. 14 tests, all pass on `a387fab4`.
 - **Task 0204 (red until the defect is repaired):** copy `T0204Support.swift.txt` (once) and the
-  two `T0204_*` files. 13 tests: 7 fail today, 6 controls (`control_…`) pass today.
+  two `T0204_*` files. 13 tests: 6 fail today, 7 controls (`control_…`) pass today.
 
 The support file is needed by both; `T0205_1` does not need the `T0204_*` suites and they do not
 need it. All of them need the active `T0193Support.swift` and `T0193_1_ExtensionMembersUnderIf.swift`
