@@ -4,7 +4,8 @@
 # context and goes fmt, verify, transpile-for-build, to-yiddish; the bytes must come back and the Mode C
 # must hold the keyword's English text (waivers are listed in the script, each with its reason). Part (b):
 # candidates generated from the two compiled table FILES (not through gikh) are run through gikh fmt; none
-# may turn into a keyword's exact text unless it already was one. Part (c): the W05_10_ Swift suites.
+# may turn into a keyword's exact text unless it already was one, or is that text with its ligatures
+# written as two letters (D-0152 item 3, task 0186: fmt rewrites that one). Part (c): the W05_10_ Swift suites.
 # All three parts always run; the last line names what failed.
 set -u
 fail() { echo "$1"; exit 1; }
@@ -244,6 +245,33 @@ def part_a():
 def strip(text):
     return "".join(c for c in text if c not in MARKERS).strip()
 
+def ligatures(text):
+    # D-0141, D-0152 item 3 (task 0186): the two-letter spelling of a keyword's digraphs is the one
+    # variant gikh fmt rewrites to the keyword's text. The digraphs written as ligatures, greedily
+    # from the left; a letter with a point is never the first half of a pair, and the second half
+    # may carry only a pasekh, on a yud after a yud.
+    def mark(c):
+        return "\u0591" <= c <= "\u05c7" and c not in "\u05be\u05c0\u05c3\u05c6"
+    units = []
+    for c in text:
+        if mark(c) and units:
+            units[-1][1] += c
+        else:
+            units.append([c, ""])
+    out, i = [], 0
+    while i < len(units):
+        b, m = units[i]
+        if i + 1 < len(units) and m == "":
+            b2, m2 = units[i + 1]
+            if b == "\u05d5" and b2 == "\u05d5" and m2 == "":
+                out.append("\u05f0"); i += 2; continue
+            if b == "\u05d5" and b2 == "\u05d9" and m2 == "":
+                out.append("\u05f1"); i += 2; continue
+            if b == "\u05d9" and b2 == "\u05d9" and m2 in ("", "\u05b7"):
+                out.append("\u05f2" + m2); i += 2; continue
+        out.append(b + m); i += 1
+    return "".join(out)
+
 def part_b():
     texts = {y: e for e, y in kw}
     by_official = {}
@@ -274,7 +302,7 @@ def part_b():
     produced = []
     for text, result in zip(lines, outputs):
         got = strip(result)
-        if got in texts and text not in texts:
+        if got in texts and text not in texts and ligatures(text) != got:
             produced.append((text, got))
     print("part (b): %d candidates from %d spelling rows and %d keyword rows; %d turned into a keyword's text" % (len(lines), len(sp), len(kw), len(produced)))
     rows = set()

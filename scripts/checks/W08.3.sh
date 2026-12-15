@@ -124,7 +124,7 @@ python3 -I - "$AUD/manifest.yaml" "$WORK/manifest-fixed.yaml" <<'PYTHON' || fail
 import sys
 src, dest = sys.argv[1:3]
 lines = open(src, encoding="utf-8", newline="").read().split("\n")
-new = '  - {namespace: "Foundation.URL", english: "init(fileURLWithPath:)", yiddish: "(טעקע־וועג:)", kind: init}'
+new = '  - {namespace: "Foundation.URL", english: "init(fileURLWithPath:)", yiddish: "(טעקע־װעג:)", kind: init}'
 out, done = [], False
 for line in lines:
     if line.startswith('  - {namespace: "Foundation.URL", english: "path"') and not done:
