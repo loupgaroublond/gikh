@@ -1,0 +1,8 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== run-implements.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 run-implements.swift -o run
+$ ./run
+אײַדי ran
+7
+[exit 0]

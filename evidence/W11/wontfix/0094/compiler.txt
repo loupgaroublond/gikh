@@ -1,0 +1,20 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  repro.swift
+repro.swift:13:5: error: switch must be exhaustive
+11 | 
+12 | func exhaustive(_ s: Side) -> Int {
+13 |     switch s {                    // no `default`, as in a switch over a framework enum
+   |     |- error: switch must be exhaustive
+   |     |- note: add missing case: '.leading'
+   |     |- note: add missing case: '.trailing'
+   |     `- note: add missing cases
+14 |     case .פֿאָרנדיק: return 1
+15 |     case .נאָכפֿאָלגנדיק: return 2
+
+repro.swift:20:29: error: 'let' binding pattern cannot appear in an expression
+18 | 
+19 | func payload(_ r: Result2) -> Int {
+20 |     if case .גליקלעך(let n) = r { return n }
+   |                      `- error: 'let' binding pattern cannot appear in an expression
+21 |     return 0
+22 | }

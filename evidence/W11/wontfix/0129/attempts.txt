@@ -1,0 +1,21 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-member-access.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-1-member-access.swift
+attempt-1-member-access.swift:2:11: error: value of tuple type 'EnumeratedSequence<[String]>.Element' (aka '(offset: Int, element: String)') has no member 'פֿאַררוקונג'
+1 | let e = ["a"].enumerated().map { $0 }[0]
+2 | let x = e.פֿאַררוקונג
+  |           `- error: value of tuple type 'EnumeratedSequence<[String]>.Element' (aka '(offset: Int, element: String)') has no member 'פֿאַררוקונג'
+3 | 
+[exit 1]
+
+=== attempt-2-relabelling-wrapper.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-2-relabelling-wrapper.swift
+attempt-2-relabelling-wrapper.swift:9:45: error: cannot convert value of type '[(פֿאַררוקונג: Int, עלעמענט: String)]' to specified type 'EnumeratedSequence<[String]>'
+ 7 | func f(_ a: [String]) {
+ 8 |     for (פֿאַררוקונג: i, עלעמענט: x) in a.ענומערירט() { print(i, x) }
+ 9 |     let w: EnumeratedSequence<[String]> = a.ענומערירט()
+   |                                             `- error: cannot convert value of type '[(פֿאַררוקונג: Int, עלעמענט: String)]' to specified type 'EnumeratedSequence<[String]>'
+10 | }
+11 | 
+[exit 1]

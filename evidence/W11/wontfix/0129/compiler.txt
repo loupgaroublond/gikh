@@ -1,0 +1,7 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  repro.swift
+repro.swift:2:89: error: cannot convert value of type 'EnumeratedSequence<[String]>.Element' (aka '(offset: Int, element: String)') to specified type '(פֿאַררוקונג: Int, עלעמענט: String)'
+1 | // Task 0129: the labels of (offset:element:) are part of the tuple type that enumerated() returns.
+2 | let t: (פֿאַררוקונג: Int, עלעמענט: String) = Array(["a"].enumerated())[0]
+  |                                                                     `- error: cannot convert value of type 'EnumeratedSequence<[String]>.Element' (aka '(offset: Int, element: String)') to specified type '(פֿאַררוקונג: Int, עלעמענט: String)'
+3 | 

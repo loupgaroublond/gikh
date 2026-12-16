@@ -1,0 +1,27 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-objc-name.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-1-objc-name.swift
+attempt-1-objc-name.swift:2:65: error: method does not override any method from its superclass
+1 | import AppKit
+2 | final class C: NSViewController { @objc(loadView) override func לאָדןבליק() {} }
+  |                                                                 `- error: method does not override any method from its superclass
+3 | 
+[exit 1]
+
+=== attempt-2-objc-name-no-override.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-2-objc-name-no-override.swift
+attempt-2-objc-name-no-override.swift:2:56: error: method 'לאָדןבליק()' with Objective-C selector 'loadView' conflicts with method 'loadView()' from superclass 'NSViewController' with the same Objective-C selector
+1 | import AppKit
+2 | final class C: NSViewController { @objc(loadView) func לאָדןבליק() {} }
+  |                                                        `- error: method 'לאָדןבליק()' with Objective-C selector 'loadView' conflicts with method 'loadView()' from superclass 'NSViewController' with the same Objective-C selector
+3 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSViewController.h:88:1: note: method 'loadView()' declared here
+ 86 | Prior to 10.10, -loadView would not have well defined behavior if [self nibName] returned nil. On 10.10 and later, if nibName is nil, NSViewController will automatically try to load a nib with the same name as the classname. This allows a convenience of doing [[MyViewController alloc] init] (which has a nil nibName) and having it automatically load a nib with the name "MyViewController".
+ 87 | */
+ 88 | - (void)loadView;
+    | `- note: method 'loadView()' declared here
+ 89 | 
+ 90 | /* If the view controller's view has not been loaded, loads the view.
+[exit 1]

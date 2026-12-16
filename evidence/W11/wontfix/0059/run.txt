@@ -1,0 +1,22 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== run-implements.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 run-implements.swift -o run
+run-implements.swift:9:49: warning: main actor-isolated property 'body' can not be referenced from a nonisolated context
+ 7 |     var גוף: Text { print("גוף ran"); return Text("x") }
+ 8 | }
+ 9 | func viaProtocol<T: View>(_ v: T) -> T.Body { v.body }
+   |      |                                          `- warning: main actor-isolated property 'body' can not be referenced from a nonisolated context
+   |      `- note: add '@MainActor' to make global function 'viaProtocol' part of global actor 'MainActor'
+10 | print(type(of: viaProtocol(ו())))
+11 | 
+
+SwiftUI.View.body:2:48: note: property declared here
+1 | protocol View {
+2 | @ContentBuilder @MainActor @preconcurrency var body: Self.Body { get }}
+  |                                                `- note: property declared here
+3 | 
+$ ./run
+גוף ran
+Text
+[exit 0]

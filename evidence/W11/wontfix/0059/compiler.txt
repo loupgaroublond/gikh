@@ -1,0 +1,16 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  repro.swift
+repro.swift:9:8: error: type 'ו' does not conform to protocol 'View'
+ 7 | extension View { var גוף: Body { body } }
+ 8 | 
+ 9 | struct ו: בליק {
+   |        |- error: type 'ו' does not conform to protocol 'View'
+   |        `- note: add stubs for conformance
+10 |     var גוף: some בליק { Text("x") }
+11 | }
+
+SwiftUI.View.Body:2:16: note: protocol requires nested type 'Body'
+1 | protocol View {
+2 | associatedtype Body : View}
+  |                `- note: protocol requires nested type 'Body'
+3 | 

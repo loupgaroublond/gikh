@@ -1,0 +1,22 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-typealias.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-1-typealias.swift
+attempt-1-typealias.swift:2:13: error: unknown attribute 'אַנטלױפֿנדיק'
+1 | typealias אַנטלױפֿנדיק = Swift.Void
+2 | func f(_ g: @אַנטלױפֿנדיק () -> Void) {}
+  |             `- error: unknown attribute 'אַנטלױפֿנדיק'
+3 | 
+[exit 1]
+
+=== attempt-2-typealias-of-function-type.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-2-typealias-of-function-type.swift
+attempt-2-typealias-of-function-type.swift:5:55: error: assigning non-escaping parameter 'g' to an '@escaping' closure
+3 | final class H {
+4 |     var saved: (() -> Void)?
+5 |     func f(_ g: אַנטלױפֿנדיקער) { saved = g }
+  |              |                        `- error: assigning non-escaping parameter 'g' to an '@escaping' closure
+  |              `- note: parameter 'g' is implicitly non-escaping
+6 | }
+7 | 
+[exit 1]

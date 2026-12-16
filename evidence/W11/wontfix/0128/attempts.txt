@@ -1,0 +1,11 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-protocol-extension.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-1-protocol-extension.swift
+attempt-1-protocol-extension.swift:6:14: error: extraneous argument label 'שליסלװעג:' in subscript
+4 | extension S: Rooted {}
+5 | let v = S()[שליסלװעג: \S.a]              // an own type that adopted the protocol: compiles
+6 | let w = "abc"[שליסלװעג: \String.count]   // a library type that did not
+  |              `- error: extraneous argument label 'שליסלװעג:' in subscript
+7 | 
+[exit 1]

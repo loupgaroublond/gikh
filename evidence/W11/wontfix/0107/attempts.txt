@@ -1,0 +1,35 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-english-call.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . attempt-1-english-call.swift
+attempt-1-english-call.swift:7:27: error: ambiguous use of 'init'
+5 | struct V: View {
+6 |     let t: String
+7 |     var body: some View { Button(t) { } }
+  |                           |- error: ambiguous use of 'init'
+  |                           |- note: use an explicit argument label instead of a trailing closure to call 'init(_:action:)'
+  |                           `- note: use an explicit argument label instead of a trailing closure to call 'init(_:פּעולה:)'
+8 | }
+9 | 
+[exit 1]
+
+=== attempt-2-wrapper-not-disfavored.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . attempt-2-wrapper-not-disfavored.swift
+[exit 0]
+
+=== attempt-3-more-specialized.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . attempt-3-more-specialized.swift
+[exit 0]
+
+=== attempt-4-same-module.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . attempt-4-same-module.swift
+attempt-4-same-module.swift:10:27: error: ambiguous use of 'init'
+ 8 | struct V: View {
+ 9 |     let t: String
+10 |     var body: some View { קנעפּל(t) { } }
+   |                           |- error: ambiguous use of 'init'
+   |                           |- note: use an explicit argument label instead of a trailing closure to call 'init(_:פּעולה:)'
+   |                           `- note: use an explicit argument label instead of a trailing closure to call 'init(_:action:)'
+11 | }
+12 | 
+[exit 1]

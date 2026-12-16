@@ -1,0 +1,42 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-implements-opaque.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-1-implements-opaque.swift
+attempt-1-implements-opaque.swift:2:8: error: type 'ו' does not conform to protocol 'View'
+1 | import SwiftUI
+2 | struct ו: View {
+  |        |- error: type 'ו' does not conform to protocol 'View'
+  |        `- note: add stubs for conformance
+3 |     @_implements(View, body)
+4 |     var גוף: some View { Text("x") }
+
+SwiftUI.View.Body:2:16: note: protocol requires nested type 'Body'
+1 | protocol View {
+2 | associatedtype Body : View}
+  |                `- note: protocol requires nested type 'Body'
+3 | 
+[exit 1]
+
+=== attempt-2-implements-body-and-Body.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-2-implements-body-and-Body.swift
+[exit 0]
+
+=== attempt-3-implements-opaque-with-Body.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-3-implements-opaque-with-Body.swift
+attempt-3-implements-opaque-with-Body.swift:2:8: error: type 'ו' does not conform to protocol 'View'
+1 | import SwiftUI
+2 | struct ו: View {
+  |        |- error: type 'ו' does not conform to protocol 'View'
+  |        `- note: add stubs for conformance
+3 |     @_implements(View, body)
+4 |     var גוף: some View { Text("x") }
+  |         `- note: candidate has non-matching type 'some View'
+5 |     typealias Body = Text
+6 | }
+
+SwiftUI.View.body:2:48: note: protocol requires property 'body' with type 'ו.Body' (aka 'Text')
+1 | protocol View {
+2 | @ContentBuilder @MainActor @preconcurrency var body: Self.Body { get }}
+  |                                                `- note: protocol requires property 'body' with type 'ו.Body' (aka 'Text')
+3 | 
+[exit 1]

@@ -1,0 +1,11 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  repro.swift
+repro.swift:3:1: error: non-nominal type 'Any' cannot be extended [#NominalTypes]
+1 | // Task 0128: the built-in key-path subscript `subscript(keyPath:)` is a member of every type; a Yiddish label
+2 | // for it must be declared on every type, that is on Any.
+3 | extension Any {
+  | `- error: non-nominal type 'Any' cannot be extended [#NominalTypes]
+4 |     subscript<V>(שליסלװעג k: KeyPath<Self, V>) -> V { self[keyPath: k] }
+5 | }
+
+[#NominalTypes]: <https://docs.swift.org/compiler/documentation/diagnostics/nominal-types>

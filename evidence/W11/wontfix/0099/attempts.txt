@@ -1,0 +1,22 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-objc-wrapper.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-1-objc-wrapper.swift
+[exit 0]
+
+=== attempt-2-objc-same-selector.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-2-objc-same-selector.swift
+attempt-2-objc-same-selector.swift:2:50: error: method 'ענדיקן' with Objective-C selector 'terminate:' conflicts with method 'terminate' with the same Objective-C selector
+1 | import AppKit
+2 | extension NSApplication { @objc(terminate:) func ענדיקן(_ sender: Any?) { terminate(sender) } }
+  |                                                  `- error: method 'ענדיקן' with Objective-C selector 'terminate:' conflicts with method 'terminate' with the same Objective-C selector
+3 | 
+
+/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk/System/Library/Frameworks/AppKit.framework/Headers/NSApplication.h:272:1: note: method 'terminate' declared here
+270 | - (NSModalResponse)runModalSession:(NSModalSession)session;
+271 | - (void)endModalSession:(NSModalSession)session;
+272 | - (void)terminate:(nullable id)sender;
+    | `- note: method 'terminate' declared here
+273 | 
+274 | typedef NS_ENUM(NSUInteger, NSRequestUserAttentionType) {
+[exit 1]
