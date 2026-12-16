@@ -1,0 +1,36 @@
+name: cli
+options:
+  bundleIdPrefix: org.example
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  gikh:
+    url: file://~/gikh-acceptance-20261215-191922/release/gikh.git
+    from: "0.1.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  cli:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Sources
+        buildPhase: sources
+    settings:
+      base:
+        EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.cli
+    dependencies:
+      - package: gikh
+        product: ״יסוד
+      - package: gikh
+        product: ״אַרגומענט־צעגלידערער
+    buildToolPlugins:
+      - plugin: GikhPlugin
+        package: gikh

@@ -1,0 +1,6 @@
+program	kind	product	bytes
+cli	executable	cli/DerivedData/Build/Products/Debug/cli	3388336
+recipes	app	recipes/DerivedData/Build/Products/Debug/recipes.app	2382526
+charts	app	charts/DerivedData/Build/Products/Debug/charts.app	2410204
+library	app	library/DerivedData/Build/Products/Debug/library.app	2016418
+viewer	app	viewer/DerivedData/Build/Products/Debug/viewer.app	1585283

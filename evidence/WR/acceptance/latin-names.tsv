@@ -1,0 +1,6 @@
+program	occurrences	names
+cli	59	Never S _ amp b customLong customShort exit exitCode for fullMessage isSuccess main parseAsRoot quot run s script standardError style title write
+recipes	15	_ bottom sidebar
+charts	13	_
+library	118	Author Book Tag _ active author autosaveEnabled birthYear books isFavorite modelContainer name onDeleteCommand pageCount perform publicationDate rating removeAllActions scenePhase search status summary tags text
+viewer	26	NSColor NSEvent _ autoresizingMask filenameExtension length location maxSize mouseDown textColor width with
