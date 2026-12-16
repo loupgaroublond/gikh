@@ -42,15 +42,15 @@ step צאָל Samples/fox.txt Samples/swift.txt --דזשסאָן
 "$TOOL" צאָל Samples/fox.txt Samples/swift.txt --דזשסאָן > reports.json 2> /dev/null
 step טאָטאַל reports.json
 step פֿאַרבײַטן fox cat edit.txt
-step פֿאַרבײַטן "T(he)" "Our" edit.txt --אויסדרוק
+step פֿאַרבײַטן "T(he)" "Our" edit.txt --אױסדרוק
 step פֿאַרבײַטן "the" "a" edit.txt --איגנאָרירן־פֿאַל --שרײַבן
 step פֿאַרוואַנדלען זאַץ edit.txt
 step פֿאַרוואַנדלען טיטל Samples/swift.txt
 step ברענגען "file://$HERE/Samples/page.html"
-step ברענגען "file://$HERE/Samples/page.html" --אויסצוג־לענג 20
+step ברענגען "file://$HERE/Samples/page.html" --אױסצוג־לענג 20
 step ברענגען "ערגעץ"
 step באַריכט folder --דאַטע 2026-03-14T09:30:00Z
 step צאָל missing.txt
-step פֿאַרבײַטן "(" x edit.txt --אויסדרוק
+step פֿאַרבײַטן "(" x edit.txt --אױסדרוק
 step באַריכט folder --דאַטע נעכטן
 rm -f .step.out
