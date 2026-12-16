@@ -434,8 +434,18 @@ GUI).
 - Map Mode C's references to library wrappers to their originals through `bibliotek/manifest.yaml`
   (namespace and Yiddish signature to English signature). Map references to the app's own
   declarations through the app's name map.
-- Every line's multiset must be equal. This catches task 0110's sibling capture (H1), F5's
-  `Double` for `CGFloat`, and any wrong sense.
+- Every line's multiset must be equal, or the line must be named, with exactly the references that
+  differ, in the app's reviewed known-differences list `scripts/examples/known-differences/<app>.txt`
+  (the user's decision of 2026-12-06, task 0184; format and listable kinds in
+  `scripts/examples/known_differences.py`). The check fails on a differing line that is not listed,
+  on a listed line that differs otherwise than listed, on a stale entry (the line no longer differs or
+  no longer exists) and on a malformed or missing list. Only kinds shown not to change behaviour may
+  be listed; a key path that names a wrapper (task 0169) may not. The lists are locked, so every
+  change to one is reviewed; task 0185 brings each to empty, and the mechanism stays. W09x.12 has no
+  list. This catches task 0110's sibling capture (H1), F5's `Double` for `CGFloat` (listed, as
+  CGFLOAT-DOUBLE, only where the values are bit-identical), and any wrong sense.
+- As built, the comparison reads canonical SIL with the wrappers inlined, not
+  `-dump-ast` plus the manifest; see `scripts/examples/parity.sh`.
 - Evidence: `resolution-parity.txt` (the count of references compared per app, at least the
   numbers W07.8 compares for the English side: cli 2128, swiftui 11071, charts 7253, swiftdata
   7389, viewer 2666).
