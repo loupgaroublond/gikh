@@ -13,7 +13,7 @@ Answered so far: **module names** (D-0022); **jj workspaces** (D-0024); **right-
 
 Sorted on 2026-12-14 after your answers. 30 questions are open, all with a default in use; 39 are answered and at the bottom of this file. Words and translations are in [`LEXICON-REVIEW.md`](LEXICON-REVIEW.md).
 
-**Needs your response:** two points, asked on 2026-12-16. (1) Which license does the release carry? The repository has none. (2) 174 committed evidence files hold the home path with the account name and are already public: scrub them going forward only (task 0215), or also rewrite the history of `attempt-003`?
+**Needs your response:** nothing at the moment. (Answered 2026-12-16: the license is `LICENSE.md`, committed; the account name in home paths of committed evidence is fine, the files stay and nothing is rewritten; the screen may be used for a long time; the label-restoring rule is the orchestrator's call, and is kept.)
 
 **Worth a look, the default is in use and changing it later costs more as the apps grow:**
 

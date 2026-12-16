@@ -1,7 +1,7 @@
 +++
 id = "0215"
 title = "Committed evidence files hold the home path with the account name"
-status = "open"
+status = "wontfix"
 waypoint = "W10"
 kind = "chore"
 priority = 2
@@ -10,7 +10,7 @@ depends_on = []
 created = 2026-12-16T00:00:00Z
 updated = 2026-12-16T00:00:00Z
 evidence = []
-closed_reason = ""
+closed_reason = "the user, 2026-12-16: the account name in a home path is fine; the files stay, nothing is scrubbed or rewritten"
 +++
 
 ## Acceptance criteria
