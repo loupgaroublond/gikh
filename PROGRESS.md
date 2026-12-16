@@ -208,6 +208,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0222 (opus) | review of task 0222: the viewer harness's library symbols and two generator changes | `.worktrees/t0222` | 2026-12-16 |
+| w11-plan (opus) | W11 tests first: baseline of English names per fallback class, inventory of the 17 fallback tasks, the three check scripts, tasks | `.worktrees/w11-plan` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
