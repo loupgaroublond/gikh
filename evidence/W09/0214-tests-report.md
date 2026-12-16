@@ -1,78 +1,68 @@
-# Task 0214 (SwiftData model names in Mode C), tests first: report
+# Task 0214 (SwiftData model names in Mode C), tests first: report (revised to the forwarder design)
 
-Lane: tests only. Rule under test: D-0179 (default of L1). Nothing in `Sources/`, `lexicon/`, `bibliotek/`, `Examples/`,
-`.mode-a/` or any existing file was changed. `testlock.py` was not run; `Tests/tests.lock` is untouched.
+Lane: tests only. Nothing in `Sources/`, `lexicon/`, `bibliotek/`, `Examples/`, `.mode-a/` or any existing file was changed.
+`testlock.py` was not run; `Tests/tests.lock` is untouched.
 
-## Result at the base (7adfac6d)
+## The rule now pinned (forwarder)
 
-`swift build --build-tests` then `swift test --filter T0214`: **54 tests, 42 red (the rule), 12 green controls**
-(`Test run with 54 tests in 1 suite failed ... with 72 issues`). `scripts/test-counts/T0214` = 54.
+Mode C: the model class has the ASCII name and a `typealias <Yiddish> = <ASCII>`; each persisted stored property is
+declared with the ASCII name and, on the same line, a Yiddish forwarder
+`var title: ״שטריקל; var טיטל: ״שטריקל { get { title } set { title = newValue } }`. Renamed to ASCII, and only these:
+member names in `#״פּרעדיקאַט` bodies (also a captured value's member), key paths in `״סאָרטירן־באַשרײַבער`, `@״אָנפֿרעג`
+(sort and filter), `FetchDescriptor` sort descriptors, `@Relationship(inverse:)`, and `זיך.<property> =` in the model's own
+initializer. Everything else (ordinary member access, chains, assignments, bare use inside the class, initializer calls and
+labels, key paths outside SwiftData, tuple labels, locals, computed properties, methods, `@Transient` properties, strings,
+types without the macro, files other than the declaring one) keeps the Yiddish name. Mode C has Mode B's line count plus the
+`#sourceLocation` line. English where the project's names have it, otherwise a fixed ASCII spelling (not pinned beyond:
+valid non-keyword identifier, same everywhere, distinct for distinct names, deterministic).
 
-`scripts/w09/t0214-store.sh` (run with `GIKH_T0214_SKIP_BUILD=1`), the red state, both variants:
-`FAIL names: exit 134; *** Terminating app due to uncaught exception 'NSUnknownKeyException', reason: 'The key '״מחבר' is not defined for this NSKnownKeysDictionary'`
-(the same line for `fixed`). Control `GIKH_T0214_CONTROL=1` (hand-written Mode C in `Tests/Fixtures/T0214/store/control`, ASCII
-names plus the two aliases, no B→C): `PASS names: exit 0, output as expected` (in-memory and on-disk container, insert,
-save, fetch with predicate and sort). So the script's logic and `expected.txt` are proven; only the missing feature makes it red.
+## Probe (scratch only; a plain SwiftData program with the forwarder shape, swiftc and a run)
 
-## New paths
+| | Result |
+|---|---|
+| (a) compiles under `@Model`, forwarder on the same line | holds; the macro neither persists nor complains |
+| (b) store control, in memory and on disk | holds: the full control (`Tests/Fixtures/T0214/store/control`, the library's Yiddish macros) prints the expected output, exit 0 |
+| (c) read and write through the Yiddish forwarder, save, refetch | holds (`b1.טיטל = "ב־נײַ"` and `a.״נאָמען = …` persisted; fetched by predicate and sort) |
+| (d) predicate or sort with the Yiddish forwarder | compiles, aborts at run time: `SwiftData/DataUtilities.swift:85: Fatal error: Couldn't find \Book.זײַט־צאָל on Book with fields [...]` (also `\Book.טיטל` in a sort) |
+| (e) relationship, optional, array of models | holds (`books` and `author` with forwarders; inverse maintained: 2 books) |
+| (f) init | assigning through the forwarder is refused at compile time (`'self' used in property access 'טיטל' before all stored properties are initialized`); `self.<ASCII> = …` works |
+| (g) observation | holds: `withObservationTracking` on the forwarder fires on an ASCII write, and a write through the forwarder fires an observer of the ASCII property |
+| (h) tuple label `(טיטל:, מחבר:)` | compiles and runs untouched |
 
-- `Tests/GikhCoreTests/T0214_1_ModelNamesInModeC.swift` (54 tests)
-- `Tests/Fixtures/T0214/proj/לעקסיקאן.yaml` (names table, namespace `Library`)
-- `Tests/Fixtures/T0214/example/` (a copy of `Examples/swiftdata/Sources/*.gikh` and its `לעקסיקאן.yaml`, 11 files)
-- `Tests/Fixtures/T0214/store/{Models.gikh,main.gikh,expected.txt,proj/לעקסיקאן.yaml,control/Models.swift,control/main.swift}`
-- `scripts/w09/t0214-store.sh`, `scripts/w09/t0214_run.py` (process-group runner with a limit)
-- `scripts/test-counts/T0214`, this report
+## Result at the base
 
-## How the tests call the code
+`swift test --filter T0214`: **45 tests, 27 red (the rule), 18 green controls** (`failed ... with 40 issues`). Count file: 45.
+`scripts/w09/t0214-store.sh` at the base, both variants: `FAIL names: exit 134; NSUnknownKeyException, reason: 'The key
+'״מחבר' is not defined for this NSKnownKeysDictionary'`. With `GIKH_T0214_CONTROL=1`: `PASS names: exit 0, output as expected`.
 
-Through `gikh to-hybrid <files> -o <dir> [--project <dir> --module Library] --fallback-report <tsv>` (the executable of the
-same build, as T0145 does), one target per test; C→B in process (`CToB.transpile` with the written `.gikhmap`). The reason: the
-project names table reaches B→C only through the CLI today; `ModeCDictionaries` has no slot for it, and the slot is the
-implementer's to choose. The Mode C of each test is checked with `contains` on fragments (never whole files), so the place of
-the `typealias` line and any added line do not matter.
+## Paths (all as in the first commit; changed in this one)
 
-## What each group pins (R red, G green at the base)
+`Tests/GikhCoreTests/T0214_1_ModelNamesInModeC.swift` (rewritten, 45 tests), `Tests/Fixtures/T0214/store/control/{Models,main}.swift`
+(forwarder shape; the main uses the Yiddish forwarders for ordinary access and ASCII only in the predicate and sort key path),
+`scripts/w09/t0214-store.sh` (comment), `scripts/test-counts/T0214`, this report. Unchanged: `proj/`, `example/`, `store/*.gikh`,
+`expected.txt`, `t0214_run.py`.
 
-- Declarations (R): class names English (`final class Author {` under `@״מאָדעל`), one `typealias ״מחבר = Author` each, stored
-  properties, property under `@Attribute`, `@Relationship(... inverse: \Book.author) var books: [Book]`, the inverse in the other class.
-- Uses, one test per kind (R): member access on a typed parameter, chained access, assignment, `self.` in an init (the parameter
-  keeps its name), bare use inside the class's own method, initializer call, array/optional, generic argument, metatype
-  (`.self`), dictionary/tuple, key path, key path through a relationship, `#Predicate` body, predicate through a relationship,
-  `@Query(sort:)`, `@Query(filter:)`, `FetchDescriptor` with `SortDescriptor`, `Schema([...])`, `ModelContainer(for:)`,
-  extension of a model (body uses English members), constrained extension (`== Book`).
-- Not renamed (G unless paired): computed property (G), method (G), transient property (G alone; R paired with a model property
-  in the same file), local variable (G alone; R paired), local shadowing a property inside the class (R paired), string and
-  comment (G alone; R paired), class without the macro (G), non-model property of the same name (R: the model's `ס.title` is
-  renamed while `פּ.טיטל` is not), the same across two files (R).
-- Across files (R): uses in file 2 of models declared in file 1.
-- No entry in the table (R): model and property get an ASCII, non-keyword identifier, the same at declaration and use, the
-  Yiddish name left only in the alias; a class with some entries and some not; no table at all; five look-alike names
-  (`נאָמען`/`נאמען`, `א־ב`/`אב`) give different names; two runs give identical Mode C.
-- Round trip (G; guards the feature once it lands): with the table, without it, each file of a two-file target, the whole
-  swiftdata example copy (byte for byte against the formatted Mode B). `Verifier` (G).
-- Report (G, R): the renames are not rows of the existing classes (G: the four macro rows only); each renamed Yiddish name is in
-  the Mode B column of a row whose class is not one of the twelve existing ones, all under one class (R; the label is not pinned).
-- Example (R): in the copy of the swiftdata example every `@״מאָדעל` class and stored property in `Models` is ASCII and each
-  Yiddish model name stands once in the whole Mode C (its alias).
+## Groups
 
-Validation of the expected fragments: a temporary oracle (a crude rename pass over today's output, removed again) made all
-the English-table fragments pass except where the crude pass itself is wrong (bare use, locals, strings), whose fragments were
-read by hand against the output.
+Declarations (R): ASCII class, alias once, property plus same-line forwarder (with an entry, optional, under `@Attribute`,
+relationship array with inverse, the inverse in the other class), line count, init assignment. Renamed (R): predicate body,
+through a relationship, captured value, sort-descriptor key path (and through a relationship), `FetchDescriptor` sort, `@Query`
+sort and filter, another file. Not renamed (G): ordinary access, chain and assignment, bare use inside the class, initializer
+call and labels, key path outside SwiftData, tuple label, transient, computed property and method, local, string and comment,
+class without the macro, other file; one red pairing a non-model's same-named property with the model's renamed declaration.
+No entry (R): class, property, mixed class, no table at all, look-alike names distinct, deterministic. Round trip (G): with and
+without the table, two files, the example. `Verifier` (G). Report (G ordinary rows; R own class). Example (R).
 
-## Open points for the orchestrator
+## Open points
 
-1. "English where the project's names table has one": `לעקסיקאן.yaml` accepts only words that are in the lexicon (the loader
-   says `the word שרײַבער is not in the lexicon`), and the example's own table has no entry for `״בוך` or `״מחבר` (their English
-   comes from the lexicon words). The tests use table entries; whether the lexicon-derived English of the example (`Book`) also
-   counts is not pinned (the example test asserts ASCII only).
-2. Receivers: `x.טיטל` where `x`'s type must be inferred (the example's `אײַנטראָג.מחבר`, a tuple label of a non-model, next to a
-   model property `מחבר`) is not tested; the implementer must not rename it, and a name-based rule would.
-3. Init parameters and call labels (`״בוך(טיטל: …)`) are left alone by the tests; D-0179 does not say.
-4. Where the alias stands, and its form on one line versus the line-for-line mapping (headerLineCount), is not pinned.
-5. A fixed spelling that collides with an English name of another property of the same class is not tested (no way to build it
-   without knowing the scheme).
-6. The report class's label is not pinned (one class for all renames is).
-7. `@Attribute(.unique)` etc. still fall back as today (rows `macro`); a Mode B written `@״באַציִונג(אומגעקערט: …)` without
-   `אױסמעקן־כּלל` was left as `@״באַציִונג` by B→C today (not 0214's matter; the fixtures use the full form).
-8. `swift test` for the whole suite was not run (only `--filter T0214`, 7 s). The store script needs `swift build --product ביבליאָטעק`
-   (done by the script unless `GIKH_T0214_SKIP_BUILD=1`).
+1. Settled by the forwarder design: the inferred receiver (old 2), parameters and labels (old 3). Still open: where the alias
+   stands relative to the line count (the line count pin forces it onto a line of Mode B, e.g. after the class's closing brace).
+2. A TYPE written inside a renamed key path or a predicate's generic argument (`\Book.title` or `\״בוך.title`) is unpinned (`{B}`
+   fragments accept either). Type positions elsewhere are unpinned too (alias or ASCII).
+3. Names-table words must be in the lexicon (old 1) and whether lexicon-derived English counts: unchanged, not pinned beyond
+   ASCII for the example. The lead's phrase "the lexicon-derived English B→C would give" is therefore not pinned to a value.
+4. `#Index` / `#Unique` are not tested (no Yiddish macro name known to the fixtures).
+5. A member of a model written inside a predicate through a local whose type is not the model (rare) cannot be told apart by
+   name; not tested. A fixed spelling that collides with another property's English name: not tested.
+6. Report class label: not pinned (one class for all renames). Whether predicate-body renames are reported: not pinned.
+7. Whole `swift test` not run (only `--filter T0214`).

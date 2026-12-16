@@ -12,7 +12,8 @@
 #
 # Red at the base: Mode C keeps the Yiddish model names and Core Data aborts building its model:
 #   NSUnknownKeyException, "The key '״מחבר' is not defined for this NSKnownKeysDictionary" (exit 134, SIGABRT).
-# Passes when B→C writes the model classes and their stored properties with ASCII names (D-0179).
+# Passes when B→C writes the model classes and their stored properties with ASCII names plus the Yiddish forwarders
+# and the alias (D-0179, forwarder design; the hand-written control has that shape).
 #
 # Environment (all optional):
 #   GIKH_T0214_SKIP_BUILD  1: `gikh` and the library are already built (the bin path of `swift build --show-bin-path`)
