@@ -33,3 +33,37 @@ rebuilt from the committed .gikh sources: cli (12 plugin outputs), recipes (10 p
 brew: gikh 0.1.0 from gikh-local/gikh, installed 2026-12-16T03:24:15Z; 5 transcript(s), no reads of the repository or the checkout's Examples
 the acceptance run built the five programs from .gikh sources with the released toolchain
 ```
+
+## scripts/release/local-release.sh <scratch>/rel (the trimmed release)
+```
+local release 0.1.0 in <scratch>/rel (109 files); tarball 382276 bytes (the untrimmed one of the acceptance run: 9945078)
+```
+
+## scripts/release/release-build-proof.sh <scratch>/rel (5 min 33 s)
+```
+tarball: 109 files; sha256 matches the formula
++ swift build --disable-sandbox -c release --product gikh
++ gikh --version
+gikh 0.1.0
+to-yiddish: 1 files, 0 names stay English; untranslated words: none
+to-english: 1 files, 0 ambiguous places
+the formula's test steps pass
+proof-build.sh: swiftpm, package by url: file://<scratch>/rel/gikh.git (from 0.1.0)
+apple 2
+pear 1
+plum 1
+ok
+swift build: ok; swift run hello: the expected output; implicit imports: plugins/outputs/swiftpm/hello/destination/GikhPlugin/_GikhImplicitImports.swift
+proof-build.sh: xcode, package by url: file://<scratch>/rel/gikh.git (from 0.1.0)
+xcodegen generate: ok; xcodebuild build: BUILD SUCCEEDED; product: ״צאָל־אַפּ.app (1.0M)
+the trimmed release builds gikh with the formula's steps and both proofs by file:// URL
+```
+
+## scripts/release/check.sh WR.7
+```
+PASS WR.7: the release is trim
+the release holds 109 files: Package.resolved, Package.swift, Plugins, README.md, Sources, docs
+NOTE: the release has no LICENSE; choosing one is the user's decision (evidence/WR/fix-report.md)
+privacy-scan.py: 109 file(s) scanned, nothing private found
+the release is trimmed, its tarball is its tag, and it holds nothing private
+```

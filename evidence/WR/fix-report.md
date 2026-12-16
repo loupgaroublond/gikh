@@ -77,11 +77,50 @@ compiler lines). WR.5 and WR.6 PASS. With a read count set to 3 by hand, WR.6 FA
 
 ## 3. The release ships only the tool
 
-Not started.
+**What changed.** `local-release.sh` no longer tags `jj file list`. It builds a separate release
+repository from an allow-list of tracked files: `Package.swift`, `Package.resolved`, `Sources/`
+(`CIndexStore`, `GikhCore`, `gikh`, the wrapper modules and the umbrella), `Plugins/`, and a
+`LICENSE` if one is ever added; it rewrites `Package.swift` without the `GikhCoreTests` test
+target (refusing if anything still names tests, examples or spikes), writes a short `README.md`,
+and renders `docs/install.md` with the public values (`GIKH_PACKAGE_URL`, `GIKH_TAP`,
+`GIKH_TAP_URL`; `example.invalid` placeholders by default, so no local path enters the tree). The
+lexicon is compiled into `GikhCore` and the plugin reads nothing from the package tree, so
+`lexicon/` and `bibliotek/` are not needed. The release commit names its source commit. Before
+tagging, the tree is scanned with `privacy-scan.py`. The result: **109 files, a 382 KB tarball**
+(the acceptance run's release: 2890 files, 9.9 MB).
+
+**sha256 (review F9).** With `GIKH_TARBALL_URL` set, the script downloads that URL with `curl` and
+hashes the download; it refuses if the download fails. `GIKH_TARBALL_SHA256` gives the value
+directly (for a release asset). Proof: with `GIKH_TARBALL_URL=file://<a different file>` the
+formula got that file's sha256, not the local archive's; with a missing file the script stopped.
+
+**WR.7** (new): makes a local release and checks that the tag and the tarball hold the same files;
+that every file is in the allow-list and none is under `Examples`, `Tests`, `Spikes`, `evidence`,
+`tasks`, `scripts`, `tools`, `bibliotek`, `lexicon`, `release`, `.claude`, `.vscode` or is one of
+the decision log, questions, progress, `CLAUDE.md`, the handover, the design document or the
+lexicon review; that `Package.swift` names no test target; that the commit names its source
+commit; that the formula's sha256 is the tarball's; and `privacy-scan.py` over the unpacked
+tarball. It prints a NOTE, not a failure, when there is no LICENSE. PASS; with `DECISIONS.md` and
+`Examples/` added to the allow-list by hand (reverted), FAIL with 100 problems.
+
+**Proof that the trimmed release builds** (`scripts/release/release-build-proof.sh`, new;
+`evidence/WR/fix-run.log`): on the unpacked trimmed tarball, the formula's `install` steps
+(`swift build --disable-sandbox -c release --product gikh` with `CC`/`CXX` unset) built `gikh`;
+it printed `gikh 0.1.0` and passed the formula's `test` steps (to Yiddish and back, byte for byte);
+then the SwiftPM proof and the XcodeGen proof both built against the trimmed `gikh.git` by
+`file://` URL (`swift run hello` gave the expected output; `BUILD SUCCEEDED`). 5 min 33 s.
+Nothing was installed: WR.4 (brew install from a local tap) was **not** run, because the
+acceptance run's `gikh` is still installed and WR.4 refuses then. Run WR.4 after
+`collect-acceptance.sh --cleanup`.
+
+**Not done.** The umbrella product `ביבליאָטעק` is still in the release (not this lane: C3).
 
 ## 4. LICENSE
 
-Not started.
+There is none, and this lane did not choose one. WR.7 reports its absence as a NOTE.
+`local-release.sh` copies a `LICENSE` (or `LICENSE.<ext>`) if one is added, and the release README
+then says "See LICENSE"; today it says "No license has been chosen yet". The formula has no
+`license` stanza either. **The user must choose a license before anything is published.**
 
 ## 5. Docs
 
