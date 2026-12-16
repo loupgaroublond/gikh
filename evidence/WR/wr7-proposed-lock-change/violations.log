@@ -1,0 +1,31 @@
+trial: patched scan over a release tree made by local-release.sh in the scratch copy
+== baseline
+privacy-scan.py: 111 file(s) scanned, nothing private found
+exit=0
+== V1: the holder's name appended to README.md
+README.md:12: the git user's name
+privacy-scan.py: 1 finding(s) in 111 file(s) scanned
+exit=1
+== V2a: the git email appended to LICENSE.md
+LICENSE.md:354: the git user's email
+LICENSE.md:354: the git user's name
+LICENSE.md:354: an email address
+privacy-scan.py: 3 finding(s) in 111 file(s) scanned
+exit=1
+== V2b: another email appended to LICENSE.md
+LICENSE.md:354: an email address
+privacy-scan.py: 1 finding(s) in 111 file(s) scanned
+exit=1
+== V3: the home path in build.log
+build.log:1: the account name
+build.log:1: the home path
+build.log:1: a home-directory path
+privacy-scan.py: 3 finding(s) in 112 file(s) scanned
+exit=1
+== V4: the name on a sentence line of LICENSE.md
+LICENSE.md:354: the git user's name
+privacy-scan.py: 1 finding(s) in 111 file(s) scanned
+exit=1
+== baseline again
+privacy-scan.py: 111 file(s) scanned, nothing private found
+exit=0

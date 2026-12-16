@@ -1,0 +1,220 @@
+diff --git a/Tests/tests.lock b/Tests/tests.lock
+index f5efd7e..354c9ba 100644
+--- a/Tests/tests.lock
++++ b/Tests/tests.lock
+@@ -1330,10 +1330,11 @@ d845280e823f83d233369dc064c74a151616949344f1f31b3b2d1cc32e205d7f  scripts/releas
+ d19808b6ea0e321c79a0240c5ea764829604669702a458c0689ced1f1413f13d  scripts/release/checks/WR.4.sh
+ c140bb3cf6f9afedc7e6c82324f281de5174c1e4c640cf0de873bdcdf396b14b  scripts/release/checks/WR.5.sh
+ 521bf3f6e84baa7494afaa2839d4f159cf540e4f94ef4362242931b46580f2fa  scripts/release/checks/WR.6.sh
+-6bfcfb3ecb97a7a5285f6a682af46fb4d085ca5adf3de81efb2aa185d4dd2c56  scripts/release/checks/WR.7.sh
++4e980e1096ca61c661ecf42aa101a7795dc7ffb9943f44a43005935c557f55d1  scripts/release/checks/WR.7.sh
+ 6ec7a341f770079a4da64a018cbf98462f28fe3a9bbd9e442a790336de89efae  scripts/release/collect-acceptance.sh
+ 3077929b481747834208cb3d410905d2bf09092733ce558607edd84498919824  scripts/release/local-release.sh
+-473af85e8c548cd6b597677a006880fb13e9ebb224be576c9c4b441e5cab0a5e  scripts/release/privacy-scan.py
++c845fb6654f40d46cecadc8b00ef7cc6648c54833f23c1da4f376936a95e2a03  scripts/release/privacy-scan-selftest.sh
++4896bf1f372a18820c14344ba7268a49bd458457c20e6ddd263400fe8d5e2352  scripts/release/privacy-scan.py
+ 3eddc27b28512c348ec1f5d570fd4ce526c36b31202f647f9a71611e57c755ef  scripts/release/proof-build.sh
+ 174991636228d8f8d42e206b16d9d9a32cd394f024e36f29a7709f6d3652520e  scripts/release/release-build-proof.sh
+ f69bec309640601031579a3fbbeca75a77132959da5f33920af659852ae1620b  scripts/release/render-install.sh
+diff --git a/scripts/release/checks/WR.7.sh b/scripts/release/checks/WR.7.sh
+index 1f687c1..9cdd8fa 100644
+--- a/scripts/release/checks/WR.7.sh
++++ b/scripts/release/checks/WR.7.sh
+@@ -54,5 +54,5 @@ print("the release holds %d files: %s" % (len(tag), ", ".join(sorted({f.split("/
+ if not any(f.startswith("LICENSE") for f in tag):
+     print("NOTE: the release has no LICENSE; choosing one is the user's decision (evidence/WR/fix-report.md)")
+ PYTHON
+-python3 -I "$ROOT/scripts/release/privacy-scan.py" --root "$WORK/unpacked" "$WORK/unpacked" || fail "the release tarball holds private data"
++python3 -I "$ROOT/scripts/release/privacy-scan.py" --root "$WORK/unpacked/gikh-$VERSION" "$WORK/unpacked/gikh-$VERSION" || fail "the release tarball holds private data"
+ echo "the release is trimmed, its tarball is its tag, and it holds nothing private"
+diff --git a/scripts/release/privacy-scan-selftest.sh b/scripts/release/privacy-scan-selftest.sh
+new file mode 100644
+index 0000000..d54ed10
+--- /dev/null
++++ b/scripts/release/privacy-scan-selftest.sh
+@@ -0,0 +1,97 @@
++#!/usr/bin/env bash
++# name: self-test of privacy-scan.py: the one allowance (the copyright holder's name on the two holder lines of the root LICENSE.md) and every case that must stay refused
++# docs/release.md §4.1. Builds small trees in a temporary directory and runs the scan over them with a
++# MADE-UP git user name and email, injected the way the scan reads them (GIT_CONFIG_GLOBAL), so no real
++# name is written here. Exit 0 when every case behaves as stated.
++#   bash scripts/release/privacy-scan-selftest.sh
++set -u
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
++SCAN="${PRIVACY_SCAN:-$ROOT/scripts/release/privacy-scan.py}"   # PRIVACY_SCAN: another copy of the scan (to see the cases fail on the old one)
++T="$(mktemp -d)" || exit 2
++trap 'rm -rf "${T:?}"' EXIT
++export GIT_CONFIG_GLOBAL="$T/gitconfig" GIT_CONFIG_NOSYSTEM=1
++NAME="Zelda Quuxbert"
++# The scan refuses these shapes in every public file, this one included: so they are assembled here.
++AT="@"; HOMES="/Use""rs"; FOLDERS="/var/fol""ders"; UUID="123e4567-e89b-12d3""-a456-426614174000"
++printf '[user]\n\tname = Zelda Quuxbert\n\temail = zelda.quuxbert'"$AT"'fixture.example.invalid\n' > "$GIT_CONFIG_GLOBAL"
++COPY="Copyright (c) 2026 $NAME"
++DEF="1.5. \"Copyright Holder\" means $NAME and any successors or assigns."
++failures=0; n=0
++# tree <dir> <file> <line>...   (re)creates the file with the given lines
++tree() { local d="$T/$1" f="$2"; shift 2; mkdir -p "$d/$(dirname "$f")"; printf '%s\n' "$@" > "$d/$f"; }
++# expect <allowed|refused> <description> <dir> [--no-root]
++expect() {
++    local want="$1" what="$2" d="$T/$3" out rc
++    n=$((n + 1))
++    if [ "${4:-}" = "--no-root" ]; then out="$(python3 -I "$SCAN" "$d" 2>&1)"; else out="$(python3 -I "$SCAN" --root "$d" "$d" 2>&1)"; fi
++    rc=$?
++    local ok=1
++    if [ "$want" = allowed ]; then [ $rc -eq 0 ] || ok=0; else [ $rc -eq 1 ] || ok=0; fi
++    # the log of a scan never holds the matched text (a file NAME is printed as it is: that case sets NAME_IN_OUTPUT_OK)
++    if [ -z "${NAME_IN_OUTPUT_OK:-}" ] && printf '%s' "$out" | grep -qi -e "Zelda" -e "Quuxbert" -e "fixture.example"; then ok=0; what="$what (THE OUTPUT NAMES THE NAME)"; fi
++    if [ $ok -eq 1 ]; then echo "ok   $n $want: $what"; else echo "FAIL $n $want: $what (exit $rc)"; printf '%s\n' "$out" | sed 's/^/       /'; failures=$((failures + 1)); fi
++}
++# a. the holder lines of the root LICENSE.md
++tree a LICENSE.md "# License" "" "$COPY" "" "$DEF" "Some other text."
++expect allowed "the copyright line and the holder definition in the root LICENSE.md" a
++tree a2 LICENSE.md "Copyright 2026 $NAME" "Copyright (c) 2024-2026 $NAME" "Copyright © 2026 $NAME"
++expect allowed "the copyright line in its variants (no (c), a year range, ©)" a2
++# b. the same name elsewhere
++tree b LICENSE.md "$COPY"; tree b README.md "Written by $NAME."
++expect refused "the name in README.md next to an allowed LICENSE.md" b
++tree b2 notes/license.md "$COPY"
++expect refused "the copyright line in a differently named file (license.md)" b2
++tree b3 LICENSE "$COPY"; tree b3 LICENSE.txt "$COPY"
++expect refused "the copyright line in LICENSE and LICENSE.txt (only LICENSE.md is the allowance)" b3
++tree b4 "$NAME.md" "hello"
++NAME_IN_OUTPUT_OK=1 expect refused "the name in a file name" b4
++tree b5 LICENSE.md "$COPY"
++expect refused "the root LICENSE.md scanned without --root (nothing is allowed then)" b5 --no-root
++# c. the name in LICENSE.md outside the two holder lines
++tree c1 LICENSE.md "$COPY" "Contact $NAME for other terms."
++expect refused "the name in a sentence of LICENSE.md" c1
++tree c2 LICENSE.md "$COPY and others"
++expect refused "the copyright line with anything after the name" c2
++tree c3 LICENSE.md "Copyright (c) 2026 Quuxbert"
++expect refused "the copyright line with a partial name" c3
++tree c4 LICENSE.md "Copyright (c) 2026 $NAME ${HOMES}/someone/project"
++expect refused "the copyright line with a home path" c4
++tree c5 LICENSE.md "See ${HOMES}/$NAME/LICENSE"
++expect refused "the name in a path in LICENSE.md" c5
++tree c6 LICENSE.md "Copyright (c) 2026 Someone Else $NAME"
++expect refused "the copyright line with text before the name" c6
++tree c7 LICENSE.md "- $COPY" "Note: $COPY"
++expect refused "the copyright line quoted inside a list item or a note" c7
++tree c8 LICENSE.md "1.5. \"Copyright Holder\" means $NAME, who lives nearby."
++expect refused "the holder definition with other words after the name" c8
++tree c9 LICENSE.md "$COPY" "$COPY" "$DEF" "$DEF"
++expect allowed "the holder lines repeated" c9
++# d. email addresses in LICENSE.md
++tree d1 LICENSE.md "$COPY" "Questions: someone${AT}corp.invalid-test.org"
++expect refused "an email address in LICENSE.md" d1
++tree d2 LICENSE.md "$COPY <zelda.quuxbert${AT}fixture.example.invalid>"
++expect refused "the git email on the copyright line" d2
++tree d3 LICENSE.md "$COPY" "Mail: person${AT}somewhere.net"
++expect refused "an unlisted email address on its own line" d3
++tree d4 LICENSE.md "$COPY" "Mail: person${AT}example.org"
++expect allowed "an email address on the existing allow list is still allowed (rule unchanged)" d4
++# e. a LICENSE.md that is not the root one
++tree e1 sub/LICENSE.md "$COPY"
++expect refused "LICENSE.md in a subdirectory" e1
++tree e2 LICENSE.md "$COPY"; tree e2 sub/LICENSE.md "$COPY"
++expect refused "a second LICENSE.md in a subdirectory beside the root one" e2
++tree e3 gikh-1.0/LICENSE.md "$COPY"
++expect refused "LICENSE.md one directory below the scan root (a tarball prefix is not the root)" e3
++# f. no license: unchanged
++tree f1 README.md "Nothing here."; tree f1 Sources/a.swift "let x = 1"
++expect allowed "a tree without a license" f1
++tree f2 README.md "see ${HOMES}/someone/x"
++expect refused "a home path (rule unchanged)" f2
++tree f3 README.md "id $UUID"
++expect refused "a UUID (rule unchanged)" f3
++tree f4 LICENSE.md "$COPY" "id $UUID"
++expect refused "a UUID in LICENSE.md (rule unchanged)" f4
++tree f5 LICENSE.md "$COPY" "tmp $FOLDERS/ab/cd"
++expect refused "a per-user temporary path in LICENSE.md (rule unchanged)" f5
++echo "privacy-scan self-test: $((n - failures)) of $n cases behave as stated"
++[ $failures -eq 0 ]
+diff --git a/scripts/release/privacy-scan.py b/scripts/release/privacy-scan.py
+index 768688b..95d3f98 100644
+--- a/scripts/release/privacy-scan.py
++++ b/scripts/release/privacy-scan.py
+@@ -11,6 +11,13 @@
+ # holds nothing private either. Exit 0: nothing found; 1: findings; 2: usage. --root makes the
+ # printed file names relative to <dir>. The deny list is computed when the scan runs (id -un,
+ # $HOME, git config, hostname); none of it is written in this file.
++#
++# One allowance (the owner's ruling: the license names its copyright holder, publicly): in the file
++# LICENSE.md directly under --root, the git user's full name is accepted on exactly two kinds of
++# line, "Copyright (c) <year> <name>" and `<n>. "Copyright Holder" means <name> and any successors
++# or assigns.`. Nothing else is loosened there: any other line, any partial name, any email address,
++# path or other rule, and the name in any other file (also a LICENSE.md in a subdirectory), still
++# count. Without --root nothing is allowed. scripts/release/privacy-scan-selftest.sh tests this.
+ import os, re, socket, subprocess, sys
+ 
+ ALLOWED_EMAIL = re.compile(r"(?i)^[^@]+@(example\.invalid|example\.com|example\.org|anthropic\.com)$")
+@@ -23,6 +30,10 @@ def run(cmd):
+         return ""
+ 
+ 
++def git_user_name():
++    return run(["git", "config", "--global", "user.name"]) or run(["git", "config", "user.name"])
++
++
+ def deny_list():
+     """(kind, compiled regex) pairs."""
+     words = []
+@@ -36,7 +47,7 @@ def deny_list():
+         if real != home:
+             words.append(("the home path", real))
+     for key, kind in (("user.email", "the git user's email"), ("user.name", "the git user's name")):
+-        value = run(["git", "config", "--global", key]) or run(["git", "config", key])
++        value = git_user_name() if key == "user.name" else (run(["git", "config", "--global", key]) or run(["git", "config", key]))
+         if value:
+             words.append((kind, value))
+             if key == "user.name":
+@@ -63,11 +74,29 @@ def deny_list():
+ EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+ 
+ 
+-def scan_text(text, deny):
+-    """[(line, kind)]"""
++LICENSE_FILE = "LICENSE.md"
++NAME_KIND = "the git user's name"
++# The two lines of the license that name the holder; "\0" stands for the holder's full name.
++HOLDER_LINES = (
++    re.compile(r"Copyright(?: \(c\)| ©)? \d{4}(?:-\d{4})? \0\s*"),
++    re.compile(r'\d+(?:\.\d+)*\.? "Copyright Holder" means \0 and any successors or assigns\.\s*'),
++)
++
++
++def holder_line(line, holder):
++    """True when the line is one of the license's two holder lines (and holds nothing else)."""
++    if not holder or "\0" in line:
++        return False
++    return any(rx.fullmatch(re.sub(re.escape(holder), "\0", line, flags=re.I)) for rx in HOLDER_LINES)
++
++
++def scan_text(text, deny, holder=None):
++    """[(line, kind)]; holder: the full name allowed on the license's holder lines."""
+     found = []
+     for n, line in enumerate(text.split("\n"), 1):
+         kinds = [kind for kind, rx in deny if rx.search(line)]
++        if holder_line(line, holder):
++            kinds = [k for k in kinds if k != NAME_KIND]
+         kinds += ["an email address" for m in EMAIL.finditer(line) if not ALLOWED_EMAIL.match(m.group(0))][:1]
+         for kind in dict.fromkeys(kinds):
+             found.append((n, kind))
+@@ -92,6 +121,7 @@ def main(argv):
+         print("usage: privacy-scan.py [--root <dir>] <path>...", file=sys.stderr)
+         return 2
+     deny = deny_list()
++    holder = git_user_name()
+     findings = scanned = 0
+     for path in argv:
+         if not os.path.exists(path):
+@@ -106,7 +136,8 @@ def main(argv):
+                 print("%s: %s in the file name" % (name, kind)); findings += 1
+             with open(f, "rb") as h:
+                 text = h.read().decode("utf-8", errors="replace")
+-            for n, kind in scan_text(text, deny):
++            is_license = bool(root) and os.path.relpath(f, root) == LICENSE_FILE
++            for n, kind in scan_text(text, deny, holder if is_license else None):
+                 print("%s:%d: %s" % (name, n, kind)); findings += 1
+     if findings:
+         print("privacy-scan.py: %d finding(s) in %d file(s) scanned" % (findings, scanned))

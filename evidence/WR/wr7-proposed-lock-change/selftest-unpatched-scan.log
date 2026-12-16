@@ -1,0 +1,30 @@
+# RED: the self-test against the unpatched scan
+FAIL 1 allowed: the copyright line and the holder definition in the root LICENSE.md (exit 1)
+FAIL 2 allowed: the copyright line in its variants (no (c), a year range, ©) (exit 1)
+ok   3 refused: the name in README.md next to an allowed LICENSE.md
+ok   4 refused: the copyright line in a differently named file (license.md)
+ok   5 refused: the copyright line in LICENSE and LICENSE.txt (only LICENSE.md is the allowance)
+ok   6 refused: the name in a file name
+ok   7 refused: the root LICENSE.md scanned without --root (nothing is allowed then)
+ok   8 refused: the name in a sentence of LICENSE.md
+ok   9 refused: the copyright line with anything after the name
+ok   10 refused: the copyright line with a partial name
+ok   11 refused: the copyright line with a home path
+ok   12 refused: the name in a path in LICENSE.md
+ok   13 refused: the copyright line with text before the name
+ok   14 refused: the copyright line quoted inside a list item or a note
+ok   15 refused: the holder definition with other words after the name
+FAIL 16 allowed: the holder lines repeated (exit 1)
+ok   17 refused: an email address in LICENSE.md
+ok   18 refused: the git email on the copyright line
+ok   19 refused: an unlisted email address on its own line
+FAIL 20 allowed: an email address on the existing allow list is still allowed (rule unchanged) (exit 1)
+ok   21 refused: LICENSE.md in a subdirectory
+ok   22 refused: a second LICENSE.md in a subdirectory beside the root one
+ok   23 refused: LICENSE.md one directory below the scan root (a tarball prefix is not the root)
+ok   24 allowed: a tree without a license
+ok   25 refused: a home path (rule unchanged)
+ok   26 refused: a UUID (rule unchanged)
+ok   27 refused: a UUID in LICENSE.md (rule unchanged)
+ok   28 refused: a per-user temporary path in LICENSE.md (rule unchanged)
+privacy-scan self-test: 24 of 28 cases behave as stated

@@ -1,0 +1,8 @@
+# unpatched workspace: WR.7 (release.log tail)
+FAIL WR.7: local-release.sh failed
+PASS WR.5: the public documents are fit to publish: install.md renders with no token left and names only wrapper product
+LICENSE.md:17: the git user's name
+LICENSE.md:38: the git user's name
+privacy-scan.py: 2 finding(s) in 111 file(s) scanned
+local-release.sh: the release tree holds private data
+local-release.sh failed

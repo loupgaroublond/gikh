@@ -1,0 +1,37 @@
+# patched scratch tree
+PASS WR.7: the release is trimmed: a local release's repository and tarball hold the same files, only Package.swift (no test target), Package.resolved, Sources/
+PASS WR.5: the public documents are fit to publish: install.md renders with no token left and names only wrapper products that exist; the acceptance spec has no
+PASS WR.6: the acceptance run succeeded: the five programs, collected as .gikh sources with XcodeGen projects that take the Gikh package by its release URL, wer
+# self-test
+ok   1 allowed: the copyright line and the holder definition in the root LICENSE.md
+ok   2 allowed: the copyright line in its variants (no (c), a year range, ©)
+ok   3 refused: the name in README.md next to an allowed LICENSE.md
+ok   4 refused: the copyright line in a differently named file (license.md)
+ok   5 refused: the copyright line in LICENSE and LICENSE.txt (only LICENSE.md is the allowance)
+ok   6 refused: the name in a file name
+ok   7 refused: the root LICENSE.md scanned without --root (nothing is allowed then)
+ok   8 refused: the name in a sentence of LICENSE.md
+ok   9 refused: the copyright line with anything after the name
+ok   10 refused: the copyright line with a partial name
+ok   11 refused: the copyright line with a home path
+ok   12 refused: the name in a path in LICENSE.md
+ok   13 refused: the copyright line with text before the name
+ok   14 refused: the copyright line quoted inside a list item or a note
+ok   15 refused: the holder definition with other words after the name
+ok   16 allowed: the holder lines repeated
+ok   17 refused: an email address in LICENSE.md
+ok   18 refused: the git email on the copyright line
+ok   19 refused: an unlisted email address on its own line
+ok   20 allowed: an email address on the existing allow list is still allowed (rule unchanged)
+ok   21 refused: LICENSE.md in a subdirectory
+ok   22 refused: a second LICENSE.md in a subdirectory beside the root one
+ok   23 refused: LICENSE.md one directory below the scan root (a tarball prefix is not the root)
+ok   24 allowed: a tree without a license
+ok   25 refused: a home path (rule unchanged)
+ok   26 refused: a UUID (rule unchanged)
+ok   27 refused: a UUID in LICENSE.md (rule unchanged)
+ok   28 refused: a per-user temporary path in LICENSE.md (rule unchanged)
+privacy-scan self-test: 28 of 28 cases behave as stated
+rc=0
+# testlock (tree only)
+lock: 1396 locked file(s) verified
