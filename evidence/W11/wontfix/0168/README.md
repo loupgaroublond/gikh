@@ -23,3 +23,14 @@ Alternatives tried (`attempts.txt`):
 
 Verdict: the Yiddish route written the way the library does it (a component inside the literal) is another key path (proof
 above). Attempt 1 is a different design that works in value positions; see `0229-report.md`, finding F1.
+
+## Ruling (orchestrator, tentative; F1 of `0229-report.md`): wontfix
+
+(a) The RENAME route, which is what the library is (renames only, by the design), is proven different by the `DIFFERENT:` lines above.
+(b) The route that is equal, a generated static constant per member with a B→C rewrite of the literal, is new library surface and
+not a rename. For key paths it needs the root type of every `\.x`, which the B→C step does not have (D-0171; the compiler-index route is task 0226, scheduled after W11), and it fails wherever a literal converts to a function (`attempts.txt`, attempt 2).
+The constant route's working sketch is recorded in the files named above (`attempt-1-static-constant.swift`, `attempts.txt`) so that a later feature can start from it: task 0232
+(W12, not started).
+
+Note F2: at `-O` the reflected name of the English key path is the Yiddish one (identical `@_transparent` wrapper bodies are merged;
+`run.txt`), so the proof rests on equality, lookup and offset, which agree at `-Onone` and `-O`; the name line is recorded behaviour only.

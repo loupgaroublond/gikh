@@ -61,3 +61,11 @@ closed): the five missing after reports; 0096, 0097, 0103 open; and 0098, 0099, 
 (left open on purpose, above). A simulation on a scratch copy of `tasks/` with those four set to `wontfix`, `closed_reason`
 citing D-0172 and the evidence files named in each task note, leaves W11.1 with 8 problems and none about them (the 5 reports,
 0096, 0097, 0103). `testlock.py verify`: 1388 locked file(s) verified.
+
+## Ruling applied (orchestrator, tentative)
+
+F1 decided: 0168 and 0099 are `wontfix` (the library is renames only; the equal static-constant route is new surface, needs the root
+type of every `\.x` (D-0171, task 0226) and fails where a literal converts to a function). The sketch stays in
+`wontfix/0168/attempt-1-static-constant.swift` and `wontfix/0099/alt-static-selector.swift`; follow-up task 0232 (W12, not started). F2 is in the
+0168 README. 0098 and 0100 stay open; what to set after 0227 is in `tasks/0230-*.md`. W11.1 afterwards: 10 problems, none about 0168 or 0099
+(the five after reports; 0096, 0097, 0098, 0100, 0103 open).
