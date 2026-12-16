@@ -83,27 +83,6 @@ SWIFT
     echo "$(basename "$1"): $info"
 }
 
-[ -d "$EV" ] || fail "evidence/W09/$APP/ does not exist: the Mode A evidence run (W09$LETTER.2, the GUI queue) has not been recorded"
-[ -f "$EV/mode-a-build.log" ] || fail "evidence/W09/$APP/mode-a-build.log does not exist (a full xcodebuild log of the original; the -tail.log files are not enough)"
-check_build_log "$EV/mode-a-build.log" || fail "evidence/W09/$APP/mode-a-build.log: $(check_build_log "$EV/mode-a-build.log" | tail -n 1)"
-if [ "$APP" = "cli" ]; then
-    [ -f "$EX/mode-a/expected-transcript.txt" ] || fail "Examples/cli/mode-a/expected-transcript.txt does not exist"
-    [ -f "$EV/mode-a-transcript.txt" ] || fail "evidence/W09/cli/mode-a-transcript.txt does not exist"
-    cmp -s "$EV/mode-a-transcript.txt" "$EX/mode-a/expected-transcript.txt" \
-        || { diff "$EX/mode-a/expected-transcript.txt" "$EV/mode-a-transcript.txt" | head -n 10; fail "evidence/W09/cli/mode-a-transcript.txt differs from Examples/cli/mode-a/expected-transcript.txt"; }
-    echo "mode-a-transcript.txt equals Examples/cli/mode-a/expected-transcript.txt"
-else
-    [ -f "$EV/mode-a-launch.log" ] || fail "evidence/W09/$APP/mode-a-launch.log does not exist"
-    grep -q 'still running after 10s' "$EV/mode-a-launch.log" || fail "evidence/W09/$APP/mode-a-launch.log does not say the app was still running after 10s"
-    [ -f "$EV/mode-a-main.png" ] || fail "evidence/W09/$APP/mode-a-main.png does not exist (the screenshot is GUI evidence)"
-    check_png "$EV/mode-a-main.png" || fail "evidence/W09/$APP/mode-a-main.png: $(check_png "$EV/mode-a-main.png" | tail -n 1)"
-    echo "mode-a-launch.log: the app stayed up 10 s"
-fi
-[ -f "$EV/mode-a-sources.sha256" ] || fail "evidence/W09/$APP/mode-a-sources.sha256 does not exist (the hashes of the sources that were built and launched, §1.4)"
-cmp -s "$EV/mode-a-sources.sha256" "$EX/mode-a.sha256" \
-    || fail "evidence/W09/$APP/mode-a-sources.sha256 differs from Examples/$APP/mode-a.sha256: the evidence is of another original (§1.4: redo the evidence)"
-echo "mode-a-sources.sha256 equals Examples/$APP/mode-a.sha256"
-
 if [ "${GIKH_REBUILD:-0}" = "1" ]; then
     if [ "$APP" != "cli" ]; then
         gui_required        # M8: no lock named, no GUI; the lock itself is taken after the build (S4)
@@ -113,6 +92,15 @@ if [ "${GIKH_REBUILD:-0}" = "1" ]; then
     status=$?
     [ "$status" -eq 0 ] || { tail -n 20 "$EVID/mode-a-build.log"; fail "build.sh $APP mode-a failed: $(grep -v '^[[:space:]]*$' "$EVID/mode-a-build.log" | tail -n 1)"; }
     PRODUCT="$(grep -v '^[[:space:]]*$' "$EVID/mode-a-build.log" | tail -n 1)"
+    # Public repository: the log names no home directory (the account name); the rules of
+    # check_build_log do not depend on paths.
+    python3 -I - "$EVID/mode-a-build.log" "$ROOT" "$HOME" <<'PYTHON' || fail "cannot scrub the build log"
+import sys
+p, root, home = sys.argv[1:4]
+text = open(p, encoding="utf-8", errors="replace").read().replace(root, "<root>").replace(home, "~")
+open(p, "w", encoding="utf-8").write(text)
+PYTHON
+    grep -q "$HOME" "$EVID/mode-a-build.log" && fail "the scrubbed build log still names the home directory"
     check_build_log "$EVID/mode-a-build.log" || fail "the rebuilt Mode A: $(check_build_log "$EVID/mode-a-build.log" | tail -n 1)"
     # The sources just built are exactly mode-a.sha256's (build.sh checked the hashes; here also the
     # count), so that file is this run's mode-a-sources.sha256.
@@ -123,7 +111,8 @@ if [ "${GIKH_REBUILD:-0}" = "1" ]; then
     cp "$EX/mode-a.sha256" "$EVID/mode-a-sources.sha256"
     if [ "$APP" = "cli" ]; then
         [ -f "$EX/mode-a/run-transcript.sh" ] || fail "Examples/cli/mode-a/run-transcript.sh does not exist"
-        (cd "$WORK" && bash "$EX/mode-a/run-transcript.sh" "$PRODUCT") > "$EVID/mode-a-transcript.txt" 2> "$WORK/rt.err" \
+        rm -rf "$WORK/run" && mkdir -p "$WORK/run" && cp -R "$EX/Samples" "$WORK/run/" || fail "cannot copy Examples/cli/Samples"
+        (cd "$WORK/run" && bash "$EX/mode-a/run-transcript.sh" "$PRODUCT") > "$EVID/mode-a-transcript.txt" 2> "$WORK/rt.err" \
             || { cat "$WORK/rt.err"; fail "Examples/cli/mode-a/run-transcript.sh failed"; }
         cmp -s "$EVID/mode-a-transcript.txt" "$EX/mode-a/expected-transcript.txt" \
             || { diff "$EX/mode-a/expected-transcript.txt" "$EVID/mode-a-transcript.txt" | head -n 10; fail "the rebuilt Mode A's transcript differs from Examples/cli/mode-a/expected-transcript.txt"; }
@@ -150,4 +139,28 @@ if [ "${GIKH_REBUILD:-0}" = "1" ]; then
     fi
     echo "evidence: $EVID (copy into evidence/W09/$APP/)"
 fi
+
+# The committed evidence is checked in both modes, after the rebuild (lane w09-evidence, review
+# 2026-12-15): GIKH_REBUILD=1 writes fresh evidence to GIKH_EVIDENCE_OUT even when the committed
+# set is stale, but the check passes only on a committed set that passes.
+[ -d "$EV" ] || fail "evidence/W09/$APP/ does not exist: the Mode A evidence run (W09$LETTER.2, the GUI queue) has not been recorded"
+[ -f "$EV/mode-a-build.log" ] || fail "evidence/W09/$APP/mode-a-build.log does not exist (a full xcodebuild log of the original; the -tail.log files are not enough)"
+check_build_log "$EV/mode-a-build.log" || fail "evidence/W09/$APP/mode-a-build.log: $(check_build_log "$EV/mode-a-build.log" | tail -n 1)"
+if [ "$APP" = "cli" ]; then
+    [ -f "$EX/mode-a/expected-transcript.txt" ] || fail "Examples/cli/mode-a/expected-transcript.txt does not exist"
+    [ -f "$EV/mode-a-transcript.txt" ] || fail "evidence/W09/cli/mode-a-transcript.txt does not exist"
+    cmp -s "$EV/mode-a-transcript.txt" "$EX/mode-a/expected-transcript.txt" \
+        || { diff "$EX/mode-a/expected-transcript.txt" "$EV/mode-a-transcript.txt" | head -n 10; fail "evidence/W09/cli/mode-a-transcript.txt differs from Examples/cli/mode-a/expected-transcript.txt"; }
+    echo "mode-a-transcript.txt equals Examples/cli/mode-a/expected-transcript.txt"
+else
+    [ -f "$EV/mode-a-launch.log" ] || fail "evidence/W09/$APP/mode-a-launch.log does not exist"
+    grep -q 'still running after 10s' "$EV/mode-a-launch.log" || fail "evidence/W09/$APP/mode-a-launch.log does not say the app was still running after 10s"
+    [ -f "$EV/mode-a-main.png" ] || fail "evidence/W09/$APP/mode-a-main.png does not exist (the screenshot is GUI evidence)"
+    check_png "$EV/mode-a-main.png" || fail "evidence/W09/$APP/mode-a-main.png: $(check_png "$EV/mode-a-main.png" | tail -n 1)"
+    echo "mode-a-launch.log: the app stayed up 10 s"
+fi
+[ -f "$EV/mode-a-sources.sha256" ] || fail "evidence/W09/$APP/mode-a-sources.sha256 does not exist (the hashes of the sources that were built and launched, §1.4)"
+cmp -s "$EV/mode-a-sources.sha256" "$EX/mode-a.sha256" \
+    || fail "evidence/W09/$APP/mode-a-sources.sha256 differs from Examples/$APP/mode-a.sha256: the evidence is of another original (§1.4: redo the evidence)"
+echo "mode-a-sources.sha256 equals Examples/$APP/mode-a.sha256"
 echo "W09$LETTER.2: the Mode A original built without warnings and $([ "$APP" = cli ] && echo "ran its transcript" || echo "launched (log, screenshot)"), and its hashes are Examples/$APP/mode-a.sha256"
