@@ -3,33 +3,33 @@ build.sh: Version: 2.49.0, Xcode 27.3 Build version 27C47
 ⚙️  Generating project...
 ⚙️  Writing project...
 Created project at <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-2026-12-16 00:05:13.080 xcodebuild[62377:68971527] [MT] DVTPlugInLoading: Failed to load code for plug-in com.apple.dt.DVTCoreDeviceCore (/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework), error = Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+2026-12-16 02:34:54.966 xcodebuild[11949:74154437] [MT] DVTPlugInLoading: Failed to load code for plug-in com.apple.dt.DVTCoreDeviceCore (/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework), error = Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}, dyldError = dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice
-2026-12-16 00:05:13.081 xcodebuild[62377:68971527] [MT] DVTPlugInExtensionFaulting: Failed to fire fault for extension Xcode.Device.CoreDevice: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+2026-12-16 02:34:54.967 xcodebuild[11949:74154437] [MT] DVTPlugInExtensionFaulting: Failed to fire fault for extension Xcode.Device.CoreDevice: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x778825c930 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x7cfdfb5050 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
-2026-12-16 00:05:13.081 xcodebuild[62377:68971527] [MT] DVTAssertions: Warning in DVTFrameworks/DVTFoundation/Devices/DVTDevice.m:381
+2026-12-16 02:34:54.967 xcodebuild[11949:74154437] [MT] DVTAssertions: Warning in DVTFrameworks/DVTFoundation/Devices/DVTDevice.m:381
 Details:  No locator class for device extension 'Xcode.Device.CoreDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x778825c930 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x7cfdfb5050 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
   Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
 Object:   <DVTDevice>
 Method:   +_knownDeviceLocators
-Thread:   <_NSMainThread: 0x100d197f0>{number = 1, name = main}
+Thread:   <_NSMainThread: 0x102eb97f0>{number = 1, name = main}
 Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
-2026-12-16 00:05:13.082 xcodebuild[62377:68971560]  DVTErrorPresenter: Unable to load simulator devices.
+2026-12-16 02:34:54.971 xcodebuild[11949:74154466]  DVTErrorPresenter: Unable to load simulator devices.
 Domain: DVTCoreSimulatorAdditionsErrorDomain
 Code: 3
 Failure Reason: The version of the CoreSimulator framework installed on this Mac is out-of-date and not supported by this version of Xcode.
@@ -40,9 +40,9 @@ Domain: DVTCoreSimulatorAdditionsErrorDomain
 Code: 3
 --
 
-2026-12-16 00:05:13.082 xcodebuild[62377:68971560]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).}). Simulator device support disabled.
 Command line invocation:
-    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -project <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj -scheme TextTool -configuration Debug -destination platform=macOS -derivedDataPath <root>/Examples/cli/.build/mode-a/DerivedData -skipPackagePluginValidation
+    2026-12-16 02:34:54.971 xcodebuild[11949:74154466]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).}). Simulator device support disabled.
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -project <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj -scheme TextTool -configuration Debug -destination platform=macOS -derivedDataPath <root>/Examples/cli/.build/mode-a/DerivedData -skipPackagePluginValidation
 
 Resolve Package Graph
 
@@ -50,7 +50,7 @@ Resolve Package Graph
 Resolved source packages:
   swift-argument-parser: https://github.com/apple/swift-argument-parser @ 1.8.2
 
-2026-12-16 00:05:14.774 xcodebuild[62377:68971527] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-16 02:34:56.601 xcodebuild[11949:74154437] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
 ComputePackagePrebuildTargetDependencyGraph
 
 Prepare packages
@@ -85,709 +85,27 @@ ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeD
 
 ReadFileContents /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/share/docc/features.json
 
-Build description signature: 519afad0954e7c63f763a3f22b7182d3
-Build description path: <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/XCBuildData/519afad0954e7c63f763a3f22b7182d3.xcbuilddata
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/CompilationCache.noindex
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/CompilationCache.noindex
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
-
+Build description signature: be506083d025a0542db0c09df5f94af8
+Build description path: <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/XCBuildData/be506083d025a0542db0c09df5f94af8.xcbuilddata
 ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache
     cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
     /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -o <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache
 
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool-a60870b57e5c88de1b7f3118a4a7222d-VFS/all-product-headers.yaml
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool-a60870b57e5c88de1b7f3118a4a7222d-VFS/all-product-headers.yaml
-
-CreateBuildDirectory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/PackageFrameworks
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-create-build-directory <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/PackageFrameworks
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.modulemap (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.modulemap
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-project-headers.hmap (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-project-headers.hmap
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo_const_extract_protocols.json (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo_const_extract_protocols.json
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.DependencyStaticMetadataFileList (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.DependencyStaticMetadataFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.DependencyMetadataFileList (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.DependencyMetadataFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.LinkFileList (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.LinkFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.hmap (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.hmap
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-OutputFileMap.json (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-OutputFileMap.json
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-own-target-headers.hmap (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-own-target-headers.hmap
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-generated-files.hmap (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-generated-files.hmap
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-all-target-headers.hmap (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-all-target-headers.hmap
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-all-non-framework-target-headers.hmap (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-all-non-framework-target-headers.hmap
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.SwiftFileList (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.SwiftFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.LinkFileList (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.LinkFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/TextTool_const_extract_protocols.json (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/TextTool_const_extract_protocols.json
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/TextTool-OutputFileMap.json (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/TextTool-OutputFileMap.json
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources/Entitlements.plist (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources/Entitlements.plist
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftFileList (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftConstValuesFileList (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftConstValuesFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.DependencyStaticMetadataFileList (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.DependencyStaticMetadataFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.DependencyMetadataFileList (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.DependencyMetadataFileList
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/ArgumentParserToolInfo.modulemap <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.modulemap (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.modulemap <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser_const_extract_protocols.json (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser_const_extract_protocols.json
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftFileList (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftConstValuesFileList (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftConstValuesFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.LinkFileList (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.LinkFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-OutputFileMap.json (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-OutputFileMap.json
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.modulemap (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.modulemap
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.DependencyStaticMetadataFileList (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.DependencyStaticMetadataFileList
-
-WriteAuxiliaryFile <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.DependencyMetadataFileList (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    write-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.DependencyMetadataFileList
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/ArgumentParser.modulemap <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.modulemap (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.modulemap <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps
-
-SwiftDriver ArgumentParserToolInfo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ArgumentParserToolInfo -Onone @<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos12.0 -g -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path <root>/Examples/cli/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-dependency-scan.dia -user-module-version 1.8.2 -validate-clang-modules-once -clang-build-session-file <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name swift_argument_parser -emit-const-values -const-gather-protocols-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo_const_extract_protocols.json -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-Swift.h -working-directory <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj -experimental-emit-module-separately -disable-cmo
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-CMN2MITTB29ZSUJHML5DZFQBG.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-B8UXMI6T3D4PK8EU7AILIJ46Q.pcm
-
-SwiftCompile normal arm64 Compiling\ ToolInfo.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParserToolInfo/ToolInfo.swift (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParserToolInfo/ToolInfo.swift (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ToolInfo.swift
-
-SwiftEmitModule normal arm64 Emitting\ module\ for\ ArgumentParserToolInfo (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    
-
-SwiftDriverJobDiscovery normal arm64 Emitting module for ArgumentParserToolInfo (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-
-SwiftDriver\ Compilation\ Requirements ArgumentParserToolInfo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ArgumentParserToolInfo -Onone @<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos12.0 -g -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path <root>/Examples/cli/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-dependency-scan.dia -user-module-version 1.8.2 -validate-clang-modules-once -clang-build-session-file <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name swift_argument_parser -emit-const-values -const-gather-protocols-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo_const_extract_protocols.json -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-Swift.h -working-directory <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj -experimental-emit-module-separately -disable-cmo
-
-SwiftMergeGeneratedHeaders <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/ArgumentParserToolInfo-Swift.h <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-Swift.h (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-swiftHeaderTool -arch arm64 <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-Swift.h -o <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/ArgumentParserToolInfo-Swift.h
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.swiftmodule/arm64-apple-macos.abi.json <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.abi.json (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.abi.json <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.swiftmodule/arm64-apple-macos.abi.json
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.swiftmodule/arm64-apple-macos.swiftmodule <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftmodule (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftmodule <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.swiftmodule/arm64-apple-macos.swiftmodule
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.swiftmodule/arm64-apple-macos.swiftdoc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftdoc (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftdoc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.swiftmodule/arm64-apple-macos.swiftdoc
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftsourceinfo (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftsourceinfo <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
-
-SwiftDriver ArgumentParser normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ArgumentParser -Onone @<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos12.0 -g -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path <root>/Examples/cli/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/PackageFrameworks -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-dependency-scan.dia -user-module-version 1.8.2 -validate-clang-modules-once -clang-build-session-file <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name swift_argument_parser -emit-const-values -const-gather-protocols-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser_const_extract_protocols.json -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-Swift.h -working-directory <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj -experimental-emit-module-separately -disable-cmo
-
-SwiftDriverJobDiscovery normal arm64 Compiling ToolInfo.swift (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-
-SwiftDriver\ Compilation ArgumentParserToolInfo normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ArgumentParserToolInfo -Onone @<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos12.0 -g -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path <root>/Examples/cli/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-dependency-scan.dia -user-module-version 1.8.2 -validate-clang-modules-once -clang-build-session-file <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name swift_argument_parser -emit-const-values -const-gather-protocols-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo_const_extract_protocols.json -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo-Swift.h -working-directory <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj -experimental-emit-module-separately -disable-cmo
-
-Ld <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.o normal (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos12.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -O0 -w -Xlinker -no_warn_duplicate_libraries -F<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.swiftmodule -o <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.o
-
-ExtractAppIntentsMetadata (in target 'ArgumentParserToolInfo' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name ArgumentParserToolInfo --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk --xcode-version 27C47 --platform-family macOS --deployment-target 12.0 --bundle-identifier swift-argument-parser.ArgumentParserToolInfo --output <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.appintents --target-triple arm64-apple-macos12.0 --binary-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParserToolInfo.o --dependency-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo_dependency_info.dat --stringsdata-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftFileList --metadata-file-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.DependencyMetadataFileList --static-metadata-file-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/ArgumentParserToolInfo.DependencyStaticMetadataFileList --swift-const-vals-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParserToolInfo-t.build/Objects-normal/arm64/ArgumentParserToolInfo.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
-2026-12-16 00:05:17.570 appintentsmetadataprocessor[62530:68972360] Starting App Intents metadata extraction
-2026-12-16 00:05:17.652 appintentsmetadataprocessor[62530:68972360] Extracted no relevant App Intents symbols, skipping writing output
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ptrauth-APDPCNF66WVJPHRUASH1OIRBN.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-1TAAZ4TO1RPJ8LWVXYZ8LVU5J.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-6T6L6DI82WGKHAPHDWEDCU5UT.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-4RTIE4WB4V20FYFZO1DNTN27M.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-9A75G64OQ5PU9X62V32Z50M2I.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-9K8D2F4EKSBMCJ4W8Y4MN7CK6.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-AH08CMJT49A28DPTTUY125H2.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-430HSO9781F5Q3UEJ0SKLW0WI.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-DFX3BL6CHV44K1Y6PACZX7UC.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-CWGTJU6OUBS47ZZ7VDGXWRGIB.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/string_h-6HAO5D236HQ3L8TWAGBFLH7SS.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-71ZHIT07LWJG32SKA9EVHL3WP.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/sys_types-18BSC226T5EUBWI7UAYLTRXOF.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/libDER-UGH03Q1JUS8YVTE5WVYDMUJK.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdatomic-D77HTDWXXCN3WQ074YR1UJOFW.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-5PMZJ1FMCGI09CC6EMJXUI7Z4.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-DKC4EICCC5I9SBL2U92YZC5BL.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Darwin-9DBMXH8WRBP3RN4N1ZNV0T381.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/libkern-8CL9TNPSZ55WY4FGHCFS397P8.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/MachO-1YXGWPYBXFYR95LOWNZ07PFBB.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/launch-DVF7J5MFA9OCTQ7JDR1PNVWZ1.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-LEJXKG53Q5CMT6MCBSAYKSE.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os_object-63PBVOXDPMQC5HPKNFQ8CF10B.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-4RRIZ1ACGMBF9FGIFQJVWPM98.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Dispatch-62TLUR3APT1U1A13TC2JPU8GD.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/XPC-77CWZ8XUQU2E6UNHEUH8YD3VT.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-1OQPCFDSJWWB64EK21FQTE0CB.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os-17922K9VJ8FTABDKQU5EXKVBD.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/IOKit-83QJJF8TWZ0M3UR06D09HHSHB.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Security-8L9FN29DC11K6PAHOLMH18O80.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-3UN40JCAEXL3DUVPMWKU7M0CG.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/DiskArbitration-402XDNKTXE0O3F0D8IQ8Q2XV4.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreServices-AFMENU4VN3YYXC7RQEU6B9FQI.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Foundation-E4WB02JP7KUAEAKC53CLRMF68.pcm
-
-SwiftEmitModule normal arm64 Emitting\ module\ for\ ArgumentParser (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    
-
-SwiftCompile normal arm64 Compiling\ CommandGroup.swift,\ EnumerableFlag.swift,\ ExpressibleByArgument.swift,\ ParsableArguments.swift,\ ParsableCommand.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/CommandGroup.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/EnumerableFlag.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/ExpressibleByArgument.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/ParsableArguments.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/ParsableCommand.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/CommandGroup.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile CommandGroup.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/EnumerableFlag.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile EnumerableFlag.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/ExpressibleByArgument.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ExpressibleByArgument.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/ParsableArguments.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ParsableArguments.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/ParsableCommand.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ParsableCommand.swift
-
-SwiftCompile normal arm64 Compiling\ BashCompletionsGenerator.swift,\ CompletionsGenerator.swift,\ FishCompletionsGenerator.swift,\ ZshCompletionsGenerator.swift,\ Argument.swift,\ ArgumentDiscussion.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Completions/BashCompletionsGenerator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Completions/CompletionsGenerator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Completions/ZshCompletionsGenerator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/Argument.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/ArgumentDiscussion.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Completions/BashCompletionsGenerator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile BashCompletionsGenerator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Completions/CompletionsGenerator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile CompletionsGenerator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Completions/FishCompletionsGenerator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile FishCompletionsGenerator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Completions/ZshCompletionsGenerator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ZshCompletionsGenerator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/Argument.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Argument.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/ArgumentDiscussion.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ArgumentDiscussion.swift
-
-SwiftCompile normal arm64 Compiling\ ArgumentHelp.swift,\ ArgumentVisibility.swift,\ CompletionKind.swift,\ Errors.swift,\ Flag.swift,\ NameSpecification.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/ArgumentHelp.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/ArgumentVisibility.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/CompletionKind.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/Errors.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/Flag.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/NameSpecification.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/ArgumentHelp.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ArgumentHelp.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/ArgumentVisibility.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ArgumentVisibility.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/CompletionKind.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile CompletionKind.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/Errors.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Errors.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/Flag.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Flag.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/NameSpecification.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile NameSpecification.swift
-
-SwiftCompile normal arm64 Compiling\ SplitArguments.swift,\ DumpHelpGenerator.swift,\ HelpCommand.swift,\ HelpGenerator.swift,\ MessageInfo.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/SplitArguments.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/DumpHelpGenerator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/HelpCommand.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/HelpGenerator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/MessageInfo.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/SplitArguments.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile SplitArguments.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/DumpHelpGenerator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile DumpHelpGenerator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/HelpCommand.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile HelpCommand.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/HelpGenerator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile HelpGenerator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/MessageInfo.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile MessageInfo.swift
-
-SwiftCompile normal arm64 Compiling\ CodingKeyValidator.swift,\ NonsenseFlagsValidator.swift,\ ParsableArgumentsValidation.swift,\ PositionalArgumentsValidator.swift,\ UniqueNamesValidator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/CodingKeyValidator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/NonsenseFlagsValidator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/ParsableArgumentsValidation.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/PositionalArgumentsValidator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/UniqueNamesValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/CodingKeyValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile CodingKeyValidator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/NonsenseFlagsValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile NonsenseFlagsValidator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/ParsableArgumentsValidation.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ParsableArgumentsValidation.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/PositionalArgumentsValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile PositionalArgumentsValidator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/UniqueNamesValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile UniqueNamesValidator.swift
-
-SwiftCompile normal arm64 Compiling\ Option.swift,\ OptionGroup.swift,\ ParentCommand.swift,\ AsyncParsableCommand.swift,\ CommandConfiguration.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/Option.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/OptionGroup.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/ParentCommand.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/AsyncParsableCommand.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/CommandConfiguration.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/Option.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Option.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/OptionGroup.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile OptionGroup.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Properties/ParentCommand.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ParentCommand.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/AsyncParsableCommand.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile AsyncParsableCommand.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsable\ Types/CommandConfiguration.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile CommandConfiguration.swift
-
-SwiftCompile normal arm64 Compiling\ InputOrigin.swift,\ Name.swift,\ Parsed.swift,\ ParsedValues.swift,\ ParserError.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/InputOrigin.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/Name.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/Parsed.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ParsedValues.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ParserError.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/InputOrigin.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile InputOrigin.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/Name.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Name.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/Parsed.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Parsed.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ParsedValues.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ParsedValues.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ParserError.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ParserError.swift
-
-SwiftCompile normal arm64 Compiling\ UsageGenerator.swift,\ CollectionExtensions.swift,\ Foundation.swift,\ Mutex.swift,\ Platform.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/UsageGenerator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/CollectionExtensions.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/Foundation.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/Mutex.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/Platform.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Usage/UsageGenerator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile UsageGenerator.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/CollectionExtensions.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile CollectionExtensions.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/Foundation.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Foundation.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/Mutex.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Mutex.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/Platform.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Platform.swift
-
-SwiftCompile normal arm64 Compiling\ ArgumentDecoder.swift,\ ArgumentDefinition.swift,\ ArgumentSet.swift,\ CommandParser.swift,\ InputKey.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ArgumentDecoder.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ArgumentDefinition.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ArgumentSet.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/CommandParser.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/InputKey.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ArgumentDecoder.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ArgumentDecoder.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ArgumentDefinition.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ArgumentDefinition.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/ArgumentSet.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile ArgumentSet.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/CommandParser.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile CommandParser.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Parsing/InputKey.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile InputKey.swift
-
-SwiftCompile normal arm64 Compiling\ SequenceExtensions.swift,\ StringExtensions.swift,\ SwiftExtensions.swift,\ Tree.swift,\ AsyncCompletionsValidator.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/SequenceExtensions.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/StringExtensions.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/SwiftExtensions.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/Tree.swift <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/SequenceExtensions.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile SequenceExtensions.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/StringExtensions.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile StringExtensions.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/SwiftExtensions.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile SwiftExtensions.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Utilities/Tree.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile Tree.swift
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser/Sources/ArgumentParser/Validators/AsyncCompletionsValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-SwiftPerFileCompile AsyncCompletionsValidator.swift
-
-SwiftDriverJobDiscovery normal arm64 Compiling CommandGroup.swift, EnumerableFlag.swift, ExpressibleByArgument.swift, ParsableArguments.swift, ParsableCommand.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriverJobDiscovery normal arm64 Compiling CodingKeyValidator.swift, NonsenseFlagsValidator.swift, ParsableArgumentsValidation.swift, PositionalArgumentsValidator.swift, UniqueNamesValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriverJobDiscovery normal arm64 Compiling Option.swift, OptionGroup.swift, ParentCommand.swift, AsyncParsableCommand.swift, CommandConfiguration.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriverJobDiscovery normal arm64 Compiling InputOrigin.swift, Name.swift, Parsed.swift, ParsedValues.swift, ParserError.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriverJobDiscovery normal arm64 Emitting module for ArgumentParser (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriver\ Compilation\ Requirements ArgumentParser normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ArgumentParser -Onone @<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos12.0 -g -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path <root>/Examples/cli/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/PackageFrameworks -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-dependency-scan.dia -user-module-version 1.8.2 -validate-clang-modules-once -clang-build-session-file <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name swift_argument_parser -emit-const-values -const-gather-protocols-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser_const_extract_protocols.json -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-Swift.h -working-directory <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj -experimental-emit-module-separately -disable-cmo
-
-SwiftMergeGeneratedHeaders <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/ArgumentParser-Swift.h <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-Swift.h (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-swiftHeaderTool -arch arm64 <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-Swift.h -o <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/GeneratedModuleMaps/ArgumentParser-Swift.h
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.swiftmodule/arm64-apple-macos.swiftdoc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftdoc (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftdoc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.swiftmodule/arm64-apple-macos.swiftdoc
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.swiftmodule/arm64-apple-macos.swiftmodule <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftmodule (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftmodule <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.swiftmodule/arm64-apple-macos.swiftmodule
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.swiftmodule/arm64-apple-macos.abi.json <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.abi.json (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.abi.json <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.swiftmodule/arm64-apple-macos.abi.json
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftsourceinfo (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftsourceinfo <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
-
-ProcessProductPackaging "" <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.xcent (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    
-    Entitlements:
-    
-    {
-    "com.apple.application-identifier" = "org.gikh.example.TextTool";
-    "com.apple.security.get-task-allow" = 1;
-}
-    
-    builtin-productPackagingUtility -entitlements -format xml -o <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.xcent
-
-ProcessProductPackagingDER <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.xcent <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.xcent.der (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    /usr/bin/derq query -f xml -i <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.xcent -o <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool.xcent.der --raw
-
 SwiftDriver TextTool normal arm64 com.apple.xcode.tools.swift.compiler (in target 'TextTool' from project 'TextTool')
     cd <root>/Examples/cli/.build/mode-a
     builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name texttool -Onone @<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos27.0 -g -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path <root>/Examples/cli/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/PackageFrameworks -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/TextTool-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/TextTool_const_extract_protocols.json -Xcc -iquote -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-generated-files.hmap -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-own-target-headers.hmap -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool-a60870b57e5c88de1b7f3118a4a7222d-VFS/all-product-headers.yaml -Xcc -iquote -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-project-headers.hmap -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool-Swift.h -working-directory <root>/Examples/cli/.build/mode-a -experimental-emit-module-separately -disable-cmo
-
-SwiftDriverJobDiscovery normal arm64 Compiling ArgumentHelp.swift, ArgumentVisibility.swift, CompletionKind.swift, Errors.swift, Flag.swift, NameSpecification.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriverJobDiscovery normal arm64 Compiling SequenceExtensions.swift, StringExtensions.swift, SwiftExtensions.swift, Tree.swift, AsyncCompletionsValidator.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriverJobDiscovery normal arm64 Compiling BashCompletionsGenerator.swift, CompletionsGenerator.swift, FishCompletionsGenerator.swift, ZshCompletionsGenerator.swift, Argument.swift, ArgumentDiscussion.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriverJobDiscovery normal arm64 Compiling SplitArguments.swift, DumpHelpGenerator.swift, HelpCommand.swift, HelpGenerator.swift, MessageInfo.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-7DJ8TK1XNVLOFA831ED5DCZL3.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-4ZKRQIVK9407QQUR1TMXK235U.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ptrauth-RWS4VLTRLA5AZM8Z0MO1LTEP.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-EZRX9A83QW8LYP6NHLW7X72E7.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-5P58SE5G7ZIVFAZXDEP763R46.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-97K8HW6NTFFW64OOYCIOQPKYO.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-BK95FEGL1SCV7BILOAZMJ56HF.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-91XT74PLT8RIY75UHQHBWI1LE.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-7ZH8B5DSXPF4XLQAF96RR6TSI.pcm
-
-SwiftDriverJobDiscovery normal arm64 Compiling ArgumentDecoder.swift, ArgumentDefinition.swift, ArgumentSet.swift, CommandParser.swift, InputKey.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-30S1DENSS1F1LRZ3CMYJMXYHF.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-A1U4YGW7B7Q6ROI1WZQV107U2.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-A97N86EHIOBZP5DP2FJHMOB6S.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/sys_types-1EK1SKD1BJKAZC0DZAEOYPYMM.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-BXTL0IUSKUFWII0J54WBU844J.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/string_h-6ZQ0LBNNN6Y2JB1JRKAY1VO1S.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-AF26VD7HKNPT4O4MR7M7EOEXU.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdatomic-DGV501SMW29V9S0M68N8D33JJ.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/libDER-9ZGSQX0J4ZYFAJ9M5OVYPRRYC.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-5T5E9XHNZ083XB0HM39QM2BR4.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Darwin-13UWXRU6D0RWO1A4DS0YPIQC2.pcm
-
-SwiftDriverJobDiscovery normal arm64 Compiling UsageGenerator.swift, CollectionExtensions.swift, Foundation.swift, Mutex.swift, Platform.swift (in target 'ArgumentParser' from project 'swift-argument-parser')
-
-SwiftDriver\ Compilation ArgumentParser normal arm64 com.apple.xcode.tools.swift.compiler (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj
-    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -parse-as-library -module-name ArgumentParser -Onone @<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftFileList -DSWIFT_PACKAGE -DDEBUG -DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE -DXcode -plugin-path /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos12.0 -g -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -suppress-warnings -index-store-path <root>/Examples/cli/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -Isystem /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/PackageFrameworks -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -F /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-dependency-scan.dia -user-module-version 1.8.2 -validate-clang-modules-once -clang-build-session-file <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -package-name swift_argument_parser -emit-const-values -const-gather-protocols-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser_const_extract_protocols.json -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/DerivedSources -Xcc -DSWIFT_PACKAGE -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser-Swift.h -working-directory <root>/Examples/cli/.build/mode-a/TextTool.xcodeproj -experimental-emit-module-separately -disable-cmo
-
-Ld <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.o normal (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos12.0 -r -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -O0 -w -Xlinker -no_warn_duplicate_libraries -F<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/PackageFrameworks -F<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -iframework /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks -filelist <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.LinkFileList -nostdlib -Xlinker -object_path_lto -Xlinker <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser_lto.o -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.swiftmodule -o <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.o
-
-ExtractAppIntentsMetadata (in target 'ArgumentParser' from project 'swift-argument-parser')
-    cd <root>/Examples/cli/.build/mode-a/DerivedData/SourcePackages/checkouts/swift-argument-parser
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name ArgumentParser --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk --xcode-version 27C47 --platform-family macOS --deployment-target 12.0 --bundle-identifier swift-argument-parser.ArgumentParser --output <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.appintents --target-triple arm64-apple-macos12.0 --binary-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/ArgumentParser.o --dependency-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser_dependency_info.dat --stringsdata-file <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftFileList --metadata-file-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.DependencyMetadataFileList --static-metadata-file-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/ArgumentParser.DependencyStaticMetadataFileList --swift-const-vals-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/swift-argument-parser.build/Debug/ArgumentParser-t.build/Objects-normal/arm64/ArgumentParser.SwiftConstValuesFileList --force --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
-2026-12-16 00:05:22.332 appintentsmetadataprocessor[62775:68974154] Starting App Intents metadata extraction
-2026-12-16 00:05:22.423 appintentsmetadataprocessor[62775:68974154] Extracted no relevant App Intents symbols, skipping writing output
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/launch-3BHV3A64WISXTVAX0I03YVQL8.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/libkern-7OVPR5G0YZJQASO8R1KXYB2MM.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/MachO-EQEAKR3QEHG5WX2F6TJNYLDZW.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-7OE64QPNLZ7B9K02R9TX94OVJ.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os_object-5LHWK0B6LLTHXQWK37J1Z4J1J.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-3CLF9OGTYYN15V414IWFZH3S4.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Dispatch-D8JMZ1MGZ3B897EVTFC8O12V8.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-D30ZMMMFPUIP77DHU4SEIOXSH.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/XPC-2M86FA7TDOIH3DT2W9GEUCRSG.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os-1BV7FMBW8BTNNZYCM8E9XLIW4.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/IOKit-7MCF7USPPS0DCQJU0DSPBS9QS.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Security-E0W81O50U06ARUP8DZWZ1Z3F.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-64NXRH8KVC4F9XG2KJ19ISAY7.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/DiskArbitration-52HTDSCMW1F7CN5S92ST8U7YD.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreServices-EFDC2A9QP09W90S35HPS8HRVP.pcm
-
-SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Foundation-BN4ZD6RYZQDQQH76NDBRGSG45.pcm
 
 SwiftEmitModule normal arm64 Emitting\ module\ for\ texttool (in target 'TextTool' from project 'TextTool')
 
 SwiftCompile normal arm64 (in target 'TextTool' from project 'TextTool')
     cd <root>/Examples/cli/.build/mode-a
     
+
+SwiftCompile normal arm64 Compiling\ Commands.swift <root>/Examples/cli/.build/mode-a/Sources/Commands.swift (in target 'TextTool' from project 'TextTool')
+
+SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/Sources/Commands.swift (in target 'TextTool' from project 'TextTool')
+    cd <root>/Examples/cli/.build/mode-a
+    builtin-SwiftPerFileCompile Commands.swift
 
 SwiftCompile normal arm64 Compiling\ TextTool.swift <root>/Examples/cli/.build/mode-a/Sources/TextTool.swift (in target 'TextTool' from project 'TextTool')
 
@@ -801,23 +119,11 @@ SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/Sources/PageFetcher.
     cd <root>/Examples/cli/.build/mode-a
     builtin-SwiftPerFileCompile PageFetcher.swift
 
-SwiftCompile normal arm64 Compiling\ TextStatistics.swift <root>/Examples/cli/.build/mode-a/Sources/TextStatistics.swift (in target 'TextTool' from project 'TextTool')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/Sources/TextStatistics.swift (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    builtin-SwiftPerFileCompile TextStatistics.swift
-
 SwiftCompile normal arm64 Compiling\ StringProcessing.swift <root>/Examples/cli/.build/mode-a/Sources/StringProcessing.swift (in target 'TextTool' from project 'TextTool')
 
 SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/Sources/StringProcessing.swift (in target 'TextTool' from project 'TextTool')
     cd <root>/Examples/cli/.build/mode-a
     builtin-SwiftPerFileCompile StringProcessing.swift
-
-SwiftCompile normal arm64 Compiling\ Commands.swift <root>/Examples/cli/.build/mode-a/Sources/Commands.swift (in target 'TextTool' from project 'TextTool')
-
-SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/Sources/Commands.swift (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    builtin-SwiftPerFileCompile Commands.swift
 
 SwiftCompile normal arm64 Compiling\ Errors.swift <root>/Examples/cli/.build/mode-a/Sources/Errors.swift (in target 'TextTool' from project 'TextTool')
 
@@ -825,13 +131,23 @@ SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/Sources/Errors.swift
     cd <root>/Examples/cli/.build/mode-a
     builtin-SwiftPerFileCompile Errors.swift
 
+SwiftCompile normal arm64 Compiling\ TextStatistics.swift <root>/Examples/cli/.build/mode-a/Sources/TextStatistics.swift (in target 'TextTool' from project 'TextTool')
+
+SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/Sources/TextStatistics.swift (in target 'TextTool' from project 'TextTool')
+    cd <root>/Examples/cli/.build/mode-a
+    builtin-SwiftPerFileCompile TextStatistics.swift
+
 SwiftCompile normal arm64 Compiling\ FileLoader.swift <root>/Examples/cli/.build/mode-a/Sources/FileLoader.swift (in target 'TextTool' from project 'TextTool')
 
 SwiftCompile normal arm64 <root>/Examples/cli/.build/mode-a/Sources/FileLoader.swift (in target 'TextTool' from project 'TextTool')
     cd <root>/Examples/cli/.build/mode-a
     builtin-SwiftPerFileCompile FileLoader.swift
 
+SwiftDriverJobDiscovery normal arm64 Compiling Errors.swift (in target 'TextTool' from project 'TextTool')
+
 SwiftDriverJobDiscovery normal arm64 Compiling TextTool.swift (in target 'TextTool' from project 'TextTool')
+
+SwiftDriverJobDiscovery normal arm64 Compiling StringProcessing.swift (in target 'TextTool' from project 'TextTool')
 
 SwiftDriverJobDiscovery normal arm64 Emitting module for texttool (in target 'TextTool' from project 'TextTool')
 
@@ -839,9 +155,11 @@ SwiftDriver\ Compilation\ Requirements TextTool normal arm64 com.apple.xcode.too
     cd <root>/Examples/cli/.build/mode-a
     builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name texttool -Onone @<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos27.0 -g -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path <root>/Examples/cli/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/PackageFrameworks -F <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/TextTool-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file <root>/Examples/cli/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/TextTool_const_extract_protocols.json -Xcc -iquote -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-generated-files.hmap -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-own-target-headers.hmap -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool-a60870b57e5c88de1b7f3118a4a7222d-VFS/all-product-headers.yaml -Xcc -iquote -Xcc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/texttool-project-headers.hmap -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources/arm64 -Xcc -I<root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool-Swift.h -working-directory <root>/Examples/cli/.build/mode-a -experimental-emit-module-separately -disable-cmo
 
-SwiftMergeGeneratedHeaders <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources/texttool-Swift.h <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool-Swift.h (in target 'TextTool' from project 'TextTool')
+Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftsourceinfo (in target 'TextTool' from project 'TextTool')
     cd <root>/Examples/cli/.build/mode-a
-    builtin-swiftHeaderTool -arch arm64 <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool-Swift.h -o <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/DerivedSources/texttool-Swift.h
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftsourceinfo <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+
+SwiftDriverJobDiscovery normal arm64 Compiling PageFetcher.swift (in target 'TextTool' from project 'TextTool')
 
 Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool.swiftmodule/arm64-apple-macos.swiftmodule <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftmodule (in target 'TextTool' from project 'TextTool')
     cd <root>/Examples/cli/.build/mode-a
@@ -851,23 +169,9 @@ Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool
     cd <root>/Examples/cli/.build/mode-a
     builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.abi.json <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool.swiftmodule/arm64-apple-macos.abi.json
 
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool.swiftmodule/arm64-apple-macos.swiftdoc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftdoc (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftdoc <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool.swiftmodule/arm64-apple-macos.swiftdoc
-
-Copy <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftsourceinfo (in target 'TextTool' from project 'TextTool')
-    cd <root>/Examples/cli/.build/mode-a
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/TextTool.build/Debug/TextTool.build/Objects-normal/arm64/texttool.swiftsourceinfo <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
-
-SwiftDriverJobDiscovery normal arm64 Compiling StringProcessing.swift (in target 'TextTool' from project 'TextTool')
-
-SwiftDriverJobDiscovery normal arm64 Compiling Errors.swift (in target 'TextTool' from project 'TextTool')
-
 SwiftDriverJobDiscovery normal arm64 Compiling FileLoader.swift (in target 'TextTool' from project 'TextTool')
 
 SwiftDriverJobDiscovery normal arm64 Compiling TextStatistics.swift (in target 'TextTool' from project 'TextTool')
-
-SwiftDriverJobDiscovery normal arm64 Compiling PageFetcher.swift (in target 'TextTool' from project 'TextTool')
 
 SwiftDriverJobDiscovery normal arm64 Compiling Commands.swift (in target 'TextTool' from project 'TextTool')
 
@@ -890,9 +194,9 @@ RegisterExecutionPolicyException <root>/Examples/cli/.build/mode-a/DerivedData/B
     cd <root>/Examples/cli/.build/mode-a
     builtin-RegisterExecutionPolicyException <root>/Examples/cli/.build/mode-a/DerivedData/Build/Products/Debug/texttool
 
-PruneExplicitPrecompiledModules <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
-
 PruneExplicitPrecompiledModules <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules <root>/Examples/cli/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
 
 PruneExplicitPrecompiledModules <root>/Examples/cli/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
 
