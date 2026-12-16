@@ -1,0 +1,72 @@
+--- a/Tests/Fixtures/W07/expected/״קיט/״קיט.swift
++++ b/Tests/Fixtures/W07/expected/״קיט/״קיט.swift
+@@ -53,6 +53,9 @@
+         @_transparent set {
+             self[slot: index] = newValue
+         }
++        @_transparent _modify {
++            yield &self[slot: index]
++        }
+     }
+ }
+ 
+@@ -64,6 +67,9 @@
+         @_transparent set {
+             self.value = newValue
+         }
++        @_transparent _modify {
++            yield &self.value
++        }
+     }
+ }
+ 
+--- a/Tests/GikhCoreTests/W07_3_Derivation.swift
++++ b/Tests/GikhCoreTests/W07_3_Derivation.swift
+@@ -15,7 +15,7 @@
+     }
+ 
+     /// Lines in the wrapper of the module entry and the 18 manifest entries, in order.
+-    static let expectedLines = [4, 7, 9, 11, 13, 15, 20, 24, 31, 37, 43, 49, 60, 71, 79, 85, 91, 99, 107]
++    static let expectedLines = [4, 7, 9, 11, 13, 15, 20, 24, 31, 37, 43, 49, 63, 77, 85, 91, 97, 105, 113]
+ 
+     @Test func derivationFromTheExpectedSourcesEqualsTheManifest() throws {
+         let derived = try BibliotekDictionary.derive(from: try Self.expectedSources(), config: try W07.config())
+--- a/Tests/GikhCoreTests/W07_4_Words.swift
++++ b/Tests/GikhCoreTests/W07_4_Words.swift
+@@ -37,7 +37,7 @@
+             try W07.unwrapped("Kit.Store", "init()", .noRenameNeeded, nil),
+         ]
+         #expect(manifest.unwrapped.map { fp($0) } == expected.map { fp($0) }, "unwrapped")
+-        let wrapper = try W07.deletingLines(48...58, from: try W07.expectedWrapper())
++        let wrapper = try W07.deletingLines(48...61, from: try W07.expectedWrapper())
+         #expect(generation.files.count == 2, "file count")
+         if let first = generation.files.first {
+             expectW07Bytes(first.text, wrapper, "wrapper without the subscript")
+--- a/Tests/GikhCoreTests/W07_8_Mutability.swift
++++ b/Tests/GikhCoreTests/W07_8_Mutability.swift
+@@ -23,14 +23,23 @@
+     static func property(_ type: String, _ yiddish: String, _ english: String, set: String?) -> String {
+         var text = "extension Kit::\(type) {\n    public var \(yiddish): Swift::Int {\n"
+         text += "        @_transparent get {\n            self.\(english)\n        }\n"
+-        if let set { text += "        @_transparent \(set) {\n            self.\(english) = newValue\n        }\n" }
++        if let set {
++            text += "        @_transparent \(set) {\n            self.\(english) = newValue\n        }\n"
++            text += "        @_transparent \(modify(set)) {\n            yield &self.\(english)\n        }\n"
++        }
+         return text + "    }\n}"
+     }
+ 
++    /// Task 0158 (D-0132 item 6): `_modify` after `set`, `nonmutating` exactly when `set` has it.
++    static func modify(_ set: String) -> String { set.hasPrefix("nonmutating ") ? "nonmutating _modify" : "_modify" }
++
+     static func subscriptBlock(_ type: String, _ yiddishLabel: String, _ label: String, set: String?) -> String {
+         var text = "extension Kit::\(type) {\n    public subscript(\(yiddishLabel) i: Swift::Int) -> Swift::Int {\n"
+         text += "        @_transparent get {\n            self[\(label): i]\n        }\n"
+-        if let set { text += "        @_transparent \(set) {\n            self[\(label): i] = newValue\n        }\n" }
++        if let set {
++            text += "        @_transparent \(set) {\n            self[\(label): i] = newValue\n        }\n"
++            text += "        @_transparent \(modify(set)) {\n            yield &self[\(label): i]\n        }\n"
++        }
+         return text + "    }\n}"
+     }
+ 

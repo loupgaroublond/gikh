@@ -1,0 +1,11 @@
+--- a/Tests/GikhCoreTests/T0151_1_TypeImports.swift
++++ b/Tests/GikhCoreTests/T0151_1_TypeImports.swift
+@@ -55,7 +55,7 @@
+     @Test func theModuleWhoseWrappersNameTheTypeImportsItsModule() throws {
+         let file = try Self.wrapper(of: "Base", in: try Self.generation())
+         // The shape at risk is there: the wrapper of a field whose type is the listed one.
+-        #expect(W07Review.count("self.height", in: file.text) == 2, "getter and setter of Size.height")
++        #expect(W07Review.count("self.height", in: file.text) == 3, "getter, setter and _modify of Size.height")
+         #expect(Self.plainImports(file) == ["import Graphics", "import Swift"], "\(Self.plainImports(file))")
+         // Plain, never re-exported: the wrapper module of Graphics depends on this one.
+         #expect(W07Review.count("@_exported import Graphics", in: file.text) == 0)

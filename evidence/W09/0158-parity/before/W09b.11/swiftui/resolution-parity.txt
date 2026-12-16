@@ -1,0 +1,33 @@
+alignment: 103 declared names of the app, 569 word pairs, 100 name classes; 10 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 59 references; opaque result types of wrappers mapped to their originals': 46
+ContentView:72: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Material>.bar.getter : SwiftUI.Material
+    Mode C only: static SwiftUI.Material.bar.getter : SwiftUI.Material
+ContentView:95: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.yellow.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.yellow.getter : SwiftUI.Color
+PlateStudioView:61: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.white.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.white.getter : SwiftUI.Color
+RecipeDetailView:20: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.HierarchicalShapeStyle>.secondary.getter : SwiftUI.HierarchicalShapeStyle
+    Mode C only: static SwiftUI.HierarchicalShapeStyle.secondary.getter : SwiftUI.HierarchicalShapeStyle
+RecipeDetailView:57: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.HierarchicalShapeStyle>.secondary.getter : SwiftUI.HierarchicalShapeStyle
+    Mode C only: static SwiftUI.HierarchicalShapeStyle.secondary.getter : SwiftUI.HierarchicalShapeStyle
+RecipeDetailView:100: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.HierarchicalShapeStyle>.secondary.getter : SwiftUI.HierarchicalShapeStyle
+    Mode C only: static SwiftUI.HierarchicalShapeStyle.secondary.getter : SwiftUI.HierarchicalShapeStyle
+Styling:57: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.white.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.white.getter : SwiftUI.Color
+Styling:101: differs
+    Mode C only: #CGFloat.native
+    Mode C only: #CGFloat.native
+Styling:102: differs
+    Mode C only: #CGFloat.native
+    Mode C only: #CGFloat.native
+Styling:104: differs
+    Mode C only: #CGFloat.native
+    Mode C only: #CGFloat.native
+resolution: 1178 references on 346 lines of Mode A compared (Mode C: 1184); default-argument references left out: A 100, C 36

@@ -1,0 +1,26 @@
+alignment: 100 declared names of the app, 655 word pairs, 98 name classes; 15 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 11 references; opaque result types of wrappers mapped to their originals': 23
+BookDetailView:35: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.red.getter : SwiftUI.Color
+BookEditorView:20: differs
+    Mode C only: #Optional.some!enumelt
+BookEditorView:41: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.red.getter : SwiftUI.Color
+BookListView:33: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.HierarchicalShapeStyle>.secondary.getter : SwiftUI.HierarchicalShapeStyle
+    Mode C only: static SwiftUI.HierarchicalShapeStyle.secondary.getter : SwiftUI.HierarchicalShapeStyle
+BookListView:47: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.HierarchicalShapeStyle>.secondary.getter : SwiftUI.HierarchicalShapeStyle
+    Mode C only: static SwiftUI.HierarchicalShapeStyle.secondary.getter : SwiftUI.HierarchicalShapeStyle
+BookListView:51: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.yellow.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.yellow.getter : SwiftUI.Color
+Models:75: differs
+    Mode A only: static (extension):Foundation.FormatStyle< where A == Foundation.Date.FormatStyle>.dateTime.getter : Foundation.Date.FormatStyle
+    Mode C only: static (extension):Foundation.ParseableFormatStyle< where A == Foundation.Date.FormatStyle>.dateTime.getter : Foundation.Date.FormatStyle
+SummaryView:21: differs
+    Mode A only: static (extension):SwiftUI.ShapeStyle< where A == SwiftUI.Color>.red.getter : SwiftUI.Color
+    Mode C only: static SwiftUI.Color.red.getter : SwiftUI.Color
+resolution: 1282 references on 271 lines of Mode A compared (Mode C: 1283); default-argument references left out: A 42, C 24

@@ -1,0 +1,55 @@
+alignment: 119 declared names of the app, 715 word pairs, 117 name classes; 8 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 65 references; opaque result types of wrappers mapped to their originals': 45
+ComparisonScreen:19: differs
+    Mode A only: #MonthlyAverage.month
+    Mode C only: #MonthlyAverage.חודש
+ComparisonScreen:29: differs
+    Mode A only: #MonthlyAverage.month
+    Mode C only: #MonthlyAverage.חודש
+HeatMapScreen:11: differs
+    Mode A only: #MonthlyAverage.month
+    Mode C only: #MonthlyAverage.חודש
+Models:76: differs
+    Mode A only: #MonthlyAverage.month
+    Mode C only: #MonthlyAverage.חודש
+WeatherStore:49: differs
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #FloatingPointSign.minus!enumelt
+    Mode A only: #FloatingPointSign.plus!enumelt
+    Mode A only: Swift.Double.sign.getter : Swift.FloatingPointSign
+    Mode C only: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
+WeatherStore:50: differs
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #FloatingPointSign.minus!enumelt
+    Mode A only: #FloatingPointSign.plus!enumelt
+    Mode A only: Swift.Double.sign.getter : Swift.FloatingPointSign
+    Mode C only: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
+WeatherStore:64: differs
+    Mode A only: App.WeatherStore.(MonthKey).init(city: App.City, month: Foundation.Date) -> App.WeatherStore.(MonthKey)
+    Mode C only: App.WeatherStore.(MonthKey).init(city: App.City, חודש: Foundation.Date) -> App.WeatherStore.(MonthKey)
+WeatherStore:68: differs
+    Mode A only: #WeatherStore.MonthKey.month
+    Mode A only: App.MonthlyAverage.init(city: App.City, month: Foundation.Date, average: Swift.Double) -> App.MonthlyAverage
+    Mode C only: #WeatherStore.MonthKey.חודש
+    Mode C only: App.MonthlyAverage.init(city: App.City, חודש: Foundation.Date, average: Swift.Double) -> App.MonthlyAverage
+WeatherStore:70: differs
+    Mode A only: #MonthlyAverage.month
+    Mode A only: #MonthlyAverage.month
+    Mode C only: #MonthlyAverage.חודש
+    Mode C only: #MonthlyAverage.חודש
+WeatherStore:74: differs
+    Mode A only: Swift.Array.count.getter : Swift.Int
+    Mode A only: key path getter for Swift.Array.count : Swift.Int : [App.WeatherReading]
+    Mode C only: (extension):Swift.Array.count.getter : Swift.Int
+    Mode C only: key path getter for (extension):Swift.Array.count : Swift.Int : [App.WeatherReading]
+WeatherStore:75: differs
+    Mode C only: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
+resolution: 1573 references on 315 lines of Mode A compared (Mode C: 1560); default-argument references left out: A 93, C 17
