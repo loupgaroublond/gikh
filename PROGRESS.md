@@ -240,7 +240,7 @@ background agents.
 **Red at the head on purpose** (tests locked before their fixes): 21 tests of the suites
 `T0157_*` and `T0158_*` (D-0132). Everything else passes: 1115 tests in all; 1226 locked files.
 
-**Tasks (counted 2026-12-16, 231 files):** 52 open, 17 in review, 145 done, 17 closed as wontfix. A triage of the 96 that were not closed is in `evidence/W12/open-tasks-triage.md`; 27 of the 30 it classed as already done were verified against the tree and closed (`evidence/W12/closeout-report.md`; 0119 and 0123 lack an independent review, 0201 lacks a PASS line for four checks). Of the 69 left: 24 small, 13 large, 19 candidates to defer with a recorded reason, 4 wait for the screen, 2 for the user, 4 are superseded by task 0183 or the known-differences lists and close with them, 3 as just named. W12.2 allows an open task only when it is deferred with a reason in `DECISIONS.md`.
+**Tasks (counted 2026-12-16, 231 files):** 65 open, 4 in review, 145 done, 17 closed as wontfix. A triage of the 96 that were not closed is in `evidence/W12/open-tasks-triage.md`; 27 of the 30 it classed as already done were verified against the tree and closed (`evidence/W12/closeout-report.md`; 0119 and 0123 lack an independent review, 0201 lacks a PASS line for four checks). Of the 69 left: 24 small, 13 large, 19 candidates to defer with a recorded reason, 4 wait for the screen, 2 for the user, 4 are superseded by task 0183 or the known-differences lists and close with them, 3 as just named. W12.2 allows an open task only when it is deferred with a reason in `DECISIONS.md`.
 
 **Standing rules for GUI work:** the screen must be unlocked; a lock is never worked around; no
 `caffeinate`; no screenshot showing a file panel, the desktop or another app goes into the
