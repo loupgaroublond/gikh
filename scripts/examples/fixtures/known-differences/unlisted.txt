@@ -1,0 +1,15 @@
+# (a) Main:6 differs and is not listed: FAIL UNLISTED
+# (c) every differing line listed exactly: PASS
+at: Main:5
+text: formatter.locale = Locale(identifier: "yi")
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+reason: the wrapper property is Locale?; the same initialiser and setter are reached
+
+at: Main:12
+text: formatter.locale = Locale(identifier: "yi")
+occurrence: 3
+A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
+C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
+reason: the third line with this text (a fixture: the identity counts identical lines)

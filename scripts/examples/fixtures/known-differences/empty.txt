@@ -1,0 +1,1 @@
+# (c') an empty list: PASS when nothing differs, FAIL UNLISTED otherwise

@@ -1,0 +1,11 @@
+# (c) the kinds FORWARDED-AUTOCLOSURE and CGFLOAT-DOUBLE are listable (rulings on task 0184): PASS
+at: Main:3
+text: func load(_ name: String) -> String? {
+C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, default: @autoclosure () -> B) -> B
+reason: fixture
+
+at: Main:7
+text: return String(data: Data(), encoding: .utf8)
+C: CGFLOAT-DOUBLE: #CGFloat.native
+C: CGFLOAT-DOUBLE: #CGFloat.native
+reason: fixture

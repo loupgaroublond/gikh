@@ -1,0 +1,7 @@
+alignment: (a fixture: differences of the two kinds the orchestrator's rulings on task 0184 made listable)
+Main:3: differs
+    Mode C only: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, default: @autoclosure () -> B) -> B
+Main:7: differs
+    Mode C only: #CGFloat.native
+    Mode C only: #CGFloat.native
+resolution: 30 references on 9 lines of Mode A compared (Mode C: 33)

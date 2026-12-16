@@ -1,0 +1,21 @@
+# Known differences of Examples/swiftui for W09b.11 (task 0184). Read by scripts/examples/known_differences.py,
+# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
+# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
+
+at: Styling:101
+text: path.move(to: CGPoint(x: bounds.midX, y: bounds.minY))
+C: CGFLOAT-DOUBLE: #CGFloat.native
+C: CGFLOAT-DOUBLE: #CGFloat.native
+reason: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and reaches Foundation's `CGPoint.init(x: Double, y: Double)` through the Double wrapper; Mode A calls the memberwise initialiser. `CGFloat.NativeType` is `Double`, the conversion is a field projection. Reproduced bit-identical for 81 points incl. ±0, NaN payloads, ±infinity, subnormals (evidence/W09/0184-repro, R3). Follow-up: a CGFloat wrapper in the generator (orchestrator's task); task 0185 empties the list.
+
+at: Styling:102
+text: path.addQuadCurve(to: CGPoint(x: bounds.midX, y: bounds.maxY),
+C: CGFLOAT-DOUBLE: #CGFloat.native
+C: CGFLOAT-DOUBLE: #CGFloat.native
+reason: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and reaches Foundation's `CGPoint.init(x: Double, y: Double)` through the Double wrapper; Mode A calls the memberwise initialiser. `CGFloat.NativeType` is `Double`, the conversion is a field projection. Reproduced bit-identical for 81 points incl. ±0, NaN payloads, ±infinity, subnormals (evidence/W09/0184-repro, R3). Follow-up: a CGFloat wrapper in the generator (orchestrator's task); task 0185 empties the list.
+
+at: Styling:104
+text: path.addQuadCurve(to: CGPoint(x: bounds.midX, y: bounds.minY),
+C: CGFLOAT-DOUBLE: #CGFloat.native
+C: CGFLOAT-DOUBLE: #CGFloat.native
+reason: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and reaches Foundation's `CGPoint.init(x: Double, y: Double)` through the Double wrapper; Mode A calls the memberwise initialiser. `CGFloat.NativeType` is `Double`, the conversion is a field projection. Reproduced bit-identical for 81 points incl. ±0, NaN payloads, ±infinity, subnormals (evidence/W09/0184-repro, R3). Follow-up: a CGFloat wrapper in the generator (orchestrator's task); task 0185 empties the list.

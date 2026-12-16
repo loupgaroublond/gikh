@@ -1,0 +1,25 @@
+# (e) an entry that lists no reference: FAIL MALFORMED
+# (c) every differing line listed exactly: PASS
+at: Main:5
+text: formatter.locale = Locale(identifier: "yi")
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+reason: the wrapper property is Locale?; the same initialiser and setter are reached
+
+at: Main:6
+text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
+C: AUTO-LOC: #Bool._value
+C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+reason: the error conversion is at `loc *` in Mode A
+
+at: Main:12
+text: formatter.locale = Locale(identifier: "yi")
+occurrence: 3
+A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
+C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
+reason: the third line with this text (a fixture: the identity counts identical lines)
+
+at: Main:7
+text: return String(data: Data(), encoding: .utf8)
+reason: nothing listed

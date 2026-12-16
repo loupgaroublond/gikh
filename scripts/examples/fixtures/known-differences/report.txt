@@ -1,0 +1,12 @@
+alignment: (a fixture: the differences of a made-up comparison, in the format sil_parity.py prints)
+Main:5: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+Main:6: differs
+    Mode C only: #Bool._value
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+Main:12: differs
+    Mode A only: (extension):Swift.Collection.count.getter : Swift.Int
+    Mode C only: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
+resolution: 30 references on 9 lines of Mode A compared (Mode C: 33)

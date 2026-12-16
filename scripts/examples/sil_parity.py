@@ -1,7 +1,7 @@
 # W09x.11 and W09x.12 (docs/w09-test-plan.md §2.2, Q21): Mode C means what Mode A means.
 # name: W09x.11/.12: Mode C resolves and witnesses as Mode A does, compared in canonical SIL
 #
-#   python3 -I sil_parity.py resolution|witness <Mode A dir> <A.sil> <Mode C dir> <C.sil> <out file> [<min refs> [<C raw .sil>]]
+#   python3 -I sil_parity.py resolution|witness <Mode A dir> <A.sil> <Mode C dir> <C.sil> <out file> [<min refs> [<C raw .sil>]] [--known <list>]
 #
 # Both SIL files are canonical SIL of the whole app (swiftc -emit-sil -g -Xllvm -sil-print-debuginfo
 # -wmo, module name App), so every instruction carries the source location it came from, and every
@@ -26,6 +26,12 @@
 # and of a generic specialization (P1), and with the opaque result type of a wrapper written as its
 # original's (P2: a wrapper's `some View` carries the wrapper's name; the wrapper's body says which
 # original it forwards to).
+# With --known <list> (resolution only; task 0184): a differing line passes when the app's reviewed
+# known-differences list names it with exactly the references that differ; an unlisted line, a listed line
+# that differs otherwise, a stale entry and a malformed list fail (known_differences.py says how).
+# The app's declared names (review M3) are also every name of a `let`/`var` list (`let a: T, b: U`) and the
+# generic parameters of a declaration (`struct S<Content: View>`), task 0184: an own name that differs only
+# by translation is not a difference.
 # witness (W09x.12): for every sil_witness_table of the app module, every entry must be witnessed the
 # same way. A witness thunk's first callee is the witness; a witness of the app's own module is
 # identified by its declaration's line (sil_scope of the callee) and its normalized name, so a
@@ -38,9 +44,19 @@ sys.dont_write_bytecode = True  # no __pycache__ in the tree being checked
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from swifttok import tokenize, word_char, word_start
 
-mode, a_dir, a_sil, c_dir, c_sil, out_path = sys.argv[1:7]
-min_refs = int(sys.argv[7]) if len(sys.argv) > 7 else 1
-c_raw_sil = sys.argv[8] if len(sys.argv) > 8 else None   # Mode C's raw SIL (-emit-silgen), for the wrappers' default arguments
+argv = list(sys.argv)
+known_path = None   # task 0184: the app's reviewed known-differences list
+if "--known" in argv:
+    i = argv.index("--known")
+    if i + 1 >= len(argv):
+        print("--known wants the path of a known-differences list"); sys.exit(2)
+    known_path = argv[i + 1]
+    del argv[i:i + 2]
+mode, a_dir, a_sil, c_dir, c_sil, out_path = argv[1:7]
+min_refs = int(argv[7]) if len(argv) > 7 else 1
+c_raw_sil = argv[8] if len(argv) > 8 else None   # Mode C's raw SIL (-emit-silgen), for the wrappers' default arguments
+if known_path is not None and mode != "resolution":
+    print("--known is read by the resolution comparison only"); sys.exit(2)
 report = open(out_path, "w", encoding="utf-8")
 def say(msg):
     print(msg)
@@ -86,7 +102,9 @@ DECL = {"var", "let", "func", "case", "struct", "enum", "class", "actor", "typea
 def declared_names(path):
     """The names the app declares in a Mode A file (review M3): the word after a declaring keyword,
     every name of `case a, b`, and the argument labels and parameter names of every func, init,
-    subscript, macro and enum case with a parameter list."""
+    subscript, macro and enum case with a parameter list. Task 0184: also every further name of a
+    `let`/`var` list (`let a: T, b: U`, `var a = 1, b = 2`), and every generic parameter of a declaration
+    (`struct S<Content: View>`, `func f<T, U>`)."""
     toks = [t for t in tokenize(open(path, encoding="utf-8", newline="").read(), "swift")
             if t.kind not in ("ws", "nl", "marker", "line_comment", "block_comment")]
     out = set()
@@ -99,11 +117,33 @@ def declared_names(path):
                 continue
             out.add(toks[j].text.strip("`"))
             j += 1
+            if t.text in ("let", "var"):   # task 0184: `let a: T, b: U` on the declaration's line
+                depth, k = 0, j
+                while k + 2 < len(toks) and toks[k].line == t.line:
+                    x = toks[k]
+                    if x.kind == "punct" or x.text in ("<", ">", ">>"):
+                        depth += sum(x.text.count(o) for o in "([{<") - sum(x.text.count(o) for o in ")]}>")
+                    if depth < 0 or (depth == 0 and x.text == "{"):
+                        break
+                    if depth == 0 and x.text == "," and toks[k + 1].kind == "word" and toks[k + 2].text in (":", "="):
+                        out.add(toks[k + 1].text.strip("`"))
+                    k += 1
             if t.text == "case":     # case a, b, c   (not `case .x` or `case let`)
                 k = j
                 while k + 1 < len(toks) and toks[k].text == "," and toks[k + 1].kind == "word" and toks[k].line == t.line:
                     out.add(toks[k + 1].text.strip("`"))
                     k += 2
+        if j < len(toks) and toks[j].text == "<" and t.text not in ("var", "let", "case"):
+            # task 0184: generic parameters, the word after `<` or after a `,` at the first depth
+            depth, k = 0, j
+            while k < len(toks):
+                x = toks[k]
+                depth += x.text.count("<") - x.text.count(">")
+                if depth <= 0:
+                    break
+                if depth == 1 and x.kind == "word" and toks[k - 1].text in ("<", ","):
+                    out.add(x.text.strip("`"))
+                k += 1
         if t.text not in ("func", "init", "subscript", "macro", "case"):
             continue
         if j < len(toks) and toks[j].text in ("?", "!"):
@@ -176,6 +216,8 @@ for m in sorted(merged):
     say("  one class holds several English names (a difference between them cannot be seen): %s" % " ".join(m))
     if not all(w in declared for w in english):
         alignment_problems.append("one Yiddish name stands for several English names %s, not all declared by the app" % english)
+    else:   # task 0184 review: N1/N2 declare more names; a wrong own name must not pass unseen
+        alignment_problems.append("one Yiddish name stands for several English names the app declares %s: a difference between them cannot be seen" % english)
 
 def sub_idents(text, fn):
     """Replaces every identifier of a demangled name (Swift's word characters and $)."""
@@ -436,24 +478,31 @@ if mode == "resolution":
         % (inlined_defaults, len(set(OPAQUE_ORIGIN.values()))))
     total = sum(sum(c.values()) for c in ta.values())
     differing = 0
+    diffs = {}   # task 0184: (stem, line) -> (only A, only C), for the known-differences list
     for key in sorted(set(ta) | set(tc)):
         if ta.get(key, collections.Counter()) != tc.get(key, collections.Counter()):
             differing += 1
             only_a = ta.get(key, collections.Counter()) - tc.get(key, collections.Counter())
             only_c = tc.get(key, collections.Counter()) - ta.get(key, collections.Counter())
+            diffs[key] = (only_a, only_c)
             say("%s:%d: differs" % key)
             for r in sorted(only_a.elements()):
                 say("    Mode A only: %s" % r)
             for r in sorted(only_c.elements()):
                 say("    Mode C only: %s" % r)
-            if not problems:
+            if not problems and known_path is None:
                 first = (sorted(only_a.elements()) or ["-"])[0]
                 problems.append("%s:%d resolves differently (Mode A: %s; Mode C: %s)" % (key[0], key[1], first, (sorted(only_c.elements()) or ["-"])[0]))
     say("resolution: %d references on %d lines of Mode A compared (Mode C: %d); default-argument references left out: A %d, C %d"
         % (total, len(ta), sum(sum(c.values()) for c in tc.values()), sa, sc))
     if total < min_refs:
         problems.append("only %d references were compared, fewer than the floor %d (did the SIL carry locations?)" % (total, min_refs))
-    if differing:
+    if known_path is not None:
+        import known_differences
+        k_entries, k_errors = known_differences.load(known_path)
+        known_problems = known_differences.verdict(k_entries, k_errors, diffs, a_files, say)
+        problems[0:0] = known_problems
+    elif differing:
         problems.insert(0, "%d source lines resolve to other declarations in Mode C than in Mode A; first: %s" % (differing, problems[0] if problems else "?"))
 else:
     def witness(sil, thunk):
@@ -532,4 +581,7 @@ report.close()
 if problems:
     print(problems[0])
     sys.exit(1)
-print("Mode C %s as Mode A does" % ("resolves every reference" if mode == "resolution" else "witnesses every requirement"))
+if known_path is not None and differing:
+    print("Mode C resolves every reference as Mode A does, except %d lines that the reviewed known-differences list names exactly" % differing)
+else:
+    print("Mode C %s as Mode A does" % ("resolves every reference" if mode == "resolution" else "witnesses every requirement"))

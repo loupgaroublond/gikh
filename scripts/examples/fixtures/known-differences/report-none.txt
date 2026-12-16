@@ -1,0 +1,2 @@
+alignment: nothing differs
+resolution: 30 references on 9 lines of Mode A compared (Mode C: 30)

@@ -14,6 +14,11 @@
 # resolution through SIL, not through -dump-ast plus the manifest (the plan's wording): see the
 # report's choices.
 #
+# Known differences (task 0184, the user's decision of 2026-12-06): W09x.11 passes when every differing line
+# is in the app's reviewed list scripts/examples/known-differences/<app>.txt, exactly, and no entry is stale
+# (known_differences.py says how lines are identified and what fails). The file must exist; an empty list is
+# the end state (task 0185). W09x.12 has no list.
+#
 # Floors (references or witness-table entries compared, per app): a check that compared almost
 # nothing proves nothing. W09_PARITY_FLOOR lowers them for the scripts' own self-tests on tiny apps,
 # and only together with W09_SELF_TEST=1; such a run prints its result, then a NOTE, and exits 3:
@@ -71,19 +76,29 @@ emit_raw_sil() {
         -Xllvm -sil-print-debuginfo -wmo "${files[@]}" -o "$2") > "$3" 2>&1
 }
 RAW=()
+KNOWN=()
+if [ "$KIND" = resolution ]; then
+    KNOWN_LIST="$W09_EXAMPLES_DIR/known-differences/$APP.txt"
+    [ -f "$KNOWN_LIST" ] || fail "the known-differences list $KNOWN_LIST does not exist (task 0184: every app has one, empty when nothing differs)"
+    KNOWN=(--known "$KNOWN_LIST")
+fi
 if [ "$KIND" = resolution ]; then   # the witness comparison does not read it
     emit_raw_sil "$WORK/c" "$WORK/C.raw.sil" "$WORK/Craw.err" \
         || fail "Mode C's raw SIL could not be emitted: $(grep -m1 -E 'error:' "$WORK/Craw.err" || tail -n 1 "$WORK/Craw.err")"
     RAW=("$WORK/C.raw.sil")
 fi
 
-python3 -I "$W09_EXAMPLES_DIR/sil_parity.py" "$KIND" "$WORK/a" "$WORK/A.sil" "$WORK/c" "$WORK/C.sil" "$EVID/$OUTNAME" "$FLOOR" ${RAW[@]+"${RAW[@]}"} > "$WORK/parity.out" 2>&1
+python3 -I "$W09_EXAMPLES_DIR/sil_parity.py" "$KIND" "$WORK/a" "$WORK/A.sil" "$WORK/c" "$WORK/C.sil" "$EVID/$OUTNAME" "$FLOOR" ${RAW[@]+"${RAW[@]}"} ${KNOWN[@]+"${KNOWN[@]}"} > "$WORK/parity.out" 2>&1
 status=$?
 tail -n 40 "$WORK/parity.out"
 [ "$status" -eq 0 ] || fail "W09$LETTER.$W09_CHECK_NUMBER: $(tail -n 1 "$WORK/parity.out")"
 echo "evidence: $EVID/$OUTNAME"
 if [ "$KIND" = resolution ]; then
-    echo "W09$LETTER.11: every reference of Examples/$APP's Mode C reaches the declaration Mode A's reaches, line by line"
+    if grep -q "^LISTED " "$WORK/parity.out"; then
+        echo "W09$LETTER.11: every reference of Examples/$APP's Mode C reaches the declaration Mode A's reaches, line by line, except $(grep -c '^LISTED ' "$WORK/parity.out") lines that the reviewed known-differences list names exactly"
+    else
+        echo "W09$LETTER.11: every reference of Examples/$APP's Mode C reaches the declaration Mode A's reaches, line by line"
+    fi
 else
     echo "W09$LETTER.12: every protocol requirement of Examples/$APP is witnessed in Mode C by the declaration that witnesses it in Mode A"
 fi

@@ -1,0 +1,8 @@
+# Known differences of Examples/swiftdata for W09d.11 (task 0184). Read by scripts/examples/known_differences.py,
+# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
+# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
+
+at: BookEditorView:20
+text: Text(author.name).tag(Author?.some(author))
+C: OPTIONAL: #Optional.some!enumelt
+reason: `Author?.some(author)` through the generic wrapper `Optional.עפּעס` builds the value in memory (init_enum_data_addr + inject_enum_addr, counted as one more `#Optional.some`); Mode A builds it with one `enum` instruction. The same `View.tag(_:includeOptional:)` gets the same `.some(author)`.

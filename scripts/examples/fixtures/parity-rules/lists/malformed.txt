@@ -1,0 +1,13 @@
+# The planted differences of fixtures/parity-rules/c-planted, with an entry of an unlistable kind (e). The kinds are arbitrary listable
+# kinds: this fixture tests the mechanism, not a classification.
+at: Main:4
+text: func describe(_ reading: Reading) -> Int { reading.month + reading.city.count }
+A: WITNESS-DISPATCH: Swift.String.count.getter : Swift.Int
+C: WITNESS-DISPATCH: Swift.String.UTF8View.count.getter : Swift.Int
+C: WITNESS-DISPATCH: Swift.String.utf8.getter : Swift.String.UTF8View
+reason: planted (self-test)
+
+at: Main:5
+text: func make() -> Card<Int> { Card(content: Reading(city: "a", month: 2).month) }
+C: PLANTED: Swift.Int.hashValue.getter : Swift.Int
+reason: planted (self-test)
