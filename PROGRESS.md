@@ -202,7 +202,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0158-impl (opus) | tasks 0157 and 0158: the two wrapper fixes whose locked tests are red by design | `.worktrees/t0158` | 2026-12-16 |
+| t0154 (opus) | the cli's transcript checks W09a.8 and W09a.9 (task 0154) | `.worktrees/t0154` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -272,18 +272,19 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**10**) | (1/**3**) | (1/**39**) |
+| checks | (0/**26**) | (0/**10**) | (1/**4**) | (1/**40**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**13**)* | *(12/**166**)* |
+| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**14**)* | *(12/**167**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0166 by `tools/decisions_table.py`.
-In effect: 124 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0167 by `tools/decisions_table.py`.
+In effect: 125 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0167](DECISIONS.md) tasks 0157 and 0158 merged (six locked files changed, reviewed): **no test is red any more**; the resolution-parity differences fall to 13, 3, 11, 1 and 8 lines
 - [D-0166](DECISIONS.md) reviewed lock change: the evidence check of the English originals can renew its evidence; the ten checks W09x.2 and W09x.3 pass, and W09e.5
 - [D-0165](DECISIONS.md) part 2 of the spelling pass and the fix of task 0204 merged and locked (five locked files changed, reviewed); the label-restoring rule kept for now
 - [D-0164](DECISIONS.md) **a stopping rule for reviews** (one round; only findings that touch the apps or an ordinary program block); the release work merged; `fmt` and last letters stay as they are

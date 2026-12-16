@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**10**) | (1/**3**) | (1/**39**) |
+| checks | (0/**26**) | (0/**10**) | (1/**4**) | (1/**40**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**13**)* | *(12/**166**)* |
+| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**14**)* | *(12/**167**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0166 by `tools/decisions_table.py`.
-In effect: 124 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0167 by `tools/decisions_table.py`.
+In effect: 125 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5643,4 +5643,35 @@ In effect: 124 fully, 33 partly, 9 not.
      file is deleted and no history rewritten (task 0215 closed). The email address, session
      transcripts and screenshots of anything outside an app's own window stay out.
   4. Known and left: W09b.2 to W09e.2 pass on a matching sources hash with an old screenshot.
+
+## D-0167 — Tasks 0157 and 0158 merged; reviewed lock change of six files; no test is red by design any more
+
+- **Addresses:** checks
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-0158, independent of the implementer; `evidence/W09/0158-review.md` (`VERDICT: APPROVE`; each of the three patches approved hunk by hunk)
+- **Tasks:** tasks/0157-*.md, tasks/0158-*.md, tasks/0219-concrete-statics-and-w07-8-notes.md
+- **Record:**
+  1. **Merged:** the generator writes static wrappers of `where Self ==` protocol extensions
+     through a local `viaProtocol` helper (task 0157) and gives every wrapper `set` a `_modify`
+     (task 0158), in the form D-0132 accepted; the library is regenerated (six modules). The
+     21 tests of `T0157_*`/`T0158_*`, red by design since 2026-12-02, pass. The reviewer's whole
+     `swift test` with the patches applied: 1319 tests, none failing.
+  2. **Reviewed lock change, six files.** Foreseen by D-0132:
+     `Tests/Fixtures/W07/expected/״קיט/״קיט.swift`, `Tests/GikhCoreTests/W07_3_Derivation.swift`,
+     `Tests/GikhCoreTests/W07_4_Words.swift`, `Tests/GikhCoreTests/W07_8_Mutability.swift` (the
+     golden gains two `_modify` blocks, line numbers move, the helpers expect the third
+     accessor). Not foreseen: `Tests/GikhCoreTests/T0151_1_TypeImports.swift` (a count goes
+     from 2 to 3 and stays exact) and `scripts/checks/W07.8.sh` (one more pattern, for the
+     three-statement getters; the reviewer showed the patched check still catches a missing
+     attribute, an attribute without its reason and a getter that returns another member).
+  3. **Resolution parity**, differing lines before and after: cli 15 to 13, swiftui 10 to 3,
+     charts 23 to 11, swiftdata 8 to 1, viewer 8 to 8; no new line. W09a.11 to W09e.11 stay
+     open until the known-differences list (task 0184).
+  4. **Left as a task** (0219): a use through a concrete type (`let m: Material = .bar`) now
+     reaches the protocol's static where English reaches the concrete type's own; the values
+     are equal and no app has that form. Two notes on what W07.8 does not read.
 

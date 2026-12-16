@@ -1,7 +1,7 @@
 +++
 id = "0158"
 title = "Wrapper subscripts and properties have no modify accessor: a default expression can run twice under +="
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 2
@@ -9,8 +9,8 @@ owner = ""
 depends_on = []
 created = 2026-12-02T07:05:00Z
 updated = 2026-12-02T07:05:00Z
-evidence = ["evidence/W09/0147-0153-diagnosis-report.md"]
-closed_reason = ""
+evidence = ["evidence/W09/0158-review.md"]
+closed_reason = "merged and locked, D-0167"
 +++
 
 ## Acceptance criteria
