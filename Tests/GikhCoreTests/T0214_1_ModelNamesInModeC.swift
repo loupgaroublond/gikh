@@ -1,30 +1,33 @@
-// Task 0214 (tests first; report: evidence/W09/0214-tests-report.md): B→C gives a SwiftData `@״מאָדעל` class and each
-// of its persisted stored properties an ASCII name in Mode C, at the declaration and at every use, with a
-// `typealias <Yiddish> = <ASCII>` beside the class; C→B gives the Yiddish back (D-0179, the default of question L1;
-// diagnosis: evidence/W09/0178/diagnosis.md). Mode B is unchanged.
+// Task 0214 (tests first; report: evidence/W09/0214-tests-report.md): B→C and SwiftData's `@״מאָדעל` (D-0179, the
+// "forwarder" design). Core Data aborts on a non-ASCII entity or attribute name, so in Mode C
+//  * the model class has an ASCII name, and a `typealias <Yiddish> = <ASCII>` stands for it;
+//  * each persisted stored property is declared with the ASCII name and, ON THE SAME LINE after it, a computed forwarder
+//    with the Yiddish name:  `var title: ״שטריקל; var טיטל: ״שטריקל { get { title } set { title = newValue } }`;
+//  * ordinary member access, initializer calls, labels and key paths outside SwiftData keep the Yiddish name (they go
+//    through the alias and the forwarder), because a syntactic transpiler cannot tell a model's property from a
+//    same-named property of another type (the example's tuple label `אײַנטראָג.מחבר`);
+//  * only what SwiftData reads by name is written with the ASCII name: member names inside `#״פּרעדיקאַט` bodies, key
+//    paths of `״סאָרטירן־באַשרײַבער` / `@״אָנפֿרעג(סאָרטירן:/פֿילטרירן:)` / `@Relationship(inverse:)`, and the assignments
+//    `זיך.<property> = …` in the model's own initializer (a forwarder cannot be assigned before all stored properties
+//    are initialised).
+// Mode C has as many lines as Mode B (plus the `#sourceLocation` line); C→B turns it all back, byte for byte.
+// The probe that settles the design (compiles under @Model, store in memory and on disk, write through the forwarder,
+// observation fires, a predicate or sort key path with the forwarder aborts at run time, the init refuses a forwarder
+// before initialisation): evidence/W09/0214-tests-report.md.
 //
 // How the tests call B→C: through the `gikh` executable of this build, `gikh to-hybrid <files> -o <dir> [--project <dir>
-// --module Library] --fallback-report <tsv>`, because the project's names table (`לעקסיקאן.yaml`, the dictionary the
-// English names come from) reaches B→C only that way; the in-process `ModeCDictionaries` has no slot for it, and the
-// slot is the implementer's to choose. C→B is in process (`CToB.transpile` with the `.gikhmap` the command wrote).
+// --module Library] --fallback-report <tsv>` (the project's names table, `לעקסיקאן.yaml`, reaches B→C only that way);
+// C→B in process (`CToB.transpile` with the `.gikhmap` the command wrote).
 //
-// What the tests pin, and what they leave to the implementer:
-//  * With an entry in the names table (Tests/Fixtures/T0214/proj, namespace `Library`): the English name, exactly.
-//  * Without: an ASCII name that is a valid, non-keyword Swift identifier, the same at every use, different for
-//    different Yiddish names, the same on every run, and that C→B turns back into the Yiddish. Which spelling: not pinned.
-//  * Where the `typealias` stands: not pinned (only that it is there once and spells `typealias <Yiddish> = <ASCII>`).
-//    Fragments are asserted with `contains`, never as whole files, so a line the alias adds does not matter.
-//  * The class label of the report rows B→C writes for the renames: not pinned (see the two report tests).
-//  * Init parameters and argument labels, local variables, computed properties, methods, `@״דורכגײענדיק`
-//    (`@Transient`) properties, types without the macro and the same-named property of a non-model type are not renamed.
-//    The receiver of a member access is taken to be known where the program says its type in the same line or the
-//    signature (`ס: ״בוך`), as the fixtures do; a receiver whose type must be inferred is not tested.
+// Pinned about names: with an entry in the names table (Tests/Fixtures/T0214/proj, namespace `Library`) the English name,
+// exactly. Without: an ASCII, non-keyword Swift identifier, the same at the declaration and every renamed use, different
+// for different Yiddish names, the same on every run. Which spelling: not pinned. Not pinned: whether a TYPE spelled in a
+// renamed key path or generic argument is the ASCII name or the alias (`{B}` and `{A}` in a fragment stand for either,
+// consistently within the fragment), where the alias stands, the class label of report rows.
 //
-// RED at the base (B→C writes every Yiddish model and property name as it is). GREEN controls (pass at the base and
-// must keep passing): the non-model class, the computed property, the method, the transient property, local variables
-// and strings, the type without the macro, the report's ordinary rows, the Mode B formatter and `gikh verify`.
-// Fixtures: Tests/Fixtures/T0214/ (proj = the names table, example = a copy of Examples/swiftdata/Sources). The
-// end-to-end proof, which runs the program, is scripts/w09/t0214-store.sh (needs no screen).
+// RED at the base. GREEN controls: the negatives on their own (nothing is renamed at the base), the round trip, `Verifier`,
+// the report's ordinary rows. Fixtures: Tests/Fixtures/T0214/ (proj = the names table, example = a copy of
+// Examples/swiftdata/Sources). End to end: scripts/w09/t0214-store.sh.
 
 import Foundation
 import Testing
@@ -75,6 +78,16 @@ import GikhCore
     static let plan = """
         ענדגילטיק קלאַס ״פּלאַן {
             באַשטימען טיטל: ״שטריקל = ⁨""⁩
+        }
+
+        """
+
+    static let usageFile = """
+        אימפּאָרט ״גיך־דאַטן
+        פֿונקציע א(ס: ״בוך) -> ״שטריקל {
+            לאָז ק = /״בוך.טיטל
+            לאָז פ = #״פּרעדיקאַט<״בוך> { ב אין ב.טיטל == ס.טיטל }
+            צוריק ס.מחבר?.נאָמען ?? ⁨""⁩
         }
 
         """
@@ -215,14 +228,45 @@ import GikhCore
         return result
     }
 
+    /// The ASCII name declared before the forwarder `var <yiddish>:` on the same line, or nil.
+    static func asciiOf(_ code: String, forwarder yiddish: String) -> String? {
+        for line in code.split(separator: "\n") where line.contains("; var \(yiddish): ") {
+            let trimmed = line.drop { $0 == " " }
+            guard let range = trimmed.range(of: "var ") else { continue }
+            let rest = trimmed[range.upperBound...]
+            if let colon = rest.firstIndex(of: ":") { return String(rest[..<colon]) }
+        }
+        return nil
+    }
+
     static func roundTrip(_ file: Converted) throws -> String {
         let map = try SourceMap.parse(file.map)
         return try CToB.transpile(file.code, sourceMap: map, keywords: KeywordTable.compiled)
     }
 
+    /// Expands `{B}` and `{A}` in a fragment to the ASCII class or its Yiddish alias (the same in the whole fragment) and
+    /// expects one of the two spellings in `code`.
+    static func expectEither(
+        _ code: String, _ fragments: [String], sourceLocation: Testing.SourceLocation = #_sourceLocation
+    ) {
+        for fragment in fragments {
+            let ascii = fragment.replacingOccurrences(of: "{B}", with: "Book").replacingOccurrences(of: "{A}", with: "Author")
+            let yiddish = fragment.replacingOccurrences(of: "{B}", with: "״בוך").replacingOccurrences(of: "{A}", with: "״מחבר")
+            #expect(
+                contains(code, ascii) || contains(code, yiddish), "Mode C lacks: \(ascii)\n  or: \(yiddish)\n--- Mode C\n\(code)",
+                sourceLocation: sourceLocation)
+        }
+    }
+
+    static func lineCount(_ text: String) -> Int { text.reduce(0) { $0 + ($1 == "\n" ? 1 : 0) } }
+
+    /// `var <ascii>: <type>; var <yiddish>: <type> { get { <ascii> } set { <ascii> = newValue } }`
+    static func forwarded(_ ascii: String, _ yiddish: String, _ type: String) -> String {
+        "var \(ascii): \(type); var \(yiddish): \(type) { get { \(ascii) } set { \(ascii) = newValue } }"
+    }
+
     // MARK: 1. Declarations (with an entry in the names table)
 
-    /// The macro keeps its Yiddish name (T0227); the class under it is written with the English name of the table.
     @Test func theModelClassesAreDeclaredWithTheirEnglishNames() throws {
         let run = try Self.program("")
         defer { run.remove() }
@@ -237,27 +281,35 @@ import GikhCore
         #expect(Self.occurrences(run.code, "typealias ״בוך = Book") == 1, "\(run.code)")
     }
 
-    @Test func storedPropertiesAreDeclaredWithTheirEnglishNames() throws {
+    @Test func aStoredPropertyIsDeclaredWithItsEnglishNameAndAForwarderOnTheSameLine() throws {
         let run = try Self.program("")
         defer { run.remove() }
-        Self.expectContains(run.code, ["    var name: ״שטריקל\n", "    var title: ״שטריקל\n", "    var author: Author?\n"])
-        Self.expectAbsent(run.code, ["var נאָמען", "var טיטל", "var מחבר"])
+        Self.expectContains(
+            run.code, ["    " + Self.forwarded("name", "נאָמען", "״שטריקל") + "\n", "    " + Self.forwarded("title", "טיטל", "״שטריקל") + "\n"])
     }
 
-    @Test func aStoredPropertyUnderAnAttributeKeepsTheAttributeAndTakesTheEnglishName() throws {
+    @Test func anOptionalModelPropertyGetsAForwarderOfTheSameType() throws {
+        let run = try Self.program("")
+        defer { run.remove() }
+        Self.expectEither(run.code, ["    var author: {A}?; var מחבר: {A}? { get { author } set { author = newValue } }\n"])
+    }
+
+    @Test func aStoredPropertyUnderAnAttributeKeepsTheAttributeOnTheEnglishDeclaration() throws {
         let run = try Self.convert([
             "אימפּאָרט ״גיך־דאַטן\n@״מאָדעל\nענדגילטיק קלאַס ״מחבר {\n    @״אַטריבוט(.אײנציקאַרטיק) באַשטימען נאָמען: ״שטריקל\n}\n"
         ])
         defer { run.remove() }
-        Self.expectContains(run.code, ["@Attribute(.unique) var name: ״שטריקל"])
-        Self.expectAbsent(run.code, ["נאָמען"])
+        Self.expectContains(run.code, ["    @Attribute(.unique) " + Self.forwarded("name", "נאָמען", "״שטריקל") + "\n"])
     }
 
-    @Test func aRelationshipPropertyAndItsInverseKeyPathAreEnglish() throws {
+    @Test func aRelationshipPropertyGetsAnArrayForwarderAndAnEnglishInverse() throws {
         let run = try Self.program("")
         defer { run.remove() }
-        Self.expectContains(run.code, ["@Relationship(deleteRule: .cascade, inverse: \\Book.author) var books: [Book] = []"])
-        Self.expectAbsent(run.code, ["ביכער"])
+        Self.expectEither(
+            run.code,
+            [
+                "    @Relationship(deleteRule: .cascade, inverse: \\{B}.author) var books: [{B}] = []; var ביכער: [{B}] { get { books } set { books = newValue } }\n"
+            ])
     }
 
     @Test func theInverseKeyPathInTheOtherClassIsEnglishToo() throws {
@@ -275,30 +327,18 @@ import GikhCore
             """
         let run = try Self.convert([modeB])
         defer { run.remove() }
-        Self.expectContains(run.code, ["@Relationship(deleteRule: .nullify, inverse: \\Author.books) var author: Author?"])
+        Self.expectEither(run.code, ["@Relationship(deleteRule: .nullify, inverse: \\{A}.books) var author: {A}?; var מחבר: {A}? {"])
     }
 
-    // MARK: 2. Uses: member access
-
-    @Test func aMemberAccessOnATypedParameterIsEnglish() throws {
+    @Test func modeCHasTheLinesOfModeB() throws {
         let run = try Self.program("פֿונקציע א(ס: ״בוך) -> ״שטריקל {\n    צוריק ס.טיטל\n}\n")
         defer { run.remove() }
-        Self.expectContains(run.code, ["func א(ס: Book) -> ״שטריקל {\n    return ס.title\n}"])
+        // the `#sourceLocation` line is the one extra line
+        #expect(Self.lineCount(run.code) == Self.lineCount(run.files[0].modeB) + 1, "\(run.code)")
+        #expect(Self.contains(run.code, "var title"), "(the declaration is rewritten)\n\(run.code)")
     }
 
-    @Test func aChainedMemberAccessIsEnglishAtEveryStep() throws {
-        let run = try Self.program("פֿונקציע א(ס: ״בוך) -> ״שטריקל? {\n    צוריק ס.מחבר?.נאָמען\n}\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["return ס.author?.name"])
-    }
-
-    @Test func anAssignmentToAStoredPropertyIsEnglish() throws {
-        let run = try Self.program("פֿונקציע א(ס: ״בוך) {\n    ס.טיטל = ⁨\"x\"⁩\n}\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["ס.title = \"x\""])
-    }
-
-    @Test func selfDotInAnInitializerIsEnglishAndTheParameterKeepsItsName() throws {
+    @Test func theInitializerAssignsTheEnglishPropertyAndTheParameterKeepsItsName() throws {
         let modeB = """
             אימפּאָרט ״גיך־דאַטן
             @״מאָדעל
@@ -312,11 +352,94 @@ import GikhCore
             """
         let run = try Self.convert([modeB])
         defer { run.remove() }
-        Self.expectContains(run.code, ["self.title = טיטל"])
+        Self.expectContains(run.code, ["    init(טיטל: ״שטריקל) {\n        self.title = טיטל\n"])
     }
 
-    /// A bare name inside the class's own method is the stored property (implicit `self`).
-    @Test func aBareUseInsideTheClassItselfIsEnglish() throws {
+    // MARK: 2. Renamed: what SwiftData reads by name
+
+    @Test func aPredicateBodyUsesTheEnglishMember() throws {
+        let run = try Self.program("לאָז פ = #״פּרעדיקאַט<״בוך> { ב אין ב.טיטל == ⁨\"x\"⁩ }\n")
+        defer { run.remove() }
+        Self.expectEither(run.code, ["let פ = #״פּרעדיקאַט<{B}> { ב in ב.title == \"x\" }"])
+    }
+
+    @Test func aPredicateBodyFollowsARelationshipInEnglish() throws {
+        let run = try Self.program("לאָז פ = #״פּרעדיקאַט<״בוך> { ב אין ב.מחבר?.נאָמען == ⁨\"x\"⁩ }\n")
+        defer { run.remove() }
+        Self.expectEither(run.code, ["{ ב in ב.author?.name == \"x\" }"])
+    }
+
+    /// A captured value's member inside the body is read by the macro too.
+    @Test func aCapturedValuesMemberInsideAPredicateBodyIsEnglish() throws {
+        let run = try Self.program("פֿונקציע א(ס: ״בוך) {\n    לאָז פ = #״פּרעדיקאַט<״בוך> { ב אין ב.טיטל == ס.טיטל }\n}\n")
+        defer { run.remove() }
+        Self.expectEither(run.code, ["{ ב in ב.title == ס.title }"])
+    }
+
+    @Test func aSortDescriptorKeyPathIsEnglish() throws {
+        let run = try Self.program("לאָז ס = ״סאָרטירן־באַשרײַבער(/״בוך.טיטל)\n")
+        defer { run.remove() }
+        Self.expectEither(run.code, ["\\{B}.title)"])
+        Self.expectAbsent(run.code, [".טיטל"])
+    }
+
+    @Test func aKeyPathThroughARelationshipInASortDescriptorIsEnglishAtEveryComponent() throws {
+        let run = try Self.program("לאָז ס = ״סאָרטירן־באַשרײַבער(/״בוך.מחבר.נאָמען)\n")
+        defer { run.remove() }
+        Self.expectEither(run.code, ["\\{B}.author.name)"])
+    }
+
+    @Test func aFetchDescriptorsSortKeyPathIsEnglish() throws {
+        let modeB = "לאָז ב = ״ברענגען־באַשרײַבער<״בוך>(סאָרטירן־דורך: [״סאָרטירן־באַשרײַבער(/״בוך.טיטל)])\n"
+        let run = try Self.program(modeB)
+        defer { run.remove() }
+        Self.expectEither(run.code, ["\\{B}.title)"])
+    }
+
+    @Test func aQuerySortKeyPathIsEnglish() throws {
+        let run = try Self.program("@״אָנפֿרעג(סאָרטירן: /״בוך.טיטל) פּריװאַט באַשטימען ביכער־ליסטע: [״בוך]\n")
+        defer { run.remove() }
+        Self.expectEither(run.code, ["@״אָנפֿרעג(סאָרטירן: \\{B}.title) private var ביכער־ליסטע: [{B}]"])
+    }
+
+    @Test func aQueryFilterPredicateIsEnglish() throws {
+        let modeB = "@״אָנפֿרעג(פֿילטרירן: #״פּרעדיקאַט<״בוך> { ב אין ב.טיטל == ⁨\"x\"⁩ }) פּריװאַט באַשטימען ביכער־ליסטע: [״בוך]\n"
+        let run = try Self.program(modeB)
+        defer { run.remove() }
+        Self.expectEither(run.code, ["{ ב in ב.title == \"x\" }) private var ביכער־ליסטע: [{B}]"])
+    }
+
+    /// Across files: the predicate and the key path in file 2 name members of the model declared in file 1.
+    @Test func thePredicateAndTheSortKeyPathInAnotherFileAreEnglish() throws {
+        let other = """
+            אימפּאָרט ״גיך־דאַטן
+            פֿונקציע א() {
+                לאָז פ = #״פּרעדיקאַט<״בוך> { ב אין ב.טיטל == ⁨"x"⁩ }
+                לאָז ס = ״סאָרטירן־באַשרײַבער(/״בוך.מחבר.נאָמען)
+            }
+
+            """
+        let run = try Self.convert([Self.prelude, other])
+        defer { run.remove() }
+        Self.expectEither(run.files[1].code, ["{ ב in ב.title == \"x\" }", "\\{B}.author.name)"])
+    }
+
+    // MARK: 3. Not renamed: they go through the alias and the forwarder
+
+    @Test func anOrdinaryMemberAccessKeepsTheYiddishName() throws {
+        let run = try Self.program("פֿונקציע א(ס: ״בוך) -> ״שטריקל {\n    צוריק ס.טיטל\n}\n")
+        defer { run.remove() }
+        Self.expectContains(run.code, ["return ס.טיטל\n"])
+        Self.expectAbsent(run.code, ["ס.title"])
+    }
+
+    @Test func aChainedMemberAccessAndAnAssignmentKeepTheYiddishNames() throws {
+        let run = try Self.program("פֿונקציע א(ס: ״בוך) {\n    ס.מחבר?.נאָמען = ⁨\"x\"⁩\n    ס.טיטל = ⁨\"y\"⁩\n}\n")
+        defer { run.remove() }
+        Self.expectContains(run.code, ["ס.מחבר?.נאָמען = \"x\"\n", "ס.טיטל = \"y\"\n"])
+    }
+
+    @Test func aBareUseInsideTheClassItselfKeepsTheYiddishName() throws {
         let modeB = """
             אימפּאָרט ״גיך־דאַטן
             @״מאָדעל
@@ -330,197 +453,55 @@ import GikhCore
             """
         let run = try Self.convert([modeB])
         defer { run.remove() }
-        Self.expectContains(run.code, ["func קורצער() -> ״שטריקל {\n        return title\n    }"])
+        Self.expectContains(run.code, ["func קורצער() -> ״שטריקל {\n        return טיטל\n    }"])
     }
 
-    @Test func aCallOfTheInitializerUsesTheEnglishTypeName() throws {
-        let run = try Self.program("פֿונקציע א() -> ״בוך {\n    צוריק ״בוך()\n}\n")
+    @Test func anInitializerCallAndItsLabelsKeepTheirYiddishNames() throws {
+        let run = try Self.program("פֿונקציע א() -> ״בוך {\n    צוריק ״בוך(טיטל: ⁨\"x\"⁩)\n}\n")
         defer { run.remove() }
-        Self.expectContains(run.code, ["func א() -> Book {\n    return Book()\n}"])
+        Self.expectContains(run.code, ["return ״בוך(טיטל: \"x\")"])
     }
 
-    // MARK: 3. Uses: types
-
-    @Test func anArrayAndAnOptionalOfAModelUseTheEnglishName() throws {
-        let run = try Self.program("באַשטימען ס: [״בוך] = []\nבאַשטימען ת: ״בוך? = גאָרנישט\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["var ס: [Book] = []", "var ת: Book? = nil"])
-    }
-
-    @Test func aGenericArgumentUsesTheEnglishName() throws {
-        let run = try Self.program("לאָז ב = ״ברענגען־באַשרײַבער<״בוך>()\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let ב = ״ברענגען־באַשרײַבער<Book>()"])
-    }
-
-    @Test func aMetatypeUsesTheEnglishName() throws {
-        let run = try Self.program("לאָז ט = ״בוך.זיך\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let ט = Book.self"])
-    }
-
-    @Test func aDictionaryAndATupleOfAModelUseTheEnglishName() throws {
-        let run = try Self.program("באַשטימען ד: [״שטריקל: ״בוך] = [:]\nבאַשטימען ז: (״בוך, ״מחבר)? = גאָרנישט\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["var ד: [״שטריקל: Book] = [:]", "var ז: (Book, Author)? = nil"])
-    }
-
-    // MARK: 4. Uses: key paths, predicates, queries, descriptors, schema
-
-    @Test func aKeyPathUsesTheEnglishRootAndComponent() throws {
+    @Test func aKeyPathOutsideSwiftDataKeepsTheYiddishNames() throws {
         let run = try Self.program("לאָז ק = /״בוך.טיטל\n")
         defer { run.remove() }
-        Self.expectContains(run.code, ["let ק = \\Book.title"])
+        Self.expectContains(run.code, ["let ק = \\״בוך.טיטל"])
     }
 
-    @Test func aKeyPathThroughARelationshipIsEnglishAtEveryComponent() throws {
-        let run = try Self.program("לאָז ק = /״בוך.מחבר.נאָמען\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let ק = \\Book.author.name"])
-    }
-
-    @Test func aPredicateBodyUsesTheEnglishMember() throws {
-        let run = try Self.program("לאָז פ = #״פּרעדיקאַט<״בוך> { ב אין ב.טיטל == ⁨\"x\"⁩ }\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let פ = #״פּרעדיקאַט<Book> { ב in ב.title == \"x\" }"])
-    }
-
-    @Test func aPredicateBodyFollowsARelationship() throws {
-        let run = try Self.program("לאָז פ = #״פּרעדיקאַט<״בוך> { ב אין ב.מחבר?.נאָמען == ⁨\"x\"⁩ }\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let פ = #״פּרעדיקאַט<Book> { ב in ב.author?.name == \"x\" }"])
-    }
-
-    @Test func aQuerySortKeyPathIsEnglish() throws {
-        let run = try Self.program("@״אָנפֿרעג(סאָרטירן: /״בוך.טיטל) פּריװאַט באַשטימען ביכער־ליסטע: [״בוך]\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["@״אָנפֿרעג(סאָרטירן: \\Book.title) private var ביכער־ליסטע: [Book]"])
-    }
-
-    @Test func aQueryFilterPredicateIsEnglish() throws {
-        let modeB = "@״אָנפֿרעג(פֿילטרירן: #״פּרעדיקאַט<״בוך> { ב אין ב.טיטל == ⁨\"x\"⁩ }) פּריװאַט באַשטימען ביכער־ליסטע: [״בוך]\n"
+    @Test func aTupleLabelWithTheNameOfAPropertyIsUntouched() throws {
+        let modeB = "לאָז ת = (טיטל: ⁨\"t\"⁩, מחבר: ⁨\"m\"⁩)\nלאָז ד = ת.טיטל + ת.מחבר\n"
         let run = try Self.program(modeB)
         defer { run.remove() }
-        Self.expectContains(run.code, ["#״פּרעדיקאַט<Book> { ב in ב.title == \"x\" }) private var ביכער־ליסטע: [Book]"])
+        Self.expectContains(run.code, ["let ת = (טיטל: \"t\", מחבר: \"m\")", "let ד = ת.טיטל + ת.מחבר"])
     }
 
-    @Test func aFetchDescriptorWithASortDescriptorIsEnglish() throws {
-        let modeB = "לאָז ב = ״ברענגען־באַשרײַבער<״בוך>(סאָרטירן־דורך: [״סאָרטירן־באַשרײַבער(/״בוך.טיטל)])\n"
-        let run = try Self.program(modeB)
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let ב = ״ברענגען־באַשרײַבער<Book>(", "\\Book.title"])
-    }
-
-    @Test func theSchemaListUsesTheEnglishNames() throws {
-        let run = try Self.program("לאָז ס = ״סכעמע([״מחבר.זיך, ״בוך.זיך])\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let ס = ״סכעמע([Author.self, Book.self])"])
-    }
-
-    @Test func aModelContainerForAModelUsesTheEnglishName() throws {
-        let run = try Self.program("לאָז ה = פּרובירן? ״מאָדעל־באַהעלטער(פֿאַר: ״בוך.זיך)\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["for: Book.self"])
-    }
-
-    // MARK: 5. Uses: extensions of a model
-
-    @Test func anExtensionOfAModelNamesTheEnglishClassAndUsesEnglishMembersInside() throws {
-        let run = try Self.program("פֿאַרלענגערונג ״בוך {\n    באַשטימען קורץ: ״שטריקל {\n        טיטל\n    }\n}\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["extension Book {\n    var קורץ: ״שטריקל {\n        title\n    }\n}"])
-    }
-
-    @Test func aConstrainedExtensionNamesTheEnglishClass() throws {
-        let run = try Self.program("פֿאַרלענגערונג ״רײע װוּ ״עלעמענט == ״בוך {\n}\n")
-        defer { run.remove() }
-        Self.expectContains(run.code, ["== Book {"])
-        Self.expectAbsent(run.code, ["== ״בוך"])
-    }
-
-    // MARK: 6. Not renamed
-
-    /// A computed property is not persisted: its declaration and its uses keep the Yiddish name.
-    @Test func aComputedPropertyKeepsItsYiddishNameAtTheDeclarationAndAtTheUse() throws {
-        let modeB = "פֿאַרלענגערונג ״בוך {\n    באַשטימען קורץ: ״שטריקל {\n        טיטל\n    }\n}\nפֿונקציע א(ס: ״בוך) -> ״שטריקל {\n    צוריק ס.קורץ\n}\n"
-        let run = try Self.program(modeB)
-        defer { run.remove() }
-        Self.expectContains(run.code, ["var קורץ: ״שטריקל {", "return ס.קורץ"])
-    }
-
-    @Test func aMethodKeepsItsYiddishName() throws {
-        let modeB = "פֿאַרלענגערונג ״בוך {\n    פֿונקציע מאַכן־קורץ() { }\n}\nפֿונקציע א(ס: ״בוך) {\n    ס.מאַכן־קורץ()\n}\n"
-        let run = try Self.program(modeB)
-        defer { run.remove() }
-        Self.expectContains(run.code, ["func מאַכן־קורץ() { }", "ס.מאַכן־קורץ()"])
-    }
-
-    @Test func aTransientPropertyKeepsItsYiddishNameAtTheDeclarationAndAtTheUse() throws {
-        let modeB = """
-            אימפּאָרט ״גיך־דאַטן
-            @״מאָדעל
-            ענדגילטיק קלאַס ״בוך {
-                באַשטימען טיטל: ״שטריקל
-                @״דורכגײענדיק באַשטימען ציטירט: ״בול = פֿאַלש
-            }
-            פֿונקציע א(ס: ״בוך) -> ״בול {
-                צוריק ס.ציטירט
-            }
-
-            """
-        let run = try Self.convert([modeB])
-        defer { run.remove() }
-        Self.expectContains(run.code, ["@Transient var ציטירט: ״בול = false", "return ס.ציטירט", "var title: ״שטריקל"])
-    }
-
-    /// The local `טיטל` is not the stored property; the model's `title` on the same line of reasoning is.
-    @Test func aLocalVariableWithTheNameOfAPropertyKeepsItsName() throws {
-        let modeB = "פֿונקציע א(ס: ״בוך) -> ״שטריקל {\n    לאָז טיטל = ⁨\"x\"⁩\n    צוריק טיטל + ס.טיטל\n}\n"
-        let run = try Self.program(modeB)
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let טיטל = \"x\"", "return טיטל + ס.title"])
-    }
-
-    /// Inside the class a local variable shadows the stored property.
-    @Test func aLocalVariableInAMethodOfTheClassShadowsTheProperty() throws {
-        let modeB = """
-            אימפּאָרט ״גיך־דאַטן
-            @״מאָדעל
-            ענדגילטיק קלאַס ״בוך {
-                באַשטימען טיטל: ״שטריקל
-                פֿונקציע א() -> ״שטריקל {
-                    לאָז טיטל = ⁨"x"⁩
-                    צוריק טיטל
-                }
-            }
-
-            """
-        let run = try Self.convert([modeB])
-        defer { run.remove() }
-        Self.expectContains(run.code, ["let טיטל = \"x\"\n        return טיטל\n", "var title: ״שטריקל"])
-    }
-
-    /// Controls, no rename on either side: a transient property, a local variable and a string.
-    @Test func aTransientPropertyAloneKeepsItsName() throws {
+    @Test func aTransientPropertyIsDeclaredAsItWasWithNoForwarder() throws {
         let modeB = "אימפּאָרט ״גיך־דאַטן\n@״מאָדעל\nענדגילטיק קלאַס ״בוך {\n    @״דורכגײענדיק באַשטימען ציטירט: ״בול = פֿאַלש\n}\nפֿונקציע א(ס: ״בוך) -> ״בול {\n    צוריק ס.ציטירט\n}\n"
         let run = try Self.convert([modeB])
         defer { run.remove() }
-        Self.expectContains(run.code, ["@Transient var ציטירט: ״בול = false", "return ס.ציטירט"])
+        Self.expectContains(run.code, ["    @Transient var ציטירט: ״בול = false\n", "return ס.ציטירט"])
     }
 
-    @Test func aLocalVariableAloneKeepsItsName() throws {
+    @Test func aComputedPropertyAndAMethodKeepTheirNames() throws {
+        let modeB = "פֿאַרלענגערונג ״בוך {\n    באַשטימען קורץ: ״שטריקל {\n        טיטל\n    }\n    פֿונקציע מאַכן־קורץ() { }\n}\n"
+        let run = try Self.program(modeB)
+        defer { run.remove() }
+        Self.expectContains(run.code, ["    var קורץ: ״שטריקל {\n        טיטל\n    }\n", "func מאַכן־קורץ() { }"])
+    }
+
+    @Test func aLocalVariableWithTheNameOfAPropertyKeepsItsName() throws {
         let run = try Self.program("פֿונקציע א() -> ״שטריקל {\n    לאָז טיטל = ⁨\"x\"⁩\n    צוריק טיטל\n}\n")
         defer { run.remove() }
         Self.expectContains(run.code, ["let טיטל = \"x\"\n    return טיטל\n"])
     }
 
-    @Test func aStringAloneIsNotRewritten() throws {
+    @Test func aStringAndACommentAreNotRewritten() throws {
         let run = try Self.program("// ״בוך טיטל\nלאָז ט = ⁨\"״בוך טיטל\"⁩\n")
         defer { run.remove() }
         Self.expectContains(run.code, ["// ״בוך טיטל\n", "let ט = \"״בוך טיטל\""])
     }
 
-    /// Control: a class without the macro keeps its Yiddish name and properties, and gets no typealias.
+    /// A class without the macro keeps everything; so does a same-named property used in a predicate-free place.
     @Test func aClassWithoutTheMacroIsUnchanged() throws {
         let run = try Self.program(Self.plan + "\nפֿונקציע א(פּ: ״פּלאַן) -> ״שטריקל {\n    צוריק פּ.טיטל\n}\n")
         defer { run.remove() }
@@ -528,52 +509,24 @@ import GikhCore
         Self.expectAbsent(run.code, ["typealias ״פּלאַן"])
     }
 
-    /// A non-model type's property with the name of a model's property keeps it; the model's is renamed in the same file.
-    @Test func aNonModelPropertyWithTheNameOfAModelPropertyIsNotRenamed() throws {
-        let modeB = Self.plan + "\nפֿונקציע א(פּ: ״פּלאַן, ס: ״בוך) -> ״שטריקל {\n    צוריק פּ.טיטל + ס.טיטל\n}\n"
-        let run = try Self.program(modeB)
-        defer { run.remove() }
-        Self.expectContains(run.code, ["var טיטל: ״שטריקל = \"\"", "return פּ.טיטל + ס.title"])
-    }
+    @Test func theUsesInAnotherFileKeepTheYiddishNames() throws {
+        let other = """
+            אימפּאָרט ״גיך־דאַטן
+            פֿונקציע א(ס: ״בוך, פּ: ״פּלאַן) -> ״שטריקל {
+                צוריק ס.טיטל + פּ.טיטל + ס.מחבר?.נאָמען
+            }
 
-    /// Strings and comments are text, not uses.
-    @Test func aStringAndACommentAreNotRewritten() throws {
-        let modeB = "// ״בוך טיטל\nלאָז ט = ⁨\"״בוך טיטל\"⁩\nלאָז ב = ״בוך()\n"
-        let run = try Self.program(modeB)
-        defer { run.remove() }
-        Self.expectContains(run.code, ["// ״בוך טיטל\n", "let ט = \"״בוך טיטל\"", "let ב = Book()"])
-    }
-
-    // MARK: 7. Across files
-
-    static let usageFile = """
-        אימפּאָרט ״גיך־דאַטן
-        פֿונקציע א(ס: ״בוך) -> ״שטריקל {
-            לאָז ק = /״בוך.טיטל
-            לאָז פ = #״פּרעדיקאַט<״בוך> { ב אין ב.טיטל == ס.טיטל }
-            צוריק ס.מחבר?.נאָמען ?? ⁨""⁩
-        }
-
-        """
-
-    @Test func theUsesInAnotherFileOfTheTargetAreEnglish() throws {
-        let run = try Self.convert([Self.prelude, Self.usageFile])
-        defer { run.remove() }
-        Self.expectSucceeded(run)
-        Self.expectContains(
-            run.files[1].code,
-            [
-                "func א(ס: Book) -> ״שטריקל {", "let ק = \\Book.title", "#״פּרעדיקאַט<Book> { ב in ב.title == ס.title }",
-                "return ס.author?.name ?? \"\"",
-            ])
-    }
-
-    @Test func aSameNamedPropertyOfANonModelInAnotherFileIsNotRenamed() throws {
-        let other = "אימפּאָרט ״גיך־דאַטן\nפֿונקציע א(פּ: ״פּלאַן) -> ״שטריקל {\n    צוריק פּ.טיטל\n}\n"
+            """
         let run = try Self.convert([Self.prelude + "\n" + Self.plan, other])
         defer { run.remove() }
-        Self.expectContains(run.files[1].code, ["return פּ.טיטל"])
-        Self.expectContains(run.files[0].code, ["var title: ״שטריקל\n"])
+        Self.expectContains(run.files[1].code, ["return ס.טיטל + פּ.טיטל + ס.מחבר?.נאָמען"])
+    }
+
+    /// The model's own declaration is renamed in the same program in which the others are not.
+    @Test func theSameNamedPropertyOfANonModelIsDeclaredAsItWasWhileTheModelsIsRenamed() throws {
+        let run = try Self.program(Self.plan)
+        defer { run.remove() }
+        Self.expectContains(run.code, ["    var טיטל: ״שטריקל = \"\"\n", "    " + Self.forwarded("title", "טיטל", "״שטריקל") + "\n"])
     }
 
     // MARK: 8. Names without an entry in the names table
@@ -586,6 +539,7 @@ import GikhCore
             באַשטימען שם־אַרטיקל: ״שטריקל
         }
         פֿונקציע א(ז: ״זאַך) -> ״גאַנץ {
+            לאָז פ = #״פּרעדיקאַט<״זאַך> { ז אין ז.פּרײַז > 0 }
             צוריק ז.פּרײַז
         }
 
@@ -596,32 +550,26 @@ import GikhCore
         defer { run.remove() }
         let target = try #require(Self.aliasTarget(run.code, "״זאַך"), "no typealias for ״זאַך\n\(run.code)")
         #expect(Self.isIdentifier(target), "\(target)")
-        Self.expectContains(run.code, ["@״מאָדעל\nfinal class \(target) {", "func א(ז: \(target)) -> ״גאַנץ {"])
-        #expect(Self.occurrences(run.code, "״זאַך") == 1, "the Yiddish name stands in the alias only\n\(run.code)")
+        Self.expectContains(run.code, ["@״מאָדעל\nfinal class \(target) {"])
     }
 
     @Test func aPropertyWithoutAnEntryGetsTheSameAsciiNameAtTheDeclarationAndTheUse() throws {
         let run = try Self.convert([Self.noEntry])
         defer { run.remove() }
-        let integers = Self.propertyNames(run.code, ofType: "״גאַנץ")
-        let name = try #require(integers.first, "no `var <name>: ״גאַנץ`\n\(run.code)")
-        #expect(integers.count == 1)
+        let name = try #require(Self.asciiOf(run.code, forwarder: "פּרײַז"), "no forwarder `var פּרײַז` after an ASCII property\n\(run.code)")
         #expect(Self.isIdentifier(name), "\(name)")
-        Self.expectContains(run.code, ["return ז.\(name)\n"])
-        Self.expectAbsent(run.code, ["פּרײַז"])
-        let strings = Self.propertyNames(run.code, ofType: "״שטריקל")
-        #expect(strings.count == 1 && strings.allSatisfy(Self.isIdentifier), "\(strings)")
-        Self.expectAbsent(run.code, ["שם־אַרטיקל"])
+        Self.expectContains(run.code, ["    " + Self.forwarded(name, "פּרײַז", "״גאַנץ") + "\n", "return ז.פּרײַז\n", "{ ז in ז.\(name) > 0 }"])
+        let other = try #require(Self.asciiOf(run.code, forwarder: "שם־אַרטיקל"), "\(run.code)")
+        #expect(Self.isIdentifier(other) && other != name, "\(other)")
     }
 
     /// Book has `טיטל` (an entry) and `זײַט־צאָל` (none): the English one is exact, the other an identifier.
     @Test func aClassWithSomeEntriesAndSomeNotMixesTheTwo() throws {
         let run = try Self.program("")
         defer { run.remove() }
-        let integers = Self.propertyNames(run.code, ofType: "״גאַנץ")
-        #expect(integers.count == 1 && integers.allSatisfy(Self.isIdentifier), "\(integers)\n\(run.code)")
-        Self.expectContains(run.code, ["    var title: ״שטריקל\n"])
-        Self.expectAbsent(run.code, ["זײַט־צאָל"])
+        let pages = try #require(Self.asciiOf(run.code, forwarder: "זײַט־צאָל"), "\(run.code)")
+        #expect(Self.isIdentifier(pages), "\(pages)")
+        Self.expectContains(run.code, ["    " + Self.forwarded(pages, "זײַט־צאָל", "״גאַנץ") + "\n", "    " + Self.forwarded("title", "טיטל", "״שטריקל") + "\n"])
     }
 
     /// Without any names table every name has the fixed spelling; it is a valid identifier and the same everywhere.
@@ -633,11 +581,9 @@ import GikhCore
         let author = try #require(Self.aliasTarget(run.code, "״מחבר"), "\(run.code)")
         #expect(Self.isIdentifier(book) && Self.isIdentifier(author) && book != author, "\(book) \(author)")
         Self.expectContains(run.code, ["final class \(book) {", "func א(ס: \(book)) -> ״שטריקל {"])
-        let strings = Self.propertyNames(run.code, ofType: "״שטריקל")
-        let titleName = try #require(strings.first, "\(run.code)")
+        let titleName = try #require(Self.asciiOf(run.code, forwarder: "טיטל"), "\(run.code)")
         #expect(Self.isIdentifier(titleName))
-        Self.expectContains(run.code, ["return ס.\(titleName)\n"])
-        Self.expectAbsent(run.code, ["טיטל", "נאָמען", "ביכער"])
+        Self.expectContains(run.code, ["    " + Self.forwarded(titleName, "טיטל", "״שטריקל") + "\n", "return ס.טיטל\n"])
     }
 
     static let lookAlikes = """
@@ -662,6 +608,7 @@ import GikhCore
         defer { run.remove() }
         let properties = Self.propertyNames(run.code, ofType: "״גאַנץ")
         #expect(properties.count == 5, "\(properties)\n\(run.code)")
+        #expect(Self.occurrences(run.code, "; var ") == 5, "one forwarder per property\n\(run.code)")
         // within the first class the four are different; the fifth belongs to another class and may repeat one
         #expect(Set(properties.prefix(4)).count == 4, "\(properties)")
         #expect(properties.allSatisfy(Self.isIdentifier), "\(properties)")
@@ -797,7 +744,6 @@ import GikhCore
             all += try String(contentsOf: root.appending(path: "out/\(stem).swift"), encoding: .utf8)
         }
         for model in ["״מחבר", "״בוך", "״עטיקעט"] {
-            #expect(Self.occurrences(all, model) == 1, "\(model) must stand in its alias only\n")
             let target = try #require(Self.aliasTarget(all, model), "no alias for \(model)")
             #expect(Self.isIdentifier(target), "\(target)")
         }
