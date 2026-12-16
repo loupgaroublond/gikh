@@ -565,7 +565,7 @@ a type that declares its own `init`.
 
 ### 4.9a The prepass: what the target declares (task 0120; D-0080 item 1; D-0088; task 0134, D-0100)
 
-The same scan records seven sorted, duplicate-free lists (by Unicode scalar values) that the
+The same scan records eight sorted, duplicate-free lists (by Unicode scalar values) that the
 contexts of §4.7 and the rules of §4.8 and §4.14 to §4.18 consult, so that a name the program
 declares in another file is not taken for the library's or the compiler's:
 
@@ -605,12 +605,23 @@ declares in another file is not taken for the library's or the compiler's:
   `var`/`let` declared directly in the body of an extension, in any file, also inside `#if`
   blocks there at any depth and in every clause (B→C does not evaluate conditions). Not the
   members of a type nested in the extension, not locals.
+- **`unknownImports`** (§4.18; task 0211, D-0161 item 1): each module that a file imports and
+  that the library does not know, as written in Mode B (backticks apart). The module of an
+  `import` is the first component of its path, also for `@testable import M`, `import struct
+  M.X` and `import M.Sub`, and an `import` counts in every clause of `#if` (B→C does not evaluate
+  conditions: the safe side). A module the library knows is a wrapper module of dictionary 2 (a
+  group of `bibliotek/config.yaml`), by its Yiddish name, its compiled name (§3.3) or its English
+  name, or the umbrella module; a Mode B name whose compiled form is one of those counts too.
+  Everything else is unknown: another module of the project, a third party's, and an Apple
+  module that is not a group of its own (`Darwin`, `CoreFoundation`, `Combine`, `XCTest`).
+  Scanned without dictionary 2, the list is empty.
 
 **The facts file.** `TargetFacts.text`: UTF-8, `\n` line ends; the line `gikh-target-facts 1`;
 then, in this order, one line each: `property⟶type⟶yiddish⟶english`, `memberwise⟶type`,
 `declared⟶name`, `own-member⟶kind⟶signature`, `own-case⟶name`, `own-subscript⟶label`,
-`extension-init⟶type⟶signature`, `tuple-label⟶name`, `extension-property⟶name` (`⟶` is a tab;
-fields escaped as in the source map, §5.2). The header is unchanged by the last four kinds: a
+`extension-init⟶type⟶signature`, `tuple-label⟶name`, `extension-property⟶name`,
+`unknown-import⟶module` (`⟶` is a tab;
+fields escaped as in the source map, §5.2). The header is unchanged by the last five kinds: a
 target with none of them writes the bytes it wrote before they existed (D-0100 item 1). `TargetFacts.parse` reads it back and refuses anything else with
 `.malformed(line:)`: an unknown line, a wrong number of fields, an empty field, a kind out of
 order, an `own-member` kind other than `func`, `init`, `var`, a last line without its line feed
@@ -846,7 +857,7 @@ a library type, means another member. This is the same nature as the other rules
 
 Code: `Sources/GikhCore/ModeCKeyPaths.swift`.
 
-### 4.18 The labels of a member whose name stands in English (task 0204; D-0159; class `untranslated`)
+### 4.18 The labels of a member whose name stands in English (task 0204; D-0159; task 0211, D-0161; class `untranslated`)
 
 A member the lexicon has no word for keeps its English name in Mode B (`xs.drop`, `urls`,
 `subdata`): the library has no wrapper for it, and the name means the original. English→Yiddish
@@ -878,14 +889,18 @@ Each rewrite is a `fallback` source-map entry (C→B restores the Yiddish with n
 
 **When the rule stands back** (the labels stay Yiddish, as before the rule existed):
 
-- dictionary 2 has an entry with that Yiddish base name (the member has a wrapper);
+- dictionary 2 has an entry with that Yiddish base name (the member has a wrapper). This
+  condition has no effect today: the rule only looks at ASCII base names, and the one ASCII
+  Yiddish base name of dictionary 2 is `subscript`, which never stands after a dot (review of
+  task 0204, F4). It is kept for a dictionary that gains such a name;
 - the file declares a type of that name (`x.T(a: …)` is its initializer);
 - the file declares, at any depth, a function or an enum case with a payload of that name, or
   the target declares a member function of that name (`ownMembers`, kind `func`, §4.9a), **with
   those labels**: for a compound name the same labels; for a call, labels the call could be a
   call of (the same labels in order, where the declaration may have further parameters between
-  and after them, a trailing closure stands for any parameter, and several unlabelled arguments
-  may stand for one unlabelled parameter). So an own `drop(ערשטער:)` beside the library's
+  and after them, a trailing closure stands for any parameter, and further unlabelled arguments
+  may follow the argument of any parameter, labelled or not, which may be variadic:
+  `bag.zzq(זאַכן: 1, 2, 3)` with an own `zzq(זאַכן:)`; task 0211, D-0161 item 3). So an own `drop(ערשטער:)` beside the library's
   `drop(while:)` keeps its label and the library's is restored;
 - the target declares an enum case or a `static`/`class` member of that name (`ownCases`), and
   neither the file nor `ownMembers` has a function of that name that explains the entry: the
@@ -900,10 +915,27 @@ Each rewrite is a `fallback` source-map entry (C→B restores the Yiddish with n
 | `bag.drop(ערשטער: 1)`, the file declares `drop(ערשטער:)` | unchanged |
 | `xs.ערשטער(װוּ: …)` (a wrapped member) | unchanged |
 
-Without the label readings (`ModeCDictionaries` built without the compiled data, as `gikh verify`
-does) nothing is written.
+**Where the rule does not apply at all** (task 0211; D-0161). The labels stay Yiddish, as
+before the rule existed, in every file:
 
-**Limits** (all loud: the compiler refuses the line; none changes a meaning except 4):
+- **of a target in which any file imports a module the library does not know**
+  (`unknownImports`, §4.9a; also when the converted file itself imports one and the facts were
+  built otherwise). An extension member of an imported module is visible in every file of the
+  target, not only in the importing one, and B→C cannot see that module's declarations: another
+  module of the project that extends `Array` with its own `drop(while:)` would otherwise have
+  its call compiled as the library's member, silently;
+- **without the target's facts**: under `--no-target-facts`, and for `gikh transpile-for-build`
+  without `--target-facts` (`ModeCDictionaries.hasTargetFacts` false). Without the facts the own
+  members of the other files are unknown, and the same silent case arises between two files of
+  one target;
+- without the label readings (`ModeCDictionaries` built without the compiled data, as `gikh verify`
+  does).
+
+Both of the first two give up repairs to rule out a silent wrong meaning: a program that names
+an unwrapped member with a label in such a target is refused by the compiler, as before the rule
+(D-0161 item 4; facts of dependency targets are task 0207).
+
+**Limits** (all loud: the compiler refuses the line; none changes a meaning except as said in 4):
 
 1. **An own member and a library member with the same name and the same labels in one target**
    (an own `Bag.drop(בשעת:)` beside `xs.drop(while:)`): the own one wins, as elsewhere when the
@@ -916,14 +948,19 @@ does) nothing is written.
    known under `--no-target-facts`.
 3. A member whose base name has a lexicon word (`xs.prefix(while:)`, where only `prefix(_:)` has
    a wrapper) is Yiddish in Mode B, base name and all: this rule does not see it.
-4. A declaration of the program that the rule cannot see: a member of **another module** of the
-   project, or of another file under `--no-target-facts`; an `override` in another file (not in
-   `ownMembers`); a free function of another file called with the module's name before it; a
-   nested type of another file called through its outer type; a property whose type has
-   `callAsFunction` with labels. Its call gets English labels and is refused, where before the
-   rule it compiled. Where the receiver's type also has a library member of that name and those
-   labels, that member is called instead, without a report other than the label's rows (not
-   constructed).
+4. A declaration of the program that the rule cannot see inside one target with the facts: an
+   `override` in another file (not in `ownMembers`); a free function of another file called with
+   the module's name before it; a nested type of another file called through its outer type
+   (`Outer.Zzn(for: 2)`); an enum case with a payload in another file while a function of the
+   target has the same base name (the fourth stand-back condition). Its call gets English labels
+   and is refused, where before the rule it compiled. A member of **another module** and the
+   members of another file under `--no-target-facts` are no longer in this list: there the rule
+   does not apply at all (above). The review of task 0204 built the silent case for both
+   (`evidence/W09/0204-review.md`, F1): another module's own `drop(while:)` on `Array` was
+   replaced by the library's, and under the opt-out another file's. Inside one target with the
+   facts no silent case is known. A property whose type has `callAsFunction` with labels
+   (`Outer().zzc(for: 1)`) is refused with or without the rule (`cannot call value of non-function
+   type`): it is not a regression of this rule.
 5. A label the project dictionary reads otherwise than the compiled dictionaries, and a label
    with an ambiguous word, is not restored or is restored as the compiled dictionaries read it.
 
@@ -1240,7 +1277,9 @@ choice 2).** Three cases:
 - `--no-target-facts` (no value): empty facts, each file converted on its own, for a caller
   whose paths are not one target. This is what `to-hybrid` did before D-0116 when no facts file
   was given. Every rule that stands back for a name another file declares then sees only the
-  file's own (§4.14 to §4.18; for key paths see §4.17, "Under `--no-target-facts`").
+  file's own (§4.14 to §4.17; for key paths see §4.17, "Under `--no-target-facts`"). The label
+  rule of §4.18 does not apply at all (D-0161 item 2): an own member of another file may have the
+  name and labels of a library member, and the rule would replace it silently.
 
 `--target-facts` together with `--no-target-facts` is a usage error (exit 64, nothing written).
 When the prepass fails, nothing is written and the exit status is 1, with one line per `.gikh`

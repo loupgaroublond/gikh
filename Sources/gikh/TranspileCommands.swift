@@ -576,7 +576,9 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
     var dictionaries = CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)
     if let path = options.targetFacts {
         switch loadTargetFacts(absoluteURL(path)) {
-        case .success(let facts): dictionaries.targetFacts = facts
+        case .success(let facts):
+            dictionaries.targetFacts = facts
+            dictionaries.hasTargetFacts = true
         case .failure(let failure):
             printError(failure.line)
             return 1
@@ -593,6 +595,7 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
         // a conversion with part of them would be wrong without saying so.
         guard let facts = computedTargetFacts(files, dictionaries: dictionaries) else { return 1 }
         dictionaries.targetFacts = facts
+        dictionaries.hasTargetFacts = true
     }
     for file in files {
         guard let text = readText(file.url) else {

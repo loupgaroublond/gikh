@@ -90,13 +90,22 @@ public struct TargetFacts: Hashable, Sendable {
     /// a member of a library type wins over the wrapper of the
     /// same name (§4.17 R1; task 0193). Unique, sorted by Unicode scalar values.
     public var extensionProperties: [String]
+    /// The modules that a file of the target imports (the first component of the path of an
+    /// `import`, also `@testable`, `import struct M.X` and inside any clause of `#if`) and that the
+    /// library does not know (``KnownModules``), as written in Mode B. An extension member of
+    /// such a module is visible in every file of the target, so the label rule of
+    /// docs/b-to-c.md §4.18 does not apply anywhere in the target (task 0211; D-0161 item 1).
+    /// Unique, sorted by Unicode scalar values. Empty when the facts are scanned without
+    /// dictionary 2.
+    public var unknownImports: [String]
 
     public init(
         properties: [RenamedProperty] = [], memberwiseTypes: [String] = [], declaredNames: [String] = [],
         ownMembers: [OwnMember] = [], ownCases: [String] = [], ownSubscriptLabels: [String] = [],
         extensionInitializers: [ExtensionInitializer] = [], tupleLabels: [String] = [],
-        extensionProperties: [String] = []
+        extensionProperties: [String] = [], unknownImports: [String] = []
     ) {
+        self.unknownImports = unknownImports
         self.tupleLabels = tupleLabels
         self.extensionProperties = extensionProperties
         self.properties = properties
@@ -147,6 +156,7 @@ public struct TargetFacts: Hashable, Sendable {
         var subscriptLabels = Set<Scalars>()
         var tupleLabels = Set<Scalars>()
         var extensionProperties = Set<Scalars>()
+        var imports = Set<Scalars>()
         /// A struct's stored properties that its memberwise initializer takes, in order.
         var storedProperties: [Scalars: [StoredProperty]] = [:]
         /// `[type, signature]` of every `init` in an extension, with its labels (nil for `_`).
@@ -170,6 +180,7 @@ public struct TargetFacts: Hashable, Sendable {
             subscriptLabels.formUnion(shared.subscriptLabels)
             tupleLabels.formUnion(shared.tupleLabels)
             extensionProperties.formUnion(shared.extensionProperties)
+            imports.formUnion(shared.imports)
             for block in ModeCTypeBlock.all(in: rules) {
                 let path = Array(block.path.unicodeScalars)
                 if block.isExtension {
@@ -219,6 +230,10 @@ public struct TargetFacts: Hashable, Sendable {
         facts.ownSubscriptLabels = sorted(subscriptLabels)
         facts.tupleLabels = sorted(tupleLabels)
         facts.extensionProperties = sorted(extensionProperties)
+        if let manifest = dictionaries.bibliotek {
+            let known = KnownModules(manifest)
+            facts.unknownImports = sorted(imports.filter { !known.contains($0) })
+        }
         // An `init` in an extension of a memberwise type, unless its labels could also be a call
         // of the memberwise initializer: that call keeps the English label (D-0100 item 2).
         var kept = Set<[Scalars]>()
@@ -244,8 +259,9 @@ public struct TargetFacts: Hashable, Sendable {
     /// property; one line `memberwise⟶type` per memberwise type; then one line `declared⟶name`,
     /// `own-member⟶kind⟶signature`, `own-case⟶name`, `own-subscript⟶label` and
     /// `extension-init⟶type⟶signature` per item of the five lists; then one line
-    /// `tuple-label⟶name` and `extension-property⟶name` per item of the last two. Fields are
-    /// escaped as in the source map (`\\`, `\t`, `\n`, `\r`). Facts without the last four kinds are
+    /// `tuple-label⟶name` and `extension-property⟶name` per item of the next two; last one line
+    /// `unknown-import⟶module` per item of ``unknownImports`` (task 0211). Fields are
+    /// escaped as in the source map (`\\`, `\t`, `\n`, `\r`). Facts without the last five kinds are
     /// written as before they existed (D-0100 item 1).
     public var text: String {
         var text = Self.header + "\n"
@@ -266,6 +282,7 @@ public struct TargetFacts: Hashable, Sendable {
         }
         for label in tupleLabels { text += "tuple-label\t" + SourceMap.escaped(label) + "\n" }
         for name in extensionProperties { text += "extension-property\t" + SourceMap.escaped(name) + "\n" }
+        for module in unknownImports { text += "unknown-import\t" + SourceMap.escaped(module) + "\n" }
         return text
     }
 
@@ -273,6 +290,7 @@ public struct TargetFacts: Hashable, Sendable {
     private static let lineKinds: [(name: String, fields: Int)] = [
         ("property", 3), ("memberwise", 1), ("declared", 1), ("own-member", 2), ("own-case", 1),
         ("own-subscript", 1), ("extension-init", 2), ("tuple-label", 1), ("extension-property", 1),
+        ("unknown-import", 1),
     ]
 
     /// Reads ``text`` back. Anything else is refused: an unknown line, a wrong number of fields, an
@@ -311,7 +329,8 @@ public struct TargetFacts: Hashable, Sendable {
             case 5: facts.ownSubscriptLabels.append(values[0])
             case 6: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
             case 7: facts.tupleLabels.append(values[0])
-            default: facts.extensionProperties.append(values[0])
+            case 8: facts.extensionProperties.append(values[0])
+            default: facts.unknownImports.append(values[0])
             }
         }
         guard lines[lines.count - 1].isEmpty else { throw .malformed(line: lines.count) }
@@ -401,6 +420,8 @@ private final class SharedDeclarations: SyntaxVisitor {
     var tupleLabels = Set<Scalars>()
     /// The properties declared in extensions (`OwnNames.extensionProperties`).
     var extensionProperties = Set<Scalars>()
+    /// The imported modules (`KnownModules.imports`).
+    var imports = Set<Scalars>()
 
     init(file: ModeCRuleFile) {
         self.file = file
@@ -473,6 +494,11 @@ private final class SharedDeclarations: SyntaxVisitor {
     override func visit(_ node: AssociatedTypeDeclSyntax) -> SyntaxVisitorContinueKind {
         declare(node.name, in: node)
         return .visitChildren
+    }
+
+    override func visit(_ node: ImportDeclSyntax) -> SyntaxVisitorContinueKind {
+        if let module = KnownModules.module(of: node, in: file) { imports.insert(module) }
+        return .skipChildren
     }
 
     override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {

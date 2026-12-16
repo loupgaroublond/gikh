@@ -48,6 +48,59 @@ struct LabelReadings: Sendable {
     }
 }
 
+/// The modules the library knows (task 0211; D-0161 item 1): the wrapper modules of dictionary 2
+/// (the groups of `bibliotek/config.yaml`), by their Yiddish name, their compiled name and their
+/// English name, and the umbrella module. Any other module (another module of the project, a
+/// third party's, an Apple module the library does not wrap such as `Darwin` or `CoreFoundation`
+/// imported on its own) may extend a library type with a member that the label rule would take
+/// for the library's.
+struct KnownModules {
+    typealias Scalars = [Unicode.Scalar]
+    private let names: Set<Scalars>
+
+    init(_ manifest: BibliotekManifest) {
+        var names = Set<Scalars>()
+        for module in manifest.modules {
+            for name in [module.yiddish, module.compiled, module.english] { names.insert(Array(name.unicodeScalars)) }
+        }
+        names.insert(Array(manifest.umbrella.unicodeScalars))
+        names.insert(Array(ModuleName.compiled(manifest.umbrella).unicodeScalars))
+        self.names = names
+    }
+
+    /// True if `module` (as written in Mode B, or its compiled form) is a module the library knows.
+    func contains(_ module: Scalars) -> Bool {
+        names.contains(module) || names.contains(Array(ModuleName.compiled(String(String.UnicodeScalarView(module))).unicodeScalars))
+    }
+
+    /// The module an `import` names, as written in Mode B: the first component of its path, also
+    /// for `@testable import M`, `import struct M.X` and `import M.Sub`.
+    static func module(of node: ImportDeclSyntax, in file: ModeCRuleFile) -> Scalars? {
+        guard let first = node.path.first else { return nil }
+        let bare = Array(DecoratedName(String(String.UnicodeScalarView(file.name(first.name)))).bare.unicodeScalars)
+        return bare.isEmpty ? nil : bare
+    }
+
+    /// The modules the file imports, anywhere in it (also inside every clause of `#if`).
+    static func imports(in file: ModeCRuleFile) -> Set<Scalars> {
+        final class Imports: SyntaxVisitor {
+            let file: ModeCRuleFile
+            var found = Set<Scalars>()
+            init(file: ModeCRuleFile) {
+                self.file = file
+                super.init(viewMode: .sourceAccurate)
+            }
+            override func visit(_ node: ImportDeclSyntax) -> SyntaxVisitorContinueKind {
+                if let module = KnownModules.module(of: node, in: file) { found.insert(module) }
+                return .skipChildren
+            }
+        }
+        let visitor = Imports(file: file)
+        visitor.walk(file.tree)
+        return visitor.found
+    }
+}
+
 enum UnwrappedLabelRules {
     typealias Scalars = [Unicode.Scalar]
 
@@ -55,9 +108,20 @@ enum UnwrappedLabelRules {
 
     static func plan(file: ModeCRuleFile, dictionaries: ModeCDictionaries) -> ModeCPlan {
         guard let readings = dictionaries.labelReadings else { return ModeCPlan() }
+        // D-0161 item 2: without the target's facts the own members of the other files are unknown.
+        guard dictionaries.hasTargetFacts else { return ModeCPlan() }
+        let facts = dictionaries.targetFacts
+        // D-0161 item 1: a module the library does not know, imported by any file of the target
+        // (the facts) or by this one, may extend a library type with a member of that name.
+        guard facts.unknownImports.isEmpty else { return ModeCPlan() }
+        if let manifest = dictionaries.bibliotek {
+            let known = KnownModules(manifest)
+            guard KnownModules.imports(in: file).allSatisfy(known.contains) else { return ModeCPlan() }
+        } else if !KnownModules.imports(in: file).isEmpty {
+            return ModeCPlan()
+        }
         let own = OwnSignatures(file: file)
         own.walk(file.tree)
-        let facts = dictionaries.targetFacts
         var memberSignatures: [Scalars: [[Scalars]]] = [:]
         for member in facts.ownMembers where member.kind == "func" {
             if let (base, labels) = signature(member.signature) { memberSignatures[base, default: []].append(labels) }
@@ -82,8 +146,9 @@ enum UnwrappedLabelRules {
     /// True if a call with the labels `used` (`_` for an argument without one; the positions in
     /// `trailing` are trailing closures without a label, which match any parameter) can be a call
     /// of a declaration with the labels `declared`: the same labels in order, parameters left
-    /// out (they may have defaults), and several unlabelled arguments for one unlabelled
-    /// parameter (it may be variadic).
+    /// out (they may have defaults), and further unlabelled arguments after an argument for a
+    /// parameter, labelled or not (it may be variadic: `zzq(items: 1, 2, 3)`; task 0211, D-0161
+    /// item 3).
     static func canCall(_ used: [Scalars], trailing: Set<Int>, _ declared: [Scalars]) -> Bool {
         var next = 0
         var variadic = false
@@ -92,7 +157,7 @@ enum UnwrappedLabelRules {
             if variadic, !isTrailing, label == ["_"] { continue }
             while next < declared.count, !isTrailing, declared[next] != label { next += 1 }
             guard next < declared.count else { return false }
-            variadic = !isTrailing && label == ["_"]
+            variadic = !isTrailing
             next += 1
         }
         return true

@@ -25,6 +25,11 @@ public struct ModeCDictionaries: Sendable {
     /// The English readings of argument labels, for the labels of a name that stands in English
     /// in Mode B (docs/b-to-c.md §4.18; task 0204). Nil: that rule writes nothing.
     var labelReadings: LabelReadings?
+    /// True when ``targetFacts`` are the facts of the whole target (computed by `to-hybrid` and
+    /// `compile`, or read from a facts file); false under `--no-target-facts` and for a single
+    /// file converted without facts. False: the label rule of docs/b-to-c.md §4.18 writes nothing
+    /// (task 0211; D-0161 item 2).
+    public var hasTargetFacts = false
 
     public init(
         keywords: KeywordTable, fallbacks: FallbackTable, bibliotek: BibliotekManifest? = nil,

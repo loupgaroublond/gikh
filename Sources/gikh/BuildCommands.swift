@@ -21,6 +21,9 @@ struct BToCOptions {
     var fallbackFiles: [URL] = []
     /// What the per-target prepass found (docs/b-to-c.md §4.9); empty: this file alone.
     var targetFacts = TargetFacts.empty
+    /// True when ``targetFacts`` are the target's (read from `--target-facts` or computed); false:
+    /// the label rule of docs/b-to-c.md §4.18 writes nothing (D-0161 item 2).
+    var hasTargetFacts = false
 }
 
 /// Reads a facts file written by `gikh target-facts` (docs/b-to-c.md §8.4).
@@ -168,6 +171,7 @@ func modeC(_ options: BToCOptions) -> Result<ModeCFile, CommandFailure> {
     }
     var dictionaries = CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)
     dictionaries.targetFacts = options.targetFacts
+    dictionaries.hasTargetFacts = options.hasTargetFacts
     do {
         return .success(try BToC.transpile(source, gikhPath: input.path, dictionaries: dictionaries))
     } catch {
@@ -226,7 +230,7 @@ func transpileForBuild(_ arguments: [String]) -> Int32 {
         printError("gikh: \(problem)")
         return 1
     }
-    switch modeC(BToCOptions(input: absoluteURL(positional[0]), fallbackFiles: fallbackFiles, targetFacts: facts)) {
+    switch modeC(BToCOptions(input: absoluteURL(positional[0]), fallbackFiles: fallbackFiles, targetFacts: facts, hasTargetFacts: factsFile != nil)) {
     case .failure(let failure):
         printError(failure.line)
         return 1
@@ -446,7 +450,7 @@ func compile(_ arguments: [String]) -> Int32 {
     }
     var files: [(name: String, file: ModeCFile)] = []
     for input in inputs {
-        switch modeC(BToCOptions(input: input, fallbackFiles: fallbackFiles, targetFacts: facts)) {
+        switch modeC(BToCOptions(input: input, fallbackFiles: fallbackFiles, targetFacts: facts, hasTargetFacts: true)) {
         case .failure(let failure):
             printError(failure.line)
             return 1
