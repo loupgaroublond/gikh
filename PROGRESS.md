@@ -206,6 +206,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0154b (opus) | review of the two-line lock change of the W08.1 goldens (cli help line, viewer comment; task 0154, W09a.8, W08.1) | `.worktrees/t0154` | 2026-12-16 |
+| w10-tests (opus) | W10 tests first: survey of the viewer, test plan `docs/w10-test-plan.md`, the six check scripts, implementation tasks | `.worktrees/w10-tests` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
