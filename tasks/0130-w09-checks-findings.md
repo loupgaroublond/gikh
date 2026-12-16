@@ -1,16 +1,16 @@
 +++
 id = "0130"
 title = "Findings of the W09 check scripts: scan counts an app's own extension method; @main; stale checklists"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-11-30T22:15:00Z
-updated = 2026-12-01T10:00:00Z
-evidence = ["evidence/W09/checks-report.md", "evidence/W08/0130-tests-report.md", "evidence/W08/0130-implementation-report.md", "evidence/W00/review-21-d0104.md", "evidence/W07/gen-round-review.md"]
-closed_reason = ""
+updated = 2026-12-16T16:00:00Z
+evidence = ["evidence/W08/0130-implementation-report.md", "evidence/W09/2026-12-15-full-check-run.txt", "evidence/W09/0204-impl-report.md"]
+closed_reason = "D-0103, D-0104, D-0107: F2 fixed, F3 and F5 met; the regressions of F2 are tasks 0141, 0143, 0164"
 +++
 
 ## Acceptance criteria
@@ -49,3 +49,5 @@ F2 is done: the scan and the audit refuse an incomplete index store and the synt
 ## 2026-12-01: after the independent review
 
 The independent review found one regression of F2's syntactic part (task 0141) and three kinds of complete store that are refused (task 0143). F3 and F5 remain open here.
+
+2026-12-16: closed by the W12 close-out (`evidence/W12/closeout-report.md`). F2: scan and audit refuse an incomplete store and the syntactic path knows own statics (`evidence/W08/0130-implementation-report.md`; D-0103, D-0104, D-0107; the T0130 tests); `CGPoint.y` and `DismissAction.callAsFunction()` are selected (`bibliotek/selection.yaml:182`, `:652`); `evidence/W09/2026-12-15-full-check-run.txt:94` `PASS W09.0` (type check 0 errors, no missing words, no + line). F3: `@main` is reported, not hidden: dictionary 5 entry `main` (`bibliotek/macros-and-selectors.yaml:4`, task 0098); `evidence/W11/baseline/cli/check-10.log:3` lists `macro 1/1` for the cli, and `evidence/W09/0204-impl-report.md:164-170` W09a.10 to W09e.10 PASS (the class is `macro`, not the `attribute` the note proposed: the effect, a reported row, is the same). F5: `evidence/W09/2026-12-15-full-check-run.txt:98,110,122,134,146` PASS W09a.1 to W09e.1 (every cited CHECKLIST line holds its name). F1 and F4 were notes. The independent review's findings are tasks 0141 (this close-out), 0143 (open) and 0164.

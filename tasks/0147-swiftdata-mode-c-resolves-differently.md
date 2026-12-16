@@ -1,16 +1,16 @@
 +++
 id = "0147"
 title = "W09d.11 on swiftdata: 58 source lines resolve to other declarations in Mode C than in Mode A"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-02T04:10:00Z
-updated = 2026-12-02T04:10:00Z
-evidence = ["evidence/W09/swiftdata-checks-first-run.log"]
-closed_reason = ""
+updated = 2026-12-16T16:00:00Z
+evidence = ["evidence/W09/0147-0153-diagnosis-report.md", "evidence/W09/0184-proposed-lock-change/trial.log", "evidence/W09/0184-review.md"]
+closed_reason = "D-0124 and D-0168: the 58 lines are classed, the artefacts removed by reviewed lock changes, W09d.11 passes on a reviewed one-line list"
 +++
 
 ## Acceptance criteria
@@ -29,3 +29,5 @@ Check W09d.11 on the converted `Examples/swiftdata` (D-0117) reports 58 lines (1
 2026-12-02T07:26:00Z: lock changes P1 to P4 applied as review 27 corrected them (D-0124; `evidence/W00/review-27-p1p4.md`). Lines left by the review's runs: swiftdata 11, cli 17, viewer 11.
 
 2026-12-02T07:45:00Z: the orchestrator's own run with the helpers of D-0124 (`evidence/W09/parity-checks-after-d0124.log`): W09a.11 17 lines, W09d.11 11, W09e.11 11; W09a.12, W09d.12, W09e.12 pass.
+
+2026-12-16: closed by the W12 close-out (`evidence/W12/closeout-report.md`). Criteria: every line classed with its cause (`evidence/W09/0147-0153-diagnosis-report.md`: 104 artefacts, 18 real differences of the declaration reached, same behaviour); real differences fixed (tasks 0156 to 0160) and artefact helpers changed only by reviewed lock changes (D-0124, `evidence/W00/review-27-p1p4.md`); W09d.11 passes: `evidence/W09/0184-proposed-lock-change/trial.log:90` (1 listed, 0 unlisted, 0 stale), review `evidence/W09/0184-review.md:382` APPROVE WITH CHANGES, D-0168 (in effect), task 0184 done. The one listed line (OPTIONAL .some) is classified in `scripts/examples/known-differences/swiftdata.txt`; emptying the list is task 0185 (open).

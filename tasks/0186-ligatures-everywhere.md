@@ -1,16 +1,16 @@
 +++
 id = "0186"
 title = "The ligatures װ ײ ױ become the official spelling everywhere (D-0141)"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "feature"
 priority = 2
 owner = ""
 depends_on = []
 created = 2026-12-06T21:30:00Z
-updated = 2026-12-14T00:00:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-16T16:00:00Z
+evidence = ["evidence/W09/0186-spelling-report.md", "evidence/W09/0186-review.md", "evidence/W09/0154-review-2.md"]
+closed_reason = "D-0141, D-0145, D-0152, D-0153: ligatures are the official spelling; reviewed APPROVE WITH CHANGES, changes made; residual findings are task 0198"
 +++
 
 ## Acceptance criteria
@@ -36,3 +36,5 @@ Not started; the build is paused. This reaches every Yiddish file in the reposit
 2026-12-15: part 1 of the spelling pass delivered, reviewed (APPROVE WITH CHANGES, changes made) and merged; lock change D-0153. Reports: `evidence/W09/0186-spelling-report.md`, `evidence/W09/0186-review.md`, `evidence/W09/0186-three-in-a-row.md`.
 
 2026-12-15: W09a.9 went from pass to fail with part 1: `Examples/cli/expected-transcript.txt` still holds the flag names in two-letter spelling (five lines). Not patched: the cli's names become English (D-0148 item 8) and the transcript is regenerated with that change.
+
+2026-12-16: closed by the W12 close-out (`evidence/W12/closeout-report.md`). Criteria: the respelling proposal and the apart-list (`evidence/W09/0186-spelling-report.md`, `evidence/W09/0186-three-in-a-row.md`: 243 pairs); the canonical edits made on the user's ruling (D-0141, D-0145, D-0148; `lexicon/canonical.yaml` carries the ligature, and `Tests/tests.lock` pins its current SHA-256 38b61482…; the W08 fixtures keep pinned copies of the old lexicon on purpose, D-0153); `gikh fmt` rewrites and `verify` reports the two-letter spelling (`Tests/GikhCoreTests/T0186_KeywordTwoLetterForms.swift`, report "What changed overall"); tables, library and the five apps regenerated; locked fixtures through the reviewed lock change D-0153. Review: `evidence/W09/0186-review.md:336` `VERDICT: APPROVE WITH CHANGES`, the four changes made (D-0153). Checks: the one regression the pass caused, W09a.9, passes again (`evidence/W09/0154-report.md:101`, `0154-review-2.md:36`); the other failures listed in the report predate the pass. The mixed ligature plus digraph residue is task 0198 (open).

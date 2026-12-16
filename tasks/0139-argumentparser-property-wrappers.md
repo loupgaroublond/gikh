@@ -1,16 +1,16 @@
 +++
 id = "0139"
 title = "ArgumentParser property wrappers: the wrappedValue label, whole initializer families, NameSpecification members (plan P4)"
-status = "review"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = "orchestrator"
 depends_on = ["0110"]
 created = 2026-12-01T09:30:00Z
-updated = 2026-12-01T14:10:00Z
-evidence = ["evidence/W07/0110-0125-implementation-report.md", "evidence/W07/gen2-implementation-report.md", "evidence/W07/gen2-build-tests-and-checks-8cb0992.log"]
-closed_reason = ""
+updated = 2026-12-16T16:00:00Z
+evidence = ["evidence/W08/0138-0141-review.md", "evidence/W07/gen2-tests-report.md", "evidence/W09/W09.0-with-target-facts-8cb0992.log"]
+closed_reason = "D-0111 item 2, D-0115; independent review agrees with follow-ups; the cli's per-file type check has 0 errors"
 +++
 
 ## Acceptance criteria
@@ -24,3 +24,5 @@ The cli app's 11 Mode C compile errors (`evidence/W07/0110-0125-apps/errors-afte
 ## 2026-12-01: implemented
 
 Implemented by impl-gen2 (merged at `2932c63`, regenerated at `8cb0992`; D-0111, D-0115). The cli app's per-file type check has 0 errors in the orchestrator's run. Check W07.8 needs the reviewed lock change D-0112 for the single-name parameter. Waits for the independent review.
+
+2026-12-16: closed by the W12 close-out (`evidence/W12/closeout-report.md`). Criteria: `wrappedValue` stays English; the Option/Flag/Argument families and NameSpecification members are selected; tests first; the cli's per-file type check has 0 errors. Tests first: `evidence/W07/gen2-tests-report.md`; `evidence/W09/W09.0-with-target-facts-8cb0992.log` line 1 `cli … 0 errors in the per-file type check`; review `evidence/W08/0138-0141-review.md:7` (0139 agrees with follow-ups; F3 is task 0165, done).

@@ -1,16 +1,16 @@
 +++
 id = "0063"
 title = "W07 locked tests and fixtures, written from the test plan"
-status = "review"
+status = "done"
 waypoint = "W07"
 kind = "test"
 priority = 1
 owner = "tests-w07 (opus)"
 depends_on = ["0049"]
 created = 2026-11-28T22:29:02Z
-updated = 2026-11-29T06:25:40Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-16T16:00:00Z
+evidence = ["evidence/W07/tests-report.md", "evidence/W07/tests-before-lock.sha256"]
+closed_reason = "W07 tests written, committed and locked; independent reviews of W07 agree (review-3)"
 +++
 
 Tests and fixtures from `docs/w07-test-plan.md`, written ahead while W04 is implemented. The one test
@@ -34,3 +34,5 @@ and 5 yet; its complete source is in the report and is added as a second batch w
 adds that property. `evidence/W07/tests-before-lock.sha256` replaced with the 32 current files. One point
 put to the designer: the amended plan gives the derived `pile/` entries the `extension` lines (11, 17) while
 the generator doc and the Kit test use the member's own line (12, 18); the tests assert 12 and 18.
+
+2026-12-16: closed by the W12 close-out (`evidence/W12/closeout-report.md`). Criterion: tests compile against the skeleton, committed alone and locked, the count recorded. Count: `evidence/W07/tests-report.md` (52 functions, then 67 after the D-0044 amendment). Committed alone: change `okltzwptroxr` "W07 tests and fixtures (67 tests)". Locked: 28 `Tests/GikhCoreTests/W07_*` files in `Tests/tests.lock`. The deferred B to C dictionary 5 test is `W07_6_BToC.swift`. Independent review: `evidence/W07/review-3.md:54` `VERDICT: AGREE WITH FINDINGS` (its findings became tasks 0106, 0107, 0110).
