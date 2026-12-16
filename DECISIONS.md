@@ -43,15 +43,15 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (0/**18**) | (0/**3**) | (0/**21**) |
+| process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**11**)* | *(12/**163**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**12**)* | *(12/**164**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0163 by `tools/decisions_table.py`.
-In effect: 121 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0164 by `tools/decisions_table.py`.
+In effect: 122 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5533,4 +5533,43 @@ In effect: 121 fully, 33 partly, 9 not.
      recorded limit. If the next review finds another silent case, the user is asked whether
      the label-restoring rule of D-0159 is kept at all: with D-0161 it now applies only in a
      target without any unknown import.
+
+## D-0164 — A stopping rule for reviews; the release work merged; the choices of the release phase
+
+- **Addresses:** process
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentative; item 1 after the user's remark of 2026-12-16 that the build has stood at 75 % too long
+- **Tasks:** tasks/0192-*.md, tasks/0216-english-callers-of-gikh-declarations.md
+- **Record:**
+  1. **One review round per change.** A finding blocks a merge only if it affects the five
+     example apps or an ordinary program on the normal build path. Every other finding becomes
+     a task, and the limit is written into the docs. Reason: since 2026-12-02 the count of
+     passing checks has not moved (124 to 125 of 166) while three chains went through three
+     and four review rounds; "no silent case known" cannot be reached by a transpiler that
+     works without type information, and each round found a rarer case than the last.
+     The chains of tasks 0189 to 0212 and 0204 to 0213 are merged under this rule when the
+     reviews in flight return, with no further round.
+  2. **The release work is merged** as "works locally, not published": review
+     `evidence/WR/review.md` (`VERDICT: APPROVE WITH CHANGES`), its changes in
+     `evidence/WR/fix-report.md`; the orchestrator ran WR.5, WR.6 and WR.7 on the result (pass)
+     and scanned the diff for private data. WR.4 (it installs by Homebrew) was last run before
+     the trimming. The 15 scripts under `scripts/release/` are locked. Task 0192 stays open for
+     the screenshots of the four apps and for publishing, which waits for the user (a license,
+     a public tap and release repository).
+  3. **The choices of the release phase** are those of `docs/release.md` §6 (C1 to C16), among
+     them: the plugin runs the package's own `gikh`, built from source; no binary target and no
+     bottle in the first release; the umbrella product stays, undocumented, until task 0188;
+     version 0.1.0; the release is a separate trimmed repository; acceptance evidence is
+     derived, never raw; the version-skew notice is a warning in the `--project` commands only;
+     no license is chosen.
+  4. **`fmt` and two names that differ only in the last letter** (finding F1 of
+     `evidence/W09/0212-review.md`): the behaviour is kept. The user: `fmt` corrects a non-final
+     last letter, long the rule. `fmt` refuses only when both spellings are declared in the
+     files of its call. Accepted limit: a file formatted without the file that declares both.
+  5. **An English `.swift` file that calls a declaration written in Gikh by its English name**
+     can silently reach a library member (task 0216); older than this work, independent of
+     §4.18, a documented limit until then.
 

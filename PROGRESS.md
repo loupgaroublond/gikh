@@ -26,7 +26,7 @@ Run every check: `scripts/check.sh`.
 | **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (23 lines) |
 | **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (8 lines) |
 | **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .5 (task 0150), .8, .9 (screen), .11 (8 lines) |
-| **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | not started; comes after W09. The artifact is settled (D-0150): a Swift package and a Homebrew command |
+| **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | merged, works locally: Homebrew formula, trimmed release repository, per-module products; the acceptance run of 2026-12-15 built the five programs; WR.1 to WR.7. Open: screenshots, publishing (waits for the user: a license) |
 | **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | not started |
 | **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
@@ -200,9 +200,8 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| wr-fix (opus) | the changes the review of the release phase requires: evidence without private data, a stronger WR.6, a trimmed release, honest docs (task 0192) | `.worktrees/wr` | 2026-12-16 |
 | rev-0212 (opus) | final review of part 2 of the spelling pass, with the trace of an A to B regression in three apps | `.worktrees/rev-0212` | 2026-12-16 |
-| t0213-tests (sonnet) | held tests for the third round on task 0204 (task 0213) | `.worktrees/rev-0211` | 2026-12-16 |
+| rev-0213 (opus) | review of the third round on task 0204 (task 0213) | `.worktrees/rev-0213` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -271,19 +270,20 @@ carrying out the work, and whether the user has reviewed it.
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (0/**18**) | (0/**3**) | (0/**21**) |
+| process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**11**)* | *(12/**163**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**12**)* | *(12/**164**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0163 by `tools/decisions_table.py`.
-In effect: 121 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0164 by `tools/decisions_table.py`.
+In effect: 122 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0164](DECISIONS.md) **a stopping rule for reviews** (one round; only findings that touch the apps or an ordinary program block); the release work merged; `fmt` and last letters stay as they are
 - [D-0163](DECISIONS.md) the acceptance run of the release phase happened and built the five programs; what it showed; the third round on task 0204
 - [D-0162](DECISIONS.md) the user: the build enforces no spelling style; the weather word stays; the release phase starts now; commit `ab368348` split and the branch force-pushed once
 - [D-0161](DECISIONS.md) the label-restoring rule of 0204 stands back in a file importing an unknown module and under the facts opt-out (a silent case the review built)
