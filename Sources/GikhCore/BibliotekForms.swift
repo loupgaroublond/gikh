@@ -108,6 +108,8 @@ enum BibliotekForms {
                 guard let read = forwardingRead(body), read.values == values else { return false }
             case "set":
                 guard let write = forwardingWrite(body), write.values == values else { return false }
+            case "_modify":
+                guard let yielded = forwardingYield(body), yielded.values == values else { return false }
             default:
                 return false
             }
@@ -187,8 +189,74 @@ enum BibliotekForms {
     }
 
     static func forwardingRead(_ body: CodeBlockSyntax) -> Forward? {
+        if body.statements.count == 3 { return protocolStaticRead(body) }
         guard let expr = single(body) else { return nil }
         return forward(stripEffects(expr))
+    }
+
+    /// Task 0158: `yield &<forwarding access>`.
+    static func forwardingYield(_ body: CodeBlockSyntax) -> Forward? {
+        guard body.statements.count == 1, let item = body.statements.first, case .stmt(let stmt) = item.item,
+            let statement = stmt.as(YieldStmtSyntax.self), case .single(let yielded) = statement.yieldedExpressions,
+            let address = yielded.as(InOutExprSyntax.self), let forward = forward(address.expression), !forward.isInit
+        else { return nil }
+        if forward.labels != nil, forward.name != "subscript" { return nil }
+        return forward
+    }
+
+    /// Task 0157: the three statements of a static wrapper in `extension P where Self == T`:
+    /// `@_transparent func viaProtocol<S: P>(_ s: S) -> S[ where S.A == Self.A, …] { s }`,
+    /// `let member = viaProtocol(.E)`, `return member`.
+    static func protocolStaticRead(_ body: CodeBlockSyntax) -> Forward? {
+        let items = Array(body.statements)
+        guard items.count == 3, case .decl(let first) = items[0].item, let helper = first.as(FunctionDeclSyntax.self),
+            case .decl(let second) = items[1].item, let binding = second.as(VariableDeclSyntax.self),
+            case .stmt(let third) = items[2].item, let returned = third.as(ReturnStmtSyntax.self)
+        else { return nil }
+        // The enclosing extension: of a protocol, constrained `Self == T`.
+        var node = Syntax(body).parent
+        while let current = node, !current.is(ExtensionDeclSyntax.self) { node = current.parent }
+        guard let ext = node?.as(ExtensionDeclSyntax.self),
+            let requirements = ext.genericWhereClause?.requirements,
+            requirements.contains(where: {
+                $0.requirement.as(SameTypeRequirementSyntax.self)?.leftType.trimmedDescription == "Self"
+            })
+        else { return nil }
+        // The helper.
+        let parameters = helper.signature.parameterClause.parameters
+        guard isTransparent(helper.attributes), helper.name.text == "viaProtocol", helper.modifiers.isEmpty,
+            let generics = helper.genericParameterClause?.parameters, generics.count == 1, let generic = generics.first,
+            generic.name.text == "S", generic.inheritedType?.trimmedDescription == ext.extendedType.trimmedDescription,
+            parameters.count == 1, let parameter = parameters.first, parameter.firstName.text == "_",
+            parameter.secondName?.text == "s", parameter.type.trimmedDescription == "S",
+            helper.signature.effectSpecifiers == nil, helper.signature.returnClause?.type.trimmedDescription == "S",
+            let helperBody = helper.body, let result = single(helperBody)?.as(DeclReferenceExprSyntax.self),
+            result.baseName.text == "s"
+        else { return nil }
+        for requirement in helper.genericWhereClause?.requirements ?? [] {
+            guard let same = requirement.requirement.as(SameTypeRequirementSyntax.self),
+                let left = same.leftType.as(MemberTypeSyntax.self), let right = same.rightType.as(MemberTypeSyntax.self),
+                left.baseType.trimmedDescription == "S", right.baseType.trimmedDescription == "Self",
+                left.name.text == right.name.text
+            else { return nil }
+        }
+        // `let member = viaProtocol(.E)`.
+        guard binding.bindingSpecifier.text == "let", binding.attributes.isEmpty, binding.modifiers.isEmpty,
+            binding.bindings.count == 1, let only = binding.bindings.first, only.typeAnnotation == nil,
+            only.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == "member",
+            let value = only.initializer?.value, let call = stripEffects(value).as(FunctionCallExprSyntax.self),
+            call.trailingClosure == nil,
+            call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text == "viaProtocol",
+            call.arguments.count == 1, let argument = call.arguments.first, argument.label == nil
+        else { return nil }
+        guard returned.expression?.as(DeclReferenceExprSyntax.self)?.baseName.text == "member" else { return nil }
+        // `.E` or `.E(<args>)`, an implicit member only.
+        var memberExpr = argument.expression
+        if let inner = memberExpr.as(FunctionCallExprSyntax.self) { memberExpr = inner.calledExpression }
+        guard memberExpr.as(MemberAccessExprSyntax.self)?.base == nil, let forward = forward(argument.expression),
+            !forward.isInit
+        else { return nil }
+        return forward
     }
 
     static func forward(_ expr: ExprSyntax) -> Forward? {

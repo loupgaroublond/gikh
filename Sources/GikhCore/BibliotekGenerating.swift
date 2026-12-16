@@ -289,10 +289,9 @@ enum BibliotekGenerating {
             for w in wrapped.indices {
                 for i in wrapped[w].declarations.indices {
                     let input = interfaces[wrapped[w].declarations[i].interfaceIndex].source.file
-                    if let applied = BibliotekTypeProbes.apply(typeCorrections, to: &wrapped[w].declarations[i], input: input),
-                        !appliedCorrections.contains(applied)
-                    {
-                        appliedCorrections.append(applied)
+                    if let applied = BibliotekTypeProbes.apply(typeCorrections, to: &wrapped[w].declarations[i], input: input) {
+                        wrapped[w].declarations[i].typeCorrected = true
+                        if !appliedCorrections.contains(applied) { appliedCorrections.append(applied) }
                     }
                 }
             }
@@ -432,11 +431,18 @@ enum BibliotekEmitter {
             let module = prepared.interfaces[index].module
             return config.groups.firstIndex { $0.modules.contains(module) } ?? 0
         }
+        // Task 0157: a protocol's own associated types (not underscored), in interface order.
+        var associated: [String: [String]] = [:]
+        for d in prepared.declarations where d.isAssociatedType && d.declaration.contexts == [.requirement] {
+            let key = BibliotekGenerating.typeKey(d.declaringModule, d.typePath)
+            let name = d.declaration.english.baseName
+            if !(associated[key] ?? []).contains(name) { associated[key, default: []].append(name) }
+        }
         for outcome in wrapped {
             guard let entry = outcome.entry else { continue }
             for declaration in outcome.declarations {
                 blocks[groupIndex(ofInterface: declaration.interfaceIndex)].append(
-                    render(declaration, yiddish: entry.yiddish, types: prepared.types))
+                    render(declaration, yiddish: entry.yiddish, types: prepared.types, associated: associated))
             }
         }
         var files: [GeneratedFile] = []
@@ -552,7 +558,25 @@ enum BibliotekEmitter {
         return lines
     }
 
-    static func render(_ d: ReadDeclaration, yiddish: Signature, types: [String: ReadType]) -> String {
+    /// Task 0157: the local helper of a static wrapper in `extension P where Self == T` (P a protocol),
+    /// or nil for every other declaration. An implicit member passed to it is looked up in P, as at an
+    /// English call site; `Self.E` would be looked up in T. P's own associated types are tied to
+    /// `Self`'s, which tells apart the same name declared for several `Self ==` types.
+    static func protocolStaticHelper(
+        _ d: ReadDeclaration, typeName: String, topLevel: Bool, types: [String: ReadType], associated: [String: [String]]
+    ) -> String? {
+        let key = BibliotekGenerating.typeKey(d.declaringModule, d.typePath)
+        guard d.isStatic, !topLevel, (d.parentKind ?? types[key]?.kind) == "protocol",
+            let constraint = d.extensionWhere, constraint.contains("Self == ")
+        else { return nil }
+        let names = associated[key] ?? []
+        let requirements = names.isEmpty ? "" : " where " + names.map { "S.\($0) == Self.\($0)" }.joined(separator: ", ")
+        return "@_transparent func viaProtocol<S: \(typeName)>(_ s: S) -> S\(requirements) { s }"
+    }
+
+    static func render(
+        _ d: ReadDeclaration, yiddish: Signature, types: [String: ReadType], associated: [String: [String]] = [:]
+    ) -> String {
         let m = d.declaringModule
         let typeName = d.typePath.isEmpty ? "" : m + "::" + d.typePath.joined(separator: ".")
         let topLevel = d.typePath.isEmpty
@@ -613,7 +637,13 @@ enum BibliotekEmitter {
             if let result = d.result { signature += " -> " + result }
             if let whereClause = d.whereClause { signature += " " + whereClause }
             lines.append(signature + " {")
-            lines.append(indent + "    " + callPrefix + receiver + e + "(" + arguments(d.parameters) + ")")
+            if let helper = protocolStaticHelper(d, typeName: typeName, topLevel: topLevel, types: types, associated: associated) {
+                lines.append(indent + "    " + helper)
+                lines.append(indent + "    let member = " + callPrefix + "viaProtocol(." + e + "(" + arguments(d.parameters) + "))")
+                lines.append(indent + "    return member")
+            } else {
+                lines.append(indent + "    " + callPrefix + receiver + e + "(" + arguments(d.parameters) + ")")
+            }
             lines.append(indent + "}")
             close()
         case .initializer:
@@ -648,12 +678,29 @@ enum BibliotekEmitter {
             let getterPrefix = (d.getterThrows ? "try " : "") + (d.getterIsAsync ? "await " : "")
             lines.append(indent + "    @_transparent " + (d.getterModifier.map { $0 + " " } ?? "") + "get"
                 + (d.getterEffects.map { " " + $0 } ?? "") + " {")
-            lines.append(indent + "        " + getterPrefix + access)
+            // Task 0157: a static property in `extension P where Self == T` reaches P's static, as
+            // the English implicit member does; `Self.E` would reach T's own or a refining protocol's.
+            if d.declaration.kind == .variable,
+                let helper = protocolStaticHelper(d, typeName: typeName, topLevel: topLevel, types: types, associated: associated)
+            {
+                lines.append(indent + "        " + helper)
+                lines.append(indent + "        let member = " + getterPrefix + "viaProtocol(.\(e))")
+                lines.append(indent + "        return member")
+            } else {
+                lines.append(indent + "        " + getterPrefix + access)
+            }
             lines.append(indent + "    }")
             if d.settable {
                 lines.append(indent + "    @_transparent " + (d.nonmutatingSet ? "nonmutating " : "") + "set {")
                 lines.append(indent + "        " + access + " = newValue")
                 lines.append(indent + "    }")
+                // Task 0158: a compound assignment or an in-place mutation goes through the original's
+                // own access (its `modify`, or its getter and setter), once.
+                if !d.typeCorrected {
+                    lines.append(indent + "    @_transparent " + (d.nonmutatingSet ? "nonmutating " : "") + "_modify {")
+                    lines.append(indent + "        yield &" + access)
+                    lines.append(indent + "    }")
+                }
             }
             lines.append(indent + "}")
             close()

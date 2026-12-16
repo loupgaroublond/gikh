@@ -60,6 +60,9 @@ struct ReadDeclaration {
     var propertyType: String?
     var settable = false
     var nonmutatingSet = false
+    /// Task 0158: the declared type was corrected (D-0074 item 5): the wrapper module's compiler sees
+    /// another type for the original than the wrapper declares, so its storage cannot be yielded.
+    var typeCorrected = false
     var getterEffects: String?
     var getterModifier: String?
     var getterIsAsync = false
