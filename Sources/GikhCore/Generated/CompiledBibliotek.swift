@@ -1060,13 +1060,8 @@ format: 1
 macros:
   - {english: "Attribute(_:)", yiddish: "״אַטריבוט(_:)", module: SwiftData, arguments: english, task: "0098"}
   - {english: main, yiddish: הױפּט, module: Swift, task: "0098"}
-  - {english: Model, yiddish: ״מאָדעל, module: SwiftData, task: "0098"}
-  - {english: Observable, yiddish: ״באַאָבאַכטבאַר, module: Observation, task: "0098"}
-  - {english: Predicate, yiddish: ״פּרעדיקאַט, module: Foundation, arguments: english, task: "0100"}
-  - {english: Query, yiddish: ״אָנפֿרעג, module: SwiftData, task: "0098"}
   - {english: "Query(sort:)", yiddish: "״אָנפֿרעג(סאָרטירן:)", module: SwiftData, arguments: english, task: "0098"}
   - {english: "Relationship(deleteRule:inverse:)", yiddish: "״באַציִונג(אױסמעקן־כּלל:אומגעקערט:)", module: SwiftData, arguments: english, task: "0098"}
-  - {english: State, yiddish: ״צושטאַנד, module: SwiftUI, task: "0098"}
   - {english: Transient, yiddish: ״דורכגײענדיק, module: SwiftData, task: "0098"}
 selectors: []
 attributes:
@@ -1087,8 +1082,17 @@ implicit-names:
 key-path-roots:
   - {type: SwiftUI.EnvironmentValues, english: Environment, yiddish: ״סביבה}
   - {type: SwiftUI.EnvironmentValues, english: "environment(_:_:)", yiddish: "סביבה(_:_:)"}
-# Dictionary 5 (docs/bibliotek-generator.md §12): the macros the example apps use. Every entry is a
-# fallback: B→C writes the English name. Yiddish names are the words of the lexicon (canonical or
+library-macros:
+  - {english: Model, yiddish: ״מאָדעל, module: SwiftData}
+  - {english: Observable, yiddish: ״באַאָבאַכטבאַר, module: Observation}
+  - {english: Predicate, yiddish: ״פּרעדיקאַט, module: Foundation, arguments: english, arguments-task: "0100"}
+  - {english: Query, yiddish: ״אָנפֿרעג, module: SwiftData}
+  - {english: State, yiddish: ״צושטאַנד, module: SwiftUI}
+# Dictionary 5 (docs/bibliotek-generator.md §12): the macros the example apps use. Every entry of
+# `macros:` is a fallback: B→C writes the English name. The entries of `library-macros:` (task 0227,
+# §12.1c) are the macros ביבליאָטעק declares under their Yiddish name: B→C keeps the name, and
+# `arguments-task` is the task of the English arguments only. `Query(sort:)` stays in `macros:` and
+# applies only where dictionary 2 has no `Query` initializer taking the Yiddish labels (§12.3). Yiddish names are the words of the lexicon (canonical or
 # suggested), as the generator converts the same English names. Tasks: 0098 (macro),
 # 0100 (macro-argument).
 # The sections attributes, builtin-labels, tuple-labels and implicit-names (W09, D-0082 items 6 and 8;

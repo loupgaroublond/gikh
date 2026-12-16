@@ -475,6 +475,7 @@ symbols:
   - {namespace: Swift.Unicode.Scalar.Properties, english: isDefaultIgnorableCodePoint}
   - {namespace: Swift.Unicode.Scalar.Properties, english: isWhitespace}
   - {namespace: SwiftData, english: FetchDescriptor}
+  - {namespace: SwiftData, english: Model}
   - {namespace: SwiftData, english: ModelConfiguration}
   - {namespace: SwiftData, english: ModelContainer}
   - {namespace: SwiftData, english: ModelContext}

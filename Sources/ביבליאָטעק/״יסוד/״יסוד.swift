@@ -1728,3 +1728,7 @@ extension Swift::StringProtocol {
         self.trimmingCharacters(in: set)
     }
 }
+
+@available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+@freestanding(expression)
+public macro ״פּרעדיקאַט<each Input>(_ body: (repeat each Input) -> Swift::Bool) -> Foundation::Predicate<repeat each Input> = #externalMacro(module: "FoundationMacros", type: "PredicateMacro")

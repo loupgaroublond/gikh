@@ -306,3 +306,30 @@ extension SwiftUI::Scene {
         self.modelContainer(container)
     }
 }
+
+@available(swift 5.9)
+@available(macOS 14, iOS 17, tvOS 17, watchOS 10, *)
+@attached(member, conformances: Observation::Observable, SwiftData::PersistentModel, Swift::Sendable, names: named(_$backingData), named(persistentBackingData), named(schemaMetadata), named(init), named(_$observationRegistrar), named(_SwiftDataNoType), named(access), named(withMutation))
+@attached(memberAttribute)
+@attached(extension, conformances: Observation::Observable, SwiftData::PersistentModel, Swift::Sendable)
+public macro ״מאָדעל() = #externalMacro(module: "SwiftDataMacros", type: "PersistentModelMacro")
+
+@available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+@attached(accessor)
+@attached(peer, names: prefixed(`_`))
+public macro ״אָנפֿרעג() = #externalMacro(module: "SwiftDataMacros", type: "QueryMacro")
+
+@available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+@attached(accessor)
+@attached(peer, names: prefixed(`_`))
+public macro ״אָנפֿרעג<Value, Element>(פֿילטרירן filter: Foundation::Predicate<Element>? = nil, סאָרטירן keyPath: Swift::KeyPath<Element, Value>, סדר order: Foundation::SortOrder = .forward, טראַנזאַקציע transaction: SwiftUICore::Transaction? = nil) = #externalMacro(module: "SwiftDataMacros", type: "QueryMacro") where Value : Swift::Comparable, Element : SwiftData::PersistentModel
+
+@available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+@attached(accessor)
+@attached(peer, names: prefixed(`_`))
+public macro ״אָנפֿרעג<Value, Element>(פֿילטרירן filter: Foundation::Predicate<Element>? = nil, סאָרטירן keyPath: Swift::KeyPath<Element, Value?>, סדר order: Foundation::SortOrder = .forward, טראַנזאַקציע transaction: SwiftUICore::Transaction? = nil) = #externalMacro(module: "SwiftDataMacros", type: "QueryMacro") where Value : Swift::Comparable, Element : SwiftData::PersistentModel
+
+@available(iOS 17.0, macOS 14.0, tvOS 17.0, watchOS 10.0, *)
+@attached(accessor)
+@attached(peer, names: prefixed(`_`))
+public macro ״אָנפֿרעג<Element>(פֿילטרירן filter: Foundation::Predicate<Element>? = nil, סאָרטירן descriptors: [Foundation::SortDescriptor<Element>] = [], טראַנזאַקציע transaction: SwiftUICore::Transaction? = nil) = #externalMacro(module: "SwiftDataMacros", type: "QueryMacro") where Element : SwiftData::PersistentModel

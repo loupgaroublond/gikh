@@ -3198,3 +3198,11 @@ extension SwiftUICore::ZStack {
         self.init(alignment: alignment, content: content)
     }
 }
+
+@attached(accessor, names: named(init), named(get), named(set))
+@attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`))
+public macro ״צושטאַנד() = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
+
+@attached(accessor, names: named(init), named(get), named(set))
+@attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`))
+public macro ״צושטאַנד<Value>(אָנפֿאַנגיק־װערט initialValue: Value) = #externalMacro(module: "SwiftUIMacros", type: "StateMacro")
