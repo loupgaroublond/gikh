@@ -347,19 +347,30 @@ enum ModelRules {
 
         // The inserted texts, once every rename is known: the alias after each model's closing
         // brace, the forwarder after each persisted property's declaration.
-        func modeC(_ node: some SyntaxProtocol) -> String {
+        /// The Mode C text of `node`, and a report row for each English name a rule wrote in it.
+        func modeC(_ node: some SyntaxProtocol) -> (text: String, reports: [ModeCPlan.Insertion.Report]) {
             let tokens = Array(node.tokens(viewMode: .sourceAccurate))
             var text = ""
+            var reports: [ModeCPlan.Insertion.Report] = []
             for (position, token) in tokens.enumerated() {
                 if position > 0 { text += token.leadingTrivia.description }
                 if let index = file.index(of: token), let rewrite = current.rewrites[index] ?? plan.rewrites[index] {
                     text += rewrite.text
+                    if rewrite.kind == .fallback {
+                        reports.append(
+                            ModeCPlan.Insertion.Report(
+                                english: rewrite.text, yiddish: file.tokens[index].text, fallbackClass: rewrite.fallbackClass,
+                                task: rewrite.task))
+                    }
                 } else {
                     text += token.text
                 }
                 if position < tokens.count - 1 { text += token.trailingTrivia.description }
             }
-            return text
+            return (text, reports)
+        }
+        func report(_ english: String, _ yiddish: String) -> ModeCPlan.Insertion.Report {
+            ModeCPlan.Insertion.Report(english: english, yiddish: yiddish, fallbackClass: ModelNames.fallbackClass, task: ModelNames.task)
         }
         func insert(after token: TokenSyntax, _ insertion: ModeCPlan.Insertion) {
             guard let index = file.tokenIndex(endingAt: token) else { return }
@@ -383,7 +394,7 @@ enum ModelRules {
                 after: model.node.memberBlock.rightBrace,
                 ModeCPlan.Insertion(
                     text: "; \(access)typealias \(model.yiddish) = \(ascii)", kind: .text, fallbackClass: ModelNames.fallbackClass,
-                    task: ModelNames.task, reports: [(ascii, model.yiddish)]))
+                    task: ModelNames.task, reports: [report(ascii, model.yiddish)]))
             for property in model.properties {
                 guard let index = file.index(of: property.name), current.rewrites[index] == nil,
                     let entry = table.properties[name]?[Array(property.yiddish.unicodeScalars)],
@@ -391,14 +402,19 @@ enum ModelRules {
                     let last = property.declaration.lastToken(viewMode: .sourceAccurate)
                 else { continue }
                 plan.rewrite(index, to: entry.ascii, in: file, fallbackClass: ModelNames.fallbackClass, task: ModelNames.task)
-                let modifiers = property.declaration.modifiers.map { modeC($0) + " " }.joined()
+                let modifiers = property.declaration.modifiers.map { modeC($0) }
+                let typeText = modeC(type)
                 let text =
-                    "; \(modifiers)var \(property.yiddish): \(modeC(type)) { get { \(entry.ascii) } set { \(entry.ascii) = newValue } }"
+                    "; \(modifiers.map { $0.text + " " }.joined())var \(property.yiddish): \(typeText.text) { get { \(entry.ascii) } set { \(entry.ascii) = newValue } }"
                 insert(
                     after: last,
                     ModeCPlan.Insertion(
                         text: text, kind: .text, fallbackClass: ModelNames.fallbackClass, task: ModelNames.task,
-                        reports: [(entry.ascii, property.yiddish), (entry.ascii, property.yiddish), ("newValue", property.yiddish)]))
+                        reports: modifiers.flatMap(\.reports) + typeText.reports
+                            + [
+                                report(entry.ascii, property.yiddish), report(entry.ascii, property.yiddish),
+                                report("newValue", property.yiddish),
+                            ]))
             }
         }
         return plan

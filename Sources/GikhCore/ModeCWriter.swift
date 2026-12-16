@@ -77,7 +77,7 @@ enum ModeCWriter {
             for report in insertion.reports {
                 uses.append(
                     FallbackUse(
-                        line: at.line, column: at.column, fallbackClass: insertion.fallbackClass, task: insertion.task,
+                        line: at.line, column: at.column, fallbackClass: report.fallbackClass, task: report.task,
                         english: report.english, yiddish: report.yiddish))
             }
             emit(insertion.trailing, kind: nil, at: at, gikhText: "")
@@ -439,8 +439,15 @@ struct ModeCPlan {
         var fallbackClass = ""
         var task = ""
         /// The English names written inside `text` (an inserted text of several tokens, task 0214),
-        /// each reported under `fallbackClass` with the Yiddish name it stands for.
-        var reports: [(english: String, yiddish: String)] = []
+        /// each reported with the Yiddish name it stands for, its class and its task.
+        var reports: [Report] = []
+
+        struct Report {
+            var english: String
+            var yiddish: String
+            var fallbackClass: String
+            var task: String
+        }
     }
 
     /// Word token index → its rewrite.
