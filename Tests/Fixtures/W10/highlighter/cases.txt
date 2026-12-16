@@ -1,0 +1,70 @@
+case fmt-line: a line as gikh fmt writes it: RLM, indentation, RLI … PDI
+«RLM»    «RLI»«kw:let» א = 1«PDI»
+case design-example: the design doc's example line, with an untranslated name in LRI … PDI and a string in FSI … PDI
+«RLM»«RLI»«kw:let» א = «LRI»Locale«PDI»(«FSI»"קענונג: קאָד"«PDI»)«PDI»
+case function: keywords, names, type names and operators
+«kw:func» צאָל(א: ״גאַנץ) -> ״גאַנץ { «kw:return» א }
+case self: Self and self are keywords; the names after them are names
+«kw:Self».א = «kw:self».ב
+case types: type names begin with ״; brackets and an optional's ? are punctuation
+«kw:let» ב: [״שטריקל: ״גאַנץ]? = «kw:nil»
+case latin: an untranslated English name: capitalised is a type name, otherwise a name
+«LRI»SwiftUI«PDI» «LRI»locale«PDI»
+case english-keyword: an English keyword spelling is not a Mode B keyword
+«LRI»let«PDI» = 1
+case line-comment: a line comment runs to the line end; keywords, strings and markers inside it are comment
+א = 1 // הערה: «kw:let» "ניט" 2«PDI»
+case doc-comment: a doc comment, then code on the next line
+/// באַשרײַבונג
+«kw:let» א
+case block-comment: a block comment nests
+/* א /* ב */ ג */ ד
+case unterminated-block: an unterminated block comment colours the rest of the text, across lines
+א /* ב
+ג
+case interpolation: a string with an interpolation: its delimiters are punctuation, its inside is code
+«kw:return» «FSI»"א /(ב + 1) ג"«PDI»
+case nested-interpolation: parentheses inside an interpolation, and a string inside an interpolation
+"/(א(ב)) /("ג") ד"
+case escapes: escapes are string text; a slash not before ( is string text
+"א \"ב\" \\ /n"
+case raw-string: in a raw string, /( is text and /#( opens an interpolation; a lone quote does not close it
+#"א "ב" /(ג) /#(ד)"#
+case multiline-string: a multi-line string with quotes and an interpolation inside
+"""
+א "ב" /(ג)
+"""
+case unterminated-string: a single-line string stops at the line end
+"א ב
+ג
+case crlf: CR LF ends a line, for names and for a single-line string
+א«CR»«LF»ב«CR»«LF»"ג«CR»«LF»ד
+case numbers: decimal, hexadecimal, exponents, underscores, binary
+12.5 0x1F 1e-3 0x1p-3 1_000 0b101
+case tuple-index: a tuple index is not a fraction; a dot before a name is not a fraction either
+א.0.1 1.ב
+case operators: operator runs, range and dot operators, optional chaining
+א += ב ?? ג..<ד ... ה?.ו ! ז
+case slashes: Mode B's \ is division; / in code is a key path
+א \ ב / ג /.ד /״זאַך.ה
+case pound: # keywords are one keyword; # before another word is punctuation
+«kw:#if» א
+«kw:#endif» #פֿײַל #״זאַך
+case regex: extended regex literals, on one line and across lines, are string
+#/א+\d/# #/
+ב
+/#
+case backticks-dollar: backticked names, $-names and a $ inside a word are names
+`«kw:let»` $0 $א א$ב
+case keyword-prefix: a word that only begins with a keyword is not a keyword; ״זיך$ב is one word
+«kw:let»ן «kw:Self»$ב
+case interpolation-keywords: keywords inside an interpolation are keywords
+"/(א ? «kw:true» : «kw:false»)"
+case attribute: @ is punctuation, the attribute's name (with ״) is a type name
+@״מצב «kw:var» א = 0
+case closing-brace: an fmt line holding only a closing brace
+«RLM»        «RLI»}«PDI»
+case marker-in-string: a marker inside a string is string text
+«FSI»"א«RLM»ב"«PDI»
+case blank: whitespace only gives no token
+  «TAB»
