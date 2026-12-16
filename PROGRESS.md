@@ -221,6 +221,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0227 (opus) | the one independent review of task 0227 (delivered: 28 of 28 locked tests green, English names 214 to 155, a proposed lock change of `sil_parity.py` and the expansion script) | `.worktrees/rev0227` | 2026-12-16 |
+| crashes (opus) | the second lane, for the screen: the cause of the two crashes found at the screen (task 0178: the Yiddish swiftdata app aborts at launch; task 0233: the viewer aborts when a second file is selected); diagnosis and a proposed fix, no product code changed | `.worktrees/t0224` | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
 
