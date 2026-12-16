@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # name: refuses files that hold anything private: the account name, the home path, the git user's name or email, the host name, any email address outside an allow list, UUIDs (session ids), per-user temporary paths, any /Users/<x> or /home/<x> path
-# docs/release.md §4.3. Used by collect-acceptance.sh (after collecting), WR.5 (the public documents
+# docs/release.md §4.1. Used by collect-acceptance.sh (after collecting), WR.5 (the public documents
 # and evidence/WR) and WR.7 (the release tree).
 #
 #   python3 -I scripts/release/privacy-scan.py [--root <dir>] <path>...

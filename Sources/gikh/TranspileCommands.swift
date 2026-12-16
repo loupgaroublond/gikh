@@ -187,6 +187,7 @@ private func setup(_ options: TranspileOptions) -> Setup? {
     var projectFile: URL?
     var projectText: String?
     if let directory = options.project {
+        warnOnVersionSkew(project: absoluteURL(directory))
         let file = absoluteURL(directory).appendingPathComponent(ProjectDictionary.fileName)
         projectFile = file
         if FileManager.default.fileExists(atPath: file.path) {
@@ -218,6 +219,38 @@ private func setup(_ options: TranspileOptions) -> Setup? {
         bibliotek: compiled ? CompiledBibliotek.manifest.dictionaryEntries : [], project: project,
         macrosAndSelectors: compiled ? CompiledBibliotek.macrosAndSelectors.map(\.entry) : [], spellings: spellings)
     return Setup(dictionaries: dictionaries, module: options.module ?? "Main", projectFile: projectFile, projectText: projectText)
+}
+
+/// Warns, and only warns, when the project pins a Gikh package version other than this `gikh`'s
+/// (docs/release.md §1.4, review F7). The build runs the package's own `gikh`, whose fmt form and
+/// lexicon decide what builds; a `gikh` of another version may write files that build differently.
+/// Looks at `Package.resolved` in the project directory and in its Xcode projects and workspaces.
+private func warnOnVersionSkew(project: URL) {
+    let fileManager = FileManager.default
+    var candidates = [project.appendingPathComponent("Package.resolved")]
+    for name in (try? fileManager.contentsOfDirectory(atPath: project.path)) ?? [] {
+        if name.hasSuffix(".xcodeproj") {
+            candidates.append(project.appendingPathComponent(name + "/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"))
+        } else if name.hasSuffix(".xcworkspace") {
+            candidates.append(project.appendingPathComponent(name + "/xcshareddata/swiftpm/Package.resolved"))
+        }
+    }
+    for file in candidates {
+        guard let data = fileManager.contents(atPath: file.path),
+            let json = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+            let pins = (json["pins"] ?? (json["object"] as? [String: Any])?["pins"]) as? [[String: Any]]
+        else { continue }
+        for pin in pins where ((pin["identity"] ?? pin["package"]) as? String)?.lowercased() == "gikh" {
+            guard let version = (pin["state"] as? [String: Any])?["version"] as? String,
+                version != GikhCore.version
+            else { continue }
+            printError(
+                "gikh: warning: \(file.path) pins the Gikh package \(version), but this gikh is \(GikhCore.version); "
+                    + "the build uses the package's own gikh, and the two may disagree on the fmt form or the lexicon. "
+                    + "Use gikh \(version), or move the pin to \(GikhCore.version).")
+            return
+        }
+    }
 }
 
 private func describe(_ error: ABError, file: String) -> String {

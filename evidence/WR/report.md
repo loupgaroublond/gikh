@@ -3,6 +3,32 @@
 Task 0192; design in `docs/release.md`. Written by the WR lane (claude-opus-5-5), 2026-12-15.
 Nothing was published. Everything below was proven on this machine.
 
+## 0. Corrections after the review (2026-12-15)
+
+The independent review (`evidence/WR/review.md`) found statements here that were or became false.
+What is true now (the fix lane's report: `evidence/WR/fix-report.md`):
+
+- **"WR.1 to WR.5 pass" stopped being true** when the acceptance evidence was committed
+  (`834666b0`): WR.5 failed on the committed `tmux.log`, which held garbled forms of the account
+  name. That file had also been edited by hand after collection (the exact account name replaced),
+  which its commit did not say. `tmux.log` and `transcript.jsonl` are now removed; the collector
+  commits no raw transcript, derives `facts.json` instead, and refuses private data. At the fix
+  lane's tip WR.5, WR.6 and WR.7 pass (`evidence/WR/fix-run.log`); WR.1 to WR.3 were not re-run
+  there, and WR.4 was not run (the acceptance run's `gikh` is still installed).
+- **WR.6 could have passed a run that cheated or failed** (review F5). It now requires a clean
+  rebuild of the five programs from the committed sources, Homebrew facts read at collection time,
+  and zero reads of this repository or of the package checkout's `Examples/` and other internal
+  directories across all five session transcripts.
+- **§3 item 5: `gikh compile` from Homebrew is broken, not untested**: any program importing a
+  wrapper module fails with `no such module`. `docs/install.md` §6 now says so, and `gikh compile`
+  prints a second note saying what works instead.
+- **§5: the released tree is no longer every tracked file.** `local-release.sh` makes a separate
+  release repository of 109 files (the package, plugin and wrapper library); see the fix report.
+- **C1 "no version check exists anywhere"**: `gikh to-yiddish`/`to-english`/`to-hybrid` with
+  `--project` now warn when the project pins another package version.
+- **C9**: the repository-read count now covers every session transcript and the package
+  checkout's `Examples/`, `evidence/`, `Tests/`, `tasks/` and `DECISIONS.md`.
+
 ## 1. What is done and what proves it
 
 | Deliverable | Files | Proven by |
@@ -16,7 +42,7 @@ Nothing was published. Everything below was proven on this machine.
 | Public install instructions, with four tokens filled per release | `docs/install.md`, `scripts/release/render-install.sh` | WR.4 renders it; WR.5 checks it names exactly the 12 wrapper products and no token is left |
 | The product spec of the five programs | `docs/release-acceptance-spec.md` | WR.5: no Hebrew-script character, no example source file name, no `Examples/`, no home path |
 | The acceptance launcher and collector | `scripts/release/acceptance.sh`, `scripts/release/collect-acceptance.sh` | not run (the orchestrator starts the run); the collector was tried on a made-up run directory |
-| The checks and their runner | `scripts/release/check.sh`, `scripts/release/checks/WR.1.sh` … `WR.6.sh`, `scripts/release/proof-build.sh` | `evidence/WR/proof-run.log`: WR.1–WR.5 PASS in one run |
+| The checks and their runner | `scripts/release/check.sh`, `scripts/release/checks/WR.1.sh` … `WR.6.sh`, `scripts/release/proof-build.sh` | `evidence/WR/proof-run.log`: WR.1–WR.5 PASS in one run at `4446555c` (WR.5 later failed: §0) |
 
 WR.6 fails until the acceptance run is collected (it says so).
 
@@ -73,7 +99,7 @@ in the detached tmux session `gikh-acceptance` in `work/`, and logs the pane to 
 4. **SwiftPM needs `sources: ["."]`** in a target whose only sources are `.gikh` files; without it,
    SwiftPM builds nothing and only warns. Documented; not changeable from the plugin.
 5. **`gikh compile` from Homebrew** looks for ביבליאָטעק next to the tool, where a Homebrew install
-   has none. Not tested and not documented; single-file builds go through a package for now.
+   has none. (Corrected in §0: it is broken for any program that imports a wrapper module.)
 6. **Disk:** the machine had about 14 GB free. Each project's first build compiles `gikh` and
    swift-syntax: about 0.5 GB for the SwiftPM proof; five Xcode projects in the acceptance run will
    need a few GB, plus the Homebrew build (removed after install).
@@ -107,8 +133,8 @@ Every difference is a value given to a script, not an edit of a document:
 | tap | `brew tap gikh-local/gikh <dir>/homebrew-gikh` (WR.4 uses `gikh-wrcheck/gikh`) | `brew tap <owner>/gikh` from a public `homebrew-gikh` repository |
 | install instructions | `render-install.sh` with the local `release.env` | the same script with a `release.env` of the public values |
 
-The released tree is every tracked file, `evidence/` included (about 36 MB); excluding
-`evidence/` and `Examples/` from the published package is a possible later choice.
+The released tree was every tracked file, `evidence/` included (about 36 MB). Superseded (§0): the
+release is now a separate trimmed repository.
 
 ## 6. What the user decides and does to publish
 

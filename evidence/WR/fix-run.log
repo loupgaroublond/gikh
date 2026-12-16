@@ -67,3 +67,28 @@ NOTE: the release has no LICENSE; choosing one is the user's decision (evidence/
 privacy-scan.py: 109 file(s) scanned, nothing private found
 the release is trimmed, its tarball is its tag, and it holds nothing private
 ```
+
+## swift test (Sources/gikh changed), 2 min 11 s
+```
+✘ Suite T0157_1_ProtocolStatics
+✘ Suite T0157_2_ProtocolStaticsRun
+✘ Suite T0157_3_Forms
+✘ Suite T0157_4_Library
+✘ Suite T0158_1_ModifyAccessors
+✘ Suite T0158_2_ModifyRun
+✘ Suite T0158_3_Library
+✘ Test run with 1154 tests in 166 suites failed after 110.890 seconds with 76 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)
+failing tests: 21, all in T0157_* and T0158_* (red by design)
+```
+
+## scripts/release/check.sh WR.1 WR.2 WR.3 WR.5 WR.6 WR.7 at the end (6 min 20 s)
+```
+PASS WR.1
+PASS WR.2
+PASS WR.3
+PASS WR.5
+PASS WR.6
+PASS WR.7
+```

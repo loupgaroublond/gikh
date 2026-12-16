@@ -419,6 +419,14 @@ func compile(_ arguments: [String]) -> Int32 {
         notLinkedNote =
             "gikh: note: \(BibliotekLibrary.module) is not linked: no built library next to gikh\(place); "
             + "\(remedy), or pass --bibliotek <dir>"
+        // An installed gikh (Homebrew) is not in a package's build directory and has no library;
+        // say what works there instead (review F6).
+        if let tool = BibliotekLibrary.toolDirectory, !tool.path.contains("/.build/") {
+            notLinkedNote! +=
+                "\ngikh: note: this gikh is not in a Gikh package's build directory (as when installed with "
+                + "Homebrew), so 'gikh compile' has no wrapper library here; build programs that use the "
+                + "wrapper modules with SwiftPM or Xcode and GikhPlugin instead (docs/install.md §3, §4)"
+        }
     }
 
     // Only files in build form are built; then the prepass over all of them, then each file.

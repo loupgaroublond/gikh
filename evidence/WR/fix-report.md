@@ -4,7 +4,10 @@ The independent review (`evidence/WR/review.md`, verdict APPROVE WITH CHANGES) a
 before the release work can merge. This lane makes them. Each item below says what changed, which
 run proves it, what is not done, and what the user must decide. Paths use `~` for the home directory.
 
-Status: in progress.
+Status: items 1 to 6 done. At the tip, WR.1, WR.2, WR.3, WR.5, WR.6 and WR.7 pass and `swift test`
+fails exactly the 21 tests of `T0157_*`/`T0158_*` (red by design); WR.4 was not run (it installs
+with Homebrew and refuses while the acceptance run's `gikh` is installed). All runs:
+`evidence/WR/fix-run.log`.
 
 ## 1. Privacy of the collected evidence
 
@@ -122,10 +125,86 @@ There is none, and this lane did not choose one. WR.7 reports its absence as a N
 then says "See LICENSE"; today it says "No license has been chosen yet". The formula has no
 `license` stanza either. **The user must choose a license before anything is published.**
 
-## 5. Docs
+## 5. Docs, the version-skew warning, `gikh compile`
 
-Not started.
+**`evidence/WR/report.md`**: a new §0, "Corrections after the review": WR.5 failed at the tip
+after the evidence commit; the committed `tmux.log` had been edited by hand; WR.6 could have
+passed a bad run; `gikh compile` from Homebrew is broken, not untested; the release is trimmed now;
+C1 and C9 changed. The stale lines point to §0.
+
+**`docs/install.md`** (what the review found a stranger is not told):
+- §2: start from an empty directory; keep the English sources outside the build's source
+  directories; the output directory per layout (`Sources/hello/` for SwiftPM, `Sources/` for
+  XcodeGen; review F10.1); what `--project` really does (reads the project dictionary, adds
+  entries only when needed, cannot give new words; F10.2); `--module` is required with it.
+- §3 and §4: every setting and flag with its reason (`sources: ["."]`, `plugins:`, `platforms:`,
+  `sources`/`buildPhase`, `EXCLUDED_SOURCE_FILE_NAMES`, `buildToolPlugins`,
+  `ENABLE_USER_SCRIPT_SANDBOXING`, the ad-hoc signing settings, `GENERATE_INFOPLIST_FILE`,
+  `SWIFT_VERSION`, `-skipPackagePluginValidation` and the trust prompt in the Xcode window
+  (F10.5; described from Xcode's behaviour, not tried here: no GUI), `-derivedDataPath`).
+- §5: a column with what each module brings, and what to do about `unable to resolve module
+  dependency: '_<name>'` (F10.3). Taken from `Package.swift`'s target dependencies.
+- §6: measured first-build times (F10.7); the English-name workaround now says it does not
+  survive a reconversion; `gikh compile` from Homebrew does not work for programs importing a
+  wrapper module (F6).
+- New §7 "Known limits": `main` of a custom entry point, `CodingKeys`, ArgumentParser option names
+  (with `customLong`/`customShort`, which must stay English too), SwiftData `@Model` names; the
+  wrapper gaps and the English-name workaround; that a `to-english`/`to-yiddish` round trip undoes
+  it; own names must be lexicon words.
+- Requirements: Xcode 27.2 or later, tested with 27.3; the formula now says 27.2 as well (it said
+  27.0; F10.6).
+
+**The version-skew warning** (review F7; the user's warn-only rule). A cheap, honest place exists:
+`gikh to-yiddish`, `to-english` and `to-hybrid` with `--project <dir>` read `Package.resolved` in
+`<dir>` and in its `.xcodeproj`/`.xcworkspace`, and when the pin of the package `gikh` differs from
+`GikhCore.version` print one `gikh: warning: … pins the Gikh package X, but this gikh is Y; …`
+line. Warn only; the exit status does not change (`Sources/gikh/TranspileCommands.swift`).
+Tried in a scratch project: a pin of 0.0.9 warned, a pin of 0.1.0 did not. Not covered (open):
+`gikh fmt`, `verify` and the rest (no project directory), and projects never resolved.
+
+**`gikh compile`'s hint** (F6). Its note still names `swift build --product ביבליאָטעק`: the locked
+check W04.11 (B2, C1) requires exactly that text, so changing it needs the lock process (with C3,
+the umbrella's removal). Instead, when the running `gikh` is not inside a package's `.build/`
+(as with Homebrew), a second note says that `gikh compile` has no wrapper library there and
+to build with SwiftPM or Xcode and GikhPlugin (`Sources/gikh/BuildCommands.swift`). Tried with a
+copy of `gikh` outside `.build/`: both notes print. W04.11's greps still match (an extra line).
+
+`swift test` after these changes: 1154 tests, 21 fail, all in `T0157_*`/`T0158_*`.
 
 ## 6. docs/release.md
 
-Not started.
+Updated for all of the above: the release repository (new §1.5), the formula's sha256, versions
+and the warning (§1.4), the user project and writing loop (§2), the install page (§3), the
+derived evidence and privacy (§4, §4.1), the checks table with WR.5 to WR.7 and
+`release-build-proof.sh` (§5), the choices (§6: C1 and C9 revised; new C10 to C15), and the
+local-versus-real table (§7).
+
+## Files to lock (through the lock process)
+
+All new or changed files under `scripts/release/` show as "file is not locked" in
+`python3 -I scripts/testlock.py verify` and nothing else does: `acceptance.sh`, `check.sh`,
+`checks/WR.1.sh` to `WR.7.sh`, `collect-acceptance.sh`, `local-release.sh`, `privacy-scan.py`,
+`proof-build.sh`, `release-build-proof.sh`, `render-install.sh` (15). Also, as the review asks,
+the fixtures `evidence/WR/proof/` (they live outside the locked trees). As the review noted, the
+checks were written by the lane that wrote the code; this lane also wrote WR.7 and rewrote WR.6.
+
+## What is not done
+
+- WR.4 was not run (needs `collect-acceptance.sh <run> --cleanup` first, then
+  `scripts/release/check.sh WR.4`); it would now install the trimmed release.
+- Not this lane: the transpiler defects (silent `main`, `CodingKeys`, option names, the `@Model`
+  crash, wrapper gaps), the umbrella's removal, GUI screenshots, publishing, recording C1 to C15
+  in `DECISIONS.md`, locking, the rebase onto `beaa1731`.
+- `gikh compile` and the internal subcommands are still in the public help (F6, C15).
+- The commit `834666b0` in this repository's history still holds the old `tmux.log`. The release
+  repository keeps it from being published; this repository's history must not be published.
+
+## Decisions for the user
+
+1. **A LICENSE** (C13): none exists; nothing can be published without one. The formula then
+   gets a `license` stanza.
+2. **The release repository** (C11): where it is hosted and under which name; its history holds
+   only release commits generated by `local-release.sh`.
+3. Whether the version-skew warning's place (C10) is enough, or `fmt`/`verify` should look for a
+   project too.
+4. The Xcode requirement (C14): 27.2 is stated; only 27.3 has been tested.
