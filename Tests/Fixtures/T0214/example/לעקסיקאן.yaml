@@ -1,0 +1,11 @@
+format: 1
+names:
+  - namespace: Library
+    english: ReadingStatus
+    yiddish: ״לײענונג־סטאַטוס
+  - namespace: Library
+    english: reading
+    yiddish: לײענונג
+  - namespace: Library.Book
+    english: readingSummary
+    yiddish: לײענונג־רעזומע

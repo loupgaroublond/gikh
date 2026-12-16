@@ -1,0 +1,20 @@
+format: 1
+names:
+  - namespace: Library
+    english: Author
+    yiddish: ״מחבר
+  - namespace: Library
+    english: Book
+    yiddish: ״בוך
+  - namespace: Library.Author
+    english: name
+    yiddish: נאָמען
+  - namespace: Library.Author
+    english: books
+    yiddish: ביכער
+  - namespace: Library.Book
+    english: title
+    yiddish: טיטל
+  - namespace: Library.Book
+    english: author
+    yiddish: מחבר
