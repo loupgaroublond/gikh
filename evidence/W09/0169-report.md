@@ -165,3 +165,47 @@ LOCK fails in the trial copy by design (the 10 changed or new files are not re-l
 The hidden cli line (§1.1) stays hidden after the patch. The patch adds no comparison of the extension's module.
 cli TextStatistics:44 is only visible through the key-path report. Closing that blind spot of `sil_parity.py` would
 be a further lock change, which I did not make.
+
+## 5. Checks (workspace head, without the proposed lock change)
+
+`swift test`: 1329 tests in 190 suites, all pass (`evidence/W09/0169-tests-all.log`). That is the 1319 of the base
+plus the 10 of T0169. Each check below was run with `NO_COLOR=1 GIKH_MODE_A_DIR=<main>/.mode-a scripts/check.sh --only <ID>`.
+
+| Check | Before (base 0de3e9cb) | After (workspace head) | With the proposed lock change (trial) |
+|---|---|---|---|
+| W09c.11 | FAIL (WeatherStore:74 unlisted) | FAIL (the same; B→C output unchanged) | PASS |
+| W09a.11 | PASS | PASS | PASS |
+| W09b.11 | PASS (0184 lock) | not rerun: B→C output unchanged | PASS |
+| W09d.11 | PASS (0184 lock) | not rerun: B→C output unchanged | PASS |
+| W09e.11 | PASS (0184 lock) | not rerun: B→C output unchanged | PASS |
+| W09a.10–W09e.10 | PASS | PASS (all five; fallback reports byte-identical) | not affected |
+| W09a.8 | PASS | PASS | not affected |
+| W09c.3 | PASS | PASS | not affected |
+| W09.14 | PASS | not rerun (scripts unchanged) | PASS (3 new cases) |
+| LOCK | PASS | FAIL: only `Tests/GikhCoreTests/T0169_1_KeyPathWrapperReport.swift` and `scripts/test-counts/T0169` are not locked yet (the orchestrator locks them) | FAIL by design in the trial copy |
+
+The "before" column comes from my baseline runs of W09c.11 and W09a.11. The other "before" entries are the state
+the 0184 lock change recorded; I did not rerun them at the base.
+
+Incident (explained, so not in `evidence/spurious/`): a first run of W09e.10 printed PASS and then "this check
+changed files in the working tree". I had edited this report and split a commit with jj while the check ran. I
+reran it on a clean tree and it passed.
+
+`python3 -I scripts/testlock.py verify` at the head reports 2 problems, both "file is not locked" for the two new
+test files above. After the orchestrator locks them, the result should end in "locked file(s) verified". I did
+not run `testlock.py add`, as instructed.
+
+## 6. Change ids (jj, workspace t0169)
+
+- `pypluzsx` tests (Tests/ only), `wmskyonm` test count, `yynowpyk` implementation and docs, `puvytmts`
+  report, R7, the proposed lock change and task 0226.
+
+## 7. Not verified, open
+
+- W09b/d/e.11 were not rerun at the workspace head. B→C's Mode C text is unchanged, which I checked by comparing
+  the fallback reports and by the unchanged rule code path. A component that is reported only gains a report row.
+- The guard in `sil_parity.py` is checked on charts (both SILs) and on the made-up fixture. It is not checked
+  against SIL shapes it has not seen. Any other shape refuses the kind, so the check fails loudly.
+- The blind spot of §1.1: `sil_parity.py` does not compare the module of an extension member (`(extension):`).
+  It is a candidate for a separate lock change.
+- DECISIONS.md: the orchestrator writes the ruling (KEYPATH-AS-FUNCTION, the report, task 0226).
