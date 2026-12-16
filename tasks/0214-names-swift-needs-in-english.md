@@ -23,3 +23,5 @@ closed_reason = ""
 ## Notes
 
 D-0163.
+
+2026-12-16: now the cause of a failing check (W09d.8, the swiftdata app aborts at launch; `evidence/W09/0178/diagnosis.md`, D-0179). The `@Model` part comes first and must cover stored property names as well as type names; the ASCII name is the user's question L1 (default: the English name where the names table has one, else a fixed ASCII spelling).

@@ -31,3 +31,5 @@ part of the single edit of task 0223), or only the Yiddish build.
   re-pin), with a test in the viewer's self-test or a W10 step that fails before and passes after. If only the
   Yiddish build aborts: the difference found and filed against the transpiler or the library.
 - W09e.9 passes (five screenshots), and W10.4 and W10.5 still pass.
+
+2026-12-16: diagnosed (`evidence/W10/0233/diagnosis.md`, D-0179 item 5). The title's reading does not hold: the abort comes at the third pane (row 5), in the English original as well, in a window 900 pt wide: the panes' minimum widths (260 pt, up to four) do not fit. Fix: one line of the original (`minWidth: 120`), tested in scratch; it goes into the single edit of task 0223 together with a step that adds three panes.

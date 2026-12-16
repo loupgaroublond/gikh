@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (0/**4**) | (1/**23**) |
 | checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
-| design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
+| design | (11/**62**) | (0/**0**) | (1/**2**) | (12/**64**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(12/**127**)* | *(3/**32**)* | *(2/**18**)* | *(17/**177**)* |
+| *All* | *(13/**128**)* | *(3/**32**)* | *(2/**18**)* | *(18/**178**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0177 by `tools/decisions_table.py`.
-In effect: 135 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0179 by `tools/decisions_table.py`.
+In effect: 136 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6009,3 +6009,43 @@ In effect: 135 fully, 33 partly, 9 not.
      in the table of `PROGRESS.md`.
   3. **Reported.** Status reports give both: the adjusted figure first, the count of checks
      after it.
+
+## D-0179 — SwiftData models: Mode C gives a `@Model` class and its stored properties ASCII names (tentative; question L1)
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentatively, on the diagnosis of task 0178 (`evidence/W09/0178/diagnosis.md`); the user decides question L1
+- **Tasks:** tasks/0178-*.md, tasks/0214-*.md, tasks/0233-*.md, tasks/0223-*.md
+- **Record:**
+  1. **The fact.** The Yiddish swiftdata app aborts at launch (check W09d.8, first run at the
+     screen on 2026-12-16): `NSUnknownKeyException`, "The key '״מחבר' is not defined for this
+     NSKnownKeysDictionary", thrown while Core Data builds its model, before any store is read.
+     Core Data's SQLite store does not take an entity or attribute name that is not ASCII (a
+     bare Objective-C program with the entity `Öther` aborts the same way); SwiftData takes
+     these names from the Swift class and stored-property names and has no way to give
+     another (`@Attribute(originalName:)` was tried: it still aborts). It is not a stale
+     store: the abort comes in memory and with a fresh store as well. Probe r4 of task 0172
+     was the same failure.
+  2. **The rule (tentative).** Mode B is unchanged and stays wholly Yiddish. In Mode C a
+     `@Model` class and each persisted stored property of it are written with an ASCII name,
+     at the declaration and at every use (key paths and `#Predicate` included), and a
+     `typealias` of the Yiddish name stands beside the class. This is a spelling the
+     framework forces, as D-0022 is for module names; it is reported in the fallback report
+     under its own class, not counted as a missing word.
+  3. **Which ASCII name (the user's call, L1).** Default: the English name where the
+     program's names table has one (the example apps do: an English and a Yiddish build then
+     read the same store), otherwise a fixed ASCII spelling of the Yiddish letters. The
+     alternative is the fixed spelling always.
+  4. **Consequences.** Task 0178 is diagnosed; its fix is task 0214, which must cover stored
+     property names as well as type names, tests first. W09d.8 and W09d.9 wait for it. The
+     count of English names in the swiftdata app's Mode C rises by the model names; W11's
+     figures are restated when it lands.
+  5. **The viewer's abort (task 0233) is another matter**, recorded here because it was found
+     in the same run: the ORIGINAL aborts the same way when a third pane is added in a window
+     900 pt wide (four panes of at least 260 pt do not fit; AppKit stops the endless
+     constraints pass). The fix is one line of the original (`minWidth: 120`), tested in a
+     scratch copy, and goes into the single edit of task 0223 with a step that adds three
+     panes. It is not a defect of the transpiler.

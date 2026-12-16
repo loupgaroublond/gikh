@@ -37,3 +37,5 @@ Lane: the app integrator, after 0224 and 0222.
 - W10.3 passes its colour-distance step (`colour-distance.txt`) and, in the GUI queue, its pixel step.
 - W10.3's harness step passes: `Harness/main.gikh` prints `ALL PASS` (the two edits above, from task 0222).
 - W08.1, W09e.1–W09e.7 and W09e.10–W09e.12 pass on the new head; W09e.8 and W09e.9 pass in the GUI queue.
+
+2026-12-16: the edit also takes: the pane minimum width (task 0233: the original aborts at a third pane in a 900 pt window), the English "Hide Sidebar" label, folders that do not expand from the keyboard, and the sidebar covering part of the second pane (`evidence/W10/0224-report.md`).

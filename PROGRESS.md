@@ -181,6 +181,7 @@ before that time use checks alone; both figures are given in status reports.
 | 2026-12-16T19:50Z | 151 | 237 | 64 % | First screen run of W10 (task 0224): W10.2 and W10.5 pass with the locked scripts as they are; five screenshots in `evidence/W10/screens/`, each looked at by the lane and four by the orchestrator (only the viewer's own window). W10.4 passes only with a proposed tuning of three locked files (folder rows are headings to the Accessibility API; arrow keys do not expand a folder), not yet reviewed, so not counted. W10.3 fails on the two known defects of task 0223; W10.1 part (b) needs the user. By checks alone: 151 of 167, 90 % |
 | 2026-12-16T20:00Z | 151 | 238 | 63 % | **Found at the screen, the total grows by one: the viewer aborts when a second file is selected in the sidebar** (task 0233, small until the cause is known; W09e.9 gets four of five screenshots and then the app is gone; a crash report both times). Row 4 of the viewer's steps works since task 0224. By checks alone: 151 of 167, 90 % |
 | 2026-12-16T20:25Z | 151 | 239 | 63 % | The step files of the screenshot checks corrected (`evidence/W09/screens-report.md`): W09b.9 now lacks only row 11 (the manual pinch, the user's), W09c.9 lacks rows 4 and 9 (chart selection follows the pointer; a hover step is needed: task 0234, one unit added). W09d.9 waits for task 0178, W09e.9 for task 0233. No check moved. By checks alone: 151 of 167, 90 % |
+| 2026-12-16T20:45Z | 151 | 239 | 63 % | Both crashes diagnosed (D-0179). The swiftdata app: Core Data takes no entity or attribute name that is not ASCII, so Mode C must give a `@Model` class and its stored properties ASCII names (task 0214, already counted as large; question L1). The viewer: the ORIGINAL aborts at a third pane in a 900 pt window; one line, in the edit of task 0223. No unit added or earned |
 
 ## English fallbacks left in the example apps
 
@@ -221,7 +222,6 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0227 (opus) | the one independent review of task 0227 (delivered: 28 of 28 locked tests green, English names 214 to 155, a proposed lock change of `sil_parity.py` and the expansion script) | `.worktrees/rev0227` | 2026-12-16 |
-| crashes (opus) | the second lane, for the screen: the cause of the two crashes found at the screen (task 0178: the Yiddish swiftdata app aborts at launch; task 0233: the viewer aborts when a second file is selected); diagnosis and a proposed fix, no product code changed | `.worktrees/t0224` | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
 
@@ -292,13 +292,13 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (0/**4**) | (1/**23**) |
 | checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
-| design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
+| design | (11/**62**) | (0/**0**) | (1/**2**) | (12/**64**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(12/**127**)* | *(3/**32**)* | *(2/**18**)* | *(17/**177**)* |
+| *All* | *(13/**128**)* | *(3/**32**)* | *(2/**18**)* | *(18/**178**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0177 by `tools/decisions_table.py`.
-In effect: 135 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0179 by `tools/decisions_table.py`.
+In effect: 136 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
