@@ -219,7 +219,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0227-impl (opus) | task 0227: the Yiddish macro declarations, implementation on the locked tests (28: 16 red at the base); the one library writer; a proposed lock change for the goldens and counts that legitimately move; not merged before W09x.9 ran on it | `.worktrees/t0227` | 2026-12-16 |
+| rev-0227 (opus) | the one independent review of task 0227 (delivered: 28 of 28 locked tests green, English names 214 to 155, a proposed lock change of `sil_parity.py` and the expansion script) | `.worktrees/rev0227` | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | w09-screens (sonnet) | the second lane, for the screen: the step files of the W09 screenshot checks (W09b.9, W09c.9; stale spellings, a toggle clicked as a button, steps that change nothing), then reruns | `.worktrees/t0224` | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
