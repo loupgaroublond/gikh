@@ -3,3 +3,21 @@
 === attempt-1-implements.swift
 $ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-1-implements.swift
 [exit 0]
+
+=== attempt-2-implements-some.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-2-implements-some.swift
+attempt-2-implements-some.swift:3:8: error: type 'ו' does not conform to protocol 'App'
+1 | import SwiftUI
+2 | typealias אַפּ = App
+3 | struct ו: אַפּ {
+  |        |- error: type 'ו' does not conform to protocol 'App'
+  |        `- note: add stubs for conformance
+4 |     @_implements(אַפּ, body)
+5 |     var גוף: some Scene { WindowGroup { Text("x") } }
+
+SwiftUI.App.Body:2:16: note: protocol requires nested type 'Body'
+1 | protocol App {
+2 | associatedtype Body : Scene}
+  |                `- note: protocol requires nested type 'Body'
+3 | 
+[exit 1]

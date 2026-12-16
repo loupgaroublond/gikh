@@ -1,5 +1,3 @@
-# 0060: App.body. LEFT OPEN: an attempt compiles
+# 0060: App.body: wontfix
 
-`repro.swift`: "type 'ו' does not conform to protocol 'App'". `attempts.txt` attempt 1 compiles with
-`@_implements(אַפּ, Body)` and `@_implements(אַפּ, body)` and a written body type (`WindowGroup<Text>`); same limits and
-same English left (`_implements`, `body`, `Body`) as task 0059. Needs the same decision.
+`repro.swift`: "type 'ו' does not conform to protocol 'App'". The `@_implements(אַפּ, Body)` plus `@_implements(אַפּ, body)` route compiles with a written body type (`attempts.txt` attempt 1) but: English names in Mode C 1 today, 4 by this route (`_implements` twice, `Body`, `body`); with `some Scene` it fails, "error: type 'ו' does not conform to protocol 'App'" (attempt 2); `_implements` is underscored. See task 0059.

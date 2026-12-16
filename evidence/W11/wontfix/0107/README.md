@@ -9,3 +9,5 @@ item 2) and `repro.swift` (`קנעפּל(t) { }`): "error: ambiguous use of 'ini
 (`String` instead of generic `S`, attempt 3: it outranks the disfavored original, but it is another declaration; a
 `Substring` title still reaches only the original, and the generator has no general way to specialize every one of the
 22 signatures). A route for a decision, not the wrapper D-0060 asks for.
+
+F2 in short: the more specialized wrapper (attempt 3) is a different declaration, not a wrapper of the original's shape; a `Substring` title still reaches only the original.

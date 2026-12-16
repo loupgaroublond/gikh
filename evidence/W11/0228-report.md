@@ -7,9 +7,9 @@ copies; same errors both times).
 
 | Task | Class | Reproducer | Compiler error (first line of `compiler.txt`) | Alternatives tried | Result |
 |---|---|---|---|---|---|
-| 0059 | requirement `View.body` | `0059/repro.swift` | `repro.swift:9:8: error: type 'ו' does not conform to protocol 'View'` | `@_implements(View, body)` with opaque body: same error; with `typealias Body = Text`: same; `@_implements(…, Body)` + `@_implements(…, body)` with a written body type: **compiles, Yiddish member is the witness (`run.txt`)** | **left open** (finding F1) |
-| 0060 | requirement `App.body` | `0060/repro.swift` | `repro.swift:8:8: error: type 'ו' does not conform to protocol 'App'` | the same `@_implements` pair: **compiles** | **left open** (F1) |
-| 0092 | requirement `id` etc. | `0092/repro.swift` | `repro.swift:5:8: error: type 'P' does not conform to protocol 'Identifiable'` | `@_implements(Identifiable, id)` alone: same error; with `@_implements(Identifiable, ID)` typealias: **compiles and runs** | **left open** (F1) |
+| 0059 | requirement `View.body` | `0059/repro.swift` | `repro.swift:9:8: error: type 'ו' does not conform to protocol 'View'` | `@_implements` routes (compile with a written type, fail with `some View`; 4 English names vs 1) | wontfix (ruling) |
+| 0060 | requirement `App.body` | `0060/repro.swift` | `repro.swift:8:8: error: type 'ו' does not conform to protocol 'App'` | `@_implements` pair (4 English names vs 1; fails with `some Scene`) | wontfix (ruling) |
+| 0092 | requirement `id` etc. | `0092/repro.swift` | `repro.swift:5:8: error: type 'P' does not conform to protocol 'Identifiable'` | `@_implements` pair (4 vs 1; fails with opaque) | wontfix (ruling) |
 | 0093 | override | `0093/repro.swift` | `repro.swift:5:19: error: method does not override any method from its superclass` | `@objc(loadView) override`: same error; `@objc(loadView)` without override: selector conflict | wontfix |
 | 0094 | enum-case-pattern | `0094/repro.swift` | `repro.swift:13:5: error: switch must be exhaustive` (and `:20:29: 'let' binding pattern cannot appear in an expression`) | custom `~=` operator: error; optional property as pattern: error | wontfix |
 | 0095 | variadic | `0095/repro.swift` | `repro.swift:3:11: error: cannot pass value pack expansion to non-pack parameter of type 'Any'` | `let דרוקן = print`: missing arguments; `Any...` forwarded: compiles, prints `[1, 2]` not `1 2`; spread: error | wontfix |
@@ -46,3 +46,10 @@ copies; same errors both times).
 W11.1 prints no problem line for 0093, 0094, 0095, 0107, 0127, 0128, 0129 (its 15 problems: the five missing after
 reports, and tasks 0059, 0060, 0092, 0096, 0097, 0098, 0099, 0100, 0103, 0168 open). W00.4: 229 task files valid.
 `testlock.py verify`: 1388 locked files verified.
+
+## Rulings of the orchestrator (tentative, to DECISIONS.md)
+
+0059, 0060, 0092 closed wontfix: the `@_implements` route keeps the English requirement name in Mode C and adds
+`_implements`, `Body`/`ID` (1 English name today, 4 by the route), fails with `some View`/`some Scene`/opaque types
+(recorded in `attempts.txt` of each), and is underscored. 0099 stays open and goes to task 0229 (note added there).
+0107 closed; F2 recorded in its README. 0095 and 0129 closed; F4 are reimplementations, not renames.

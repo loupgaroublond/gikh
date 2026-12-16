@@ -27,3 +27,28 @@ Swift.Identifiable.id:2:5: note: protocol requires property 'id' with type 'Obje
 === attempt-2-implements-ID-and-id.swift
 $ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-2-implements-ID-and-id.swift
 [exit 0]
+
+=== attempt-3-implements-some.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck  attempt-3-implements-some.swift
+attempt-3-implements-some.swift:1:8: error: type 'P' does not conform to protocol 'Identifiable'
+1 | struct P: Identifiable {
+  |        |- error: type 'P' does not conform to protocol 'Identifiable'
+  |        `- note: add stubs for conformance
+2 |     @_implements(Identifiable, id)
+3 |     var אײַדי: some Hashable { 1 }
+  |         `- note: candidate has non-matching type 'some Hashable' [with ID = ObjectIdentifier]
+4 | }
+5 | 
+
+Swift.Identifiable.id:2:12: note: candidate would match if 'P' conformed to 'AnyObject'
+1 | protocol Identifiable {
+2 | public var id: ObjectIdentifier { get }}
+  |            `- note: candidate would match if 'P' conformed to 'AnyObject'
+3 | 
+
+Swift.Identifiable.id:2:5: note: protocol requires property 'id' with type 'ObjectIdentifier'
+1 | protocol Identifiable {
+2 | var id: Self.ID { get }}
+  |     `- note: protocol requires property 'id' with type 'ObjectIdentifier'
+3 | 
+[exit 1]
