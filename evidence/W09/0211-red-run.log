@@ -1,0 +1,241 @@
+Building for debugging...
+[Computing dependencies]
+[Provisioning 4 / 43]
+[1 / 35] ״יסוד
+[2 / 12] GikhCore
+[4 / 14] GikhCore
+[12 / 14] GikhCore-product
+[12 / 14] gikh-product
+[16 / 18] GikhCoreTests-product
+Build complete! (4.29 sec)
+◇ Test run started.
+↳ Testing Library Version: 2503
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite T0211_2_StandBackConditions started.
+◇ Suite T0211_1_Rulings started.
+◇ Test anOwnMemberOfAnotherModuleIsNeverReplacedByTheLibrarys(_:) started.
+◇ Test modeCCompilesAndMeansTheSame(_:) started.
+◇ Test case passing 1 argument project → review-f1-two-modules to anOwnMemberOfAnotherModuleIsNeverReplacedByTheLibrarys(_:) started.
+◇ Test case passing 1 argument test → a-type-of-the-file-after-a-dot to modeCCompilesAndMeansTheSame(_:) started.
+✘ Test anOwnMemberOfAnotherModuleIsNeverReplacedByTheLibrarys(_:) recorded an issue with 1 argument project → review-f1-two-modules at T0211_1_Rulings.swift:191:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+↳ review-f1-two-modules: Mode C is neither the same nor refused by the compiler: printed "[1, 2]\n"
+↳ modeC == .printed(prints) || isCompilerRefusal(modeC) → false
+↳   modeC == .printed(prints) → false
+↳   isCompilerRefusal(modeC) → false
+◇ Test case passing 1 argument project → two-modules-compound-name to anOwnMemberOfAnotherModuleIsNeverReplacedByTheLibrarys(_:) started.
+◇ Test case passing 1 argument test → a-payload-case-of-the-file to modeCCompilesAndMeansTheSame(_:) started.
+✘ Test anOwnMemberOfAnotherModuleIsNeverReplacedByTheLibrarys(_:) recorded an issue with 1 argument project → two-modules-compound-name at T0211_1_Rulings.swift:191:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+↳ two-modules-compound-name: Mode C is neither the same nor refused by the compiler: printed "[1, 2]\n"
+↳ modeC == .printed(prints) || isCompilerRefusal(modeC) → false
+↳   modeC == .printed(prints) → false
+↳   isCompilerRefusal(modeC) → false
+◇ Test case passing 1 argument project → two-modules-import-in-another-file to anOwnMemberOfAnotherModuleIsNeverReplacedByTheLibrarys(_:) started.
+◇ Test case passing 1 argument test → a-compound-name-beside-an-own-member-of-the-name to modeCCompilesAndMeansTheSame(_:) started.
+✘ Test anOwnMemberOfAnotherModuleIsNeverReplacedByTheLibrarys(_:) recorded an issue with 1 argument project → two-modules-import-in-another-file at T0211_1_Rulings.swift:191:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+↳ two-modules-import-in-another-file: Mode C is neither the same nor refused by the compiler: printed "[1, 2]\n"
+↳ modeC == .printed(prints) || isCompilerRefusal(modeC) → false
+↳   modeC == .printed(prints) → false
+↳   isCompilerRefusal(modeC) → false
+✘ Test anOwnMemberOfAnotherModuleIsNeverReplacedByTheLibrarys(_:) with 3 test cases failed after 16.106 seconds with 3 issues.
+↳ /// The English project prints the module's own member; Mode C prints the same or is refused
+↳ /// by the compiler. Never another output.
+◇ Test whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) started.
+◇ Test case passing 1 argument project → review-f1-two-modules to whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) started.
+◇ Test case passing 1 argument test → an-own-case-of-another-file to modeCCompilesAndMeansTheSame(_:) started.
+✘ Test whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) recorded an issue with 1 argument project → review-f1-two-modules at T0211_1_Rulings.swift:200:9: Expectation failed: converted.restored.isEmpty
+↳ [main:4:26 untranslated while]
+↳ converted.restored.isEmpty → false
+↳   converted.restored → [main:4:26 untranslated while]
+↳   isEmpty → false
+✘ Test whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) recorded an issue with 1 argument project → review-f1-two-modules at T0211_1_Rulings.swift:201:52: Expectation failed: try T0204.count("while", in: line) == 0
+↳ zz־װײַזן(xs.drop(while: { $0 > 2 }))
+↳ try T0204.count("while", in: line) == 0 → false
+◇ Test case passing 1 argument project → two-modules-compound-name to whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) started.
+◇ Test case passing 1 argument test → an-own-static-function-beside-the-librarys-member to modeCCompilesAndMeansTheSame(_:) started.
+✘ Test whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) recorded an issue with 1 argument project → two-modules-compound-name at T0211_1_Rulings.swift:200:9: Expectation failed: converted.restored.isEmpty
+↳ [main:3:32 untranslated while]
+↳ converted.restored.isEmpty → false
+↳   converted.restored → [main:3:32 untranslated while]
+↳   isEmpty → false
+✘ Test whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) recorded an issue with 1 argument project → two-modules-compound-name at T0211_1_Rulings.swift:201:52: Expectation failed: try T0204.count("while", in: line) == 0
+↳ let dropper = xs.drop(while:)
+↳ try T0204.count("while", in: line) == 0 → false
+◇ Test case passing 1 argument project → two-modules-import-in-another-file to whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) started.
+✘ Test whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) recorded an issue with 1 argument project → two-modules-import-in-another-file at T0211_1_Rulings.swift:200:9: Expectation failed: converted.restored.isEmpty
+↳ [main:2:21 untranslated while]
+↳ converted.restored.isEmpty → false
+↳   converted.restored → [main:2:21 untranslated while]
+↳   isEmpty → false
+✘ Test whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) recorded an issue with 1 argument project → two-modules-import-in-another-file at T0211_1_Rulings.swift:201:52: Expectation failed: try T0204.count("while", in: line) == 0
+↳ װײַזן(xs.drop(while: { $0 > 2 }))
+↳ try T0204.count("while", in: line) == 0 → false
+✘ Test whereAnUnknownModuleIsImportedTheRuleDoesNotApply(_:) with 3 test cases failed after 15.691 seconds with 6 issues.
+↳ /// In a target where some file imports a module the library does not know (the call's own file
+↳ /// or another), the rule writes nothing: no row of class `untranslated`, and no English label
+↳ /// in the call.
+◇ Test aMemberOfTheOtherModuleKeepsItsLabel() started.
+◇ Test case passing 1 argument test → parameters-left-out to modeCCompilesAndMeansTheSame(_:) started.
+✘ Test aMemberOfTheOtherModuleKeepsItsLabel() recorded an issue at T0211_1_Rulings.swift:211:9: Expectation failed: got.converted?.restored.isEmpty == true
+↳ Optional([main:2:28 untranslated for, main:3:28 untranslated for])
+↳ got.converted?.restored.isEmpty == true → false
+↳   got.converted?.restored.isEmpty → false
+↳     some → false
+↳     some → true
+✘ Test aMemberOfTheOtherModuleKeepsItsLabel() failed after 4.866 seconds with 2 issues.
+↳ /// An own member of the other module, which the library has no namesake of, stays as before
+↳ /// the rule: Mode C compiles and means the same, and nothing is reported.
+◇ Test underTheOptOutAnOwnMemberOfAnotherFileIsNeverReplaced() started.
+◇ Test case passing 1 argument test → an-unlabelled-variadic-before-a-label to modeCCompilesAndMeansTheSame(_:) started.
+✘ Test underTheOptOutAnOwnMemberOfAnotherFileIsNeverReplaced() recorded an issue at T0211_1_Rulings.swift:221:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+↳ review-f1-two-files: Mode C is neither the same nor refused by the compiler: printed "[1, 2]\n[1, 2]\n"
+↳ modeC == .printed(prints) || isCompilerRefusal(modeC) → false
+↳   modeC == .printed(prints) → false
+↳   isCompilerRefusal(modeC) → false
+✘ Test underTheOptOutAnOwnMemberOfAnotherFileIsNeverReplaced() failed after 2.938 seconds with 1 issue.
+↳ /// The review's two files under `--no-target-facts`: the same output or a refusal by the
+↳ /// compiler, never another output.
+◇ Test underTheOptOutTheRuleDoesNotApply(_:) started.
+◇ Test case passing 1 argument program → library-member-one-file to underTheOptOutTheRuleDoesNotApply(_:) started.
+✘ Test underTheOptOutTheRuleDoesNotApply(_:) recorded an issue with 1 argument program → library-member-one-file at T0211_1_Rulings.swift:230:9: Expectation failed: converted.restored.isEmpty
+↳ [main:2:26 untranslated while, main:2:59 untranslated by]
+↳ converted.restored.isEmpty → false
+↳   converted.restored → [main:2:26 untranslated while, main:2:59 untranslated by]
+↳   isEmpty → false
+✘ Test underTheOptOutTheRuleDoesNotApply(_:) recorded an issue with 1 argument program → library-member-one-file at T0211_1_Rulings.swift:233:17: Expectation failed: try T0204.count("while", in: line) == 0 && T0204.count("by", in: line) == 0
+↳ print(״רײע(xs.drop(while: { $0 > 2 })), 3.advanced(by: 2))
+↳ try T0204.count("while", in: line) == 0 && T0204.count("by", in: line) == 0 → false
+✔ Test modeCCompilesAndMeansTheSame(_:) with 7 test cases passed after 44.912 seconds.
+◇ Test onlyTheLibrarysLabelsAreRestored(_:) started.
+◇ Test case passing 1 argument test → a-type-of-the-file-after-a-dot to onlyTheLibrarysLabelsAreRestored(_:) started.
+◇ Test case passing 1 argument test → a-payload-case-of-the-file to onlyTheLibrarysLabelsAreRestored(_:) started.
+◇ Test case passing 1 argument program → review-f1-two-files to underTheOptOutTheRuleDoesNotApply(_:) started.
+◇ Test case passing 1 argument test → a-compound-name-beside-an-own-member-of-the-name to onlyTheLibrarysLabelsAreRestored(_:) started.
+✘ Test underTheOptOutTheRuleDoesNotApply(_:) recorded an issue with 1 argument program → review-f1-two-files at T0211_1_Rulings.swift:230:9: Expectation failed: converted.restored.isEmpty
+↳ [main:2:21 untranslated while, main:3:32 untranslated while]
+↳ converted.restored.isEmpty → false
+↳   converted.restored → [main:2:21 untranslated while, main:3:32 untranslated while]
+↳   isEmpty → false
+✘ Test underTheOptOutTheRuleDoesNotApply(_:) recorded an issue with 1 argument program → review-f1-two-files at T0211_1_Rulings.swift:233:17: Expectation failed: try T0204.count("while", in: line) == 0 && T0204.count("by", in: line) == 0
+↳ print(xs.drop(while: { $0 > 2 }))
+↳ try T0204.count("while", in: line) == 0 && T0204.count("by", in: line) == 0 → false
+✘ Test underTheOptOutTheRuleDoesNotApply(_:) recorded an issue with 1 argument program → review-f1-two-files at T0211_1_Rulings.swift:233:17: Expectation failed: try T0204.count("while", in: line) == 0 && T0204.count("by", in: line) == 0
+↳ let dropper = xs.drop(while:)
+↳ try T0204.count("while", in: line) == 0 && T0204.count("by", in: line) == 0 → false
+◇ Test case passing 1 argument test → an-own-case-of-another-file to onlyTheLibrarysLabelsAreRestored(_:) started.
+◇ Test case passing 1 argument test → an-own-static-function-beside-the-librarys-member to onlyTheLibrarysLabelsAreRestored(_:) started.
+◇ Test case passing 1 argument test → parameters-left-out to onlyTheLibrarysLabelsAreRestored(_:) started.
+✘ Test underTheOptOutTheRuleDoesNotApply(_:) recorded an issue with 1 argument program → review-f1-two-files at T0211_1_Rulings.swift:238:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+↳ review-f1-two-files: Mode C is neither the same nor refused by the compiler: printed "[1, 2]\n[1, 2]\n"
+↳ modeC == .printed(prints) || isCompilerRefusal(modeC) → false
+↳   modeC == .printed(prints) → false
+↳   isCompilerRefusal(modeC) → false
+✘ Test underTheOptOutTheRuleDoesNotApply(_:) with 2 test cases failed after 16.255 seconds with 6 issues.
+↳ /// Under `--no-target-facts` the rule does not apply at all: nothing is restored, also in a
+↳ /// program of one file that names only the library's member. Its Mode C is then refused by
+↳ /// the compiler, as before the rule.
+◇ Test anOwnLabelledVariadicKeepsItsLabel(_:) started.
+◇ Test case passing 1 argument program → review-f2-one-file to anOwnLabelledVariadicKeepsItsLabel(_:) started.
+◇ Test case passing 1 argument test → an-unlabelled-variadic-before-a-label to onlyTheLibrarysLabelsAreRestored(_:) started.
+✔ Test onlyTheLibrarysLabelsAreRestored(_:) with 7 test cases passed after 13.214 seconds.
+◇ Test aRestoredLabelHasOneRowOfClassUntranslatedAtTheLabel() started.
+✘ Test anOwnLabelledVariadicKeepsItsLabel(_:) recorded an issue with 1 argument program → review-f2-one-file at T0211_1_Rulings.swift:246:36: Expectation failed: got.modeC == .printed(program.prints)
+↳ review-f2-one-file: Mode C refused at swiftc: <tmp>/gikh-w08r-t0193-F37BA57E-06B0-4E37-9F67-13C1FBF93666/b/main.gikh:2:16: error: extra arguments at positions #1, #2, #3 in call
+  1 | #sourceLocation(file: "<tmp>/gikh-w08r-t0193-F37BA57E-06B0-4E37-9F67-13C1FBF93666/b/main.gikh", line: 1)
+  2 | struct Bag { func zzq(זאַכן: ״גאַנץ...) -> ״שטריקל { "zzq \(זאַכן.צאָל)" } }
+    |                   `- note: 'zzq(זאַכן:)' declared here
+  3 | print(Bag().zzq(items: 1, 2, 3))
+    |                `- error: extra arguments at positions #1, #2, #3 in call
+  4 | 
+  
+↳ got.modeC == .printed(program.prints) → false
+↳   got.modeC → refused at swiftc: <tmp>/gikh-w08r-t0193-F37BA57E-06B0-4E37-9F67-13C1FBF93666/b/main.gikh:2:16: error: extra arguments at positions #1, #2, #3 in call
+    1 | #sourceLocation(file: "<tmp>/gikh-w08r-t0193-F37BA57E-06B0-4E37-9F67-13C1FBF93666/b/main.gikh", line: 1)
+    2 | struct Bag { func zzq(זאַכן: ״גאַנץ...) -> ״שטריקל { "zzq \(זאַכן.צאָל)" } }
+      |                   `- note: 'zzq(זאַכן:)' declared here
+    3 | print(Bag().zzq(items: 1, 2, 3))
+      |                `- error: extra arguments at positions #1, #2, #3 in call
+    4 | 
+    
+↳     refused → ("swiftc", "<tmp>/gikh-w08r-t0193-F37BA57E-06B0-4E37-9F67-13C1FBF93666/b/main.gikh:2:16: error: extra arguments at positions #1, #2, #3 in call\n1 | #sourceLocation(file: \"<tmp>/gikh-w08r-t0193-F37BA57E-06B0-4E37-9F67-13C1FBF93666/b/main.gikh\", line: 1)\n2 | struct Bag { func zzq(זאַכן: ״גאַנץ...) -> ״שטריקל { \"zzq \\(זאַכן.צאָל)\" } }\n  |                   `- note: \'zzq(זאַכן:)\' declared here\n3 | print(Bag().zzq(items: 1, 2, 3))\n  |                `- error: extra arguments at positions #1, #2, #3 in call\n4 | \n")
+↳       .0 → "swiftc"
+↳       .1 → "<tmp>/gikh-w08r-t0193-F37BA57E-06B0-4E37-9F67-13C1FBF93666/b/main.gikh:2:16: error: extra arguments at positions #1, #2, #3 in call
+        1 | #sourceLocation(file: "<tmp>/gikh-w08r-t0193-F37BA57E-06B0-4E37-9F67-13C1FBF93666/b/main.gikh", line: 1)
+        2 | struct Bag { func zzq(זאַכן: ״גאַנץ...) -> ״שטריקל { "zzq \(זאַכן.צאָל)" } }
+          |                   `- note: 'zzq(זאַכן:)' declared here
+        3 | print(Bag().zzq(items: 1, 2, 3))
+          |                `- error: extra arguments at positions #1, #2, #3 in call
+        4 | 
+        "
+↳   .printed(program.prints) → printed "zzq 3\n"
+↳     printed → "zzq 3
+      "
+✔ Test aRestoredLabelHasOneRowOfClassUntranslatedAtTheLabel() passed after 5.249 seconds.
+◇ Test aTrailingClosureIsAnArgumentOfTheCall() started.
+✘ Test anOwnLabelledVariadicKeepsItsLabel(_:) recorded an issue with 1 argument program → review-f2-one-file at T0211_1_Rulings.swift:249:9: Expectation failed: converted.restored.isEmpty
+↳ [main:2:23 untranslated items]
+↳ converted.restored.isEmpty → false
+↳   converted.restored → [main:2:23 untranslated items]
+↳   isEmpty → false
+✘ Test anOwnLabelledVariadicKeepsItsLabel(_:) recorded an issue with 1 argument program → review-f2-one-file at T0211_1_Rulings.swift:251:13: Expectation failed: try T0204.count("items", in: line) == 0 && T0204.count("from", in: line) == 0
+↳ print(Bag().zzq(items: 1, 2, 3))
+↳ try T0204.count("items", in: line) == 0 && T0204.count("from", in: line) == 0 → false
+◇ Test case passing 1 argument program → labelled-variadic-in-another-file to anOwnLabelledVariadicKeepsItsLabel(_:) started.
+✔ Test aTrailingClosureIsAnArgumentOfTheCall() passed after 1.857 seconds.
+◇ Test theLabelsOfFurtherTrailingClosuresAreRestored() started.
+✘ Test anOwnLabelledVariadicKeepsItsLabel(_:) recorded an issue with 1 argument program → labelled-variadic-in-another-file at T0211_1_Rulings.swift:246:36: Expectation failed: got.modeC == .printed(program.prints)
+↳ labelled-variadic-in-another-file: Mode C refused at swiftc: <tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh:2:14: error: extra arguments at positions #1, #2, #3 in call
+  1 | #sourceLocation(file: "<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh", line: 1)
+  2 | let bag = Bag()
+  3 | print(bag.zzq(items: 1, 2, 3), bag.zzq(זאַכן: 4), bag.zzq())
+    |              `- error: extra arguments at positions #1, #2, #3 in call
+  4 | print(bag.zzr(from: 1, items: 2, 3), bag.zzr(from: 1, items: 2, 3, 4, by: 2), Bag.zzs(1, items: "a", "b"))
+  5 | 
+  
+  <tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh:2:10: note: 'zzq(זאַכן:)' declared here
+  1 | #sourceLocation(file: "<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh", lin
+↳ got.modeC == .printed(program.prints) → false
+↳   got.modeC → refused at swiftc: <tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh:2:14: error: extra arguments at positions #1, #2, #3 in call
+    1 | #sourceLocation(file: "<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh", line: 1)
+    2 | let bag = Bag()
+    3 | print(bag.zzq(items: 1, 2, 3), bag.zzq(זאַכן: 4), bag.zzq())
+      |              `- error: extra arguments at positions #1, #2, #3 in call
+    4 | print(bag.zzr(from: 1, items: 2, 3), bag.zzr(from: 1, items: 2, 3, 4, by: 2), Bag.zzs(1, items: "a", "b"))
+    5 | 
+    
+    <tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh:2:10: note: 'zzq(זאַכן:)' declared here
+    1 | #sourceLocation(file: "<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh", lin
+↳     refused → ("swiftc", "<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh:2:14: error: extra arguments at positions #1, #2, #3 in call\n1 | #sourceLocation(file: \"<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh\", line: 1)\n2 | let bag = Bag()\n3 | print(bag.zzq(items: 1, 2, 3), bag.zzq(זאַכן: 4), bag.zzq())\n  |              `- error: extra arguments at positions #1, #2, #3 in call\n4 | print(bag.zzr(from: 1, items: 2, 3), bag.zzr(from: 1, items: 2, 3, 4, by: 2), Bag.zzs(1, items: \"a\", \"b\"))\n5 | \n\n<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh:2:10: note: \'zzq(זאַכן:)\' declared here\n1 | #sourceLocation(file: \"<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh\", line: 1)\n2 | struct Bag {\n3 |     func zzq(זאַכן: ״גאַנץ...) -> ״שטריקל { \"zzq \\(זאַכן.צאָל)\" }\n  |          `- note: \'zzq(זאַכן:)\' declared here\n4 |     func zzr(פֿון אָנהײבן: ״גאַנץ, זאַכן: ״גאַנץ..., דורך טראָט: ״גאַנץ = 1) -> ״גאַנץ { אָנהײבן + זאַכן.צאָל * טראָט }\n5 |     static func zzs(_ ערשטער: ״גאַנץ, זאַכן: ״שטריקל...) -> ״גאַנץ { ערשטער + זאַכן.צאָל }\n\n<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh:3:34: error: extra argument in call\n2 | let bag = Bag()\n3 | print(bag.zzq(items: 1, 2, 3), bag.zzq(זאַכן: 4), bag.zzq())\n4 | print(bag.zzr(from: 1, items: 2, 3), bag.zzr(from: 1, items: 2, 3, 4, by: 2), Bag.zzs(1, items: \"a\", \"b\"))\n  |                                  `- error: extra argument in call\n5 | \n\n<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh:3:45: error: extra arguments at positions #1, #2, #3, #4, #5 in call\n2 | let bag = Bag()\n3 | print(bag.zzq(items: 1, 2, 3), bag.zzq(זאַכן: 4), bag.zzq())\n4 | print(bag.zzr(from: 1, items: 2, 3), bag.zzr(from: 1, items: 2, 3, 4, by: 2), Bag.zzs(1, items: \"a\", \"b\"))\n  |                                             `- error: extra arguments at positions #1, #2, #3, #4, #5 in call\n5 | \n\n<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh:3:10: note: \'zzr(פֿון:זאַכן:דורך:)\' declared here\n2 | struct Bag {\n3 |     func zzq(זאַכן: ״גאַנץ...) -> ״שטריקל { \"zzq \\(זאַכן.צאָל)\" }\n4 |     func zzr(פֿון אָנהײבן: ״גאַנץ, זאַכן: ״גאַנץ..., דורך טראָט: ״גאַנץ = 1) -> ״גאַנץ { אָנהײבן + זאַכן.צאָל * טראָט }\n  |          `- note: \'zzr(פֿון:זאַכן:דורך:)\' declared here\n5 |     static func zzs(_ ערשטער: ״גאַנץ, זאַכן: ״שטריקל...) -> ״גאַנץ { ערשטער + זאַכן.צאָל }\n6 | }\n\n<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh:3:46: error: missing argument for parameter \'פֿון\' in call\n2 | let bag = Bag()\n3 | print(bag.zzq(items: 1, 2, 3), bag.zzq(זאַכן: 4), bag.zzq())\n4 | print(bag.zzr(from: 1, items: 2, 3), bag.zzr(from: 1, items: 2, 3, 4, by: 2), Bag.zzs(1, items: \"a\", \"b\"))\n  |                                              `- error: missing argument for parameter \'פֿון\' in call\n5 | \n\n<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh:3:10: note: \'zzr(פֿון:זאַכן:דורך:)\' declared here\n2 | struct Bag {\n3 |     func zzq(זאַכן: ״גאַנץ...) -> ״שטריקל { \"zzq \\(זאַכן.צאָל)\" }\n4 |     func zzr(פֿון אָנהײבן: ״גאַנץ, זאַכן: ״גאַנץ..., דורך טראָט: ״גאַנץ = 1) -> ״גאַנץ { אָנהײבן + זאַכן.צאָל * טראָט }\n  |          `- note: \'zzr(פֿון:זאַכן:דורך:)\' declared here\n5 |     static func zzs(_ ערשטער: ״גאַנץ, זאַכן: ״שטריקל...) -> ״גאַנץ { ערשטער + זאַכן.צאָל }\n6 | }\n\n<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh:3:86: error: extra arguments at positions #2, #3 in call\n2 | let bag = Bag()\n3 | print(bag.zzq(items: 1, 2, 3), bag.zzq(זאַכן: 4), bag.zzq())\n4 | print(bag.zzr(from: 1, items: 2, 3), bag.zzr(from: 1, items: 2, 3, 4, by: 2), Bag.zzs(1, items: \"a\", \"b\"))\n  |                                                                                      `- error: extra arguments at positions #2, #3 in call\n5 | \n\n<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/Bag.gikh:4:17: note: \'zzs(_:זאַכן:)\' declared here\n3 |     func zzq(זאַכן: ״גאַנץ...) -> ״שטריקל { \"zzq \\(זאַכן.צאָל)\" }\n4 |     func zzr(פֿון אָנהײבן: ״גאַנץ, זאַכן: ״גאַנץ..., דורך טראָט: ״גאַנץ = 1) -> ״גאַנץ { אָנהײבן + זאַכן.צאָל * טראָט }\n5 |     static func zzs(_ ערשטער: ״גאַנץ, זאַכן: ״שטריקל...) -> ״גאַנץ { ערשטער + זאַכן.צאָל }\n  |                 `- note: \'zzs(_:זאַכן:)\' declared here\n6 | }\n7 | \n")
+↳       .0 → "swiftc"
+↳       .1 → "<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-A35B-D47A386233D7/b/main.gikh:2:14: error: extra arguments at positions #1, #2, #3 in call
+        1 | #sourceLocation(file: "<tmp>/gikh-w08r-t0193-1A5CB4F2-68C2-4D28-✔ Test theLabelsOfFurtherTrailingClosuresAreRestored() passed after 1.843 seconds.
+◇ Test aLabelWithoutACertainReadingStaysAsWritten() started.
+✔ Test aLabelWithoutACertainReadingStaysAsWritten() passed after 2.772 seconds.
+◇ Test theInitFormsOfAMemberwiseType() started.
+✘ Test anOwnLabelledVariadicKeepsItsLabel(_:) recorded an issue with 1 argument program → labelled-variadic-in-another-file at T0211_1_Rulings.swift:249:9: Expectation failed: converted.restored.isEmpty
+↳ [main:2:21 untranslated items, main:3:21 untranslated from, main:3:30 untranslated items, main:3:56 untranslated from, main:3:65 untranslated items, main:3:81 untranslated by, main:3:106 untranslated items]
+↳ converted.restored.isEmpty → false
+↳   converted.restored → [main:2:21 untranslated items, main:3:21 untranslated from, main:3:30 untranslated items, main:3:56 untranslated from, main:3:65 untranslated items, main:3:81 untranslated by, main:3:106 untranslated items]
+↳   isEmpty → false
+✘ Test anOwnLabelledVariadicKeepsItsLabel(_:) recorded an issue with 1 argument program → labelled-variadic-in-another-file at T0211_1_Rulings.swift:251:13: Expectation failed: try T0204.count("items", in: line) == 0 && T0204.count("from", in: line) == 0
+↳ print(bag.zzq(items: 1, 2, 3), bag.zzq(זאַכן: 4), bag.zzq())
+↳ try T0204.count("items", in: line) == 0 && T0204.count("from", in: line) == 0 → false
+✘ Test anOwnLabelledVariadicKeepsItsLabel(_:) recorded an issue with 1 argument program → labelled-variadic-in-another-file at T0211_1_Rulings.swift:251:13: Expectation failed: try T0204.count("items", in: line) == 0 && T0204.count("from", in: line) == 0
+↳ print(bag.zzr(from: 1, items: 2, 3), bag.zzr(from: 1, items: 2, 3, 4, by: 2), Bag.zzs(1, items: "a", "b"))
+↳ try T0204.count("items", in: line) == 0 && T0204.count("from", in: line) == 0 → false
+✘ Test anOwnLabelledVariadicKeepsItsLabel(_:) with 2 test cases failed after 16.425 seconds with 7 issues.
+↳ /// The own member keeps its Yiddish label: Mode C compiles and means the same, B→C→B and B→A
+↳ /// are exact, and no label of it is reported as a missing symbol.
+◇ Test control_aProjectOfTwoModulesCompiles() started.
+✔ Test control_aProjectOfTwoModulesCompiles() passed after 5.356 seconds.
+◇ Test control_knownModulesStillGetTheirLabels() started.
+✔ Test theInitFormsOfAMemberwiseType() passed after 8.489 seconds.
+◇ Test control_thePremise() started.
+✔ Test control_thePremise() passed after 3.736 seconds.
+✔ Suite T0211_2_StandBackConditions passed after 82.076 seconds.
+✔ Test control_knownModulesStillGetTheirLabels() passed after 5.490 seconds.
+◇ Test control_withTheFactsTheOwnMemberOfAnotherFileIsMeant() started.
+✔ Test control_withTheFactsTheOwnMemberOfAnotherFileIsMeant() passed after 4.935 seconds.
+✘ Suite T0211_1_Rulings failed after 88.068 seconds with 25 issues.
+✘ Test run with 17 tests in 2 suites failed after 88.068 seconds with 25 issues.
+Note: Some test targets reported failures:
+  - GikhCoreTests (Swift Testing)
