@@ -1,0 +1,3 @@
+# check.sh 2026-12-16T12:15:59Z commit c5e1c859f034c160bddef39cea72dae5b4a7e54f tree clean
+PASS W09.14 the known-differences list of W09x.11 fails on an unlisted, a stale, a changed and a malformed entry and passes on an exact one, and the helper's name rules hide no planted difference (task 0184)
+# 2 passed, 2 failed

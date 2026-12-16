@@ -1,0 +1,339 @@
+diff --git a/scripts/examples/fixtures/known-differences/keypath.txt b/scripts/examples/fixtures/known-differences/keypath.txt
+new file mode 100644
+index 0000000000..1f7fb10ae5
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/keypath.txt
+@@ -0,0 +1,7 @@ at: Main:4
++# (c) KEYPATH-AS-FUNCTION is listable where the report marks the line (ruling on task 0169): PASS with
++# report-keypath.txt, REFUSED with report-keypath-value.txt
++at: Main:4
++text: let formatter = DateFormatter()
++A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
++C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.count : Swift.Int : [Swift.Int]
++reason: fixture
+diff --git a/scripts/examples/fixtures/known-differences/report-keypath-value.txt b/scripts/examples/fixtures/known-differences/report-keypath-value.txt
+new file mode 100644
+index 0000000000..127f03eeb7
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/report-keypath-value.txt
+@@ -0,0 +1,5 @@ alignment: (a fixture, task 0169: the same difference, but sil_parity.py did not
++alignment: (a fixture, task 0169: the same difference, but sil_parity.py did not mark the line: a key path value)
++Main:4: differs
++    Mode A only: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
++    Mode C only: key path getter for (extension):Swift.Array.count : Swift.Int : [Swift.Int]
++resolution: 30 references on 9 lines of Mode A compared (Mode C: 30)
+diff --git a/scripts/examples/fixtures/known-differences/report-keypath.txt b/scripts/examples/fixtures/known-differences/report-keypath.txt
+new file mode 100644
+index 0000000000..299a970bca
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/report-keypath.txt
+@@ -0,0 +1,6 @@ alignment: (a fixture, task 0169: a key path passed as a function; sil_parity.py
++alignment: (a fixture, task 0169: a key path passed as a function; sil_parity.py marked the line)
++Main:4: differs
++    Mode A only: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
++    Mode C only: key path getter for (extension):Swift.Array.count : Swift.Int : [Swift.Int]
++    key paths: only converted to closures
++resolution: 30 references on 9 lines of Mode A compared (Mode C: 30)
+diff --git a/scripts/examples/fixtures/parity-rules/keypath/a/Main.swift b/scripts/examples/fixtures/parity-rules/keypath/a/Main.swift
+new file mode 100644
+index 0000000000..aa769c4dab
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/keypath/a/Main.swift
+@@ -0,0 +1,5 @@ extension Array { var size: Int { count } }
++// Mode A of a made-up app (task 0169): line 4 passes a key-path literal as a function, line 5 forms a key path value.
++extension Array { var size: Int { count } }
++let xs = [1, 2, 3]
++func lengths(_ all: [[Int]]) -> [Int] { all.map(\.count) }
++func path() -> KeyPath<[Int], Int> { \.count }
+diff --git a/scripts/examples/fixtures/parity-rules/keypath/c/Main.swift b/scripts/examples/fixtures/parity-rules/keypath/c/Main.swift
+new file mode 100644
+index 0000000000..f87aee254a
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/keypath/c/Main.swift
+@@ -0,0 +1,5 @@ extension Array { var size: Int { count } }
++// Mode C of the made-up app (task 0169): both key paths name the wrapper-like `size`, not the original `count`.
++extension Array { var size: Int { count } }
++let xs = [1, 2, 3]
++func lengths(_ all: [[Int]]) -> [Int] { all.map(\.size) }
++func path() -> KeyPath<[Int], Int> { \.size }
+diff --git a/scripts/examples/fixtures/parity-rules/lists/keypath.txt b/scripts/examples/fixtures/parity-rules/lists/keypath.txt
+new file mode 100644
+index 0000000000..9a8d7c96dc
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/lists/keypath.txt
+@@ -0,0 +1,19 @@ at: Main:4
++# Task 0169: both lines of fixtures/parity-rules/keypath listed as KEYPATH-AS-FUNCTION. Main:4 passes the key
++# path as a function and is LISTED; Main:5 forms a KeyPath value and must be REFUSED.
++at: Main:4
++text: func lengths(_ all: [[Int]]) -> [Int] { all.map(\.count) }
++A: KEYPATH-AS-FUNCTION: #Array.count
++A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
++A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
++C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.size.getter : Swift.Int
++C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.size : Swift.Int : [Swift.Int]
++reason: planted (self-test): the key path is only converted to a closure
++
++at: Main:5
++text: func path() -> KeyPath<[Int], Int> { \.count }
++A: KEYPATH-AS-FUNCTION: #Array.count
++A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
++A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
++C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.size.getter : Swift.Int
++C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.size : Swift.Int : [Swift.Int]
++reason: planted (self-test): the key path is a value; the kind must be refused here
+diff --git a/scripts/examples/known-differences/charts.txt b/scripts/examples/known-differences/charts.txt
+index a0bda6bb77..d5f34c4d99 100644
+--- a/scripts/examples/known-differences/charts.txt
++++ b/scripts/examples/known-differences/charts.txt
+@@ -28,6 +28,14 @@ C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.Sta
+ C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
+ reason: As line 49, with `.up`: `Double`'s `round(_:)` reached through the `FloatingPoint` witness, `Double.sign` inlined in the witness's serialized body; bit-identical results (evidence/W09/0184-repro, R2).
+ 
++at: WeatherStore:74
++text: let counts = Dictionary(grouping: readings(for: city), by: \.condition).mapValues(\.count)
++A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
++A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [App.WeatherReading]
++C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.count.getter : Swift.Int
++C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.count : Swift.Int : [App.WeatherReading]
++reason: `.מאַפּירן־װערטן(/.צאָל)`: the key-path literal is the argument of `mapValues`'s function-typed parameter, so the compiler converts it to a closure and no KeyPath value is formed that the program could compare, hash or hand on. Mode C's key path is the wrapper's `Array.צאָל` (B→C cannot write `count`: charts declares a `צאָל` of its own, docs/b-to-c.md §4.17a, task 0169), Mode A's is `Array.count`. In the SIL of both modes the `keypath` on this line is used only by reference counting, a `mark_dependence` and one `partial_apply [on_stack]` of the compiler's implicit closure, which calls `swift_getAtKeyPath` (sil_parity.py checks it: `key paths: only converted to closures`). Reproduced (evidence/W09/0169-repro, R7, -Onone and -O): the same counts for 500 readings and for 0, 1 and 2; as values the two key paths are unequal, which is why plain KEYPATH stays unlisted. Task 0226 is meant to remove the entry (an index-store pass that writes `count`).
++
+ at: WeatherStore:75
+ text: return Condition.allCases.map { ConditionCount(condition: $0, count: counts[$0, default: 0]) }
+ C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
+diff --git a/scripts/examples/known_differences.py b/scripts/examples/known_differences.py
+index bd5c218ce3..6d60db1652 100644
+--- a/scripts/examples/known_differences.py
++++ b/scripts/examples/known_differences.py
+@@ -34,7 +34,14 @@
+ # The kinds of evidence/W09/0147-0153-diagnosis-report.md §4 that may stay on a list (task 0184): the
+ # inlining artefacts, WITNESS-DISPATCH, and STATIC-ON-CONCRETE (none is left after task 0157); and, by the
+ # orchestrator's rulings on task 0184 (evidence/W09/0184-report.md §3), FORWARDED-AUTOCLOSURE and
+-# CGFLOAT-DOUBLE. KEYPATH is not listable: another key path can change behaviour (task 0169).
++# CGFLOAT-DOUBLE. KEYPATH is not listable: another key path can change behaviour (task 0169). By the
++# orchestrator's ruling on task 0169 (evidence/W09/0169-report.md), KEYPATH-AS-FUNCTION is: a key-path
++# LITERAL written directly as the argument of a function-typed parameter, which the compiler converts to a
++# closure, so that no KeyPath value exists whose identity could be observed. A key path formed as a value
++# (stored, passed to a `KeyPath<…>` parameter, compared, hashed, used by an identity API) stays unlisted.
++# The check does not rest on review alone: an entry with a KEYPATH-AS-FUNCTION row is REFUSED unless
++# sil_parity.py found that every `keypath` instruction on the line, in both modes, is used only by
++# reference counting and the closure conversion (the report says `key paths: only converted to closures`).
+ KINDS = {
+     "OPTIONAL": "a wrapper with an Optional parameter or result wraps, tests or unwraps a value the original passes as it is",
+     "BRIDGE": "a wrapper parameter typed Any is bridged with _bridgeAnythingToObjectiveC",
+@@ -45,6 +52,7 @@ def norm_text(s):
+     "STATIC-ON-CONCRETE": "a static of a constrained protocol extension reached on the concrete type",
+     "FORWARDED-AUTOCLOSURE": "a wrapper forwards its @autoclosure argument to the original's @autoclosure parameter through a closure of its own",
+     "CGFLOAT-DOUBLE": "a CGFloat argument reaches the original through a wrapper taking Double (CGFloat.NativeType is Double)",
++    "KEYPATH-AS-FUNCTION": "a key-path literal passed as a function is the wrapper property's key path; it only becomes a closure, so its identity is never observed",
+ }
+ 
+ def norm_text(s):
+@@ -171,21 +179,28 @@ def describe(entry):
+ def describe(entry):
+     return "%s (%s)" % (entry.label(), ", ".join(sorted(entry.kinds)))
+ 
+-def verdict(entries, errors, diffs, a_files, say):
+-    """Prints the result with say(); returns the list of problems (empty: every difference is listed)."""
++def verdict(entries, errors, diffs, a_files, say, closure_only=None):
++    """Prints the result with say(); returns the list of problems (empty: every difference is listed).
++    closure_only: the lines whose key paths are only converted to closures in both modes (task 0169);
++    a listed line with a KEYPATH-AS-FUNCTION row that is not among them is REFUSED."""
+     problems = []
++    closure_only = closure_only or set()
+     if errors:
+         for e in errors:
+             say("MALFORMED known-differences list: %s" % e)
+         problems.append("the known-differences list is malformed (%d problems; first: %s)" % (len(errors), errors[0]))
+         return problems
+     listed, unlisted, changed, stale, notes = match(entries, diffs, a_files)
++    refused = [(key, e) for key, e in listed if e.kinds["KEYPATH-AS-FUNCTION"] and key not in closure_only]
++    listed = [(key, e) for key, e in listed if (key, e) not in refused]
+     for key, e in listed:
+         say("LISTED %s:%d: %s" % (key[0], key[1], "; ".join(e.reason)[:200]))
+     for n in notes:
+         say("NOTE %s" % n)
+     for key in unlisted:
+         say("UNLISTED %s:%d: differs and is not on the known-differences list" % key)
++    for key, e in refused:
++        say("REFUSED %s:%d: listed as KEYPATH-AS-FUNCTION, but a key path on the line is used as a value (or the report does not say `key paths: only converted to closures`)" % key)
+     for key, e in changed:
+         only_a, only_c = diffs[key]
+         say("CHANGED %s:%d: listed as %s, but differs otherwise now:" % (key[0], key[1], describe(e)))
+@@ -208,12 +223,28 @@ def verdict(entries, errors, diffs, a_files, say, closure_only=None):
+            len(unlisted), len(changed), len(stale)))
+     if unlisted:
+         problems.append("%d differing lines are not on the known-differences list; first: %s:%d" % ((len(unlisted),) + unlisted[0]))
++    if refused:
++        problems.append("%d listed lines use a key path as a value, not only as a function; first: %s:%d" % ((len(refused),) + refused[0][0]))
+     if changed:
+         problems.append("%d listed lines differ otherwise than the list says; first: %s:%d" % ((len(changed),) + changed[0][0]))
+     if stale:
+         problems.append("%d entries of the known-differences list are stale; first: %s" % (len(stale), stale[0].label()))
+     return problems
+ 
++def read_closure_only(path):
++    """The lines of a sil_parity.py resolution report marked `key paths: only converted to closures`."""
++    out, cur = set(), None
++    for line in open(path, encoding="utf-8"):
++        line = line.rstrip("\n")
++        m = re.match(r"^(\S+):(\d+): differs$", line)
++        if m:
++            cur = (m.group(1), int(m.group(2)))
++        elif line == "    key paths: only converted to closures" and cur is not None:
++            out.add(cur)
++        elif not line.startswith("    "):
++            cur = None
++    return out
++
+ def read_report(path):
+     """The differences of a sil_parity.py resolution report: {(stem, line): (only A, only C)}."""
+     diffs, cur = {}, None
+@@ -245,7 +276,7 @@ def stems(d):
+         print("usage: python3 -I known_differences.py check <report> <Mode A dir> <list>")
+         sys.exit(2)
+     entries, errors = load(sys.argv[4])
+-    problems = verdict(entries, errors, read_report(sys.argv[2]), stems(sys.argv[3]), print)
++    problems = verdict(entries, errors, read_report(sys.argv[2]), stems(sys.argv[3]), print, read_closure_only(sys.argv[2]))
+     if problems:
+         print(problems[0])
+         sys.exit(1)
+diff --git a/scripts/examples/known_differences_selftest.py b/scripts/examples/known_differences_selftest.py
+index f7ae060d6c..9cca4c45c2 100644
+--- a/scripts/examples/known_differences_selftest.py
++++ b/scripts/examples/known_differences_selftest.py
+@@ -3,7 +3,9 @@
+ # Part 1 needs nothing but Python: a fixed report of differences (fixtures/known-differences/report.txt, in the
+ # format sil_parity.py prints) is checked against lists that (a) leave a differing line out, (b) hold a stale
+ # entry, (c) are exact, (d) list a line whose Mode C reference changed, (e) are malformed in seven ways (KEYPATH is not a listable kind); and
+-# against a Mode A whose lines moved (the identities hold). Part 2 compiles a made-up one-file app to
++# against a Mode A whose lines moved (the identities hold). Task 0169: KEYPATH-AS-FUNCTION is listable only on a
++# line the report marks `key paths: only converted to closures`; and in part 2 sil_parity.py marks a key path
++# passed as a function and not one formed as a value. Part 2 compiles a made-up one-file app to
+ # canonical SIL (xcrun swiftc, as parity.sh does) and runs sil_parity.py itself: the own names of a `let` list
+ # and a generic parameter that differ only by translation are not differences; planted differences on such
+ # lines are still reported; --known lists them, or fails on them, as in part 1.
+@@ -42,6 +44,11 @@ def kd(report, mode_a, lst):
+        ["0 differing lines", "every differing line is on the known-differences list"])
+ expect("(c) the kinds FORWARDED-AUTOCLOSURE and CGFLOAT-DOUBLE are listable", kd("report-newkinds.txt", "mode-a", "newkinds.txt"), 0,
+        ["LISTED Main:3:", "LISTED Main:7:", "CGFLOAT-DOUBLE 2", "FORWARDED-AUTOCLOSURE 1"])
++expect("(c) KEYPATH-AS-FUNCTION is listable on a line whose key paths are only converted to closures (task 0169)",
++       kd("report-keypath.txt", "mode-a", "keypath.txt"), 0, ["LISTED Main:4:", "KEYPATH-AS-FUNCTION 2"])
++expect("(e) KEYPATH-AS-FUNCTION on a line the report does not mark is refused (task 0169)",
++       kd("report-keypath-value.txt", "mode-a", "keypath.txt"), 1,
++       ["REFUSED Main:4:", "1 listed lines use a key path as a value"])
+ expect("(a) an unlisted difference fails", kd("report.txt", "mode-a", "unlisted.txt"), 1,
+        ["UNLISTED Main:6:", "1 differing lines are not on the known-differences list"])
+ expect("(a) an empty list fails when lines differ", kd("report.txt", "mode-a", "empty.txt"), 1,
+@@ -104,6 +111,11 @@ def sp(kind, c_dir, c_sil, *extra):
+     expect("a Mode C that names another own member of a `let` list fails (one class, two English names)",
+            ["python3", "-I", SP, "resolution", os.path.join(P, "swap", "a"), sa, os.path.join(P, "swap", "c"), sc, rep, "1"], 1,
+            ["one Yiddish name stands for several English names the app declares"])
++    ka, kc = sil(os.path.join(P, "keypath", "a"), "KA"), sil(os.path.join(P, "keypath", "c"), "KC")
++    expect("task 0169: a key path passed as a function is marked and listable, a key path value is refused",
++           ["python3", "-I", SP, "resolution", os.path.join(P, "keypath", "a"), ka, os.path.join(P, "keypath", "c"), kc, rep, "1",
++            "--known", os.path.join(L, "keypath.txt")], 1,
++           ["key paths: only converted to closures", "LISTED Main:4:", "REFUSED Main:5:", "1 listed lines use a key path as a value"])
+     expect("--known is refused by the witness comparison", sp("witness", "c", c, "--known", os.path.join(L, "empty.txt")), 2,
+            ["--known is read by the resolution comparison only"])
+ finally:
+diff --git a/scripts/examples/sil_parity.py b/scripts/examples/sil_parity.py
+index 7f95bf7335..ba39e7b33b 100644
+--- a/scripts/examples/sil_parity.py
++++ b/scripts/examples/sil_parity.py
+@@ -29,6 +29,9 @@
+ # With --known <list> (resolution only; task 0184): a differing line passes when the app's reviewed
+ # known-differences list names it with exactly the references that differ; an unlisted line, a listed line
+ # that differs otherwise, a stale entry and a malformed list fail (known_differences.py says how).
++# Task 0169: a differing line on which every `keypath` instruction of both modes is used only by reference
++# counting and the closure conversion of a key path passed as a function gets the line
++# `    key paths: only converted to closures`; only such a line may list KEYPATH-AS-FUNCTION.
+ # The app's declared names (review M3) are also every name of a `let`/`var` list (`let a: T, b: U`) and the
+ # generic parameters of a declaration (`struct S<Content: View>`), task 0184: an own name that differs only
+ # by translation is not a difference.
+@@ -411,6 +414,58 @@ def per_line(sil, app_stems, holders=None):
+                     holders[(where[0], where[1], normalize(text))].add(fname)
+     return table, skipped
+ 
++KEYPATH_DEF = re.compile(r"^\s*(%\d+) = keypath ")
++VALUE_DEF = re.compile(r"^\s*(%\d+) = ")
++INSTR_ID = re.compile(r"// id: (%\d+)")
++USERS = re.compile(r"// users?: (%\d+(?:, %\d+)*)")
++RC_ONLY = re.compile(r"^\s*(?:strong_retain|strong_release|retain_value|release_value|destroy_value|debug_value) ")
++ON_STACK_PA = re.compile(r"= partial_apply \[callee_guaranteed\] \[on_stack\] (%\d+)\(")
++FUNC_REF = re.compile(r"= function_ref @(\$s[0-9A-Za-z_$]+)")
++MARK_DEP_ON = re.compile(r"= mark_dependence (?:\[[a-z_]+\] )?%\d+ on (%\d+)")
++
++def keypaths_by_line(sil, app_stems):
++    """Task 0169 (KEYPATH-AS-FUNCTION): per source line, [key-path instructions, those whose value is used
++    otherwise than by the closure conversion]. A key-path literal written as the argument of a function-typed
++    parameter becomes a `keypath` instruction whose only users are reference counting and one
++    `partial_apply [on_stack]` of the compiler's `implicit closure` (the closure applies the key path and
++    is itself not escaping), and a `mark_dependence … on` the key path. Any other user (a store, a call that takes the KeyPath, a conversion, an
++    escaping closure) counts as a value use. Lines without a location are not counted."""
++    out = collections.defaultdict(lambda: [0, 0])
++    for _fname, lines in sil.functions.items():
++        defs = {}
++        for l in lines:
++            m = VALUE_DEF.match(l) or INSTR_ID.search(l)
++            if m:
++                defs[m.group(1)] = l
++        for l in lines:
++            m = KEYPATH_DEF.match(l)
++            if not m:
++                continue
++            where, _refs = refs_of(l)
++            if not where or where[0] not in app_stems:
++                continue
++            key = (where[0], where[1])
++            out[key][0] += 1
++            users = USERS.search(l)
++            closures = 0
++            value_use = False
++            for u in (users.group(1).split(", ") if users else []):
++                ul = defs.get(u, "")
++                if RC_ONLY.match(ul):
++                    continue
++                dep = MARK_DEP_ON.search(ul)
++                if dep and dep.group(1) == m.group(1):
++                    continue   # the closure depends on the key path's lifetime; no use of its value
++                pa = ON_STACK_PA.search(ul)
++                fr = FUNC_REF.search(defs.get(pa.group(1), "")) if pa else None
++                if fr and demangled.get(fr.group(1), "").startswith("implicit closure #"):
++                    closures += 1
++                    continue
++                value_use = True
++            if value_use or closures != 1:
++                out[key][1] += 1
++    return out
++
+ def wrapper_default_refs(raw_path, sil):
+     """Per source line of Mode C: the references made by the default-argument generators of library
+     wrappers that the line calls. In raw SIL the call is still a reference to the generator
+@@ -477,6 +532,9 @@ def wrapper_default_refs(raw_path, sil):
+     say("default arguments of wrappers inlined in Mode C and left out: %d references; opaque result types of wrappers mapped to their originals': %d"
+         % (inlined_defaults, len(set(OPAQUE_ORIGIN.values()))))
+     total = sum(sum(c.values()) for c in ta.values())
++    # Task 0169: the lines on which every key path of both modes is only converted to a closure.
++    kpa, kpc = keypaths_by_line(A, app_stems), keypaths_by_line(C, app_stems)
++    closure_only = {k for k in set(kpa) & set(kpc) if kpa[k][0] and kpc[k][0] and not kpa[k][1] and not kpc[k][1]}
+     differing = 0
+     diffs = {}   # task 0184: (stem, line) -> (only A, only C), for the known-differences list
+     for key in sorted(set(ta) | set(tc)):
+@@ -490,6 +548,8 @@ def wrapper_default_refs(raw_path, sil):
+                 say("    Mode A only: %s" % r)
+             for r in sorted(only_c.elements()):
+                 say("    Mode C only: %s" % r)
++            if key in closure_only:
++                say("    key paths: only converted to closures")
+             if not problems and known_path is None:
+                 first = (sorted(only_a.elements()) or ["-"])[0]
+                 problems.append("%s:%d resolves differently (Mode A: %s; Mode C: %s)" % (key[0], key[1], first, (sorted(only_c.elements()) or ["-"])[0]))
+@@ -500,7 +560,7 @@ def wrapper_default_refs(raw_path, sil):
+     if known_path is not None:
+         import known_differences
+         k_entries, k_errors = known_differences.load(known_path)
+-        known_problems = known_differences.verdict(k_entries, k_errors, diffs, a_files, say)
++        known_problems = known_differences.verdict(k_entries, k_errors, diffs, a_files, say, closure_only)
+         problems[0:0] = known_problems
+     elif differing:
+         problems.insert(0, "%d source lines resolve to other declarations in Mode C than in Mode A; first: %s" % (differing, problems[0] if problems else "?"))

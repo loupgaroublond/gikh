@@ -1,0 +1,6 @@
+R7 values equal: true ["cloudy=167", "rain=167", "sunny=166"]
+R7 n=0 equal: true
+R7 n=1 equal: true
+R7 n=2 equal: true
+R7 n=1000 equal: true
+R7 as values: key paths equal: false values equal: true
