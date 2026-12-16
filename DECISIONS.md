@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (2/**12**) | (1/**7**) | (3/**45**) |
+| checks | (1/**27**) | (2/**12**) | (1/**7**) | (4/**46**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(2/**30**)* | *(2/**17**)* | *(14/**172**)* |
+| *All* | *(11/**126**)* | *(2/**30**)* | *(2/**17**)* | *(15/**173**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0172 by `tools/decisions_table.py`.
-In effect: 130 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0173 by `tools/decisions_table.py`.
+In effect: 131 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5869,3 +5869,30 @@ In effect: 130 fully, 33 partly, 9 not.
   7. **Risk kept in view.** `@State`'s storage is found at run time through mangled names;
      task 0227 is not merged before the four windowed apps have run their W09x.9 on it,
      which needs the screen.
+
+## D-0173 — W11: ten fallback tasks closed `wontfix` on reproducers; `@_implements` is not a reduction
+
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentative; the review of the W11 closures is one round at task 0230, over tasks 0228 and 0229 together
+- **Tasks:** tasks/0228-*.md, tasks/0059-*.md, tasks/0060-*.md, tasks/0092-*.md, tasks/0093-*.md, tasks/0094-*.md, tasks/0095-*.md, tasks/0107-*.md, tasks/0127-*.md, tasks/0128-*.md, tasks/0129-*.md, tasks/0099-*.md
+- **Record:**
+  1. **Closed with a minimal reproducer and the compiler's error** (`evidence/W11/wontfix/<id>/`,
+     `evidence/W11/0228-report.md`): 0093 (override), 0094 (a case pattern), 0095 (a
+     parameter pack cannot be forwarded to `print`), 0107 (the wrapper's overload is
+     ambiguous), 0127 (`@escaping`), 0128 (`Any` cannot be extended), 0129 (a tuple label).
+  2. **Protocol requirements (0059, 0060, 0092; 83 of the 214 names).** A route compiles
+     that the W07 experiments had not tried: `@_implements(View, body)` on a Yiddish
+     member. It is not taken and the tasks close `wontfix`: Mode C would hold four English
+     names where it holds one today (`_implements` twice, the associated type, the
+     requirement), W11 counts the English of Mode C; it does not compile with `some View`,
+     the form every real view body has (recorded error); the attribute is underscored.
+     Mode B is Yiddish either way.
+  3. **0099 (`#selector`)** stays open for task 0229: an `@objc` forwarder compiles but the
+     selector is another one, so a lookup by name misses it.
+  4. **Recorded, not taken:** a more specialized wrapper for 0107 is another declaration (a
+     `Substring` title still reaches the original); the joiners for 0095 and 0129 are
+     reimplementations, and the `Any...` one prints differently.

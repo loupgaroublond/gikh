@@ -208,7 +208,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0222 (opus) | review of task 0222: the viewer harness's library symbols and two generator changes | `.worktrees/t0222` | 2026-12-16 |
-| t0228 (sonnet) | W11: wontfix reproducers with compiler errors for ten fallback tasks (task 0228) | `.worktrees/t0228` | 2026-12-16 |
+| t0229 (sonnet) | W11: behaviour proofs for the fallbacks that compile in Yiddish and mean something else (tasks 0229; 0168, 0099, the remainders of 0098 and 0100) | `.worktrees/t0229` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -278,14 +278,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (2/**12**) | (1/**7**) | (3/**45**) |
+| checks | (1/**27**) | (2/**12**) | (1/**7**) | (4/**46**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(2/**30**)* | *(2/**17**)* | *(14/**172**)* |
+| *All* | *(11/**126**)* | *(2/**30**)* | *(2/**17**)* | *(15/**173**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0172 by `tools/decisions_table.py`.
-In effect: 130 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0173 by `tools/decisions_table.py`.
+In effect: 131 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
