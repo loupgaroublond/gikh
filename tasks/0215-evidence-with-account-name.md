@@ -9,7 +9,7 @@ owner = ""
 depends_on = []
 created = 2026-12-16T00:00:00Z
 updated = 2026-12-16T00:00:00Z
-evidence = ["QUESTIONS.md"]
+evidence = ["evidence/WR/review.md"]
 closed_reason = "the user, 2026-12-16: the account name in a home path is fine; the files stay, nothing is scrubbed or rewritten"
 +++
 
