@@ -44,6 +44,9 @@ enum BibliotekForms {
 
     /// The violation of one declaration at top level or in an extension, or nil.
     static func memberViolation(_ decl: DeclSyntax, topLevel: Bool) -> FormViolation.Kind? {
+        // Task 0227 (BG §11): a top-level public macro that names the implementation of one of the
+        // five SDK macros (``BibliotekMacros/implementations``) is a wrapper form; any other is not.
+        if let macro = decl.as(MacroDeclSyntax.self), topLevel, isDeclarableMacro(macro) { return nil }
         if decl.is(StructDeclSyntax.self) || decl.is(ClassDeclSyntax.self) || decl.is(EnumDeclSyntax.self)
             || decl.is(ActorDeclSyntax.self) || decl.is(ProtocolDeclSyntax.self) || decl.is(MacroDeclSyntax.self)
         {
@@ -91,6 +94,22 @@ enum BibliotekForms {
 
     static func isPublic(_ modifiers: DeclModifierListSyntax) -> Bool {
         modifiers.contains { $0.name.text == "public" && $0.detail == nil }
+    }
+
+    /// Task 0227: `public macro … = #externalMacro(module: "M", type: "T")` with `M`, `T` one of the
+    /// five implementations.
+    static func isDeclarableMacro(_ macro: MacroDeclSyntax) -> Bool {
+        guard isPublic(macro.modifiers), let expansion = macro.definition?.value.as(MacroExpansionExprSyntax.self),
+            expansion.macroName.text == "externalMacro", expansion.arguments.count == 2
+        else { return false }
+        var values: [String: String] = [:]
+        for argument in expansion.arguments {
+            guard let label = argument.label?.text, let literal = argument.expression.as(StringLiteralExprSyntax.self),
+                literal.segments.count == 1, let segment = literal.segments.first?.as(StringSegmentSyntax.self)
+            else { return false }
+            values[label] = segment.content.text
+        }
+        return BibliotekMacros.isDeclarable(module: values["module"], type: values["type"])
     }
 
     static func isTransparent(_ attributes: AttributeListSyntax) -> Bool {
@@ -380,6 +399,8 @@ enum BibliotekForms {
             }
             for item in tree.statements {
                 guard case .decl(let decl) = item.item, !decl.is(ImportDeclSyntax.self) else { continue }
+                // Task 0227: a macro is dictionary 5's business, not dictionary 2's (BG §12).
+                if decl.is(MacroDeclSyntax.self) { continue }
                 if let ext = decl.as(ExtensionDeclSyntax.self) {
                     guard let (module, path) = selected(ext.extendedType) else {
                         throw fail(ext, "the extended type is not written M::T")

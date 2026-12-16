@@ -99,9 +99,37 @@ struct ReadType {
     var isPropertyWrapper: Bool
 }
 
+/// Task 0227: one public top-level `macro` declaration of an interface, as text (BG §6.2a). Read
+/// for every macro; the generator declares a Yiddish macro only for the five of
+/// ``BibliotekMacros/implementations``.
+struct ReadMacro {
+    var module: String
+    /// The group of `module` (a macro is always top level).
+    var namespace: Namespace
+    var name: String
+    /// Every attribute, copied in source order: `@available`, `@attached(…)`, `@freestanding(…)`.
+    var attributes: [String]
+    var genericClause: String?
+    var parameters: [ReadParameter]
+    var result: String?
+    /// The macro's definition after `=`, copied: `#externalMacro(module: "M", type: "T")`.
+    var definition: String
+    /// `module:` and `type:` of `#externalMacro`, or nil for any other definition.
+    var externalModule: String?
+    var externalType: String?
+    var whereClause: String?
+    /// `.deprecated` or `.unavailable` from its own `@available`, or nil.
+    var skip: UnwrappedReason?
+    var line: Int
+    /// Index of the interface it was read from (set by the generator).
+    var interfaceIndex = 0
+}
+
 struct ReadInterface {
     var declarations: [ReadDeclaration]
     var types: [ReadType]
+    /// Task 0227: the interface's public macros, in source order.
+    var macros: [ReadMacro] = []
     /// `import` lines: the full dotted path and whether `@preconcurrency` is written.
     var imports: [(path: String, preconcurrency: Bool)]
     /// `-public-module-name P` of the interface's module flags: the module may only be imported
@@ -136,7 +164,7 @@ enum InterfaceReading {
             }
         }
         return ReadInterface(
-            declarations: reader.declarations, types: reader.types, imports: reader.imports,
+            declarations: reader.declarations, types: reader.types, macros: reader.macros, imports: reader.imports,
             publicModuleName: publicModuleName, languageMode: languageMode)
     }
 
@@ -178,6 +206,7 @@ final class Reader {
 
     var declarations: [ReadDeclaration] = []
     var types: [ReadType] = []
+    var macros: [ReadMacro] = []
     var imports: [(path: String, preconcurrency: Bool)] = []
 
     /// Member declarations a parse diagnostic falls in: read as `unsupported-feature`.
@@ -369,6 +398,8 @@ final class Reader {
                     namespace: groupName(of: module).map { [$0] } ?? [], module: module, path: [], availability: [],
                     extensionWhere: nil, isProtocolBody: false, parentKind: nil, parentIsPropertyWrapper: false,
                     parentIsOpenClass: false))
+            } else if let macro = decl.as(MacroDeclSyntax.self) {
+                readMacro(macro)
             } else if decl.is(FunctionDeclSyntax.self) || decl.is(VariableDeclSyntax.self) {
                 guard let group = groupName(of: module) else { continue }
                 readMember(decl, context: Context(
@@ -379,6 +410,36 @@ final class Reader {
     }
 
     func groupName(of module: String) -> String? { config.group(ofModule: module)?.english }
+
+    /// Task 0227 (BG §6.2a): a public, not underscored, not SPI top-level macro.
+    func readMacro(_ macro: MacroDeclSyntax) {
+        let name = InterfaceReading.plain(macro.name)
+        guard Reader.isPublic(macro.modifiers), !name.hasPrefix("_"), !Reader.hasSPI(macro.attributes),
+            let group = groupName(of: module), let definition = macro.definition
+        else { return }
+        var externalModule: String?
+        var externalType: String?
+        if let expansion = definition.value.as(MacroExpansionExprSyntax.self), expansion.macroName.text == "externalMacro" {
+            for argument in expansion.arguments {
+                guard let literal = argument.expression.as(StringLiteralExprSyntax.self) else { continue }
+                let value = literal.segments.compactMap { $0.as(StringSegmentSyntax.self)?.content.text }.joined()
+                switch argument.label?.text {
+                case "module": externalModule = value
+                case "type": externalType = value
+                default: break
+                }
+            }
+        }
+        macros.append(ReadMacro(
+            module: module, namespace: Namespace(group), name: name,
+            attributes: macro.attributes.compactMap { $0.as(AttributeSyntax.self) }.map { InterfaceReading.fragment($0) },
+            genericClause: macro.genericParameterClause.map { InterfaceReading.fragment($0) },
+            parameters: parameters(macro.signature.parameterClause, isSubscript: false),
+            result: macro.signature.returnClause.map { InterfaceReading.fragment($0.type) },
+            definition: InterfaceReading.fragment(definition.value), externalModule: externalModule,
+            externalType: externalType, whereClause: macro.genericWhereClause.map { InterfaceReading.fragment($0) },
+            skip: skip(availability: Reader.availabilityAttributes(macro.attributes)), line: line(macro)))
+    }
 
     /// Records declared types, hidden protocols and their conformers.
     func prepass(_ top: [DeclSyntax]) {
