@@ -206,7 +206,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0169 (opus) | key paths that name the wrapper: a B→C rule so W09c.11 passes, the rest reported (task 0169) | `.worktrees/t0169` | 2026-12-16 |
+| rev-0169 (opus) | review of task 0169: the report of key paths that may name a wrapper, and the proposed kind KEYPATH-AS-FUNCTION (W09c.11) | `.worktrees/t0169` | 2026-12-16 |
 | t0222 (opus) | the viewer's harness builds in Yiddish: library symbols selected, the `String` range subscript fixed (task 0222, W10.3) | `.worktrees/t0222` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
