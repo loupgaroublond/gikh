@@ -33,3 +33,7 @@ Write them under `evidence/W11/wontfix/<id>/`, set the three tasks to `wontfix`,
 ## Notes
 
 0098 and 0100 wait for task 0227 so their wontfix covers only what is left.
+
+## 2026-12-16 (from task 0228)
+
+Task 0099 starts from `evidence/W11/wontfix/0099/`: `repro.swift` and `compiler.txt` (the plain route's error), `attempts.txt` (an `@objc` forwarder on `NSApplication` compiles), `run.txt` (its selector is `ענדיקן:`, Apple's is `terminate:`). Behaviour proof needed: Yiddish compiles and means something else.
