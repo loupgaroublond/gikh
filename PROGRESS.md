@@ -208,7 +208,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | t0227-tests (sonnet) | W11: tests first for Yiddish declarations of five macros (task 0227) | `.worktrees/t0227` | 2026-12-16 |
-| triage (sonnet) | W12.2 preparation: an inventory of every task that is neither done nor wontfix, checked against the tree, with a class for each (`evidence/W12/open-tasks-triage.md`) | `.worktrees/triage` | 2026-12-16 |
+| closeout (sonnet) | W12.2 preparation: verify the 30 tasks the triage classes as already done and close the ones whose every criterion is shown by existing evidence (`evidence/W12/closeout-report.md`) | `.worktrees/closeout` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -241,7 +241,7 @@ background agents.
 **Red at the head on purpose** (tests locked before their fixes): 21 tests of the suites
 `T0157_*` and `T0158_*` (D-0132). Everything else passes: 1115 tests in all; 1226 locked files.
 
-**Tasks:** 69 open, 19 in review, 97 done, 4 withdrawn. Seven files that still said "in
+**Tasks (counted 2026-12-16, 231 files):** 76 open, 20 in review, 118 done, 17 closed as wontfix. A triage of the 96 that are not closed is in `evidence/W12/open-tasks-triage.md`: 30 look already done on existing evidence (being verified and closed), 24 are small, 13 large, 19 are candidates to defer with a recorded reason, 4 wait for the screen, 2 for the user, 4 are superseded. W12.2 allows an open task only when it is deferred with a reason in `DECISIONS.md`. Seven files that still said "in
 progress" or "blocked" for waypoints tagged long ago were corrected on 2026-12-06 (0018, 0048,
 0056, 0076, 0081, 0109 closed; 0079 moved to review with one point unverified).
 
