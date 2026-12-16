@@ -1,0 +1,34 @@
+# Homebrew formula for the gikh command (docs/release.md §1.3). A template: scripts/release/local-release.sh
+# fills the three tokens (url, sha256, homepage) and writes the result as Formula/gikh.rb of a tap. At a real
+# release only those values change (docs/release.md §7).
+class Gikh < Formula
+  desc "Write Swift in Yiddish: the gikh transpiler command"
+  homepage "@HOMEPAGE@"
+  url "@URL@"
+  sha256 "@SHA256@"
+
+  depends_on xcode: ["27.0", :build]
+  depends_on :macos
+
+  def install
+    # Homebrew's compiler shims add an SDK path of their own, which breaks the C targets of
+    # swift-syntax; the package builds with Xcode's toolchain as it is.
+    ENV.delete("CC")
+    ENV.delete("CXX")
+    ENV["PATH"] = ENV["PATH"].split(File::PATH_SEPARATOR).reject { |p| p.include?("/shims/") }.join(File::PATH_SEPARATOR)
+    # SwiftPM sandboxes its own manifest and plugin runs; that cannot nest inside Homebrew's sandbox.
+    args = ["--disable-sandbox", "-c", "release", "--product", "gikh"]
+    system "swift", "build", *args
+    bin_path = Utils.safe_popen_read("swift", "build", *args, "--show-bin-path").strip
+    bin.install "#{bin_path}/gikh"
+  end
+
+  test do
+    assert_match "gikh #{version}", shell_output("#{bin}/gikh --version")
+    (testpath/"hello.swift").write "let text = \"hello\"\nprint(text)\n"
+    system bin/"gikh", "to-yiddish", "hello.swift", "-o", "yi"
+    assert_path_exists testpath/"yi/hello.gikh"
+    system bin/"gikh", "to-english", "yi/hello.gikh", "-o", "en"
+    assert_equal (testpath/"hello.swift").read, (testpath/"en/hello.swift").read
+  end
+end
