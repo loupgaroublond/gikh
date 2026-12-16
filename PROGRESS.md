@@ -28,7 +28,7 @@ Run every check: `scripts/check.sh`.
 | **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (8 lines, D-0168) |
 | **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | merged, works locally: Homebrew formula, trimmed release repository, per-module products; the acceptance run of 2026-12-15 built the five programs; WR.1 to WR.7. Open: screenshots, publishing (waits for the user: a license) |
 | **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | tests first done and locked (`docs/w10-test-plan.md`, D-0170); the viewer already has all five features in code; 0 of 6 checks pass: every one needs the screen, W10.3 also needs the harness to build in Yiddish (task 0222) and one colour changed (task 0223) |
-| **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
+| **W11** First fallback-reduction pass | Fewer English names in Mode C, one class at a time | tests first done and locked (`docs/w11-plan.md`, D-0172). Baseline: 214 English names (cli 33, swiftui 44, charts 36, swiftdata 76, viewer 25). The cut: Yiddish declarations of five macros take it to about 155 (task 0227); the other classes close as wontfix with reproducers (0228, 0229). 0 of 3 checks pass |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
 
 ## Last waypoint reached: W08 — Tooling
@@ -208,7 +208,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0222 (opus) | review of task 0222: the viewer harness's library symbols and two generator changes | `.worktrees/t0222` | 2026-12-16 |
-| w11-plan (opus) | W11 tests first: baseline of English names per fallback class, inventory of the 17 fallback tasks, the three check scripts, tasks | `.worktrees/w11-plan` | 2026-12-16 |
+| t0228 (sonnet) | W11: wontfix reproducers with compiler errors for ten fallback tasks (task 0228) | `.worktrees/t0228` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -278,14 +278,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (1/**11**) | (1/**7**) | (2/**44**) |
+| checks | (0/**26**) | (2/**12**) | (1/**7**) | (3/**45**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(1/**29**)* | *(2/**17**)* | *(13/**171**)* |
+| *All* | *(10/**125**)* | *(2/**30**)* | *(2/**17**)* | *(14/**172**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0171 by `tools/decisions_table.py`.
-In effect: 129 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0172 by `tools/decisions_table.py`.
+In effect: 130 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

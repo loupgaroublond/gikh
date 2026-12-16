@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (1/**11**) | (1/**7**) | (2/**44**) |
+| checks | (0/**26**) | (2/**12**) | (1/**7**) | (3/**45**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(1/**29**)* | *(2/**17**)* | *(13/**171**)* |
+| *All* | *(10/**125**)* | *(2/**30**)* | *(2/**17**)* | *(14/**172**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0171 by `tools/decisions_table.py`.
-In effect: 129 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0172 by `tools/decisions_table.py`.
+In effect: 130 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5834,3 +5834,38 @@ In effect: 129 fully, 33 partly, 9 not.
      checked to be a key-path reference; escaping parameters are refused conservatively;
      the report's reason gives only the first obstacle; subscript components are not
      reported.
+
+## D-0172 — W11 starts: the baseline (214 English names in Mode C), the cut of the first pass, tentative answers to the plan's six questions
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentative
+- **Tasks:** tasks/0227-*.md, tasks/0228-*.md, tasks/0229-*.md, tasks/0230-*.md, tasks/0214-*.md, tasks/0226-*.md
+- **Record:** the recommendations of `docs/w11-plan.md` §4 and §5 are taken as written.
+  1. **Baseline.** An English name is one row of the tool's fallback report. Before: cli 33,
+     swiftui 44, charts 36, swiftdata 76, viewer 25; 214 in all
+     (`evidence/W11/baseline/counts.tsv`, its checksum pinned in the locked helper).
+  2. **The cut.** One generator feature, Yiddish declarations of five macros (`State`,
+     `Observable`, `Model`, `Query`, `Predicate`; task 0227), takes 214 to about 155. Every
+     other class is impossible by the compiler or by meaning and closes as `wontfix` with a
+     reproducer (tasks 0228, 0229). No new word is needed.
+  3. **Q1, impossibility without a compiler error** (key paths; SwiftData's member
+     attributes): where Yiddish compiles and means something else, a reproducer whose
+     compiled run or expansion dump prints `DIFFERENT: …` stands for the compiler error the
+     handover asks for, cited in the task's `closed_reason`.
+  4. **Q2, `print`:** not wrapped. A Yiddish function that joins and calls `print` would
+     remove 17 rows but is a reimplementation, and the library is renames only. Open to the
+     user as a question (QUESTIONS.md K1).
+  5. **Q3:** tasks 0214 and 0226 add English to Mode C for correctness; both are scheduled
+     after W11's tag (the deferral W12.2 asks a reason for: W11.2 forbids a count above the
+     baseline).
+  6. **Q4:** tasks 0059 and 0060 close as `wontfix` with their own reproducers, not merged
+     into 0092. **Q5:** tasks 0096, 0097 and 0103 close as `done` with evidence. **Q6:**
+     W11.3 may read the log of a full run at the same commit; a missing screen is never a
+     pass.
+  7. **Risk kept in view.** `@State`'s storage is found at run time through mangled names;
+     task 0227 is not merged before the four windowed apps have run their W09x.9 on it,
+     which needs the screen.
