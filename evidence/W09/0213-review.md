@@ -5,7 +5,7 @@ Under review: held tests `nsuzkztr`, activation `tltkoouq`, implementation `rzrn
 D-0161, D-0163 item 5). The two earlier reviews (`0204-review.md`, `0211-review.md`) are not
 repeated. `<scratch>` below is a scratch directory outside the repository, deleted at the end.
 
-Status: in progress.
+Status: complete.
 
 ## What I ran and what I only read
 
@@ -149,4 +149,164 @@ repository is affected; a user running `to-hybrid <package root>` gets refusals 
 library-only call with a no-wrapper label. Can follow: skip `Package.swift` in directory
 collection (as `.build` is skipped), or document "give the target's source directory".
 
-(further findings and points 2 to 6 follow)
+### F4 (test gap; BLOCKS locking): the plugin's handing over of `.swift` files is pinned by nothing, and its removal is silent
+
+Mutant M10 (the prepass loses `+ swiftSources.map(\.path)` in its arguments) and M11 (the
+prepass's `inputFiles` lose `swiftSources`) survive the filtered suites, and no other test or
+check reads `Plugins/GikhPlugin` for this (`grep`: the only test naming the plugin is
+`W04_10_BaseNames`, about base names; the scripted checks W04.4, W04.10, W06.3, W06.4 build
+packages with the plugin but none has an import in a `.swift` file). On my real package:
+- M10: `vsub` (import in `Sub/Deep/Glue.swift`) prints **`[1, 2]`**, English prints QqLib's;
+  facts lack the line. R1 is back, silently, with every test green.
+- M11: `vres` built, then `main.swift` gains `import QqLib`, rebuilt without cleaning: prints
+  **`[1, 2]`** (stale facts, no `unknown-import`); English prints QqLib's. After restoring the
+  plugin the same rebuild prints QqLib's.
+The T0213 tests pin `target-facts` given `.swift` files, not the plugin giving them. The fix of
+R1 lives in four plugin lines that a later edit can drop with nothing turning red. A scripted
+check (as W04.4 builds a package through the plugin) with a `.swift` import, plus an incremental
+rebuild step, is needed before the chain is locked.
+
+### F5 (test gap; BLOCKS locking): two survivors whose effect is silent
+
+- M4 (`swiftImports` skips an `import` that has attributes: `@_exported`, `@testable`,
+  `@preconcurrency`, `@_implementationOnly`): survives. On my package `vexp`
+  (`@_exported import QqLib` in `Glue.swift`) prints **`[1, 2]`** with M4, QqLib's without.
+  The held README says these forms are not covered; the code handles them, nothing pins it.
+- M8 (`to-hybrid` gives a Mode A input's imports only, the original text, instead of the whole
+  facts of its Mode B text: choice 2 undone): survives. `to-hybrid pgk/Sources/vown` (P4: own
+  `drop(while:)` in a Mode A `Own.swift`, call in `Run.gikh`) gives `print(xs.drop(while: …))`
+  beside `func drop(בשעת פּראָבע: …)`: the silent case of the implementer's probe P4 at base
+  (`[1, 2]` instead of own). Choice 2 is a probe, not a test.
+
+### F6 (minor, can follow): survivors whose effect is loud or nil
+
+- M1 (`node.path.last` for `first`) and M2 (backticks not removed): only change the name written;
+  any unknown name stands the rule back, so the effect is an extra stand-back (a refusal) for
+  `import struct Foundation.URL` (writes `URL`) or ``import `Foundation` ``. Loud.
+- M7 (`to-hybrid` ignores a Mode C input's imports): untested; effect silent only for a target
+  given to `to-hybrid` with a Mode C `.swift` file that is the only importer of an unknown module.
+  Rare (Mode C inputs come from Gikh itself); can follow with a test.
+- M9 (the empty-facts guard without `swiftSources`): equivalent (with no `.gikh` and no Mode A
+  input nothing is converted).
+
+### F7 (doc, can follow)
+
+§4.18 limit 4 and §9.1a should name F2 (Xcode's excluded files count) and F3 (a package root as
+the directory). Choices 1 to 3 of the implementer and G3 (F1) are not in `DECISIONS.md` yet
+(the implementer listed them "for DECISIONS.md"); the orchestrator records them.
+
+## Point 2: the implementer's choices
+
+1. **A `.swift` file gives imports only (plugin path).** Right. Reproduced on the real plugin path
+   (`vown`): own `drop(while:)` in `Own.swift`, call in `Run.gikh`: facts have no line, the call
+   is restored to `drop(while:)`, the program prints `["own, in a .swift file"]` = English. Its
+   declarations keep their English labels in the compiled program, so the restored English label
+   names them exactly as English does; making them stand the rule back would keep `בשעת`, which
+   names nothing (refusal of a right program).
+2. **`to-hybrid` converts Mode A inputs and takes their whole facts**, so the two paths describe
+   different programs for a mixed directory. A program where they give different RUN results:
+   `vg3b` (F1): `Own.gikh` declares `drop(while:)`, English `main.swift` calls it. `to-hybrid`
+   converts `main.swift` (`print([3, 1, 2].drop(בשעת: …))`) and prints `["own, in a .gikh file"]`
+   = English; the plugin compiles `main.swift` as it is and prints `[1, 2]`. Likewise `vg3`
+   (`to-hybrid`: `xs.drop(בשעת: …)`, QqLib's; plugin: `[1, 2]`). `to-hybrid` is right; the
+   plugin's result is F1, which predates the chain. I found no program where `to-hybrid` is wrong
+   and the plugin right (P4 `vown`: both print own). The divergence is documented in §8.5 ("the
+   two-step equivalence now holds when no input is in Mode A").
+3. **`Package.swift` in a directory**: F3. It does switch the rule off (loudly: refusals) for
+   anyone running `to-hybrid <package root>` or `target-facts <package root>`, and also for a
+   directory holding test targets (`import XCTest`/`Testing`). The five example apps: no
+   `Package.swift`, no `.swift` file under `Sources`, the scripts pass `Examples/<app>/Sources`;
+   their outputs are unchanged (point 5). The plugin path never sees `Package.swift`.
+
+## Point 3: G3 (F1)
+
+Reproduced, independent of §4.18, present at `a387fab4` (plugin build against the `a387fab4`
+copy: `vg3` and `vg3b` both print `[1, 2]`). Width: every English caller of a Gikh-declared API,
+across modules AND within one target (a `.swift` file calling a function declared in a `.gikh`
+file): silent when the English spelling also resolves to a library member (homonym overloads,
+shadowing extension members, protocol default implementations), a compiler error otherwise
+(`vg3c`: `incorrect argument label in call (have 'name:', expected 'נאָמען:')`; even a bare
+`run()` fails, `run` is `לױפֿן` in Mode C). Options are listed under F1. Not a blocker of this
+chain; a decision for the orchestrator and the user.
+
+## Point 4: tests
+
+- `cmp` of the three held files `Tests/Fixtures/T0213/held/*.swift.txt` with the active
+  `Tests/GikhCoreTests/T0213*.swift`: identical (all three).
+- Mutation run: each mutant applied by a script, `swift test --filter
+  'T0213|T0211|T0204|T0205'` (57 tests in 7 suites, all pass unmutated: 174.7 s), then `jj restore
+  Sources Plugins`; `jj diff --stat Sources Plugins` empty after each and at the end. No mutant
+  failed to compile.
+
+| mutant | where | change | result | tests that fail |
+|---|---|---|---|---|
+| M0 (control) | `TargetFacts.scan` | `for file in swiftFiles where false` | killed | the 4 `plugin*` tests of T0213_1 |
+| M1 | `swiftImports` | `node.path.last` for `.first` | **survives** (loud effect, F6) | none |
+| M2 | `swiftImports` | backticks kept | **survives** (loud effect, F6) | none |
+| M3 | `swiftImports` | skip the children of every `#if` | killed | 4 `plugin*` |
+| M4 | `swiftImports` | skip an `import` with attributes | **survives** (silent, F5) | none |
+| M5 | `sourceInputs` | a directory gives `.gikh` files only | killed | 3 `pluginDirectory_*` |
+| M6 | `sourceInputs` | a named `.swift` file dropped | killed | `pluginFileList_*` |
+| M7 | `to-hybrid` facts | a Mode C input's imports ignored | **survives** (F6) | none |
+| M8 | `to-hybrid` facts | a Mode A input gives imports only (choice 2 undone) | **survives** (silent, F5) | none |
+| M9 | `to-hybrid` facts | empty-facts guard ignores `swiftSources` | survives (equivalent) | none |
+| M10 | plugin | `.swift` files not in the prepass arguments | **survives** (silent, F4) | none |
+| M11 | plugin | `.swift` files not in the prepass `inputFiles` | **survives** (silent on incremental build, F4) | none |
+| M12 | `to-hybrid` facts | a Mode A input not scanned at all | killed | `toHybrid_anImportInASwiftFileIsSeen`, `toHybrid_theRuleStandsBack` |
+
+- The plugin's handing over is pinned by nothing: F4.
+
+## Point 5: regressions
+
+- Whole `swift test` (foreground, 590 s limit): `✘ Test run with 1211 tests in 173 suites failed
+  after 254.744 seconds with 76 issues.` 21 distinct failing tests, all in the suites
+  `T0157_1..4`, `T0158_1..3` (red by design). Nothing else fails.
+- `swift build -Xswiftc -warnings-as-errors`: `Build complete!`, 0 `warning:` lines (the build
+  recompiled GikhCore, gikh and the wrapper modules).
+- `gikh verify Examples`: `verified 47 files: no problems`.
+- The five apps: `gikh to-hybrid Examples/<app>/Sources -o … --fallback-report …`, `gikh
+  target-facts Examples/<app>/Sources`, with this tool and with the tool built from `a387fab4`:
+  `diff -r` of Mode C, source maps, fallback reports, facts files and stderr: empty, all five.
+  So the label rule restores no label in any example app.
+- `gikh to-english Examples/<app>/Sources` == the main checkout's `.mode-a/<app>/Sources`
+  (`diff -r` empty), all five.
+- `python3 -I scripts/testlock.py verify`: only "file is not locked" lines (22 files of tasks
+  0204/0205/0211/0213, the T0204 README listed twice) and the summary line; no locked file changed.
+
+## Point 6: verdict on the whole 0204 chain
+
+R1 is closed on the real build paths I tried (SwiftPM: 13 forms and three incremental edits;
+Xcode: import, no import, incremental edit), the apps are unchanged, the regressions are clean.
+What is not ready is the protection of that closure: the four plugin lines that close R1 and the
+attributed-import and Mode A branches can each be removed with every test green and a silent
+wrong program as the result.
+
+**Blocks (before merge and lock):**
+1. F4: a scripted check (SwiftPM through `GikhPlugin`, as W04.4 does) where the only import of
+   an unknown module is in a `.swift` file of the target, English output == built output; and
+   an incremental step (import added to an existing `.swift` file, rebuild without cleaning).
+   Kills M10 and M11.
+2. F5: tests that kill M4 (`@_exported import` / `@testable import` in a `.swift` file) and M8
+   (P4 through `to-hybrid`: own member in a Mode A input, call in a `.gikh` file).
+3. Choices 1 to 3 and F1 recorded in `DECISIONS.md` (the implementer listed them; none is there).
+
+**Can follow:** F2 recorded as a limit (Xcode counts excluded `.swift` files; loud); F3
+(`Package.swift` skipped in directory collection, or documented); tests for M1, M2, M7; F1
+needs its own decision and task.
+
+**For the user.** After three rounds the rule does one thing: a `.gikh` call of a library member
+that has no Yiddish wrapper, with an argument label, in a target that imports only modules the
+wrapper library knows, gets its English label back and compiles, instead of being a compiler
+error. In the five example apps it restores nothing: their Mode C is byte-identical to the
+tool before the chain. So it benefits only programs that use API the wrapper library does not
+cover yet, and for those it turns a loud error into a working build. Its cost: a per-target
+prepass that now reads every Swift source, a stand-back condition with its own limits (sources
+generated by another plugin are not seen; Xcode counts excluded files), `to-hybrid` and the plugin
+describing two different programs for mixed directories, three review rounds, and a correctness
+argument that rests on plugin lines no test pins. Removing it leaves every such call a compiler
+error that names the missing wrapper, which is honest, always loud, and fits "English in Mode B
+means symbols are missing". I think keeping it is defensible only with the blocking tests; if the
+wrapper library is expected to grow to cover the calls people write, removing the rule is the
+simpler and safer choice, and loses nothing the example apps use.
+
+VERDICT: APPROVE WITH CHANGES
