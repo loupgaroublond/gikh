@@ -397,3 +397,102 @@ A *mutation* of `@State` from a running window is not exercised here. That is st
 
   Nothing checks that the two agree. T0227_3 pins only the English set. If they drift, Mode C keeps a Yiddish name
   the library does not declare. The build then fails loudly; it does not compile wrongly (F6).
+
+## 5. Tests
+
+Every run was alone, in the foreground under a process-group wrapper. The one exception is T0210_1 and the two
+W00.7 runs: they were in the background, and I waited on each with nothing else running.
+
+| Run (this tree) | Result |
+|---|---|
+| `swift test --skip 'T0204_1\|T0210_\|T0211_\|T0213_'` | 1377 tests in 189 suites, 220 s. **63 failed, all in the T0183 suites** (issues in `T0183_1` 40, `_2` 33, `_3` 32, `_4` 9, `_5` 9). Everything else passed, including T0227_1/_2 (28) and T0227_3 (7). |
+| `--filter T0204_1` | 8 passed, 148 s |
+| `--filter T0213_` | 13 passed, 116 s |
+| `--filter T0211_` | 17 passed, 88 s |
+| `--filter 'T0210_[2-9]'` | 25 passed, 29 s |
+| `--filter T0210_1`, limit 25 min | **6 passed, 661 s**, including both universe tests (660 s), which the implementer could not complete |
+
+So 1446 tests ran in all, and the only failures are the 63 T0183 tests that are red by design. No leftover
+`swiftpm-testing-helper` was found.
+
+### The test counts and W00.7
+
+| | This tree (`luqrnoqw` + review) | `attempt-003` (tip `674414d5`, "Task 0234: status done") |
+|---|---|---|
+| Sum of `scripts/test-counts/*` | **1272** (55 files, with `T0227-impl` 7) | **1265** (54 files) |
+| Tests `swift test` ran | **1446** in 200 suites | **1439** in 199 suites |
+| Failed | 63, all T0183 | 77: T0183 63, plus T0227_1 and T0227_2 (red tests-first at the base, as expected) |
+| `scripts/check.sh --only W00.7` (alone, last) | **FAIL** "swift test failed" (978 s) | **FAIL** "swift test failed" (912 s) |
+
+What is true:
+
+- **W00.7 passes at neither tree.** It cannot pass while the T0183 suites are red by design: it requires the whole
+  `swift test` to pass before it even reads the count.
+- **The count files are behind, independently of this change.** At both trees 174 more tests run than the files
+  expect (1446 − 1272 = 1439 − 1265 = 174). Task 0227 adds 7 tests and 7 to the count, which is consistent.
+- **The implementer's sum is wrong.** Its report gives "1199"; the files sum to 1272.
+- **The fix is the orchestrator's**, not this task's: add count files for the batches that were never counted, and
+  let T0183 go green or skip it.
+
+## Verdict
+
+No finding meets D-0164's blocking test.
+
+- **The five apps.** All five build in Yiddish. Their fallback counts are exactly as claimed (155, macro rows 14),
+  no row was added, and every row removed is one of the five's. The expansions and the run-time behaviour are equal
+  to English, and Swift resolves a file's own declaration of one of these names as it did before. Neither of today's
+  crashes depends on the macro's name.
+- **The checks.** No check can now pass wrongly:
+  - `sil_parity.py`'s rule renames only the macro's spelling in a buffer name, for a pair written at the same
+    aligned place.
+  - A different macro is still caught through the conformance tables and the witnesses.
+  - A moved macro still fails.
+- **What the merge must wait for.** The task requires the rule to come "with its own tests-first lock change", and
+  W09.14's self-test kills none of the rule's mutants today. So the lock change should not be applied until the tests
+  lane has added the cases below.
+
+VERDICT: APPROVE WITH CHANGES
+
+The changes:
+
+1. **Before the orchestrator applies `lock-change.patch`:** the tests lane adds, tests-first, the cases of §1c to
+   `scripts/examples/known_differences_selftest.py`, with their fixtures under
+   `scripts/examples/fixtures/parity-rules/macro/`:
+   - (1) the aligned `@Model` / `@״מאָדעל` pair passes;
+   - (2) the macro moved to another line, with an unanchored tuple-label pair `(Model:)` / `(״מאָדעל:)`, fails,
+     with both buffer names in the output;
+   - (3) Observation's macro under the name `״מאָדעל` fails with "exists only in Mode A".
+
+   I ran (1) to (3) against the patch: they pass as stated, and (2) kills mutants M1 and M3.
+2. **In the same lock change**, add after the alignment loop in `sil_parity.py`:
+   ```
+   say("macro names: %s" % " ".join("%s→%s" % kv for kv in sorted(macro_names.items())))
+   ```
+   That lets the self-test pin which pairs are recorded: case (4) of §1c.
+3. **In the implementation report**, point 5 and BG §12.3 / b-to-c §4.11 wherever they say so: replace "a project
+   declaration of the same name shadows the library's as in Swift" with "the imported macro wins over a project's own
+   type of the same name in an attribute, in English as in Yiddish (`SwiftUI.State<Int>` in both, §3b)".
+
+### Blocking findings
+
+| # | Finding | Evidence |
+|---|---|---|
+| none | | |
+
+### Follow-ups (not blocking)
+
+| # | Follow-up | Limit / why not blocking |
+|---|---|---|
+| F1 | `sil_parity.py`'s `#` branch never fires: `swifttok` reads `#Predicate` as one `pound` token. Drop it, or match `pound` tokens. | Fail-safe. No app has a witness in a freestanding macro's buffer. |
+| F2 | Restrict the pairs to dictionary 5's `library-macros:` (Yiddish → English), and print them (change 2). | Today any aligned `@X`/`@Y` pair is renamed; `@״אַנדער` (the same implementation under another name) passes. It cannot hide a different expansion. |
+| F3 | Warn in B→C when a file declares one of the five names, which the library's macro overrides in an attribute (§3b). | Same as Swift in English, and as before the change. No app declares them. |
+| F4 | The SDK's own diagnostic text inside a Yiddish macro still says `@Model`. | It comes from Apple's macro implementation; the source map could rewrite it. |
+| F5 | B→C's "ordered subsequence" rule reads dictionary 2's initializers, not the declared macro overloads, and does not check that the skipped labels have defaults. | With today's data its only input is `[סאָרטירן]`, and both initializers have their macros. A future drift fails the build; it does not compile wrongly. |
+| F6 | A check that dictionary 5's `library-macros:` names agree with the generated declarations' names. | A drift fails the build loudly. |
+| F7 | A design amendment: ביבליאטעק also holds macro declarations naming Apple's `#externalMacro`; B→C step 2's examples are out of date. Record it in D-0178 or a successor. | Documentation; the task and w11-plan §4 order the feature. |
+| F8 | W00.7 is red at both trees: the T0183 reds, and the count files 174 behind (§5). | Predates this change; the orchestrator's. |
+| F9 | For 0178: Yiddish property names alone also abort an on-disk SwiftData store (inverse-relationship generation, §4). | Not this change's; a fact for 0178's owner. |
+| F10 | The screen runs W09b..e.9, and a `@State` mutation from a live window, are still owed before the merge (the task says so). | Headless rendering reads the stored initial values correctly (§4). |
+
+Scratch work (fixtures, logs, mutants) lived in the job's scratch directory and has been deleted. The workspace's
+locked files are as committed (`jj restore scripts Tests` after the patched runs).
