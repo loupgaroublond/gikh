@@ -5456,8 +5456,10 @@ In effect: 120 fully, 33 partly, 9 not.
   `VERDICT: APPROVE WITH CHANGES`)
 - **Tasks:** tasks/0204-*.md, tasks/0211-0204-review-changes.md, tasks/0207-unwrapped-members-wider.md
 - **Decision:**
-  1. **The rule of D-0159 item 1 does not apply in a file that imports a module the library
-     does not know** (another module of the project, a third party's). The review built the
+  1. **The rule of D-0159 item 1 does not apply anywhere in a target in which a file imports a
+     module the library does not know** (widened on 2026-12-15 from "in a file that imports":
+     the tests lane found that an import in one file makes that module's extension members win
+     in every file of the target) (another module of the project, a third party's). The review built the
      silent case: a second module extends `Array` with its own `drop(while:)`; English prints
      the program's own result, the fixed tool wrote the English label and the program compiled
      and called the library's member. There the program stays as before the rule: the Yiddish

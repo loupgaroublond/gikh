@@ -200,9 +200,9 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| rev-0210 | third review of part 2 of the spelling pass (task 0210) | `.worktrees/rev-0210` | 2026-12-15 |
-| wr-design | the release phase: its design and exit checks, then packaging (task 0192, D-0162) | `.worktrees/wr` | 2026-12-15 |
-| t0204-tests | held tests for the changes the review requires of the 0204 fix (task 0211, D-0161) | `.worktrees/rev-0204` | 2026-12-15 |
+| wr-design (opus) | the release phase: its design and exit checks, the installable package, a Homebrew formula in a local tap, proof projects, the acceptance spec (task 0192, D-0162) | `.worktrees/wr` | 2026-12-15 |
+| t0211-tests (sonnet) | finishes the held tests for the review of the 0204 fix (task 0211, D-0161) | `.worktrees/rev-0204` | 2026-12-16 |
+| t0212-tests (sonnet) | corrects the held tests that pinned the withdrawn last-letter check of the build (task 0212, D-0162) | `.worktrees/rev-0206` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
