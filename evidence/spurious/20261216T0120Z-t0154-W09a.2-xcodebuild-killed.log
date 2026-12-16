@@ -1,0 +1,25 @@
+Thread:   <_NSMainThread: 0x1032a57f0>{number = 1, name = main}
+Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
+2026-12-16 01:20:30.240 xcodebuild[5081:71734748]  DVTErrorPresenter: Unable to load simulator devices.
+Domain: DVTCoreSimulatorAdditionsErrorDomain
+Code: 3
+Failure Reason: The version of the CoreSimulator framework installed on this Mac is out-of-date and not supported by this version of Xcode.
+Recovery Suggestion: Please ensure that you have installed all available updates to your Mac's software, and that you are running the most recent version of Xcode supported by macOS.
+--
+CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).
+Domain: DVTCoreSimulatorAdditionsErrorDomain
+Code: 3
+--
+
+2026-12-16 01:20:30.240 xcodebuild[5081:71734748]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).}). Simulator device support disabled.
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -project /Users/yankee/Documents/Projects/gikh/.worktrees/t0154/Examples/cli/.build/mode-a/TextTool.xcodeproj -scheme TextTool -configuration Debug -destination platform=macOS -derivedDataPath /Users/yankee/Documents/Projects/gikh/.worktrees/t0154/Examples/cli/.build/mode-a/DerivedData -skipPackagePluginValidation
+
+/Users/yankee/Documents/Projects/gikh/.worktrees/t0154/scripts/examples/build.sh: line 95:  5081 Killed: 9                  xcodebuild build -project "$PROJECT" -scheme "$TARGET" -configuration Debug -destination "platform=macOS" -derivedDataPath "$DD" -skipPackagePluginValidation 2>&1
+      5082 Done                       | tee "$WORK/xcodebuild.log"
+build.sh: xcodebuild failed (exit 137)
+build.sh cli mode-a failed: build.sh: xcodebuild failed (exit 137)
+
+# Note (lane t0154): xcodebuild of the cli's Mode A was killed (exit 137, signal 9) in the first
+# Mode A xcodebuild of this workspace, as in the earlier spurious record after the Xcode update
+# (PROGRESS.md 2026-12-15T12:05Z). No cause found; recorded before a rerun.

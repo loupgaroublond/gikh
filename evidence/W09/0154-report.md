@@ -54,3 +54,68 @@ differs: block '$ טעקסט־געצײַג פֿאַרוואַנדלען --help',
   English ' <סטיל> דער סטיל צו פֿאַרוואַנדלען אין: אױבערשט, נידעריקער, טיטל,'
   Yiddish ' <סטיל> דער סטיל צו פֿאַרוואַנדלען אין: אױבערשט, נידעריקער,'
 ```
+
+## 4. Change 2: task 0154 itself needs a lock change (stopped there)
+
+The decided fix is a one-line rewording of the original's help text in `.mode-a/cli` (the
+interpolated value list dropped; prose of 48 characters that always breaks right before
+`(values: …)`, in both builds and under any rename). But **W08.1 pins the Mode A sources of the
+cli** (`Tests/Fixtures/W08/apps/cli/sources.sha256`, plus three symbol rows of the scan
+goldens), so any edit of `.mode-a/cli/Sources` is a lock change. The proposal, with the new
+fixture files, the diffs, the reasoning and the cost (the cli stops using `allCases`, `rawValue`,
+`\.rawValue` and one `joined(separator:)`; key-path fallbacks 2/2 → 1/1), is in
+`evidence/W09/0154-proposed-lock-change/README.md`. **`.mode-a/cli` was not changed**; the edit was
+tried on a scratch copy of `.mode-a` only.
+
+The companion change (marked HOLD) holds everything made from that edit by the repository's
+own means, ready to land together with the lock change:
+
+- `Examples/cli/Sources/Commands.gikh`: `gikh to-yiddish <trial Mode A> --project <empty copy>
+  --module TextTool` then `gikh fmt`: one line differs (line 118), "0 names stay English".
+- `Examples/cli/mode-a.sha256`: `shasum -a 256` of the trial Mode A (only Commands.swift changes).
+- `Examples/cli/mode-a/expected-transcript.txt` and `evidence/W09/cli/{mode-a-build.log,
+  mode-a-sources.sha256, mode-a-transcript.txt}`: from `GIKH_REBUILD=1 GIKH_EVIDENCE_OUT=…
+  scripts/checks/W09a.2.sh` against the trial Mode A (the first run's xcodebuild was killed, exit
+  137, recorded in `evidence/spurious/20261216T0120Z-t0154-W09a.2-xcodebuild-killed.log`; the
+  rerun built). The only transcript change is the `<style>` help (2 lines).
+- `Examples/cli/expected-transcript.txt` and `evidence/W09/cli/transcript.txt`: the Yiddish run
+  (check-9 with `GIKH_EVIDENCE_OUT`).
+- `PROGRESS.md`: the cli's key-path fallback count 2/2 → 1/1 (W09a.10 reads it).
+
+## 5. The table
+
+Each check run as `bash scripts/checks/W09a.N.sh` (one at a time, time-limited). "Trial" =
+the companion change with `GIKH_MODE_A_DIR` = the scratch copy of `.mode-a` carrying the
+proposed edit (what the tree is once the lock change lands).
+
+| Check | Before (`f302c685`, real `.mode-a`) | After change 1 (`cbe3dcb4`, real `.mode-a`) | Companion change, trial Mode A (`2181b30e`) |
+|---|---|---|---|
+| W09a.1 | PASS | PASS | PASS |
+| W09a.2 | PASS | PASS | PASS |
+| W09a.3 | PASS | PASS | PASS |
+| W09a.4 | PASS | PASS | PASS |
+| W09a.5 | PASS | PASS | PASS |
+| W09a.6 | PASS | PASS | PASS |
+| W09a.7 | PASS | PASS | PASS |
+| W09a.8 | FAIL (transcript differs) | FAIL (task 0154's wrap only) | **PASS** |
+| W09a.9 | FAIL (transcript differs) | **PASS** | **PASS** |
+| W09a.10 | PASS | PASS | PASS (after the PROGRESS.md count) |
+| W09a.12 | PASS | PASS | PASS |
+
+(W09a.11 not run, as the brief says; there is no W09a.13.) At the companion change with the
+**real** `.mode-a`, W09a.2 and W09a.3 fail as they must (`Commands.swift` line 118 differs from
+the original): that change does not land alone.
+
+At the tip: `python3 -I scripts/testlock.py verify` → "1320 locked file(s) verified";
+`swift build` exit 0, no warning; `gikh verify Examples` → "verified 47 files: no problems".
+
+W08.1 was not run as a whole; its cli steps (hash, xcodebuild, three scans with the pinned
+inputs) were replicated in scratch on the trial Mode A: the hash and the four symbol rows are the
+only differences (`fixtures.diff`). The other four apps are untouched by this change.
+
+## 6. What needs a decision
+
+1. Review and apply the lock change (or choose the `discussion:` alternative, which keeps the three
+   symbols and also needs a lock change).
+2. Whether `Examples/cli/SYMBOLS.md` drops `allCases`, `rawValue`, `\.rawValue` once they are unused.
+3. Task 0154 stays open until then; change 1 can land now (W09a.9 passes with it).

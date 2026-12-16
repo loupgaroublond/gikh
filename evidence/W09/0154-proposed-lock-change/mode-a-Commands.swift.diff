@@ -1,0 +1,11 @@
+--- a/.mode-a/cli/Sources/Commands.swift
++++ b/.mode-a/cli/Sources/Commands.swift
+@@ -115,7 +115,7 @@
+         abstract: "ענדערט די גרויסע און קלײנע בוכשטאַבן פֿונעם טעקסט אין אַ טעקע."
+     )
+ 
+-    @Argument(help: "דער סטיל צו פֿאַרוואַנדלען אין: \(CaseStyle.allCases.map(\.rawValue).joined(separator: ", ")).")
++    @Argument(help: "אין װעלכן סטיל צו שרײַבן די בוכשטאַבן פֿונעם טעקסט.")
+     var style: CaseStyle
+ 
+     @Argument(help: "די טעקע צו לײענען.")
