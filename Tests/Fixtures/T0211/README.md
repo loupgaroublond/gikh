@@ -11,7 +11,7 @@ its 21 red-by-design tests.
 | `T0211_1_Rulings.swift.txt` | **red**: 6 tests fail, 3 controls pass | rulings 1 to 3: another module, the opt-out, a labelled variadic |
 | `T0211_2_StandBackConditions.swift.txt` | **green**: 6 tests pass | the row of a restored label, each stand-back condition, the `init` forms |
 
-15 tests in all (30 with every argument counted as a case): 6 fail today, 9 pass.
+17 tests in all: 6 fail today (all in `T0211_1`), 11 pass (3 controls of `T0211_1`, the 8 of `T0211_2`).
 
 Both suites need `T0211Support`, the active `T0204Support.swift` and `T0193Support.swift`, the
 helpers of the locked suites (`W08R`, `T0145`) and `Tests/Fixtures/T0156/support/Probe.swift`. No
@@ -32,7 +32,7 @@ own (A→B, B→C with the facts of its own files), builds the module with
 `swiftc -parse-as-library -emit-module -emit-library -static -module-name ZzLib`, and the program
 against it; once from the English sources, once from Mode C with the wrapper library.
 
-## What `T0211_1` asks of ruling 1 beyond its wording
+## What `T0211_1` asks of ruling 1 beyond its first wording (D-0161 item 1 widened: the rule stands back in the whole TARGET)
 
 `two-modules-import-in-another-file`: the `import ZzLib` stands in another file of the target than
 the call. An extension member of an imported module is visible in every file of the target (shown
