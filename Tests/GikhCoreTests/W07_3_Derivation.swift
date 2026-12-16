@@ -15,7 +15,7 @@ import GikhCore
     }
 
     /// Lines in the wrapper of the module entry and the 18 manifest entries, in order.
-    static let expectedLines = [4, 7, 9, 11, 13, 15, 20, 24, 31, 37, 43, 49, 60, 71, 79, 85, 91, 99, 107]
+    static let expectedLines = [4, 7, 9, 11, 13, 15, 20, 24, 31, 37, 43, 49, 63, 77, 85, 91, 97, 105, 113]
 
     @Test func derivationFromTheExpectedSourcesEqualsTheManifest() throws {
         let derived = try BibliotekDictionary.derive(from: try Self.expectedSources(), config: try W07.config())

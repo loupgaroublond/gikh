@@ -37,7 +37,7 @@ import GikhCore
             try W07.unwrapped("Kit.Store", "init()", .noRenameNeeded, nil),
         ]
         #expect(manifest.unwrapped.map { fp($0) } == expected.map { fp($0) }, "unwrapped")
-        let wrapper = try W07.deletingLines(48...58, from: try W07.expectedWrapper())
+        let wrapper = try W07.deletingLines(48...61, from: try W07.expectedWrapper())
         #expect(generation.files.count == 2, "file count")
         if let first = generation.files.first {
             expectW07Bytes(first.text, wrapper, "wrapper without the subscript")

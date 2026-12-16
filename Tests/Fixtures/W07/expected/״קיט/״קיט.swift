@@ -53,6 +53,9 @@ extension Kit::Box {
         @_transparent set {
             self[slot: index] = newValue
         }
+        @_transparent _modify {
+            yield &self[slot: index]
+        }
     }
 }
 
@@ -63,6 +66,9 @@ extension Kit::Box {
         }
         @_transparent set {
             self.value = newValue
+        }
+        @_transparent _modify {
+            yield &self.value
         }
     }
 }

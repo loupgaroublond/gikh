@@ -23,14 +23,23 @@ import GikhCore
     static func property(_ type: String, _ yiddish: String, _ english: String, set: String?) -> String {
         var text = "extension Kit::\(type) {\n    public var \(yiddish): Swift::Int {\n"
         text += "        @_transparent get {\n            self.\(english)\n        }\n"
-        if let set { text += "        @_transparent \(set) {\n            self.\(english) = newValue\n        }\n" }
+        if let set {
+            text += "        @_transparent \(set) {\n            self.\(english) = newValue\n        }\n"
+            text += "        @_transparent \(modify(set)) {\n            yield &self.\(english)\n        }\n"
+        }
         return text + "    }\n}"
     }
+
+    /// Task 0158 (D-0132 item 6): `_modify` after `set`, `nonmutating` exactly when `set` has it.
+    static func modify(_ set: String) -> String { set.hasPrefix("nonmutating ") ? "nonmutating _modify" : "_modify" }
 
     static func subscriptBlock(_ type: String, _ yiddishLabel: String, _ label: String, set: String?) -> String {
         var text = "extension Kit::\(type) {\n    public subscript(\(yiddishLabel) i: Swift::Int) -> Swift::Int {\n"
         text += "        @_transparent get {\n            self[\(label): i]\n        }\n"
-        if let set { text += "        @_transparent \(set) {\n            self[\(label): i] = newValue\n        }\n" }
+        if let set {
+            text += "        @_transparent \(set) {\n            self[\(label): i] = newValue\n        }\n"
+            text += "        @_transparent \(modify(set)) {\n            yield &self[\(label): i]\n        }\n"
+        }
         return text + "    }\n}"
     }
 
