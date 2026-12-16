@@ -1,0 +1,7 @@
+NOTE: to-hybrid named no gikh-fallbacks.yaml file it used (R12)
+the Mode C counted here equals the build's for all 10 files
+swiftdata: 46 fallback tokens; per class (occurrences/distinct): requirement 10/2, variadic 3/3, macro 10/6, macro-argument 15/7, key-path 8/3
+independent tokenizer: 46 Latin tokens in Mode C outside keywords, strings, comments, literals and imports
+swiftdata: every fallback is reported with its class and task, nothing is hidden, and PROGRESS.md records requirement 10/2, variadic 3/3, macro 10/6, macro-argument 15/7, key-path 8/3
+evidence: $GIKH_EVIDENCE_OUT/swiftdata/fallbacks.tsv, $GIKH_EVIDENCE_OUT/swiftdata/fallbacks-summary.txt
+W09d.10: every English fallback of Examples/swiftdata's Mode C is reported by class and task, none is hidden, PROGRESS.md records the counts

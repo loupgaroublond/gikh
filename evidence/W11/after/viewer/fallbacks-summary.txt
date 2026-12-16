@@ -1,0 +1,15 @@
+viewer: occurrences/distinct per class
+requirement	17/9
+override	0/0
+enum-case-pattern	1/1
+variadic	0/0
+untranslated	0/0
+unsupported	0/0
+macro	1/1
+macro-argument	0/0
+selector	0/0
+implicit-name	0/0
+builtin-label	0/0
+tuple-label	0/0
+attribute	0/0
+key-path	3/2
