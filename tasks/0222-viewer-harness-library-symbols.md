@@ -23,3 +23,7 @@ Lane: the one library writer (the selection and the generator have one writer at
 
 - W10.3's harness step passes: `Harness/main.gikh` builds with `gikh compile` and prints `ALL PASS` on `Keywords.txt` and the samples (`GIKH_EVIDENCE_OUT/W10/harness.txt`).
 - W09.0, W07.1, W07.5 and every W09e check that passed still pass.
+- Amended by the orchestrator (2026-12-16): the harness's one remaining failure, the case `#אויב` against
+  the respelled keyword list, fails the English original the same way; it is fixed by an edit of the
+  original in task 0223. For 0222 it suffices that the harness builds with 0 errors and that case is its
+  only failure (`evidence/W10/0222-report.md` §6, §6a).
