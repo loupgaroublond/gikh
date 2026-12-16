@@ -1,0 +1,57 @@
+Task 0211, tests lane, 2026-12-15 17:12 PST (workspace .worktrees/rev-0204).
+Command: swift test --skip-build --no-parallel --filter T0211_2, under mutant R21 of evidence/W09/0211-mutation-run.md.
+Seen: the test helper stood for 12 minutes with an empty log (not even 'Test run started'), no child process, 0% CPU;
+the main thread idle in the run loop. Unexplained. The two processes (mine) were stopped by pid and the mutant rerun.
+
+
+Analysis of sampling swiftpm-testing-helper (pid 60922) every 1 millisecond
+Process:         swiftpm-testing-helper [60922]
+Path:            /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/libexec/swift/pm/swiftpm-testing-helper
+Load Address:    0x100164000
+Identifier:      swiftpm-testing-helper
+Version:         25508
+Build Info:      IDEApplication-25500043005000000~2 (27C47)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  swift-package [60895]
+Target Type:     live task (Roots Present)
+
+Date/Time:       2026-12-15 17:24:33.864 -0800
+Launch Time:     2026-12-15 17:12:36.859 -0800
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         12.8M
+Physical footprint (peak):  12.8M
+Idle exit:                  untracked
+----
+
+Call graph:
+    1465 Thread_63174291   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 1465 start  (in dyld) + 6688  [0x1847c3e80]
+    +   1465 ???  (in swiftpm-testing-helper)  load address 0x100164000 + 0x748  [0x100164748]
+    +     1465 ???  (in swiftpm-testing-helper)  load address 0x100164000 + 0x88c  [0x10016488c]
+    +       1465 main  (in GikhCoreTests) + 132  [0x1085c9f3c]  test_entry_point.swift:0
+    +         1465 swift_task_asyncMainDrainQueue  (in libswift_Concurrency.dylib) + 92  [0x2b1495c98]
+    +           1465 swift_task_asyncMainDrainQueueImpl  (in libswift_Concurrency.dylib) + 140  [0x2b14ebc18]
+    +             1465 protocol witness for RunLoopExecutor.run() in conformance DispatchMainExecutor  (in libswift_Concurrency.dylib) + 40  [0x2b14eb5ec]
+    +               1465 CFMainExecutor.run()  (in libswift_Concurrency.dylib) + 48  [0x2b14eb3e8]
+    +                 1465 CFRunLoopRun  (in CoreFoundation) + 64  [0x184cd14c4]
+    +                   1465 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 536  [0x184d3382c]
+    +                     1465 __CFRunLoopRun  (in CoreFoundation) + 1172  [0x184c59334]
+    +                       1465 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x184c5aaec]
+    +                         1465 mach_msg  (in libsystem_kernel.dylib) + 24  [0x184b54fac]
+    +                           1465 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480  [0x184b5da28]
+    +                             1465 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x184b678e0]
+    +                               1465 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x184b54c20]
+    1465 Thread_63174319
+    + 1465 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x184b94ce0]
+    +   1465 _pthread_wqthread  (in libsystem_pthread.dylib) + 368  [0x184b95fe8]
+
+Addendum, 18:20 PST. The same batch stood again under the next mutant (R25): its test run had ended at 17:46
+("Test run with 8 tests in 1 suite failed after 104.843 seconds with 2 issues", log complete), yet `ps` at 18:18 showed
+that swift-test with 53:52 elapsed and 0% CPU, and seconds later the script had gone on to the next mutant by itself.
+Reading: the processes were not running for about half an hour at a time (the machine idle or asleep; `caffeinate`
+is not allowed to this lane), not a hang of the code under test. Not proven. R21's first run is therefore not counted
+as a result; it was rerun in the foreground. The batch script (mine) was stopped by pid and the sources restored.
