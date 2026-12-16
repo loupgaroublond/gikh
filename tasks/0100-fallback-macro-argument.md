@@ -22,3 +22,10 @@ Class `macro-argument` of `docs/bibliotek-generator.md` §10 (design-report §5)
 
 - Per member: proof that the Yiddish form translates to the same predicate, or the rule stays.
 - The swiftdata example's predicates build and filter correctly.
+
+## 2026-12-16 (from task 0229)
+
+Evidence for what task 0227 leaves, in `evidence/W11/wontfix/0100/` (README there): a method inside the Yiddish `#״פּרעדיקאַט` is a
+compiler error (`repro.swift`, `compiler.txt`); a property through its wrapper compiles and SwiftData stops the process
+(`run-properties.swift`, `run.txt`, `DIFFERENT:` at `-Onone` and `-O`). Left open: the macro's name is task 0227's. To close after
+0227: `status = "wontfix"`, `closed_reason` naming the compiler error and D-0172 item 3, `evidence` = `repro.swift`, `compiler.txt`, `run.txt`.

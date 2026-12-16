@@ -22,3 +22,11 @@ Class `macro` of `docs/bibliotek-generator.md` §10 (design-report §5); created
 
 - Per macro: a Yiddish macro declaration with an expansion test proving identical expansion, or the dictionary-5 entry stays.
 - Removing an entry is recorded in DECISIONS.md.
+
+## 2026-12-16 (from task 0229)
+
+Evidence for what task 0227 leaves, in `evidence/W11/wontfix/0098/` (README there): `@main` (`repro.swift`, `compiler.txt`: unknown
+attribute) and SwiftData's `Attribute`, `Relationship`, `Transient` (`expansion.txt`, `run.txt`: the Yiddish declaration compiles and
+the constraint, the cascade rule and the transient exclusion are lost; `DIFFERENT:` lines at `-Onone` and `-O`). Left open: the four
+macros are task 0227's. To close after 0227: `status = "wontfix"`, `closed_reason` citing D-0172 item 3 and the files, `evidence` =
+`repro.swift`, `compiler.txt`, `expansion.txt`, `run.txt` of that directory. W11.1 does not look at rows for a wontfix task.

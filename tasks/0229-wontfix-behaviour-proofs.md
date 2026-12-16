@@ -37,3 +37,9 @@ Write them under `evidence/W11/wontfix/<id>/`, set the three tasks to `wontfix`,
 ## 2026-12-16 (from task 0228)
 
 Task 0099 starts from `evidence/W11/wontfix/0099/`: `repro.swift` and `compiler.txt` (the plain route's error), `attempts.txt` (an `@objc` forwarder on `NSApplication` compiles), `run.txt` (its selector is `ענדיקן:`, Apple's is `terminate:`). Behaviour proof needed: Yiddish compiles and means something else.
+
+## 2026-12-16 (task 0229 lane)
+
+Evidence written (`evidence/W11/0229-report.md`): 0098 and 0100 left open until task 0227 (the exact edits to set are in each task's
+note and in the report); 0168 and 0099 left open because an alternative compiles and behaves the same in value positions (finding F1,
+for the orchestrator). This task stays open until those decisions.

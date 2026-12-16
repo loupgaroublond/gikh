@@ -18,3 +18,11 @@ A key path cannot be inlined through a wrapper, so B→C writes the original's n
 ## Acceptance criteria
 
 - W11.1: Mode C has no English key-path component, or the task is `wontfix` with a minimal reproducer showing Yiddish is impossible there (a key path of a wrapper property is another key path).
+
+## 2026-12-16 (from task 0229)
+
+Behaviour proof in `evidence/W11/wontfix/0168/` (`repro.swift`, `run.txt`, README): the Yiddish component compiles and the key
+paths are unequal, a dictionary lookup misses, `MemoryLayout.offset(of:)` is `nil`, the `@Environment` key path is another one
+(`DIFFERENT:` lines, `-Onone` and `-O`). Left OPEN on purpose: `attempt-1-static-constant.swift` compiles and the key paths are
+equal (a generated static constant plus a B→C rewrite of the literal; not a rename; fails where a literal is converted to a
+function, `attempts.txt`). The orchestrator decides (`evidence/W11/0229-report.md` F1).
