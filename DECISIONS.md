@@ -6010,6 +6010,37 @@ In effect: 138 fully, 33 partly, 9 not.
   3. **Reported.** Status reports give both: the adjusted figure first, the count of checks
      after it.
 
+## D-0178 — How ביבליאָטעק declares the five Yiddish macros and how B→C keeps their names
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** implementer of task 0227 (claude-opus-5-5); the task and the locked suites T0227_1/T0227_2 settle the rest
+- **Tasks:** 0227
+- **Record:**
+  1. **A new section of dictionary 5, `library-macros:`**, not a flag on `macros:` entries. An entry
+     names the English macro, its Yiddish name and its module; it is never a fallback (no `task:`).
+     `Predicate` keeps its arguments English (`arguments: english`), and that fallback names its own
+     task (`arguments-task: "0100"`), required with `arguments` and refused without it. The section
+     stands at the end of the file: W07.6's parser reads a section that follows `macros:` or
+     `selectors:` as part of it, and would ask a library macro for a `task:`.
+  2. **`Query(sort:)` stays a `macros:` fallback of task 0098**, used only where the library has no
+     Yiddish-labelled initializer that takes the use's labels (in order, as a subsequence). Where it has
+     one, the labels are Yiddish and the name is the library macro's.
+  3. **Selection by the type's name.** A selected `{namespace, english}` without labels that names one
+     of the five selects that namespace's macros of the name; `Model` was added to `selection.yaml`
+     for this (SwiftData's `Model` is a macro only, so selecting it adds no wrapper).
+  4. **A labelled macro is declared only when dictionary 2 has an initializer of the type with the same
+     English labels**; it gets that initializer's Yiddish labels (the expansion calls `.init(<labels>:)`).
+  5. **The form check accepts a public macro** whose `#externalMacro` names one of the five
+     implementations (`BibliotekMacros.implementations`); any other macro is still a type declaration.
+  6. **A macro read twice in one group** (Foundation's Swift interface and its Clang synthesis) is
+     declared once; `#externalMacro` is written from the parsed module and type, on one line.
+  7. **Two locked scripts need a change** (`evidence/W11/0227-proposed-lock-change/`): the expansion
+     script's module directory, and `sil_parity.py`'s name of a macro expansion buffer. Not applied.
+
 ## D-0179 — SwiftData models: Mode C gives a `@Model` class and its stored properties ASCII names (tentative; question L1)
 
 - **Addresses:** design
