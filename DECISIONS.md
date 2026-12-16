@@ -45,13 +45,13 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
 | checks | (2/**28**) | (2/**14**) | (1/**8**) | (5/**50**) |
-| design | (11/**62**) | (0/**0**) | (1/**2**) | (12/**64**) |
+| design | (12/**63**) | (0/**0**) | (1/**2**) | (13/**65**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(13/**128**)* | *(3/**33**)* | *(3/**19**)* | *(19/**180**)* |
+| *All* | *(14/**129**)* | *(3/**33**)* | *(3/**19**)* | *(20/**181**)* |
 
 Each cell is (reviewed by the user / entries). Counted through D-0181 by `tools/decisions_table.py`.
-In effect: 138 fully, 33 partly, 9 not.
+In effect: 139 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template

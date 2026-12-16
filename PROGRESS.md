@@ -183,6 +183,7 @@ before that time use checks alone; both figures are given in status reports.
 | 2026-12-16T20:25Z | 151 | 239 | 63 % | The step files of the screenshot checks corrected (`evidence/W09/screens-report.md`): W09b.9 now lacks only row 11 (the manual pinch, the user's), W09c.9 lacks rows 4 and 9 (chart selection follows the pointer; a hover step is needed: task 0234, one unit added). W09d.9 waits for task 0178, W09e.9 for task 0233. No check moved. By checks alone: 151 of 167, 90 % |
 | 2026-12-16T20:45Z | 151 | 239 | 63 % | Both crashes diagnosed (D-0179). The swiftdata app: Core Data takes no entity or attribute name that is not ASCII, so Mode C must give a `@Model` class and its stored properties ASCII names (task 0214, already counted as large; question L1). The viewer: the ORIGINAL aborts at a third pane in a 900 pt window; one line, in the edit of task 0223. No unit added or earned |
 | 2026-12-16T22:20Z | 153 | 239 | 64 % | W10.4 and W09c.9 pass on the clean tree after the reviewed lock change D-0181 (headings, the triangle click, the `hover` step). By checks: 153 of 167, 92 % |
+| 2026-12-16T23:00Z | 152 | 239 | 64 % | W00.7 (the whole test run) fails at the tip and is taken out of the count: the 63 tests-first T0183 tests are red by design until the twin lands, and the count files are 174 short (the review of task 0227 measured both). Task 0227 is reviewed (approve with changes), not merged yet. By checks: 152 of 167, 91 % |
 
 ## English fallbacks left in the example apps
 
@@ -222,7 +223,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| rev-0227 (opus) | the one independent review of task 0227 (delivered: 28 of 28 locked tests green, English names 214 to 155, a proposed lock change of `sil_parity.py` and the expansion script) | `.worktrees/rev0227` | 2026-12-16 |
+| t0227-st (sonnet) | the three self-test cases and the one print line the review of task 0227 asks for, the lock change assembled for the orchestrator to apply | `.worktrees/t0227` | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
 
@@ -293,13 +294,13 @@ carrying out the work, and whether the user has reviewed it.
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
 | checks | (2/**28**) | (2/**14**) | (1/**8**) | (5/**50**) |
-| design | (11/**62**) | (0/**0**) | (1/**2**) | (12/**64**) |
+| design | (12/**63**) | (0/**0**) | (1/**2**) | (13/**65**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(13/**128**)* | *(3/**33**)* | *(3/**19**)* | *(19/**180**)* |
+| *All* | *(14/**129**)* | *(3/**33**)* | *(3/**19**)* | *(20/**181**)* |
 
 Each cell is (reviewed by the user / entries). Counted through D-0181 by `tools/decisions_table.py`.
-In effect: 138 fully, 33 partly, 9 not.
+In effect: 139 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
