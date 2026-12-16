@@ -5785,3 +5785,52 @@ In effect: 128 fully, 33 partly, 9 not.
      that tuning and every re-pin an edit of the viewer's original causes (W08.1 goldens,
      `mode-a.sha256`, the viewer's evidence, its known-differences list and fallbacks
      table) go into ONE reviewed lock change at the end (task 0223), not one per feature.
+
+## D-0171 — Task 0169: key paths that may name a wrapper are reported; the listable kind KEYPATH-AS-FUNCTION, guarded by the helper; a hole of the parity check closed
+
+- **Addresses:** checks
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentative, on the review named below
+- **Reviewed by:** rev-0169, independent of the implementer; `evidence/W09/0169-review.md` (`VERDICT: APPROVE WITH CHANGES`; the reviewer's corrected diff is applied as written)
+- **Tasks:** tasks/0169-*.md, tasks/0226-key-path-roots-from-the-index-store.md, tasks/0185-*.md
+- **Record:**
+  1. **No restoring rule.** A key path such as `\.צאָל` whose root the text does not show
+     cannot be decided by the B→C step: charts and the cli declare an own member of that
+     name, and the root needs a type checker. A rule that guesses breaks a program that
+     maps over its own type. The sound route is the compiler's index after a build
+     (task 0226, not started). `docs/b-to-c.md` §4.17a.
+  2. **No silence.** Every property component of a key-path literal that stays Yiddish in
+     Mode C while the library has a `var` of that name is reported with a reason
+     (`gikh to-hybrid --key-path-report`): cli 1, swiftui 0, charts 2, swiftdata 3,
+     viewer 0. The report is an upper bound (four of the six are own members).
+  3. **D-0168 item 2 narrowed.** A key path that names a wrapper stays not listable as a
+     VALUE. Listable is the new kind KEYPATH-AS-FUNCTION: a key-path literal written
+     directly as the argument of a function-typed parameter, which the compiler converts
+     to a closure, so no key-path value exists whose identity could be observed. The helper
+     enforces it: the kind is refused unless every key path of the line, in both modes, is
+     used only by reference counting and by the compiler's key-path thunk, recognised by
+     its body (the review's F1: an `@autoclosure` that holds a key-path value was taken for
+     the conversion in the first proposal).
+  4. **A hole of `W09x.11` closed (the review's F2).** The helper erased the module of an
+     extension, so a member of the library's own extension (`Collection.צאָל`) compared
+     equal to the standard library's (`Collection.count`) where the app declares both names
+     itself; as a key-path value that hid a real difference. The library's extension module
+     is now kept. Effect: the cli gains one KEYPATH-AS-FUNCTION entry (`TextStatistics:44`),
+     four rows of the cli's and charts' lists are reworded; swiftui, swiftdata and the
+     viewer are unchanged; `W09x.12` is unchanged.
+  5. **Lists as merged:** cli 14, swiftui 3, charts 4, swiftdata 1, viewer 8. `W09c.11`
+     passes; with it every W09 check that needs no screen passes.
+  6. **Locked files replaced:** `scripts/examples/sil_parity.py`,
+     `scripts/examples/known_differences.py`, `scripts/examples/known_differences_selftest.py`,
+     `scripts/examples/known-differences/charts.txt`,
+     `scripts/examples/known-differences/cli.txt`, and the other files of
+     `evidence/W09/0169-proposed-lock-change/0169-lock-change.patch` with the review's
+     corrected diff. Added: the fixtures of the new self-test cases, the two test files of
+     the T0169 suite.
+  7. **Notes of the review, not blocking (D-0164):** a KEYPATH-AS-FUNCTION row is not
+     checked to be a key-path reference; escaping parameters are refused conservatively;
+     the report's reason gives only the first obstacle; subscript components are not
+     reported.
