@@ -171,7 +171,7 @@ umbrella: ביבליאָטעק
 groups:
   - {english: Swift, modules: [Swift, _Concurrency, _StringProcessing], reexports: []}
   - {english: ObjectiveC, modules: [ObjectiveC], reexports: [Swift]}
-  - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1], reexports: [Swift, ObjectiveC, Observation]}
+  - {english: Foundation, modules: [Foundation, CoreFoundation, _DarwinFoundation1, _DarwinFoundation3], reexports: [Swift, ObjectiveC, Observation]}
   - {english: Observation, modules: [Observation], reexports: [Swift]}
   - {english: CoreGraphics, modules: [CoreGraphics], reexports: [Foundation]}
   - {english: UniformTypeIdentifiers, modules: [UniformTypeIdentifiers], reexports: [Foundation]}
@@ -192,6 +192,7 @@ interfaces:
   - {module: CoreFoundation, sdk: usr/lib/swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreFoundation, clang: true}
   - {module: _DarwinFoundation1, sdk: usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface}
+  - {module: _DarwinFoundation3, clang: true, submodule: _stdlib}
   - {module: Observation, sdk: usr/lib/swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreGraphics, sdk: System/Library/Frameworks/CoreGraphics.framework/Versions/A/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface}
   - {module: CoreGraphics, clang: true}
@@ -250,6 +251,15 @@ declaration (§3.2; amendment E-A5). Notes:
 - **`interfaces`**: exactly one of `sdk: <path under the SDK>`, `clang: true`, `file: <path in
   the repository>` per item. Items are read in file order; that order decides the order of
   overloads (§7.4).
+- **`submodule`** (optional, only with `clang: true`; task 0222): a dotted path of identifiers
+  naming one Clang submodule of `module` (`_stdlib` of `_DarwinFoundation3`). It is synthesized
+  alone, `-module-name <module>.<submodule>` without `-include-submodules`, and its declarations
+  count as `module`'s (namespace, module selector, `@_exported import`); the manifest's input is
+  `clang:<module>`, as for a whole module (one Clang item per module). The reason: the synthesis of a whole module with
+  `-include-submodules` prints only the `import` lines of an **explicit** submodule, never its
+  declarations, and `exit(_:)` is declared in the explicit submodule `_DarwinFoundation3._stdlib`
+  (SDK 27.3). Not given: the whole module, as before. Any other use is
+  `invalidValue(key: "submodule", problem: "only with clang" | "not an identifier")`.
 - **`umbrella`**: the Yiddish-only lexicon word for the umbrella module (canonical
   `ביבליאָטעק`, sense `library-name`; question A3 still open). Its compiled name equals it (no
   ״ or ־).
@@ -671,7 +681,10 @@ in an extension of a class it is `public convenience init` (E8).
 Property (`var`, or `let`), settable (a wrapper is as mutable as its original, D-0057 item 3)
 when the original is a `var` whose accessor list has `set`, `_modify`, `modify` (printed `yielding
 mutate`) or `unsafeMutableAddress` (`nonmutating set` when that accessor is `nonmutating`), or a
-stored `var` with no accessor list in a struct or class:
+stored `var` with no accessor list in a struct or class. An accessor whose own `@available`
+attributes make it deprecated or unavailable (judged as a declaration's, §6.3) does not count
+(task 0222): `CommandLine.arguments` has a deprecated `set`, obsoleted in Swift 6, and its wrapper
+is read-only, as the property is to a Swift 6 program:
 
 ```swift
 extension M::T {

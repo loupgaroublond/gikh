@@ -12,6 +12,7 @@ inputs:
   - "usr/lib/swift/CoreFoundation.swiftmodule/arm64e-apple-macos.swiftinterface"
   - "clang:CoreFoundation"
   - "usr/lib/swift/_DarwinFoundation1.swiftmodule/arm64e-apple-macos.swiftinterface"
+  - "clang:_DarwinFoundation3"
   - "usr/lib/swift/Observation.swiftmodule/arm64e-apple-macos.swiftinterface"
   - "System/Library/Frameworks/CoreGraphics.framework/Versions/A/Modules/CoreGraphics.swiftmodule/arm64e-apple-macos.swiftinterface"
   - "clang:CoreGraphics"
@@ -223,6 +224,7 @@ entries:
   - {namespace: "Foundation", english: "URLSession", yiddish: "ור״ל־זיצונג", kind: type, generic: false}
   - {namespace: "Foundation", english: "UUID", yiddish: "וּוּי״ד", kind: type, generic: false}
   - {namespace: "Foundation", english: "UserDefaults", yiddish: "״באַניצער־געװײנטלעכקײטן", kind: type, generic: false}
+  - {namespace: "Foundation", english: "exit(_:)", yiddish: "יציאה(_:)", kind: func}
   - {namespace: "Foundation", english: "sin(_:)", yiddish: "סינוס(_:)", kind: func}
   - {namespace: "Foundation.Bundle", english: "main", yiddish: "הױפּט", kind: var, fallback: [override]}
   - {namespace: "Foundation.Bundle", english: "url(forResource:withExtension:)", yiddish: "ורל(פֿאַר־רעסורס:מיט־פֿאַרלענגערונג:)", kind: func, fallback: [override]}
@@ -286,6 +288,7 @@ entries:
   - {namespace: "Foundation.FileManager", english: "copyItem(at:to:)", yiddish: "קאָפּירן־זאַך(בײַ:צו:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.FileManager", english: "createDirectory(at:withIntermediateDirectories:attributes:)", yiddish: "באַשאַפֿן־אָרדנער(בײַ:מיט־צװישנדיק־אָרדנערס:אַטריבוטן:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.FileManager", english: "default", yiddish: "געװײנטלעך", kind: var, fallback: [override]}
+  - {namespace: "Foundation.FileManager", english: "enumerator(at:includingPropertiesForKeys:options:errorHandler:)", yiddish: "אױסרעכענער(בײַ:אַרײַנגערעכנט־אײגנשאַפֿטן־פֿאַר־שליסלען:אָפּציעס:טעות־באַהאַנדלער:)", kind: func}
   - {namespace: "Foundation.FileManager", english: "fileExists(atPath:)", yiddish: "טעקע־עקזיסטירט(בײַ־װעג:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.FileManager", english: "fileExists(atPath:isDirectory:)", yiddish: "טעקע־עקזיסטירט(בײַ־װעג:איז־אָרדנער:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.FileManager", english: "removeItem(at:)", yiddish: "אַװעקנעמען־זאַך(בײַ:)", kind: func, fallback: [override]}
@@ -313,6 +316,7 @@ entries:
   - {namespace: "Foundation.NSAttributedString.Key", english: "font", yiddish: "שריפֿט", kind: var}
   - {namespace: "Foundation.NSAttributedString.Key", english: "foregroundColor", yiddish: "פֿאָרגרונט־קאָליר", kind: var}
   - {namespace: "Foundation.NSAttributedString.Key", english: "paragraphStyle", yiddish: "פּאַראַגראַף־סטיל", kind: var}
+  - {namespace: "Foundation.NSEnumerator", english: "allObjects", yiddish: "אַלע־אָביעקטן", kind: var, fallback: [override]}
   - {namespace: "Foundation.NSMutableAttributedString", english: "addAttribute(_:value:range:)", yiddish: "צולײגן־אַטריבוט(_:װערט:אינטערװאַל:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.NSMutableAttributedString", english: "setAttributedString(_:)", yiddish: "שטעלן־אַטריבוטירט־שטריקל(_:)", kind: func, fallback: [override]}
   - {namespace: "Foundation.NSRange", english: "init(_:in:)", yiddish: "(_:אין:)", kind: init}
@@ -390,6 +394,7 @@ entries:
   - {namespace: "Swift", english: "max(_:_:)", yiddish: "מאַקסימום(_:_:)", kind: func}
   - {namespace: "Swift", english: "min(_:_:)", yiddish: "מינימום(_:_:)", kind: func}
   - {namespace: "Swift", english: "preconditionFailure(_:file:line:)", yiddish: "פֿאָרבאַדינג־מפּלה(_:טעקע:ליניע:)", kind: func}
+  - {namespace: "Swift", english: "zip(_:_:)", yiddish: "צונױפֿפּאָרן(_:_:)", kind: func}
   - {namespace: "Swift.AnyRegexOutput", english: "Element", yiddish: "״עלעמענט", kind: type, generic: false}
   - {namespace: "Swift.AnyRegexOutput.Element", english: "substring", yiddish: "אונטערשטריקל", kind: var}
   - {namespace: "Swift.Array", english: "append(_:)", yiddish: "אָנהענגען(_:)", kind: func}
@@ -426,6 +431,7 @@ entries:
   - {namespace: "Swift.Collection", english: "prefix(_:)", yiddish: "פּרעפֿיקס(_:)", kind: func}
   - {namespace: "Swift.Collection", english: "ranges(of:)", yiddish: "אינטערװאַלן(פֿונעם:)", kind: func}
   - {namespace: "Swift.Collection", english: "split(maxSplits:omittingEmptySubsequences:whereSeparator:)", yiddish: "צעשפּאַלטן(מאַקסימום־צעשפּאַלטונגען:אױסלאָזנדיק־לײדיק־אונטערסדרות:װוּ־אָפּטײלער:)", kind: func}
+  - {namespace: "Swift.CommandLine", english: "arguments", yiddish: "אַרגומענטן", kind: var}
   - {namespace: "Swift.Dictionary", english: "init(grouping:by:)", yiddish: "(גרופּירונג:דורך:)", kind: init}
   - {namespace: "Swift.Dictionary", english: "mapValues(_:)", yiddish: "מאַפּירן־װערטן(_:)", kind: func}
   - {namespace: "Swift.Dictionary", english: "subscript(_:default:)", yiddish: "subscript(_:געװײנטלעך:)", kind: subscript}
@@ -443,6 +449,8 @@ entries:
   - {namespace: "Swift.Optional", english: "some(_:)", yiddish: "עפּעס(_:)", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "Swift.RandomAccessCollection", english: "indices", yiddish: "אינדעקסן", kind: var, fallback: [requirement]}
   - {namespace: "Swift.Range", english: "contains(_:)", yiddish: "אַנטהאַלט(_:)", kind: func}
+  - {namespace: "Swift.Range", english: "lowerBound", yiddish: "נידעריקער־גרענעץ", kind: var}
+  - {namespace: "Swift.Range", english: "upperBound", yiddish: "אױבערשט־גרענעץ", kind: var}
   - {namespace: "Swift.RangeReplaceableCollection", english: "removeAll(where:)", yiddish: "אַװעקנעמען־אַלע(װוּ:)", kind: func, fallback: [requirement]}
   - {namespace: "Swift.RangeReplaceableCollection", english: "removeLast()", yiddish: "אַװעקנעמען־לעצטער()", kind: func}
   - {namespace: "Swift.RangeReplaceableCollection", english: "replacing(_:maxReplacements:with:)", yiddish: "פֿאַרבײַטנדיק(_:מאַקסימום־פֿאַרבײַטונגען:מיט:)", kind: func}
@@ -453,6 +461,7 @@ entries:
   - {namespace: "Swift.Regex.Match", english: "output", yiddish: "אַרױסגאַב", kind: var}
   - {namespace: "Swift.Result", english: "success(_:)", yiddish: "הצלחה(_:)", kind: case, fallback: [enum-case-pattern]}
   - {namespace: "Swift.Sequence", english: "Element", yiddish: "״עלעמענט", kind: type, generic: false, fallback: [requirement]}
+  - {namespace: "Swift.Sequence", english: "allSatisfy(_:)", yiddish: "אַלע־באַפֿרידיקן(_:)", kind: func}
   - {namespace: "Swift.Sequence", english: "contains(_:)", yiddish: "אַנטהאַלט(_:)", kind: func}
   - {namespace: "Swift.Sequence", english: "contains(where:)", yiddish: "אַנטהאַלט(װוּ:)", kind: func}
   - {namespace: "Swift.Sequence", english: "enumerated()", yiddish: "נומערירט()", kind: func}
@@ -476,6 +485,7 @@ entries:
   - {namespace: "Swift.String", english: "UnicodeScalarView", yiddish: "״יוניקאָד־סקאַלאַר־בליק", kind: type, generic: false}
   - {namespace: "Swift.String", english: "count", yiddish: "צאָל", kind: var}
   - {namespace: "Swift.String", english: "init(contentsOf:encoding:)", yiddish: "(אינהאַלטן־פֿונעם:קאָדירונג:)", kind: init}
+  - {namespace: "Swift.String", english: "init(contentsOfFile:encoding:)", yiddish: "(אינהאַלטן־פֿונעם־טעקע:קאָדירונג:)", kind: init}
   - {namespace: "Swift.String", english: "init(data:encoding:)", yiddish: "(דאַטן:קאָדירונג:)", kind: init}
   - {namespace: "Swift.String", english: "init(decoding:as:)", yiddish: "(דעקאָדירונג:אַלס:)", kind: init}
   - {namespace: "Swift.String", english: "init(localized:)", yiddish: "(לאָקאַליזירט:)", kind: init}
@@ -488,6 +498,7 @@ entries:
   - {namespace: "Swift.String", english: "utf8", yiddish: "וטף8", kind: var}
   - {namespace: "Swift.String.Encoding", english: "utf8", yiddish: "וטף8", kind: var}
   - {namespace: "Swift.String.UnicodeScalarView", english: "endIndex", yiddish: "סוף־אינדעקס", kind: var}
+  - {namespace: "Swift.String.UnicodeScalarView", english: "startIndex", yiddish: "אָנהײבן־אינדעקס", kind: var}
   - {namespace: "Swift.StringProtocol", english: "capitalized", yiddish: "קאַפּיטאַליזירט", kind: var}
   - {namespace: "Swift.StringProtocol", english: "components(separatedBy:)", yiddish: "באַשטאַנדטײלן(אָפּגעטײלט־דורך:)", kind: func}
   - {namespace: "Swift.StringProtocol", english: "localizedCaseInsensitiveContains(_:)", yiddish: "לאָקאַליזירט־פֿאַל־אומעמפּפֿינדלעך־אַנטהאַלט(_:)", kind: func}
@@ -496,6 +507,7 @@ entries:
   - {namespace: "Swift.StringProtocol", english: "replacingOccurrences(of:with:options:range:)", yiddish: "פֿאַרבײַטנדיק־פֿאָרקומענישן(פֿונעם:מיט:אָפּציעס:אינטערװאַל:)", kind: func}
   - {namespace: "Swift.StringProtocol", english: "trimmingCharacters(in:)", yiddish: "אָפּשערנדיק־אותיות(אין:)", kind: func}
   - {namespace: "Swift.Substring", english: "lowercased()", yiddish: "קלײנגעשריבן()", kind: func}
+  - {namespace: "Swift.Substring", english: "unicodeScalars", yiddish: "יוניקאָד־סקאַלאַרן", kind: var}
   - {namespace: "Swift.Unicode", english: "Scalar", yiddish: "״סקאַלאַר", kind: type, generic: false}
   - {namespace: "Swift.Unicode.Scalar", english: "Properties", yiddish: "״אײגנשאַפֿטן", kind: type, generic: false}
   - {namespace: "Swift.Unicode.Scalar", english: "isASCII", yiddish: "איז־אַסקי״י", kind: var}
@@ -935,6 +947,7 @@ unwrapped:
   - {namespace: "Swift.Regex", english: "init(_:)", reason: no-rename-needed}
   - {namespace: "Swift.Set", english: "init(_:)", reason: no-rename-needed}
   - {namespace: "Swift.String", english: "init(_:)", reason: no-rename-needed}
+  - {namespace: "Swift.String", english: "init(format:_:)", reason: variadic, fallback: variadic}
   - {namespace: "SwiftUI.App", english: "init()", reason: no-rename-needed}
   - {namespace: "SwiftUI.Binding", english: "subscript(_:)", reason: no-rename-needed}
   - {namespace: "SwiftUI.Circle", english: "init()", reason: no-rename-needed}

@@ -51,7 +51,7 @@ enum BibliotekConfigLoader {
                 }
             case "interfaces":
                 for item in try file.items(node, key: key) {
-                    try item.checkKeys(known: ["module", "sdk", "clang", "file"], required: ["module"])
+                    try item.checkKeys(known: ["module", "sdk", "clang", "file", "submodule"], required: ["module"])
                     let module = try item.string("module") ?? ""
                     guard SignatureGrammar.isASCIIIdentifier(module) else {
                         throw .invalidValue(item.location, key: "module", problem: "not an identifier")
@@ -76,7 +76,21 @@ enum BibliotekConfigLoader {
                         guard !HebrewText.isBlank(path) else { throw .invalidValue(item.location, key: "file", problem: "empty") }
                         source = .file(path: path)
                     }
-                    interfaces.append((InterfaceLocation(module: module, source: source), item.location))
+                    // Task 0222: `submodule:` only with `clang: true`, a dotted path of identifiers.
+                    var submodule: String?
+                    if item.value("submodule") != nil {
+                        let path = try item.string("submodule") ?? ""
+                        guard source == .clangSynthesized else {
+                            throw .invalidValue(item.location, key: "submodule", problem: "only with clang")
+                        }
+                        guard path.split(separator: ".", omittingEmptySubsequences: false)
+                            .allSatisfy({ SignatureGrammar.isASCIIIdentifier(String($0)) })
+                        else {
+                            throw .invalidValue(item.location, key: "submodule", problem: "not an identifier")
+                        }
+                        submodule = path
+                    }
+                    interfaces.append((InterfaceLocation(module: module, source: source, submodule: submodule), item.location))
                 }
             case "fallbackTasks":
                 for item in try file.items(node, key: key) {

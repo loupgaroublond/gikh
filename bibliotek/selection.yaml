@@ -172,6 +172,7 @@ symbols:
   - {namespace: Foundation, english: URLSession}
   - {namespace: Foundation, english: UUID}
   - {namespace: Foundation, english: UserDefaults}
+  - {namespace: Foundation, english: "exit(_:)"}
   - {namespace: Foundation, english: "sin(_:)"}
   - {namespace: Foundation.Bundle, english: main}
   - {namespace: Foundation.Bundle, english: "url(forResource:withExtension:)"}
@@ -237,6 +238,7 @@ symbols:
   - {namespace: Foundation.FileManager, english: "copyItem(at:to:)"}
   - {namespace: Foundation.FileManager, english: "createDirectory(at:withIntermediateDirectories:attributes:)"}
   - {namespace: Foundation.FileManager, english: default}
+  - {namespace: Foundation.FileManager, english: "enumerator(at:includingPropertiesForKeys:options:errorHandler:)"}
   - {namespace: Foundation.FileManager, english: "fileExists(atPath:)"}
   - {namespace: Foundation.FileManager, english: "fileExists(atPath:isDirectory:)"}
   - {namespace: Foundation.FileManager, english: "removeItem(at:)"}
@@ -265,6 +267,7 @@ symbols:
   - {namespace: Foundation.NSAttributedString.Key, english: font}
   - {namespace: Foundation.NSAttributedString.Key, english: foregroundColor}
   - {namespace: Foundation.NSAttributedString.Key, english: paragraphStyle}
+  - {namespace: Foundation.NSEnumerator, english: allObjects}
   - {namespace: Foundation.NSMutableAttributedString, english: "addAttribute(_:value:range:)"}
   - {namespace: Foundation.NSMutableAttributedString, english: "setAttributedString(_:)", senses: {set: assign}}
   - {namespace: Foundation.NSRange, english: "init(_:in:)"}
@@ -343,6 +346,7 @@ symbols:
   - {namespace: Swift, english: "min(_:_:)"}
   - {namespace: Swift, english: "preconditionFailure(_:file:line:)"}
   - {namespace: Swift, english: "print(_:separator:terminator:)"}
+  - {namespace: Swift, english: "zip(_:_:)"}
   - {namespace: Swift.AnyRegexOutput, english: Element}
   - {namespace: Swift.AnyRegexOutput, english: "subscript(_:)"}
   - {namespace: Swift.AnyRegexOutput.Element, english: substring}
@@ -382,6 +386,7 @@ symbols:
   - {namespace: Swift.Collection, english: "prefix(_:)"}
   - {namespace: Swift.Collection, english: "ranges(of:)"}
   - {namespace: Swift.Collection, english: "split(maxSplits:omittingEmptySubsequences:whereSeparator:)"}
+  - {namespace: Swift.CommandLine, english: arguments}
   - {namespace: Swift.Dictionary, english: "init(grouping:by:)"}
   - {namespace: Swift.Dictionary, english: "mapValues(_:)"}
   - {namespace: Swift.Dictionary, english: "subscript(_:)"}
@@ -401,6 +406,8 @@ symbols:
   - {namespace: Swift.Optional, english: "some(_:)"}
   - {namespace: Swift.RandomAccessCollection, english: indices}
   - {namespace: Swift.Range, english: "contains(_:)"}
+  - {namespace: Swift.Range, english: lowerBound}
+  - {namespace: Swift.Range, english: upperBound}
   - {namespace: Swift.RangeReplaceableCollection, english: "removeAll(where:)"}
   - {namespace: Swift.RangeReplaceableCollection, english: "removeLast()"}
   - {namespace: Swift.RangeReplaceableCollection, english: "replacing(_:with:maxReplacements:)"}
@@ -411,6 +418,7 @@ symbols:
   - {namespace: Swift.Regex.Match, english: output}
   - {namespace: Swift.Result, english: "success(_:)"}
   - {namespace: Swift.Sequence, english: Element}
+  - {namespace: Swift.Sequence, english: "allSatisfy(_:)"}
   - {namespace: Swift.Sequence, english: "contains(_:)"}
   - {namespace: Swift.Sequence, english: "contains(where:)"}
   - {namespace: Swift.Sequence, english: "enumerated()"}
@@ -435,8 +443,10 @@ symbols:
   - {namespace: Swift.String, english: count}
   - {namespace: Swift.String, english: "init(_:)"}
   - {namespace: Swift.String, english: "init(contentsOf:encoding:)"}
+  - {namespace: Swift.String, english: "init(contentsOfFile:encoding:)"}
   - {namespace: Swift.String, english: "init(data:encoding:)"}
   - {namespace: Swift.String, english: "init(decoding:as:)"}
+  - {namespace: Swift.String, english: "init(format:_:)"}
   - {namespace: Swift.String, english: "init(localized:table:bundle:locale:comment:)"}
   - {namespace: Swift.String, english: "init(repeating:count:)"}
   - {namespace: Swift.String, english: isEmpty}
@@ -446,6 +456,7 @@ symbols:
   - {namespace: Swift.String, english: utf8}
   - {namespace: Swift.String.Encoding, english: utf8}
   - {namespace: Swift.String.UnicodeScalarView, english: endIndex}
+  - {namespace: Swift.String.UnicodeScalarView, english: startIndex}
   - {namespace: Swift.StringProtocol, english: capitalized}
   - {namespace: Swift.StringProtocol, english: "components(separatedBy:)"}
   - {namespace: Swift.StringProtocol, english: "localizedCaseInsensitiveContains(_:)"}
@@ -454,6 +465,7 @@ symbols:
   - {namespace: Swift.StringProtocol, english: "replacingOccurrences(of:with:options:range:)"}
   - {namespace: Swift.StringProtocol, english: "trimmingCharacters(in:)"}
   - {namespace: Swift.Substring, english: "lowercased()"}
+  - {namespace: Swift.Substring, english: unicodeScalars}
   - {namespace: Swift.Unicode, english: Scalar}
   - {namespace: Swift.Unicode.Scalar, english: Properties}
   - {namespace: Swift.Unicode.Scalar, english: isASCII}

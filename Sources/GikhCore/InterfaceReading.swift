@@ -1137,6 +1137,9 @@ final class Reader {
             var nonmutating = false
             var getter: AccessorDeclSyntax?
             for accessor in list {
+                // Task 0222: a deprecated or unavailable accessor is not forwarded (a wrapper
+                // `set` of `CommandLine.arguments` would call its deprecated setter).
+                if skip(availability: Reader.availabilityAttributes(accessor.attributes)) != nil { continue }
                 switch accessor.accessorSpecifier.text {
                 // D-0057 item 3: an original assignable through any of these forwards `set`.
                 case "set", "_modify", "modify", "mutate", "unsafeMutableAddress", "mutableAddressWithNativeOwner":

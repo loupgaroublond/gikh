@@ -99,11 +99,16 @@ private func interfaceTexts(_ config: BibliotekConfig, sdk: String) throws -> [I
             let text = try String(contentsOfFile: sdk + "/" + path, encoding: .utf8)
             result.append(InterfaceText(module: location.module, source: SourceText(text: text, file: path)))
         case .clangSynthesized:
+            // A submodule (task 0222) is synthesized alone: with `-include-submodules` the synthesizer prints
+            // only the `import` lines of an explicit submodule's children, not its declarations.
+            let name = location.submodule.map { location.module + "." + $0 } ?? location.module
             let text = try run("/usr/bin/xcrun", [
-                "swift-synthesize-interface", "-module-name", location.module, "-sdk", sdk,
-                "-target", "arm64-apple-macos\(config.deploymentTarget)", "-include-submodules",
+                "swift-synthesize-interface", "-module-name", name, "-sdk", sdk,
+                "-target", "arm64-apple-macos\(config.deploymentTarget)",
+            ] + (location.submodule == nil ? ["-include-submodules"] : []) + [
                 "-print-fully-qualified-types",
             ])
+            // The label stays `clang:<module>` (W07.1 matches configured items to manifest inputs by it).
             result.append(InterfaceText(module: location.module, source: SourceText(text: text, file: "clang:\(location.module)")))
         case .file(let path):
             result.append(InterfaceText(module: location.module, source: SourceText(text: try bridgeText(path), file: path)))

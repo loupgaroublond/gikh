@@ -50,10 +50,16 @@ public enum InterfaceSource: Hashable, Sendable {
 public struct InterfaceLocation: Hashable, Sendable {
     public var module: String
     public var source: InterfaceSource
+    /// For a Clang module: the path of one submodule below `module` (`_stdlib` of `_DarwinFoundation3`),
+    /// synthesized on its own (`-module-name <module>.<submodule>`, without `-include-submodules`), its
+    /// declarations counted as `module`'s. Needed for an explicit submodule, whose declarations the synthesis
+    /// of the whole module leaves out (`exit(_:)`, task 0222; BG §3.2). nil: the whole module.
+    public var submodule: String?
 
-    public init(module: String, source: InterfaceSource) {
+    public init(module: String, source: InterfaceSource, submodule: String? = nil) {
         self.module = module
         self.source = source
+        self.submodule = submodule
     }
 }
 

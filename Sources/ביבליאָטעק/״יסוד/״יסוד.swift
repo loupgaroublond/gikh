@@ -4,6 +4,7 @@
 @_exported import Foundation
 @_exported import CoreFoundation
 @_exported import _DarwinFoundation1
+@_exported import _DarwinFoundation3
 @_exported import _גיך
 @_exported import _אָביעקטיװ_צע
 @_exported import _באַאָבאַכטונג
@@ -127,6 +128,10 @@ public typealias ור״ל־זיצונג = Foundation::URLSession
 public typealias וּוּי״ד = Foundation::UUID
 
 public typealias ״באַניצער־געװײנטלעכקײטן = Foundation::UserDefaults
+
+@_transparent public func יציאה(_ p0: Swift.Int32) -> Swift.Never {
+    _DarwinFoundation3::exit(p0)
+}
 
 @available(macOS 10.9, iOS 7.0, watchOS 2.0, tvOS 9.0, visionOS 1.0, *)
 @_transparent public func סינוס(_ x: Swift::Float) -> Swift::Float {
@@ -610,6 +615,14 @@ extension Foundation::FileManager {
 }
 
 extension Foundation::FileManager {
+    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @_transparent public func אױסרעכענער(בײַ url: Foundation::URL, אַרײַנגערעכנט־אײגנשאַפֿטן־פֿאַר־שליסלען keys: [Foundation::URLResourceKey]?, אָפּציעס mask: Foundation::FileManager.Foundation::DirectoryEnumerationOptions = [], טעות־באַהאַנדלער handler: ((Foundation::URL, any Swift::Error) -> Swift::Bool)? = nil) -> Foundation::FileManager.Foundation::DirectoryEnumerator? {
+        self.enumerator(at: url, includingPropertiesForKeys: keys, options: mask, errorHandler: handler)
+    }
+}
+
+extension Foundation::FileManager {
     @_transparent public func טעקע־עקזיסטירט(בײַ־װעג path: Swift.String) -> Swift.Bool {
         self.fileExists(atPath: path)
     }
@@ -956,6 +969,14 @@ extension Foundation::NSAttributedString {
 extension Foundation::NSAttributedString {
     @_transparent public convenience init(שטריקל str: Swift.String, אַטריבוטן attrs: [Foundation.NSAttributedString.Key : Any]? = nil) {
         self.init(string: str, attributes: attrs)
+    }
+}
+
+extension Foundation::NSEnumerator {
+    public var אַלע־אָביעקטן: [Any] {
+        @_transparent get {
+            self.allObjects
+        }
     }
 }
 
@@ -1607,6 +1628,13 @@ extension Swift::String {
     @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
     @_transparent public init(אינהאַלטן־פֿונעם url: __shared Foundation::URL, קאָדירונג enc: Swift::String.Foundation::Encoding) throws {
         try self.init(contentsOf: url, encoding: enc)
+    }
+}
+
+extension Swift::String {
+    @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+    @_transparent public init(אינהאַלטן־פֿונעם־טעקע path: __shared Swift::String, קאָדירונג enc: Swift::String.Foundation::Encoding) throws {
+        try self.init(contentsOfFile: path, encoding: enc)
     }
 }
 

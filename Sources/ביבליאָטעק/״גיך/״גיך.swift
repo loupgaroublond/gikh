@@ -100,6 +100,10 @@ public typealias ״תּוהו = Swift::Void
     Swift::preconditionFailure(message(), file: file, line: line)
 }
 
+@_transparent public func צונױפֿפּאָרן<Sequence1, Sequence2>(_ sequence1: Sequence1, _ sequence2: Sequence2) -> Swift::Zip2Sequence<Sequence1, Sequence2> where Sequence1 : Swift::Sequence, Sequence2 : Swift::Sequence {
+    Swift::zip(sequence1, sequence2)
+}
+
 extension _StringProcessing::AnyRegexOutput {
     @available(macOS 13.0, iOS 16.0, watchOS 9.0, tvOS 16.0, *)
     public typealias ״עלעמענט = _StringProcessing::AnyRegexOutput.Element
@@ -334,6 +338,14 @@ extension Swift::Collection {
     }
 }
 
+extension Swift::CommandLine {
+    public static var אַרגומענטן: [Swift::String] {
+        @_transparent get {
+            Self.arguments
+        }
+    }
+}
+
 extension Swift::Dictionary {
     @_transparent public init<S, E>(גרופּירונג values: __owned S, דורך keyForValue: (S.Element) throws(E) -> Key) throws(E) where Value == [S.Element], S : Swift::Sequence, E : Swift::Error {
         try self.init(grouping: values, by: keyForValue)
@@ -462,6 +474,22 @@ extension Swift::Range {
     }
 }
 
+extension Swift::Range {
+    public var נידעריקער־גרענעץ: Bound {
+        @_transparent get {
+            self.lowerBound
+        }
+    }
+}
+
+extension Swift::Range {
+    public var אױבערשט־גרענעץ: Bound {
+        @_transparent get {
+            self.upperBound
+        }
+    }
+}
+
 extension Swift::RangeReplaceableCollection {
     @_transparent public mutating func אַװעקנעמען־אַלע(װוּ shouldBeRemoved: (Self.Element) throws -> Swift::Bool) rethrows {
         try self.removeAll(where: shouldBeRemoved)
@@ -540,6 +568,12 @@ extension Swift::Result {
 
 extension Swift::Sequence {
     public typealias ״עלעמענט = Self.Element
+}
+
+extension Swift::Sequence {
+    @_transparent public func אַלע־באַפֿרידיקן(_ predicate: (Self.Element) throws -> Swift::Bool) rethrows -> Swift::Bool {
+        try self.allSatisfy(predicate)
+    }
 }
 
 extension Swift::Sequence where Self.Element : Swift::Equatable {
@@ -758,9 +792,31 @@ extension Swift::String.UnicodeScalarView {
     }
 }
 
+extension Swift::String.UnicodeScalarView {
+    public var אָנהײבן־אינדעקס: Swift::String.Swift::UnicodeScalarView.Swift::Index {
+        @_transparent get {
+            self.startIndex
+        }
+    }
+}
+
 extension Swift::Substring {
     @_transparent public func קלײנגעשריבן() -> Swift::String {
         self.lowercased()
+    }
+}
+
+extension Swift::Substring {
+    public var יוניקאָד־סקאַלאַרן: Swift::Substring.Swift::UnicodeScalarView {
+        @_transparent get {
+            self.unicodeScalars
+        }
+        @_transparent set {
+            self.unicodeScalars = newValue
+        }
+        @_transparent _modify {
+            yield &self.unicodeScalars
+        }
     }
 }
 
