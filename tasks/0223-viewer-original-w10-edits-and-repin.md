@@ -39,3 +39,5 @@ Lane: the app integrator, after 0224 and 0222.
 - W08.1, W09e.1–W09e.7 and W09e.10–W09e.12 pass on the new head; W09e.8 and W09e.9 pass in the GUI queue.
 
 2026-12-16: the edit also takes: the pane minimum width (task 0233: the original aborts at a third pane in a 900 pt window), the English "Hide Sidebar" label, folders that do not expand from the keyboard, and the sidebar covering part of the second pane (`evidence/W10/0224-report.md`).
+
+2026-12-16, D-0180 (the example programs need not be perfect): the edit is cut to what a check or an abort needs: the pane minimum width (task 0233), the two harness keywords, the stale `Keywords.txt`, and the two colours if that is one line. Not in it any more, kept as known limits of the viewer: folders that do not expand from the keyboard, the sidebar covering part of the second pane, the English "Hide Sidebar" label.

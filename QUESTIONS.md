@@ -22,6 +22,8 @@ Sorted on 2026-12-14 after your answers. 30 questions are open, all with a defau
 
 - **K1, `print` (W11).** 17 of the 214 English names left in the apps' compiler-facing Swift are `print`. It cannot be renamed (its arguments cannot be forwarded); a Yiddish function that builds the text and calls `print` once would print the same, but it is a new implementation, and the library is renames only. Default (D-0172): leave `print` English. Say if you want that one exception.
 
+(Ruled 2026-12-16: the example programs need not be perfect, D-0180. My reading: an app must build, launch and not abort in the flows its steps drive, and anything that comes from Gikh itself is still fixed; flaws of look or handling become known limits. Say if you meant more or less than that.)
+
 (Answered 2026-12-16: the license is `LICENSE.md`, committed; the account name in home paths of committed evidence is fine, the files stay and nothing is rewritten; the screen may be used for a long time; the label-restoring rule is the orchestrator's call, and is kept.)
 
 **Worth a look, the default is in use and changing it later costs more as the apps grow:**

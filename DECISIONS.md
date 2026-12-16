@@ -43,15 +43,15 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (1/**19**) | (0/**4**) | (1/**23**) |
+| process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
 | checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
 | design | (11/**62**) | (0/**0**) | (1/**2**) | (12/**64**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(13/**128**)* | *(3/**32**)* | *(2/**18**)* | *(18/**178**)* |
+| *All* | *(13/**128**)* | *(3/**32**)* | *(3/**19**)* | *(19/**179**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0179 by `tools/decisions_table.py`.
-In effect: 136 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0180 by `tools/decisions_table.py`.
+In effect: 137 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6049,3 +6049,33 @@ In effect: 136 fully, 33 partly, 9 not.
      constraints pass). The fix is one line of the original (`minWidth: 120`), tested in a
      scratch copy, and goes into the single edit of task 0223 with a step that adds three
      panes. It is not a defect of the transpiler.
+
+## D-0180 — The example programs need not be perfect (the user's ruling)
+
+- **Addresses:** process
+- **Kind:** mixed
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** the user, in session ("new rule, the sample programs don't need to be absolutely perfect"); the reading below is the orchestrator's (claude-fable-5-2) and is open to correction
+- **Tasks:** tasks/0223-*.md, tasks/0233-*.md, tasks/0234-*.md, tasks/0225-*.md
+- **Record:**
+  1. **The ruling**, in the user's words, is the quotation above. Nothing more was said; items 2
+     to 5 are how the orchestrator applies it.
+  2. **What still blocks.** A defect of an example app blocks a waypoint only if (a) it comes
+     from Gikh itself (the transpiler, the library, the tools: the app is the proof of those),
+     or (b) the app does not build, does not launch, or aborts in a flow its step file drives.
+     So the swiftdata abort (task 0178/0214, D-0179) and the viewer's abort at a third pane
+     (task 0233, one line) still get fixed.
+  3. **What no longer blocks.** A flaw of look or handling in an app that is the same in the
+     English original, or that does not bear on Gikh: it is written down as a known limit of
+     the app (in its `SCREENS.md` or the task) and becomes a backlog task. Today that is, in
+     the viewer: folders do not expand from the keyboard, the sidebar covers part of the second
+     pane, the English "Hide Sidebar" label; no further polishing rounds on any app.
+  4. **Checks are not loosened by this entry.** A locked check that fails only on such a flaw
+     (W09b.9 for the one manual pinch row; W10.3 for a colour distance of 16.5 and 15.4 against
+     20) stays failing until either the cheap fix is made or a reviewed lock change takes the
+     requirement out, each with its own entry. Where the fix is a line in an original, the fix
+     is preferred over changing the check.
+  5. **The stopping rule for reviews (D-0164) reads accordingly**: a review finding about an
+     example app blocks only under item 2.
