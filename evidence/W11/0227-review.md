@@ -353,3 +353,47 @@ So the change cannot alter what the viewer does when a second file is selected. 
 task requires before merging, still have to confirm it.
 
 Disk: I deleted my five `Examples/*/.build` directories (about 3.8 GB).
+
+### `@State` storage at run time, headless (risk 2 of w11-plan §4)
+
+The expansion stores `@State`'s initial value through `_StatePropertyWrapperStorage(initialValue: "<base64 of a
+mangled name>")`. The mangled name holds the macro's name, so the base64 strings differ between English and Yiddish.
+
+I rendered a view headless with `ImageRenderer` in both languages. The view had:
+
+- `@״צושטאַנד private var a = 41`;
+- an optional with no value;
+- `_c = ״צושטאַנד(אָנפֿאַנגיק־װערט: 7)` in `init`.
+
+The body printed `body 41 nil 7` in both, so the storage is found at run time.
+
+A *mutation* of `@State` from a running window is not exercised here. That is still for W09b..e.9 on the screen.
+
+## 6. D-0178, item by item
+
+| Item | True in the code? | Notes |
+|---|---|---|
+| 1. A new section `library-macros:`, at the end of the file | yes | `MacroSelectorLoader`; the YAML has it after `key-path-roots:` |
+| 2. `Query(sort:)` is a fallback only where no initializer takes the labels | yes | §3a: with today's data the rule's only input is `[סאָרטירן]`, and dictionary 2's two `Query` initializers both have declared macros. The rule reads dictionary 2's *initializers*, not the macros actually declared, and does not check that the skipped labels have defaults (F5) |
+| 3. Selection by type name; `Model` added to `selection.yaml` | yes | |
+| 4. A labelled macro only with a dictionary-2 initializer of the same labels | yes | `״צושטאַנד(אָנפֿאַנגיק־װערט:)` and the three `״אָנפֿרעג` overloads; `State(wrappedValue:)`, `animation:` and `sectionBy:` are not declared |
+| 5. The form check accepts the five implementations only | yes | `BibliotekMacros.isDeclarable` |
+| 6. A macro read twice is declared once; `#externalMacro` on one line | yes | `״יסוד` holds one `״פּרעדיקאַט` |
+| 7. Two locked scripts need a change, not applied | yes | §1 |
+
+**Against the design document.**
+
+- **The library's contents list.** `gikh-design_5.md` ("ביבליאטעק: … Renames only. ביבליאטעק contains:
+  `typealias`es; members that forward …") lists two kinds of declaration. A macro declaration naming Apple's own
+  `#externalMacro` is a third kind. It is a rename in spirit (no new type, the same expansion), and task 0227 and
+  w11-plan §4 order it. But D-0178 does not record that the list is extended, and neither does a design amendment
+  (F7).
+- **B→C, step 2 of the design** lists `@Model`, `@Query`, `#Predicate` among the names the compiler cannot accept.
+  Step 3 says "follow-up passes remove the fallbacks". So this change is such a pass, not a contradiction. Step 2's
+  examples are now out of date for four of them (F7).
+- **A second source of truth.** The Yiddish names live in two places:
+  - the generator takes each declared macro's Yiddish name from dictionary 2's type entry;
+  - B→C takes the name it keeps from dictionary 5's hand-written `library-macros:`.
+
+  Nothing checks that the two agree. T0227_3 pins only the English set. If they drift, Mode C keeps a Yiddish name
+  the library does not declare. The build then fails loudly; it does not compile wrongly (F6).
