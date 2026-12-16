@@ -1,9 +1,23 @@
 # Task 0211: independent review (second round of task 0204)
 
 Reviewer: rev-0211 (claude-opus-5-5). Workspace `.worktrees/rev-0211`, on top of `vnnypkru`.
-Status: in progress.
+Status: complete.
 
-## Findings so far (being extended)
+What I ran: everything listed under "How" and in the tables, with the tool of `vnnypkru` and, for
+comparison, the base tool built from `owyztwkn` (`git archive` into a scratch directory). What I
+only read: the diff `owyztwkn..vnnypkru`, `docs/b-to-c.md` §4.9a/§4.18/§8.5, the build plugin,
+both lane reports, D-0159/D-0161. No command was refused; nothing went to `evidence/spurious/`;
+no file under `Tests/`, `scripts/`, `Spikes/`, `lexicon/` was changed.
+
+**How the programs were run.** A scratch script mirrors `T0211.outcomes`: module `ZzLib` and the
+program are written in English, A→B with `to-yiddish`, B→C (either `to-hybrid` as the suites do,
+or as the build plugin does: `gikh target-facts <the .gikh files> -o facts.txt`, then `gikh
+transpile-for-build <file> --target-facts facts.txt` per file), `implicit-imports`, then
+`swiftc -swift-version 6` of the English and of the Mode C sources (Mode C linked against the
+wrapper library beside `gikh`), and both programs run. "Silent" means both compile and print
+different text.
+
+## Findings, most severe first
 
 ### R1 (highest, silent): an `import` in a non-`.gikh` Swift file of the target is not seen
 
@@ -63,3 +77,175 @@ file, `transpile-for-build --target-facts`): English `["the program's own drop"]
 same as English. No test runs the facts-FILE path with an unknown import: every T0211 program
 goes through `to-hybrid`, whose facts are computed in memory. The build plugin, the path real
 projects use, is therefore unpinned for ruling 1; M10, M11 and M16 are all silent there.
+
+### R2 (high, test gap that hides silent mutants): ruling 1 is not pinned on the build path
+
+See the mutation table: M10 (the facts file loses the `unknown-import` line), M11 (`parse` files
+it under another kind) and M16 (an `import` behind `#if` not collected) all survive, and each
+gives a silent wrong program (M10 and M16 shown by running). All T0211 programs go through
+`to-hybrid`, whose facts never touch the file format. M8 (`transpile-for-build` without
+`--target-facts` treated as having facts) also survives; that reopens F1(b) for any direct
+caller. The implementation is right today on all four (probed: facts file ends
+`unknown-import ZzLib`; `#if` in every clause shape gives the Yiddish label; `transpile-for-build`
+without facts keeps `drop(בשעת:)`), but nothing holds it there.
+
+### R3 (medium, pre-existing, loud): `print` is refused in every file that imports another module
+
+`import Foundation` / `import ZzLib` / `let xs = [3, 1, 2]` / `print(xs.count, 3.advanced(by: 2))`
+(ZzLib declares only `public struct Bag`): Mode C `דרוקן(xs.צאָל, 3.advanced(דורך: 2))`,
+`error: cannot find 'דרוקן' in scope`. The base tool gives the same line (with `by`) and the same
+error. Cause: the `variadic` rule of task 0095 (`ModeCFallbackContexts.swift`,
+`OwnDeclarations.importsOtherModule`, used at the unqualified-call branch) stands back for an
+unqualified call in a file that imports a module outside the library, because that module might
+declare the name; `print` is variadic and has no wrapper, so the Yiddish name is left with
+nothing to call. Not part of this change. It means every Gikh file that imports another module
+of the project and calls `print` (or any variadic library function unqualified) is refused.
+Wanted: a task; facts of dependency targets (task 0207) or the imported module's declared names
+would let the rule stand back only when that module declares the name.
+
+### R4 (low, silent, edge): a project module named like a library group is "known"
+
+A project module named `Symbols` (a group of `bibliotek/config.yaml`) with the `drop(while:)`
+extension; program `import Symbols` / the same call. A→B writes `אימפּאָרט ״סימבאָלן` (the
+wrapper's name), Mode C `import _סימבאָלן` and `xs.drop(while: …)`: English
+`["the program's own drop"]`, Mode C `[1, 2]`. The root is A→B mapping a project module's import
+to the wrapper of the same English name (pre-existing); the rule turns the refusal that would
+otherwise follow into a silent result. Same for `Charts`, `Observation`, … . Follow-up: refuse
+or warn on a project module whose name is a group's.
+
+### R5 (low): stale facts are not detectable
+
+Facts written by `target-facts` before `import ZzLib` was added to `Other.gikh`, then
+`to-hybrid … --target-facts old.txt`: `main` gets `xs.drop(while: …)` (silent with ZzLib's
+extension, as F1). The facts file carries no fingerprint of its inputs. The build plugin is not
+exposed (its prepass declares every `.gikh` file as input and reruns). The converted file's own
+import check (choice 5) covers only the importing file itself, and it is unpinned (M4).
+
+### R6 (low, pre-existing, loud): `@_exported import` is refused in Mode C
+
+`@_exported import ZzLib` becomes `@_עקספּאָרטירט אימפּאָרט ZzLib` in Mode B and Mode C keeps the
+attribute: `error: unknown attribute '_עקספּאָרטירט'`; base tool the same. Facts are right
+(`unknown-import ZzLib`). For a task.
+
+## Item 1: other attacks, all closed or loud
+
+| attack (program: ZzLib's `drop(while:)`, call in `main`, import in `Other`) | Mode C of the call | result |
+|---|---|---|
+| the first review's program (import in `main`) | `drop(בשעת:)` | same output as English |
+| `import struct ZzLib.Bag` in `Other` | `drop(בשעת:)` | same |
+| `#if canImport(ZzLib)` / `import ZzLib` / `#endif` | `drop(בשעת:)` | same |
+| `#if os(Linux)` … `#else` / `import ZzLib` / `#endif` | `drop(בשעת:)` | same |
+| `#if DEBUG` / `import ZzLib` / `#endif` (not compiled in) | `drop(בשעת:)` | loud (`no exact matches`) |
+| `@testable import ZzLib` | `drop(בשעת:)` | loud (module not compiled for testing; English the same) |
+| `@_exported import ZzLib` | `drop(בשעת:)` | loud (R6) |
+| F1(b) two files, `--no-target-facts`; `transpile-for-build` without facts; with facts; `to-hybrid` | `drop(בשעת:)` | same, all four |
+| import only in a `.swift` file of the target | `drop(while:)` | **silent (R1)** |
+
+An own member reaching the target with no import anywhere: Swift makes extension members of a
+module visible only when some file of the module imports it, directly or through a module that
+re-exports it. Known modules are the library's wrappers and Apple's modules, which re-export no
+project module, so the only way in without a visible import is a file the prepass does not read
+(R1) or a known name on a project module (R4). A Mode A dependency (a third party's English
+module) is not a silent risk at all: its member has the English label, which is exactly what the
+rule restores. The danger is only another Gikh module, whose Mode C keeps the Yiddish label.
+
+## Item 2: what "known module" costs
+
+Safe by construction apart from R4: a group's modules are Apple's, and an Apple module cannot hold
+a member with a Yiddish label. Choosing only the groups and the umbrella is the safe side
+(`Darwin`, `Combine`, `CoreFoundation` on its own, `Dispatch`, `os`, `XCTest`, any package
+dependency, any other module of the project make the rule stand back).
+
+The five apps: `to-hybrid` (Mode C, source maps, fallback report, stderr) and `target-facts` of
+`charts`, `cli`, `swiftdata`, `swiftui`, `viewer` with the new and the base tool: `diff -r`
+shows no difference. No app has an `untranslated` row or an `unknown-import` line (so the apps
+do not exercise §4.18 at all, before or after).
+
+Where the repair of task 0204 is lost: every target that imports any of the above, in
+particular every test target (`XCTest`, `Testing`), every program using a package dependency,
+and every multi-module project. There the result is the pre-0204 one: `xs.drop(בשעת: …)`, which
+the compiler refuses (`no member 'drop(בשעת:)'`), unless an own member has that Yiddish label, in
+which case it is the right member. Loud. For multi-module programs this hardly matters today
+because of R3.
+
+## Item 3: `canCall`
+
+The change only makes more own declarations match, and `canCall` is used only in `standsBack`
+(the `ownCases` condition looks at the name alone, not at `canCall`), so it can only add
+stand-backs: loud direction, never a new restoration. A library call loses its repair only when
+an own function of the same base name has a labelled parameter whose label the call uses,
+followed by unlabelled arguments (`xs.foo(a: 1, 2)` beside an own `foo(a:)`): rare. M12 (the
+old line) is killed by `anOwnLabelledVariadicKeepsItsLabel`.
+
+## Item 4: the implementer's seven choices
+
+1. New last facts kind `unknown-import`, written only when non-empty: **sound** (apps'
+   facts byte-identical); unpinned on the file path (R2: M10, M11).
+2. Known = groups (Yiddish, compiled, English name) + umbrella: **sound, safe side**, except R4.
+3. First path component; every `#if` clause counts: **sound**; `#if` unpinned (M16, silent).
+   M15 (last component) survives but only in the loud direction.
+4. Without dictionary 2 the list is empty: **sound** (the rule is off without the compiled data).
+5. The converted file's own imports also checked: **sound but not enough**: it covers a `.swift`
+   input of `to-hybrid` only for that file itself, not for the `.gikh` files beside it (R1);
+   unpinned (M4).
+6. `hasTargetFacts`, default false; `transpile-for-build` without facts = opt-out: **sound**, the
+   plugin always passes `--target-facts`; unpinned (M8); `compile` unpinned (M9, loud).
+7. `canCall`: **sound** (item 3).
+
+The remark on `print`: reproduced, explained and classified as R3 (pre-existing, loud, a task).
+
+## Item 5: the tests
+
+`T0211Support`, `T0211_1_Rulings`, `T0211_2_StandBackConditions` are `cmp`-identical to
+`Tests/Fixtures/T0211/held/*.txt`; `T0204_1_LabelsOfUnwrappedMembers` is identical to its corrected
+held copy. `wksxzyql` changes only these four files; `vnnypkru` changes no test file. The suites
+pin ruling 1 (three programs, through `to-hybrid`), ruling 2 (`--no-target-facts`, two programs
+and the two-file F1(b)), ruling 3 (one file and another file). Against the tests report's "what a
+wrong implementation could still pass": a known module beside an unknown one (probed by the
+implementer, p1, and by me: stands back); only behind `#if` (probed: stands back; unpinned, M16
+silent); `@testable`, `import struct` (probed: stand back; unpinned); a fixed list of names
+(not what was done; M13b/M14/M17 killed).
+
+## Item 7: regressions
+
+- Whole `swift test`: `✘ Test run with 1198 tests in 171 suites failed after 189.097 seconds with
+  76 issues`; 21 distinct failing tests, failing suites exactly `T0157_1`…`T0157_4`,
+  `T0158_1`…`T0158_3`.
+- `swift build -Xswiftc -warnings-as-errors` after touching the five changed source files:
+  `Build complete!`.
+- `gikh verify Examples`: `verified 47 files: no problems`.
+- `to-english` of each app's `.gikh` sources equals the main checkout's `.mode-a/<app>/Sources`
+  (`diff -r` silent) for all five.
+- `python3 -I scripts/testlock.py verify`: only `file is not locked` lines, for the 16 new files of
+  tasks 0204/0205/0211 (held, active, two READMEs), and `lock: 16 problem(s)`.
+- `jj diff --stat Sources` empty after the mutation run.
+
+## Item 8: fit to merge and lock?
+
+The first review's "must change before merge":
+1. F1(a): **closed for imports in `.gikh` files** and pinned by a held test (and §4.18 limit 4
+   rewritten). Not closed for an import in a `.swift` file of the target (R1).
+2. F2: **done**, with a test (M12 killed).
+3. Doc: `callAsFunction` taken out of "compiled before", F1(b) named under the opt-out, F4 said:
+   **done** (§4.18). But §4.18's "Inside one target with the facts no silent case is known" is
+   false while R1 stands.
+4. Wanted: R10 (class of the row) and R16 (`self.init`) tests and the stand-back conditions:
+   **done** in `T0211_2`.
+
+**Blocks the merge:**
+1. R1: the facts must see the imports of every Swift source of the target that Gikh can see:
+   the plugin passes the target's `.swift` files to `target-facts` (imports only), and `to-hybrid`
+   counts the imports of its Mode A inputs in the computed facts. Files generated by other build
+   plugins stay invisible: either the rule stands back when the target has any non-`.gikh`
+   source, or that limit is a recorded (tentative) decision. Doc §4.9a/§4.18 updated either way.
+2. R2: a held test (tests lane) running ruling 1 through the facts file (`target-facts -o`, then
+   `transpile-for-build --target-facts`), with the import in another file and once only behind
+   `#if`, and one for `transpile-for-build` without `--target-facts`; it must kill M10, M11, M16,
+   M8.
+
+**Can follow as tasks:** R3 (`print` refused in files importing another module; the largest
+practical obstacle for multi-module Gikh programs), R4 (project module named like a group), R5
+(stale facts fingerprint; pin M4), R6 (`@_exported`), M9 (`compile` path unpinned), F5 of the first
+review (empty task field of the rows).
+
+VERDICT: APPROVE WITH CHANGES
