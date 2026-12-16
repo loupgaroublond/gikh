@@ -60,6 +60,9 @@ enum BibliotekMacroGenerating {
             initializers[entry.namespace.path, default: []].append(entry)
         }
         var result: [Block] = []
+        // The same macro read from two interfaces of a group (Foundation's Swift interface and its
+        // Clang synthesis, which writes `Swift.Bool` for `Swift::Bool`) is declared once, the first.
+        var seen: Set<String> = []
         for macro in prepared.macros {
             let key = macro.namespace.path + " " + macro.name
             guard let yiddish = yiddishNames[key], macro.skip == nil,
@@ -75,7 +78,10 @@ enum BibliotekMacroGenerating {
                 else { continue }
                 yiddishLabels = found
             }
-            result.append(Block(interfaceIndex: macro.interfaceIndex, text: render(macro, yiddish: yiddish, labels: yiddishLabels)))
+            let text = render(macro, yiddish: yiddish, labels: yiddishLabels)
+            let group = prepared.config.groups.firstIndex { $0.modules.contains(macro.module) } ?? 0
+            guard seen.insert("\(group) " + text.replacingOccurrences(of: "::", with: ".")).inserted else { continue }
+            result.append(Block(interfaceIndex: macro.interfaceIndex, text: text))
         }
         return result
     }
@@ -87,7 +93,11 @@ enum BibliotekMacroGenerating {
         var signature = "public macro \(yiddish)\(macro.genericClause ?? "")("
         signature += BibliotekEmitter.parameters(macro.parameters, yiddishLabels: labels) + ")"
         if let result = macro.result { signature += " -> " + result }
-        signature += " = " + macro.definition
+        if let module = macro.externalModule, let type = macro.externalType {
+            signature += " = #externalMacro(module: \"\(module)\", type: \"\(type)\")"
+        } else {
+            signature += " = " + macro.definition
+        }
         if let whereClause = macro.whereClause { signature += " " + whereClause }
         lines.append(signature)
         return lines.joined(separator: "\n")
