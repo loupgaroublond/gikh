@@ -23,7 +23,7 @@ Run every check: `scripts/check.sh`.
 | **W08** Tooling | The rest of the command-line tools | **done: tagged `w08-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit). Follow-ups that did not block the tag: task 0130 (F3, F5), the review of tasks 0138 to 0141 |
 | **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | converted, builds and runs in Yiddish, no name left English; every check passes (.8 since D-0169, .11 on its known-differences list of 13 lines, D-0168) |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (3 lines), .12 passes (D-0168) |
-| **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen), .11 (one unlisted line: a key path that names a wrapper, task 0169; 3 lines listed) |
+| **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (4 lines; the key-path line under the guarded kind KEYPATH-AS-FUNCTION, D-0171) |
 | **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (1 line, D-0168) |
 | **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (8 lines, D-0168) |
 | **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | merged, works locally: Homebrew formula, trimmed release repository, per-module products; the acceptance run of 2026-12-15 built the five programs; WR.1 to WR.7. Open: screenshots, publishing (waits for the user: a license) |
@@ -167,6 +167,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-16T10:35Z | 137 | 166 | 83 % | Correction: W08.1 fails since task 0150 reworded a comment of the viewer's original without the matching golden of W08.1 (found by the review of task 0154, `evidence/W09/0154-review.md`). The fix goes with the lock change of task 0154 |
 | 2026-12-16T11:25Z | 143 | 167 | 86 % | W09a.11, W09b.11, W09d.11, W09e.11 pass on reviewed known-differences lists, W09b.12 passes, the new self-test W09.14 passes (lock change D-0168; the total grows by one). Open in W09: 10 (a.8; the eight screen checks; c.11 on one key-path line). W08.1 open until the lock change of task 0154 |
 | 2026-12-16T12:10Z | 145 | 167 | 87 % | W09a.8 passes (the cli's help line breaks alike in both builds) and W08.1 passes again (lock change D-0169, two checksum lines). Open in W09: 9 (the eight screen checks; c.11 on one key-path line) |
+| 2026-12-16T14:40Z | 146 | 167 | 87 % | W09c.11 passes (D-0171). Every W09 check that needs no screen passes. Open in W09: the eight screen checks. W10: tests first locked, 0 of 6 |
 
 ## English fallbacks left in the example apps
 
@@ -206,8 +207,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| rev-0169 (opus) | review of task 0169: the report of key paths that may name a wrapper, and the proposed kind KEYPATH-AS-FUNCTION (W09c.11) | `.worktrees/t0169` | 2026-12-16 |
-| t0222 (opus) | the viewer's harness builds in Yiddish: library symbols selected, the `String` range subscript fixed (task 0222, W10.3) | `.worktrees/t0222` | 2026-12-16 |
+| rev-0222 (opus) | review of task 0222: the viewer harness's library symbols and two generator changes | `.worktrees/t0222` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -277,14 +277,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (1/**11**) | (1/**6**) | (2/**43**) |
+| checks | (0/**26**) | (1/**11**) | (1/**7**) | (2/**44**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(1/**29**)* | *(2/**16**)* | *(13/**170**)* |
+| *All* | *(10/**125**)* | *(1/**29**)* | *(2/**17**)* | *(13/**171**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0170 by `tools/decisions_table.py`.
-In effect: 128 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0171 by `tools/decisions_table.py`.
+In effect: 129 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
