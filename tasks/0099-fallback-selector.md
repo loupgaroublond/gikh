@@ -22,3 +22,7 @@ Class `selector` of `docs/bibliotek-generator.md` §10 (design-report §5); crea
 
 - B→C writes the selector member in English (W07_6 tests).
 - A way to keep the Yiddish member (or a decision that none exists) is recorded.
+
+## 2026-12-16 (task 0228)
+
+An `@objc` forwarding method compiles but its selector is `ענדיקן:`, not `terminate:` (evidence/W11/wontfix/0099/): a behaviour question for task 0229. Left open.

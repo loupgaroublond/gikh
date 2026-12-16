@@ -1,16 +1,16 @@
 +++
 id = "0107"
 title = "Fallback: a framework symbol that is itself a disfavored overload has no Yiddish form"
-status = "open"
+status = "wontfix"
 waypoint = "W09"
 kind = "fallback"
 priority = 1
 owner = ""
 depends_on = ["0105"]
 created = 2026-11-30T00:19:31Z
-updated = 2026-11-30T04:01:24Z
-evidence = ["evidence/W07/0105-implementation-report.md", "evidence/W07/review-3.md"]
-closed_reason = ""
+updated = 2026-12-16T16:00:00Z
+evidence = ["evidence/W11/wontfix/0107/lib.swift", "evidence/W11/wontfix/0107/repro.swift", "evidence/W11/wontfix/0107/compiler.txt", "evidence/W11/wontfix/0107/attempts.txt", "evidence/W11/wontfix/0107/README.md"]
+closed_reason = "A wrapper of a disfavored original that is itself disfavored ties with it (\"ambiguous use of 'init'\", also for the English call), and a wrapper not disfavored changes how existing English calls resolve (D-0057)."
 +++
 
 From the fix of task 0105 (`evidence/W07/0105-implementation-report.md` §6 item 1); rule in D-0060

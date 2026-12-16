@@ -23,3 +23,7 @@ Class `requirement` of `docs/bibliotek-generator.md` §10 (design-report §5); c
 - B→C renames every requirement of `bibliotek/manifest.yaml` (`requirementFallbacks`, `fallbackContexts`) in conforming declarations, including the memberwise-initializer label case.
 - The five example apps' Mode C has no "does not conform" error.
 - W11 removes each case a wrapper can serve, with a compile test.
+
+## 2026-12-16 (task 0228)
+
+Same as 0059 with `ID` and `id` (evidence/W11/wontfix/0092/). Left open.

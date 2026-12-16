@@ -26,3 +26,7 @@ references to the member by its Yiddish name are not renamed.
 
 - W11.1: Mode C has no English `body` for `App` conformers, or the task is `wontfix` with a
   minimal reproducer and the compiler error showing Yiddish is impossible there.
+
+## 2026-12-16 (task 0228)
+
+Same as 0059 (evidence/W11/wontfix/0060/). Left open.

@@ -26,3 +26,7 @@ references to the member by its Yiddish name are not renamed.
 
 - W11.1: Mode C has no English `body` for `View` conformers, or the task is `wontfix` with a
   minimal reproducer and the compiler error showing Yiddish is impossible there.
+
+## 2026-12-16 (task 0228)
+
+`@_implements(…, body)` plus `@_implements(…, Body)` compiles with a written body type (evidence/W11/wontfix/0059/); it keeps `_implements`, `body`, `Body` in English. Decision needed. Left open.

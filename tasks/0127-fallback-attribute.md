@@ -1,16 +1,16 @@
 +++
 id = "0127"
 title = "Fallback: built-in attributes are written in English in Mode C"
-status = "open"
+status = "wontfix"
 waypoint = "W11"
 kind = "fallback"
 priority = 2
 owner = ""
 depends_on = []
 created = 2026-11-30T21:50:00Z
-updated = 2026-12-01T09:40:00Z
-evidence = ["evidence/W07/0110-0125-implementation-report.md", "evidence/W07/build-tests-and-W07.9-9bc1e0a.log"]
-closed_reason = ""
+updated = 2026-12-16T16:00:00Z
+evidence = ["evidence/W11/wontfix/0127/repro.swift", "evidence/W11/wontfix/0127/compiler.txt", "evidence/W11/wontfix/0127/attempts.txt", "evidence/W11/wontfix/0127/README.md"]
+closed_reason = "Attributes are compiler syntax resolved from a fixed set, so a Yiddish attribute name is \"unknown attribute\" even with a typealias of that name."
 +++
 
 A built-in attribute (`@escaping`, `@autoclosure`, `@discardableResult`, `@Sendable`, `@unknown`) is compiler syntax with no declaration a wrapper could rename; B→C writes the English attribute for its Yiddish word.

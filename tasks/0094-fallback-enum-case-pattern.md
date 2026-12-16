@@ -1,16 +1,16 @@
 +++
 id = "0094"
 title = "Fallback: enum cases in `case` patterns and exhaustive `switch` are English"
-status = "open"
+status = "wontfix"
 waypoint = "W11"
 kind = "fallback"
 priority = 2
 owner = ""
 depends_on = []
 created = 2026-11-29T20:07:53Z
-updated = 2026-11-29T20:07:53Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-16T16:00:00Z
+evidence = ["evidence/W11/wontfix/0094/repro.swift", "evidence/W11/wontfix/0094/compiler.txt", "evidence/W11/wontfix/0094/attempts.txt", "evidence/W11/wontfix/0094/README.md"]
+closed_reason = "A library cannot add a case to an enum, and forwarded statics are expression patterns, so a switch over them is \"not exhaustive\" and a payload cannot be bound (\"'let' binding pattern cannot appear in an expression\")."
 +++
 
 Forwarded cases (`static var`) match only through `~=` for `Equatable` enums and lose exhaustiveness ("switch must be exhaustive", E8); a payload cannot be bound ("'let' binding pattern cannot appear in an expression", E7). Mode C writes the English case in patterns.
