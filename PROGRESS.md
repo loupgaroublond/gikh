@@ -146,6 +146,13 @@ each check on the head. It is a count of checks, not of effort: the checks still
 are the hard ones, and the total moves when checks are added. A row is added at every waypoint
 tag, at every merge that changes the count, and at least once a day.
 
+**Since 2026-12-16T17:45Z (D-0177) the total also counts open tasks no check covers**, so that
+work found in review moves the figure: a large task counts 3 units, a small one 1, a task
+that only lacks a review, a ruling or a log line 1, all deferrals together 2. A unit is earned
+when its task is closed with evidence (or, for a deferral, when the reason is recorded in
+`DECISIONS.md`). A task filed later adds its units to the total, and the row says so. Rows
+before that time use checks alone; both figures are given in status reports.
+
 | When (UTC) | Passed | Of | Percent | What changed |
 |---|---|---|---|---|
 | 2026-11-28T03:19Z | 7 | 166 | 4 % | W00 tagged |
@@ -168,6 +175,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-16T11:25Z | 143 | 167 | 86 % | W09a.11, W09b.11, W09d.11, W09e.11 pass on reviewed known-differences lists, W09b.12 passes, the new self-test W09.14 passes (lock change D-0168; the total grows by one). Open in W09: 10 (a.8; the eight screen checks; c.11 on one key-path line). W08.1 open until the lock change of task 0154 |
 | 2026-12-16T12:10Z | 145 | 167 | 87 % | W09a.8 passes (the cli's help line breaks alike in both builds) and W08.1 passes again (lock change D-0169, two checksum lines). Open in W09: 9 (the eight screen checks; c.11 on one key-path line) |
 | 2026-12-16T14:40Z | 146 | 167 | 87 % | W09c.11 passes (D-0171). Every W09 check that needs no screen passes. Open in W09: the eight screen checks. W10: tests first locked, 0 of 6 |
+| 2026-12-16T17:45Z | 146 | 237 | 62 % | **The measure changes (D-0177, on the user's word): the total now includes the work the triage of open tasks found and no check counts.** 70 units are added for the 69 tasks still open (`evidence/W12/open-tasks-triage.md`): 13 large at 3 units (39), 24 small at 1 (24), 3 that lack a review or a PASS line (3), 2 that wait for the user (2), the 19 deferrals as one decision (2); the 4 screen tasks and the 4 superseded ones add nothing (the W10 checks and task 0183 already count them). No check moved: by checks alone it is still 146 of 167, 87 % |
 
 ## English fallbacks left in the example apps
 
@@ -275,15 +283,15 @@ carrying out the work, and whether the user has reviewed it.
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
+| process | (0/**0**) | (1/**19**) | (0/**4**) | (1/**23**) |
 | checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(12/**127**)* | *(2/**31**)* | *(2/**18**)* | *(16/**176**)* |
+| *All* | *(12/**127**)* | *(3/**32**)* | *(2/**18**)* | *(17/**177**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0176 by `tools/decisions_table.py`.
-In effect: 134 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0177 by `tools/decisions_table.py`.
+In effect: 135 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

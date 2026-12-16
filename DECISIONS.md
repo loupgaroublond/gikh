@@ -43,15 +43,15 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
+| process | (0/**0**) | (1/**19**) | (0/**4**) | (1/**23**) |
 | checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(12/**127**)* | *(2/**31**)* | *(2/**18**)* | *(16/**176**)* |
+| *All* | *(12/**127**)* | *(3/**32**)* | *(2/**18**)* | *(17/**177**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0176 by `tools/decisions_table.py`.
-In effect: 134 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0177 by `tools/decisions_table.py`.
+In effect: 135 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5985,3 +5985,27 @@ In effect: 134 fully, 33 partly, 9 not.
      name (the review's finding 2: one case passed for the wrong reason and a mutant that
      ignored `--root` survived; corrected).
   3. **Result.** WR.7 passes again; WR.5 and WR.6 pass. Nothing was published.
+
+## D-0177 — The percent-done figure counts open tasks that no check covers
+
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the user's instruction of 2026-12-16 ("make sure to update percentage with big changes discovered in review")
+- **Tasks:** none
+- **Record:**
+  1. **Why.** The figure counted exit checks only (146 of 167, 87 %). The triage of the 96
+     open tasks (`evidence/W12/open-tasks-triage.md`) found 13 large and 24 small tasks that
+     no check covers and that W12.2 does not let stay open, so the figure overstated how near
+     the end is.
+  2. **The measure.** Total = the exit checks + units for every open task no check covers:
+     large 3, small 1, a task that lacks only a review, a ruling or a log line 1, all
+     deferrals together 2; a task counted by a check or closing with another task adds
+     nothing. A unit is earned when the task closes with evidence. Today: 146 of 237, 62 %.
+     The weights are a rough judgment, not a measurement of effort; they are fixed here so
+     that the figure can only move by work done or by work found, and each such move is a row
+     in the table of `PROGRESS.md`.
+  3. **Reported.** Status reports give both: the adjusted figure first, the count of checks
+     after it.
