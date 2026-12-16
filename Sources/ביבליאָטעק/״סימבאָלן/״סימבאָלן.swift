@@ -16,7 +16,9 @@ extension Symbols::SymbolEffect where Self == Symbols::BounceSymbolEffect {
     @available(macOS 14.0, iOS 17.0, tvOS 17.0, watchOS 10.0, visionOS 1.0, *)
     public static var אָפּשפּרונג: Symbols::BounceSymbolEffect {
         @_transparent get {
-            Self.bounce
+            @_transparent func viaProtocol<S: Symbols::SymbolEffect>(_ s: S) -> S { s }
+            let member = viaProtocol(.bounce)
+            return member
         }
     }
 }

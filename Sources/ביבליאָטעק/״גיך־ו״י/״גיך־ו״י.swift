@@ -410,6 +410,9 @@ extension SwiftUICore::Animatable {
         @_transparent set {
             self.animatableData = newValue
         }
+        @_transparent _modify {
+            yield &self.animatableData
+        }
     }
 }
 
@@ -955,6 +958,9 @@ extension SwiftUICore::EnvironmentValues {
         @_transparent set {
             self.layoutDirection = newValue
         }
+        @_transparent _modify {
+            yield &self.layoutDirection
+        }
     }
 }
 
@@ -1033,6 +1039,9 @@ extension SwiftUI::FileDocumentConfiguration {
         @_transparent nonmutating set {
             self.document = newValue
         }
+        @_transparent nonmutating _modify {
+            yield &self.document
+        }
     }
 }
 
@@ -1048,6 +1057,9 @@ extension SwiftUI::FileDocumentConfiguration {
         }
         @_transparent set {
             self.fileURL = newValue
+        }
+        @_transparent _modify {
+            yield &self.fileURL
         }
     }
 }
@@ -1232,7 +1244,9 @@ extension SwiftUI::FormStyle where Self == SwiftUI.GroupedFormStyle {
     @available(iOS 16.0, macOS 13.0, tvOS 16.0, watchOS 9.0, *)
     public nonisolated static var גרופּירט: SwiftUI.GroupedFormStyle {
         @_transparent get {
-            Self.grouped
+            @_transparent func viaProtocol<S: SwiftUI::FormStyle>(_ s: S) -> S where S.Body == Self.Body { s }
+            let member = viaProtocol(.grouped)
+            return member
         }
     }
 }
@@ -1374,7 +1388,9 @@ extension SwiftUI::LabelStyle where Self == SwiftUI.IconOnlyLabelStyle {
     @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
     public nonisolated static var בילדל־בלױז: SwiftUI.IconOnlyLabelStyle {
         @_transparent get {
-            Self.iconOnly
+            @_transparent func viaProtocol<S: SwiftUI::LabelStyle>(_ s: S) -> S where S.Body == Self.Body { s }
+            let member = viaProtocol(.iconOnly)
+            return member
         }
     }
 }
@@ -1603,6 +1619,9 @@ extension SwiftUI::MagnifyGesture.Value {
         @_transparent set {
             self.magnification = newValue
         }
+        @_transparent _modify {
+            yield &self.magnification
+        }
     }
 }
 
@@ -1766,7 +1785,9 @@ extension SwiftUI::PickerStyle where Self == SwiftUI.MenuPickerStyle {
     @available(watchOS, unavailable)
     public static var מעניו: SwiftUI.MenuPickerStyle {
         @_transparent get {
-            Self.menu
+            @_transparent func viaProtocol<S: SwiftUI::PickerStyle>(_ s: S) -> S { s }
+            let member = viaProtocol(.menu)
+            return member
         }
     }
 }
@@ -1776,7 +1797,9 @@ extension SwiftUI::PickerStyle where Self == SwiftUI.SegmentedPickerStyle {
     @available(watchOS, unavailable)
     public static var סעגמענטירט: SwiftUI.SegmentedPickerStyle {
         @_transparent get {
-            Self.segmented
+            @_transparent func viaProtocol<S: SwiftUI::PickerStyle>(_ s: S) -> S { s }
+            let member = viaProtocol(.segmented)
+            return member
         }
     }
 }
@@ -1785,7 +1808,9 @@ extension SwiftUI::PrimitiveButtonStyle where Self == SwiftUI.BorderlessButtonSt
     @available(iOS 13.0, macOS 10.15, tvOS 17.0, watchOS 8.0, *)
     public nonisolated static var ראַנדלאָז: SwiftUI.BorderlessButtonStyle {
         @_transparent get {
-            Self.borderless
+            @_transparent func viaProtocol<S: SwiftUI::PrimitiveButtonStyle>(_ s: S) -> S where S.Body == Self.Body { s }
+            let member = viaProtocol(.borderless)
+            return member
         }
     }
 }
@@ -1796,7 +1821,9 @@ extension SwiftUI::PrimitiveButtonStyle where Self == SwiftUI.PlainButtonStyle {
     @preconcurrency
     public static var פּשוט: SwiftUI.PlainButtonStyle {
         @_transparent get {
-            Self.plain
+            @_transparent func viaProtocol<S: SwiftUI::PrimitiveButtonStyle>(_ s: S) -> S where S.Body == Self.Body { s }
+            let member = viaProtocol(.plain)
+            return member
         }
     }
 }
@@ -1932,7 +1959,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::BackgroundStyle {
     @available(iOS 14.0, macOS 11.0, tvOS 14.0, watchOS 7.0, *)
     public static var הינטערגרונט: SwiftUICore::BackgroundStyle {
         @_transparent get {
-            Self.background
+            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
+            let member = viaProtocol(.background)
+            return member
         }
     }
 }
@@ -1943,7 +1972,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Material {
     @available(watchOS, unavailable)
     public static var פּאַס: SwiftUICore::Material {
         @_transparent get {
-            Self.bar
+            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
+            let member = viaProtocol(.bar)
+            return member
         }
     }
 }
@@ -1952,7 +1983,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::HierarchicalShapeSt
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     public static var ערשטראַנגיק: SwiftUICore::HierarchicalShapeStyle {
         @_transparent get {
-            Self.primary
+            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
+            let member = viaProtocol(.primary)
+            return member
         }
     }
 }
@@ -1961,7 +1994,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Color {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     public static var רױט: SwiftUICore::Color {
         @_transparent get {
-            Self.red
+            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
+            let member = viaProtocol(.red)
+            return member
         }
     }
 }
@@ -1970,7 +2005,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Material {
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 10.0, *)
     public static var רעגולער־מאַטעריאַל: SwiftUICore::Material {
         @_transparent get {
-            Self.regularMaterial
+            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
+            let member = viaProtocol(.regularMaterial)
+            return member
         }
     }
 }
@@ -1979,7 +2016,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::HierarchicalShapeSt
     @available(iOS 15.0, macOS 12.0, tvOS 15.0, watchOS 8.0, *)
     public static var צװײטראַנגיק: SwiftUICore::HierarchicalShapeStyle {
         @_transparent get {
-            Self.secondary
+            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
+            let member = viaProtocol(.secondary)
+            return member
         }
     }
 }
@@ -1997,7 +2036,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Color {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     public static var װײַס: SwiftUICore::Color {
         @_transparent get {
-            Self.white
+            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
+            let member = viaProtocol(.white)
+            return member
         }
     }
 }
@@ -2006,7 +2047,9 @@ extension SwiftUICore::ShapeStyle where Self == SwiftUICore::Color {
     @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, *)
     public static var געל: SwiftUICore::Color {
         @_transparent get {
-            Self.yellow
+            @_transparent func viaProtocol<S: SwiftUICore::ShapeStyle>(_ s: S) -> S where S.Resolved == Self.Resolved { s }
+            let member = viaProtocol(.yellow)
+            return member
         }
     }
 }
@@ -2109,6 +2152,9 @@ extension SwiftUI::SpatialTapGesture.Value {
         }
         @_transparent set {
             self.location = newValue
+        }
+        @_transparent _modify {
+            yield &self.location
         }
     }
 }
@@ -2269,7 +2315,9 @@ extension SwiftUI::ToggleStyle where Self == SwiftUI.SwitchToggleStyle {
     @available(iOS 13.0, macOS 10.15, tvOS 18.0, watchOS 6.0, *)
     public nonisolated static var װעקסל: SwiftUI.SwitchToggleStyle {
         @_transparent get {
-            Self.switch
+            @_transparent func viaProtocol<S: SwiftUI::ToggleStyle>(_ s: S) -> S where S.Body == Self.Body { s }
+            let member = viaProtocol(.switch)
+            return member
         }
     }
 }
@@ -2330,7 +2378,9 @@ extension SwiftUICore::Transition where Self == SwiftUICore::OpacityTransition {
     @preconcurrency
     public static var אומדורכזיכטיקײט: SwiftUICore::OpacityTransition {
         @_transparent get {
-            Self.opacity
+            @_transparent func viaProtocol<S: SwiftUICore::Transition>(_ s: S) -> S where S.Body == Self.Body { s }
+            let member = viaProtocol(.opacity)
+            return member
         }
     }
 }
@@ -2341,7 +2391,9 @@ extension SwiftUICore::Transition where Self == SwiftUICore::ScaleTransition {
     @preconcurrency
     public static var מאַסשטאַב: SwiftUICore::ScaleTransition {
         @_transparent get {
-            Self.scale
+            @_transparent func viaProtocol<S: SwiftUICore::Transition>(_ s: S) -> S where S.Body == Self.Body { s }
+            let member = viaProtocol(.scale)
+            return member
         }
     }
 }

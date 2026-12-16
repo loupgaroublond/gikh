@@ -354,6 +354,9 @@ extension Swift::Dictionary {
         @_transparent set {
             self[key, default: defaultValue()] = newValue
         }
+        @_transparent _modify {
+            yield &self[key, default: defaultValue()]
+        }
     }
 }
 
@@ -721,6 +724,9 @@ extension Swift::String {
         @_transparent set {
             self.unicodeScalars = newValue
         }
+        @_transparent _modify {
+            yield &self.unicodeScalars
+        }
     }
 }
 
@@ -737,6 +743,9 @@ extension Swift::String {
         }
         @_transparent set {
             self.utf8 = newValue
+        }
+        @_transparent _modify {
+            yield &self.utf8
         }
     }
 }

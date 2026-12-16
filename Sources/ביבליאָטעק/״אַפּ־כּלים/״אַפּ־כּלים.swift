@@ -168,6 +168,9 @@ extension AppKit::NSMutableParagraphStyle {
         @_transparent set {
             self.alignment = newValue
         }
+        @_transparent _modify {
+            yield &self.alignment
+        }
     }
 }
 
@@ -179,6 +182,9 @@ extension AppKit::NSMutableParagraphStyle {
         }
         @_transparent set {
             self.baseWritingDirection = newValue
+        }
+        @_transparent _modify {
+            yield &self.baseWritingDirection
         }
     }
 }
@@ -192,6 +198,9 @@ extension AppKit::NSMutableParagraphStyle {
         @_transparent set {
             self.lineSpacing = newValue
         }
+        @_transparent _modify {
+            yield &self.lineSpacing
+        }
     }
 }
 
@@ -202,6 +211,9 @@ extension AppKit::NSScrollView {
         }
         @_transparent set {
             self.autohidesScrollers = newValue
+        }
+        @_transparent _modify {
+            yield &self.autohidesScrollers
         }
     }
 }
@@ -214,6 +226,9 @@ extension AppKit::NSScrollView {
         @_transparent set {
             self.documentView = newValue
         }
+        @_transparent _modify {
+            yield &self.documentView
+        }
     }
 }
 
@@ -224,6 +239,9 @@ extension AppKit::NSScrollView {
         }
         @_transparent set {
             self.hasVerticalScroller = newValue
+        }
+        @_transparent _modify {
+            yield &self.hasVerticalScroller
         }
     }
 }
@@ -236,6 +254,9 @@ extension AppKit::NSText {
         @_transparent set {
             self.alignment = newValue
         }
+        @_transparent _modify {
+            yield &self.alignment
+        }
     }
 }
 
@@ -246,6 +267,9 @@ extension AppKit::NSText {
         }
         @_transparent set {
             self.baseWritingDirection = newValue
+        }
+        @_transparent _modify {
+            yield &self.baseWritingDirection
         }
     }
 }
@@ -267,6 +291,9 @@ extension AppKit::NSTextView {
         @_transparent set {
             self.backgroundColor = newValue
         }
+        @_transparent _modify {
+            yield &self.backgroundColor
+        }
     }
 }
 
@@ -279,6 +306,9 @@ extension AppKit::NSTextView {
         @_transparent set {
             self.isAutomaticLinkDetectionEnabled = newValue
         }
+        @_transparent _modify {
+            yield &self.isAutomaticLinkDetectionEnabled
+        }
     }
 }
 
@@ -290,6 +320,9 @@ extension AppKit::NSTextView {
         @_transparent set {
             self.isEditable = newValue
         }
+        @_transparent _modify {
+            yield &self.isEditable
+        }
     }
 }
 
@@ -300,6 +333,9 @@ extension AppKit::NSTextView {
         }
         @_transparent set {
             self.isSelectable = newValue
+        }
+        @_transparent _modify {
+            yield &self.isSelectable
         }
     }
 }
@@ -318,6 +354,9 @@ extension AppKit::NSTextView {
         }
         @_transparent set {
             self.textContainerInset = newValue
+        }
+        @_transparent _modify {
+            yield &self.textContainerInset
         }
     }
 }
@@ -338,6 +377,9 @@ extension AppKit::NSTextView {
         }
         @_transparent set {
             self.usesFindBar = newValue
+        }
+        @_transparent _modify {
+            yield &self.usesFindBar
         }
     }
 }

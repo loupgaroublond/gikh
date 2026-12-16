@@ -198,6 +198,9 @@ extension CoreFoundation::CGRect {
         @_transparent set {
             self.origin = newValue
         }
+        @_transparent _modify {
+            yield &self.origin
+        }
     }
 }
 
@@ -513,6 +516,9 @@ extension Foundation::DateFormatter {
         @_transparent set {
             self.dateFormat = newValue
         }
+        @_transparent _modify {
+            yield &self.dateFormat
+        }
     }
 }
 
@@ -523,6 +529,9 @@ extension Foundation::DateFormatter {
         }
         @_transparent set {
             self.locale = newValue
+        }
+        @_transparent _modify {
+            yield &self.locale
         }
     }
 }
@@ -541,6 +550,9 @@ extension Foundation::DateFormatter {
         @_transparent set {
             self.timeZone = newValue
         }
+        @_transparent _modify {
+            yield &self.timeZone
+        }
     }
 }
 
@@ -552,6 +564,9 @@ extension Foundation::DateInterval {
         }
         @_transparent set {
             self.start = newValue
+        }
+        @_transparent _modify {
+            yield &self.start
         }
     }
 }
@@ -667,7 +682,9 @@ extension Foundation::FormatStyle where Self == Foundation::Date.Foundation::For
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var דאַטע־צײַט: Foundation::Date.Foundation::FormatStyle {
         @_transparent get {
-            Self.dateTime
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.dateTime)
+            return member
         }
     }
 }
@@ -676,7 +693,9 @@ extension Foundation::FormatStyle where Self == Foundation::Date.Foundation::ISO
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var איסאָ8601: Foundation::Date.Foundation::ISO8601FormatStyle {
         @_transparent get {
-            Self.iso8601
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.iso8601)
+            return member
         }
     }
 }
@@ -685,7 +704,9 @@ extension Foundation::FormatStyle where Self == Foundation::DateComponents.Found
     @available(macOS 26, iOS 26, tvOS 26, watchOS 26, visionOS 26, *)
     public static var איסאָ8601: Foundation::DateComponents.Foundation::ISO8601FormatStyle {
         @_transparent get {
-            Self.iso8601
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.iso8601)
+            return member
         }
     }
 }
@@ -694,7 +715,9 @@ extension Foundation::FormatStyle where Self == Foundation::Decimal.Foundation::
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::Decimal.Foundation::FormatStyle {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -703,7 +726,9 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Double> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -712,7 +737,9 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Float> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -721,7 +748,9 @@ extension Foundation::FormatStyle where Self == Foundation::FloatingPointFormatS
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::FloatingPointFormatStyle<Swift::Float16> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -730,7 +759,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -739,7 +770,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int16> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -748,7 +781,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int32> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -757,7 +792,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int64> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -766,7 +803,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::Int8> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -775,7 +814,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -784,7 +825,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt16> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -793,7 +836,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt32> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -802,7 +847,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt64> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -811,7 +858,9 @@ extension Foundation::FormatStyle where Self == Foundation::IntegerFormatStyle<S
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     public static var נומער: Foundation::IntegerFormatStyle<Swift::UInt8> {
         @_transparent get {
-            Self.number
+            @_transparent func viaProtocol<S: Foundation::FormatStyle>(_ s: S) -> S where S.FormatInput == Self.FormatInput, S.FormatOutput == Self.FormatOutput { s }
+            let member = viaProtocol(.number)
+            return member
         }
     }
 }
@@ -852,6 +901,9 @@ extension Foundation::JSONEncoder {
         }
         @_transparent set {
             self.outputFormatting = newValue
+        }
+        @_transparent _modify {
+            yield &self.outputFormatting
         }
     }
 }
@@ -967,7 +1019,9 @@ extension Foundation::ParseStrategy where Self == Foundation::Date.Foundation::I
     @available(macOS 12.0, iOS 15.0, tvOS 15.0, watchOS 8.0, *)
     @_disfavoredOverload public static var איסאָ8601: Foundation::Date.Foundation::ISO8601FormatStyle {
         @_transparent get {
-            Self.iso8601
+            @_transparent func viaProtocol<S: Foundation::ParseStrategy>(_ s: S) -> S where S.ParseInput == Self.ParseInput, S.ParseOutput == Self.ParseOutput { s }
+            let member = viaProtocol(.iso8601)
+            return member
         }
     }
 }
@@ -976,7 +1030,9 @@ extension Foundation::ParseStrategy where Self == Foundation::DateComponents.Fou
     @available(macOS 26, iOS 26, tvOS 26, watchOS 26, visionOS 26, *)
     @_disfavoredOverload public static var איסאָ8601: Foundation::DateComponents.Foundation::ISO8601FormatStyle {
         @_transparent get {
-            Self.iso8601
+            @_transparent func viaProtocol<S: Foundation::ParseStrategy>(_ s: S) -> S where S.ParseInput == Self.ParseInput, S.ParseOutput == Self.ParseOutput { s }
+            let member = viaProtocol(.iso8601)
+            return member
         }
     }
 }

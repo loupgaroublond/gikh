@@ -51,6 +51,9 @@ extension SwiftData::FetchDescriptor {
         @_transparent set {
             self.fetchLimit = newValue
         }
+        @_transparent _modify {
+            yield &self.fetchLimit
+        }
     }
 }
 
@@ -164,6 +167,9 @@ extension SwiftData::ModelContext {
         }
         @_transparent set {
             self.undoManager = newValue
+        }
+        @_transparent _modify {
+            yield &self.undoManager
         }
     }
 }
@@ -285,6 +291,9 @@ extension SwiftUICore::EnvironmentValues {
         }
         @_transparent set {
             self.modelContext = newValue
+        }
+        @_transparent _modify {
+            yield &self.modelContext
         }
     }
 }
