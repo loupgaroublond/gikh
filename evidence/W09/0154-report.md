@@ -119,3 +119,38 @@ only differences (`fixtures.diff`). The other four apps are untouched by this ch
    symbols and also needs a lock change).
 2. Whether `Examples/cli/SYMBOLS.md` drops `allCases`, `rawValue`, `\.rawValue` once they are unused.
 3. Task 0154 stays open until then; change 1 can land now (W09a.9 passes with it).
+
+## 7. Second round, after the review's REJECT (`evidence/W09/0154-review.md`)
+
+The first proposal is withdrawn. It removed the cli's `allCases` row, so W08.1 failed on the pinned
+E8 anchor in `anchors.txt`, which I had not looked at. The old HOLD change `qmnzyuos` is abandoned.
+
+- **The ruled `discussion:` form does not build in Yiddish.** It was converted and parked as
+  `moqssqwr`, not for landing. `build.sh cli mode-b` exits 65: `Commands.gikh:118:37: error:
+  cannot find '״אַרגומענט־הילף' in scope`. `ArgumentHelp` and its `init(_:discussion:…)` are not
+  selected in `bibliotek/selection.yaml`, so the generated library has no such name, and this lane
+  may not touch `bibliotek/`. `to-yiddish` still wrote the names and reported "0 names stay
+  English". That may deserve a task.
+- **The form used instead:** an explicit `\n` in the help string. The list stays on a line of its
+  own, so nothing the line used is lost. The proposal README has the text and the margin (the
+  Yiddish list may change from 29 to 26–34 characters before the break could move).
+  - English rebuild: BUILD SUCCEEDED.
+  - Yiddish build: succeeds.
+  - W09a.8 passes: 123 derived names, 184 lines.
+- **The lock change is now two hash lines:** the cli's `Commands.swift` and the viewer's
+  `Harness/main.swift`. The viewer line is task 0150's, already red at the base. No scan output
+  changes, and `anchors.txt` is untouched.
+
+Scratch run: a copy of the tree with `fixtures.patch` applied, and `GIKH_MODE_A_DIR` set to a
+copy of `.mode-a` with the edit. Each check ran as `bash scripts/checks/<id>.sh`, one at a time.
+
+| Check | Result |
+|---|---|
+| W08.1 (whole, all five apps) | PASS |
+| W09a.1–.10, .12 | all PASS |
+| W09e.1–.7, .10, .12 | all PASS |
+
+In the workspace: `testlock verify` gives 1320 locked files verified; `swift build` exits 0 with no
+warning; `gikh verify Examples` reports 47 files with no problems.
+
+PROGRESS.md's key-path count for the cli stays 2/2.

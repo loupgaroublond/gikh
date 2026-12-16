@@ -1,0 +1,16 @@
+--- a/Tests/Fixtures/W08/apps/cli/sources.sha256
++++ b/Tests/Fixtures/W08/apps/cli/sources.sha256
+@@ -1,4 +1,4 @@
+-22c2fec375d681ddd73f53684688dfb83f8e7003761f22fe270ccc2a1b030eeb  Sources/Commands.swift
++63be8103c30823aa6b90be5a7d155df0118cb875f6ea00d968c940705120bb19  Sources/Commands.swift
+ 37e2be0b79430538afacaef75ee3b7517646d67f819fdaaa2a73a9421057f755  Sources/Errors.swift
+ d8b6c819d530eb502101fca6de2f38a6c59589a84625be5c345b34b96855ef6b  Sources/FileLoader.swift
+ ffcf7cac3ef9744c24fa8d9b8bdb49923b70d3827a2b90f3113c60ff1dcf58ac  Sources/PageFetcher.swift
+--- a/Tests/Fixtures/W08/apps/viewer/sources.sha256
++++ b/Tests/Fixtures/W08/apps/viewer/sources.sha256
+@@ -1,4 +1,4 @@
+-8644d3e91590b5e430d745d2ea306e1449aa2bfa2d5fcdf43425bad19db6c31c  Harness/main.swift
++3955a990337d15f6f6a9bc448be3c91c098be5b856f2e66ba0cdbb09a5cae79b  Harness/main.swift
+ e82495c51cbace425a40ffffe91e5a422a1937c137c08e443f09f98d6c1f0878  Sources/CodeViewerApp.swift
+ d6e272bb6f0c81f62e33985ce811cf01d15fa99f820506aa8475e53ef65eb137  Sources/DocumentWindow.swift
+ c52db64afc415c7f915820ddba1f706283b2da2c59940b0ad802099241066082  Sources/FileTree.swift

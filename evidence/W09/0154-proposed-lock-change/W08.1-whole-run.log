@@ -1,0 +1,49 @@
+✔ Test theTwentyOneSymbolsAreAllInGroupQuestionMark() passed after 0.032 seconds.
+✔ Test anEmptyLastLineIsAllowed() passed after 0.030 seconds.
+✔ Test anEmptyReportsYAMLLoadsAsAnEmptySelection() passed after 0.030 seconds.
+✔ Test aHeaderOtherThanTheDumpHeaderIsMalformed() passed after 0.030 seconds.
+✔ Test theOccurrenceAtLine15Column35IsTheClassPropertyDefault() passed after 0.031 seconds.
+✔ Test theYAMLHasNoSelectableItem() passed after 0.032 seconds.
+✔ Test theYAMLIsTheGolden() passed after 0.032 seconds.
+✔ Test aFileOutsideTheProjectContributesNoUses() passed after 0.030 seconds.
+✔ Test theCarriedOverYAMLLoadsAsASelectionWithTheSameSenses() passed after 0.032 seconds.
+✔ Test withNoSelectionItIsThePlainYAML() passed after 0.032 seconds.
+✔ Test declaredUSRsCollectsTheProjectsOwnDeclarations() passed after 0.030 seconds.
+✔ Test implicitAndProjectSymbolsDoNotAppear() passed after 0.031 seconds.
+✔ Test aDifferenceInSensesAloneIsNotADiffLine() passed after 0.031 seconds.
+✔ Test aReportWithNoSymbolsIsTheFirstLineOnly() passed after 0.026 seconds.
+✔ Test whenTwoGraphsListOneUSRTheFirstWins() passed after 0.032 seconds.
+✔ Test theTableIsTheGolden() passed after 0.032 seconds.
+✔ Test anExtensionMemberIsPlacedInTheExtendedModule() passed after 0.026 seconds.
+✔ Test aKeywordWordUnwrappedSymbolIsUntranslatedWithItsFallbackClass() passed after 0.031 seconds.
+✔ Test everyUseIsInTheProjectFileAndSorted() passed after 0.026 seconds.
+✔ Test theYAMLLoadsAsASelectionWithTwentyTwoSymbols() passed after 0.031 seconds.
+✔ Test theTableIsTheGolden() passed after 0.031 seconds.
+✔ Test theNoteOfAnEntryIsItsTableNote() passed after 0.026 seconds.
+✔ Test nothingIsUnresolvedInTheFixture() passed after 0.026 seconds.
+✔ Suite W08_1_Words passed after 0.032 seconds.
+✔ Suite W08_1_SymbolTable passed after 0.033 seconds.
+✔ Suite W08_1_IndexDump passed after 0.032 seconds.
+✔ Suite W08_1_Syntactic passed after 0.032 seconds.
+✔ Suite W08_1_Merge passed after 0.033 seconds.
+✔ Suite W08_1_Senses passed after 0.032 seconds.
+✔ Test theProtocolRequirementImplementedByTheProjectHasTheRequirementContext() passed after 0.027 seconds.
+✔ Test theTwentyTwoSymbolsOfTheTableGoldenAreResolvedInOrder() passed after 0.028 seconds.
+✔ Test aPlainReferenceHasNoContext() passed after 0.028 seconds.
+✔ Suite W08_1_Resolve passed after 0.034 seconds.
+✔ Test theYAMLIsTheGolden() passed after 0.029 seconds.
+✔ Test theGroupLabelIsTheGroupsEnglishName() passed after 0.030 seconds.
+✔ Test theReportHasTheLabelPrecisionAndTwentyTwoEntries() passed after 0.030 seconds.
+✔ Test theDiffAgainstTheSelectionIsTheGolden() passed after 0.033 seconds.
+✔ Test theDiffAgainstTheScansOwnYAMLIsOnlyItsTwoHeaderLines() passed after 0.033 seconds.
+✔ Suite W08_1_Formats passed after 0.039 seconds.
+✔ Test run with 55 tests in 8 suites passed after 0.040 seconds.
+55 W08_1_ tests ran and passed
+NoteTool fixture: syntactic table and yaml equal their goldens
+cli: scan table, yaml and diff equal the goldens; anchors and yaml-as-selection hold
+swiftui: scan table, yaml and diff equal the goldens; anchors and yaml-as-selection hold
+charts: scan table, yaml and diff equal the goldens; anchors and yaml-as-selection hold
+swiftdata: scan table, yaml and diff equal the goldens; anchors and yaml-as-selection hold
+viewer: scan table, yaml and diff equal the goldens; anchors and yaml-as-selection hold
+to-hybrid smoke: Examples/cli/Sources/Commands.gikh (example app): exit 0, one line per .gikh line, no #sourceLocation header
+gikh scan matched the pinned table, yaml and diff goldens of all 5 example apps (15 outputs); anchors, yaml-as-selection and to-hybrid smoke hold
