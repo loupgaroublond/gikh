@@ -1,0 +1,22 @@
+# Task 0227 fixture lexicon. The words of the five macros are the real ones (the tests pin them); the rest are placeholders.
+format: 1
+tier: suggested
+entries:
+  - {yiddish: געצייג, english: kit, note: placeholder}
+  - {yiddish: צושטאַנד, english: state, note: real}
+  - {yiddish: באַאָבאַכטבאַר, english: observable, note: real}
+  - {yiddish: מאָדעל, english: model, note: real}
+  - {yiddish: אָנפֿרעג, english: query, note: real}
+  - {yiddish: פּרעדיקאַט, english: predicate, note: real}
+  - {yiddish: סאָרטירן, english: sort, note: real}
+  - {yiddish: פֿילטרירן, english: filter, note: real}
+  - {yiddish: טראַנזאַקציע, english: transaction, note: real}
+  - {yiddish: קערפּער, english: body, note: placeholder}
+  - {yiddish: באַשרײַבער, english: descriptor, note: placeholder}
+  - {yiddish: איינגעוויקלט, english: wrapped, note: placeholder}
+  - {yiddish: ווערט, english: value, note: placeholder}
+  - {yiddish: געצייגל, english: persistent, note: placeholder}
+  - {yiddish: אײַנגאַנג, english: input, note: placeholder}
+  - {yiddish: אױסרעכענען, english: evaluate, note: placeholder}
+  - {yiddish: אײַנגעשפּאַרט, english: compared, note: placeholder}
+  - {yiddish: סדר, english: order, note: placeholder}

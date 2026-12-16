@@ -1,0 +1,10 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: State}
+  - {namespace: Kit, english: Observable}
+  - {namespace: Kit, english: Query}
+  - {namespace: Kit.Query, english: "init(filter:sort:transaction:)"}
+  - {namespace: Kit, english: Predicate}
+  - {namespace: Kit, english: PersistentModel}
+  - {namespace: Kit, english: SortDescriptor}
+  - {namespace: Kit, english: Transaction}

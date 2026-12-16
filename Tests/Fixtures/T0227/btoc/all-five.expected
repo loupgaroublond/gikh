@@ -1,0 +1,15 @@
+@״מאָדעל
+final class ״ב {
+    @Attribute(.unique) var נאָמען: ״שטריקל
+    @Transient var א: ״בול = false
+}
+@״באַאָבאַכטבאַר
+class ״ל { }
+struct ״ג {
+    @״צושטאַנד private var ק = 0
+    @״אָנפֿרעג(סאָרטירן: \״ב.נאָמען) private var ע: [״ב]
+    @״אָנפֿרעג private var ה: [״ב]
+}
+לאז פ = #״פּרעדיקאַט<״ב> { ב in ב.persistentModelID == אי }
+@main
+struct ״אַפּ { }

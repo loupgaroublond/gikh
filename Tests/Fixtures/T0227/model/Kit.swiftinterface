@@ -1,0 +1,41 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4.2 effective-5.10 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)
+// swift-module-flags: -target arm64-apple-macosx27.0.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -module-name Kit
+// swift-module-flags-ignorable:  -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4.2
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+@frozen public struct State<Value> {
+  public init(wrappedValue: Value)
+}
+public protocol Observable : AnyObject {
+}
+public protocol PersistentModel : Kit::Observable {
+}
+public struct Predicate<each Input> {
+  public func evaluate(_ input: repeat each Input) throws -> Swift::Bool
+}
+public struct SortDescriptor<Compared> {
+}
+public struct Transaction {
+}
+public struct Query<Element, Result> where Element : Kit::PersistentModel {
+  public init(filter: Kit::Predicate<Element>? = nil, sort descriptors: [Kit::SortDescriptor<Element>] = [], transaction: Kit::Transaction? = nil) where Result == [Element]
+}
+@attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State() = #externalMacro(
+    module: "SwiftUIMacros", type: "StateMacro"
+)
+@attached(accessor, names: named(init), named(get), named(set)) @attached(peer, names: prefixed(`_`), prefixed(__), prefixed(`$`)) public macro State<Value>(wrappedValue: Value) = #externalMacro(
+    module: "SwiftUIMacros", type: "StateMacro"
+)
+@attached(member, names: named(_$observationRegistrar), named(access), named(withMutation), named(shouldNotifyObservers)) @attached(memberAttribute) @attached(extension, conformances: Kit::Observable) public macro Observable() = #externalMacro(module: "ObservationMacros", type: "ObservableMacro")
+@attached(member, conformances: Kit::Observable, Kit::PersistentModel, Swift::Sendable, names: named(_$backingData), named(persistentBackingData), named(schemaMetadata), named(init), named(_$observationRegistrar), named(_SwiftDataNoType), named(access), named(withMutation)) @attached(memberAttribute) @attached(extension, conformances: Kit::Observable, Kit::PersistentModel, Swift::Sendable) public macro Model() = #externalMacro(module: "SwiftDataMacros", type: "PersistentModelMacro")
+@attached(accessor) @attached(peer, names: prefixed(`_`)) public macro Query() = #externalMacro(module: "SwiftDataMacros", type: "QueryMacro")
+@attached(accessor) @attached(peer, names: prefixed(`_`)) public macro Query<Element>(filter: Kit::Predicate<Element>? = nil, sort descriptors: [Kit::SortDescriptor<Element>] = [], transaction: Kit::Transaction? = nil) = #externalMacro(module: "SwiftDataMacros", type: "QueryMacro") where Element : Kit::PersistentModel
+@attached(accessor) @attached(peer, names: prefixed(`_`)) public macro Query(order: Swift::Int) = #externalMacro(module: "SwiftDataMacros", type: "QueryMacro")
+@freestanding(expression) public macro Predicate<each Input>(_ body: (repeat each Input) -> Swift::Bool) -> Kit::Predicate<repeat each Input> = #externalMacro(module: "FoundationMacros", type: "PredicateMacro")
+@attached(peer) public macro Attribute(_ options: Swift::Int...) = #externalMacro(module: "SwiftDataMacros", type: "AttributeMacro")
+@attached(peer) public macro Transient() = #externalMacro(module: "SwiftDataMacros", type: "TransientMacro")
+@attached(peer) public macro Relationship(deleteRule: Swift::Int = 0, inverse: Swift::Int? = nil) = #externalMacro(module: "SwiftDataMacros", type: "RelationshipMacro")
+@freestanding(expression) public macro Tag(_ text: Swift::String) -> Swift::String = #externalMacro(module: "KitMacros", type: "TagMacro")

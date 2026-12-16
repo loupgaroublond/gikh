@@ -1,0 +1,4 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Model}
+  - {namespace: Kit, english: PersistentModel}
