@@ -54,5 +54,5 @@ print("the release holds %d files: %s" % (len(tag), ", ".join(sorted({f.split("/
 if not any(f.startswith("LICENSE") for f in tag):
     print("NOTE: the release has no LICENSE; choosing one is the user's decision (evidence/WR/fix-report.md)")
 PYTHON
-python3 -I "$ROOT/scripts/release/privacy-scan.py" --root "$WORK/unpacked" "$WORK/unpacked" || fail "the release tarball holds private data"
+python3 -I "$ROOT/scripts/release/privacy-scan.py" --root "$WORK/unpacked/gikh-$VERSION" "$WORK/unpacked" || fail "the release tarball holds private data"
 echo "the release is trimmed, its tarball is its tag, and it holds nothing private"
