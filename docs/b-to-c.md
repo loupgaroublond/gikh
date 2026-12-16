@@ -688,7 +688,7 @@ the Mode B line and column (scalars), the class, the task, `english` (the Mode C
 | `requirement` | §4.8, §4.9, §4.10 | the manifest's `fallbackTasks` for `requirement` (for a §4.9 property without a manifest: the table entry's) |
 | `override`, `enum-case-pattern`, `variadic` | §4.7 | the manifest's `fallbackTasks` for the class |
 | `macro`, `selector` | dictionary 5 (BG §12.3) | the entry's `task` |
-| `macro-argument` | members inside an `arguments: english` macro | the macro's `task` |
+| `macro-argument` | members inside an `arguments: english` macro | the macro's `task` (for a `library-macros:` entry, its `arguments-task`) |
 | `attribute`, `builtin-label`, `tuple-label` | §4.14 to §4.16 | the entry's `task` |
 | `key-path` | §4.17 | the manifest's `fallbackTasks` for `key-path`; empty when it names none |
 | `untranslated` | §4.18 | the manifest's `fallbackTasks` for `untranslated`; empty when it names none |
@@ -700,6 +700,19 @@ fallbacks either.
 `file⟶line⟶column⟶class⟶task⟶english⟶yiddish`, no header, sorted by the path's UTF-8 bytes, then
 line, then column; fields escaped as in the source map; the empty text when there is no use.
 `gikh to-hybrid … --fallback-report <file.tsv>` writes it (§8.5).
+
+**What stays English and what does not (task 0227).** ביבליאָטעק declares five macros under
+their Yiddish names (BG §7.5) and dictionary 5 lists them under `library-macros:` (BG §12.1c), so
+B→C writes `@״צושטאַנד`, `@״באַאָבאַכטבאַר`, `@״מאָדעל`, `@״אָנפֿרעג` and `#״פּרעדיקאַט` as they
+are: no `fallback` entry, no `macro` row. `@״אָנפֿרעג(סאָרטירן: …)` stays Yiddish too where
+dictionary 2 has a `SwiftData.Query` initializer whose Yiddish labels hold `סאָרטירן` (BG §12.3);
+otherwise it falls back as before (`@Query(sort: …)`, two `macro` rows, task 0098). Still English,
+with their rows: `@main` (a built-in attribute), `@Attribute`, `@Relationship`, `@Transient` and
+their labels and arguments (`macro`, `macro-argument`, task 0098: SwiftData reads them by name),
+and the members inside `#״פּרעדיקאַט { … }` (`macro-argument`, task 0100: the macro accepts only
+the functions it knows by name). A Mode B file that writes the English spelling (`@State`) is
+written as it is, as before. The B→C→B round trip and `gikh verify` are unchanged: the Yiddish
+names were never rewritten.
 
 ### 4.12 Order of the rules
 

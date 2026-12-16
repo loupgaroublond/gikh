@@ -447,7 +447,7 @@ alias change nothing. An extension of a `@propertyWrapper` hidden type keeps §7
 
 Not counted: anything else whose base name or any enclosing type name starts with `_`; `deinit`;
 operator functions (a name that is not an identifier); `precedencegroup`, `operator` and
-`macro` declarations (macros are dictionary 5, §12); `@_spi` declarations;
+`macro` declarations (macros are dictionary 5, §12; five of them are read for §7.5, §6.2a); `@_spi` declarations;
 members of extensions whose extended type cannot be resolved (§6.2).
 
 `english` is the declaration's `Signature`: plain name for types, properties and payload-less
@@ -473,6 +473,16 @@ A namespace is the group's English name followed by the type path:
 `contexts` (fallback contexts that apply even when the symbol is wrapped):
 `requirement` for protocol-body members and associated types; `override` for `open` members of
 classes and for `required` initializers; `enum-case-pattern` for enum cases.
+
+### 6.2a Macros (task 0227)
+
+Every top-level `public macro` that is not underscored and not `@_spi` is read apart from the
+declarations of §6.1: its module, its namespace (the group of the module), its name, every
+attribute as written (`@available`, `@attached(…)`, `@freestanding(…)`), its generic clause,
+parameters (as §7.2 reads a function's), result type, definition after `=` (with the `module:` and
+`type:` strings of an `#externalMacro`) and `where` clause, and the skip reason of its own
+`@available` (§6.3). Macros never enter the outcome of §7.1, the manifest or the coverage: they
+are written by §7.5 only.
 
 ### 6.3 Skip reasons found while reading
 
@@ -771,6 +781,54 @@ the protocol: `self.body`). `body`'s wrapper `גוף` is readable, but a conform
 
 No date, path, SDK build number or tool version appears in any generated Swift file.
 
+### 7.5 Yiddish macro declarations (task 0227; docs/w11-plan.md §1.3, S1 and S2)
+
+Five SDK macros get a Yiddish declaration that names Apple's own implementation, so the attribute
+expands to the same code as the English one (S1: equal `-dump-macro-expansions` once mangled
+names are normalised; `scripts/w11/t0227-expansion.sh` checks it for the built library):
+
+| English | Implementation (`#externalMacro`) | Interface | Yiddish |
+|---|---|---|---|
+| `State` | `SwiftUIMacros.StateMacro` | SwiftUICore | `״צושטאַנד` |
+| `Observable` | `ObservationMacros.ObservableMacro` | Observation | `״באַאָבאַכטבאַר` |
+| `Model` | `SwiftDataMacros.PersistentModelMacro` | SwiftData | `״מאָדעל` |
+| `Query` | `SwiftDataMacros.QueryMacro` | _SwiftData_SwiftUI | `״אָנפֿרעג` |
+| `Predicate` | `FoundationMacros.PredicateMacro` | Foundation | `״פּרעדיקאַט` |
+
+The table is `BibliotekMacros.implementations`; it is the only place the five are named.
+
+- **Selection.** A `selection.yaml` item `{namespace: G, english: N}` without labels, `N` one of
+  the five, selects every macro named `N` read from an interface of group `G`, beside the type of
+  the same name when there is one (`State`, `Query`, `Predicate`, `Observable` are also types and
+  get their `typealias` as before). A name that only a macro has (`Model`) is selectable: it is not
+  `selectedSymbolNotFound` and gets no manifest entry. Any other macro (`Attribute`,
+  `Relationship`, `Transient`, `ModelActor`, `ObservationTracked`, …) is written nowhere,
+  whatever the selection: SwiftData reads its member attributes by name (S3, task 0229).
+- **Which overloads.** A macro is declared when it is neither deprecated nor unavailable on macOS
+  and its `#externalMacro` names the implementation of the table. A macro whose parameters are all
+  unlabelled (`State()`, `Query()`, `Observable()`, `Model()`, `Predicate(_:)`) is declared as is.
+  A macro with labels is declared **only** when dictionary 2 has a wrapped initializer of the type
+  `G.N` with the same English labels; the macro's labels become that initializer's Yiddish labels.
+  The expansion copies the labels into a call `.init(<labels>: …)` (S2), so a Yiddish label the
+  library has no initializer for would not compile. With the selection of SDK 27.3: `Query()`,
+  the three `Query` overloads of `init(filter:sort:transaction:)` and `init(filter:sort:order:transaction:)`
+  shapes, `State()` and `State(initialValue:)`; `State(wrappedValue:)` is not declared (no
+  `init(wrappedValue:)` is selected), nor are `Query`'s `animation:` and `sectionBy:` overloads.
+- **Text.** The SDK's declaration with the Yiddish name and labels: each attribute on its own
+  line, copied (§17's spacing), then `public macro <Yiddish><generics>(<parameters>)[ -> <result>]
+  = <definition>[ <where>]`. Parameters are written as §7.3 writes a wrapper's (Yiddish label, the
+  original's internal name, type, default). Types stay module-qualified as the interface prints
+  them (`Observation::Observable` in a `conformances:` list).
+- **Where.** In the file of the group of the interface it was read from (§7.4), after that
+  group's wrappers, in interface order then source order: `״צושטאַנד` in the SwiftUI group's
+  file beside `public typealias ״צושטאַנד<Value> = SwiftUICore::State<Value>`, `״מאָדעל` in the
+  SwiftData group's file. The attribute `@״צושטאַנד` resolves to the macro, the type
+  `״צושטאַנד<Int>` to the alias (as SwiftUI has `struct State` and `macro State`).
+- **Limits.** The expansion's peers have mangled names that contain the macro's name (`…5StatefMp_…`
+  against the punycode of `״צושטאַנד`), and `@State`'s storage is found at run time through such
+  names: the GUI apps' run (W09x.9) is the proof that it works, not the compile. A use of a labelled
+  overload the library does not declare (`@״צושטאַנד(װיקל־װערט: …)`) does not compile.
+
 ---
 
 ## 8. Modules, targets and names
@@ -988,6 +1046,9 @@ inside `#Predicate` / `#Expression`). Their tasks are named per entry in diction
 
 - `import` declarations (any attributes);
 - top-level `public typealias`;
+- top-level `public macro … = #externalMacro(module: "M", type: "T")` whose `M` and `T` are
+  those of one of the five macros of §7.5 (task 0227); any other macro is a `type-declaration`;
+  §9.4's derivation skips the five (they are no dictionary-2 entry);
 - top-level `@_transparent public func` and `public var` with `@_transparent get` whose body is
   one forwarding expression (below);
 - `extension <type> [where …] { … }` containing only `public typealias` and the member forms of
@@ -1031,7 +1092,7 @@ selectors:
 | Key | Rule (first failure thrown, `invalidValue` problem in quotes) |
 |---|---|
 | `format` | `1` |
-| top keys | `format`, `macros`, `selectors`; the last two required, may be `[]`; optional: the sections of §12.1a and §12.1b |
+| top keys | `format`, `macros`, `selectors`; the last two required, may be `[]`; optional: the sections of §12.1a, §12.1b and §12.1c |
 | `english` | a `Signature` whose base and labels are ASCII identifiers (`"not a signature"`) |
 | `yiddish` | no forbidden format character (docs/lexicon-format.md §2.3, `"format character"`), stored form (`"not stored form"`), a `Signature` of the same shape as `english` (`"not a signature"`, `"shape differs"`) |
 | `module` (macros) | a group's English name in `bibliotek/config.yaml` (checked by `gikh bridge`, not by the loader); an identifier |
@@ -1098,6 +1159,25 @@ component then falls under R2 or stays Yiddish; nothing is written wrongly). No 
 the lexicon for them. Deriving the table from the interfaces (parameters typed
 `KeyPath<Concrete, …>`) is the better end state (D-0127 item 4).
 
+### 12.1c `library-macros:` (task 0227)
+
+One more optional top-level list: the macros ביבליאָטעק declares under their Yiddish name (§7.5).
+
+```yaml
+library-macros:
+  - {english: Model, yiddish: ״מאָדעל, module: SwiftData}
+  - {english: Predicate, yiddish: ״פּרעדיקאַט, module: Foundation, arguments: english, arguments-task: "0100"}
+```
+
+Keys `english` (a plain name, `"not a plain name"` for one with labels), `yiddish`, `module` (as in
+§12.1), optional `arguments: english` and then its required `arguments-task` (four digits; refused
+without `arguments`). No `task`: the name is never written in English, so these entries are not
+fallbacks. They load into `#macro` like the macros (so A→B, C→B, the scan and the tooling read
+them as before), with `keepsName` set and `task` = the `arguments-task` or `""`. The section is
+written last in the real file. The real file's five: `Model`, `Observable`, `Predicate` (arguments
+English, task 0100), `Query`, `State`. `Query(sort:)` stays in `macros:` with task 0098: it
+applies only where the library cannot take the Yiddish labels (§12.3).
+
 ### 12.2 Why these are dictionary 5 and not wrappers
 
 - A macro cannot be renamed by a `typealias`. A Yiddish macro **declaration** that points at
@@ -1105,8 +1185,9 @@ the lexicon for them. Deriving the table from the interfaces (parameters typed
   "ObservationMacros", type: "ObservableMacro")`) compiles and works for `@Observable` and
   `#Predicate` (E9, E10) — but `@Model` ignores a Yiddish `@Attribute(.unique)` silently (the
   expansion's `metadata` becomes `nil`, E14), because macro implementations look sibling
-  attributes up by name. Such declarations are also not a W07.1 form. Removing the macro fallback
-  is therefore W11 work, macro by macro, with an expansion test each.
+  attributes up by name. Removing the macro fallback was therefore W11 work, macro by macro, with
+  an expansion test each: task 0227 declares five of them (§7.5, §12.1c); `Attribute`,
+  `Relationship`, `Transient` and `@main` (a built-in attribute) stay fallbacks.
 - In SDK 27.2 `@State` and `@Query` are **macros** (SwiftUICore declares `macro State`,
   `_SwiftData_SwiftUI` declares `macro Query`) that shadow the property-wrapper structs of the
   same names. `@״צושטאנד` through the typealias reaches the struct, a different expansion
@@ -1127,11 +1208,23 @@ the lexicon for them. Deriving the table from the interfaces (parameters typed
   `״פֿראַגע(סאָרטיר:)`; `@״מאָדעל` and a trailing-closure `#״פּרעדיקאַט<…> { … }` → plain) — is
   looked up in `#macro`; if found, Mode C writes the English name and English labels. An
   `#macro` hit wins over a dictionary-2 type with the same Yiddish word in attribute position.
+- **`library-macros:` (task 0227).** A hit on such an entry writes nothing: the name stays Yiddish
+  and no `fallback` entry is made (a file that declares its own `״צושטאַנד` keeps it too). A
+  labelled use whose `macros:` entry has the base name of a `library-macros:` entry
+  (`@״אָנפֿרעג(סאָרטירן: …)`) also stays Yiddish when dictionary 2 has an initializer of the type
+  `<module>.<english base>` (`SwiftData.Query`) whose Yiddish labels hold the use's labels in
+  order (the others have defaults): the library then declares the macro of that shape (§7.5). Only
+  where no such initializer exists does the `macros:` entry apply as before (`@Query(sort: …)`,
+  rows `macro Query`, `macro sort`). The subsequence test does not know which labels have
+  defaults; it reads the initializers, not the macro declarations, which the manifest does not
+  record.
 - **`arguments: english`:** inside that macro's argument list and trailing closures, every
   `member` name that is **not declared** in the Mode B sources being compiled (the project's own
   properties stay Yiddish) and whose Yiddish base name has exactly one English base name among
   all dictionary-2 entries is written in English (`$0.נאָמען.װערט` → `$0.נאָמען.value`); a name
-  with several candidates stays Yiddish and B→C reports it.
+  with several candidates stays Yiddish and B→C reports it. For a `library-macros:` entry
+  (`#״פּרעדיקאַט`) the members are written in English with its `arguments-task` while the name
+  stays Yiddish.
 - **Selectors:** in `#selector(<type>.<member>)`, `<type>` is resolved through dictionary 2 to a
   type namespace *N*; `<member>`'s signature is looked up in `#selector.`*N*; Mode C keeps
   `<type>` as written and writes the English member.
