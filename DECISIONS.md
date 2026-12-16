@@ -5675,3 +5675,50 @@ In effect: 125 fully, 33 partly, 9 not.
      reaches the protocol's static where English reaches the concrete type's own; the values
      are equal and no app has that form. Two notes on what W07.8 does not read.
 
+
+## D-0168 — W09x.11 passes on a reviewed known-differences list; reviewed lock change of `scripts/examples/` and the six checks; rulings on six findings
+
+- **Addresses:** checks
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), carrying out the user's ruling of 2026-12-06 (task 0184), on the review named below
+- **Reviewed by:** rev-0184, independent of the implementer; `evidence/W09/0184-review.md` (`VERDICT: APPROVE WITH CHANGES`; the reviewer's corrected diff is applied as written; no entry leaves a list)
+- **Tasks:** tasks/0184-*.md, tasks/0172-*.md, tasks/0185-*.md, tasks/0169-*.md, tasks/0221-cgfloat-wrapper-for-cgpoint.md
+- **Record:**
+  1. **The mechanism.** One list per app, `scripts/examples/known-differences/<app>.txt`,
+     locked, so each change of a list is a reviewed lock change. A line is identified by its
+     file, the normalised text of its Mode A line and the occurrence of that text; an entry
+     names each differing reference with its kind and gives a reason. `W09x.11` fails on a
+     differing line that is not listed, on a listed line that differs otherwise than listed,
+     on a stale entry and on a malformed or missing list. `W09x.12` has no list. The new
+     check `W09.14` runs the helper's self-test (29 cases); the total of checks is 167.
+  2. **Listable kinds beyond task 0184's (orchestrator's ruling, tentative):**
+     FORWARDED-AUTOCLOSURE (the wrapper forwards the `default:` of a dictionary subscript;
+     it runs once and lazily in both modes) and CGFLOAT-DOUBLE (a `CGPoint` of `CGFloat`
+     values goes through the `Double` wrapper; results are bit-identical; task 0221 removes
+     the three entries). **Not listable:** a key path that names a wrapper (`\.צאָל`, charts
+     `WeatherStore:74`): it is another key path, `==` is false, so behaviour can differ
+     elsewhere. `W09c.11` stays failing on that one line until task 0169.
+  3. **Two reader rules of the helper (N1, N2):** the second name of a `let a: A, b: B`
+     list and a generic parameter are read as declared names. They remove seven lines of
+     charts and both differing requirements of `W09b.12`, which were misreadings of the
+     helper, not differences of Mode C. The review's finding F1: with these rules a Mode C
+     that names ANOTHER own member of such a list passed unseen; corrected: a name class
+     that holds several English names fails the check. No app has such a class.
+  4. **Lists as merged:** cli 13, swiftui 3, charts 3, swiftdata 1, viewer 8 entries; the
+     reviewer reproduced each and checked each kind's behaviour with a program of its own
+     (`-Onone` and `-O`, no difference).
+  5. **Known limits (the review's notes, not blocking under D-0164):** the kind label of an
+     entry is not tied to its reference, so only review keeps a key path off a list; an
+     entry can move to another line of the same text and the same references; two looser
+     mutations of N1/N2 survive `W09.14` and change nothing on the five apps. Task 0185
+     brings each list to empty.
+  6. **Locked files replaced (seven):** `scripts/checks/W09a.11.sh`, `scripts/checks/W09b.11.sh`,
+     `scripts/checks/W09c.11.sh`, `scripts/checks/W09d.11.sh`, `scripts/checks/W09e.11.sh`
+     (each passes its app's list to the comparison and says so in its name),
+     `scripts/examples/parity.sh` (hands the list on; refuses it for the witness comparison),
+     `scripts/examples/sil_parity.py` (the list, the rules N1/N2, the correction of item 3).
+     Added: the five lists, `scripts/checks/W09.14.sh`,
+     `scripts/examples/known_differences_selftest.py` and its fixtures.
