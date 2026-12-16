@@ -1,0 +1,7 @@
+import SwiftData
+// The Yiddish declarations the generated library would hold for SwiftData's member attributes (and for @Model, which task
+// 0227 declares): each names Apple's own macro implementation, as ביבליאָטעק does for the five macros that work (S1).
+@attached(peer) public macro ״אַטריבוט(_ options: Schema.Attribute.Option..., originalName: String? = nil, hashModifier: String? = nil) = #externalMacro(module: "SwiftDataMacros", type: "AttributePropertyMacro")
+@attached(peer) public macro ״באַציִונג(_ options: Schema.Relationship.Option..., deleteRule: Schema.Relationship.DeleteRule = .nullify, minimumModelCount: Int? = 0, maximumModelCount: Int? = 0, originalName: String? = nil, inverse: AnyKeyPath? = nil, hashModifier: String? = nil) = #externalMacro(module: "SwiftDataMacros", type: "RelationshipPropertyMacro")
+@attached(peer) public macro ״דורכגײענדיק() = #externalMacro(module: "SwiftDataMacros", type: "TransientPropertyMacro")
+@attached(member, conformances: Observable, PersistentModel, Sendable, names: named(_$backingData), named(persistentBackingData), named(schemaMetadata), named(init), named(_$observationRegistrar), named(_SwiftDataNoType), named(access), named(withMutation)) @attached(memberAttribute) @attached(extension, conformances: Observable, PersistentModel, Sendable) public macro ״מאָדעל() = #externalMacro(module: "SwiftDataMacros", type: "PersistentModelMacro")

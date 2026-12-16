@@ -1,0 +1,25 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== repro-behaviour.swift at -Onone
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -Onone repro-behaviour.swift -o run
+$ ./run
+Yiddish selector: ענדיקן: | Apple's: terminate:
+selectors equal: false
+DIFFERENT: #selector(אַפּליקאַציע.ענדיקן(_:)) is `ענדיקן:`, #selector(NSApplication.terminate(_:)) is `terminate:`
+item.action == NSSelectorFromString("terminate:"): false
+item.action name: ענדיקן:
+DIFFERENT: a menu item built with the Yiddish selector is not the item for `terminate:`: a lookup of its action by Apple's name (NSSelectorFromString("terminate:")) misses it
+NSApplication responds to both: true true
+[exit 0]
+
+=== repro-behaviour.swift at -O
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -O repro-behaviour.swift -o run
+$ ./run
+Yiddish selector: ענדיקן: | Apple's: terminate:
+selectors equal: false
+DIFFERENT: #selector(אַפּליקאַציע.ענדיקן(_:)) is `ענדיקן:`, #selector(NSApplication.terminate(_:)) is `terminate:`
+item.action == NSSelectorFromString("terminate:"): false
+item.action name: ענדיקן:
+DIFFERENT: a menu item built with the Yiddish selector is not the item for `terminate:`: a lookup of its action by Apple's name (NSSelectorFromString("terminate:")) misses it
+NSApplication responds to both: true true
+[exit 0]

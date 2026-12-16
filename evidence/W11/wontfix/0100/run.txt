@@ -1,0 +1,23 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== run-properties.swift at -Onone
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -Onone -I . -I wrappers run-properties.swift plib.o wrappers/*.o -o run
+$ ./run
+isEmpty: English predicate: rows: 1
+isEmpty: Yiddish predicate: crashed (signal 5): SwiftData/Schema.swift:309: Fatal error: Invalid KeyPath title.איז־לײדיק on Book points to a value type: String but has additional descendant: איז־לײדיק
+DIFFERENT: `isEmpty` written through its Yiddish wrapper inside #״פּרעדיקאַט does not fetch like `isEmpty`: English rows: 1; Yiddish crashed (signal 5): SwiftData/Schema.swift:309: Fatal error: Invalid KeyPath title.איז־לײדיק on Book points to a value type: String but has additional descendant: איז־לײדיק
+persistentModelID: English predicate: rows: 1
+persistentModelID: Yiddish predicate: crashed (signal 5): SwiftData/DataUtilities.swift:85: Fatal error: Couldn't find \Book.בלײַביק־מאָדעל־אי״ד on Book with fields [SwiftData.Schema.PropertyMetadata(name: "title", keypath: \Book.title, defaultValue: Optional(""), metadata: nil)]
+DIFFERENT: `persistentModelID` written through its Yiddish wrapper inside #״פּרעדיקאַט does not fetch like `persistentModelID`: English rows: 1; Yiddish crashed (signal 5): SwiftData/DataUtilities.swift:85: Fatal error: Couldn't find \Book.בלײַביק־מאָדעל־אי״ד on Book with fields [SwiftData.Schema.PropertyMetadata(name: "title", keypath: \Book.title, defaultValue: Optional(""), metadata: nil)]
+[exit 0]
+
+=== run-properties.swift at -O
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -O -I . -I wrappers run-properties.swift plib.o wrappers/*.o -o run
+$ ./run
+isEmpty: English predicate: rows: 1
+isEmpty: Yiddish predicate: crashed (signal 5): SwiftData/Schema.swift:309: Fatal error: Invalid KeyPath title.איז־לײדיק on Book points to a value type: String but has additional descendant: איז־לײדיק
+DIFFERENT: `isEmpty` written through its Yiddish wrapper inside #״פּרעדיקאַט does not fetch like `isEmpty`: English rows: 1; Yiddish crashed (signal 5): SwiftData/Schema.swift:309: Fatal error: Invalid KeyPath title.איז־לײדיק on Book points to a value type: String but has additional descendant: איז־לײדיק
+persistentModelID: English predicate: rows: 1
+persistentModelID: Yiddish predicate: crashed (signal 5): SwiftData/DataUtilities.swift:85: Fatal error: Couldn't find \Book.בלײַביק־מאָדעל־אי״ד on Book with fields [SwiftData.Schema.PropertyMetadata(name: "title", keypath: \Book.title, defaultValue: Optional(""), metadata: nil)]
+DIFFERENT: `persistentModelID` written through its Yiddish wrapper inside #״פּרעדיקאַט does not fetch like `persistentModelID`: English rows: 1; Yiddish crashed (signal 5): SwiftData/DataUtilities.swift:85: Fatal error: Couldn't find \Book.בלײַביק־מאָדעל־אי״ד on Book with fields [SwiftData.Schema.PropertyMetadata(name: "title", keypath: \Book.title, defaultValue: Optional(""), metadata: nil)]
+[exit 0]

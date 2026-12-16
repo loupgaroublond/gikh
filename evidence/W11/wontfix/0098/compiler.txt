@@ -1,0 +1,9 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck repro.swift
+repro.swift:3:2: error: unknown attribute 'הױפּט'
+1 | // Task 0098 (what task 0227 leaves): @main, written with its Yiddish name from dictionary 5 (`main` ⟶ הױפּט).
+2 | // There is nothing to declare: @main is a built-in attribute, not a macro or a type.
+3 | @הױפּט struct A { static func main() {} }
+  |  `- error: unknown attribute 'הױפּט'
+4 | 
+[exit 1]

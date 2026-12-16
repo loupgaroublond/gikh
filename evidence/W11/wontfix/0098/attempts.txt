@@ -1,0 +1,26 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-typealias.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck attempt-1-typealias.swift
+attempt-1-typealias.swift:3:1: error: struct 'הױפּט' cannot be used as an attribute
+1 | // A typealias or a type of that name is not an attribute.
+2 | struct הױפּט {}
+  |        `- note: 'הױפּט' declared here
+3 | @הױפּט struct A { static func main() {} }
+  | `- error: struct 'הױפּט' cannot be used as an attribute
+4 | 
+[exit 1]
+
+=== attempt-2-original-name.swift (expansion of the model macro)
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . attempt-2-original-name.swift -Xfrontend -dump-macro-expansions 2>&1 | grep -E 'PropertyMetadata\(|error:'
+    SwiftData.Schema.PropertyMetadata(name: "code", keypath: \Item.code, defaultValue: 0, metadata: nil)
+
+=== attempt-3-yiddish-model.swift (expansion of the model macro)
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . attempt-3-yiddish-model.swift -Xfrontend -dump-macro-expansions 2>&1 | grep -E 'PropertyMetadata\(|error:'
+    SwiftData.Schema.PropertyMetadata(name: "code", keypath: \Item.code, defaultValue: 0, metadata: nil)
+
+=== attempt-4-typealias-attribute.swift (expansion of the model macro)
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . attempt-4-typealias-attribute.swift -Xfrontend -dump-macro-expansions 2>&1 | grep -E 'PropertyMetadata\(|error:'
+    SwiftData.Schema.PropertyMetadata(name: "code", keypath: \Item.code, defaultValue: 0, metadata: nil)
+attempt-4-typealias-attribute.swift:5:27: error: class 'Attribute' cannot be used as an attribute
+  |                           `- error: class 'Attribute' cannot be used as an attribute

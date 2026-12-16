@@ -1,0 +1,35 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== run-members.swift at -Onone
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -Onone -I . run-members.swift Lib.o -o run
+$ ./run
+KidEN | uniqueness constraints: [] | stored attributes: [] | relationships: ["parent deleteRule=nullify"]
+KidYI | uniqueness constraints: [] | stored attributes: [] | relationships: ["parent deleteRule=nullify"]
+ParentEN | uniqueness constraints: [] | stored attributes: [] | relationships: ["kids deleteRule=cascade"]
+ParentYI | uniqueness constraints: [] | stored attributes: ["cache"] | relationships: ["kids deleteRule=nullify"]
+UniqueEN | uniqueness constraints: [["code"]] | stored attributes: ["code"] | relationships: []
+UniqueYI | uniqueness constraints: [] | stored attributes: ["code"] | relationships: []
+two inserts with code 1: English rows = 1 | Yiddish rows = 2
+DIFFERENT: with @Attribute(.unique) the second insert merges (1 row); with the Yiddish macro declaration the constraint is lost (2 rows)
+children left after deleting the parent: English = 0 | Yiddish = 1
+DIFFERENT: @Relationship(deleteRule: .cascade) deletes the child (0 left); the Yiddish macro declaration loses the rule (1 left)
+`cache` is a stored attribute: English = false | Yiddish = true
+DIFFERENT: @Transient keeps `cache` out of the schema (stored: false); the Yiddish macro declaration stores it (stored: true)
+[exit 0]
+
+=== run-members.swift at -O
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -O -I . run-members.swift Lib.o -o run
+$ ./run
+KidEN | uniqueness constraints: [] | stored attributes: [] | relationships: ["parent deleteRule=nullify"]
+KidYI | uniqueness constraints: [] | stored attributes: [] | relationships: ["parent deleteRule=nullify"]
+ParentEN | uniqueness constraints: [] | stored attributes: [] | relationships: ["kids deleteRule=cascade"]
+ParentYI | uniqueness constraints: [] | stored attributes: ["cache"] | relationships: ["kids deleteRule=nullify"]
+UniqueEN | uniqueness constraints: [["code"]] | stored attributes: ["code"] | relationships: []
+UniqueYI | uniqueness constraints: [] | stored attributes: ["code"] | relationships: []
+two inserts with code 1: English rows = 1 | Yiddish rows = 2
+DIFFERENT: with @Attribute(.unique) the second insert merges (1 row); with the Yiddish macro declaration the constraint is lost (2 rows)
+children left after deleting the parent: English = 0 | Yiddish = 1
+DIFFERENT: @Relationship(deleteRule: .cascade) deletes the child (0 left); the Yiddish macro declaration loses the rule (1 left)
+`cache` is a stored attribute: English = false | Yiddish = true
+DIFFERENT: @Transient keeps `cache` out of the schema (stored: false); the Yiddish macro declaration stores it (stored: true)
+[exit 0]

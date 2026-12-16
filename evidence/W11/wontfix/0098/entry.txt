@@ -1,0 +1,9 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+=== entry-route (main.swift calling the type) against @main
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library run-entry-attributed.swift -o e1
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 entry-route/a.swift entry-route/main.swift -o e2
+$ ./e1
+on the main thread: true
+$ ./e2
+on the main thread: false
+DIFFERENT: the main.swift route runs an async main off the main thread; @main runs it on the main thread

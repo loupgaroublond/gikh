@@ -1,0 +1,14 @@
+# Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), target arm64-apple-macosx27.0, SDK MacOSX27.3.sdk, -swift-version 6
+
+=== attempt-1-control-english-method.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . -I wrappers attempt-1-control-english-method.swift
+
+=== attempt-2-contains-method.swift
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -parse-as-library -typecheck -I . -I wrappers attempt-2-contains-method.swift
+attempt-2-contains-method.swift:6:49: error: The אַנטהאַלט(_:) function is not supported in this predicate (from macro '״פּרעדיקאַט')
+4 | import PredLib
+5 | struct Item { var tags: [String] }
+6 | let p = #״פּרעדיקאַט<Item> { $0.tags.אַנטהאַלט("a") }
+  |                                    `- error: The אַנטהאַלט(_:) function is not supported in this predicate (from macro '״פּרעדיקאַט')
+7 | 
+[exit 1]
