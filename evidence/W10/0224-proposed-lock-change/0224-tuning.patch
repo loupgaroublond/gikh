@@ -1,0 +1,39 @@
+diff --git a/scripts/examples/check-w10.sh b/scripts/examples/check-w10.sh
+index 12685ab0b1..8718d70cd9 100644
+--- a/scripts/examples/check-w10.sh
++++ b/scripts/examples/check-w10.sh
+@@ -294,7 +294,7 @@ texts_hold() {  # texts_hold <text>…: every text is among the window's texts (
+     ui_do window
+     texts_hold "$FOLDER" "$(basename "$TOP")"
+     ui_do click-row "$FOLDER"
+-    ui_do key right
++    ui_do click-at "881,68"
+     sleep 1
+     ui_do click-row "$(basename "$INNER")"
+     sleep 1
+diff --git a/scripts/examples/ui/ui.swift b/scripts/examples/ui/ui.swift
+index 414ed078ca..232be73c0c 100644
+--- a/scripts/examples/ui/ui.swift
++++ b/scripts/examples/ui/ui.swift
+@@ -278,7 +278,7 @@ func find(_ roles: Set<String>, _ match: (AXUIElement) -> Bool) -> AXUIElement? 
+     return nil
+ }
+ 
+-let rowRoles: Set<String> = ["AXRow", "AXCell", "AXOutlineRow", "AXStaticText", "AXGroup"]
++let rowRoles: Set<String> = ["AXRow", "AXCell", "AXOutlineRow", "AXStaticText", "AXGroup", "AXHeading"]
+ let buttonRoles: Set<String> = ["AXButton", "AXCheckBox", "AXRadioButton", "AXMenuItem", "AXMenuButton",
+                                 "AXPopUpButton", "AXTab", "AXToolbarButton", "AXLink"]
+ 
+diff --git a/scripts/examples/ui/w10ax.swift b/scripts/examples/ui/w10ax.swift
+index ebc28e5909..1b2c2daa23 100644
+--- a/scripts/examples/ui/w10ax.swift
++++ b/scripts/examples/ui/w10ax.swift
+@@ -54,7 +54,7 @@ var seen = 0
+     if arguments[1] == "panes", role == kAXTextAreaRole, let f = frame(element) {
+         lines.append(String(format: "pane %.0f %.0f %.0f %.0f", f.minX, f.minY, f.width, f.height))
+     }
+-    if arguments[1] == "texts", [kAXStaticTextRole, kAXButtonRole, kAXCellRole, kAXRowRole].contains(role) {
++    if arguments[1] == "texts", [kAXStaticTextRole, kAXButtonRole, kAXCellRole, kAXRowRole, "AXHeading"].contains(role) {
+         for name in [kAXValueAttribute, kAXTitleAttribute, kAXDescriptionAttribute] {
+             if let text = string(element, name), !text.isEmpty, role != kAXTextAreaRole {
+                 lines.append("text \(text.replacingOccurrences(of: "\n", with: " "))")

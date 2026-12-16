@@ -1,0 +1,19 @@
+PASS dark: keyword and name are ΔE 122.4 apart
+FAIL dark: keyword and string are ΔE 16.5 apart
+PASS dark: keyword and comment are ΔE 142.1 apart
+PASS dark: name and string are ΔE 125.3 apart
+PASS dark: name and comment are ΔE 72.5 apart
+PASS dark: string and comment are ΔE 136.2 apart
+PASS dark: type-name and keyword are ΔE 87.8 apart
+PASS dark: type-name and string are ΔE 104.1 apart
+PASS dark: type-name and comment are ΔE 184.8 apart
+PASS light: keyword and name are ΔE 123.1 apart
+FAIL light: keyword and string are ΔE 15.4 apart
+PASS light: keyword and comment are ΔE 138.7 apart
+PASS light: name and string are ΔE 126.5 apart
+PASS light: name and comment are ΔE 66.9 apart
+PASS light: string and comment are ΔE 134.4 apart
+PASS light: type-name and keyword are ΔE 88.4 apart
+PASS light: type-name and string are ΔE 103.5 apart
+PASS light: type-name and comment are ΔE 173.3 apart
+colours too close to tell apart at a glance (ΔE below 20): dark keyword/string ΔE 16.5; light keyword/string ΔE 15.4

@@ -10,5 +10,5 @@ captures (QUESTIONS I6). `screens.tsv` holds the steps of each row.
 | 1 | Opened with a document (W10.1) | Launch with the sample document. The window shows the file tree of the document's folder in the sidebar and the document in one pane |
 | 2 | RTL rendering (W10.2) | The same window. Lines are right-aligned, indentation grows from the right, no marker is visible, the window is mirrored (D-0089) |
 | 3 | Syntax highlighting (W10.3) | Click `״זאַך.gikh` in the sidebar: keywords, type names with ״, names, the string with `/(…)` interpolations, comments and numbers each in their own colour |
-| 4 | File-tree sidebar (W10.4) | Click the folder `בליק` and then `״הױפּט־בליק.gikh`: it replaces the focused pane. `״הױפּט־בליק.gikh` shows the one left-to-right run (`SwiftUI` inside LRI…PDI) |
+| 4 | File-tree sidebar (W10.4) | The sidebar lists the files of the folder the viewer was launched on (`מאָדעל`: `״זאַך.gikh`, `״ליסטע.gikh`). Click `״זאַך.gikh` and then `״ליסטע.gikh`: each replaces the focused pane. The project-root tree, with folders that expand (`בליק`, `מאָדעל`) and `״הױפּט־בליק.gikh`, is the screen of W10.4, which launches on the project's top-level file |
 | 5 | Tiling (W10.5) | "צולײגן אַ שויב" (Add Pane) in the toolbar, click `״ליסטע.gikh`: two files side by side. Again "צולײגן אַ שויב" and `״זאַך.gikh` for three |
