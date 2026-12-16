@@ -1,0 +1,68 @@
+Crash of the Yiddish viewer during check W09e.9, 2026-12-16T19:44Z (reduced from the system's crash report; paths and identifiers left out).
+
+exception: EXC_CRASH SIGABRT
+abort: {'libsystem_c.dylib': ['abort() called']}
+
+crashed thread, first 30 frames:
+  libsystem_kernel.dylib  __pthread_kill
+  libsystem_pthread.dylib  pthread_kill
+  libsystem_c.dylib  abort
+  libc++abi.dylib  __abort_message
+  libc++abi.dylib  demangling_terminate_handler()
+  libobjc.A.dylib  _objc_terminate()
+  libc++abi.dylib  std::__terminate(void (*)())
+  libc++abi.dylib  __cxa_rethrow
+  libobjc.A.dylib  objc_exception_rethrow
+  AppKit  __NSWindowGetDisplayCycleObserverForUpdateConstraints_block_invoke
+  AppKit  NSDisplayCycleObserverInvoke
+  AppKit  NSDisplayCycleFlush
+  QuartzCore  CA::Transaction::run_commit_handlers(CATransactionPhase)
+  QuartzCore  CA::Transaction::commit()
+  QuartzCore  CA::Transaction::flush()
+  QuartzCore  CA::Transaction::flush_as_runloop_observer(bool)
+  AppKit  stepTransactionFlush
+  UpdateCycle  UC::DriverCore::continueProcessing()
+  CoreFoundation  __CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__
+  CoreFoundation  __CFRunLoopDoObservers
+  CoreFoundation  _CFRunLoopRunSpecificWithOptions
+  HIToolbox  RunCurrentEventLoopInMode
+  HIToolbox  ReceiveNextEventCommon
+  HIToolbox  _BlockUntilNextEventMatchingListInMode
+  AppKit  _DPSBlockUntilNextEventMatchingListInMode
+  AppKit  _DPSNextEvent
+  AppKit  -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]
+  AppKit  -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]
+  AppKit  -[NSApplication run]
+  AppKit  NSApplicationMain
+
+last exception backtrace, first 30 frames:
+  CoreFoundation  __exceptionPreprocess
+  libobjc.A.dylib  objc_exception_throw
+  CoreFoundation  +[NSException exceptionWithName:reason:userInfo:]
+  AppKit  -[NSWindow(NSDisplayCycle) _postWindowNeedsUpdateConstraints]
+  AppKit  -[NSView _informContainerThatSubviewsNeedUpdateConstraints]
+  AppKit  -[NSView setNeedsUpdateConstraints:]
+  SwiftUI  NSHostingView.setNeedsUpdate()
+  SwiftUI  closure #1 in NSHostingView.beginTransaction()
+  SwiftUICore  onMainThread(do:)
+  SwiftUI  NSHostingView.beginTransaction()
+  SwiftUICore  specialized GraphHost.asyncTransaction<A>(_:id:mutation:style:mayDeferUpdate:)
+  SwiftUICore  ViewGraphHost.LayoutInvalidator.invalidate()
+  SwiftUI  AppKitPlatformViewHost.invalidateLayout()
+  SwiftUI  closure #1 in AppKitPlatformViewHost.enqueueLayoutInvalidation()
+  SwiftUICore  UpdateGroup.Action.callAsFunction()
+  SwiftUICore  dispatch #1 () in UpdateGroup.dispatchActions()
+  SwiftUICore  UpdateGroup.dispatchActions()
+  SwiftUICore  UpdateGroup.end()
+  SwiftUICore  UpdateGroup.enqueueAction(reason:_:)
+  SwiftUI  AppKitPlatformViewHost.enqueueLayoutInvalidation()
+  SwiftUI  SplitViewChildController.hostingView<A>(_:didUpdateMinSize:maxSize:)
+  SwiftUI  NSHostingView.SizeConstraints.update(from:)
+  SwiftUI  NSHostingView._willUpdateConstraintsForSubtree()
+  SwiftUI  @objc NSHostingView._willUpdateConstraintsForSubtree()
+  AppKit  -[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]
+  AppKit  -[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]
+  AppKit  -[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]
+  AppKit  -[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]
+  AppKit  __82-[NSView _updateConstraintsForSubtreeIfNeededCollectingViewsWithInvalidBaselines:]_block_invoke
+  CoreAutoLayout  -[NSISEngine withBehaviors:performModifications:]
