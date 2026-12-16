@@ -1,12 +1,16 @@
-// Task 0206, D-0158 item 1 (review F2): the build refuses a word whose last letter is not in its
-// official form. After the user's ruling A5 (D-0144 item 1) the official form of a word of two
-// letters or more ends in the final letter unless its lexicon entry is marked non-final; the build
-// accepts only the official form, so `gikh compile`, `gikh to-hybrid` and `gikh transpile-for-build`
-// refuse the other spelling and say where it stands. This replaces choice 1 of the lane
-// (evidence/W09/0189-impl-report.md §7): the build no longer takes `נעצ` and `נעץ` as two names.
+// Task 0212 (D-0162 item 1) replaces the tests of D-0158 item 1 that were here: the BUILD makes no
+// last-letter check. `gikh compile`, `gikh to-hybrid` and `gikh transpile-for-build` do not refuse
+// a name for how it is spelled; `נעצ` and `נעץ` are two different names to them. What stays is
+// `gikh fmt` (it rewrites a non-final last letter to the final form unless the lexicon entry is
+// marked non-final; a one-letter name keeps its letter), `gikh verify` (it reports the spelling)
+// and the rule that `fmt` never joins two different names (T0206_3).
 //
-// Measured on b4c200c2 (evidence/W09/0206-red-run.log): the tests named `control_…` pass, every
-// other test fails.
+// The file keeps the name of task 0206 (the active copy and the held copy were corrected in place).
+// Tests of the withdrawn rule without a counterpart are removed: the refusal's message naming the
+// final form, and "the build accepts exactly what fmt leaves" (T0210_1).
+//
+// Measured on the tree that still has the check (evidence/W09/0212-red-run.log): the tests named
+// `control_…` pass, every other test fails.
 
 import Foundation
 import GikhCore
@@ -57,47 +61,105 @@ import Testing
         T0206.mentionsAPlace(of: typing.typed, in: text, file: "x.gikh", output: output)
     }
 
-    // MARK: The build refuses it
+    // MARK: The build accepts it
 
+    /// `gikh compile` takes the file whose name ends in a non-final letter: the program is built
+    /// and prints `1 2`.
     @Test(arguments: typings)
-    func compileRefusesAWordNotInItsFinalForm(typing: Typing) throws {
+    func compileAcceptsAWordNotInItsFinalForm(typing: Typing) throws {
         let work = try T0206.work("build")
         defer { try? FileManager.default.removeItem(at: work) }
-        let text = try Self.typedFile(typing)
-        try T0189.write(text, work.appending(path: "x.gikh"))
+        try T0189.write(try Self.typedFile(typing), work.appending(path: "x.gikh"))
         let result = try W08R.gikh(["compile", "x.gikh", "-o", "program"], in: work)
-        #expect(result.status != 0, "\(typing): \(result)")
-        #expect(!FileManager.default.fileExists(atPath: work.appending(path: "program").path), "\(typing): a program was built")
-        #expect(Self.saysWhere(result.standardError, typing, in: text), "\(typing): the word's place is not named: \(result)")
+        #expect(result.status == 0, "\(typing): \(result)")
+        #expect(FileManager.default.fileExists(atPath: work.appending(path: "program").path), "\(typing): no program was built")
+        guard FileManager.default.fileExists(atPath: work.appending(path: "program").path) else { return }
+        let ran = try W08R.run(work.appending(path: "program"), [], in: work)
+        expectScalars(ran.standardOutput, "1 2\n", "\(typing): the program prints")
     }
 
     @Test(arguments: typings)
-    func toHybridRefusesAWordNotInItsFinalForm(typing: Typing) throws {
+    func toHybridAcceptsAWordNotInItsFinalForm(typing: Typing) throws {
         let work = try T0206.work("hybrid")
         defer { try? FileManager.default.removeItem(at: work) }
-        let text = try Self.typedFile(typing)
-        try T0189.write(text, work.appending(path: "x.gikh"))
+        try T0189.write(try Self.typedFile(typing), work.appending(path: "x.gikh"))
         let result = try W08R.gikh(["to-hybrid", "x.gikh", "-o", "c"], in: work)
-        #expect(result.status != 0, "\(typing): \(result)")
-        #expect(!FileManager.default.fileExists(atPath: work.appending(path: "c/x.swift").path), "\(typing): Mode C was written")
-        #expect(Self.saysWhere(result.standardError, typing, in: text), "\(typing): the word's place is not named: \(result)")
+        #expect(result.status == 0, "\(typing): \(result)")
+        #expect(FileManager.default.fileExists(atPath: work.appending(path: "c/x.swift").path), "\(typing): Mode C was not written")
     }
 
     @Test(arguments: typings)
-    func transpileForBuildRefusesAWordNotInItsFinalForm(typing: Typing) throws {
+    func transpileForBuildAcceptsAWordNotInItsFinalForm(typing: Typing) throws {
         let work = try T0206.work("plugin")
         defer { try? FileManager.default.removeItem(at: work) }
-        let text = try Self.typedFile(typing)
-        try T0189.write(text, work.appending(path: "x.gikh"))
+        try T0189.write(try Self.typedFile(typing), work.appending(path: "x.gikh"))
         let result = try W08R.gikh(["transpile-for-build", "x.gikh", "out.swift"], in: work)
-        #expect(result.status != 0, "\(typing): \(result)")
-        #expect(!FileManager.default.fileExists(atPath: work.appending(path: "out.swift").path), "\(typing): Mode C was written")
-        #expect(Self.saysWhere(result.standardError, typing, in: text), "\(typing): the word's place is not named: \(result)")
+        #expect(result.status == 0, "\(typing): \(result)")
+        #expect(FileManager.default.fileExists(atPath: work.appending(path: "out.swift").path), "\(typing): Mode C was not written")
     }
 
-    // MARK: Controls (pass on b4c200c2)
+    // MARK: Two names that differ only in the form of the last letter are two names
 
-    /// `verify` reports the word at its place and fails (already so after part 2).
+    /// The program declares `<official>` as 1 and the same word typed with a non-final last letter
+    /// as 2 and prints both (the second name stands in the shapes of `typings`: alone, before and
+    /// after a maqaf, capitalized). The file has the build form (`fmt` markers) but is not what
+    /// `gikh fmt` writes: `fmt` would refuse it (it would join the two names). `compile` builds it
+    /// and the program prints two different values.
+    static func twoNamesFile(_ typing: Typing, typedFirst: Bool = false) throws -> String {
+        let other = "הוז"
+        let letWord = try T0206.letWord()
+        let printWord = try T0206.printWord()
+        let (first, second) = typedFirst ? (other, typing.official) : (typing.official, other)
+        let source = "\(letWord) \(first) = 1\n\(letWord) \(second) = 2\n\(printWord)(\(first), \(second))\n"
+        let official = try T0206.official(source)
+        try #require(T0189.same(T0189.bare(official), source), "fmt changed a word of the official file")
+        try #require(T0206.places(of: other, in: official).count == 2)
+        let typed = T0206.replacing(other, with: typing.typed, in: official)
+        try #require(T0206.places(of: typing.typed, in: typed).count == 2)
+        try #require(T0206.places(of: typing.official, in: typed).count == 2)
+        return typed
+    }
+
+    @Test(arguments: typings)
+    func twoNamesThatDifferOnlyInTheLastLetterAreTwoNames(typing: Typing) throws {
+        let work = try T0206.work("two-names")
+        defer { try? FileManager.default.removeItem(at: work) }
+        try T0189.write(try Self.twoNamesFile(typing), work.appending(path: "x.gikh"))
+        let printed = try #require(try T0189.gikhPrints("x.gikh", in: work, "\(typing)"))
+        expectScalars(printed, "1 2\n", "\(typing): the program prints")
+    }
+
+    /// The same with the typed spelling declared first: the values go with the spellings.
+    @Test(arguments: madeUp)
+    func twoNamesThatDifferOnlyInTheLastLetterAreTwoNamesInEitherOrder(word: String) throws {
+        let work = try T0206.work("two-names-order")
+        defer { try? FileManager.default.removeItem(at: work) }
+        let typing = try #require(Self.typings.first { $0.shape == "alone" && T0189.same($0.official, word) })
+        try T0189.write(try Self.twoNamesFile(typing, typedFirst: true), work.appending(path: "x.gikh"))
+        let printed = try #require(try T0189.gikhPrints("x.gikh", in: work, "\(typing), typed first"))
+        expectScalars(printed, "1 2\n", "\(typing): the program prints")
+    }
+
+    /// `to-hybrid` and `transpile-for-build` take the same file and write their output.
+    @Test(arguments: madeUp)
+    func theOtherBuildCommandsTakeTwoNamesThatDifferOnlyInTheLastLetter(word: String) throws {
+        let work = try T0206.work("two-names-other")
+        defer { try? FileManager.default.removeItem(at: work) }
+        let typing = try #require(Self.typings.first { $0.shape == "alone" && T0189.same($0.official, word) })
+        try T0189.write(try Self.twoNamesFile(typing), work.appending(path: "x.gikh"))
+        let hybrid = try W08R.gikh(["to-hybrid", "x.gikh", "-o", "c"], in: work)
+        #expect(hybrid.status == 0, "\(typing): \(hybrid)")
+        let swift = work.appending(path: "c/x.swift")
+        #expect(FileManager.default.fileExists(atPath: swift.path), "\(typing): Mode C was not written")
+        let plugin = try W08R.gikh(["transpile-for-build", "x.gikh", "out.swift"], in: work)
+        #expect(plugin.status == 0, "\(typing): \(plugin)")
+        #expect(FileManager.default.fileExists(atPath: work.appending(path: "out.swift").path), "\(typing): Mode C was not written")
+    }
+
+    // MARK: Controls (pass on the tree with the check)
+
+    /// `verify` still reports the word at its place and fails: a spelling style is `verify`'s and
+    /// `fmt`'s business, not the build's (D-0162 item 1).
     @Test(arguments: typings)
     func control_verifyReportsAWordNotInItsFinalForm(typing: Typing) throws {
         let work = try T0206.work("verify")
@@ -109,8 +171,19 @@ import Testing
         #expect(Self.saysWhere(result.standardOutput, typing, in: text), "\(typing): the word's place is not named: \(result)")
     }
 
+    /// `gikh fmt` still rewrites the typed file to the official one (exit 0, the bytes of the file
+    /// in official form), and what it writes is accepted by the build as before.
+    @Test(arguments: typings)
+    func control_fmtStillRewritesTheLastLetterToTheFinalForm(typing: Typing) throws {
+        let text = try Self.typedFile(typing)
+        let official = try T0206.official(try Self.program(typing.official))
+        let got = try T0206.fmt(text)
+        #expect(got.result.status == 0, "\(typing): \(got.result)")
+        #expect(Array(got.text.utf8) == Array(official.utf8), "\(typing): fmt of the typed file is not fmt of the official file")
+    }
+
     /// The same files in official form are built by all three commands and print `1 2`: what the
-    /// tests above refuse is the one letter.
+    /// tests above accept is the one letter.
     @Test func control_theOfficialFormIsBuilt() throws {
         let work = try T0206.work("official")
         defer { try? FileManager.default.removeItem(at: work) }

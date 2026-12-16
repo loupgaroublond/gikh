@@ -13,7 +13,7 @@ swift test --filter '\.T0206_'
 |---|---|---|---|
 | `T0206Support.swift.txt` | `T0206`: places in a text, `fmt` in a temporary directory, a row of the compiled spelling table | | |
 | `T0206_1_CompoundNameCollisions.swift.txt` | D-0158 item 3 (review F1): a name written like a compound entry | 4 tests | 4 |
-| `T0206_2_BuildFormFinalLetters.swift.txt` | D-0158 item 1: the build refuses a word not in its final form | 3 | 5 |
+| `T0206_2_BuildFormFinalLetters.swift.txt` | D-0162 item 1 (task 0212, replaces D-0158 item 1): the build accepts a name however its last letter is spelled; `נעצ` and `נעץ` are two names; `verify` and `fmt` unchanged | 6 tests (90 arguments) | 6 |
 | `T0206_3_FmtNeverJoinsNames.swift.txt` | D-0158 item 2: `gikh fmt` never joins two names | 3 | 3 |
 | `T0206_4_InvisibleCharacterLines.swift.txt` | review F3 (one removal line after `#`); mutants m24, m29 | 2 | 5 |
 | `T0206_5_FinalFormMarks.swift.txt` | mutants m04, m06, m07 | 0 | 5 |
@@ -49,3 +49,17 @@ escape or a code point; keyword words, the word of `print` and the one spelling-
 from the compiled tables and the real lexicon when a test runs.
 
 Report: `evidence/W09/0206-tests-report.md`.
+
+## Corrected by task 0212 (D-0162 item 1: the build enforces no spelling style)
+
+`T0206_2` first pinned "the build refuses a word whose last letter is not final". The user
+withdrew that rule. In place of its three tests (`compileRefuses…`, `toHybridRefuses…`,
+`transpileForBuildRefuses…`, 20 arguments each) the file has `compileAccepts…`, `toHybridAccepts…`
+and `transpileForBuildAccepts…` (same 20 typings: the file is accepted, its output is written, the
+compiled program prints `1 2`), `twoNamesThatDifferOnlyInTheLastLetterAreTwoNames` (20: one
+program declares the word and its non-final typing, prints `1 2`), the same with the typed
+spelling declared first and for the other two build commands (5 each). New control
+`control_fmtStillRewritesTheLastLetterToTheFinalForm` (20). Unchanged: `control_verifyReports…`,
+`control_theOfficialFormIsBuilt`, `control_aWordOfOneLetter…`, `control_aMarkedEntryIsIn…`,
+`control_theTypingsAreWhatTheySay`. The other suites of task 0206 are untouched. The red run is
+`evidence/W09/0212-red-run.log`; the description of the original tests above is history.

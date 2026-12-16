@@ -2,10 +2,14 @@
 // item 4) that the second review found untested (evidence/W09/0206-review.md §3). Every test here
 // passes on the reviewed tree and kills one surviving mutant of the review's table:
 //
-// - m10: two spellings the build accepts are two names, wherever they are declared.
-// - m11: a spelling that is only used and that the build refuses (a last letter not final) is the
-//   same name typed carelessly, and is put right.
-// - m07: a keyword typed another way never counts, also when the build accepts both typings.
+// - m10: two spellings of a name that come out alike (a recorded variant and its official spelling)
+//   are two names, wherever they are declared.
+// - m11: a spelling that is only used and whose last letter is not final is the same name typed
+//   carelessly, and `fmt` puts it right (D-0159 item 4; the build no longer refuses such a
+//   spelling, D-0162 item 1, so only `fmt`'s own rule is pinned here).
+// - m07: a keyword typed another way never counts.
+//
+// Comments corrected by task 0212; no test was changed.
 // - m23, m25, m26: `gikh fmt -`, `gikh to-english` and `gikh to-yiddish` of a Mode B file that
 //   would be joined write nothing and exit non-zero.
 //
@@ -46,7 +50,7 @@ import Testing
             "\(context): the two places are not named: \(output)", sourceLocation: sourceLocation)
     }
 
-    // MARK: m10: both accepted by the build
+    // MARK: m10: both spellings are names
 
     enum Declared: String, Sendable, CaseIterable, CustomTestStringConvertible {
         case neither = "neither declared"
@@ -56,9 +60,9 @@ import Testing
         var testDescription: String { rawValue }
     }
 
-    /// A recorded variant and its official spelling in one file, not both declared there: both are
-    /// spellings the build accepts, so a program that builds today may hold both as two names
-    /// declared elsewhere. `gikh fmt` refuses, leaves the file and names both places.
+    /// A recorded variant and its official spelling in one file, not both declared there: the build
+    /// takes both as names, so a program that builds may hold both as two names declared
+    /// elsewhere. `gikh fmt` refuses, leaves the file and names both places.
     @Test(arguments: Declared.allCases)
     func control_twoSpellingsTheBuildAcceptsAreTwoNamesWhereverTheyAreDeclared(declared: Declared) throws {
         let pair = try T0206_3_FmtNeverJoinsNames.ligaturePair()
@@ -81,10 +85,11 @@ import Testing
 
     // MARK: m11: a careless spelling that is only used is put right
 
-    /// A spelling whose last letter is not final is one the build refuses. Where it is only used,
-    /// or where it is the only declared spelling, beside the official spelling of the same name,
-    /// it is the same name: `gikh fmt` puts the file right, exit 0, byte for byte like the file
-    /// typed in official form.
+    /// Where a spelling whose last letter is not final is only used, or is the only declared
+    /// spelling, beside the official spelling of the same name, `gikh fmt` takes it as the same
+    /// name: it puts the file right, exit 0, byte for byte like the file typed in official form.
+    /// (Whether this rule stays now that the build takes `נעצ` and `נעץ` as two names is open;
+    /// see the report of task 0212.)
     @Test func control_aSpellingTheBuildRefusesIsPutRightUnlessBothAreDeclared() throws {
         let letWord = try T0206.letWord()
         let printWord = try T0210.printWord()
@@ -118,7 +123,7 @@ import Testing
     // MARK: m07: a keyword never counts
 
     /// The keywords whose word holds a ligature and whose typing with two letters is a recorded
-    /// variant: two typings of one keyword that the build accepts both.
+    /// variant: two typings of one keyword.
     static func keywordsWithTwoTypings() -> [(english: String, official: String, twoLetters: String)] {
         KeywordTable.compiled.rows.compactMap { row in
             guard T0210.isOneWord(row.yiddish) else { return nil }

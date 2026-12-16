@@ -13,12 +13,12 @@ swift test --filter '\.T0210_'
 | File | What it pins | Red today | Green today |
 |---|---|---|---|
 | `T0210Support.swift.txt` | `T0210`: letters, lines of a command's output, `fmt` of one name, the three build commands, `fmt -` | | |
-| `T0210_1_BuildAgreesWithFmt.swift.txt` | ruling 1 (review F1): the build and `fmt` agree on the last letter | 3 tests | 3 |
+| `T0210_1_BuildAgreesWithFmt.swift.txt` | ruling 1, corrected by task 0212: the build takes every name as typed, whatever `fmt` makes of it | 2 tests (43 arguments) | 4 |
 | `T0210_2_CollisionLines.swift.txt` | ruling 2 (F2): `to-hybrid` of an English file says the compound collisions; mutants m24, m27 | 2 | 4 |
 | `T0210_3_FmtOneCallOneProgram.swift.txt` | ruling 3 (F3): the files of one `fmt` call are one program | 1 | 4 |
 | `T0210_4_ProjectDictionaryCollisions.swift.txt` | ruling 4 (F4): a project dictionary entry written like a compound lexicon entry is refused | 1 | 3 |
 | `T0210_5_JoinRule.swift.txt` | mutants m07, m10, m11, m23, m25, m26 | 0 | 8 |
-| `T0210_6_BuildFormMarks.swift.txt` | mutants m16, m17 | 0 | 3 |
+| `T0210_6_FormatterMarks.swift.txt` | task 0212: `fmt` and `verify` honour a marked entry (replaces m16, m17) | 0 | 2 |
 
 32 tests: 7 fail on the reviewed tree (`4cdba7ab`), 25 pass there.
 
@@ -65,3 +65,23 @@ file is text inside the test sources, written into a temporary directory when a 
 `transpile-for-build` and `to-hybrid` take most of a second for each file they accept.
 
 Report: `evidence/W09/0210-tests-report.md`.
+
+## Corrected by task 0212 (D-0162 item 1: the build enforces no spelling style)
+
+- `T0210_1`: `theBuildTakesAVariantThatFmtLeaves` is now `control_theBuildTakesAVariantThatFmtLeaves`
+  (it passes on the tree with the check; still true under the user's rule). `theOfficialFormTheBuildNamesIsTheOneFmtWrites`
+  (the build's message names the form `fmt` writes) is replaced by `theBuildTakesAVariantThatFmtRewrites`
+  (the seven recorded variants that end in a bare פ are accepted as typed by all three commands,
+  the program prints `1`). `theBuildAndFmtAgreeOnTheLastLetterOfEveryWord` (the build refuses
+  exactly what `fmt` rewrites) is replaced by `theBuildTakesEveryWordAsTyped` (same universe, the
+  build takes each name as typed); its control is `control_theBuildTakesEveryOtherWordAsTyped`
+  (the words that do not end in a bare letter). Unchanged: `control_theListsAreWhatTheySay`,
+  `control_theOfficialSpellingsAreBuilt`.
+- `T0210_6_BuildFormMarks` is removed (it called `BuildForm.firstWordNotInFinalForm`): m16 and m17
+  have no counterpart, the build reads no mark. `T0210_6_FormatterMarks` has the fixture test and
+  `control_fmtAndVerifyHonourAMarkedEntrysSpelling`.
+- `T0210_5`: comments only (no test changed). The test names `control_twoSpellingsTheBuildAccepts…`
+  and `control_aSpellingTheBuildRefuses…` stay, so that the mutation table names them; they now
+  pin `fmt`'s rule only. Whether `fmt` keeps putting right a spelling that is only used is open
+  (report of task 0212, section 5).
+- `T0210_2`, `_3`, `_4`: unchanged.
