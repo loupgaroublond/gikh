@@ -21,11 +21,11 @@ Run every check: `scripts/check.sh`.
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | **done: tagged `w06-done` at `6ba4e1f`** (full check with the GUI check, 71 of 71, `evidence/W06/check.log`); independently reviewed twice |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | **done: tagged `w07-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit); independently reviewed three times |
 | **W08** Tooling | The rest of the command-line tools | **done: tagged `w08-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit). Follow-ups that did not block the tag: task 0130 (F3, F5), the review of tasks 0138 to 0141 |
-| **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | converted, builds and runs in Yiddish, no name left English; 9 of 13 checks pass. Open: .2, .3 (English evidence, question I8), .8 (one help line wraps differently, task 0154), .11 (15 lines) ◀ WE ARE HERE (all five) |
-| **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 13 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (11 lines), .12 (task 0172) |
-| **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (23 lines) |
-| **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .8, .9 (screen), .10 (task 0148), .11 (8 lines) |
-| **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 6 of 12 pass. Open: .2, .3, .5 (task 0150), .8, .9 (screen), .11 (8 lines) |
+| **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | converted, builds and runs in Yiddish, no name left English; 11 of 13 checks pass. Open: .8 (one help line wraps differently, task 0154), .11 (15 lines) ◀ WE ARE HERE (all five) |
+| **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 8 of 13 pass. Open: .8, .9 (screen), .10 (task 0148), .11 (11 lines), .12 (task 0172) |
+| **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 8 of 12 pass. Open: .8, .9 (screen), .10 (task 0148), .11 (23 lines) |
+| **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 8 of 12 pass. Open: .8, .9 (screen), .10 (task 0148), .11 (8 lines) |
+| **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 9 of 12 pass. Open: .8, .9 (screen), .11 (8 lines) |
 | **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | merged, works locally: Homebrew formula, trimmed release repository, per-module products; the acceptance run of 2026-12-15 built the five programs; WR.1 to WR.7. Open: screenshots, publishing (waits for the user: a license) |
 | **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | not started |
 | **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
@@ -162,6 +162,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-15T10:30Z | 116 | 166 | 70 % | Full run on the merged spelling pass: 112 passed. Lost: W00.3 (the orchestrator's mixed commit ab368348), W07.1, W07.9, W08.1, W08.4, W09a.10 to W09e.10 and one more W09 line (the SDK moved to 27.3, D-0154). Kept as before: three GUI checks not run (screen locked), W00.7 (red by design) |
 | 2026-12-15T12:05Z | 125 | 166 | 75 % | W07.1, W07.9, W08.1, W08.4 and W09a.10 to W09e.10 pass again in the main checkout at 74ea4427 (SDK 27.3 golden inputs, D-0155; fresh app builds). W09a.7 failed once (xcodebuild killed on its first call after the Xcode update, `evidence/spurious/`), passed on rerun. Still lost: W00.3 (commit ab368348) and one W09 line not yet traced |
 | 2026-12-16T06:40Z | 126 | 166 | 76 % | W00.3 passes again (the mixed commit split). The release work, part 2 of the spelling pass and the fix of task 0204 are merged (D-0164, D-0165); none of them is one of the 166 checks |
+| 2026-12-16T09:10Z | 137 | 166 | 83 % | W09a.2 to W09e.2 and W09a.3 to W09e.3 pass on fresh evidence of the English originals (lock change D-0166; the four screenshots looked at by the orchestrator); W09e.5 passes (task 0150). Open in W09: 18 |
 
 ## English fallbacks left in the example apps
 
@@ -202,7 +203,6 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | t0158-impl (opus) | tasks 0157 and 0158: the two wrapper fixes whose locked tests are red by design | `.worktrees/t0158` | 2026-12-16 |
-| w09-evidence (opus) | the English originals' evidence (W09x.2, W09x.3) and the viewer's comments (W09e.5, task 0150) | `.worktrees/w09-evidence` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -272,18 +272,19 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**9**) | (1/**3**) | (1/**38**) |
+| checks | (0/**26**) | (0/**10**) | (1/**3**) | (1/**39**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**13**)* | *(12/**165**)* |
+| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**13**)* | *(12/**166**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0165 by `tools/decisions_table.py`.
-In effect: 123 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0166 by `tools/decisions_table.py`.
+In effect: 124 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0166](DECISIONS.md) reviewed lock change: the evidence check of the English originals can renew its evidence; the ten checks W09x.2 and W09x.3 pass, and W09e.5
 - [D-0165](DECISIONS.md) part 2 of the spelling pass and the fix of task 0204 merged and locked (five locked files changed, reviewed); the label-restoring rule kept for now
 - [D-0164](DECISIONS.md) **a stopping rule for reviews** (one round; only findings that touch the apps or an ordinary program block); the release work merged; `fmt` and last letters stay as they are
 - [D-0163](DECISIONS.md) the acceptance run of the release phase happened and built the five programs; what it showed; the third round on task 0204

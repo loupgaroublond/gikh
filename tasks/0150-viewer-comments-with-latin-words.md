@@ -1,7 +1,7 @@
 +++
 id = "0150"
 title = "The viewer's originals have comments with Latin words: 51 tokens in 10 files fail W09e.5"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 2
@@ -9,8 +9,8 @@ owner = ""
 depends_on = []
 created = 2026-12-02T05:40:00Z
 updated = 2026-12-02T05:40:00Z
-evidence = ["evidence/W09/apps-checks-first-run.log"]
-closed_reason = ""
+evidence = ["evidence/W09/evidence-lane-report.md"]
+closed_reason = "W09e.5 passes; the viewer reconverted; the English evidence redone (D-0166)"
 +++
 
 ## Acceptance criteria
