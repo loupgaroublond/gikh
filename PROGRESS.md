@@ -27,7 +27,7 @@ Run every check: `scripts/check.sh`.
 | **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (1 line, D-0168) |
 | **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (8 lines, D-0168) |
 | **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | merged, works locally: Homebrew formula, trimmed release repository, per-module products; the acceptance run of 2026-12-15 built the five programs; WR.1 to WR.7. Open: screenshots, publishing (waits for the user: a license) |
-| **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | not started |
+| **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | tests first done and locked (`docs/w10-test-plan.md`, D-0170); the viewer already has all five features in code; 0 of 6 checks pass: every one needs the screen, W10.3 also needs the harness to build in Yiddish (task 0222) and one colour changed (task 0223) |
 | **W11** First fallback-reduction pass | Fewer English names in Mode C | not started |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
 
@@ -206,7 +206,6 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| w10-tests (opus) | W10 tests first: survey of the viewer, test plan `docs/w10-test-plan.md`, the six check scripts, implementation tasks | `.worktrees/w10-tests` | 2026-12-16 |
 | t0169 (opus) | key paths that name the wrapper: a B→C rule so W09c.11 passes, the rest reported (task 0169) | `.worktrees/t0169` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
@@ -277,14 +276,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**10**) | (1/**6**) | (1/**42**) |
+| checks | (0/**26**) | (1/**11**) | (1/**6**) | (2/**43**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**16**)* | *(12/**169**)* |
+| *All* | *(10/**125**)* | *(1/**29**)* | *(2/**16**)* | *(13/**170**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0169 by `tools/decisions_table.py`.
-In effect: 127 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0170 by `tools/decisions_table.py`.
+In effect: 128 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

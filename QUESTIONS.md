@@ -13,7 +13,12 @@ Answered so far: **module names** (D-0022); **jj workspaces** (D-0024); **right-
 
 Sorted on 2026-12-14 after your answers. 30 questions are open, all with a default in use; 39 are answered and at the bottom of this file. Words and translations are in [`LEXICON-REVIEW.md`](LEXICON-REVIEW.md).
 
-**Needs your response:** nothing at the moment. (Answered 2026-12-16: the license is `LICENSE.md`, committed; the account name in home paths of committed evidence is fine, the files stay and nothing is rewritten; the screen may be used for a long time; the label-restoring rule is the orchestrator's call, and is kept.)
+**Needs your response:**
+
+- **The screen.** Eight W09 checks (two each for the SwiftUI, charts, SwiftData and viewer apps) and the screen parts of W10 need the screen unlocked for about an hour. It has been locked since 2026-12-16 morning; nothing works around the lock.
+- **J1, one assisted minute (W10.1).** "Opens a `.gikh` file from the open dialog" cannot be proven by a check, because no check may read, drive or capture a system file panel. Default (D-0170): once the viewer is ready, you pick the file in the panel and press Return while the check watches the app's own window. Say if you would rather give a screenshot of your own, or approve a helper that types into the panel.
+
+(Answered 2026-12-16: the license is `LICENSE.md`, committed; the account name in home paths of committed evidence is fine, the files stay and nothing is rewritten; the screen may be used for a long time; the label-restoring rule is the orchestrator's call, and is kept.)
 
 **Worth a look, the default is in use and changing it later costs more as the apps grow:**
 

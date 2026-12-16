@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**10**) | (1/**6**) | (1/**42**) |
+| checks | (0/**26**) | (1/**11**) | (1/**6**) | (2/**43**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**16**)* | *(12/**169**)* |
+| *All* | *(10/**125**)* | *(1/**29**)* | *(2/**16**)* | *(13/**170**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0169 by `tools/decisions_table.py`.
-In effect: 127 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0170 by `tools/decisions_table.py`.
+In effect: 128 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5754,3 +5754,34 @@ In effect: 127 fully, 33 partly, 9 not.
      output and no anchor changes.
   5. **Lesson recorded:** a lane or the orchestrator that edits an English original runs
      `W08.1` before the merge.
+
+## D-0170 — W10 starts: tests first are locked; tentative answers to the test plan's six questions
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentative; item 1 needs the user at the screen
+- **Tasks:** tasks/0222-*.md, tasks/0223-*.md, tasks/0224-*.md, tasks/0225-*.md
+- **Record:** the recommendations of `docs/w10-test-plan.md` §5 are taken as written.
+  1. **Q-A, "from the open dialog" (W10.1):** an assisted run. The user picks the file in
+     the panel and presses Return; the check proves the rest and captures only the app's
+     own window. No check reads, drives or captures a system file panel. Until the user has
+     done that run once, W10.1 is open on that part.
+  2. **Q-B, the sidebar's folders (W10.4):** the checks launch the viewer with the sample's
+     top-level file; the app does not look for a project root above the opened file (the
+     design does not ask for it). Row 4 of W09e.9 gets steps that work from there (a
+     reviewed lock change, with task 0224).
+  3. **Q-C, "distinct colours" (W10.3):** the four required classes differ pairwise by
+     ΔE ≥ 20; keyword pink against string red (about 16) does not pass, one colour of the
+     viewer changes (task 0223).
+  4. **Q-D:** the model probe is written in Mode C and names the app's Yiddish names.
+  5. **Q-E:** W10.3 builds and runs the app's own harness (task 0222 closes its eight
+     library gaps).
+  6. **Q-F:** W10.6 reruns the twelve W09e checks.
+  7. **Order.** The W10 checks, helpers and fixtures are locked now, before any
+     implementation. Steps written without a screen are tuned in task 0224's first GUI run;
+     that tuning and every re-pin an edit of the viewer's original causes (W08.1 goldens,
+     `mode-a.sha256`, the viewer's evidence, its known-differences list and fallbacks
+     table) go into ONE reviewed lock change at the end (task 0223), not one per feature.
