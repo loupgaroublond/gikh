@@ -268,16 +268,18 @@ enum T0211Programs {
 
     // MARK: a label without a certain reading (R19)
 
-    /// A label that is no word of any dictionary (made here from the Mode B label by doubling its
-    /// letters, so nothing Yiddish is written in this file) stays as written, without a row;
-    /// the certain label on the next line is still restored.
+    /// A label of two words whose second is no word of any dictionary (made here from the Mode B
+    /// label by writing each scalar after the maqaf three times, so nothing Yiddish is written in
+    /// this file) has no certain reading: the whole label stays as written, without a row, and
+    /// is not written half in English. The certain label on the next line is still restored.
+    /// The member of line 2 is declared nowhere: the program is converted, not compiled.
     @Test func aLabelWithoutACertainReadingStaysAsWritten() throws {
         let program = T0193Program(
             name: "uncertain-label",
             files: [
                 "main": #"""
                 let xs = [3, 1, 2]
-                let a = xs.suffix(from: 1)
+                let a = xs.zzm(fromIndex: 1)
                 let b = xs.suffix(from: 2)
 
                 """#
@@ -291,7 +293,8 @@ enum T0211Programs {
         var lines = try T0204.lines(url)
         var scalars = Array(lines[1].unicodeScalars)
         let word = Array(row.yiddish.unicodeScalars)
-        let doubled = word.flatMap { [$0, $0, $0] }
+        let maqaf = try #require(word.lastIndex(of: "\u{05BE}"), "the label has not two words: \(row)")
+        let doubled = Array(word[...maqaf]) + word[(maqaf + 1)...].flatMap { [$0, $0, $0] }
         scalars.replaceSubrange((row.column - 1)..<(row.column - 1 + word.count), with: doubled)
         lines[1] = String(String.UnicodeScalarView(scalars))
         try Data(lines.joined(separator: "\n").utf8).write(to: url)
@@ -301,7 +304,7 @@ enum T0211Programs {
         let rows = try T0211.rows(work.appending(path: "report2.tsv")).filter { $0.fallbackClass == "untranslated" }
         #expect(rows.map { "\($0.line) \($0.english)" } == ["3 from"], "\(rows)")
         let code = try T0145.code(work.appending(path: "c2/main.swift"))
-        #expect(try T0204.count("from", in: code[1]) == 0 && T0204.count("from", in: code[2]) == 1, "\(code)")
+        #expect(try !T0204.hasLatin(String(code[1].drop { $0 != "(" }.prefix { $0 != ":" })) && T0204.count("from", in: code[2]) == 1, "\(code)")
         let kept = String(String.UnicodeScalarView(doubled))
         #expect(
             Array(code[1].unicodeScalars).split(separator: "(").contains { $0.starts(with: Array((kept + ":").unicodeScalars)) },
