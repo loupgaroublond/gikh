@@ -22,7 +22,9 @@ public enum CToB {
     /// 2. `SlashFlip.toModeB` on the rest;
     /// 3. with swift-syntax (internally): a token at the position of a `module` or `fallback` map
     ///    entry is written as its `gikhText`; a token at the position of an entry with an empty
-    ///    `gikhText` (a token B→C inserted) is removed with the one space B→C wrote beside it; a keyword token whose text is a row's `english` as
+    ///    `gikhText` (a token B→C inserted) is removed with the one space B→C wrote beside it (an
+///    inserted entry of kind `text` may span several tokens, task 0214: they are removed with it,
+///    and no space); a keyword token whose text is a row's `english` as
     ///    that row's `yiddish`; an identifier `Type`/`Protocol` that is a member access's name as
     ///    the table's Yiddish for it; an identifier that is a declaration modifier's detail
     ///    (`private(set)`) and is a row's `english`, as that row's `yiddish`; every other token as
@@ -119,18 +121,32 @@ public enum CToB {
             let column = position.utf8Offset - (lineStartUTF8[position.line] ?? position.utf8Offset) + 1
             if let index = entryAt[LineColumn(line: position.line, column: column)] {
                 let entry = sourceMap.entries[index]
-                guard HebrewText.sameScalars(entry.swiftText, text) else { throw .sourceMapMismatch(entry) }
+                var stop = end
+                if !HebrewText.sameScalars(entry.swiftText, text) {
+                    // An inserted text of several tokens (task 0214: a model's forwarder or alias):
+                    // its whole text stands at the entry's position; the tokens inside it go with it.
+                    let inserted = Array(entry.swiftText.unicodeScalars)
+                    guard entry.gikhText.isEmpty, inserted.count > text.unicodeScalars.count,
+                        start + inserted.count <= scalars.count, scalars[start..<(start + inserted.count)].elementsEqual(inserted)
+                    else { throw .sourceMapMismatch(entry) }
+                    stop = start + inserted.count
+                    while k + 1 < tokens.count,
+                        let next = scalarAtUTF8[tokens[k + 1].positionAfterSkippingLeadingTrivia.utf8Offset], next < stop
+                    {
+                        k += 1
+                    }
+                }
                 used.insert(index)
-                var range = start..<end
+                var range = start..<stop
                 if entry.gikhText.isEmpty {
                     // An inserted token goes with the one space B→C wrote beside it: after an
                     // inserted label, before an inserted keyword or name; none beside `(` and `)`.
                     switch entry.kind {
                     case .fallback:
-                        if end < scalars.count, scalars[end] == " " { range = start..<(end + 1) }
+                        if stop < scalars.count, scalars[stop] == " " { range = start..<(stop + 1) }
                     case .keyword, .name:
                         let floor = result.last?.range.upperBound ?? 0
-                        if start > floor, scalars[start - 1] == " " { range = (start - 1)..<end }
+                        if start > floor, scalars[start - 1] == " " { range = (start - 1)..<stop }
                     case .module, .text:
                         break
                     }

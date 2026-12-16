@@ -577,6 +577,11 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
         return 1
     }
     var dictionaries = CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)
+    // Task 0214: the ASCII names of SwiftData models from the project's names table, then the
+    // lexicon this command reads names with (docs/b-to-c.md §4.19).
+    dictionaries.modelNaming = ModelNaming(
+        project: setup.dictionaries.project, module: options.project == nil ? nil : setup.module,
+        lexicon: options.lexicon == nil ? .compiled : .given(setup.dictionaries.lexicon))
     if let path = options.targetFacts {
         switch loadTargetFacts(absoluteURL(path)) {
         case .success(let facts):

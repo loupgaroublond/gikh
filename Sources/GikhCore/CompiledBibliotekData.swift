@@ -53,6 +53,7 @@ public enum CompiledBibliotek {
             keywords: keywords, fallbacks: fallbacks, bibliotek: manifest, macros: macrosAndSelectors,
             variadics: variadics)
         dictionaries.labelReadings = labelReadings
+        dictionaries.modelNaming = ModelNaming(lexicon: .compiled)
         return dictionaries
     }
 }

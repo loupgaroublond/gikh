@@ -35,6 +35,11 @@ enum ModeCWriter {
         plan.merge(BuiltinRules.plan(file: file, dictionaries: dictionaries, implicit: implicit))
         plan.merge(KeyPathRules.plan(file: file, dictionaries: dictionaries))
         plan.merge(UnwrappedLabelRules.plan(file: file, dictionaries: dictionaries))
+        // Task 0214 (§4.19): last, because its inserted texts copy what the other rules wrote. Its
+        // insertions go after any other rule's at the same token.
+        let models = ModelRules.plan(file: file, dictionaries: dictionaries, current: plan)
+        plan.rewrites.merge(models.rewrites) { earlier, _ in earlier }
+        plan.after.merge(models.after) { earlier, later in earlier + later }
 
         var namesByOffset: [Int: NameUse] = [:]
         for name in parsed.names { namesByOffset[name.range.start.offset] = name }
@@ -66,6 +71,14 @@ enum ModeCWriter {
                     FallbackUse(
                         line: at.line, column: at.column, fallbackClass: insertion.fallbackClass, task: insertion.task,
                         english: insertion.text, yiddish: name))
+            }
+            // The English names inside an inserted text of several tokens (task 0214: a model's
+            // forwarder and alias), one report row each.
+            for report in insertion.reports {
+                uses.append(
+                    FallbackUse(
+                        line: at.line, column: at.column, fallbackClass: insertion.fallbackClass, task: insertion.task,
+                        english: report.english, yiddish: report.yiddish))
             }
             emit(insertion.trailing, kind: nil, at: at, gikhText: "")
         }
@@ -425,6 +438,9 @@ struct ModeCPlan {
         var trailing = ""
         var fallbackClass = ""
         var task = ""
+        /// The English names written inside `text` (an inserted text of several tokens, task 0214),
+        /// each reported under `fallbackClass` with the Yiddish name it stands for.
+        var reports: [(english: String, yiddish: String)] = []
     }
 
     /// Word token index → its rewrite.

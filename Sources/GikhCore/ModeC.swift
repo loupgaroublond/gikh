@@ -30,6 +30,9 @@ public struct ModeCDictionaries: Sendable {
     /// file converted without facts. False: the label rule of docs/b-to-c.md §4.18 writes nothing
     /// (task 0211; D-0161 item 2).
     public var hasTargetFacts = false
+    /// Where the ASCII names of SwiftData models come from (task 0214, D-0179; docs/b-to-c.md
+    /// §4.19). The default gives every model name the fixed spelling.
+    public var modelNaming = ModelNaming()
 
     public init(
         keywords: KeywordTable, fallbacks: FallbackTable, bibliotek: BibliotekManifest? = nil,

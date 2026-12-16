@@ -100,6 +100,43 @@ public struct TargetFacts: Hashable, Sendable {
     /// ``scan(_:swiftFiles:dictionaries:)``, as written there; task 0213, D-0163 item 5).
     public var unknownImports: [String]
 
+    /// A class of the target that carries the library's model macro (`@״מאָדעל`, or SwiftData's
+    /// `@Model`): Mode C declares it with an ASCII name and an alias of the Yiddish one (task
+    /// 0214, D-0179 item 6; docs/b-to-c.md §4.19).
+    public struct Model: Hashable, Sendable {
+        /// The class's name as written in Mode B.
+        public var yiddish: String
+        public var ascii: String
+
+        public init(yiddish: String, ascii: String) {
+            self.yiddish = yiddish
+            self.ascii = ascii
+        }
+    }
+
+    /// A persisted stored property of a ``Model``: Mode C declares it with the ASCII name and a
+    /// forwarder with the Yiddish one.
+    public struct ModelProperty: Hashable, Sendable {
+        /// The model's name as written in Mode B (``Model/yiddish``).
+        public var model: String
+        public var yiddish: String
+        public var ascii: String
+        /// The property's type as written in Mode B, trimmed (B→C follows a relationship with it).
+        public var type: String
+
+        public init(model: String, yiddish: String, ascii: String, type: String) {
+            self.model = model
+            self.yiddish = yiddish
+            self.ascii = ascii
+            self.type = type
+        }
+    }
+
+    /// The models of every file, in file order, then declaration order.
+    public var models: [Model] = []
+    /// Their persisted stored properties, in the same order.
+    public var modelProperties: [ModelProperty] = []
+
     public init(
         properties: [RenamedProperty] = [], memberwiseTypes: [String] = [], declaredNames: [String] = [],
         ownMembers: [OwnMember] = [], ownCases: [String] = [], ownSubscriptLabels: [String] = [],
@@ -167,6 +204,9 @@ public struct TargetFacts: Hashable, Sendable {
         var storedProperties: [Scalars: [StoredProperty]] = [:]
         /// `[type, signature]` of every `init` in an extension, with its labels (nil for `_`).
         var extensionInitializers: [(key: [Scalars], labels: [Scalars?])] = []
+        /// The model classes of every file (task 0214).
+        var models: [ModelDeclaration] = []
+        let words = ModelWords(dictionaries)
 
         for file in files {
             let lexed: LexedModeB
@@ -187,6 +227,7 @@ public struct TargetFacts: Hashable, Sendable {
             tupleLabels.formUnion(shared.tupleLabels)
             extensionProperties.formUnion(shared.extensionProperties)
             imports.formUnion(shared.imports)
+            models += ModelDeclaration.all(in: rules, words: words)
             for block in ModeCTypeBlock.all(in: rules) {
                 let path = Array(block.path.unicodeScalars)
                 if block.isExtension {
@@ -260,6 +301,22 @@ public struct TargetFacts: Hashable, Sendable {
                 a[0] == b[0] ? a[1].lexicographicallyPrecedes(b[1]) : a[0].lexicographicallyPrecedes(b[0])
             }
             .map { OwnMember(kind: text($0[0]), signature: text($0[1])) }
+        // Task 0214: the models and the ASCII names Mode C gives them, over the whole target. A
+        // property a requirement fallback already writes in English is left to that rule.
+        let required = facts.properties
+        let named = ModelNames.assign(
+            models.map { model in
+                (
+                    model.yiddish,
+                    model.properties.filter { property in
+                        !required.contains {
+                            HebrewText.sameScalars($0.type, model.yiddish) && HebrewText.sameScalars($0.yiddish, property.yiddish)
+                        }
+                    }
+                )
+            }, naming: dictionaries.modelNaming)
+        facts.models = named.models
+        facts.modelProperties = named.properties
         return facts
     }
 
@@ -287,9 +344,11 @@ public struct TargetFacts: Hashable, Sendable {
     /// property; one line `memberwise⟶type` per memberwise type; then one line `declared⟶name`,
     /// `own-member⟶kind⟶signature`, `own-case⟶name`, `own-subscript⟶label` and
     /// `extension-init⟶type⟶signature` per item of the five lists; then one line
-    /// `tuple-label⟶name` and `extension-property⟶name` per item of the next two; last one line
-    /// `unknown-import⟶module` per item of ``unknownImports`` (task 0211). Fields are
-    /// escaped as in the source map (`\\`, `\t`, `\n`, `\r`). Facts without the last five kinds are
+    /// `tuple-label⟶name` and `extension-property⟶name` per item of the next two; then one line
+    /// `unknown-import⟶module` per item of ``unknownImports`` (task 0211); last one line
+    /// `model⟶yiddish⟶ascii` per model and `model-property⟶model⟶yiddish⟶ascii⟶type` per
+    /// persisted property (task 0214). Fields are
+    /// escaped as in the source map (`\\`, `\t`, `\n`, `\r`). Facts without the last seven kinds are
     /// written as before they existed (D-0100 item 1).
     public var text: String {
         var text = Self.header + "\n"
@@ -311,6 +370,13 @@ public struct TargetFacts: Hashable, Sendable {
         for label in tupleLabels { text += "tuple-label\t" + SourceMap.escaped(label) + "\n" }
         for name in extensionProperties { text += "extension-property\t" + SourceMap.escaped(name) + "\n" }
         for module in unknownImports { text += "unknown-import\t" + SourceMap.escaped(module) + "\n" }
+        for model in models {
+            text += ["model", model.yiddish, model.ascii].map(SourceMap.escaped).joined(separator: "\t") + "\n"
+        }
+        for property in modelProperties {
+            text += ["model-property", property.model, property.yiddish, property.ascii, property.type].map(SourceMap.escaped)
+                .joined(separator: "\t") + "\n"
+        }
         return text
     }
 
@@ -318,7 +384,7 @@ public struct TargetFacts: Hashable, Sendable {
     private static let lineKinds: [(name: String, fields: Int)] = [
         ("property", 3), ("memberwise", 1), ("declared", 1), ("own-member", 2), ("own-case", 1),
         ("own-subscript", 1), ("extension-init", 2), ("tuple-label", 1), ("extension-property", 1),
-        ("unknown-import", 1),
+        ("unknown-import", 1), ("model", 2), ("model-property", 4),
     ]
 
     /// Reads ``text`` back. Anything else is refused: an unknown line, a wrong number of fields, an
@@ -358,7 +424,11 @@ public struct TargetFacts: Hashable, Sendable {
             case 6: facts.extensionInitializers.append(ExtensionInitializer(type: values[0], signature: values[1]))
             case 7: facts.tupleLabels.append(values[0])
             case 8: facts.extensionProperties.append(values[0])
-            default: facts.unknownImports.append(values[0])
+            case 9: facts.unknownImports.append(values[0])
+            case 10: facts.models.append(Model(yiddish: values[0], ascii: values[1]))
+            default:
+                facts.modelProperties.append(
+                    ModelProperty(model: values[0], yiddish: values[1], ascii: values[2], type: values[3]))
             }
         }
         guard lines[lines.count - 1].isEmpty else { throw .malformed(line: lines.count) }
