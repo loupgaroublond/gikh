@@ -1,0 +1,5 @@
+# Task 0222 fixture lexicon. Every word is a placeholder for testing only.
+format: 1
+tier: canonical
+entries:
+  - {yiddish: ביבליאטעק, sense: library-name, note: placeholder umbrella word}

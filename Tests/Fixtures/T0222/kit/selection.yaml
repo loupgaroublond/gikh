@@ -1,0 +1,8 @@
+format: 1
+symbols:
+  - {namespace: Kit, english: Line}
+  - {namespace: Kit.Line, english: arguments}
+  - {namespace: Kit.Line, english: bound}
+  - {namespace: Kit.Line, english: depth}
+  - {namespace: Kit.Line, english: items}
+  - {namespace: Kit.Line, english: width}
