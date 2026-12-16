@@ -43,14 +43,30 @@ struct GikhPlugin: BuildToolPlugin {
         if !problems.isEmpty { throw BaseNameProblems(problems: problems) }
     }
 
-    /// True when the target depends on the ביבליאָטעק product, directly or through targets.
+    /// The Swift group's wrapper module, which every other wrapper module depends on and which the
+    /// implicit-imports file re-exports (docs/bibliotek-generator.md §16.1a).
+    static let swiftWrapperModule = "\u{05F4}\u{05D2}\u{05D9}\u{05DA}"
+
+    /// True when the target depends on the ביבליאָטעק product or on any wrapper module's own
+    /// product (one per module, D-0147 item 2; docs/release.md §1.1), directly or through targets.
     static func dependsOnBibliotek(_ dependencies: [TargetDependency]) -> Bool {
         dependencies.contains { dependency in
             switch dependency {
-            case .product(let product): return product.name.unicodeScalars.elementsEqual(bibliotekProduct.unicodeScalars)
+            case .product(let product):
+                return product.name.unicodeScalars.elementsEqual(bibliotekProduct.unicodeScalars)
+                    || product.targets.contains { reachesSwiftWrapper($0) }
             case .target(let target): return dependsOnBibliotek(target.dependencies)
             @unknown default: return false
             }
+        }
+    }
+
+    /// True when the target is the Swift group's wrapper module or depends on it through targets.
+    static func reachesSwiftWrapper(_ target: Target) -> Bool {
+        if target.name.unicodeScalars.elementsEqual(swiftWrapperModule.unicodeScalars) { return true }
+        return target.dependencies.contains { dependency in
+            if case .target(let next) = dependency { return reachesSwiftWrapper(next) }
+            return false
         }
     }
 

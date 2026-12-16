@@ -8,7 +8,22 @@ let package = Package(
         .library(name: "GikhCore", targets: ["GikhCore"]),
         .executable(name: "gikh", targets: ["gikh"]),
         .plugin(name: "GikhPlugin", targets: ["GikhPlugin"]),
-        // ביבליאָטעק, the generated Yiddish wrapper library (docs/bibliotek-generator.md §8.3).
+        // One product per wrapper module, named as the module: an app depends on exactly the
+        // modules its files import (D-0147 item 2; docs/release.md §1.1).
+        .library(name: "״גיך", targets: ["״גיך"]),
+        .library(name: "״אָביעקטיװ־צע", targets: ["״אָביעקטיװ־צע"]),
+        .library(name: "״יסוד", targets: ["״יסוד"]),
+        .library(name: "״באַאָבאַכטונג", targets: ["״באַאָבאַכטונג"]),
+        .library(name: "״קערן־גראַפֿיק", targets: ["״קערן־גראַפֿיק"]),
+        .library(name: "״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן", targets: ["״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן"]),
+        .library(name: "״סימבאָלן", targets: ["״סימבאָלן"]),
+        .library(name: "״גיך־ו״י", targets: ["״גיך־ו״י"]),
+        .library(name: "״דיאַגראַמען", targets: ["״דיאַגראַמען"]),
+        .library(name: "״גיך־דאַטן", targets: ["״גיך־דאַטן"]),
+        .library(name: "״אַפּ־כּלים", targets: ["״אַפּ־כּלים"]),
+        .library(name: "״אַרגומענט־צעגלידערער", targets: ["״אַרגומענט־צעגלידערער"]),
+        // The umbrella, kept until a task removes it with the locked checks that need it
+        // (docs/release.md §1.1, choice C3; docs/bibliotek-generator.md §8.3).
         .library(name: "ביבליאָטעק", targets: ["ביבליאָטעק"]),
     ],
     dependencies: [
