@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (2/**28**) | (2/**12**) | (1/**8**) | (5/**48**) |
+| checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(12/**127**)* | *(2/**30**)* | *(2/**18**)* | *(16/**175**)* |
+| *All* | *(12/**127**)* | *(2/**31**)* | *(2/**18**)* | *(16/**176**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0175 by `tools/decisions_table.py`.
-In effect: 133 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0176 by `tools/decisions_table.py`.
+In effect: 134 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5959,3 +5959,29 @@ In effect: 133 fully, 33 partly, 9 not.
      Yiddish; SwiftData's member attributes lose their metadata, shown by a run; a wrapped
      method inside `#Predicate` is refused by the macro, two wrapped properties crash in
      SwiftData) and stay open until task 0227 lands, which removes their reducible part.
+
+## D-0176 — Release: the privacy scan allows the copyright holder's name on two lines of the root `LICENSE.md`; reviewed lock change
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), carrying out the user's ruling of 2026-12-16 (the license file is theirs and public), on the review named below
+- **Reviewed by:** rev-wr7, independent of the implementer; `evidence/WR/wr7-review.md` (`VERDICT: APPROVE WITH CHANGES`; the reviewer's corrected diff is applied as written)
+- **Tasks:** tasks/0192-*.md
+- **Record:**
+  1. **The allowance.** In the file at exactly `LICENSE.md` under the scan's `--root`, the
+     git user's full name is accepted on a line that is entirely the copyright notice or
+     entirely the definition of the copyright holder. An email address, a home path, a
+     part of the name, the name on any other line or in any other file (a license in a
+     subdirectory, a look-alike name, a symbolic link) are refused as before; without
+     `--root` nothing is allowed.
+  2. **Locked files replaced (two):** `scripts/release/privacy-scan.py` and
+     `scripts/release/checks/WR.7.sh`. In WR.7 only `--root` is new; the scanned path stays
+     the whole unpacked directory (the review's finding 1: the first proposal narrowed the
+     path, so a file beside the release directory in the tarball would have gone
+     unscanned). Added: `scripts/release/privacy-scan-selftest.sh`, 31 cases with a made-up
+     name (the review's finding 2: one case passed for the wrong reason and a mutant that
+     ignored `--root` survived; corrected).
+  3. **Result.** WR.7 passes again; WR.5 and WR.6 pass. Nothing was published.

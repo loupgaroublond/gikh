@@ -208,7 +208,6 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | t0227-tests (sonnet) | W11: tests first for Yiddish declarations of five macros (task 0227) | `.worktrees/t0227` | 2026-12-16 |
-| wr7 (sonnet) | release: a narrow allowance of the privacy scan for the copyright line of `LICENSE.md`, as a proposed lock change (check WR.7 fails) | `.worktrees/wr7` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -278,14 +277,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (2/**28**) | (2/**12**) | (1/**8**) | (5/**48**) |
+| checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(12/**127**)* | *(2/**30**)* | *(2/**18**)* | *(16/**175**)* |
+| *All* | *(12/**127**)* | *(2/**31**)* | *(2/**18**)* | *(16/**176**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0175 by `tools/decisions_table.py`.
-In effect: 133 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0176 by `tools/decisions_table.py`.
+In effect: 134 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
