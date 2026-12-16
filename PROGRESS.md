@@ -164,6 +164,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-16T06:40Z | 126 | 166 | 76 % | W00.3 passes again (the mixed commit split). The release work, part 2 of the spelling pass and the fix of task 0204 are merged (D-0164, D-0165); none of them is one of the 166 checks |
 | 2026-12-16T09:10Z | 137 | 166 | 83 % | W09a.2 to W09e.2 and W09a.3 to W09e.3 pass on fresh evidence of the English originals (lock change D-0166; the four screenshots looked at by the orchestrator); W09e.5 passes (task 0150). Open in W09: 18 |
 | 2026-12-16T10:05Z | 138 | 166 | 83 % | W09a.9 passes (the cli's expected transcript and transcript script in the new spelling). The suite has no failing test (D-0167). Open in W09: 17 |
+| 2026-12-16T10:35Z | 137 | 166 | 83 % | Correction: W08.1 fails since task 0150 reworded a comment of the viewer's original without the matching golden of W08.1 (found by the review of task 0154, `evidence/W09/0154-review.md`). The fix goes with the lock change of task 0154 |
 
 ## English fallbacks left in the example apps
 
