@@ -1,0 +1,6 @@
+program	result	product	seconds	plugin_outputs	sources_sha256
+cli	succeeded	executable:cli	63	12	3b80b7f7fd8b13f78d92f4654b37cd5b21d4e8be9139920c97224fde86062835
+recipes	succeeded	app:recipes.app	58	10	d8b5f30fea54323564df5f9b78c84e01982b845c530d53f42dc6eb035ec63657
+charts	succeeded	app:charts.app	50	11	f6960191c8d2ab182d71c9238bb1a03dd0525b9dd0fcb16fc56506ed7f4cd7ca
+library	succeeded	app:library.app	48	12	5c8bd8e13685cea16b363631d6ebca3deb3ee396d4f237e4c84a33a540f9f07b
+viewer	succeeded	app:viewer.app	47	10	d052a4f27f59a07bef91462cce665bde747f0ea583c1650b1ff4ab9615ff5753

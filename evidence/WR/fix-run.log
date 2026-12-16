@@ -1,0 +1,35 @@
+# Runs of the fix lane (paths with ~ for the home directory)
+
+## scripts/release/collect-acceptance.sh ~/gikh-acceptance-20261215-191922 (with the clean rebuild)
+```
+rebuilt cli: succeeded (executable:cli, 63s, 12 plugin outputs)
+rebuilt recipes: succeeded (app:recipes.app, 58s, 10 plugin outputs)
+rebuilt charts: succeeded (app:charts.app, 50s, 11 plugin outputs)
+rebuilt library: succeeded (app:library.app, 48s, 12 plugin outputs)
+rebuilt viewer: succeeded (app:viewer.app, 47s, 10 plugin outputs)
+privacy-scan.py: 49 file(s) scanned, nothing private found
+collected into evidence/WR/acceptance/:
+program	result	product	seconds	plugin_outputs	sources_sha256
+cli	succeeded	executable:cli	63	12	3b80b7f7fd8b13f78d92f4654b37cd5b21d4e8be9139920c97224fde86062835
+recipes	succeeded	app:recipes.app	58	10	d8b5f30fea54323564df5f9b78c84e01982b845c530d53f42dc6eb035ec63657
+charts	succeeded	app:charts.app	50	11	f6960191c8d2ab182d71c9238bb1a03dd0525b9dd0fcb16fc56506ed7f4cd7ca
+library	succeeded	app:library.app	48	12	5c8bd8e13685cea16b363631d6ebca3deb3ee396d4f237e4c84a33a540f9f07b
+viewer	succeeded	app:viewer.app	47	10	d052a4f27f59a07bef91462cce665bde747f0ea583c1650b1ff4ab9615ff5753
+STATUS (self-reported): DONE
+```
+
+## scripts/release/check.sh WR.5 WR.6
+```
+PASS WR.5: the public documents are fit to publish: install.
+PASS WR.6: the acceptance run succeeded: the five programs, 
+program	occurrences	names
+cli	22	Never customLong customShort exit exitCode for fullMessage isSuccess main parseAsRoot run standardError write
+recipes	2	bottom sidebar
+charts	0	
+library	109	Author Book Tag active author autosaveEnabled birthYear books isFavorite modelContainer name onDeleteCommand pageCount perform publicationDate rating removeAllActions scenePhase search status summary tags text
+viewer	13	NSColor NSEvent autoresizingMask filenameExtension length location maxSize mouseDown textColor width with
+
+rebuilt from the committed .gikh sources: cli (12 plugin outputs), recipes (10 plugin outputs), charts (11 plugin outputs), library (12 plugin outputs), viewer (10 plugin outputs)
+brew: gikh 0.1.0 from gikh-local/gikh, installed 2026-12-16T03:24:15Z; 5 transcript(s), no reads of the repository or the checkout's Examples
+the acceptance run built the five programs from .gikh sources with the released toolchain
+```

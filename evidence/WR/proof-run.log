@@ -22,11 +22,11 @@ proof-build.sh: xcode, package by path: ~/Documents/Projects/gikh/.worktrees/wr
 xcodegen generate: ok; xcodebuild build: BUILD SUCCEEDED; product: ״צאָל־אַפּ.app (1.0M)
 
 ## full output of WR.4
-local release 0.1.0 in /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release
+local release 0.1.0 in $TMPDIR/tmp.cmGqV12ERm/release
 VERSION='0.1.0'
-PACKAGE_URL='file:///private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/gikh.git'
-TARBALL_URL='file:///private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/gikh-0.1.0.tar.gz'
-TAP_URL='/private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/homebrew-gikh'
+PACKAGE_URL='file://$TMPDIR/tmp.cmGqV12ERm/release/gikh.git'
+TARBALL_URL='file://$TMPDIR/tmp.cmGqV12ERm/release/gikh-0.1.0.tar.gz'
+TAP_URL='$TMPDIR/tmp.cmGqV12ERm/release/homebrew-gikh'
 ==> Tapping gikh-wrcheck/gikh
 Cloning into '/opt/homebrew/Library/Taps/gikh-wrcheck/homebrew-gikh'...
 done.
@@ -48,13 +48,13 @@ to-yiddish then to-english gives the file back, byte for byte
 + brew test gikh-wrcheck/gikh/gikh
 brew test: passed
 docs/install.md renders with no token left
-proof-build.sh: swiftpm, package by url: file:///private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/gikh.git (from 0.1.0)
+proof-build.sh: swiftpm, package by url: file://$TMPDIR/tmp.cmGqV12ERm/release/gikh.git (from 0.1.0)
 apple 2
 pear 1
 plum 1
 ok
 swift build: ok; swift run hello: the expected output; implicit imports: plugins/outputs/swiftpm/hello/destination/GikhPlugin/_GikhImplicitImports.swift
-proof-build.sh: xcode, package by url: file:///private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/gikh.git (from 0.1.0)
+proof-build.sh: xcode, package by url: file://$TMPDIR/tmp.cmGqV12ERm/release/gikh.git (from 0.1.0)
 xcodegen generate: ok; xcodebuild build: BUILD SUCCEEDED; product: ״צאָל־אַפּ.app (1.0M)
 installed by brew from a local tap; the released package builds both proofs by URL
 

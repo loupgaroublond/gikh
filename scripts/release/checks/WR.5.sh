@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# name: the public documents are fit to publish: install.md renders with no token left and names only wrapper products that exist; the acceptance spec has no Yiddish, no example file names and no repository paths; no WR file holds a home-directory path
+# name: the public documents are fit to publish: install.md renders with no token left and names only wrapper products that exist; the acceptance spec has no Yiddish, no example file names and no repository paths; no WR file holds anything private (scripts/release/privacy-scan.py: account name, home path, git name or email, host name, email addresses, UUIDs, per-user temporary paths)
 set -u
 fail() { echo "$1"; exit 1; }
 ROOT="${GIKH_ROOT:?GIKH_ROOT is not set}"
@@ -35,21 +35,14 @@ for app in os.listdir(os.path.join(root, "Examples")):
 for s in sorted(s for s in stems if sum(c.isupper() for c in s) >= 2):  # compound names, not plain words
     if re.search(r"\b%s\b" % re.escape(s), spec):
         problems.append("the spec names the example source file %s" % s)
-home = re.compile(r"/(?:Users|home)/[A-Za-z0-9._-]+/")
-for top in ["docs/release.md", "docs/install.md", "docs/release-acceptance-spec.md", "release", "scripts/release", "evidence/WR"]:
-    path = os.path.join(root, top)
-    files = [path] if os.path.isfile(path) else [os.path.join(a, b) for a, _, bs in os.walk(path) for b in bs]
-    for f in files:
-        try:
-            t = open(f, encoding="utf-8").read()
-        except (UnicodeDecodeError, OSError):
-            continue
-        for m in home.finditer(t):
-            problems.append("%s holds a home-directory path (%s)" % (os.path.relpath(f, root), m.group(0)))
-            break
 for p in problems:
     print(p)
 if problems:
     sys.exit("%d problem(s)" % len(problems))
-print("install.md renders; it names the %d wrapper products and nothing else; the spec is clean; no home paths" % len(modules))
+print("install.md renders; it names the %d wrapper products and nothing else; the spec is clean" % len(modules))
 PYTHON
+[ $? -eq 0 ] || exit 1
+# Nothing private in any public WR file (account name, home path, git name or email, host name,
+# emails, UUIDs, per-user temporary paths): the deny list of privacy-scan.py.
+cd "$ROOT" || exit 1
+python3 -I scripts/release/privacy-scan.py --root "$ROOT" docs/release.md docs/install.md docs/release-acceptance-spec.md release scripts/release evidence/WR || fail "a public WR file holds private data"
