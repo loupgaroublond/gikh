@@ -364,6 +364,23 @@ index 0000000..5286bc4
 +    formatter.locale = Locale(identifier: "yi")
 +    formatter.locale = Locale(identifier: "yi")
 +}
+diff --git a/scripts/examples/fixtures/known-differences/newkinds.txt b/scripts/examples/fixtures/known-differences/newkinds.txt
+new file mode 100644
+index 0000000..6b06cb3
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/newkinds.txt
+@@ -0,0 +1,11 @@
++# (c) the kinds FORWARDED-AUTOCLOSURE and CGFLOAT-DOUBLE are listable (rulings on task 0184): PASS
++at: Main:3
++text: func load(_ name: String) -> String? {
++C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, default: @autoclosure () -> B) -> B
++reason: fixture
++
++at: Main:7
++text: return String(data: Data(), encoding: .utf8)
++C: CGFLOAT-DOUBLE: #CGFloat.native
++C: CGFLOAT-DOUBLE: #CGFloat.native
++reason: fixture
 diff --git a/scripts/examples/fixtures/known-differences/report-moved.txt b/scripts/examples/fixtures/known-differences/report-moved.txt
 new file mode 100644
 index 0000000..51c1f7d
@@ -381,6 +398,19 @@ index 0000000..51c1f7d
 +Main:15: differs
 +    Mode A only: (extension):Swift.Collection.count.getter : Swift.Int
 +    Mode C only: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++resolution: 30 references on 9 lines of Mode A compared (Mode C: 33)
+diff --git a/scripts/examples/fixtures/known-differences/report-newkinds.txt b/scripts/examples/fixtures/known-differences/report-newkinds.txt
+new file mode 100644
+index 0000000..88ad1c3
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/report-newkinds.txt
+@@ -0,0 +1,7 @@
++alignment: (a fixture: differences of the two kinds the orchestrator's rulings on task 0184 made listable)
++Main:3: differs
++    Mode C only: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, default: @autoclosure () -> B) -> B
++Main:7: differs
++    Mode C only: #CGFloat.native
++    Mode C only: #CGFloat.native
 +resolution: 30 references on 9 lines of Mode A compared (Mode C: 33)
 diff --git a/scripts/examples/fixtures/known-differences/report-none.txt b/scripts/examples/fixtures/known-differences/report-none.txt
 new file mode 100644
@@ -595,10 +625,10 @@ index 0000000..ee8b112
 +reason: planted (self-test)
 diff --git a/scripts/examples/known-differences/charts.txt b/scripts/examples/known-differences/charts.txt
 new file mode 100644
-index 0000000..02fc775
+index 0000000..a0bda6b
 --- /dev/null
 +++ b/scripts/examples/known-differences/charts.txt
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,34 @@
 +# Known differences of Examples/charts for W09c.11 (task 0184). Read by scripts/examples/known_differences.py,
 +# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
 +# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
@@ -628,12 +658,17 @@ index 0000000..02fc775
 +A: WITNESS-DISPATCH: Swift.Double.sign.getter : Swift.FloatingPointSign
 +C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
 +reason: As line 49, with `.up`: `Double`'s `round(_:)` reached through the `FloatingPoint` witness, `Double.sign` inlined in the witness's serialized body; bit-identical results (evidence/W09/0184-repro, R2).
++
++at: WeatherStore:75
++text: return Condition.allCases.map { ConditionCount(condition: $0, count: counts[$0, default: 0]) }
++C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
++reason: The wrapper subscript `subscript(_:געװײנטלעך:)` forwards its `@autoclosure` default with `self[key, default: defaultValue()]` (in `get`, `set` and, since task 0158, `_modify`), which makes a closure of its own that calls the app's; after inlining Mode C references it, Mode A does not. The original reached is the same (`Dictionary.subscript(_:default:)`, its getter). Reproduced (evidence/W09/0184-repro, R1): English and Yiddish give the same dictionary, the same reads and the same 2 calls of the default, once per missing key and never for a present one.
 diff --git a/scripts/examples/known-differences/cli.txt b/scripts/examples/known-differences/cli.txt
 new file mode 100644
-index 0000000..b28da31
+index 0000000..584e3db
 --- /dev/null
 +++ b/scripts/examples/known-differences/cli.txt
-@@ -0,0 +1,96 @@
+@@ -0,0 +1,101 @@
 +# Known differences of Examples/cli for W09a.11 (task 0184). Read by scripts/examples/known_differences.py,
 +# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
 +# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
@@ -730,6 +765,11 @@ index 0000000..b28da31
 +C: WITNESS-DISPATCH: #Substring._slice
 +C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
 +reason: `$0.צאָל` on a `Substring`: there is no `Substring` wrapper, so the app uses the library's `Collection.צאָל`, whose body calls the requirement `count` through the witness table; devirtualised, the witness's body shows (`Substring._slice`, `Slice` indices, `Substring.distance(from:to:)`). Mode A binds statically to the default `Collection.count`. A conformance's witness is what the requirement means for the type; reproduced equal on every word of a mixed string (evidence/W09/0184-repro, R4).
++
++at: TextStatistics:72
++text: result[item, default: 0] += 1
++C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.modify : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
++reason: The wrapper subscript `subscript(_:געװײנטלעך:)` forwards its `@autoclosure` default with `self[key, default: defaultValue()]` (in `get`, `set` and, since task 0158, `_modify`), which makes a closure of its own that calls the app's; after inlining Mode C references it, Mode A does not. The original reached is the same (`Dictionary.subscript(_:default:)`, its `modify` accessor). Reproduced (evidence/W09/0184-repro, R1): English and Yiddish give the same dictionary, the same reads and the same 2 calls of the default, once per missing key and never for a present one.
 diff --git a/scripts/examples/known-differences/swiftdata.txt b/scripts/examples/known-differences/swiftdata.txt
 new file mode 100644
 index 0000000..7db4d3d
@@ -746,15 +786,31 @@ index 0000000..7db4d3d
 +reason: `Author?.some(author)` through the generic wrapper `Optional.עפּעס` builds the value in memory (init_enum_data_addr + inject_enum_addr, counted as one more `#Optional.some`); Mode A builds it with one `enum` instruction. The same `View.tag(_:includeOptional:)` gets the same `.some(author)`.
 diff --git a/scripts/examples/known-differences/swiftui.txt b/scripts/examples/known-differences/swiftui.txt
 new file mode 100644
-index 0000000..ac31a58
+index 0000000..b3dff80
 --- /dev/null
 +++ b/scripts/examples/known-differences/swiftui.txt
-@@ -0,0 +1,5 @@
+@@ -0,0 +1,21 @@
 +# Known differences of Examples/swiftui for W09b.11 (task 0184). Read by scripts/examples/known_differences.py,
 +# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
 +# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
 +
-+# (no entry)
++at: Styling:101
++text: path.move(to: CGPoint(x: bounds.midX, y: bounds.minY))
++C: CGFLOAT-DOUBLE: #CGFloat.native
++C: CGFLOAT-DOUBLE: #CGFloat.native
++reason: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and reaches Foundation's `CGPoint.init(x: Double, y: Double)` through the Double wrapper; Mode A calls the memberwise initialiser. `CGFloat.NativeType` is `Double`, the conversion is a field projection. Reproduced bit-identical for 81 points incl. ±0, NaN payloads, ±infinity, subnormals (evidence/W09/0184-repro, R3). Follow-up: a CGFloat wrapper in the generator (orchestrator's task); task 0185 empties the list.
++
++at: Styling:102
++text: path.addQuadCurve(to: CGPoint(x: bounds.midX, y: bounds.maxY),
++C: CGFLOAT-DOUBLE: #CGFloat.native
++C: CGFLOAT-DOUBLE: #CGFloat.native
++reason: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and reaches Foundation's `CGPoint.init(x: Double, y: Double)` through the Double wrapper; Mode A calls the memberwise initialiser. `CGFloat.NativeType` is `Double`, the conversion is a field projection. Reproduced bit-identical for 81 points incl. ±0, NaN payloads, ±infinity, subnormals (evidence/W09/0184-repro, R3). Follow-up: a CGFloat wrapper in the generator (orchestrator's task); task 0185 empties the list.
++
++at: Styling:104
++text: path.addQuadCurve(to: CGPoint(x: bounds.midX, y: bounds.minY),
++C: CGFLOAT-DOUBLE: #CGFloat.native
++C: CGFLOAT-DOUBLE: #CGFloat.native
++reason: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and reaches Foundation's `CGPoint.init(x: Double, y: Double)` through the Double wrapper; Mode A calls the memberwise initialiser. `CGFloat.NativeType` is `Double`, the conversion is a field projection. Reproduced bit-identical for 81 points incl. ±0, NaN payloads, ±infinity, subnormals (evidence/W09/0184-repro, R3). Follow-up: a CGFloat wrapper in the generator (orchestrator's task); task 0185 empties the list.
 diff --git a/scripts/examples/known-differences/viewer.txt b/scripts/examples/known-differences/viewer.txt
 new file mode 100644
 index 0000000..55cc0b2
@@ -820,10 +876,10 @@ index 0000000..55cc0b2
 +reason: The wrapper's `value` parameter is `Any`, so Mode C converts the `NSFont` with `_bridgeAnythingToObjectiveC` before the same `NSMutableAttributedString.addAttribute(_:value:range:)`; for a class instance that returns the same object.
 diff --git a/scripts/examples/known_differences.py b/scripts/examples/known_differences.py
 new file mode 100644
-index 0000000..5d4b44a
+index 0000000..bd5c218
 --- /dev/null
 +++ b/scripts/examples/known_differences.py
-@@ -0,0 +1,248 @@
+@@ -0,0 +1,252 @@
 +# name: W09x.11: the reviewed known-differences list of an app (task 0184), read and matched
 +# W09x.11 (docs/w09-test-plan.md §2.2) passes when every differing line is in the app's reviewed list and
 +# no entry of the list is stale (the user's decision of 2026-12-06, task 0184; the diagnosis report's P6).
@@ -858,7 +914,9 @@ index 0000000..5d4b44a
 +import collections, os, re, sys
 +
 +# The kinds of evidence/W09/0147-0153-diagnosis-report.md §4 that may stay on a list (task 0184): the
-+# inlining artefacts, WITNESS-DISPATCH, and STATIC-ON-CONCRETE (none is left after task 0157).
++# inlining artefacts, WITNESS-DISPATCH, and STATIC-ON-CONCRETE (none is left after task 0157); and, by the
++# orchestrator's rulings on task 0184 (evidence/W09/0184-report.md §3), FORWARDED-AUTOCLOSURE and
++# CGFLOAT-DOUBLE. KEYPATH is not listable: another key path can change behaviour (task 0169).
 +KINDS = {
 +    "OPTIONAL": "a wrapper with an Optional parameter or result wraps, tests or unwraps a value the original passes as it is",
 +    "BRIDGE": "a wrapper parameter typed Any is bridged with _bridgeAnythingToObjectiveC",
@@ -867,6 +925,8 @@ index 0000000..5d4b44a
 +    "OBJC-INIT": "an imported allocating initialiser in Mode A is the allocation plus the same Objective-C initialiser in Mode C",
 +    "WITNESS-DISPATCH": "a protocol-level wrapper on a concrete type reaches the type's witness instead of the default Mode A binds to",
 +    "STATIC-ON-CONCRETE": "a static of a constrained protocol extension reached on the concrete type",
++    "FORWARDED-AUTOCLOSURE": "a wrapper forwards its @autoclosure argument to the original's @autoclosure parameter through a closure of its own",
++    "CGFLOAT-DOUBLE": "a CGFloat argument reaches the original through a wrapper taking Double (CGFloat.NativeType is Double)",
 +}
 +
 +def norm_text(s):
@@ -1074,15 +1134,15 @@ index 0000000..5d4b44a
 +    print("every differing line is on the known-differences list, and no entry is stale")
 diff --git a/scripts/examples/known_differences_selftest.py b/scripts/examples/known_differences_selftest.py
 new file mode 100644
-index 0000000..be88785
+index 0000000..e84b369
 --- /dev/null
 +++ b/scripts/examples/known_differences_selftest.py
-@@ -0,0 +1,107 @@
+@@ -0,0 +1,109 @@
 +# name: self-test of the known-differences list (known_differences.py) and of task 0184's name rules (sil_parity.py)
 +# Task 0184. Run:  python3 -I scripts/examples/known_differences_selftest.py
 +# Part 1 needs nothing but Python: a fixed report of differences (fixtures/known-differences/report.txt, in the
 +# format sil_parity.py prints) is checked against lists that (a) leave a differing line out, (b) hold a stale
-+# entry, (c) are exact, (d) list a line whose Mode C reference changed, (e) are malformed in seven ways; and
++# entry, (c) are exact, (d) list a line whose Mode C reference changed, (e) are malformed in seven ways (KEYPATH is not a listable kind); and
 +# against a Mode A whose lines moved (the identities hold). Part 2 compiles a made-up one-file app to
 +# canonical SIL (xcrun swiftc, as parity.sh does) and runs sil_parity.py itself: the own names of a `let` list
 +# and a generic parameter that differ only by translation are not differences; planted differences on such
@@ -1120,6 +1180,8 @@ index 0000000..be88785
 +       ["NOTE the entry at Main:5 matches line 8", "LISTED Main:15:", "3 listed"])
 +expect("(c) an empty list passes when nothing differs", kd("report-none.txt", "mode-a", "empty.txt"), 0,
 +       ["0 differing lines", "every differing line is on the known-differences list"])
++expect("(c) the kinds FORWARDED-AUTOCLOSURE and CGFLOAT-DOUBLE are listable", kd("report-newkinds.txt", "mode-a", "newkinds.txt"), 0,
++       ["LISTED Main:3:", "LISTED Main:7:", "CGFLOAT-DOUBLE 2", "FORWARDED-AUTOCLOSURE 1"])
 +expect("(a) an unlisted difference fails", kd("report.txt", "mode-a", "unlisted.txt"), 1,
 +       ["UNLISTED Main:6:", "1 differing lines are not on the known-differences list"])
 +expect("(a) an empty list fails when lines differ", kd("report.txt", "mode-a", "empty.txt"), 1,

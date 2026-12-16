@@ -13,12 +13,14 @@ proposed under `evidence/W09/0184-proposed-lock-change/`. `python3 -I scripts/te
   (`SectionCard<Content: View>`) is not read as declared, so its translation is not joined to it. Fixed by a
   two-line-of-intent helper rule in the same proposed lock change, with fixtures showing a planted difference
   on such a line is still reported.
-- **6 lines are FINDINGS** (no listable kind) and are left off the lists, so W09a.11, W09b.11 and W09c.11 still fail
-  with the patch: the forwarded autoclosure of the `Dictionary` default subscript (cli 1, charts 1), the CGPoint
-  initialiser reached through `Double` (swiftui 3), the key path `\.צאָל` (charts 1, task 0169). None changes what
-  the apps do (reproduced); one (the key path) can change behaviour in other programs.
-- Trial with the patch (scratch copy): **W09d.11, W09e.11, W09b.12, W09.14 PASS; W09a.11 1 unlisted, W09b.11 3
-  unlisted, W09c.11 2 unlisted**, nothing stale, nothing changed.
+- **6 lines were FINDINGS** (no listable kind): the forwarded autoclosure of the `Dictionary` default subscript (cli 1,
+  charts 1), the CGPoint initialiser reached through `Double` (swiftui 3), the key path `\.צאָל` (charts 1, task 0169).
+  None changes what the apps do (reproduced); the key path can change behaviour in other programs.
+- **Rulings of the orchestrator (tentative, for DECISIONS.md with the lock change; section 7):** FORWARDED-AUTOCLOSURE
+  and CGFLOAT-DOUBLE become listable kinds and their 5 lines are listed; the KEYPATH line stays unlisted until task
+  0169; rules N1 and N2 are accepted; the self-test keeps the ID W09.14.
+- Trial with the amended patch (scratch copy): **W09a.11, W09b.11, W09d.11, W09e.11, W09b.12, W09.14 PASS; W09c.11
+  FAIL with exactly one unlisted line (WeatherStore:74, KEYPATH)**; nothing stale, nothing changed.
 
 ## 1. The six checks at the parent
 
@@ -101,8 +103,9 @@ Reproductions: `evidence/W09/0184-repro/main.swift` (built against the workspace
 | 37 | `<Content where Content : View> SectionCard<Content>: View` "exists only in Mode A" | GENERIC-PARAM (helper) | the same conformance: C's table is `<״אינהאַלט where ״אינהאַלט : View> ״אָפּטײל־קאַרטל<״אינהאַלט>: View`, with the same four entries (`_makeView`, `_makeViewList`, `_viewListCount`, `body.getter`, all the conformance's own witness thunks) and the same associated type (the opaque `body`). The helper joins the app's own names but does not read a generic parameter as declared, so `Content` and `״אינהאַלט` stay apart and the header differs. Nothing is missing in Mode C. Removed by rule N2 |
 | 38 | `<״אינהאַלט …> SectionCard<״אינהאַלט>: View` "exists only in Mode C" | GENERIC-PARAM (helper) | the other side of 37 |
 
-Totals: listed 23 lines (cli 12, charts 2, swiftdata 1, viewer 8); helper artefact 7 lines + 2 witness items; findings
-6 lines.
+Totals as first classified: listed 23 lines (cli 12, charts 2, swiftdata 1, viewer 8); helper artefact 7 lines + 2
+witness items; findings 6 lines. After the rulings (section 7): listed 28 lines (cli 13, swiftui 3, charts 3,
+swiftdata 1, viewer 8); helper artefact as before; unlisted 1 line (charts WeatherStore:74).
 
 ## 3. Findings
 
@@ -158,12 +161,12 @@ on it until task 0169 closes it.
 
 `evidence/W09/0184-proposed-lock-change/lock-change.patch`, applies to `d4795e49` with `git apply` (checked with
 `git apply --check` in the workspace, and applied to a copy of `scripts/`: the result is identical to the trial
-tree). Not applied here. 40 files, all under `scripts/`:
+tree). Not applied here. 42 files, all under `scripts/`:
 
 | file | what |
 |---|---|
 | `scripts/examples/known_differences.py` (new) | reads a list, matches it against the differences, prints LISTED / UNLISTED / CHANGED / STALE / MALFORMED; also `check <report> <Mode A dir> <list>` standalone |
-| `scripts/examples/known-differences/<app>.txt` (new, 5) | the lists: cli 12 entries, charts 2, swiftdata 1, viewer 8, swiftui none (copies in `known-differences/` next to the patch) |
+| `scripts/examples/known-differences/<app>.txt` (new, 5) | the lists: cli 13 entries, swiftui 3, charts 3, swiftdata 1, viewer 8 (copies in `known-differences/` next to the patch) |
 | `scripts/examples/sil_parity.py` | `--known <list>` (resolution only); rules N1 and N2 in `declared_names`; the final line says how many lines were listed |
 | `scripts/examples/parity.sh` | passes `--known scripts/examples/known-differences/$APP.txt` for W09x.11; a missing list fails the check; the pass line says "except N lines that the reviewed known-differences list names exactly" |
 | `scripts/checks/W09a.11.sh` … `W09e.11.sh` | the `# name:` line says "except the lines its reviewed known-differences list names exactly" |
@@ -183,7 +186,8 @@ the check regenerates and it reads as Swift.
 reference of the line's "Mode A only" / "Mode C only" (as the report prints it, repeated as often as it occurs),
 `reason:` (required). The kind is per reference, because one line can hold several kinds (cli FileLoader:47 is LINE +
 OPTIONAL + AUTO-LOC). Only the kinds of task 0184 may be written (OPTIONAL, BRIDGE, AUTO-LOC, LINE, OBJC-INIT,
-WITNESS-DISPATCH, STATIC-ON-CONCRETE); another kind is MALFORMED, so a new kind needs a lock change of
+WITNESS-DISPATCH, STATIC-ON-CONCRETE) and, by the rulings, FORWARDED-AUTOCLOSURE and CGFLOAT-DOUBLE; another kind
+(KEYPATH among them) is MALFORMED, so a new kind needs a lock change of
 `known_differences.py`.
 
 **What fails.** UNLISTED (a differing line no entry names), CHANGED (an entry's references are not exactly the
@@ -209,9 +213,10 @@ helper's reading, not in Mode C, and the entry would have to be renewed whenever
 For the inlining artefacts (P5) I prefer the list, as the lead asked: each P5 rule widens what the helper ignores for
 every app.
 
-**Tests (written first).** `known_differences_selftest.py`, 26 cases:
+**Tests (written first).** `known_differences_selftest.py`, 27 cases:
 part 1 (Python only, a fixed report of differences against `fixtures/known-differences/`): (c) exact list passes;
-(c) exact list passes after three unrelated lines moved every listed line (identity holds, NOTE printed); (c) an empty
+(c) exact list passes after three unrelated lines moved every listed line (identity holds, NOTE printed); (c) the two
+kinds of the rulings are listable; (c) an empty
 list passes when nothing differs; (a) one line unlisted fails; (a) empty list with differences fails; (b) a stale
 entry for a line that does not differ, and one for a line that does not exist, fail; (d) a listed line whose Mode C
 references changed (a `.some` where the list says `.none`) fails; (e) seven malformed lists and a missing list fail.
@@ -223,45 +228,61 @@ conformance with a translated generic parameter is still reported; with `--known
 (a) unlisted, (b) stale (the planted list against the clean Mode C), (d) changed, (e) malformed fail, an empty list
 with no differences passes, and `--known` in witness mode is refused.
 
-Red: the self-test against the unpatched `scripts/examples` (test files added only): **25 of 26 cases fail**; the
+Red: the self-test against the unpatched `scripts/examples` (test files added only): **26 of 27 cases fail**; the
 one that passes is the planted missing conformance (the unpatched helper reports it too, as it should). Green with
-the patch: **26 of 26**. While writing N2 I first broke the `case a, b` reader (a block moved into the wrong branch);
+the patch: **27 of 27**. While writing N2 I first broke the `case a, b` reader (a block moved into the wrong branch);
 the trial showed swiftdata at 10 unlisted lines, the regression case was added, and it fails on that broken version
 (checked) and passes on the patch.
 
-## 5. Trial
+## 5. Trial (after the rulings)
 
 `evidence/W09/0184-proposed-lock-change/trial.log` and `trial/<ID>/` (full logs and reports). A scratch copy of the
-workspace with the patch's changes, a throw-away git repository so that `check.sh` can fingerprint it, `.build`
-cloned and rebuilt (`swift build -Xswiftc -warnings-as-errors`: complete); each check as in step 1. LOCK and
-LOCK-AFTER fail there by construction (locked files changed, manifest not updated).
+workspace with the amended patch applied by `git apply`, a throw-away git repository so that `check.sh` can
+fingerprint it, `.build` cloned and rebuilt (`swift build -Xswiftc -warnings-as-errors`: complete); each check as
+in step 1. LOCK and LOCK-AFTER fail there by construction (locked files changed, manifest not updated). The patch
+applied to a copy of the workspace's `scripts/` gives exactly the trial's `scripts/` (`diff -r`).
 
-| check | before | with the patch | differing | listed | unlisted (findings) | changed | stale |
+| check | before | with the patch | differing | listed | unlisted | changed | stale |
 |---|---|---|---|---|---|---|---|
-| W09a.11 cli | FAIL 13 | **FAIL** | 13 | 12 | 1 (TextStatistics:72) | 0 | 0 |
-| W09b.11 swiftui | FAIL 3 | **FAIL** | 3 | 0 | 3 (Styling:101, 102, 104) | 0 | 0 |
-| W09c.11 charts | FAIL 11 | **FAIL** | 4 (N1 removes 7) | 2 | 2 (WeatherStore:74, 75) | 0 | 0 |
+| W09a.11 cli | FAIL 13 | **PASS** | 13 | 13 | 0 | 0 | 0 |
+| W09b.11 swiftui | FAIL 3 | **PASS** | 3 | 3 | 0 | 0 | 0 |
+| W09c.11 charts | FAIL 11 | **FAIL** | 4 (N1 removes 7) | 3 | 1 (WeatherStore:74, KEYPATH) | 0 | 0 |
 | W09d.11 swiftdata | FAIL 1 | **PASS** | 1 | 1 | 0 | 0 | 0 |
 | W09e.11 viewer | FAIL 8 | **PASS** | 8 | 8 | 0 | 0 | 0 |
 | W09b.12 swiftui | FAIL 2 | **PASS** | 0 (N2) | — | — | — | — |
-| W09.14 (self-test) | — | **PASS** | 26/26 cases | | | | |
+| W09.14 (self-test) | — | **PASS** | 27/27 cases | | | | |
 
-Also on the real viewer report (`known_differences.py check`): the proposed list exit 0; with one entry removed
-UNLISTED, exit 1; with an entry added for an equal line STALE, exit 1; with one `.none` of FileTree:24 written as
-`.some` CHANGED, exit 1.
+This is the result the orchestrator expected. Also on the real viewer report (`known_differences.py check`): the
+proposed list exit 0; with one entry removed UNLISTED, exit 1; with an entry added for an equal line STALE, exit 1;
+with one `.none` of FileTree:24 written as `.some` CHANGED, exit 1.
 
-With decisions on the findings: listing FORWARDED-AUTOCLOSURE (option 3.1 a) would make W09a.11 pass; W09b.11 needs
-the `CGFloat` wrapper (or a listed kind); W09c.11 needs that and task 0169.
+(First trial, before the rulings: W09a.11 1 unlisted, W09b.11 3 unlisted, W09c.11 2 unlisted, the others as above.)
 
 ## 6. Not verified, incidents
 
 - The patched checks ran in a scratch copy, not through the orchestrator's lock commit; `Tests/tests.lock` is not
   updated by the patch.
-- The trial ran before the `# name:` lines of `W09a.11.sh` … `W09e.11.sh` were reworded (wording only).
 - Claims about why the stdlib's witness body has `Double.sign` inlined (serialized after optimisation) and why the
   wrapper's `_modify` creates a closure are read from the SIL, not from the compiler's or the stdlib's sources.
   The behaviour claims rest on the reproductions, which test values, not proofs.
-- `docs/w09-test-plan.md` §2.2 still describes W09x.11 as zero differences; not changed (not asked; the orchestrator
-  records D-xxxx).
+- `docs/w09-test-plan.md` §2.2 is corrected in its own commit (ruling 5) to say what W09x.11 now requires; it
+  describes the requirement as of the lock change, which is not applied yet.
 - No command was refused. No unexplained failure (nothing under `evidence/spurious/`). One scratch `__pycache__`
   (from my own import of the module outside the check) was deleted; the patch contains none.
+
+## 7. Rulings and the amendment
+
+The orchestrator's rulings on this report (tentative; they go into DECISIONS.md with the lock change):
+
+1. FORWARDED-AUTOCLOSURE becomes a listable kind (the default runs once and lazily in both modes). Listed: cli
+   TextStatistics:72, charts WeatherStore:75, each reason naming reproduction R1.
+2. CGFLOAT-DOUBLE becomes a listable kind for now (bit-identical results). Listed: swiftui Styling:101, 102, 104,
+   each reason naming R3 and the follow-up (a CGFloat wrapper in the generator, a task the orchestrator files).
+3. KEYPATH (charts WeatherStore:74) stays unlisted; W09c.11 fails until task 0169.
+4. Rules N1 and N2 are accepted as part of this lock change.
+5. The self-test keeps the ID W09.14; `docs/w09-test-plan.md` §2.2 is corrected in a separate commit.
+
+Amendment: `KINDS` in `known_differences.py` gains the two kinds (its header says why KEYPATH is not one); the lists of
+cli, swiftui and charts gain the 5 entries; the self-test gains the case "(c) the two kinds of the rulings are
+listable" (fixtures `report-newkinds.txt`, `newkinds.txt`); the KEYPATH malformed case stays and still fails.
+Patch, list copies, trial log and trial outputs are regenerated.

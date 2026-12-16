@@ -1,19 +1,18 @@
-# Task 0184: trial of the proposed lock change (evidence/W09/0184-proposed-lock-change/lock-change.patch)
-# Scratch copy of the workspace at d4795e49 (no .jj; a throw-away git repository so that check.sh can fingerprint it),
-# the patch's changes applied, .build cloned from the workspace and rebuilt: swift build -Xswiftc -warnings-as-errors.
+# Task 0184: trial of the proposed lock change (evidence/W09/0184-proposed-lock-change/lock-change.patch), after the orchestrator's rulings
+# Scratch copy of the workspace (no .jj; a throw-away git repository so that check.sh can fingerprint it), the patch applied
+# with git apply, .build cloned from the workspace and rebuilt: swift build -Xswiftc -warnings-as-errors.
 # Every check run as: NO_COLOR=1 GIKH_MODE_A_DIR=<main checkout>/.mode-a GIKH_EVIDENCE_OUT=<scratch> scripts/check.sh --only <ID>
-# In the scratch copy LOCK and LOCK-AFTER fail by construction (the locked files are changed and the manifest is not);
-# the orchestrator's lock commit updates Tests/tests.lock. Full outputs: trial/<ID>/.
-# The checks ran before the patch changed the `# name:` lines of W09a.11.sh … W09e.11.sh (wording only; "except the lines its
-# reviewed known-differences list names exactly"), so the PASS/FAIL lines below show the old names.
+# In the scratch copy LOCK and LOCK-AFTER fail by construction (locked files changed, manifest not updated); the
+# orchestrator's lock commit updates Tests/tests.lock. Full outputs: trial/<ID>/.
 
 ## build
-Build complete! (25.04 sec)
+Build complete! (21.16 sec)
 
 ## tests first: the self-test (W09.14) against the UNPATCHED helpers (the test files only, added to a copy of scripts/examples at d4795e49)
 FAIL (c) exact list passes (exit 2, expected 0; missing in the output: ['LISTED Main:5:', 'LISTED Main:6:', 'LISTED Main:12:', '3 listed', 'every differing line is on the known-differences list'])
 FAIL (c) exact list passes after unrelated lines moved the listed ones (exit 2, expected 0; missing in the output: ['NOTE the entry at Main:5 matches line 8', 'LISTED Main:15:', '3 listed'])
 FAIL (c) an empty list passes when nothing differs (exit 2, expected 0; missing in the output: ['0 differing lines', 'every differing line is on the known-differences list'])
+FAIL (c) the kinds FORWARDED-AUTOCLOSURE and CGFLOAT-DOUBLE are listable (exit 2, expected 0; missing in the output: ['LISTED Main:3:', 'LISTED Main:7:', 'CGFLOAT-DOUBLE 2', 'FORWARDED-AUTOCLOSURE 1'])
 FAIL (a) an unlisted difference fails (exit 2, expected 1; missing in the output: ['UNLISTED Main:6:', '1 differing lines are not on the known-differences list'])
 FAIL (a) an empty list fails when lines differ (exit 2, expected 1; missing in the output: ['UNLISTED Main:5:', 'UNLISTED Main:6:', 'UNLISTED Main:12:'])
 FAIL (b) a stale entry fails (line does not differ; line does not exist) (exit 2, expected 1; missing in the output: ['STALE Main:11', 'no longer differs', 'STALE Main:40', 'no longer exists in Mode A', '2 entries of the known-differences list are stale'])
@@ -37,12 +36,13 @@ FAIL --known, (d) Main:5 listed with another Mode C reference: fails (exit 1, ex
 FAIL --known, (e) malformed list: fails (exit 1, expected 1; missing in the output: ['MALFORMED', 'the known-differences list is malformed'])
 FAIL --known, an empty list and nothing differs: passes (exit 1, expected 0; missing in the output: ['Mode C resolves every reference as Mode A does'])
 FAIL --known is refused by the witness comparison (exit 1, expected 2; missing in the output: ['--known is read by the resolution comparison only'])
-25 self-test cases did not come out as expected
+26 self-test cases did not come out as expected
 
-## the self-test with the patch (W09.14)
+## the self-test with the patch
 ok   (c) exact list passes (exit 0, expected 0)
 ok   (c) exact list passes after unrelated lines moved the listed ones (exit 0, expected 0)
 ok   (c) an empty list passes when nothing differs (exit 0, expected 0)
+ok   (c) the kinds FORWARDED-AUTOCLOSURE and CGFLOAT-DOUBLE are listable (exit 0, expected 0)
 ok   (a) an unlisted difference fails (exit 1, expected 1)
 ok   (a) an empty list fails when lines differ (exit 1, expected 1)
 ok   (b) a stale entry fails (line does not differ; line does not exist) (exit 1, expected 1)
@@ -67,37 +67,33 @@ ok   --known, (e) malformed list: fails (exit 1, expected 1)
 ok   --known, an empty list and nothing differs: passes (exit 0, expected 0)
 ok   --known is refused by the witness comparison (exit 2, expected 2)
 every self-test case came out as expected
-PASS W09.14 the known-differences list of W09x.11 fails on an unlisted, a stale, a changed and a malformed entry and passes on an exact one, and the helper's name rules hide no planted difference (task 0184)
 
 ## W09a.11
-FAIL W09a.11 every reference in Examples/cli's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09a.11: 1 differing lines are not on the known-differences list; first: TextStatistics:72 (full log: .build/check-logs/W09a.11.log)
-UNLISTED TextStatistics:72: differs and is not on the known-differences list
-known differences: 13 differing lines, 12 listed (references by kind: AUTO-LOC 10, LINE 4, OPTIONAL 26, WITNESS-DISPATCH 5), 1 unlisted, 0 changed; 0 stale entries
-W09a.11: 1 differing lines are not on the known-differences list; first: TextStatistics:72
+PASS W09a.11 every reference in Examples/cli's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
+known differences: 13 differing lines, 13 listed (references by kind: AUTO-LOC 10, FORWARDED-AUTOCLOSURE 1, LINE 4, OPTIONAL 26, WITNESS-DISPATCH 5), 0 unlisted, 0 changed; 0 stale entries
+Mode C resolves every reference as Mode A does, except 13 lines that the reviewed known-differences list names exactly
+W09a.11: every reference of Examples/cli's Mode C reaches the declaration Mode A's reaches, line by line, except 13 lines that the reviewed known-differences list names exactly
 
 ## W09b.11
-FAIL W09b.11 every reference in Examples/swiftui's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09b.11: 3 differing lines are not on the known-differences list; first: Styling:101 (full log: .build/check-logs/W09b.11.log)
-UNLISTED Styling:101: differs and is not on the known-differences list
-UNLISTED Styling:102: differs and is not on the known-differences list
-UNLISTED Styling:104: differs and is not on the known-differences list
-known differences: 3 differing lines, 0 listed (references by kind: none), 3 unlisted, 0 changed; 0 stale entries
-W09b.11: 3 differing lines are not on the known-differences list; first: Styling:101
+PASS W09b.11 every reference in Examples/swiftui's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
+known differences: 3 differing lines, 3 listed (references by kind: CGFLOAT-DOUBLE 6), 0 unlisted, 0 changed; 0 stale entries
+Mode C resolves every reference as Mode A does, except 3 lines that the reviewed known-differences list names exactly
+W09b.11: every reference of Examples/swiftui's Mode C reaches the declaration Mode A's reaches, line by line, except 3 lines that the reviewed known-differences list names exactly
 
 ## W09c.11
-FAIL W09c.11 every reference in Examples/charts's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09c.11: 2 differing lines are not on the known-differences list; first: WeatherStore:74 (full log: .build/check-logs/W09c.11.log)
+FAIL W09c.11 every reference in Examples/charts's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184) — W09c.11: 1 differing lines are not on the known-differences list; first: WeatherStore:74 (full log: .build/check-logs/W09c.11.log)
 UNLISTED WeatherStore:74: differs and is not on the known-differences list
-UNLISTED WeatherStore:75: differs and is not on the known-differences list
-known differences: 4 differing lines, 2 listed (references by kind: WITNESS-DISPATCH 18), 2 unlisted, 0 changed; 0 stale entries
-W09c.11: 2 differing lines are not on the known-differences list; first: WeatherStore:74
+known differences: 4 differing lines, 3 listed (references by kind: FORWARDED-AUTOCLOSURE 1, WITNESS-DISPATCH 18), 1 unlisted, 0 changed; 0 stale entries
+W09c.11: 1 differing lines are not on the known-differences list; first: WeatherStore:74
 
 ## W09d.11
-PASS W09d.11 every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
+PASS W09d.11 every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
 known differences: 1 differing lines, 1 listed (references by kind: OPTIONAL 1), 0 unlisted, 0 changed; 0 stale entries
 Mode C resolves every reference as Mode A does, except 1 lines that the reviewed known-differences list names exactly
 W09d.11: every reference of Examples/swiftdata's Mode C reaches the declaration Mode A's reaches, line by line, except 1 lines that the reviewed known-differences list names exactly
 
 ## W09e.11
-PASS W09e.11 every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
+PASS W09e.11 every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
 known differences: 8 differing lines, 8 listed (references by kind: AUTO-LOC 1, BRIDGE 2, LINE 6, OBJC-INIT 7, OPTIONAL 6), 0 unlisted, 0 changed; 0 stale entries
 Mode C resolves every reference as Mode A does, except 8 lines that the reviewed known-differences list names exactly
 W09e.11: every reference of Examples/viewer's Mode C reaches the declaration Mode A's reaches, line by line, except 8 lines that the reviewed known-differences list names exactly
@@ -107,7 +103,10 @@ PASS W09b.12 every protocol requirement of Examples/swiftui is witnessed in Mode
 Mode C witnesses every requirement as Mode A does
 W09b.12: every protocol requirement of Examples/swiftui is witnessed in Mode C by the declaration that witnesses it in Mode A
 
-# known_differences.py check on the trial's W09e.11 report (viewer) with the proposed list and three spoiled copies
+## W09.14
+PASS W09.14 the known-differences list of W09x.11 fails on an unlisted, a stale, a changed and a malformed entry and passes on an exact one, and the helper's name rules hide no planted difference (task 0184)
+
+# known_differences.py check on the trial's W09e.11 report (viewer; Mode A from the main checkout's .mode-a, byte-identical to the check's regeneration) with the proposed list and three spoiled copies
 == list: viewer
 known differences: 8 differing lines, 8 listed (references by kind: AUTO-LOC 1, BRIDGE 2, LINE 6, OBJC-INIT 7, OPTIONAL 6), 0 unlisted, 0 changed; 0 stale entries
 every differing line is on the known-differences list, and no entry is stale

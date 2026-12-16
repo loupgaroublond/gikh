@@ -1,5 +1,5 @@
 alignment: 105 declared names of the app, 574 word pairs, 102 name classes; 10 lines whose token shapes differ between A and C
 witnesses: 33 witness tables, 137 entries in Mode A compared, 37 of them witnessed by the app's own declarations
 Mode C witnesses every requirement as Mode A does
-evidence: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/t0184/trial/W09b.12/swiftui/witnesses.txt
+evidence: <scratch>/trial/W09b.12/swiftui/witnesses.txt
 W09b.12: every protocol requirement of Examples/swiftui is witnessed in Mode C by the declaration that witnesses it in Mode A

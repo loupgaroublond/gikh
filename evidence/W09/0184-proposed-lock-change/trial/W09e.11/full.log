@@ -38,5 +38,5 @@ LISTED SourceTextView:79: The wrapper's `value` parameter is `Any`, so Mode C co
 LISTED SourceTextView:81: The wrapper's `value` parameter is `Any`, so Mode C converts the `NSFont` with `_bridgeAnythingToObjectiveC` before the same `NSMutableAttributedString.addAttribute(_:value:range:)`; for a class insta
 known differences: 8 differing lines, 8 listed (references by kind: AUTO-LOC 1, BRIDGE 2, LINE 6, OBJC-INIT 7, OPTIONAL 6), 0 unlisted, 0 changed; 0 stale entries
 Mode C resolves every reference as Mode A does, except 8 lines that the reviewed known-differences list names exactly
-evidence: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/t0184/trial/W09e.11/viewer/resolution-parity.txt
+evidence: <scratch>/trial/W09e.11/viewer/resolution-parity.txt
 W09e.11: every reference of Examples/viewer's Mode C reaches the declaration Mode A's reaches, line by line, except 8 lines that the reviewed known-differences list names exactly

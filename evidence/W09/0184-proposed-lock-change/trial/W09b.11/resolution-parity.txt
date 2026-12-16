@@ -10,7 +10,7 @@ Styling:104: differs
     Mode C only: #CGFloat.native
     Mode C only: #CGFloat.native
 resolution: 1178 references on 346 lines of Mode A compared (Mode C: 1184); default-argument references left out: A 100, C 36
-UNLISTED Styling:101: differs and is not on the known-differences list
-UNLISTED Styling:102: differs and is not on the known-differences list
-UNLISTED Styling:104: differs and is not on the known-differences list
-known differences: 3 differing lines, 0 listed (references by kind: none), 3 unlisted, 0 changed; 0 stale entries
+LISTED Styling:101: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and 
+LISTED Styling:102: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and 
+LISTED Styling:104: `ק״ג־פּונקט(איקס:איגרעק:)` with `CGFloat` arguments: there is no wrapper of the memberwise `CGPoint.init(x: CGFloat, y: CGFloat)`, so Mode C converts each argument to `Double` (`#CGFloat.native`) and 
+known differences: 3 differing lines, 3 listed (references by kind: CGFLOAT-DOUBLE 6), 0 unlisted, 0 changed; 0 stale entries

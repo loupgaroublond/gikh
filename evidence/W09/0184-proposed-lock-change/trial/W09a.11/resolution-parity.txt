@@ -72,5 +72,5 @@ LISTED FileLoader:49: The `nil` of this argument (`#Optional.none`) is on the ca
 LISTED PageFetcher:20: The original `URL.init(string:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses 
 LISTED PageFetcher:27: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mo
 LISTED TextStatistics:45: `$0.צאָל` on a `Substring`: there is no `Substring` wrapper, so the app uses the library's `Collection.צאָל`, whose body calls the requirement `count` through the witness table; devirtualised, the wit
-UNLISTED TextStatistics:72: differs and is not on the known-differences list
-known differences: 13 differing lines, 12 listed (references by kind: AUTO-LOC 10, LINE 4, OPTIONAL 26, WITNESS-DISPATCH 5), 1 unlisted, 0 changed; 0 stale entries
+LISTED TextStatistics:72: The wrapper subscript `subscript(_:געװײנטלעך:)` forwards its `@autoclosure` default with `self[key, default: defaultValue()]` (in `get`, `set` and, since task 0158, `_modify`), which makes a closure o
+known differences: 13 differing lines, 13 listed (references by kind: AUTO-LOC 10, FORWARDED-AUTOCLOSURE 1, LINE 4, OPTIONAL 26, WITNESS-DISPATCH 5), 0 unlisted, 0 changed; 0 stale entries

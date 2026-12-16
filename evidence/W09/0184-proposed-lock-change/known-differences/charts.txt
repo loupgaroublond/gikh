@@ -27,3 +27,8 @@ A: WITNESS-DISPATCH: #FloatingPointSign.plus!enumelt
 A: WITNESS-DISPATCH: Swift.Double.sign.getter : Swift.FloatingPointSign
 C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
 reason: As line 49, with `.up`: `Double`'s `round(_:)` reached through the `FloatingPoint` witness, `Double.sign` inlined in the witness's serialized body; bit-identical results (evidence/W09/0184-repro, R2).
+
+at: WeatherStore:75
+text: return Condition.allCases.map { ConditionCount(condition: $0, count: counts[$0, default: 0]) }
+C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
+reason: The wrapper subscript `subscript(_:געװײנטלעך:)` forwards its `@autoclosure` default with `self[key, default: defaultValue()]` (in `get`, `set` and, since task 0158, `_modify`), which makes a closure of its own that calls the app's; after inlining Mode C references it, Mode A does not. The original reached is the same (`Dictionary.subscript(_:default:)`, its getter). Reproduced (evidence/W09/0184-repro, R1): English and Yiddish give the same dictionary, the same reads and the same 2 calls of the default, once per missing key and never for a present one.

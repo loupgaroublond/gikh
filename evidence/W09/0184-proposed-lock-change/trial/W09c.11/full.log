@@ -30,8 +30,8 @@ WeatherStore:75: differs
 resolution: 1573 references on 315 lines of Mode A compared (Mode C: 1560); default-argument references left out: A 93, C 17
 LISTED WeatherStore:49: `.אָפּגעקײַלעכט(.אַראָפּ)` is the library's `FloatingPoint.rounded(_:)` wrapper used on a `Double`: Mode C reaches `Double`'s `round(_:)` through the `FloatingPoint` witness, Mode A binds to it static
 LISTED WeatherStore:50: As line 49, with `.up`: `Double`'s `round(_:)` reached through the `FloatingPoint` witness, `Double.sign` inlined in the witness's serialized body; bit-identical results (evidence/W09/0184-repro, R2).
+LISTED WeatherStore:75: The wrapper subscript `subscript(_:געװײנטלעך:)` forwards its `@autoclosure` default with `self[key, default: defaultValue()]` (in `get`, `set` and, since task 0158, `_modify`), which makes a closure o
 UNLISTED WeatherStore:74: differs and is not on the known-differences list
-UNLISTED WeatherStore:75: differs and is not on the known-differences list
-known differences: 4 differing lines, 2 listed (references by kind: WITNESS-DISPATCH 18), 2 unlisted, 0 changed; 0 stale entries
-2 differing lines are not on the known-differences list; first: WeatherStore:74
-W09c.11: 2 differing lines are not on the known-differences list; first: WeatherStore:74
+known differences: 4 differing lines, 3 listed (references by kind: FORWARDED-AUTOCLOSURE 1, WITNESS-DISPATCH 18), 1 unlisted, 0 changed; 0 stale entries
+1 differing lines are not on the known-differences list; first: WeatherStore:74
+W09c.11: 1 differing lines are not on the known-differences list; first: WeatherStore:74

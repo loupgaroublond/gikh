@@ -94,3 +94,8 @@ C: WITNESS-DISPATCH: #Slice._startIndex
 C: WITNESS-DISPATCH: #Substring._slice
 C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
 reason: `$0.צאָל` on a `Substring`: there is no `Substring` wrapper, so the app uses the library's `Collection.צאָל`, whose body calls the requirement `count` through the witness table; devirtualised, the witness's body shows (`Substring._slice`, `Slice` indices, `Substring.distance(from:to:)`). Mode A binds statically to the default `Collection.count`. A conformance's witness is what the requirement means for the type; reproduced equal on every word of a mixed string (evidence/W09/0184-repro, R4).
+
+at: TextStatistics:72
+text: result[item, default: 0] += 1
+C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.modify : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
+reason: The wrapper subscript `subscript(_:געװײנטלעך:)` forwards its `@autoclosure` default with `self[key, default: defaultValue()]` (in `get`, `set` and, since task 0158, `_modify`), which makes a closure of its own that calls the app's; after inlining Mode C references it, Mode A does not. The original reached is the same (`Dictionary.subscript(_:default:)`, its `modify` accessor). Reproduced (evidence/W09/0184-repro, R1): English and Yiddish give the same dictionary, the same reads and the same 2 calls of the default, once per missing key and never for a present one.
