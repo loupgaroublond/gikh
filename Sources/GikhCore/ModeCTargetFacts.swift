@@ -96,7 +96,8 @@ public struct TargetFacts: Hashable, Sendable {
     /// such a module is visible in every file of the target, so the label rule of
     /// docs/b-to-c.md §4.18 does not apply anywhere in the target (task 0211; D-0161 item 1).
     /// Unique, sorted by Unicode scalar values. Empty when the facts are scanned without
-    /// dictionary 2.
+    /// dictionary 2. The imports of the target's plain Swift files count too (`swiftFiles` of
+    /// ``scan(_:swiftFiles:dictionaries:)``, as written there; task 0213, D-0163 item 5).
     public var unknownImports: [String]
 
     public init(
@@ -130,7 +131,11 @@ public struct TargetFacts: Hashable, Sendable {
     public static let header = "gikh-target-facts 1"
 
     /// The prepass over every `.gikh` file of one target, `files` as (gikh path, Mode B text) in
-    /// the order given. Throws the first file's B→C error.
+    /// the order given, and the target's plain Swift files `swiftFiles` (English, or Mode C), which
+    /// give only their imports (task 0213, D-0163 item 5): such a file is compiled as it is, so
+    /// what it declares keeps its English names and labels, and a label restored by §4.18 names
+    /// it as the English program does; only a module it imports can bring a member that Mode C
+    /// would call in place of the one English calls. Throws the first `.gikh` file's B→C error.
     ///
     /// A renamed property is a `let`/`var` binding with an identifier pattern, declared directly
     /// in the body of a project struct, class, enum or actor T or of an extension of T, whose
@@ -139,7 +144,8 @@ public struct TargetFacts: Hashable, Sendable {
     /// declaration or in any of its extensions, in any file. A protocol that a file of the target
     /// declares is the program's own and gives nothing.
     public static func scan(
-        _ files: [(path: String, text: String)], dictionaries: ModeCDictionaries
+        _ files: [(path: String, text: String)], swiftFiles: [(path: String, text: String)] = [],
+        dictionaries: ModeCDictionaries
     ) throws(BToCError) -> TargetFacts {
         typealias Scalars = [Unicode.Scalar]
         struct Declared {
@@ -197,6 +203,9 @@ public struct TargetFacts: Hashable, Sendable {
                 if block.isStruct, !block.declaresInitializer { structsWithoutInitializer.append(block.path) }
             }
         }
+        for file in swiftFiles {
+            imports.formUnion(swiftImports(file.text).map { Array($0.unicodeScalars) })
+        }
 
         let index = RequirementIndex(dictionaries: dictionaries)
         var facts = TargetFacts()
@@ -252,6 +261,25 @@ public struct TargetFacts: Hashable, Sendable {
             }
             .map { OwnMember(kind: text($0[0]), signature: text($0[1])) }
         return facts
+    }
+
+    /// The modules a plain Swift file (English, or Mode C) imports, as written there: the first
+    /// component of the path of every `import`, also `@testable`, `import struct M.X`, `import
+    /// M.Sub` and inside any clause of `#if`, backticks removed. Unique, sorted by scalar values.
+    public static func swiftImports(_ text: String) -> [String] {
+        final class Imports: SyntaxVisitor {
+            var found = Set<[Unicode.Scalar]>()
+            override func visit(_ node: ImportDeclSyntax) -> SyntaxVisitorContinueKind {
+                if let first = node.path.first {
+                    let bare = DecoratedName(first.name.text).bare
+                    if !bare.isEmpty { found.insert(Array(bare.unicodeScalars)) }
+                }
+                return .skipChildren
+            }
+        }
+        let visitor = Imports(viewMode: .sourceAccurate)
+        visitor.walk(Parser.parse(source: text))
+        return visitor.found.sorted { $0.lexicographicallyPrecedes($1) }.map { String(String.UnicodeScalarView($0)) }
     }
 
     /// The file the build plugin writes and passes to every per-file command: UTF-8, `\n` line

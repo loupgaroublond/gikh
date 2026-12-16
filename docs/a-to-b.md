@@ -561,7 +561,8 @@ Mode B → B→C (W04) with the fallback table B→C would use (`--fallbacks`, B
 output path of the `.gikh` file to-yiddish would write); Mode C → copied with its map. For people
 who want to read what the compiler reads; the build never uses it. Since D-0116 the `.gikh` files
 given are converted with their target facts unless `--no-target-facts` or `--target-facts <file>`
-is given (docs/b-to-c.md §8.5).
+is given (docs/b-to-c.md §8.5); since task 0213 (D-0163 item 5) the facts also cover the Mode A
+inputs, after A→B, and the imports of the Mode C inputs.
 
 ### 8.5 Changes to existing files (made by the implementer)
 

@@ -1,0 +1,163 @@
+######## probe p4, tool new
+English prints: ["own, in a .swift file"]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	xs
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+        func drop(while test: (Element) -> Bool) -> [String] { ["own, in a .swift file"] }
+Mode C prints: ["own, in a .swift file"]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+        func drop(בשעת פּראָבע: (״עלעמענט) -> ״בול) -> [״שטריקל] { ["own, in a .swift file"] }
+untranslated rows: 0
+Mode C prints: ["own, in a .swift file"]
+######## probe p4, tool base
+English prints: ["own, in a .swift file"]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	xs
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+        func drop(while test: (Element) -> Bool) -> [String] { ["own, in a .swift file"] }
+Mode C prints: ["own, in a .swift file"]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+        func drop(בשעת פּראָבע: (״עלעמענט) -> ״בול) -> [״שטריקל] { ["own, in a .swift file"] }
+untranslated rows: 1
+Mode C prints: [1, 2]
+######## probe g1, tool new
+English prints: ["the program\'s own drop"]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	xs
+    unknown-import	ZzLib
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+Mode C prints: ["the program\'s own drop"]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+untranslated rows: 0
+Mode C prints: ["the program\'s own drop"]
+######## probe g1, tool base
+English prints: ["the program\'s own drop"]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	xs
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+Mode C prints: [1, 2]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+untranslated rows: 1
+Mode C prints: [1, 2]
+######## probe g2a, tool new
+English refused:
+eng/Glue.swift:1:18: error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+1 | @testable import ZzLib
+  |                  `- error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	xs
+    unknown-import	ZzLib
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+Mode C refused by swiftc:
+c/Glue.swift:1:18: error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+  |                  `- error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+untranslated rows: 0
+Mode C refused by swiftc:
+<scratch>/probes/g2a/h/Glue.gikh:1:18: error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+  |                  `- error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+######## probe g2a, tool base
+English refused:
+eng/Glue.swift:1:18: error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+1 | @testable import ZzLib
+  |                  `- error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	xs
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+Mode C refused by swiftc:
+c/Glue.swift:1:18: error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+  |                  `- error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+untranslated rows: 1
+Mode C refused by swiftc:
+<scratch>/probes/g2a/h/Glue.gikh:1:18: error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+  |                  `- error: module 'ZzLib' was not compiled for testing [#ModuleNotTestable]
+######## probe g2b, tool new
+English prints: ["the program\'s own drop"]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	xs
+    unknown-import	ZzLib
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+Mode C prints: ["the program\'s own drop"]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+untranslated rows: 0
+Mode C prints: ["the program\'s own drop"]
+######## probe g2b, tool base
+English prints: ["the program\'s own drop"]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	xs
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+Mode C prints: [1, 2]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+untranslated rows: 1
+Mode C prints: [1, 2]
+######## probe g3, tool new
+English prints: ["the program\'s own drop"]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	zzq
+    unknown-import	ZzLib
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+Mode C prints: [1, 2]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+untranslated rows: 0
+Mode C prints: ["the program\'s own drop"]
+######## probe g3, tool base
+English prints: ["the program\'s own drop"]
+--- plugin flow: target-facts t -o facts.txt
+facts:
+    gikh-target-facts 1
+    declared	zzq
+    unknown-import	ZzLib
+Mode C lines with drop:
+    print(xs.drop(while: { $0 > 2 }))
+Mode C prints: [1, 2]
+--- to-hybrid flow
+Mode C lines with drop:
+    print(xs.drop(בשעת: { $0 > 2 }))
+untranslated rows: 0
+Mode C prints: ["the program\'s own drop"]

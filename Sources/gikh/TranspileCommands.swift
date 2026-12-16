@@ -590,33 +590,17 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
         printError("\(path):1:1: error: no such file or directory")
         failed = true
     }
-    if options.targetFacts == nil, !options.noTargetFacts {
-        // D-0116: the `.gikh` files given are one target. Without its facts nothing is written:
-        // a conversion with part of them would be wrong without saying so.
-        guard let facts = computedTargetFacts(files, dictionaries: dictionaries) else { return 1 }
-        dictionaries.targetFacts = facts
-        dictionaries.hasTargetFacts = true
-    }
+    // Every input as B→C sees it, first: a Mode A input after A→B (it is converted, so its
+    // declarations are Yiddish in Mode C like those of a `.gikh` file), a Mode C input as it is.
+    var inputs: [HybridInput] = []
     for file in files {
         guard let text = readText(file.url) else {
-            printError("\(file.display):1:1: error: not valid UTF-8")
-            failed = true
+            inputs.append(HybridInput(file: file, kind: .unreadable))
             continue
         }
-        let swiftURL = outputURL(for: file, in: output, extension: "swift")
-        let mapURL = swiftURL.deletingLastPathComponent().appendingPathComponent(
-            SourceMap.fileName(forSwiftFile: swiftURL.lastPathComponent))
-        var modeB = text
-        var gikhPath = file.url.path
         switch mode(of: file, text: text) {
         case .modeC:
-            let sourceMap = file.url.deletingLastPathComponent().appendingPathComponent(
-                SourceMap.fileName(forSwiftFile: file.url.lastPathComponent))
-            guard let mapText = readText(sourceMap), emit(text, to: swiftURL), emit(mapText, to: mapURL) else {
-                failed = true
-                continue
-            }
-            continue
+            inputs.append(HybridInput(file: file, kind: .modeC(text)))
         case .modeA:
             do {
                 let result = try AToB.transpile(text, module: setup.module, dictionaries: setup.dictionaries)
@@ -624,19 +608,57 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
                 // The names kept English because of a compound entry, as `to-yiddish` says them
                 // (D-0160 item 2).
                 for collision in result.compoundCollisions { printError(collision.line(file: file.display)) }
-                modeB = result.text
-                gikhPath = outputURL(for: file, in: output, extension: "gikh").path
+                inputs.append(
+                    HybridInput(
+                        file: file,
+                        kind: .modeB(result.text, gikhPath: outputURL(for: file, in: output, extension: "gikh").path, fromModeA: true)))
             } catch {
                 printError(describe(error, file: file.display))
-                failed = true
-                continue
+                inputs.append(HybridInput(file: file, kind: .failed))
             }
         case .modeB:
-            break
+            inputs.append(HybridInput(file: file, kind: .modeB(text, gikhPath: file.url.path, fromModeA: false)))
         case nil:
+            inputs.append(HybridInput(file: file, kind: .notSource))
+        }
+    }
+    if options.targetFacts == nil, !options.noTargetFacts {
+        // D-0116: the inputs given are one target. Without its facts nothing is written: a
+        // conversion with part of them would be wrong without saying so.
+        guard let facts = computedTargetFacts(inputs, dictionaries: dictionaries) else { return 1 }
+        dictionaries.targetFacts = facts
+        dictionaries.hasTargetFacts = true
+    }
+    for input in inputs {
+        let file = input.file
+        let swiftURL = outputURL(for: file, in: output, extension: "swift")
+        let mapURL = swiftURL.deletingLastPathComponent().appendingPathComponent(
+            SourceMap.fileName(forSwiftFile: swiftURL.lastPathComponent))
+        let modeB: String
+        let gikhPath: String
+        switch input.kind {
+        case .unreadable:
+            printError("\(file.display):1:1: error: not valid UTF-8")
+            failed = true
+            continue
+        case .failed:
+            failed = true
+            continue
+        case .notSource:
             printError("\(file.display):1:1: error: not a .swift or .gikh file")
             failed = true
             continue
+        case .modeC(let text):
+            let sourceMap = file.url.deletingLastPathComponent().appendingPathComponent(
+                SourceMap.fileName(forSwiftFile: file.url.lastPathComponent))
+            guard let mapText = readText(sourceMap), emit(text, to: swiftURL), emit(mapText, to: mapURL) else {
+                failed = true
+                continue
+            }
+            continue
+        case .modeB(let text, let path, _):
+            modeB = text
+            gikhPath = path
         }
         do {
             let modeC = try BToC.transpile(modeB, gikhPath: gikhPath, dictionaries: dictionaries)
@@ -652,33 +674,66 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
     return failed ? 1 : 0
 }
 
-/// The facts of the `.gikh` files among `files`, as `gikh target-facts` computes them for the same
-/// files (docs/b-to-c.md §4.9, §8.4: the files in Unicode scalar order of their absolute paths).
-/// Nil after printing one line for every file that cannot be scanned.
-private func computedTargetFacts(_ files: [InputFile], dictionaries: ModeCDictionaries) -> TargetFacts? {
-    let inputs = files.filter { $0.url.pathExtension == "gikh" }
-        .sorted { $0.url.path.unicodeScalars.lexicographicallyPrecedes($1.url.path.unicodeScalars) }
-    guard !inputs.isEmpty else { return .empty }
+/// One input of `to-hybrid`, read and, for Mode A, converted to Mode B.
+private struct HybridInput {
+    enum Kind {
+        /// Mode B text and the `gikhPath` of its source map; a Mode A input after A→B.
+        case modeB(String, gikhPath: String, fromModeA: Bool)
+        /// A Mode C input, copied through with its map.
+        case modeC(String)
+        /// Not UTF-8 (reported in the conversion pass, or by the prepass for a `.gikh` file).
+        case unreadable
+        /// A→B failed; its error is printed.
+        case failed
+        /// Neither a `.swift` nor a `.gikh` file.
+        case notSource
+    }
+    var file: InputFile
+    var kind: Kind
+}
+
+/// The facts of the target the inputs make (docs/b-to-c.md §4.9, §8.5), in Unicode scalar order of
+/// their absolute paths: every `.gikh` file, and every Mode A input as A→B wrote it (task 0213,
+/// D-0163 item 5: `to-hybrid` converts it, so its declarations and imports are those of a `.gikh`
+/// file); a Mode C input gives its imports. For `.gikh` inputs only this is what
+/// `gikh target-facts` computes for the same files. Nil after printing one line for every file
+/// that cannot be scanned.
+private func computedTargetFacts(_ inputs: [HybridInput], dictionaries: ModeCDictionaries) -> TargetFacts? {
+    let sorted = inputs.sorted { $0.file.url.path.unicodeScalars.lexicographicallyPrecedes($1.file.url.path.unicodeScalars) }
     var sources: [(path: String, text: String)] = []
+    var swiftSources: [(path: String, text: String)] = []
     var failed = false
-    for input in inputs {
-        guard let text = readText(input.url) else {
-            printError("\(input.display):1:1: error: not valid UTF-8")
+    for input in sorted {
+        let text: String
+        switch input.kind {
+        case .unreadable:
+            // A `.gikh` file the facts cannot see stops the conversion (D-0116).
+            guard input.file.url.pathExtension == "gikh" else { continue }
+            printError("\(input.file.display):1:1: error: not valid UTF-8")
             failed = true
             continue
+        case .modeC(let swift):
+            swiftSources.append((input.file.url.path, swift))
+            continue
+        case .failed, .notSource:
+            continue
+        case .modeB(let modeB, _, let fromModeA):
+            guard fromModeA || input.file.url.pathExtension == "gikh" else { continue }
+            text = modeB
         }
         // One file at a time first, so that an error names its file.
         do {
-            _ = try TargetFacts.scan([(input.url.path, text)], dictionaries: dictionaries)
-            sources.append((input.url.path, text))
+            _ = try TargetFacts.scan([(input.file.url.path, text)], dictionaries: dictionaries)
+            sources.append((input.file.url.path, text))
         } catch {
-            printError("\(input.display):\(error.position.line):\(error.position.column): error: \(error.message)")
+            printError("\(input.file.display):\(error.position.line):\(error.position.column): error: \(error.message)")
             failed = true
         }
     }
     guard !failed else { return nil }
+    guard !sources.isEmpty || !swiftSources.isEmpty else { return .empty }
     do {
-        return try TargetFacts.scan(sources, dictionaries: dictionaries)
+        return try TargetFacts.scan(sources, swiftFiles: swiftSources, dictionaries: dictionaries)
     } catch {
         printError("gikh: to-hybrid: \(error.message)")
         return nil

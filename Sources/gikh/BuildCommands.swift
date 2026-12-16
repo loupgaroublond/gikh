@@ -46,6 +46,13 @@ func loadTargetFacts(_ file: URL) -> Result<TargetFacts, CommandFailure> {
 /// (skipping `.build` and directories whose name starts with `.`), in Unicode scalar order of the
 /// path, each once. Nil after printing the error for a path that is neither.
 func gikhInputs(_ paths: [String], command: String) -> [URL]? {
+    sourceInputs(paths, command: command, extensions: ["gikh"])?.gikh
+}
+
+/// The `.gikh` files and, when `extensions` holds `swift`, the plain `.swift` files named by
+/// `paths`, collected as ``gikhInputs(_:command:)`` does, each list in Unicode scalar order of
+/// the path, each file once. Nil after printing the error for a path that is none of them.
+func sourceInputs(_ paths: [String], command: String, extensions: Set<String>) -> (gikh: [URL], swift: [URL])? {
     var result: [URL] = []
     func collect(_ directory: URL) {
         for name in (try? FileManager.default.contentsOfDirectory(atPath: directory.path)) ?? [] {
@@ -54,7 +61,7 @@ func gikhInputs(_ paths: [String], command: String) -> [URL]? {
             guard FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) else { continue }
             if isDirectory.boolValue {
                 if !name.hasPrefix(".") { collect(url) }
-            } else if url.pathExtension == "gikh" {
+            } else if extensions.contains(url.pathExtension) {
                 result.append(url)
             }
         }
@@ -68,20 +75,22 @@ func gikhInputs(_ paths: [String], command: String) -> [URL]? {
         }
         if isDirectory.boolValue {
             collect(url)
-        } else if url.pathExtension == "gikh" {
+        } else if extensions.contains(url.pathExtension) {
             result.append(url)
         } else {
-            printError("gikh: not a .gikh file: \(url.path)")
+            printError("gikh: not a \(extensions.sorted().map { "." + $0 }.joined(separator: " or ")) file: \(url.path)")
             return nil
         }
     }
     result.sort { $0.path.unicodeScalars.lexicographicallyPrecedes($1.path.unicodeScalars) }
     var seen = Set<[Unicode.Scalar]>()
-    return result.filter { seen.insert(Array($0.path.unicodeScalars)).inserted }
+    result = result.filter { seen.insert(Array($0.path.unicodeScalars)).inserted }
+    return (result.filter { $0.pathExtension == "gikh" }, result.filter { $0.pathExtension != "gikh" })
 }
 
-/// The prepass over `inputs` (docs/b-to-c.md §4.9), with the fallback table of `fallbackFiles`.
-func scanTargetFacts(_ inputs: [URL], fallbackFiles: [URL]) -> Result<TargetFacts, CommandFailure> {
+/// The prepass over `inputs` (docs/b-to-c.md §4.9), with the fallback table of `fallbackFiles`;
+/// the plain Swift files `swiftFiles` of the target give their imports (task 0213).
+func scanTargetFacts(_ inputs: [URL], swiftFiles: [URL] = [], fallbackFiles: [URL]) -> Result<TargetFacts, CommandFailure> {
     let fallbacks: FallbackTable
     switch loadFallbacks(fallbackFiles) {
     case .success(let table): fallbacks = table
@@ -93,6 +102,13 @@ func scanTargetFacts(_ inputs: [URL], fallbackFiles: [URL]) -> Result<TargetFact
             return .failure(CommandFailure(line: "gikh: cannot read \(input.path) as UTF-8"))
         }
         files.append((input.path, text))
+    }
+    var swiftSources: [(path: String, text: String)] = []
+    for input in swiftFiles {
+        guard let text = readText(input) else {
+            return .failure(CommandFailure(line: "gikh: cannot read \(input.path) as UTF-8"))
+        }
+        swiftSources.append((input.path, text))
     }
     let dictionaries = CompiledBibliotek.modeCDictionaries(keywords: KeywordTable.compiled, fallbacks: fallbacks)
     // One file at a time, so that an error names its file.
@@ -108,7 +124,7 @@ func scanTargetFacts(_ inputs: [URL], fallbackFiles: [URL]) -> Result<TargetFact
         }
     }
     do {
-        return .success(try TargetFacts.scan(facts, dictionaries: dictionaries))
+        return .success(try TargetFacts.scan(facts, swiftFiles: swiftSources, dictionaries: dictionaries))
     } catch {
         return .failure(CommandFailure(line: "gikh: \(error.message)"))
     }
@@ -266,8 +282,9 @@ func writeFileIfChanged(_ text: String, to url: URL) throws {
     try writeFile(text, to: url)
 }
 
-/// `gikh target-facts <file.gikh|dir>... -o <file> [--stamp <file.swift>] [--fallbacks <file.yaml>]...`
-/// (docs/b-to-c.md §8.4): the per-target prepass.
+/// `gikh target-facts <file.gikh|file.swift|dir>... -o <file> [--stamp <file.swift>] [--fallbacks <file.yaml>]...`
+/// (docs/b-to-c.md §8.4): the per-target prepass. The `.swift` files of the target give their
+/// imports (task 0213, D-0163 item 5).
 func targetFactsCommand(_ arguments: [String]) -> Int32 {
     var paths: [String] = []
     var output: String?
@@ -296,10 +313,10 @@ func targetFactsCommand(_ arguments: [String]) -> Int32 {
         }
     }
     guard !paths.isEmpty, let output else {
-        fail("target-facts takes <file.gikh|dir>... -o <file>\n\(usage)", status: 64)
+        fail("target-facts takes <file.gikh|file.swift|dir>... -o <file>\n\(usage)", status: 64)
     }
-    guard let inputs = gikhInputs(paths, command: "target-facts") else { return 1 }
-    switch scanTargetFacts(inputs, fallbackFiles: fallbackFiles) {
+    guard let inputs = sourceInputs(paths, command: "target-facts", extensions: ["gikh", "swift"]) else { return 1 }
+    switch scanTargetFacts(inputs.gikh, swiftFiles: inputs.swift, fallbackFiles: fallbackFiles) {
     case .failure(let failure):
         printError(failure.line)
         return 1
