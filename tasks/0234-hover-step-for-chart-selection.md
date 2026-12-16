@@ -1,7 +1,7 @@
 +++
 id = "0234"
 title = "A hover step for the screenshot checks: charts rows 4 and 9 (chart selection follows the pointer on macOS)"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "test"
 priority = 1
