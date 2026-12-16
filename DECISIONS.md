@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
+| checks | (0/**26**) | (0/**9**) | (1/**3**) | (1/**38**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**12**)* | *(12/**164**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**13**)* | *(12/**165**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0164 by `tools/decisions_table.py`.
-In effect: 122 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0165 by `tools/decisions_table.py`.
+In effect: 123 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5572,4 +5572,49 @@ In effect: 122 fully, 33 partly, 9 not.
   5. **An English `.swift` file that calls a declaration written in Gikh by its English name**
      can silently reach a library member (task 0216); older than this work, independent of
      §4.18, a documented limit until then.
+
+## D-0165 — Part 2 of the spelling pass and the fix of task 0204 are merged; reviewed lock change of five files
+
+- **Addresses:** checks
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the independent reviews named below
+- **Reviewed by:** rev-0189, independent of the lanes; `evidence/W09/0189-review.md` (the five lock changes), and rev-0212, `evidence/W09/0212-review.md` (only those five locked files changed)
+- **Tasks:** tasks/0189-*.md, tasks/0204-*.md, tasks/0205-*.md, tasks/0206-*.md, tasks/0208-*.md, tasks/0210-*.md, tasks/0211-*.md, tasks/0212-*.md, tasks/0213-*.md, tasks/0217-fmt-and-dictionary-follow-ups.md, tasks/0218-pin-the-facts-of-swift-sources.md
+- **Record:**
+  1. **Merged:** part 2 of the spelling pass (tasks 0189, 0206, 0210, 0212; reviews
+     `evidence/W09/0189-review.md`, `0206-review.md`, `0212-review.md`, the last `VERDICT:
+     APPROVE` under D-0164 item 1) and the label-restoring rule of §4.18 with its stand-backs
+     (tasks 0204, 0205, 0211, 0213; reviews `0204-review.md`, `0211-review.md`,
+     `0213-review.md`, the last `VERDICT: APPROVE` under D-0164 item 1). One conflict between
+     the chains, in `to-hybrid` (`Sources/gikh/TranspileCommands.swift`), resolved by the
+     orchestrator: the structure of task 0213, with the collision lines of D-0160 item 2 printed
+     in its A→B pass. The whole `swift test` on the result: 1319 tests, 21 failing, all in
+     `T0157_*`/`T0158_*` (red by design).
+  2. **Reviewed lock change.** Five locked files changed with part 2, each approved by the
+     first review (`evidence/W09/0189-review.md`) as following from the user's rulings D-0144
+     and D-0148 (final forms by default, compound entries, the string escape):
+     `Tests/Fixtures/W06/corpus/rewrites.gikh.expected`,
+     `Tests/GikhCoreTests/W02_0_LexiconLoading.swift`, `Tests/GikhCoreTests/W05_2_Markers.swift`,
+     `Tests/GikhCoreTests/W06_1_Golden.swift`, `Tests/GikhCoreTests/W06_2_RoundTrip.swift`.
+     The new suites `T0189_*`, `T0204_*`, `T0205_*`, `T0206_*`, `T0210_*`, `T0211_*`,
+     `T0213_*` and their fixtures are locked as new files.
+  3. **Choices of the implementers, kept.** Task 0210: `to-english --project` refuses a
+     colliding dictionary as `to-yiddish` does. Task 0211: a known module is a wrapper module
+     of the library only; the facts line `unknown-import`; without facts the rule stands back.
+     Task 0213: on the plugin path a plain `.swift` file gives its imports only; `to-hybrid`
+     gives a Mode A input the whole facts of its Mode B text, so the two paths agree only when
+     no input is Mode A; a directory given to `target-facts` or `to-hybrid` includes
+     `Package.swift`, whose import switches the rule off for a package root (loud).
+  4. **The label-restoring rule is kept** (tentative; the user is asked). It restores no label
+     in the five example apps; it serves programs that call library members the wrappers do not
+     cover, which is what the acceptance run of the release phase showed a newcomer meets first.
+  5. **Left as tasks** (D-0164 item 1): task 0217 (`fmt` with an unreadable file writes the
+     others; `lexicon --add` writes an entry the tool refuses; the message of that refusal; doc
+     and comment sentences that still say the build refuses a last letter; partial writes) and
+     task 0218 (no test pins that the plugin hands the `.swift` sources to the facts step, nor
+     imports with attributes, nor choice 2 of task 0213; in Xcode an excluded `.swift` file
+     still counts). Until 0218 a later change could bring the silent case back unseen.
 

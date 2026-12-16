@@ -1,7 +1,7 @@
 +++
 id = "0213"
 title = "The target facts cover the imports of all Swift sources of a target, not only the .gikh files"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
@@ -9,8 +9,8 @@ owner = ""
 depends_on = []
 created = 2026-12-16T00:00:00Z
 updated = 2026-12-16T00:00:00Z
-evidence = []
-closed_reason = ""
+evidence = ["evidence/W09/0213-review.md"]
+closed_reason = "merged and locked, D-0165"
 +++
 
 ## Acceptance criteria

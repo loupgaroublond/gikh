@@ -1,16 +1,16 @@
 +++
 id = "0210"
 title = "Part 2 of the spelling pass: the changes its second review requires before merge"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = ""
 depends_on = ["0206"]
 created = 2026-12-15T00:00:00Z
-updated = 2026-12-15T00:00:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-16T00:00:00Z
+evidence = ["evidence/W09/0212-review.md"]
+closed_reason = "merged and locked, D-0165"
 +++
 
 ## Acceptance criteria

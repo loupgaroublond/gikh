@@ -161,6 +161,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-15T07:40Z | 127 | 166 | 77 % | W09b.10, W09c.10 and W09d.10 pass (the reviewed lock change D-0140 on the fallbacks check). Open in W09: 26 |
 | 2026-12-15T10:30Z | 116 | 166 | 70 % | Full run on the merged spelling pass: 112 passed. Lost: W00.3 (the orchestrator's mixed commit ab368348), W07.1, W07.9, W08.1, W08.4, W09a.10 to W09e.10 and one more W09 line (the SDK moved to 27.3, D-0154). Kept as before: three GUI checks not run (screen locked), W00.7 (red by design) |
 | 2026-12-15T12:05Z | 125 | 166 | 75 % | W07.1, W07.9, W08.1, W08.4 and W09a.10 to W09e.10 pass again in the main checkout at 74ea4427 (SDK 27.3 golden inputs, D-0155; fresh app builds). W09a.7 failed once (xcodebuild killed on its first call after the Xcode update, `evidence/spurious/`), passed on rerun. Still lost: W00.3 (commit ab368348) and one W09 line not yet traced |
+| 2026-12-16T06:40Z | 126 | 166 | 76 % | W00.3 passes again (the mixed commit split). The release work, part 2 of the spelling pass and the fix of task 0204 are merged (D-0164, D-0165); none of them is one of the 166 checks |
 
 ## English fallbacks left in the example apps
 
@@ -200,8 +201,8 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| rev-0212 (opus) | final review of part 2 of the spelling pass, with the trace of an A to B regression in three apps | `.worktrees/rev-0212` | 2026-12-16 |
-| rev-0213 (opus) | review of the third round on task 0204 (task 0213) | `.worktrees/rev-0213` | 2026-12-16 |
+| t0158-impl (opus) | tasks 0157 and 0158: the two wrapper fixes whose locked tests are red by design | `.worktrees/t0158` | 2026-12-16 |
+| w09-evidence (opus) | the English originals' evidence (W09x.2, W09x.3) and the viewer's comments (W09e.5, task 0150) | `.worktrees/w09-evidence` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -271,18 +272,19 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
+| checks | (0/**26**) | (0/**9**) | (1/**3**) | (1/**38**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**12**)* | *(12/**164**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**13**)* | *(12/**165**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0164 by `tools/decisions_table.py`.
-In effect: 122 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0165 by `tools/decisions_table.py`.
+In effect: 123 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0165](DECISIONS.md) part 2 of the spelling pass and the fix of task 0204 merged and locked (five locked files changed, reviewed); the label-restoring rule kept for now
 - [D-0164](DECISIONS.md) **a stopping rule for reviews** (one round; only findings that touch the apps or an ordinary program block); the release work merged; `fmt` and last letters stay as they are
 - [D-0163](DECISIONS.md) the acceptance run of the release phase happened and built the five programs; what it showed; the third round on task 0204
 - [D-0162](DECISIONS.md) the user: the build enforces no spelling style; the weather word stays; the release phase starts now; commit `ab368348` split and the branch force-pushed once

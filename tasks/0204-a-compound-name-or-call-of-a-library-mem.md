@@ -1,16 +1,16 @@
 +++
 id = "0204"
 title = "A compound name or call of a library member that has no wrapper gets Yiddish labels and does not compile"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-15T00:00:00Z
-updated = 2026-12-15T00:00:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-16T00:00:00Z
+evidence = ["evidence/W09/0213-review.md"]
+closed_reason = "merged and locked, D-0165"
 +++
 
 ## Acceptance criteria

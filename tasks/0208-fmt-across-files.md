@@ -1,16 +1,16 @@
 +++
 id = "0208"
 title = "gikh fmt joins a recorded variant with a name that another file of the same call declares as a second name"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 2
 owner = ""
 depends_on = []
 created = 2026-12-15T00:00:00Z
-updated = 2026-12-15T00:00:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-16T00:00:00Z
+evidence = ["evidence/W09/0212-review.md"]
+closed_reason = "merged and locked, D-0160 item 3, D-0165"
 +++
 
 ## Acceptance criteria

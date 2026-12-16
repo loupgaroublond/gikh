@@ -1,16 +1,16 @@
 +++
 id = "0205"
 title = "Tests for what 8 surviving mutants of the 0193/0194/0197 fixes show is untested; stale comments"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "test"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-15T00:00:00Z
-updated = 2026-12-15T00:00:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-16T00:00:00Z
+evidence = ["evidence/W09/0213-review.md"]
+closed_reason = "merged and locked, D-0165"
 +++
 
 ## Acceptance criteria
