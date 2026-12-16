@@ -43,6 +43,7 @@ enum ModeCWriter {
         var text = BToC.sourceLocationDirective(gikhPath: gikhPath)
         var entries: [SourceMapEntry] = []
         var uses: [FallbackUse] = []
+        var keyPathWrappers: [KeyPathWrapperUse] = []
         var position = ModeCPosition(line: 1 + BToC.headerLineCount, column: 1)
 
         /// Writes `output`; with a `kind`, as one map entry at the Mode B position `at`.
@@ -93,6 +94,12 @@ enum ModeCWriter {
                             line: token.range.start.line, column: token.range.start.column,
                             fallbackClass: rewrite.fallbackClass, task: rewrite.task, english: output, yiddish: token.text))
                 }
+                if plan.rewrites[index] == nil, let limit = plan.keyPathWrappers[index] {
+                    keyPathWrappers.append(
+                        KeyPathWrapperUse(
+                            line: token.range.start.line, column: token.range.start.column, reason: limit.reason,
+                            english: limit.english, yiddish: token.text))
+                }
             default:
                 output = token.output
                 kind = .text
@@ -100,7 +107,9 @@ enum ModeCWriter {
             emit(output, kind: kind, at: token.range.start, gikhText: token.text)
             for insertion in plan.after[index] ?? [] { insert(insertion, at: token.range.end, before: "") }
         }
-        return ModeCFile(text: text, sourceMap: SourceMap(gikhPath: gikhPath, entries: entries), fallbacks: uses)
+        return ModeCFile(
+            text: text, sourceMap: SourceMap(gikhPath: gikhPath, entries: entries), fallbacks: uses,
+            keyPathWrappers: keyPathWrappers)
     }
 
     /// A `word` token's Mode C text and map kind (docs/b-to-c.md §3, table).
@@ -424,12 +433,16 @@ struct ModeCPlan {
     var before: [Int: [Insertion]] = [:]
     /// Token index → the tokens inserted directly after it.
     var after: [Int: [Insertion]] = [:]
+    /// Word token index → why a key-path component that dictionary 2 has as a `var` stays Yiddish
+    /// (docs/b-to-c.md §4.17a); reported only when no rule rewrites the token.
+    var keyPathWrappers: [Int: (reason: String, english: [String])] = [:]
 
     /// Adds `other`; a token an earlier rule rewrote or inserted at keeps the earlier rule's.
     mutating func merge(_ other: ModeCPlan) {
         rewrites.merge(other.rewrites) { earlier, _ in earlier }
         before.merge(other.before) { earlier, _ in earlier }
         after.merge(other.after) { earlier, _ in earlier }
+        keyPathWrappers.merge(other.keyPathWrappers) { earlier, _ in earlier }
     }
 
     mutating func rewrite(_ index: Int, to english: String, in file: ModeCRuleFile, fallbackClass: String, task: String) {

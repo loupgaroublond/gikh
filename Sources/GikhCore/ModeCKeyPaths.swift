@@ -183,6 +183,13 @@ enum KeyPathRules {
                 }
                 if let english {
                     plan.rewrite(index, to: english, in: file, fallbackClass: FallbackClass.keyPath.rawValue, task: tables.task)
+                } else if let found = tables.english[name] {
+                    // §4.17a: it stays Yiddish and may be the wrapper's property: reported.
+                    let reason =
+                        found.count > 1
+                        ? "several-originals"
+                        : own.tupleLabels.contains(name) || tables.tupleLabels.contains(name) ? "tuple-label" : "own-name"
+                    plan.keyPathWrappers[index] = (reason, found.sorted { $0.unicodeScalars.lexicographicallyPrecedes($1.unicodeScalars) })
                 }
             }
             return .visitChildren

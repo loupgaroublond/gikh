@@ -811,9 +811,8 @@ generic arguments), W its Yiddish name:
   word of dictionary 5 (§4.16 owns those, also where it stands back), and every dictionary-2
   `var` named W has the same English base name: that name is written.
 - **Otherwise the component stays Yiddish.** That is the side that always compiles and reads the
-  same value. It is not the faithful side: such a key path is still the wrapper's, and it is not
-  reported (task 0169). Known in the example apps: `/.צאָל` (`count`) in cli, which declares a
-  `count` of its own, and in charts.
+  same value. It is not the faithful side: where the component is a dictionary-2 `var`, the key
+  path may still be the wrapper's. Such a component is reported (§4.17a; task 0169).
 
 Everything else in a key path is untouched: the root type keeps its Yiddish name
 (`\ק״ג־פּונקט.y`), and so do subscripts, optional-chaining marks, `self`, method components and
@@ -855,16 +854,56 @@ a library type, means another member. This is the same nature as the other rules
    type as the root.
 4. A word that is both a `tuple-labels:` word and a dictionary-2 `var` stays Yiddish in a key
    path without a known root (§4.16 leaves it alone, and so does R2).
-5. A word with several originals and no known root stays Yiddish and is not reported.
+5. A word with several originals and no known root stays Yiddish; it is reported (§4.17a, `several-originals`).
 6. A root that is not a plain name (`/מאָדול.טיפּ.x`, `/טיפּ?.x`, a nested type) is not known to R1;
    R2 still applies. A member the root's type only inherits (a protocol's member, a typealias's
    target) is not "in exactly that type" for R1; R2 still applies.
 7. Where R1 or R2 stands back for a word the program declares elsewhere (an extension member in
    a clause that is not compiled, an extension of another type, a tuple label of another file),
    a key path that does name the library's member is the wrapper's: same value, another
-   identity, not reported. This is the "stays Yiddish" side above, not a new one.
+   identity; reported since task 0169 (§4.17a). This is the "stays Yiddish" side above, not a new one.
 
 Code: `Sources/GikhCore/ModeCKeyPaths.swift`.
+
+### 4.17a The components that stay Yiddish are reported (task 0169)
+
+A property component of a key-path literal (as in §4.17) that no rule writes in English while
+dictionary 2 has a `var` of its Yiddish name W is a `KeyPathWrapperUse` of `ModeCFile.keyPathWrappers`:
+B→C has no types, so the component may be the program's own member or the wrapper's computed
+property, whose key path reads the same value and is another key path (unequal to the original's,
+no stored-property offset, no KVC string). Each use has the Mode B position, W, the English names of
+dictionary 2's `var`s named W (unique, sorted), and why none was written, the first that holds:
+
+| Reason | When |
+|---|---|
+| `several-originals` | dictionary 2's `var`s named W have more than one English name and R1 knows no root |
+| `tuple-label` | W is a tuple label of the target or a `tuple-labels:` word of dictionary 5 (§4.16 left it alone) |
+| `own-name` | the file or, through the facts, the target declares W (R2 stands back; R1 knows no root, or stands back for an extension member) |
+
+A component another rule writes (a `macro-argument`, a `tuple-label` fallback) is not reported; nor
+are member accesses outside key paths (they compile through the wrapper, which is inlined), or
+subscripts, methods and components with generic arguments. Without a manifest nothing is reported.
+
+`KeyPathWrapperReport.render(files)` gives the TSV
+`file⟶line⟶column⟶reason⟶english⟶yiddish` (`english` joined with `,`), sorted and escaped as the
+fallback report (§4.11); `gikh to-hybrid … --key-path-report <file.tsv>` writes it (§8.5). It is
+not part of the fallback report, which lists the English tokens of Mode C and nothing else
+(W09x.10 checks that).
+
+It is an upper bound: a reported component may well name the program's own member (charts'
+`/.טיטל` on its own enum `״באַדינג`, swiftdata's `/״בוך.טיטל` on its own model). In the five apps
+at task 0169: cli 1 (`TextStatistics:44` `/.צאָל`, own-name), swiftui 0, charts 2 (`Models:112`
+`/.טיטל`, own; `WeatherStore:74` `/.צאָל`, own-name: the wrapper `Array.צאָל`), swiftdata 3
+(`/״בוך.טיטל`, tuple-label, all three the own model's), viewer 0.
+
+**Why B→C does not close more of them** (task 0169). Charts and cli each declare a property
+`צאָל` of their own, so R2 stands back at `/.צאָל`. Writing `count` anyway would be right where the
+root has the wrapper and would not compile where the root is the program's own type (a plausible
+`זאַכן.מאַפּירן(/.צאָל)` over the own type), and it would mean another member where the own type
+also gets a `count` from the library (a conformance whose member the manifest does not list). The
+root that would decide it (charts: the `Value` of `״װערטערבוך(גרופּירונג:דורך:)`, an array) is a
+type the compiler infers; B→C does not. The compiler does know it: the index store of a Mode C build
+says whether `\.צאָל` resolved to the wrapper or to the own member.
 
 ### 4.18 The labels of a member whose name stands in English (task 0204; D-0159; task 0211, D-0161; class `untranslated`)
 
@@ -1169,6 +1208,7 @@ gikh transpile-for-build <input.gikh> <output.swift> [--fallbacks <file.yaml>]..
 gikh target-facts <file.gikh|file.swift|dir>... -o <file> [--stamp <file.swift>] [--fallbacks <file.yaml>]...
 gikh compile <file.gikh|dir>... -o <executable> [--fallbacks <file.yaml>]... [--bibliotek <dir>] [-- <swiftc argument>...]
 gikh to-hybrid <path>... -o <dir> … [--target-facts <file> | --no-target-facts] [--fallback-report <file.tsv>]
+               [--key-path-report <file.tsv>]
 gikh fallbacks --check <tasks-directory> [<file.yaml>...]
 ```
 
@@ -1330,6 +1370,10 @@ The build does not go through this: the plugin runs `gikh target-facts` and
 `FallbackReport.render` (§4.11) of every Mode B input it converted (and every Mode A input, after
 A→B), with `file` = the `gikhPath` of that file's source map. A Mode C input copied through has no
 rows. No fallback at all gives an empty file.
+
+`--key-path-report <file.tsv>` (task 0169) writes `KeyPathWrapperReport.render` (§4.17a) of the
+same inputs, `file` as above: the key-path components left in Yiddish that may name a wrapper. None
+gives an empty file.
 
 ---
 

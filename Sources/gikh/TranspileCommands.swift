@@ -17,6 +17,7 @@ private struct TranspileOptions {
     var fallbacks: [String] = []
     var targetFacts: String?
     var fallbackReport: String?
+    var keyPathReport: String?
     var noTargetFacts = false
 }
 
@@ -51,6 +52,7 @@ private func parseOptions(_ arguments: [String], command: String, accepts: Set<S
             case "--fallbacks": options.fallbacks.append(value)
             case "--target-facts": options.targetFacts = value
             case "--fallback-report": options.fallbackReport = value
+            case "--key-path-report": options.keyPathReport = value
             default: break
             }
             i += 2
@@ -537,7 +539,8 @@ func toEnglishCommand(_ arguments: [String]) -> Int32 {
 // MARK: gikh to-hybrid
 
 /// `gikh to-hybrid <path>... [-o <dir>] [--fallbacks <file.yaml>]... [--project <dir>] [--module <name>]
-/// [--lexicon <dir>] [--target-facts <file> | --no-target-facts] [--fallback-report <file.tsv>]`
+/// [--lexicon <dir>] [--target-facts <file> | --no-target-facts] [--fallback-report <file.tsv>]
+/// [--key-path-report <file.tsv>]`
 /// (AB §8.4; docs/b-to-c.md §8.5). Without either facts option the target facts are computed from
 /// the `.gikh` inputs (D-0116). Returns the exit status.
 func toHybridCommand(_ arguments: [String]) -> Int32 {
@@ -553,7 +556,7 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
             arguments, command: "to-hybrid",
             accepts: [
                 "-o", "--project", "--module", "--lexicon", "--fallbacks", "--target-facts", "--no-target-facts",
-                "--fallback-report",
+                "--fallback-report", "--key-path-report",
             ])
     else { return 64 }
     if options.noTargetFacts, options.targetFacts != nil {
@@ -586,6 +589,7 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
     }
     var failed = false
     var report: [(path: String, fallbacks: [FallbackUse])] = []
+    var keyPathReport: [(path: String, uses: [KeyPathWrapperUse])] = []
     for path in missing {
         printError("\(path):1:1: error: no such file or directory")
         failed = true
@@ -664,6 +668,7 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
             let modeC = try BToC.transpile(modeB, gikhPath: gikhPath, dictionaries: dictionaries)
             if !emit(modeC.text, to: swiftURL) || !emit(modeC.sourceMap.serialized(), to: mapURL) { failed = true }
             report.append((gikhPath, modeC.fallbacks))
+            keyPathReport.append((gikhPath, modeC.keyPathWrappers))
         } catch {
             printError("\(file.display):\(error.position.line):\(error.position.column): error: \(error.message)")
             failed = true
@@ -671,6 +676,9 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
     }
     // One row per English fallback token of every converted Mode B input (docs/b-to-c.md §4.11).
     if let path = options.fallbackReport, !emit(FallbackReport.render(report), to: absoluteURL(path)) { failed = true }
+    if let path = options.keyPathReport, !emit(KeyPathWrapperReport.render(keyPathReport), to: absoluteURL(path)) {
+        failed = true
+    }
     return failed ? 1 : 0
 }
 

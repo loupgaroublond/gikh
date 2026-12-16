@@ -15,6 +15,7 @@ let usage = """
            gikh to-hybrid <file>
            gikh to-hybrid <path>... -o <dir> [--fallbacks <file.yaml>]... [--project <dir> --module <name>] [--lexicon <dir>]
                           [--target-facts <file> | --no-target-facts] [--fallback-report <file.tsv>]
+                          [--key-path-report <file.tsv>]
            gikh fallbacks --check <tasks-directory> [<file.yaml>...]
            gikh lexicon --check <directory>
            gikh lexicon --keyword-table <directory>

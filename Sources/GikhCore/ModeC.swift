@@ -64,11 +64,72 @@ public struct ModeCFile: Sendable {
     public let sourceMap: SourceMap
     /// One per `fallback` entry of ``sourceMap``, in the same order (docs/b-to-c.md §4.11).
     public let fallbacks: [FallbackUse]
+    /// The key-path components left in Yiddish that dictionary 2 has as a `var`: each may be the
+    /// wrapper's property (docs/b-to-c.md §4.17a; task 0169). In the order of the file.
+    public let keyPathWrappers: [KeyPathWrapperUse]
 
-    public init(text: String, sourceMap: SourceMap, fallbacks: [FallbackUse] = []) {
+    public init(
+        text: String, sourceMap: SourceMap, fallbacks: [FallbackUse] = [], keyPathWrappers: [KeyPathWrapperUse] = []
+    ) {
         self.text = text
         self.sourceMap = sourceMap
         self.fallbacks = fallbacks
+        self.keyPathWrappers = keyPathWrappers
+    }
+}
+
+/// A property component of a key-path literal that B→C leaves in Yiddish although dictionary 2 has
+/// a `var` of that name (docs/b-to-c.md §4.17a; task 0169). B→C has no types: it may be the
+/// program's own member, or the wrapper's computed property, whose key path is another key path
+/// than the original's (same value, another identity).
+public struct KeyPathWrapperUse: Hashable, Sendable {
+    /// The Mode B position of the component (as ``FallbackUse``).
+    public var line: Int
+    public var column: Int
+    /// Why no English name was written: `several-originals` (dictionary 2 has more than one
+    /// English name for the word and the root is not known), `tuple-label` (a tuple label of the
+    /// target or a `tuple-labels:` word of dictionary 5), `own-name` (the target declares the word).
+    public var reason: String
+    /// The English names of dictionary 2's `var`s of that name: unique, sorted by Unicode scalars.
+    public var english: [String]
+    /// The component as written in Mode B.
+    public var yiddish: String
+
+    public init(line: Int, column: Int, reason: String, english: [String], yiddish: String) {
+        self.line = line
+        self.column = column
+        self.reason = reason
+        self.english = english
+        self.yiddish = yiddish
+    }
+}
+
+/// The report of `gikh to-hybrid … --key-path-report <file.tsv>` (docs/b-to-c.md §4.17a).
+public enum KeyPathWrapperReport {
+
+    /// One line per use, `file⟶line⟶column⟶reason⟶english⟶yiddish` + `\n`, `english` joined with
+    /// `,`; no header; sorted and escaped as ``FallbackReport/render(_:)``. No uses: the empty text.
+    public static func render(_ files: [(path: String, uses: [KeyPathWrapperUse])]) -> String {
+        var rows: [(path: String, use: KeyPathWrapperUse)] = []
+        for file in files {
+            for use in file.uses { rows.append((file.path, use)) }
+        }
+        let sorted = rows.enumerated().sorted { a, b in
+            let (x, y) = (a.element, b.element)
+            if !x.path.utf8.elementsEqual(y.path.utf8) { return x.path.utf8.lexicographicallyPrecedes(y.path.utf8) }
+            if x.use.line != y.use.line { return x.use.line < y.use.line }
+            if x.use.column != y.use.column { return x.use.column < y.use.column }
+            return a.offset < b.offset
+        }
+        var text = ""
+        for (_, row) in sorted {
+            let fields = [
+                row.path, String(row.use.line), String(row.use.column), row.use.reason,
+                row.use.english.joined(separator: ","), row.use.yiddish,
+            ]
+            text += fields.map(SourceMap.escaped).joined(separator: "\t") + "\n"
+        }
+        return text
     }
 }
 
