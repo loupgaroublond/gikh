@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (1/**27**) | (2/**12**) | (1/**7**) | (4/**46**) |
+| checks | (1/**27**) | (2/**12**) | (1/**8**) | (4/**47**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(11/**126**)* | *(2/**30**)* | *(2/**17**)* | *(15/**173**)* |
+| *All* | *(11/**126**)* | *(2/**30**)* | *(2/**18**)* | *(15/**174**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0173 by `tools/decisions_table.py`.
-In effect: 131 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0174 by `tools/decisions_table.py`.
+In effect: 132 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5896,3 +5896,39 @@ In effect: 131 fully, 33 partly, 9 not.
   4. **Recorded, not taken:** a more specialized wrapper for 0107 is another declaration (a
      `Substring` title still reaches the original); the joiners for 0095 and 0129 are
      reimplementations, and the `Any...` one prints differently.
+
+## D-0174 — Task 0222 merged: the viewer's harness builds in Yiddish; the generator skips deprecated setters and reads a Clang submodule
+
+- **Addresses:** checks
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-0222, independent of the implementer; `evidence/W10/0222-review.md` (`VERDICT: APPROVE WITH CHANGES`: this entry and task 0231; no change of code before the merge)
+- **Tasks:** tasks/0222-*.md, tasks/0223-*.md, tasks/0231-generator-deprecated-accessors-and-clang-items.md
+- **Record:**
+  1. **Merged.** Eleven library symbols are selected for the viewer's own harness
+     (`exit(_:)`, `FileManager.enumerator(at:…)`, `NSEnumerator.allObjects`, `zip(_:_:)`,
+     `CommandLine.arguments`, `Range.lowerBound`, `Range.upperBound`,
+     `Sequence.allSatisfy(_:)`, `String(contentsOfFile:encoding:)`,
+     `String.UnicodeScalarView.startIndex`, `Substring.unicodeScalars`); `String(format:_:)`
+     stays a variadic fallback. Every Yiddish name is built from words that were already in
+     the lexicon files and equals what `Harness/main.gikh` already wrote; no lexicon file
+     changed. The regenerated library only gains lines; the five apps' Mode C is unchanged;
+     no golden moved.
+  2. **Generator, deprecated setters.** A setter that its own `@available` makes deprecated
+     or unavailable is not forwarded (the library builds with warnings as errors;
+     `CommandLine.arguments` is wrapped read-only). No wrapper that existed lost anything.
+  3. **Generator, `submodule:`.** A Clang item of `bibliotek/config.yaml` may name an
+     explicit submodule, which the interface of the whole module does not print
+     (`{module: _DarwinFoundation3, clang: true, submodule: _stdlib}` reaches `exit`). A
+     configuration key the design did not have; of the submodule's 96 functions only `exit`
+     is selected.
+  4. **State of W10.3.** The harness builds with `gikh compile` (0 errors) and runs with
+     one failing case, which the English original fails too: its case string has the
+     keyword in the spelling before D-0141. The edit of the original is task 0223's.
+  5. **The review's notes, task 0231 (not blocking, D-0164):** a deprecated getter is still
+     forwarded and the documentation says "accessor"; a dropped setter is not recorded in
+     the manifest, the coverage or the fallback report; two Clang items of one module would
+     share a label.

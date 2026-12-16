@@ -1,16 +1,16 @@
 +++
 id = "0222"
 title = "Select the viewer harness's library symbols and fix the String range subscript, so Harness/main.gikh builds in Yiddish"
-status = "open"
+status = "done"
 waypoint = "W10"
 kind = "feature"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-16T00:00:00Z
-updated = 2026-12-16T00:00:00Z
-evidence = []
-closed_reason = ""
+updated = 2026-12-16T15:40:00Z
+evidence = ["evidence/W10/0222-report.md", "evidence/W10/0222-review.md"]
+closed_reason = "D-0174: the harness builds in Yiddish; its one failing case is task 0223"
 +++
 
 `gikh compile Examples/viewer/Sources/SyntaxHighlighter.gikh Examples/viewer/Sources/KeywordList.gikh Examples/viewer/Harness/main.gikh` gives 8 errors (docs/w10-test-plan.md §3.4). The harness is the app's own highlighter self-test; W09 promised it builds with `gikh compile` (W09 plan E3, Q15). No change of the viewer's original is needed.

@@ -207,7 +207,6 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| rev-0222 (opus) | review of task 0222: the viewer harness's library symbols and two generator changes | `.worktrees/t0222` | 2026-12-16 |
 | t0229 (sonnet) | W11: behaviour proofs for the fallbacks that compile in Yiddish and mean something else (tasks 0229; 0168, 0099, the remainders of 0098 and 0100) | `.worktrees/t0229` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
@@ -278,14 +277,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (1/**27**) | (2/**12**) | (1/**7**) | (4/**46**) |
+| checks | (1/**27**) | (2/**12**) | (1/**8**) | (4/**47**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(11/**126**)* | *(2/**30**)* | *(2/**17**)* | *(15/**173**)* |
+| *All* | *(11/**126**)* | *(2/**30**)* | *(2/**18**)* | *(15/**174**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0173 by `tools/decisions_table.py`.
-In effect: 131 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0174 by `tools/decisions_table.py`.
+In effect: 132 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
