@@ -22,6 +22,8 @@ Sidebar folder rows are `AXHeading` (w10ax.swift, ui.swift). Folder expansion ne
 2. W10.3 colours: keyword and string are too close (dark dE 16.5, light dE 15.4, need 20) (`0224-logs/colour-distance.txt`). On screen keywords are red-pink and strings green-ish/magenta; the probe's declared colours are what is measured.
 3. Sidebar folder rows do not expand with the keyboard (Right or Left arrow), only by clicking the chevron.
 4. In `05-tiling.png` the second pane is partly overlapped by the sidebar column at this window size (the window is about 900 by 472 pt); the check's pane test passes (two panes, side by side).
+5. The window's texts include the English `Hide Sidebar` (the sidebar toggle button's accessibility label); a Yiddish app should not show English (Mode B rule). Seen in `0224-logs/screens-W10.4.log`.
+6. Process note: W10.4 took 8 attempts, above the limit of three, because each attempt found a new cause (role, expansion key). The sidebar does list `״הױפּט־בליק.gikh` after the chevron click, so the viewer is not at fault there (`04-file-tree.png`).
 
 ## Screenshots
 Kept (each looked at; each shows only the viewer's own window): `evidence/W10/screens/01a-open-a.png`, `02-rtl.png`, `03-highlighting.png`, `04-file-tree.png`, `05-tiling.png`. A debug screenshot (`04-debug`) was deleted (superseded by 04). None showed a panel, desktop or other app.
