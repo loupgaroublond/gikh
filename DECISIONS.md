@@ -6168,7 +6168,7 @@ In effect: 140 fully, 33 partly, 9 not.
      through ("map every name", "no `@` anchor"). A tests lane that wrote neither the rule nor
      the review added the cases as the review wrote them out; each of three mutants now fails
      the self-test (`evidence/W11/0227-selftest-report.md`). W09.14 and W09d.12 pass.
-  4. **Correction to `evidence/W11/0227-report.md`, point 5:** a project's own wrapper type
+  4. **Correction to `evidence/W11/0227-impl-report.md`, point 5:** a project's own wrapper type
      named ״צושטאַנד does not shadow the library's macro; the imported macro wins, in English
      as in Yiddish. That is the behaviour before the change as well; no app is affected.
   5. **Merged before the screen runs, on the orchestrator's judgement** (the user wants the
