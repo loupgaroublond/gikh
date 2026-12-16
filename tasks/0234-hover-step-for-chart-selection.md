@@ -25,3 +25,5 @@ check is flaky until the step exists.
   English app shows the selection and the Yiddish one does not, that is a defect of the Yiddish build, filed apart.
 - A `hover x,y` step in `ui.swift` (reviewed lock change, one decision entry), with a self-test of the step parser.
 - Rows 4 and 9 of `Examples/charts/screens.tsv` use it; W09c.9 passes three times in a row.
+
+2026-12-16: done. Hover selects in both builds (`evidence/W09/0234-report.md`); the step is in under the reviewed lock change D-0181; W09c.9 passes on the clean tree, 15 of 15.

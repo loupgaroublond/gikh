@@ -182,6 +182,7 @@ before that time use checks alone; both figures are given in status reports.
 | 2026-12-16T20:00Z | 151 | 238 | 63 % | **Found at the screen, the total grows by one: the viewer aborts when a second file is selected in the sidebar** (task 0233, small until the cause is known; W09e.9 gets four of five screenshots and then the app is gone; a crash report both times). Row 4 of the viewer's steps works since task 0224. By checks alone: 151 of 167, 90 % |
 | 2026-12-16T20:25Z | 151 | 239 | 63 % | The step files of the screenshot checks corrected (`evidence/W09/screens-report.md`): W09b.9 now lacks only row 11 (the manual pinch, the user's), W09c.9 lacks rows 4 and 9 (chart selection follows the pointer; a hover step is needed: task 0234, one unit added). W09d.9 waits for task 0178, W09e.9 for task 0233. No check moved. By checks alone: 151 of 167, 90 % |
 | 2026-12-16T20:45Z | 151 | 239 | 63 % | Both crashes diagnosed (D-0179). The swiftdata app: Core Data takes no entity or attribute name that is not ASCII, so Mode C must give a `@Model` class and its stored properties ASCII names (task 0214, already counted as large; question L1). The viewer: the ORIGINAL aborts at a third pane in a 900 pt window; one line, in the edit of task 0223. No unit added or earned |
+| 2026-12-16T22:20Z | 153 | 239 | 64 % | W10.4 and W09c.9 pass on the clean tree after the reviewed lock change D-0181 (headings, the triangle click, the `hover` step). By checks: 153 of 167, 92 % |
 
 ## English fallbacks left in the example apps
 
@@ -222,7 +223,6 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | rev-0227 (opus) | the one independent review of task 0227 (delivered: 28 of 28 locked tests green, English names 214 to 155, a proposed lock change of `sil_parity.py` and the expansion script) | `.worktrees/rev0227` | 2026-12-16 |
-| (orchestrator) | W10.4 and W09c.9 on the clean tree after the lock change D-0181, one after the other, 15 minutes each at most | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
 
