@@ -28,7 +28,15 @@ A: WITNESS-DISPATCH: Swift.Double.sign.getter : Swift.FloatingPointSign
 C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
 reason: As line 49, with `.up`: `Double`'s `round(_:)` reached through the `FloatingPoint` witness, `Double.sign` inlined in the witness's serialized body; bit-identical results (evidence/W09/0184-repro, R2).
 
+at: WeatherStore:74
+text: let counts = Dictionary(grouping: readings(for: city), by: \.condition).mapValues(\.count)
+A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
+A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [App.WeatherReading]
+C: KEYPATH-AS-FUNCTION: (extension in the library):Swift.Array.count.getter : Swift.Int
+C: KEYPATH-AS-FUNCTION: key path getter for (extension in the library):Swift.Array.count : Swift.Int : [App.WeatherReading]
+reason: `.מאַפּירן־װערטן(/.צאָל)`: the key-path literal is the argument of `mapValues`'s function-typed parameter, so the compiler converts it to a closure and no KeyPath value is formed that the program could compare, hash or hand on. Mode C's key path is the wrapper's `Array.צאָל` (B→C cannot write `count`: charts declares a `צאָל` of its own, docs/b-to-c.md §4.17a, task 0169), Mode A's is `Array.count`. In the SIL of both modes the `keypath` on this line is used only by reference counting, a `mark_dependence` and one `partial_apply [on_stack]` of the compiler's implicit closure, which calls `swift_getAtKeyPath` (sil_parity.py checks it: `key paths: only converted to closures`). Reproduced (evidence/W09/0169-repro, R7, -Onone and -O): the same counts for 500 readings and for 0, 1 and 2; as values the two key paths are unequal, which is why plain KEYPATH stays unlisted. Task 0226 is meant to remove the entry (an index-store pass that writes `count`).
+
 at: WeatherStore:75
 text: return Condition.allCases.map { ConditionCount(condition: $0, count: counts[$0, default: 0]) }
-C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
+C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension in the library):Swift.Dictionary.subscript.getter : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
 reason: The wrapper subscript `subscript(_:געװײנטלעך:)` forwards its `@autoclosure` default with `self[key, default: defaultValue()]` (in `get`, `set` and, since task 0158, `_modify`), which makes a closure of its own that calls the app's; after inlining Mode C references it, Mode A does not. The original reached is the same (`Dictionary.subscript(_:default:)`, its getter). Reproduced (evidence/W09/0184-repro, R1): English and Yiddish give the same dictionary, the same reads and the same 2 calls of the default, once per missing key and never for a present one.

@@ -34,7 +34,14 @@ import collections, os, re, sys
 # The kinds of evidence/W09/0147-0153-diagnosis-report.md §4 that may stay on a list (task 0184): the
 # inlining artefacts, WITNESS-DISPATCH, and STATIC-ON-CONCRETE (none is left after task 0157); and, by the
 # orchestrator's rulings on task 0184 (evidence/W09/0184-report.md §3), FORWARDED-AUTOCLOSURE and
-# CGFLOAT-DOUBLE. KEYPATH is not listable: another key path can change behaviour (task 0169).
+# CGFLOAT-DOUBLE. KEYPATH is not listable: another key path can change behaviour (task 0169). By the
+# orchestrator's ruling on task 0169 (evidence/W09/0169-report.md), KEYPATH-AS-FUNCTION is: a key-path
+# LITERAL written directly as the argument of a function-typed parameter, which the compiler converts to a
+# closure, so that no KeyPath value exists whose identity could be observed. A key path formed as a value
+# (stored, passed to a `KeyPath<…>` parameter, compared, hashed, used by an identity API) stays unlisted.
+# The check does not rest on review alone: an entry with a KEYPATH-AS-FUNCTION row is REFUSED unless
+# sil_parity.py found that every `keypath` instruction on the line, in both modes, is used only by
+# reference counting and the closure conversion (the report says `key paths: only converted to closures`).
 KINDS = {
     "OPTIONAL": "a wrapper with an Optional parameter or result wraps, tests or unwraps a value the original passes as it is",
     "BRIDGE": "a wrapper parameter typed Any is bridged with _bridgeAnythingToObjectiveC",
@@ -45,6 +52,7 @@ KINDS = {
     "STATIC-ON-CONCRETE": "a static of a constrained protocol extension reached on the concrete type",
     "FORWARDED-AUTOCLOSURE": "a wrapper forwards its @autoclosure argument to the original's @autoclosure parameter through a closure of its own",
     "CGFLOAT-DOUBLE": "a CGFloat argument reaches the original through a wrapper taking Double (CGFloat.NativeType is Double)",
+    "KEYPATH-AS-FUNCTION": "a key-path literal passed as a function is the wrapper property's key path; it only becomes a closure, so its identity is never observed",
 }
 
 def norm_text(s):
@@ -171,21 +179,28 @@ def match(entries, diffs, a_files):
 def describe(entry):
     return "%s (%s)" % (entry.label(), ", ".join(sorted(entry.kinds)))
 
-def verdict(entries, errors, diffs, a_files, say):
-    """Prints the result with say(); returns the list of problems (empty: every difference is listed)."""
+def verdict(entries, errors, diffs, a_files, say, closure_only=None):
+    """Prints the result with say(); returns the list of problems (empty: every difference is listed).
+    closure_only: the lines whose key paths are only converted to closures in both modes (task 0169);
+    a listed line with a KEYPATH-AS-FUNCTION row that is not among them is REFUSED."""
     problems = []
+    closure_only = closure_only or set()
     if errors:
         for e in errors:
             say("MALFORMED known-differences list: %s" % e)
         problems.append("the known-differences list is malformed (%d problems; first: %s)" % (len(errors), errors[0]))
         return problems
     listed, unlisted, changed, stale, notes = match(entries, diffs, a_files)
+    refused = [(key, e) for key, e in listed if e.kinds["KEYPATH-AS-FUNCTION"] and key not in closure_only]
+    listed = [(key, e) for key, e in listed if (key, e) not in refused]
     for key, e in listed:
         say("LISTED %s:%d: %s" % (key[0], key[1], "; ".join(e.reason)[:200]))
     for n in notes:
         say("NOTE %s" % n)
     for key in unlisted:
         say("UNLISTED %s:%d: differs and is not on the known-differences list" % key)
+    for key, e in refused:
+        say("REFUSED %s:%d: listed as KEYPATH-AS-FUNCTION, but a key path on the line is used as a value (or the report does not say `key paths: only converted to closures`)" % key)
     for key, e in changed:
         only_a, only_c = diffs[key]
         say("CHANGED %s:%d: listed as %s, but differs otherwise now:" % (key[0], key[1], describe(e)))
@@ -208,11 +223,27 @@ def verdict(entries, errors, diffs, a_files, say):
            len(unlisted), len(changed), len(stale)))
     if unlisted:
         problems.append("%d differing lines are not on the known-differences list; first: %s:%d" % ((len(unlisted),) + unlisted[0]))
+    if refused:
+        problems.append("%d listed lines use a key path as a value, not only as a function; first: %s:%d" % ((len(refused),) + refused[0][0]))
     if changed:
         problems.append("%d listed lines differ otherwise than the list says; first: %s:%d" % ((len(changed),) + changed[0][0]))
     if stale:
         problems.append("%d entries of the known-differences list are stale; first: %s" % (len(stale), stale[0].label()))
     return problems
+
+def read_closure_only(path):
+    """The lines of a sil_parity.py resolution report marked `key paths: only converted to closures`."""
+    out, cur = set(), None
+    for line in open(path, encoding="utf-8"):
+        line = line.rstrip("\n")
+        m = re.match(r"^(\S+):(\d+): differs$", line)
+        if m:
+            cur = (m.group(1), int(m.group(2)))
+        elif line == "    key paths: only converted to closures" and cur is not None:
+            out.add(cur)
+        elif not line.startswith("    "):
+            cur = None
+    return out
 
 def read_report(path):
     """The differences of a sil_parity.py resolution report: {(stem, line): (only A, only C)}."""
@@ -245,7 +276,7 @@ if __name__ == "__main__":
         print("usage: python3 -I known_differences.py check <report> <Mode A dir> <list>")
         sys.exit(2)
     entries, errors = load(sys.argv[4])
-    problems = verdict(entries, errors, read_report(sys.argv[2]), stems(sys.argv[3]), print)
+    problems = verdict(entries, errors, read_report(sys.argv[2]), stems(sys.argv[3]), print, read_closure_only(sys.argv[2]))
     if problems:
         print(problems[0])
         sys.exit(1)

@@ -1,0 +1,56 @@
+# Task 0169: the lines of fixtures/parity-rules/keypath listed as KEYPATH-AS-FUNCTION. Main:4 passes the key
+# path as a function and is LISTED; Main:5, 7, 9 and 10 form a KeyPath value (7 in an autoclosure, 9 in Mode C only,
+# 10 in Mode A only) and must be REFUSED.
+at: Main:4
+text: func lengths(_ all: [[Int]]) -> [Int] { all.map(\.count) }
+A: KEYPATH-AS-FUNCTION: #Array.count
+A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
+A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
+C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.size.getter : Swift.Int
+C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.size : Swift.Int : [Swift.Int]
+reason: planted (self-test): the key path is only converted to a closure
+
+at: Main:5
+text: func path() -> KeyPath<[Int], Int> { \.count }
+A: KEYPATH-AS-FUNCTION: #Array.count
+A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
+A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
+C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.size.getter : Swift.Int
+C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.size : Swift.Int : [Swift.Int]
+reason: planted (self-test): the key path is a value; the kind must be refused here
+
+at: Main:7
+text: func shown() -> String { let kp = \[Int].count; return show("\(kp)") }
+A: KEYPATH-AS-FUNCTION: #Array.count
+A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
+A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
+C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.size.getter : Swift.Int
+C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.size : Swift.Int : [Swift.Int]
+reason: planted (self-test, review of 0169): the key path is a value captured by an autoclosure (also an `implicit closure`), which prints it; the kind must be refused here
+
+at: Main:9
+text: func onlyC(_ a: [[Int]]) -> [Int] { a.map(\.count) }
+A: KEYPATH-AS-FUNCTION: #Array.count
+A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
+A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
+C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.size.getter : Swift.Int
+C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.size.getter : Swift.Int
+C: KEYPATH-AS-FUNCTION: App.k(Swift.KeyPath<[Swift.Int], Swift.Int>) -> [Swift.Int]
+C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.size : Swift.Int : [Swift.Int]
+C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.size : Swift.Int : [Swift.Int]
+C: KEYPATH-AS-FUNCTION: static Swift.Array.+ infix([A], [A]) -> [A]
+reason: planted (self-test, review of 0169): only Mode C forms a key path value (passed to a `KeyPath` parameter); the kind must be refused here
+
+at: Main:10
+text: func onlyA(_ a: [[Int]]) -> [Int] { a.map(\.count) + k(\.count) }
+A: KEYPATH-AS-FUNCTION: #Array.count
+A: KEYPATH-AS-FUNCTION: #Array.count
+A: KEYPATH-AS-FUNCTION: App.k(Swift.KeyPath<[Swift.Int], Swift.Int>) -> [Swift.Int]
+A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
+A: KEYPATH-AS-FUNCTION: Swift.Array.count.getter : Swift.Int
+A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
+A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
+A: KEYPATH-AS-FUNCTION: static Swift.Array.+ infix([A], [A]) -> [A]
+C: KEYPATH-AS-FUNCTION: (extension):Swift.Array.size.getter : Swift.Int
+C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.size : Swift.Int : [Swift.Int]
+reason: planted (self-test, review of 0169): only Mode A forms a key path value (passed to a `KeyPath` parameter); the kind must be refused here

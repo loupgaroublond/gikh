@@ -86,6 +86,14 @@ C: OPTIONAL: #Optional.some!enumelt
 C: OPTIONAL: #Optional.some!enumelt
 reason: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
 
+at: TextStatistics:44
+text: let longestLength = words.map(\.count).max() ?? 0
+A: KEYPATH-AS-FUNCTION: (extension):Swift.Collection.count.getter : Swift.Int
+A: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Collection.count : Swift.Int : Swift.Substring
+C: KEYPATH-AS-FUNCTION: (extension in the library):Swift.Collection.count.getter : Swift.Int
+C: KEYPATH-AS-FUNCTION: key path getter for (extension in the library):Swift.Collection.count : Swift.Int : Swift.Substring
+reason: `װערטער.מאַפּירן(/.צאָל)` on `[Substring]`: the key-path literal is the argument of `map`'s function-typed parameter, so it only becomes a closure (sil_parity.py: `key paths: only converted to closures`). Mode C's key path is the library's `Collection.צאָל`, Mode A's the standard library's `Collection.count` (B→C cannot write `count`: the cli declares a `צאָל` of its own, docs/b-to-c.md §4.17a, task 0169). Visible since the review of task 0169 made sil_parity.py tell the library's extensions from the SDK's. Task 0226 is meant to remove the entry.
+
 at: TextStatistics:45
 text: let longest = words.first { $0.count == longestLength }
 A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
@@ -97,5 +105,5 @@ reason: `$0.צאָל` on a `Substring`: there is no `Substring` wrapper, so the 
 
 at: TextStatistics:72
 text: result[item, default: 0] += 1
-C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.modify : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
+C: FORWARDED-AUTOCLOSURE: implicit closure #1 () -> B in (extension in the library):Swift.Dictionary.subscript.modify : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
 reason: The wrapper subscript `subscript(_:געװײנטלעך:)` forwards its `@autoclosure` default with `self[key, default: defaultValue()]` (in `get`, `set` and, since task 0158, `_modify`), which makes a closure of its own that calls the app's; after inlining Mode C references it, Mode A does not. The original reached is the same (`Dictionary.subscript(_:default:)`, its `modify` accessor). Reproduced (evidence/W09/0184-repro, R1): English and Yiddish give the same dictionary, the same reads and the same 2 calls of the default, once per missing key and never for a present one.

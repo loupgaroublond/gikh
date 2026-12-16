@@ -1,0 +1,7 @@
+# (c) KEYPATH-AS-FUNCTION is listable where the report marks the line (ruling on task 0169): PASS with
+# report-keypath.txt, REFUSED with report-keypath-value.txt
+at: Main:4
+text: let formatter = DateFormatter()
+A: KEYPATH-AS-FUNCTION: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
+C: KEYPATH-AS-FUNCTION: key path getter for (extension):Swift.Array.count : Swift.Int : [Swift.Int]
+reason: fixture

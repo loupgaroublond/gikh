@@ -1,0 +1,6 @@
+alignment: (a fixture, task 0169: a key path passed as a function; sil_parity.py marked the line)
+Main:4: differs
+    Mode A only: key path getter for Swift.Array.count : Swift.Int : [Swift.Int]
+    Mode C only: key path getter for (extension):Swift.Array.count : Swift.Int : [Swift.Int]
+    key paths: only converted to closures
+resolution: 30 references on 9 lines of Mode A compared (Mode C: 30)

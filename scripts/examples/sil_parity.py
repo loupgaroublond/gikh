@@ -29,6 +29,9 @@
 # With --known <list> (resolution only; task 0184): a differing line passes when the app's reviewed
 # known-differences list names it with exactly the references that differ; an unlisted line, a listed line
 # that differs otherwise, a stale entry and a malformed list fail (known_differences.py says how).
+# Task 0169: a differing line on which every `keypath` instruction of both modes is used only by reference
+# counting and the closure conversion of a key path passed as a function gets the line
+# `    key paths: only converted to closures`; only such a line may list KEYPATH-AS-FUNCTION.
 # The app's declared names (review M3) are also every name of a `let`/`var` list (`let a: T, b: U`) and the
 # generic parameters of a declaration (`struct S<Content: View>`), task 0184: an own name that differs only
 # by translation is not a difference.
@@ -283,7 +286,10 @@ def normalize(text):
     text = THUNK_PREFIX.sub("", text)
     text = opaque_to_origin(text)
     text = re.sub(r" in _[0-9A-F]{32}", "", text)            # private discriminators (file hashes)
-    text = re.sub(r"\(extension in [^)]*\):", "(extension):", text)
+    # Review of task 0169: an extension of the library (a module named in Yiddish) is told from the SDK's.
+    # Erased, a key path or reference to the library's `Collection.צאָל` read as the standard library's
+    # `Collection.count` wherever an own member joins the two names in one class (cli TextStatistics:44).
+    text = re.sub(r"\(extension in ([^)]*)\):", lambda m: "(extension):" if m.group(1).isascii() else "(extension in the library):", text)
     return sub_idents(text, norm_ident)
 
 # ---- 2. SIL ------------------------------------------------------------------------------------
@@ -411,6 +417,83 @@ def per_line(sil, app_stems, holders=None):
                     holders[(where[0], where[1], normalize(text))].add(fname)
     return table, skipped
 
+KEYPATH_DEF = re.compile(r"^\s*(%\d+) = keypath ")
+VALUE_DEF = re.compile(r"^\s*(%\d+) = ")
+INSTR_ID = re.compile(r"// id: (%\d+)")
+USERS = re.compile(r"// users?: (%\d+(?:, %\d+)*)")
+RC_ONLY = re.compile(r"^\s*(?:strong_retain|strong_release|retain_value|release_value|destroy_value|debug_value) ")
+ON_STACK_PA = re.compile(r"= partial_apply \[callee_guaranteed\] \[on_stack\] (%\d+)\(")
+FUNC_REF = re.compile(r"= function_ref @(\$s[0-9A-Za-z_$]+)")
+MARK_DEP_ON = re.compile(r"= mark_dependence (?:\[[a-z_]+\] )?%\d+ on (%\d+)")
+
+KP_CAPTURE = re.compile(r'^\s*debug_value (%\d+), let, name "\$kp\$"')
+GET_AT_KP = re.compile(r"^\s*(%\d+) = function_ref @swift_getAtKeyPath ")
+
+def keypath_thunk(sil, fname):
+    """The compiler's closure for a key-path literal passed as a function: its capture is the synthesized
+    `$kp$`, and it hands it only to swift_getAtKeyPath (and to reference counting). An autoclosure or a curry
+    thunk is an `implicit closure` too, and may capture a key path and use it as a value (review of 0169)."""
+    body = [l for l in sil.functions.get(fname, []) if not l.lstrip().startswith(("//", "bb"))]
+    caps = [m.group(1) for m in map(KP_CAPTURE.match, body) if m]
+    if len(caps) != 1:
+        return False
+    kp = re.compile(r"%s(?!\d)" % re.escape(caps[0]))
+    gets = {m.group(1) for m in map(GET_AT_KP.match, body) if m}
+    reads = 0
+    for l in body:
+        code = l.split(" //", 1)[0]
+        if not kp.search(code) or KP_CAPTURE.match(l) or RC_ONLY.match(l):
+            continue
+        a = re.match(r"^\s*(?:%\d+ = )?apply (%\d+)<", code)
+        if a and a.group(1) in gets:
+            reads += 1
+            continue
+        return False
+    return reads >= 1
+
+def keypaths_by_line(sil, app_stems):
+    """Task 0169 (KEYPATH-AS-FUNCTION): per source line, [key-path instructions, those whose value is used
+    otherwise than by the closure conversion]. A key-path literal written as the argument of a function-typed
+    parameter becomes a `keypath` instruction whose only users are reference counting and one
+    `partial_apply [on_stack]` of the compiler's `implicit closure` (the closure applies the key path and
+    is itself not escaping), and a `mark_dependence … on` the key path. Any other user (a store, a call that takes the KeyPath, a conversion, an
+    escaping closure) counts as a value use. Lines without a location are not counted."""
+    out = collections.defaultdict(lambda: [0, 0])
+    for _fname, lines in sil.functions.items():
+        defs = {}
+        for l in lines:
+            m = VALUE_DEF.match(l) or INSTR_ID.search(l)
+            if m:
+                defs[m.group(1)] = l
+        for l in lines:
+            m = KEYPATH_DEF.match(l)
+            if not m:
+                continue
+            where, _refs = refs_of(l)
+            if not where or where[0] not in app_stems:
+                continue
+            key = (where[0], where[1])
+            out[key][0] += 1
+            users = USERS.search(l)
+            closures = 0
+            value_use = False
+            for u in (users.group(1).split(", ") if users else []):
+                ul = defs.get(u, "")
+                if RC_ONLY.match(ul):
+                    continue
+                dep = MARK_DEP_ON.search(ul)
+                if dep and dep.group(1) == m.group(1):
+                    continue   # the closure depends on the key path's lifetime; no use of its value
+                pa = ON_STACK_PA.search(ul)
+                fr = FUNC_REF.search(defs.get(pa.group(1), "")) if pa else None
+                if fr and demangled.get(fr.group(1), "").startswith("implicit closure #") and keypath_thunk(sil, fr.group(1)):
+                    closures += 1
+                    continue
+                value_use = True
+            if value_use or closures != 1:
+                out[key][1] += 1
+    return out
+
 def wrapper_default_refs(raw_path, sil):
     """Per source line of Mode C: the references made by the default-argument generators of library
     wrappers that the line calls. In raw SIL the call is still a reference to the generator
@@ -477,6 +560,9 @@ if mode == "resolution":
     say("default arguments of wrappers inlined in Mode C and left out: %d references; opaque result types of wrappers mapped to their originals': %d"
         % (inlined_defaults, len(set(OPAQUE_ORIGIN.values()))))
     total = sum(sum(c.values()) for c in ta.values())
+    # Task 0169: the lines on which every key path of both modes is only converted to a closure.
+    kpa, kpc = keypaths_by_line(A, app_stems), keypaths_by_line(C, app_stems)
+    closure_only = {k for k in set(kpa) & set(kpc) if kpa[k][0] and kpc[k][0] and not kpa[k][1] and not kpc[k][1]}
     differing = 0
     diffs = {}   # task 0184: (stem, line) -> (only A, only C), for the known-differences list
     for key in sorted(set(ta) | set(tc)):
@@ -490,6 +576,8 @@ if mode == "resolution":
                 say("    Mode A only: %s" % r)
             for r in sorted(only_c.elements()):
                 say("    Mode C only: %s" % r)
+            if key in closure_only:
+                say("    key paths: only converted to closures")
             if not problems and known_path is None:
                 first = (sorted(only_a.elements()) or ["-"])[0]
                 problems.append("%s:%d resolves differently (Mode A: %s; Mode C: %s)" % (key[0], key[1], first, (sorted(only_c.elements()) or ["-"])[0]))
@@ -500,7 +588,7 @@ if mode == "resolution":
     if known_path is not None:
         import known_differences
         k_entries, k_errors = known_differences.load(known_path)
-        known_problems = known_differences.verdict(k_entries, k_errors, diffs, a_files, say)
+        known_problems = known_differences.verdict(k_entries, k_errors, diffs, a_files, say, closure_only)
         problems[0:0] = known_problems
     elif differing:
         problems.insert(0, "%d source lines resolve to other declarations in Mode C than in Mode A; first: %s" % (differing, problems[0] if problems else "?"))

@@ -3,7 +3,9 @@
 # Part 1 needs nothing but Python: a fixed report of differences (fixtures/known-differences/report.txt, in the
 # format sil_parity.py prints) is checked against lists that (a) leave a differing line out, (b) hold a stale
 # entry, (c) are exact, (d) list a line whose Mode C reference changed, (e) are malformed in seven ways (KEYPATH is not a listable kind); and
-# against a Mode A whose lines moved (the identities hold). Part 2 compiles a made-up one-file app to
+# against a Mode A whose lines moved (the identities hold). Task 0169: KEYPATH-AS-FUNCTION is listable only on a
+# line the report marks `key paths: only converted to closures`; and in part 2 sil_parity.py marks a key path
+# passed as a function and not one formed as a value. Part 2 compiles a made-up one-file app to
 # canonical SIL (xcrun swiftc, as parity.sh does) and runs sil_parity.py itself: the own names of a `let` list
 # and a generic parameter that differ only by translation are not differences; planted differences on such
 # lines are still reported; --known lists them, or fails on them, as in part 1.
@@ -42,6 +44,11 @@ expect("(c) an empty list passes when nothing differs", kd("report-none.txt", "m
        ["0 differing lines", "every differing line is on the known-differences list"])
 expect("(c) the kinds FORWARDED-AUTOCLOSURE and CGFLOAT-DOUBLE are listable", kd("report-newkinds.txt", "mode-a", "newkinds.txt"), 0,
        ["LISTED Main:3:", "LISTED Main:7:", "CGFLOAT-DOUBLE 2", "FORWARDED-AUTOCLOSURE 1"])
+expect("(c) KEYPATH-AS-FUNCTION is listable on a line whose key paths are only converted to closures (task 0169)",
+       kd("report-keypath.txt", "mode-a", "keypath.txt"), 0, ["LISTED Main:4:", "KEYPATH-AS-FUNCTION 2"])
+expect("(e) KEYPATH-AS-FUNCTION on a line the report does not mark is refused (task 0169)",
+       kd("report-keypath-value.txt", "mode-a", "keypath.txt"), 1,
+       ["REFUSED Main:4:", "1 listed lines use a key path as a value"])
 expect("(a) an unlisted difference fails", kd("report.txt", "mode-a", "unlisted.txt"), 1,
        ["UNLISTED Main:6:", "1 differing lines are not on the known-differences list"])
 expect("(a) an empty list fails when lines differ", kd("report.txt", "mode-a", "empty.txt"), 1,
@@ -64,11 +71,11 @@ P = os.path.join(FIX, "parity-rules")
 work = tempfile.mkdtemp(prefix="gikh-0184-selftest.")
 try:
     sdk = subprocess.run(["xcrun", "--sdk", "macosx", "--show-sdk-path"], capture_output=True, text=True, check=True).stdout.strip()
-    def sil(src_dir, name):
+    def sil(src_dir, name, *extra):
         out = os.path.join(work, name + ".sil")
         cmd = ["xcrun", "swiftc", "-emit-sil", "-sdk", sdk, "-target", "arm64-apple-macosx27.0", "-swift-version", "6",
                "-module-name", "App", "-parse-as-library", "-g", "-Xllvm", "-sil-print-debuginfo", "-wmo",
-               "Main.swift", "-o", out]
+               "Main.swift", "-o", out] + list(extra)
         p = subprocess.run(cmd, cwd=src_dir, capture_output=True, text=True)
         if p.returncode:
             print("FAIL cannot compile %s: %s" % (src_dir, p.stderr.strip().split("\n")[0]))
@@ -104,6 +111,25 @@ try:
     expect("a Mode C that names another own member of a `let` list fails (one class, two English names)",
            ["python3", "-I", SP, "resolution", os.path.join(P, "swap", "a"), sa, os.path.join(P, "swap", "c"), sc, rep, "1"], 1,
            ["one Yiddish name stands for several English names the app declares"])
+    ka, kc = sil(os.path.join(P, "keypath", "a"), "KA"), sil(os.path.join(P, "keypath", "c"), "KC")
+    expect("task 0169: a key path passed as a function is marked and listable, a key path value is refused, also one an autoclosure captures or one that only one mode forms",
+           ["python3", "-I", SP, "resolution", os.path.join(P, "keypath", "a"), ka, os.path.join(P, "keypath", "c"), kc, rep, "1",
+            "--known", os.path.join(L, "keypath.txt")], 1,
+           ["\n    key paths: only converted to closures", "LISTED Main:4:", "REFUSED Main:5:", "REFUSED Main:7:", "REFUSED Main:9:", "REFUSED Main:10:",
+            "4 listed lines use a key path as a value"])
+    # Review of task 0169: a key path to the library's extension member `Collection.צאָל` (a module named in Yiddish)
+    # is not the standard library's `Collection.count`, even where an own member joins the two names in one class.
+    lib = os.path.join(P, "libext", "lib")
+    p = subprocess.run(["xcrun", "swiftc", "-sdk", sdk, "-target", "arm64-apple-macosx27.0", "-swift-version", "6",
+                        "-emit-module", "-module-name", "ליב", "-parse-as-library", "L.swift",
+                        "-emit-module-path", os.path.join(work, "ליב.swiftmodule")], cwd=lib, capture_output=True, text=True)
+    if p.returncode:
+        print("FAIL cannot compile %s: %s" % (lib, p.stderr.strip().split("\n")[0]))
+        sys.exit(1)
+    la, lc = sil(os.path.join(P, "libext", "a"), "LA"), sil(os.path.join(P, "libext", "c"), "LC", "-I", work)
+    expect("review of 0169: a key path to the library's extension member is not the SDK's extension member of the same class",
+           ["python3", "-I", SP, "resolution", os.path.join(P, "libext", "a"), la, os.path.join(P, "libext", "c"), lc, rep, "1"], 1,
+           ["Main:3: differs", "Mode C only: key path getter for (extension in the library):Swift.Collection.count"])
     expect("--known is refused by the witness comparison", sp("witness", "c", c, "--known", os.path.join(L, "empty.txt")), 2,
            ["--known is read by the resolution comparison only"])
 finally:
