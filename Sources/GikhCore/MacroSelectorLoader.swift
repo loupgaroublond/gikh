@@ -5,7 +5,8 @@ enum MacroSelectorLoader {
     static func load(_ source: SourceText) throws(BibliotekError) -> [MacroSelectorDictionary.Entry] {
         let file = try BibliotekYAML(source)
         let top = try file.topLevel(
-            known: ["format", "macros", "selectors", "key-path-roots"] + MacroSelectorDictionary.nameSections.map(\.key),
+            known: ["format", "macros", "library-macros", "selectors", "key-path-roots"]
+                + MacroSelectorDictionary.nameSections.map(\.key),
             required: ["macros", "selectors"])
         var result: [MacroSelectorDictionary.Entry] = []
         for item in try file.items(top["macros"]!, key: "macros") {
@@ -27,7 +28,44 @@ enum MacroSelectorLoader {
                 entry: DictionaryEntry(
                     dictionary: .macrosAndSelectors, namespace: MacroSelectorDictionary.macroNamespace, english: english,
                     yiddish: yiddish, location: item.location),
-                task: task, argumentsInEnglish: argumentsInEnglish))
+                task: task, argumentsInEnglish: argumentsInEnglish, module: module))
+        }
+        // `library-macros:` (BG §12.1c; task 0227), optional: the macros ביבליאָטעק declares under
+        // their Yiddish name. `{english, yiddish, module}`, and `arguments: english` with its
+        // `arguments-task`. No `task`: the name is never written in English.
+        if let node = top["library-macros"] {
+            for item in try file.items(node, key: "library-macros") {
+                try item.checkKeys(
+                    known: ["english", "yiddish", "module", "arguments", "arguments-task"],
+                    required: ["english", "yiddish", "module"])
+                let (english, yiddish) = try names(item)
+                guard english.argumentLabels == nil else {
+                    throw .invalidValue(item.location, key: "english", problem: "not a plain name")
+                }
+                let module = try item.string("module") ?? ""
+                guard SignatureGrammar.isASCIIIdentifier(module) else {
+                    throw .invalidValue(item.location, key: "module", problem: "not an identifier")
+                }
+                var argumentsInEnglish = false
+                var task = ""
+                if let arguments = try item.string("arguments") {
+                    guard arguments == "english" else {
+                        throw .invalidValue(item.location, key: "arguments", problem: "not english")
+                    }
+                    argumentsInEnglish = true
+                    task = try item.string("arguments-task") ?? ""
+                    guard BibliotekRules.isTaskID(task) else {
+                        throw .invalidValue(item.location, key: "arguments-task", problem: "not a task id")
+                    }
+                } else if try item.string("arguments-task") != nil {
+                    throw .invalidValue(item.location, key: "arguments-task", problem: "without arguments: english")
+                }
+                result.append(MacroSelectorDictionary.Entry(
+                    entry: DictionaryEntry(
+                        dictionary: .macrosAndSelectors, namespace: MacroSelectorDictionary.macroNamespace, english: english,
+                        yiddish: yiddish, location: item.location),
+                    task: task, argumentsInEnglish: argumentsInEnglish, keepsName: true, module: module))
+            }
         }
         for item in try file.items(top["selectors"]!, key: "selectors") {
             try item.checkKeys(known: ["type", "english", "yiddish", "task"], required: ["type", "english", "yiddish", "task"])

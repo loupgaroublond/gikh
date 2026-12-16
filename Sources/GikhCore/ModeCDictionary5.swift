@@ -34,6 +34,11 @@ enum Dictionary5Rules {
         var typeNamespaces: [[Unicode.Scalar]: [String]] = [:]
         /// Dictionary-2 members: Yiddish base name → the English base names it has.
         var englishBases: [[Unicode.Scalar]: Set<String>] = [:]
+        /// Task 0227: Yiddish base name of a `library-macros:` entry → the type namespace of the
+        /// same name (`SwiftData.Query`), whose initializers decide a labelled use.
+        var libraryMacroTypes: [[Unicode.Scalar]: String] = [:]
+        /// Dictionary 2's initializers: type namespace → their Yiddish labels.
+        var initializerLabels: [String: [[String]]] = [:]
         var rewrites: [Int: TreeRules.Rewrite] = [:]
 
         init(
@@ -47,6 +52,9 @@ enum Dictionary5Rules {
                 let e = entry.entry
                 if e.namespace == MacroSelectorDictionary.macroNamespace {
                     macros[Array(e.yiddish.text.unicodeScalars)] = entry
+                    if entry.keepsName {
+                        libraryMacroTypes[Array(e.yiddish.baseName.unicodeScalars)] = entry.module + "." + e.english.baseName
+                    }
                 } else if e.namespace.path.hasPrefix("#selector.") {
                     let type = String(e.namespace.path.dropFirst("#selector.".count))
                     selectors[type, default: [:]][Array(e.yiddish.text.unicodeScalars)] = entry
@@ -56,6 +64,9 @@ enum Dictionary5Rules {
                 if entry.kind == .type, entry.yiddish.argumentLabels == nil {
                     typeNamespaces[Array(entry.yiddish.baseName.unicodeScalars), default: []]
                         .append(entry.namespace.path + "." + entry.english.baseName)
+                }
+                if entry.kind == .initializer, let labels = entry.yiddish.argumentLabels {
+                    initializerLabels[entry.namespace.path, default: []].append(labels)
                 }
                 if !entry.yiddish.baseName.isEmpty {
                     englishBases[Array(entry.yiddish.baseName.unicodeScalars), default: []].insert(entry.english.baseName)
@@ -83,10 +94,32 @@ enum Dictionary5Rules {
             if let labels {
                 text += "(" + labels.map { ($0.flatMap(modeB) ?? "_") + ":" }.joined() + ")"
             }
-            return macros[Array(text.unicodeScalars)]
+            guard let entry = macros[Array(text.unicodeScalars)] else { return nil }
+            // Task 0227 (BG §12.3): a labelled use of a macro ביבליאָטעק declares keeps its Yiddish
+            // name and labels where dictionary 2 has an initializer of the macro's type that takes
+            // those labels (in order; the others have defaults): the library declares the macro of
+            // that shape, and its expansion calls `.init(<labels>: …)` (S2).
+            if !entry.keepsName, let labels, !labels.isEmpty,
+                let type = libraryMacroTypes[Array(base.unicodeScalars)]
+            {
+                let used = labels.map { $0.flatMap(modeB) ?? "_" }
+                if (initializerLabels[type] ?? []).contains(where: { Self.takes($0, used) }) { return nil }
+            }
+            return entry
+        }
+
+        /// True if `labels` holds `used` in order (each of `used` matched once, by exact scalars).
+        static func takes(_ labels: [String], _ used: [String]) -> Bool {
+            var rest = labels[...]
+            for label in used {
+                guard let i = rest.firstIndex(where: { HebrewText.sameScalars($0, label) }) else { return false }
+                rest = rest[(i + 1)...]
+            }
+            return true
         }
 
         func apply(_ entry: MacroSelectorDictionary.Entry, name: TokenSyntax, labels: [TokenSyntax?]?) {
+            guard !entry.keepsName else { return }
             rewrite(name, to: entry.entry.english.baseName, class: "macro", task: entry.task)
             if let labels, let english = entry.entry.english.argumentLabels {
                 for (token, label) in zip(labels, english) {

@@ -57,15 +57,24 @@ public enum MacroSelectorDictionary {
         /// `arguments: english`: inside this macro's arguments, members of ביבליאטעק types are
         /// written in English (BG §12.3). Always false for selectors.
         public var argumentsInEnglish: Bool
+        /// Task 0227, section `library-macros:` (BG §12.1c): ביבליאָטעק declares this macro under its
+        /// Yiddish name, so B→C keeps the name (no fallback); `task` is then the task of the
+        /// English arguments only (`arguments-task`), empty when there is none.
+        public var keepsName: Bool
+        /// The `module:` of a macro entry (a group of the configuration); empty for other entries.
+        public var module: String
 
-        public init(entry: DictionaryEntry, task: String, argumentsInEnglish: Bool) {
+        public init(entry: DictionaryEntry, task: String, argumentsInEnglish: Bool, keepsName: Bool = false, module: String = "") {
             self.entry = entry
             self.task = task
             self.argumentsInEnglish = argumentsInEnglish
+            self.keepsName = keepsName
+            self.module = module
         }
     }
 
-    /// Loads and validates dictionary 5 (BG §12.1): `macros` entries first, then `selectors`, then
+    /// Loads and validates dictionary 5 (BG §12.1): `macros` entries first, then `library-macros`
+    /// (task 0227), then `selectors`, then
     /// the optional `attributes`, `builtin-labels`, `tuple-labels`, `implicit-names` and
     /// `key-path-roots`, each in file order, with `dictionary: .macrosAndSelectors` and the `-` line as location.
     /// Then the entries go through ``NameMap/init(entries:)`` (a failure is
