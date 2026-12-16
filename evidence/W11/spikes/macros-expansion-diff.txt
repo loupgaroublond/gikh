@@ -1,0 +1,30 @@
+# 2026-12-16T14:37:32Z, swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), SDK MacOSX27.3.sdk
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -emit-module -module-name M2 -parse-as-library M2.swift -o M2.swiftmodule
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -typecheck -parse-as-library qen.swift -Xfrontend -dump-macro-expansions > qen.out   # exit 0
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -typecheck -parse-as-library -I . qyi.swift -Xfrontend -dump-macro-expansions > qyi.out   # exit 1, only the Query(סאָרטירן:) line
+# both outputs with mangled names, macro file names and base64 strings of mangled names replaced; diff:
+247c247
+< private(set) var _sorted: SwiftData.Query<[Item].Element, [Item]> = .init(sort: \Item.name)
+---
+> private(set) var _sorted: SwiftData.Query<[Item].Element, [Item]> = .init(סאָרטירן: \Item.name)
+337a338,357
+> macro expansion @״אָנפֿרעג:1:70: error: no exact matches in call to initializer 
+> `- qyi.swift:12:81: note: expanded code originates here
+> 10 |     @״צושטאַנד private var count = 0
+> 11 |     @״אָנפֿרעג private var all: [Item]
+> 12 |     @״אָנפֿרעג(סאָרטירן: \Item.name) private var sorted: [Item]
+>    |     |- note: in expansion of macro '״אָנפֿרעג' on property 'sorted' here
+>    |     `- note: in expansion of macro '״אָנפֿרעג' on property 'sorted' here
+>    +--- macro expansion @״אָנפֿרעג ---------------------------------------
+>    |1 | private(set) var _sorted: SwiftData.Query<[Item].Element, [Item]> = .init(סאָרטירן: \Item.name)
+>    |  |                                                                      |- error: no exact matches in call to initializer 
+>    |  |                                                                      `- note: candidate has partially matching parameter list (FetchDescriptor<Array<Item>.Element>, transaction: Transaction?)
+>    +--------------------------------------------------------------------
+> 13 |     var body: some View { Text("\(count) \(all.count) \(sorted.count)") }
+> 14 | }
+> 
+> _SwiftData_SwiftUI.Query.init:2:35: note: candidate '@MainActor @Sendable (Predicate<Array<Item>.Element>?, [SortDescriptor<Array<Item>.Element>], Transaction?) -> Query<Array<Item>.Element, [Item]>' (aka '@MainActor @Sendable (Optional<Predicate<Item>>, Array<SortDescriptor<Item>>, Optional<Transaction>) -> Query<Item, Array<Item>>') has 4 parameters, but context '@MainActor @Sendable (Predicate<Array<Item>.Element>?, [SortDescriptor<Array<Item>.Element>], Transaction?) -> Query<Array<Item>.Element, [Item]>' (aka '@MainActor @Sendable (Optional<Predicate<Item>>, Array<SortDescriptor<Item>>, Optional<Transaction>) -> Query<Item, Array<Item>>') has 3
+> 1 | generic struct Query {
+> 2 | @MainActor @preconcurrency public init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], transaction: Transaction? = nil) where Result == [Element]}
+>   |                                   `- note: candidate '@MainActor @Sendable (Predicate<Array<Item>.Element>?, [SortDescriptor<Array<Item>.Element>], Transaction?) -> Query<Array<Item>.Element, [Item]>' (aka '@MainActor @Sendable (Optional<Predicate<Item>>, Array<SortDescriptor<Item>>, Optional<Transaction>) -> Query<Item, Array<Item>>') has 4 parameters, but context '@MainActor @Sendable (Predicate<Array<Item>.Element>?, [SortDescriptor<Array<Item>.Element>], Transaction?) -> Query<Array<Item>.Element, [Item]>' (aka '@MainActor @Sendable (Optional<Predicate<Item>>, Array<SortDescriptor<Item>>, Optional<Transaction>) -> Query<Item, Array<Item>>') has 3
+> 3 | 

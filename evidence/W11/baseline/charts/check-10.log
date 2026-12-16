@@ -1,0 +1,7 @@
+NOTE: to-hybrid named no gikh-fallbacks.yaml file it used (R12)
+NOTE: no W09x.7 build under Examples/charts/.build; the equality of this Mode C with the build's rests on W09c.7
+charts: 36 fallback tokens; per class (occurrences/distinct): requirement 18/3, macro 13/3, builtin-label 5/1
+independent tokenizer: 36 Latin tokens in Mode C outside keywords, strings, comments, literals and imports
+charts: every fallback is reported with its class and task, nothing is hidden, and PROGRESS.md records requirement 18/3, macro 13/3, builtin-label 5/1
+evidence: $GIKH_EVIDENCE_OUT/charts/fallbacks.tsv, $GIKH_EVIDENCE_OUT/charts/fallbacks-summary.txt
+W09c.10: every English fallback of Examples/charts's Mode C is reported by class and task, none is hidden, PROGRESS.md records the counts

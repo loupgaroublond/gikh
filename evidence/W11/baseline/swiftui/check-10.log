@@ -1,0 +1,7 @@
+NOTE: to-hybrid named no gikh-fallbacks.yaml file it used (R12)
+NOTE: no W09x.7 build under Examples/swiftui/.build; the equality of this Mode C with the build's rests on W09b.7
+swiftui: 44 fallback tokens; per class (occurrences/distinct): requirement 24/6, macro 15/3, builtin-label 2/1, tuple-label 1/1, attribute 1/1, key-path 1/1
+independent tokenizer: 44 Latin tokens in Mode C outside keywords, strings, comments, literals and imports
+swiftui: every fallback is reported with its class and task, nothing is hidden, and PROGRESS.md records requirement 24/6, macro 15/3, builtin-label 2/1, tuple-label 1/1, attribute 1/1, key-path 1/1
+evidence: $GIKH_EVIDENCE_OUT/swiftui/fallbacks.tsv, $GIKH_EVIDENCE_OUT/swiftui/fallbacks-summary.txt
+W09b.10: every English fallback of Examples/swiftui's Mode C is reported by class and task, none is hidden, PROGRESS.md records the counts

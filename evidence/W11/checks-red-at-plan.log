@@ -1,0 +1,80 @@
+# 2026-12-16T14:40:01Z at 222ea54c + this lane's files; expected to fail (docs/w11-plan.md §3)
+$ NO_COLOR=1 GIKH_ROOT=$PWD bash scripts/checks/W11.1.sh
+ok: a done task and a wontfix task with a reproducer and its compiler error pass
+ok: a done task without evidence fails
+ok: a done task whose evidence does not exist fails
+ok: a done task with rows left in the recorded Mode C reports fails
+ok: a done task that dictionary 5 still names fails
+ok: an open fallback task fails
+ok: a wontfix without a compiler error fails
+ok: a wontfix whose error is not from a compile of its reproducer fails
+ok: a wontfix without a reproducer fails
+ok: a wontfix with an empty closed_reason fails
+ok: a wontfix on a behaviour proof without a decision fails
+ok: a wontfix on a behaviour proof citing a decision that exists passes
+ok: a behaviour proof citing a decision that does not exist fails
+ok: a fallback task of the baseline that was re-kinded fails
+ok: a fallback task of the baseline that was deleted fails
+W11 self-test (tasks): all 15 cases hold
+PROBLEM: evidence/W11/after/cli/fallbacks.tsv does not exist: no recorded Mode C report to judge a done task by
+PROBLEM: evidence/W11/after/swiftui/fallbacks.tsv does not exist: no recorded Mode C report to judge a done task by
+PROBLEM: evidence/W11/after/charts/fallbacks.tsv does not exist: no recorded Mode C report to judge a done task by
+PROBLEM: evidence/W11/after/swiftdata/fallbacks.tsv does not exist: no recorded Mode C report to judge a done task by
+PROBLEM: evidence/W11/after/viewer/fallbacks.tsv does not exist: no recorded Mode C report to judge a done task by
+PROBLEM: fallback task 0059 (0059-fallback-view-body.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0060 (0060-fallback-app-body.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0092 (0092-fallback-requirement.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0093 (0093-fallback-override.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0094 (0094-fallback-enum-case-pattern.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0095 (0095-fallback-variadic.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0096 (0096-fallback-untranslated.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0097 (0097-fallback-unsupported.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0098 (0098-fallback-macro.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0099 (0099-fallback-selector.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0100 (0100-fallback-macro-argument.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0103 (0103-fallback-keyword-word.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0107 (0107-fallback-disfavored-original.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0127 (0127-fallback-attribute.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0128 (0128-fallback-builtin-label.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0129 (0129-fallback-tuple-label.md) is 'open', neither done nor wontfix
+PROBLEM: fallback task 0168 (0168-fallback-key-path-components.md) is 'open', neither done nor wontfix
+W11.1: 22 problems; first: evidence/W11/after/cli/fallbacks.tsv does not exist: no recorded Mode C report to judge a done task by
+exit 1
+
+$ NO_COLOR=1 GIKH_ROOT=$PWD bash scripts/checks/W11.2.sh
+ok: after below before, table and recorded reports current: passes
+ok: after equal to before: passes
+ok: an after count above before fails
+ok: a class that was not in the baseline fails
+ok: a missing PROGRESS.md table fails
+ok: a stale PROGRESS.md table fails
+ok: stale recorded after reports fail
+ok: a baseline counts.tsv that its reports do not give fails
+ok: a baseline that is not the pinned one fails
+W11 self-test (compare): all 9 cases hold
+cli after: requirement 14/3, variadic 16/2, macro 1/1, key-path 2/2, all 33/8
+swiftui after: requirement 24/6, macro 15/3, builtin-label 2/1, tuple-label 1/1, attribute 1/1, key-path 1/1, all 44/13
+charts after: requirement 18/3, macro 13/3, builtin-label 5/1, all 36/7
+swiftdata after: requirement 10/2, variadic 3/3, macro 40/11, macro-argument 15/7, key-path 8/3, all 76/26
+viewer after: requirement 17/9, enum-case-pattern 1/1, macro 4/3, key-path 3/2, all 25/15
+PROBLEM: evidence/W11/after/cli/fallbacks.tsv does not exist (record today's report there)
+PROBLEM: evidence/W11/after/swiftui/fallbacks.tsv does not exist (record today's report there)
+PROBLEM: evidence/W11/after/charts/fallbacks.tsv does not exist (record today's report there)
+PROBLEM: evidence/W11/after/swiftdata/fallbacks.tsv does not exist (record today's report there)
+PROBLEM: evidence/W11/after/viewer/fallbacks.tsv does not exist (record today's report there)
+PROBLEM: PROGRESS.md has no <!-- W11-fallbacks:begin --> … <!-- W11-fallbacks:end --> table
+The W11-fallbacks table these counts give (between <!-- W11-fallbacks:begin --> and <!-- W11-fallbacks:end --> in PROGRESS.md):
+| App | When | requirement | override | enum-case-pattern | variadic | untranslated | unsupported | macro | macro-argument | selector | implicit-name | builtin-label | tuple-label | attribute | key-path | all |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| cli | before | 14/3 | 0/0 | 0/0 | 16/2 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 2/2 | 33/8 |
+| cli | after | 14/3 | 0/0 | 0/0 | 16/2 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 2/2 | 33/8 |
+| swiftui | before | 24/6 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 15/3 | 0/0 | 0/0 | 0/0 | 2/1 | 1/1 | 1/1 | 1/1 | 44/13 |
+| swiftui | after | 24/6 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 15/3 | 0/0 | 0/0 | 0/0 | 2/1 | 1/1 | 1/1 | 1/1 | 44/13 |
+| charts | before | 18/3 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 13/3 | 0/0 | 0/0 | 0/0 | 5/1 | 0/0 | 0/0 | 0/0 | 36/7 |
+| charts | after | 18/3 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 13/3 | 0/0 | 0/0 | 0/0 | 5/1 | 0/0 | 0/0 | 0/0 | 36/7 |
+| swiftdata | before | 10/2 | 0/0 | 0/0 | 3/3 | 0/0 | 0/0 | 40/11 | 15/7 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 8/3 | 76/26 |
+| swiftdata | after | 10/2 | 0/0 | 0/0 | 3/3 | 0/0 | 0/0 | 40/11 | 15/7 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 8/3 | 76/26 |
+| viewer | before | 17/9 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 4/3 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 3/2 | 25/15 |
+| viewer | after | 17/9 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 4/3 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 3/2 | 25/15 |
+W11.2: 6 problems; first: evidence/W11/after/cli/fallbacks.tsv does not exist (record today's report there)
+exit 1

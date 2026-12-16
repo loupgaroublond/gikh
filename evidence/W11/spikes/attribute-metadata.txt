@@ -1,0 +1,6 @@
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -emit-module -module-name M3 -parse-as-library M3.swift -o M3.swiftmodule
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -typecheck -parse-as-library aen.swift -Xfrontend -dump-macro-expansions | grep PropertyMetadata
+    SwiftData.Schema.PropertyMetadata(name: "code", keypath: \Item.code, defaultValue: 0, metadata: SwiftData.Schema.Attribute(.unique))
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 -typecheck -parse-as-library -I . ayi.swift -Xfrontend -dump-macro-expansions | grep PropertyMetadata
+    SwiftData.Schema.PropertyMetadata(name: "code", keypath: \Item.code, defaultValue: 0, metadata: nil)
+DIFFERENT: with a Yiddish @Attribute macro the unique constraint is lost (metadata: nil)

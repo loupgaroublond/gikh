@@ -1,0 +1,5 @@
+$ xcrun swiftc -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macosx27.0 -swift-version 6 pk.swift -o pk
+pk.swift:2:11: error: cannot pass value pack expansion to non-pack parameter of type 'Any'
+ 1 | @_transparent public func דרוקן<each T>(_ items: repeat each T, separator: String = " ", terminator: String = "\n") {
+ 2 |     print(repeat each items, separator: separator, terminator: terminator)
+   |           `- error: cannot pass value pack expansion to non-pack parameter of type 'Any'

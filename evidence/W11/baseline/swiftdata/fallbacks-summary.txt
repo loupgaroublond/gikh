@@ -1,0 +1,15 @@
+swiftdata: occurrences/distinct per class
+requirement	10/2
+override	0/0
+enum-case-pattern	0/0
+variadic	3/3
+untranslated	0/0
+unsupported	0/0
+macro	40/11
+macro-argument	15/7
+selector	0/0
+implicit-name	0/0
+builtin-label	0/0
+tuple-label	0/0
+attribute	0/0
+key-path	8/3
