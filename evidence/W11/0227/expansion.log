@@ -1,0 +1,26 @@
+$ GIKH_ROOT=$PWD bash scripts/w11/t0227-expansion.sh   # as locked
+t0227-expansion: no <workspace>/.build/out/Products/Debug/Modules: the library module was not built
+
+$ GIKH_ROOT=$PWD GIKH_T0227_DECLARATIONS=evidence/W11/spikes/M2.swift bash scripts/w11/t0227-expansion.sh   # control mode, as locked
+PASS state: 67 normalised lines of expansion are equal
+PASS observable: 128 normalised lines of expansion are equal
+PASS model: 138 normalised lines of expansion are equal
+PASS query: 112 normalised lines of expansion are equal
+SKIP query-sort (control mode)
+PASS predicate: 157 normalised lines of expansion are equal
+
+$ GIKH_ROOT=$PWD bash <copy with evidence/W11/0227-proposed-lock-change/lock-change.patch applied>/scripts/w11/t0227-expansion.sh   # library mode (its swift build step finds the library built by the locked run above, which built it and then stopped)
+PASS state: 67 normalised lines of expansion are equal
+PASS observable: 128 normalised lines of expansion are equal
+PASS model: 138 normalised lines of expansion are equal
+PASS query: 112 normalised lines of expansion are equal
+PASS query-sort: 112 normalised lines of expansion are equal
+PASS predicate: 157 normalised lines of expansion are equal
+
+$ GIKH_ROOT=$PWD GIKH_T0227_SKIP_BUILD=1 bash <patched copy>/scripts/w11/t0227-expansion.sh
+PASS state: 67 normalised lines of expansion are equal
+PASS observable: 128 normalised lines of expansion are equal
+PASS model: 138 normalised lines of expansion are equal
+PASS query: 112 normalised lines of expansion are equal
+PASS query-sort: 112 normalised lines of expansion are equal
+PASS predicate: 157 normalised lines of expansion are equal

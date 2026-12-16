@@ -1,0 +1,32 @@
+$ bash scripts/examples/check-12.sh swiftdata   # as locked (from scripts/check.sh --only W09d.1, .build/check-logs/W09d.12.log)
+witnesses: 37 witness tables, 135 entries in Mode A compared, 38 of them witnessed by the app's own declarations
+15 requirements are witnessed differently in Mode C; first: Author: PersistentModel: protocol witness for SwiftData.PersistentModel.init(backingData: any SwiftData.BackingData<Self.Model == A>) -> A is witnessed by app macro(member macro @Model expansion #1 of Author in App):21 App.Author.__allocating_init(backingData: any SwiftData.BackingData<Self.SwiftData.BackingData.Model == App.Author>) -> App.Author in Mode A but by app macro(member macro @״מאָדעל expansion #1 of Author in App):21 App.Author.__allocating_init(backingData: any SwiftData.BackingData<Self.SwiftData.BackingData.Model == App.Author>) -> App.Author in Mode C
+W09d.12: 15 requirements are witnessed differently in Mode C; first: Author: PersistentModel: protocol witness for SwiftData.PersistentModel.init(backingData: any SwiftData.BackingData<Self.Model == A>) -> A is witnessed by app macro(member macro @Model expansion #1 of Author in App):21 App.Author.__allocating_init(backingData: any SwiftData.BackingData<Self.SwiftData.BackingData.Model == App.Author>) -> App.Author in Mode A but by app macro(member macro @״מאָדעל expansion #1 of Author in App):21 App.Author.__allocating_init(backingData: any SwiftData.BackingData<Self.SwiftData.BackingData.Model == App.Author>) -> App.Author in Mode C
+
+$ bash <patched copy>/scripts/examples/check-12.sh cli
+evidence: <tmp>
+W09a.12: every protocol requirement of Examples/cli is witnessed in Mode C by the declaration that witnesses it in Mode A
+$ bash <patched copy>/scripts/examples/check-12.sh swiftui
+evidence: <tmp>
+W09b.12: every protocol requirement of Examples/swiftui is witnessed in Mode C by the declaration that witnesses it in Mode A
+$ bash <patched copy>/scripts/examples/check-12.sh charts
+evidence: <tmp>
+W09c.12: every protocol requirement of Examples/charts is witnessed in Mode C by the declaration that witnesses it in Mode A
+$ bash <patched copy>/scripts/examples/check-12.sh swiftdata
+evidence: <tmp>
+W09d.12: every protocol requirement of Examples/swiftdata is witnessed in Mode C by the declaration that witnesses it in Mode A
+$ bash <patched copy>/scripts/examples/check-12.sh viewer
+evidence: <tmp>
+W09e.12: every protocol requirement of Examples/viewer is witnessed in Mode C by the declaration that witnesses it in Mode A
+$ bash <patched copy>/scripts/examples/check-11.sh cli
+W09a.11: every reference of Examples/cli's Mode C reaches the declaration Mode A's reaches, line by line, except 14 lines that the reviewed known-differences list names exactly
+$ bash <patched copy>/scripts/examples/check-11.sh swiftui
+W09b.11: every reference of Examples/swiftui's Mode C reaches the declaration Mode A's reaches, line by line, except 3 lines that the reviewed known-differences list names exactly
+$ bash <patched copy>/scripts/examples/check-11.sh charts
+W09c.11: every reference of Examples/charts's Mode C reaches the declaration Mode A's reaches, line by line, except 4 lines that the reviewed known-differences list names exactly
+$ bash <patched copy>/scripts/examples/check-11.sh swiftdata
+W09d.11: every reference of Examples/swiftdata's Mode C reaches the declaration Mode A's reaches, line by line, except 1 lines that the reviewed known-differences list names exactly
+$ bash <patched copy>/scripts/examples/check-11.sh viewer
+W09e.11: every reference of Examples/viewer's Mode C reaches the declaration Mode A's reaches, line by line, except 8 lines that the reviewed known-differences list names exactly
+$ python3 -I <patched copy>/scripts/examples/known_differences_selftest.py   # W09.14
+every self-test case came out as expected
