@@ -294,7 +294,10 @@ PYTHON
     ui_do window
     texts_hold "$FOLDER" "$(basename "$TOP")"
     ui_do click-row "$FOLDER"
-    ui_do key right
+    # The first sidebar row's disclosure triangle, in window points of the viewer's default 900x472 window
+    # (no saved frame; the sidebar is at the right edge). Another window width moves it: the click then misses,
+    # the folder stays collapsed and the click-row below fails. Arrow keys do not expand a folder (task 0224).
+    ui_do click-at "881,68"
     sleep 1
     ui_do click-row "$(basename "$INNER")"
     sleep 1

@@ -11,3 +11,5 @@ Apply with `git apply evidence/W10/0224-proposed-lock-change/0224-tuning.patch`,
 No assertion was weakened: no tolerance widened, no step removed. W10.4's `texts_hold` of folder and top file, the click on the inner file, `texts_hold` of the inner file and the screenshot all stay. The `AXHeading` additions only widen where the helper looks for a text the check already demands.
 
 Not in the patch (defects of the app or of locked content, see `evidence/W10/0224-report.md`): W10.3's Yiddish harness failure and the keyword/string colour distance (dE 16.5 dark, 15.4 light, below 20). Both are non-screen steps that end W10.3 before its screen step; to run the screen step they were bypassed in a throwaway working-copy edit only.
+
+Added by the review (`evidence/W10/gui-lock-changes-review.md`): the point is the triangle of the viewer's default 900×472 window (no saved frame). If the app's default size or sidebar width changes, the click misses and W10.4 fails at `click-row ״הױפּט־בליק.gikh` (shown by the review's negative controls); retune it then.

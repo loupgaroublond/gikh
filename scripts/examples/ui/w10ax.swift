@@ -54,7 +54,7 @@ var seen = 0
     if arguments[1] == "panes", role == kAXTextAreaRole, let f = frame(element) {
         lines.append(String(format: "pane %.0f %.0f %.0f %.0f", f.minX, f.minY, f.width, f.height))
     }
-    if arguments[1] == "texts", [kAXStaticTextRole, kAXButtonRole, kAXCellRole, kAXRowRole].contains(role) {
+    if arguments[1] == "texts", [kAXStaticTextRole, kAXButtonRole, kAXCellRole, kAXRowRole, "AXHeading"].contains(role) {
         for name in [kAXValueAttribute, kAXTitleAttribute, kAXDescriptionAttribute] {
             if let text = string(element, name), !text.isEmpty, role != kAXTextAreaRole {
                 lines.append("text \(text.replacingOccurrences(of: "\n", with: " "))")

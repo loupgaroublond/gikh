@@ -18,7 +18,7 @@ for l in open(md, encoding="utf-8"):
 if not want:
     sys.stderr.write("SCREENS.md has no numbered table rows\n"); sys.exit(1)
 VERBS = {"click-row": 1, "right-click-row": 1, "click-button": 1, "key": 1, "type": 1, "drag": 2, "long-press": 2,
-         "click-at": 1, "wait": 1, "relaunch": 0, "manual": 1}
+         "click-at": 1, "hover": 1, "wait": 1, "relaunch": 0, "manual": 1}
 rows, problems = [], []
 for n, l in enumerate(open(tsv, encoding="utf-8"), 1):
     l = l.rstrip("\n")

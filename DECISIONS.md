@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
-| checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
+| checks | (2/**28**) | (2/**14**) | (1/**8**) | (5/**50**) |
 | design | (11/**62**) | (0/**0**) | (1/**2**) | (12/**64**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(13/**128**)* | *(3/**32**)* | *(3/**19**)* | *(19/**179**)* |
+| *All* | *(13/**128**)* | *(3/**33**)* | *(3/**19**)* | *(19/**180**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0180 by `tools/decisions_table.py`.
-In effect: 137 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0181 by `tools/decisions_table.py`.
+In effect: 138 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6079,3 +6079,39 @@ In effect: 137 fully, 33 partly, 9 not.
      is preferred over changing the check.
   5. **The stopping rule for reviews (D-0164) reads accordingly**: a review finding about an
      example app blocks only under item 2.
+  6. **Confirmed and extended by the user the same day** ("yup, i want to ship it this week,
+     even with a few issues"): the reading above stands, and the aim is a release within the
+     week of 2026-12-14 to 2026-12-20, with known issues listed rather than fixed where they
+     do not come under item 2.
+
+## D-0181 — Reviewed lock change: the GUI tools read headings, W10.4 clicks the folder's triangle, a `hover` step
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-gui, independent of both implementers; `evidence/W10/gui-lock-changes-review.md` (`VERDICT A: APPROVE WITH CHANGES`, `VERDICT B: APPROVE`; the reviewer's required comment is applied as written)
+- **Tasks:** tasks/0224-*.md, tasks/0234-*.md
+- **Record:**
+  1. **Locked files replaced (four):** `scripts/examples/ui/ui.swift`,
+     `scripts/examples/ui/w10ax.swift`, `scripts/examples/screens_rows.py`,
+     `scripts/examples/check-w10.sh`.
+  2. **A (task 0224).** A folder row of the viewer's sidebar is a heading to the
+     Accessibility API. `w10ax.swift` lists headings among the window's texts, `ui.swift`
+     takes a heading as a row, and W10.4 expands the folder with a click on its triangle
+     (`click-at "881,68"`) where it pressed the right arrow, which does not expand a folder.
+     The point belongs to the viewer's default 900 by 472 window; the limit is written above
+     the line. The review compared every `click-row` of every step file with and without the
+     change (one differs: W10.4's own, which failed before) and showed that no file-name
+     assertion can be met by a heading. Two negative controls fail as they must.
+  3. **B (task 0234).** `hover x,y` moves the pointer to a window point without a click;
+     `screens_rows.py` accepts the step. Chart selection follows the pointer in the English
+     and the Yiddish charts app alike (`evidence/W09/charts/hover-probe/`). No existing step
+     changes. With the pointer off the chart, row 4 fails as "equals the previous one".
+  4. **Runs with both applied** (the review's table): W10.4, W10.5, W10.2, W09c.9 (15 of 15),
+     W09c.8, W09b.8 pass; W09b.9 lacks only the manual row 11.
+  5. **Not taken now:** pressing the heading instead of the fixed point (the review's F1; it
+     widens `click-button` for every app and swiftdata is unchecked). Follow-ups F2 to F5 are
+     in the review.

@@ -292,14 +292,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
-| checks | (2/**28**) | (2/**13**) | (1/**8**) | (5/**49**) |
+| checks | (2/**28**) | (2/**14**) | (1/**8**) | (5/**50**) |
 | design | (11/**62**) | (0/**0**) | (1/**2**) | (12/**64**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(13/**128**)* | *(3/**32**)* | *(3/**19**)* | *(19/**179**)* |
+| *All* | *(13/**128**)* | *(3/**33**)* | *(3/**19**)* | *(19/**180**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0180 by `tools/decisions_table.py`.
-In effect: 137 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0181 by `tools/decisions_table.py`.
+In effect: 138 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

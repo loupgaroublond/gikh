@@ -20,6 +20,8 @@
 //                                           top left corner, in 20 steps
 //   ui long-press <pid> <x>,<y> <seconds>   hold the mouse button down at a window point
 //   ui click-at <pid> <x>,<y>               a click at a window point
+//   ui hover <pid> <x>,<y>                  move the pointer to a window point, no button (a chart's
+//                                           selection on macOS follows the pointer)
 //
 //   ui dump <pid>                           roles, subroles and identifiers of the app's AX tree (no
 //                                           titles, no values) and the file-panel signal of any sheet
@@ -278,7 +280,7 @@ func find(_ roles: Set<String>, _ match: (AXUIElement) -> Bool) -> AXUIElement? 
     return nil
 }
 
-let rowRoles: Set<String> = ["AXRow", "AXCell", "AXOutlineRow", "AXStaticText", "AXGroup"]
+let rowRoles: Set<String> = ["AXRow", "AXCell", "AXOutlineRow", "AXStaticText", "AXGroup", "AXHeading"]
 let buttonRoles: Set<String> = ["AXButton", "AXCheckBox", "AXRadioButton", "AXMenuItem", "AXMenuButton",
                                 "AXPopUpButton", "AXTab", "AXToolbarButton", "AXLink"]
 
@@ -426,6 +428,20 @@ case "click-at":
     requireFrontmost(activating: true)
     let win = checkedWindow().window
     click(windowPoint(args[3], win), win)
+case "hover":
+    guard args.count == 4 else { die("usage: ui hover <pid> <x>,<y>") }
+    requireFrontmost(activating: true)
+    let win = checkedWindow().window
+    let to = windowPoint(args[3], win)
+    // A short approach (the last 10 points of the way in 5 steps), then a moment to settle.
+    let from = CGPoint(x: to.x - 10, y: to.y - 10)
+    let steps = (0...5).map { i -> CGPoint in
+        let t = Double(i) / 5
+        return CGPoint(x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t)
+    }
+    for p in steps { requirePoint(p, in: win) }   // every point first, before any event
+    for p in steps { post(.mouseMoved, p, win) }
+    usleep(500_000)
 default:
     die("unknown command '\(command)'")
 }
