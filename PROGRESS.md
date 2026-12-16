@@ -21,7 +21,7 @@ Run every check: `scripts/check.sh`.
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | **done: tagged `w06-done` at `6ba4e1f`** (full check with the GUI check, 71 of 71, `evidence/W06/check.log`); independently reviewed twice |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | **done: tagged `w07-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit); independently reviewed three times |
 | **W08** Tooling | The rest of the command-line tools | **done: tagged `w08-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit). Follow-ups that did not block the tag: task 0130 (F3, F5), the review of tasks 0138 to 0141 |
-| **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | converted, builds and runs in Yiddish, no name left English; 11 of 13 checks pass. Open: .8 (one help line wraps differently, task 0154), .11 (15 lines) ◀ WE ARE HERE (all five) |
+| **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | converted, builds and runs in Yiddish, no name left English; 12 of 13 checks pass. Open: .8 (one help line wraps differently, task 0154), .11 (15 lines) ◀ WE ARE HERE (all five) |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 8 of 13 pass. Open: .8, .9 (screen), .10 (task 0148), .11 (11 lines), .12 (task 0172) |
 | **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 8 of 12 pass. Open: .8, .9 (screen), .10 (task 0148), .11 (23 lines) |
 | **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish; 8 of 12 pass. Open: .8, .9 (screen), .10 (task 0148), .11 (8 lines) |
@@ -163,6 +163,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-15T12:05Z | 125 | 166 | 75 % | W07.1, W07.9, W08.1, W08.4 and W09a.10 to W09e.10 pass again in the main checkout at 74ea4427 (SDK 27.3 golden inputs, D-0155; fresh app builds). W09a.7 failed once (xcodebuild killed on its first call after the Xcode update, `evidence/spurious/`), passed on rerun. Still lost: W00.3 (commit ab368348) and one W09 line not yet traced |
 | 2026-12-16T06:40Z | 126 | 166 | 76 % | W00.3 passes again (the mixed commit split). The release work, part 2 of the spelling pass and the fix of task 0204 are merged (D-0164, D-0165); none of them is one of the 166 checks |
 | 2026-12-16T09:10Z | 137 | 166 | 83 % | W09a.2 to W09e.2 and W09a.3 to W09e.3 pass on fresh evidence of the English originals (lock change D-0166; the four screenshots looked at by the orchestrator); W09e.5 passes (task 0150). Open in W09: 18 |
+| 2026-12-16T10:05Z | 138 | 166 | 83 % | W09a.9 passes (the cli's expected transcript and transcript script in the new spelling). The suite has no failing test (D-0167). Open in W09: 17 |
 
 ## English fallbacks left in the example apps
 
@@ -202,7 +203,8 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0154 (opus) | the cli's transcript checks W09a.8 and W09a.9 (task 0154) | `.worktrees/t0154` | 2026-12-16 |
+| t0184 (opus) | the known-differences list for W09a.11 to W09e.11 and W09b.12 (tasks 0184, 0172) | `.worktrees/t0184` | 2026-12-16 |
+| rev-0154 (opus) | review of the proposed lock change of the W08.1 cli goldens (task 0154, W09a.8) | `.worktrees/t0154` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
