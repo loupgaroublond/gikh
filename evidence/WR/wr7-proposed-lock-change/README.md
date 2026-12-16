@@ -30,7 +30,7 @@ Decisions on the cases the task left open:
 | scan without `--root` | nothing allowed | the root is how the scan knows which file is the root one |
 | no license in the tree | unchanged | |
 
-All other rules (account name, home path, host name, UUIDs, temporary paths, `/Users/<x>`) apply to
+All other rules (account name, home path, host name, UUIDs, temporary paths, any home-directory path) apply to
 `LICENSE.md` as before.
 
 ## Hunks

@@ -4,8 +4,8 @@ Cause (confirmed by running `scripts/release/check.sh WR.7` and `local-release.s
 privacy scan refuses the git user's name; `LICENSE.md` names the owner on line 17 (copyright line)
 and line 38 (the "Copyright Holder" definition). Nothing else in the release tree is flagged.
 
-Proposed (not applied): `evidence/WR/wr7-proposed-lock-change/privacy-allowance.patch`, explained hitems
-by item in the README beside it. The allowance: the git user's full name is accepted only on the two
+Proposed (not applied): `evidence/WR/wr7-proposed-lock-change/privacy-allowance.patch`, explained hunk
+by hunk in the README beside it. The allowance: the git user's full name is accepted only on the two
 holder lines of the root `LICENSE.md` (found as `--root`-relative path `LICENSE.md`); everything
 else, emails included, is refused as before.
 
