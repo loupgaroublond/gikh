@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**9**) | (1/**3**) | (1/**38**) |
+| checks | (0/**26**) | (0/**10**) | (1/**3**) | (1/**39**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**13**)* | *(12/**165**)* |
+| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**13**)* | *(12/**166**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0165 by `tools/decisions_table.py`.
-In effect: 123 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0166 by `tools/decisions_table.py`.
+In effect: 124 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5617,4 +5617,30 @@ In effect: 123 fully, 33 partly, 9 not.
      task 0218 (no test pins that the plugin hands the `.swift` sources to the facts step, nor
      imports with attributes, nor choice 2 of task 0213; in Xcode an excluded `.swift` file
      still counts). Until 0218 a later change could bring the silent case back unseen.
+
+## D-0166 — Reviewed lock change: the evidence check of the English originals can produce fresh evidence
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-check2, independent of the lane that proposed it; `evidence/W09/evidence-lock-change-review.md` (`VERDICT: APPROVE WITH CHANGES`; the diff applied is the reviewer's, not the proposal's)
+- **Tasks:** tasks/0150-*.md
+- **Record:**
+  1. `scripts/examples/check-2.sh` (the check of W09a.2 to W09e.2) changes in three ways. With
+     `GIKH_REBUILD=1` it first builds, runs and writes the fresh evidence to
+     `GIKH_EVIDENCE_OUT`, and only then compares the committed evidence: until now it stopped on
+     stale committed evidence before building anything, so the check could never renew its own
+     evidence. The rebuild mode still fails while the committed set is stale (the proposal
+     skipped that comparison; the reviewer showed that `GIKH_REBUILD=1 scripts/check.sh` would
+     then have passed falsely). The home path is replaced in the new build log. The cli
+     transcript runs in a directory that has `Samples/`.
+  2. Normal mode is unchanged: the reviewer compared the old script, the proposal and the fix on
+     ten cases (stale, fresh, tampered, missing files) with identical output.
+  3. The user, 2026-12-16: the account name in a home path of committed evidence is fine; no
+     file is deleted and no history rewritten (task 0215 closed). The email address, session
+     transcripts and screenshots of anything outside an app's own window stay out.
+  4. Known and left: W09b.2 to W09e.2 pass on a matching sources hash with an old screenshot.
 
