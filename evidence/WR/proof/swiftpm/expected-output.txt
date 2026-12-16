@@ -1,0 +1,4 @@
+apple 2
+pear 1
+plum 1
+ok

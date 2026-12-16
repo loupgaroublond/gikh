@@ -1,0 +1,37 @@
+# The WR proof (docs/release.md §5, WR.3): an XcodeGen macOS app outside the Gikh repository whose
+# only sources are .gikh files, built through GikhPlugin, linking one wrapper product.
+# GIKH_PACKAGE is rewritten to the package's location by scripts/release/checks/WR.3.sh.
+name: ״צאָל־אַפּ
+options:
+  bundleIdPrefix: org.example.gikhproof
+  deploymentTarget:
+    macOS: "27.0"
+packages:
+  gikh:
+    path: GIKH_PACKAGE
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    GENERATE_INFOPLIST_FILE: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  ״צאָל־אַפּ:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+        buildPhase: sources
+    settings:
+      base:
+        EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
+        PRODUCT_BUNDLE_IDENTIFIER: org.example.gikhproof.count
+    dependencies:
+      - package: gikh
+        product: ״גיך־ו״י
+    buildToolPlugins:
+      - plugin: GikhPlugin
+        package: gikh
