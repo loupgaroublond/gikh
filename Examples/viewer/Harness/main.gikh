@@ -1,8 +1,8 @@
-‏⁧// Command-line harness for SyntaxHighlighter (no GUI). Build and run:
-‏⁧//   swiftc -swift-version 6 -warnings-as-errors Sources/SyntaxHighlighter.swift Sources/KeywordList.swift \
-‏⁧//       Harness/main.swift -o .build/highlighter-harness
-‏⁧//   .build/highlighter-harness Resources/Keywords.txt Samples
-‏⁧// Exits non-zero if an expectation fails or a sample file is not fully covered.
+‏⁧// אַ פּראָגראַם אויף דער באַפֿעל־ליניע וואָס פּרוּווט דעם סינטאַקס־אױסהײבער (אָן אַ פֿענצטער). בויען און לאָזן:
+‏⁧//   מיטן סוויפֿט־קאָמפּילער, ווערסיע 6, ווען יעדע וואָרענונג איז אַ טעות, פֿון די דרײַ טעקעס
+‏⁧//   סינטאַקס־אױסהײבער, שליסלװאָרט־ליסטע און דער דאָזיקער; דערנאָך לאָזן מיט צווײ אַרגומענטן:
+‏⁧//   דער טעקע מיט שליסלווערטער און דער פּאַפּקע מיט בײַשפּילן.
+‏⁧// ענדיקט זיך מיט אַ קאָד וואָס איז ניט נול, אויב אַן ערוואַרטונג ווערט ניט מקוים אָדער אַ בײַשפּיל־טעקע איז ניט אינגאַנצן באַדעקט.
 ‏⁧אימפּאָרט ״יסוד⁩
 ‏
 ‏⁧לאָז אַרגומענטן = ״באַפֿעל־ליניע.אַרגומענטן⁩
