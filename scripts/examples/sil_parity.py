@@ -187,6 +187,11 @@ for path in a_files.values():
     declared |= declared_names(path)
 pairs = 0
 unaligned_lines = 0
+# Task 0227: the name of a macro written after `@` or `#` at the same place in both modes (`@Model` /
+# `@״מאָדעל`, a macro ביבליאָטעק declares under its Yiddish name). Used only to name a macro expansion
+# buffer in the witness comparison (`member macro @״מאָדעל expansion #1 of Author`), never joined to the
+# classes of the app's own names.
+macro_names = {}
 for stem in sorted(a_files):
     al = code_lines(a_files[stem], 0)
     ctext = open(c_files[stem], encoding="utf-8", newline="").read()
@@ -200,7 +205,11 @@ for stem in sorted(a_files):
         for op, i1, i2, j1, j2 in sm.get_opcodes():
             if op != "equal":
                 continue
-            for x, y in zip(at[i1:i2], ct[j1:j2]):
+            for off, (x, y) in enumerate(zip(at[i1:i2], ct[j1:j2])):
+                ia, ic = i1 + off, j1 + off
+                if (x.kind == "word" and y.kind == "word" and x.text != y.text and ia > 0 and ic > 0
+                        and at[ia - 1].text in ("@", "#") and ct[ic - 1].text == at[ia - 1].text):
+                    macro_names.setdefault(y.text.strip("`"), x.text.strip("`"))
                 # Only the app's own names are mapped (review M3): a framework name needs no
                 # mapping (every wrapper is inlined, so Mode C's SIL names the English declaration),
                 # and mapping it could put two English names in one class and hide a wrong sense.
@@ -213,6 +222,7 @@ for k in list(parent):
 merged = [sorted(v) for v in classes.values() if sum(1 for w in v if w.isascii()) > 1]
 say("alignment: %d declared names of the app, %d word pairs, %d name classes; %d lines whose token shapes differ between A and C"
     % (len(declared), pairs, len(classes), unaligned_lines))
+say("macro names: %s" % " ".join("%s→%s" % kv for kv in sorted(macro_names.items())))
 alignment_problems = []
 for m in sorted(merged):
     english = [w for w in m if w.isascii()]
@@ -606,6 +616,8 @@ else:
                     stem, line = sil.def_loc.get(callee, ("?", 0))
                     if stem.startswith(MACRO_PREFIX):  # a macro expansion buffer: named after the expanded declaration
                         stem = "macro(%s)" % normalize(demangled.get("$s" + stem[len(MACRO_PREFIX):], stem))
+                        # Task 0227: the expanded macro's Yiddish name is its English one (see macro_names).
+                        stem = re.sub(r"macro ([@#])(\S+) expansion", lambda m: "macro %s%s expansion" % (m.group(1), macro_names.get(m.group(2), m.group(2))), stem)
                     return "app %s:%d %s" % (stem, line, normalize(d))
                 return "outside %s" % normalize(d)
             m = re.search(r"= (class_method|witness_method|objc_method) .*?#([^\s,:]+)", body)

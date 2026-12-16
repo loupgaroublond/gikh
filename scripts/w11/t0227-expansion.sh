@@ -56,8 +56,12 @@ else
             || { tail -n 25 "$WORK/build.log"; fail "swift build --product $LIBRARY failed"; }
     fi
     BIN="$(swift build --show-bin-path 2>/dev/null)" || fail "cannot find the build products directory"
-    [ -d "$BIN/Modules" ] || fail "no $BIN/Modules: the library module was not built"
-    INCLUDE=(-I "$BIN/Modules")
+    # The module directory: `Modules/` under the products of the native build system, the products
+    # directory itself under swiftbuild (as scripts/checks/W07.2.sh reads it).
+    MODULES="$BIN/Modules"
+    [ -d "$MODULES" ] || MODULES="$BIN"
+    [ -d "$MODULES/$LIBRARY.swiftmodule" ] || fail "no $MODULES/$LIBRARY.swiftmodule: the library module was not built"
+    INCLUDE=(-I "$MODULES")
 fi
 
 # Step 2: each pair compiles, and the normalised expansions are equal.

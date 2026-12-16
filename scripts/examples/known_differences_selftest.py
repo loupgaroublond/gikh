@@ -130,6 +130,35 @@ try:
     expect("review of 0169: a key path to the library's extension member is not the SDK's extension member of the same class",
            ["python3", "-I", SP, "resolution", os.path.join(P, "libext", "a"), la, os.path.join(P, "libext", "c"), lc, rep, "1"], 1,
            ["Main:3: differs", "Mode C only: key path getter for (extension in the library):Swift.Collection.count"])
+    # Task 0227 (review, 1c): the macro-name rule of the witness comparison. `@Model` / `@״מאָדעל` at the same place of the
+    # same line: the expansion buffer's name is the macro's spelling only. The library `L` declares the Yiddish macro as
+    # the generator does; `libw` declares another macro of the same name (Observation's).
+    M = os.path.join(P, "macro")
+    def lib_module(name):
+        d = os.path.join(work, name)
+        os.makedirs(d)
+        p = subprocess.run(["xcrun", "swiftc", "-sdk", sdk, "-target", "arm64-apple-macosx27.0", "-swift-version", "6",
+                            "-emit-module", "-module-name", "L", "-parse-as-library", "L.swift",
+                            "-emit-module-path", os.path.join(d, "L.swiftmodule")], cwd=os.path.join(M, name), capture_output=True, text=True)
+        if p.returncode:
+            print("FAIL cannot compile %s: %s" % (name, p.stderr.strip().split("\n")[0]))
+            sys.exit(1)
+        return d
+    lib_dir, libw_dir = lib_module("lib"), lib_module("libw")
+    ma = sil(os.path.join(M, "a"), "MA")
+    mc = sil(os.path.join(M, "c"), "MC", "-I", lib_dir)
+    ml = sil(os.path.join(M, "c-line"), "ML", "-I", lib_dir)
+    mw = sil(os.path.join(M, "c-wrong"), "MW", "-I", libw_dir)
+    def mp(c_dir, c_sil):
+        return ["python3", "-I", SP, "witness", os.path.join(M, "a"), ma, os.path.join(M, c_dir), c_sil, rep, "1"]
+    expect("task 0227: a macro written @Model in Mode A and @״מאָדעל in Mode C at the same place witnesses the same (witness)",
+           mp("c", mc), 0, ["Mode C witnesses every requirement as Mode A does"])
+    expect("task 0227: the recorded macro names are the aligned pair and not the unanchored tuple label",
+           mp("c", mc), 0, ["macro names: ״מאָדעל→Model\n"])
+    expect("task 0227: the same macro moved to another line is still a difference, both buffer names are shown (witness)",
+           mp("c-line", ml), 1, ["macro @Model expansion", "macro @״מאָדעל expansion"])
+    expect("task 0227: another macro of the same Yiddish name (Observation's) is still a difference (witness)",
+           mp("c-wrong", mw), 1, ["exists only in Mode A"])
     expect("--known is refused by the witness comparison", sp("witness", "c", c, "--known", os.path.join(L, "empty.txt")), 2,
            ["--known is read by the resolution comparison only"])
 finally:
