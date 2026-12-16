@@ -33,3 +33,20 @@ closed_reason = ""
 ## Notes
 
 Tasks 0214 and 0226 add English to Mode C; they are scheduled after W11's tag (question Q3).
+
+## What remains to set for tasks 0098 and 0100 after task 0227 (from task 0229)
+
+Evidence is ready in `evidence/W11/wontfix/0098/` and `evidence/W11/wontfix/0100/` (READMEs there). W11.1 does not look at report rows
+for a `wontfix` task, so only the task files change, once 0227 has merged:
+
+- `tasks/0098-fallback-macro.md`: `status = "wontfix"`; `closed_reason` = "task 0227 removed State, Observable, Model, Query (and the
+  names `sort`, `cascade`, … only where it did); what remains is impossible: `@main` is an unknown attribute when Yiddish
+  (compiler.txt), and SwiftData's Attribute, Relationship and Transient compile as Yiddish macro declarations but lose the
+  constraint, the cascade rule and the transient exclusion (expansion.txt, run.txt; DIFFERENT: lines, D-0172 item 3)";
+  `evidence` = `evidence/W11/wontfix/0098/{repro.swift, compiler.txt, repro-attribute.swift, expansion.txt, run-members.swift, run.txt}`.
+- `tasks/0100-fallback-macro-argument.md`: `status = "wontfix"`; `closed_reason` = "the macro's name is task 0227's; a method inside
+  the predicate is a compiler error (compiler.txt: function not supported in this predicate) and a property through its wrapper stops
+  SwiftData's fetch (run.txt; DIFFERENT: lines, D-0172 item 3)"; `evidence` = `evidence/W11/wontfix/0100/{repro.swift, compiler.txt, run-properties.swift, run.txt}`.
+- Re-run `bash evidence/W11/wontfix/run-0229.sh <scratch>` first if 0227 changed the wrapper modules, and diff against the recorded files.
+- Write the D-entry that records the 0229 rulings (0168, 0099 wontfix on D-0172 item 3) if not yet written.
+
