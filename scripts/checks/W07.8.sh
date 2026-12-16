@@ -566,6 +566,9 @@ for path in sorted(glob.glob(os.path.join(root, "Sources", umb, "**", "*.swift")
             name = None
             for b in body:
                 bm = re.match(r"^(?:try )?(?:await )?(?:self|Self|[\w.:]+)?\.(\w+)$", b)
+                # Task 0157 (D-0132 item 1): a static of `extension P where Self == T` forwards through
+                # `let member = viaProtocol(.E)`.
+                bm = bm or re.match(r"^let member = (?:try )?(?:await )?viaProtocol\(\.(\w+)\)$", b)
                 if bm: name = bm.group(1); break
             if name is None: offenders["cannot read the parameters"].append(where + " (no forwarded property)")
             original_disfavored = name is not None and ("var", context, name) in disfavored
