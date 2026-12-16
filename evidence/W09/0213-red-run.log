@@ -1,0 +1,43 @@
+◇ Test run started.
+✘ Test pluginDirectory_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:62:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+✘ Test pluginDirectory_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file-behind-if at T0213_1_SwiftSourcesOfTheTarget.swift:62:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+✘ Test pluginDirectory_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-and-code-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:62:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+✘ Test pluginDirectory_anImportInASwiftFileIsSeen(_:) with 3 test cases failed after 24.180 seconds with 3 issues.
+✘ Test pluginDirectory_theFactsHaveTheImport(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:68:9: Expectation failed: T0213.unknownImports(got.factLines) == ["ZzLib"]
+✔ Test theFactsFileHasTheUnknownImport(_:) with 4 test cases passed after 35.892 seconds.
+✘ Test pluginDirectory_theFactsHaveTheImport(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file-behind-if at T0213_1_SwiftSourcesOfTheTarget.swift:68:9: Expectation failed: T0213.unknownImports(got.factLines) == ["ZzLib"]
+✘ Test pluginDirectory_theFactsHaveTheImport(_:) recorded an issue with 1 argument target → r1-import-and-code-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:68:9: Expectation failed: T0213.unknownImports(got.factLines) == ["ZzLib"]
+✘ Test pluginDirectory_theFactsHaveTheImport(_:) with 3 test cases failed after 22.890 seconds with 3 issues.
+✘ Test pluginDirectory_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:74:46: Expectation failed: try T0204.count("while", in: line) == 0
+✘ Test pluginDirectory_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file-behind-if at T0213_1_SwiftSourcesOfTheTarget.swift:74:46: Expectation failed: try T0204.count("while", in: line) == 0
+✘ Test pluginDirectory_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-and-code-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:74:46: Expectation failed: try T0204.count("while", in: line) == 0
+✘ Test pluginDirectory_theRuleStandsBack(_:) with 3 test cases failed after 17.571 seconds with 3 issues.
+✔ Test throughTheFactsFileTheLabelIsLeft(_:) with 4 test cases passed after 29.481 seconds.
+✘ Test pluginFileList_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:81:23: Issue recorded
+✘ Test pluginFileList_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:81:23: Expectation failed: try T0213.run(target, .pluginFileList)
+✘ Test pluginFileList_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file-behind-if at T0213_1_SwiftSourcesOfTheTarget.swift:81:23: Issue recorded
+✘ Test pluginFileList_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file-behind-if at T0213_1_SwiftSourcesOfTheTarget.swift:81:23: Expectation failed: try T0213.run(target, .pluginFileList)
+✘ Test pluginFileList_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-and-code-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:81:23: Issue recorded
+✘ Test pluginFileList_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-and-code-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:81:23: Expectation failed: try T0213.run(target, .pluginFileList)
+✘ Test pluginFileList_anImportInASwiftFileIsSeen(_:) with 3 test cases failed after 8.085 seconds with 6 issues.
+✔ Test withoutFactsAnOwnMemberIsNeverReplaced(_:) with 2 test cases passed after 11.576 seconds.
+✘ Test toHybrid_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:90:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+✔ Test withoutFactsNothingIsRestored() passed after 4.725 seconds.
+✘ Test toHybrid_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file-behind-if at T0213_1_SwiftSourcesOfTheTarget.swift:90:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+✘ Test toHybrid_anImportInASwiftFileIsSeen(_:) recorded an issue with 1 argument target → r1-import-and-code-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:90:34: Expectation failed: modeC == .printed(prints) || isCompilerRefusal(modeC)
+✘ Test toHybrid_anImportInASwiftFileIsSeen(_:) with 3 test cases failed after 15.067 seconds with 3 issues.
+✔ Test control_knownModulesGetTheirLabelsThroughTheFactsFile() passed after 7.185 seconds.
+✘ Test toHybrid_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:95:9: Expectation failed: got.restored.isEmpty
+✘ Test toHybrid_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:96:46: Expectation failed: try T0204.count("while", in: line) == 0
+✔ Test control_theLibrarysMemberIsRestoredThroughTheFactsFile() passed after 5.784 seconds.
+✔ Suite T0213_2_FactsFilePath passed after 94.646 seconds.
+✘ Test toHybrid_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file-behind-if at T0213_1_SwiftSourcesOfTheTarget.swift:95:9: Expectation failed: got.restored.isEmpty
+✘ Test toHybrid_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-in-a-swift-file-behind-if at T0213_1_SwiftSourcesOfTheTarget.swift:96:46: Expectation failed: try T0204.count("while", in: line) == 0
+✘ Test toHybrid_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-and-code-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:95:9: Expectation failed: got.restored.isEmpty
+✘ Test toHybrid_theRuleStandsBack(_:) recorded an issue with 1 argument target → r1-import-and-code-in-a-swift-file at T0213_1_SwiftSourcesOfTheTarget.swift:96:46: Expectation failed: try T0204.count("while", in: line) == 0
+✘ Test toHybrid_theRuleStandsBack(_:) with 3 test cases failed after 15.235 seconds with 6 issues.
+✔ Test control_aKnownImportInASwiftFileChangesNothing(_:) with 2 test cases passed after 11.459 seconds.
+✘ Suite T0213_1_SwiftSourcesOfTheTarget failed after 114.491 seconds with 24 issues.
+✘ Test run with 13 tests in 2 suites failed after 114.491 seconds with 24 issues.
+
+[exited with code 0]
