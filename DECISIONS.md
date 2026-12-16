@@ -6080,6 +6080,22 @@ In effect: 140 fully, 33 partly, 9 not.
      constraints pass). The fix is one line of the original (`minWidth: 120`), tested in a
      scratch copy, and goes into the single edit of task 0223 with a step that adds three
      panes. It is not a defect of the transpiler.
+  6. **Narrowed the same day, before any implementation (this item replaces "at every use" in
+     item 2).** The tests-first lane showed that a rename of every use by name is unsound for
+     a transpiler that reads syntax: the swiftdata example has a tuple label with the Yiddish
+     name of a model property. The rule is now the **forwarder**: in Mode C the stored
+     property is declared with the ASCII name and, on the same line, a computed property with
+     the Yiddish name that gets and sets it; the class has the ASCII name and the alias.
+     Ordinary code keeps the Yiddish names. Only what SwiftData itself reads is renamed: member
+     names in a predicate's body, and key paths given to a sort descriptor, a query, a fetch
+     descriptor or a relationship's inverse. An initializer assigns `self.<ASCII>`. Probed
+     with the compiler and a store, in memory and on disk, eight points
+     (`evidence/W09/0214-tests-report.md`): all hold, among them that a write through the
+     forwarder is saved, that observation of the forwarder fires on a write of the stored
+     property, and that a predicate through the forwarder does abort at run time (so the
+     narrow rename is needed). Mode C keeps Mode B's line count; C→B drops alias and
+     forwarders. Tests locked: suite T0214_1 (45 tests: 27 red by design, 18 green) and the
+     store script `scripts/w09/t0214-store.sh`.
 
 ## D-0180 — The example programs need not be perfect (the user's ruling)
 
