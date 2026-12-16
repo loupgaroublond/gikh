@@ -1,0 +1,35 @@
+alignment: 161 declared names of the app, 1073 word pairs, 155 name classes; 14 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 8 references; opaque result types of wrappers mapped to their originals': 20
+FileTree:24: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+    Mode C only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileTree:25: differs
+    Mode A only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+FileTree:26: differs
+    Mode A only: #Optional.some!enumelt
+    Mode A only: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+SourceDocument:22: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+SourceDocument:29: differs
+    Mode A only: __C.NSFileWrapper.__allocating_init(regularFileWithContents: Foundation.Data) -> __C.NSFileWrapper
+    Mode C only: #FileWrapper.init!initializer.foreign
+    Mode C only: Foundation.Data._bridgeToObjectiveC() -> __C.NSData
+SourceTextView:72: differs
+    Mode A only: __C.NSMutableAttributedString.__allocating_init(string: Swift.String, attributes: [__C.NSAttributedStringKey : Any]?) -> __C.NSMutableAttributedString
+    Mode C only: #NSAttributedString.init!initializer.foreign
+    Mode C only: (extension):Swift.Dictionary._bridgeToObjectiveC() -> __C.NSDictionary
+    Mode C only: (extension):Swift.String._bridgeToObjectiveC() -> __C.NSString
+SourceTextView:79: differs
+    Mode C only: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+SourceTextView:81: differs
+    Mode C only: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+resolution: 1543 references on 354 lines of Mode A compared (Mode C: 1555); default-argument references left out: A 19, C 5
+8 source lines resolve to other declarations in Mode C than in Mode A; first: FileTree:24 resolves differently (Mode A: -; Mode C: #Optional.none!enumelt)
+W09e.11: 8 source lines resolve to other declarations in Mode C than in Mode A; first: FileTree:24 resolves differently (Mode A: -; Mode C: #Optional.none!enumelt)

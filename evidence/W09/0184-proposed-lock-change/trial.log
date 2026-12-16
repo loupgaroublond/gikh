@@ -1,0 +1,131 @@
+# Task 0184: trial of the proposed lock change (evidence/W09/0184-proposed-lock-change/lock-change.patch)
+# Scratch copy of the workspace at d4795e49 (no .jj; a throw-away git repository so that check.sh can fingerprint it),
+# the patch's changes applied, .build cloned from the workspace and rebuilt: swift build -Xswiftc -warnings-as-errors.
+# Every check run as: NO_COLOR=1 GIKH_MODE_A_DIR=<main checkout>/.mode-a GIKH_EVIDENCE_OUT=<scratch> scripts/check.sh --only <ID>
+# In the scratch copy LOCK and LOCK-AFTER fail by construction (the locked files are changed and the manifest is not);
+# the orchestrator's lock commit updates Tests/tests.lock. Full outputs: trial/<ID>/.
+# The checks ran before the patch changed the `# name:` lines of W09a.11.sh … W09e.11.sh (wording only; "except the lines its
+# reviewed known-differences list names exactly"), so the PASS/FAIL lines below show the old names.
+
+## build
+Build complete! (25.04 sec)
+
+## tests first: the self-test (W09.14) against the UNPATCHED helpers (the test files only, added to a copy of scripts/examples at d4795e49)
+FAIL (c) exact list passes (exit 2, expected 0; missing in the output: ['LISTED Main:5:', 'LISTED Main:6:', 'LISTED Main:12:', '3 listed', 'every differing line is on the known-differences list'])
+FAIL (c) exact list passes after unrelated lines moved the listed ones (exit 2, expected 0; missing in the output: ['NOTE the entry at Main:5 matches line 8', 'LISTED Main:15:', '3 listed'])
+FAIL (c) an empty list passes when nothing differs (exit 2, expected 0; missing in the output: ['0 differing lines', 'every differing line is on the known-differences list'])
+FAIL (a) an unlisted difference fails (exit 2, expected 1; missing in the output: ['UNLISTED Main:6:', '1 differing lines are not on the known-differences list'])
+FAIL (a) an empty list fails when lines differ (exit 2, expected 1; missing in the output: ['UNLISTED Main:5:', 'UNLISTED Main:6:', 'UNLISTED Main:12:'])
+FAIL (b) a stale entry fails (line does not differ; line does not exist) (exit 2, expected 1; missing in the output: ['STALE Main:11', 'no longer differs', 'STALE Main:40', 'no longer exists in Mode A', '2 entries of the known-differences list are stale'])
+FAIL (d) a listed line whose Mode C reference changed fails (exit 2, expected 1; missing in the output: ['CHANGED Main:5:', 'Mode C only, not listed: #Optional.some!enumelt', 'listed for Mode C, gone: #Optional.none!enumelt'])
+FAIL (e) a malformed list fails: unknown kind KEYPATH (exit 2, expected 1; missing in the output: ['MALFORMED', 'unknown kind KEYPATH'])
+FAIL (e) a malformed list fails: gives no reason (exit 2, expected 1; missing in the output: ['MALFORMED', 'gives no reason'])
+FAIL (e) a malformed list fails: lists no reference (exit 2, expected 1; missing in the output: ['MALFORMED', 'lists no reference'])
+FAIL (e) a malformed list fails: unknown field `kinds:` (exit 2, expected 1; missing in the output: ['MALFORMED', 'unknown field `kinds:`'])
+FAIL (e) a malformed list fails: name the same line (exit 2, expected 1; missing in the output: ['MALFORMED', 'name the same line'])
+FAIL (e) a malformed list fails: `at:` wants (exit 2, expected 1; missing in the output: ['MALFORMED', '`at:` wants'])
+FAIL (e) a malformed list fails: has no `text:` (exit 2, expected 1; missing in the output: ['MALFORMED', 'has no `text:`'])
+FAIL (e) a list that does not exist fails (exit 2, expected 1; missing in the output: ['MALFORMED', 'cannot be read'])
+FAIL own names of a `let` list and a generic parameter: no difference (resolution) (exit 1, expected 0; missing in the output: ['Mode C resolves every reference as Mode A does'])
+FAIL own names of a `let` list and a generic parameter: no difference (witness) (exit 1, expected 0; missing in the output: ['Mode C witnesses every requirement as Mode A does'])
+FAIL planted differences on lines with such names are still reported (resolution) (exit 1, expected 1; missing in the output: ['2 source lines resolve to other declarations'])
+ok   a planted missing conformance with a translated generic parameter is still reported (witness) (exit 1, expected 1)
+FAIL --known, exact list of the planted lines: passes, and says so (exit 1, expected 0; missing in the output: ['LISTED Main:4:', 'LISTED Main:5:', 'except 2 lines that the reviewed known-differences list names exactly'])
+FAIL --known, (a) one planted line unlisted: fails (exit 1, expected 1; missing in the output: ['UNLISTED Main:5:', '1 differing lines are not on the known-differences list'])
+FAIL --known, (b) the planted list against the clean Mode C: every entry stale, fails (exit 1, expected 1; missing in the output: ['STALE Main:4', 'STALE Main:5', '2 entries of the known-differences list are stale'])
+FAIL --known, (d) Main:5 listed with another Mode C reference: fails (exit 1, expected 1; missing in the output: ['CHANGED Main:5:', '1 listed lines differ otherwise'])
+FAIL --known, (e) malformed list: fails (exit 1, expected 1; missing in the output: ['MALFORMED', 'the known-differences list is malformed'])
+FAIL --known, an empty list and nothing differs: passes (exit 1, expected 0; missing in the output: ['Mode C resolves every reference as Mode A does'])
+FAIL --known is refused by the witness comparison (exit 1, expected 2; missing in the output: ['--known is read by the resolution comparison only'])
+25 self-test cases did not come out as expected
+
+## the self-test with the patch (W09.14)
+ok   (c) exact list passes (exit 0, expected 0)
+ok   (c) exact list passes after unrelated lines moved the listed ones (exit 0, expected 0)
+ok   (c) an empty list passes when nothing differs (exit 0, expected 0)
+ok   (a) an unlisted difference fails (exit 1, expected 1)
+ok   (a) an empty list fails when lines differ (exit 1, expected 1)
+ok   (b) a stale entry fails (line does not differ; line does not exist) (exit 1, expected 1)
+ok   (d) a listed line whose Mode C reference changed fails (exit 1, expected 1)
+ok   (e) a malformed list fails: unknown kind KEYPATH (exit 1, expected 1)
+ok   (e) a malformed list fails: gives no reason (exit 1, expected 1)
+ok   (e) a malformed list fails: lists no reference (exit 1, expected 1)
+ok   (e) a malformed list fails: unknown field `kinds:` (exit 1, expected 1)
+ok   (e) a malformed list fails: name the same line (exit 1, expected 1)
+ok   (e) a malformed list fails: `at:` wants (exit 1, expected 1)
+ok   (e) a malformed list fails: has no `text:` (exit 1, expected 1)
+ok   (e) a list that does not exist fails (exit 1, expected 1)
+ok   own names of a `let` list and a generic parameter: no difference (resolution) (exit 0, expected 0)
+ok   own names of a `let` list and a generic parameter: no difference (witness) (exit 0, expected 0)
+ok   planted differences on lines with such names are still reported (resolution) (exit 1, expected 1)
+ok   a planted missing conformance with a translated generic parameter is still reported (witness) (exit 1, expected 1)
+ok   --known, exact list of the planted lines: passes, and says so (exit 0, expected 0)
+ok   --known, (a) one planted line unlisted: fails (exit 1, expected 1)
+ok   --known, (b) the planted list against the clean Mode C: every entry stale, fails (exit 1, expected 1)
+ok   --known, (d) Main:5 listed with another Mode C reference: fails (exit 1, expected 1)
+ok   --known, (e) malformed list: fails (exit 1, expected 1)
+ok   --known, an empty list and nothing differs: passes (exit 0, expected 0)
+ok   --known is refused by the witness comparison (exit 2, expected 2)
+every self-test case came out as expected
+PASS W09.14 the known-differences list of W09x.11 fails on an unlisted, a stale, a changed and a malformed entry and passes on an exact one, and the helper's name rules hide no planted difference (task 0184)
+
+## W09a.11
+FAIL W09a.11 every reference in Examples/cli's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09a.11: 1 differing lines are not on the known-differences list; first: TextStatistics:72 (full log: .build/check-logs/W09a.11.log)
+UNLISTED TextStatistics:72: differs and is not on the known-differences list
+known differences: 13 differing lines, 12 listed (references by kind: AUTO-LOC 10, LINE 4, OPTIONAL 26, WITNESS-DISPATCH 5), 1 unlisted, 0 changed; 0 stale entries
+W09a.11: 1 differing lines are not on the known-differences list; first: TextStatistics:72
+
+## W09b.11
+FAIL W09b.11 every reference in Examples/swiftui's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09b.11: 3 differing lines are not on the known-differences list; first: Styling:101 (full log: .build/check-logs/W09b.11.log)
+UNLISTED Styling:101: differs and is not on the known-differences list
+UNLISTED Styling:102: differs and is not on the known-differences list
+UNLISTED Styling:104: differs and is not on the known-differences list
+known differences: 3 differing lines, 0 listed (references by kind: none), 3 unlisted, 0 changed; 0 stale entries
+W09b.11: 3 differing lines are not on the known-differences list; first: Styling:101
+
+## W09c.11
+FAIL W09c.11 every reference in Examples/charts's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09c.11: 2 differing lines are not on the known-differences list; first: WeatherStore:74 (full log: .build/check-logs/W09c.11.log)
+UNLISTED WeatherStore:74: differs and is not on the known-differences list
+UNLISTED WeatherStore:75: differs and is not on the known-differences list
+known differences: 4 differing lines, 2 listed (references by kind: WITNESS-DISPATCH 18), 2 unlisted, 0 changed; 0 stale entries
+W09c.11: 2 differing lines are not on the known-differences list; first: WeatherStore:74
+
+## W09d.11
+PASS W09d.11 every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
+known differences: 1 differing lines, 1 listed (references by kind: OPTIONAL 1), 0 unlisted, 0 changed; 0 stale entries
+Mode C resolves every reference as Mode A does, except 1 lines that the reviewed known-differences list names exactly
+W09d.11: every reference of Examples/swiftdata's Mode C reaches the declaration Mode A's reaches, line by line, except 1 lines that the reviewed known-differences list names exactly
+
+## W09e.11
+PASS W09e.11 every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
+known differences: 8 differing lines, 8 listed (references by kind: AUTO-LOC 1, BRIDGE 2, LINE 6, OBJC-INIT 7, OPTIONAL 6), 0 unlisted, 0 changed; 0 stale entries
+Mode C resolves every reference as Mode A does, except 8 lines that the reviewed known-differences list names exactly
+W09e.11: every reference of Examples/viewer's Mode C reaches the declaration Mode A's reaches, line by line, except 8 lines that the reviewed known-differences list names exactly
+
+## W09b.12
+PASS W09b.12 every protocol requirement of Examples/swiftui is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default
+Mode C witnesses every requirement as Mode A does
+W09b.12: every protocol requirement of Examples/swiftui is witnessed in Mode C by the declaration that witnesses it in Mode A
+
+# known_differences.py check on the trial's W09e.11 report (viewer) with the proposed list and three spoiled copies
+== list: viewer
+known differences: 8 differing lines, 8 listed (references by kind: AUTO-LOC 1, BRIDGE 2, LINE 6, OBJC-INIT 7, OPTIONAL 6), 0 unlisted, 0 changed; 0 stale entries
+every differing line is on the known-differences list, and no entry is stale
+exit 0
+== list: v-unlisted
+UNLISTED SourceTextView:81: differs and is not on the known-differences list
+known differences: 8 differing lines, 7 listed (references by kind: AUTO-LOC 1, BRIDGE 1, LINE 6, OBJC-INIT 7, OPTIONAL 6), 1 unlisted, 0 changed; 0 stale entries
+1 differing lines are not on the known-differences list; first: SourceTextView:81
+exit 1
+== list: v-stale
+STALE SourceTextView:80 (BRIDGE): the listed line 'let range = NSRange(token.range, in: text)' (occurrence 1) no longer differs
+known differences: 8 differing lines, 8 listed (references by kind: AUTO-LOC 1, BRIDGE 2, LINE 6, OBJC-INIT 7, OPTIONAL 6), 0 unlisted, 0 changed; 1 stale entries
+1 entries of the known-differences list are stale; first: SourceTextView:80
+exit 1
+== list: v-changed
+CHANGED FileTree:24: listed as FileTree:24 (AUTO-LOC, LINE, OPTIONAL), but differs otherwise now:
+    Mode C only, not listed: #Optional.none!enumelt
+    listed for Mode C, gone: #Optional.some!enumelt
+known differences: 8 differing lines, 7 listed (references by kind: BRIDGE 2, LINE 3, OBJC-INIT 7, OPTIONAL 4), 0 unlisted, 1 changed; 0 stale entries
+1 listed lines differ otherwise than the list says; first: FileTree:24
+exit 1

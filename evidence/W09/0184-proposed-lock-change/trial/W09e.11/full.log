@@ -1,0 +1,42 @@
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+    Mode C only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileTree:25: differs
+    Mode A only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+FileTree:26: differs
+    Mode A only: #Optional.some!enumelt
+    Mode A only: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+SourceDocument:22: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+SourceDocument:29: differs
+    Mode A only: __C.NSFileWrapper.__allocating_init(regularFileWithContents: Foundation.Data) -> __C.NSFileWrapper
+    Mode C only: #FileWrapper.init!initializer.foreign
+    Mode C only: Foundation.Data._bridgeToObjectiveC() -> __C.NSData
+SourceTextView:72: differs
+    Mode A only: __C.NSMutableAttributedString.__allocating_init(string: Swift.String, attributes: [__C.NSAttributedStringKey : Any]?) -> __C.NSMutableAttributedString
+    Mode C only: #NSAttributedString.init!initializer.foreign
+    Mode C only: (extension):Swift.Dictionary._bridgeToObjectiveC() -> __C.NSDictionary
+    Mode C only: (extension):Swift.String._bridgeToObjectiveC() -> __C.NSString
+SourceTextView:79: differs
+    Mode C only: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+SourceTextView:81: differs
+    Mode C only: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+resolution: 1543 references on 354 lines of Mode A compared (Mode C: 1555); default-argument references left out: A 19, C 5
+LISTED FileTree:24: A call over several lines (24 to 27). `URL._bridgeToObjectiveC()` (argument `at:`, line 25), `Array._bridgeToObjectiveC()` and the `.some` of `includingPropertiesForKeys: [.isDirectoryKey]` (line 26) 
+LISTED FileTree:25: The `URL._bridgeToObjectiveC()` of this argument is on the call's line 24 in Mode C (listed there).
+LISTED FileTree:26: The `Array._bridgeToObjectiveC()` and `.some` of this argument are on the call's line 24 in Mode C (listed there).
+LISTED SourceDocument:22: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mo
+LISTED SourceDocument:29: Mode A calls the imported `NSFileWrapper.__allocating_init(regularFileWithContents:)`; the wrapper's initialiser, inlined, is that allocation (`alloc_ref_dynamic [objc]` of the same `FileWrapper` meta
+LISTED SourceTextView:72: Mode A calls the imported `NSMutableAttributedString.__allocating_init(string:attributes:)`; the wrapper (declared on `NSAttributedString`, called with the `NSMutableAttributedString` metatype) alloca
+LISTED SourceTextView:79: The wrapper's `value` parameter is `Any`, so Mode C converts the `NSColor` with `_bridgeAnythingToObjectiveC` before the same `NSMutableAttributedString.addAttribute(_:value:range:)`; for a class inst
+LISTED SourceTextView:81: The wrapper's `value` parameter is `Any`, so Mode C converts the `NSFont` with `_bridgeAnythingToObjectiveC` before the same `NSMutableAttributedString.addAttribute(_:value:range:)`; for a class insta
+known differences: 8 differing lines, 8 listed (references by kind: AUTO-LOC 1, BRIDGE 2, LINE 6, OBJC-INIT 7, OPTIONAL 6), 0 unlisted, 0 changed; 0 stale entries
+Mode C resolves every reference as Mode A does, except 8 lines that the reviewed known-differences list names exactly
+evidence: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/t0184/trial/W09e.11/viewer/resolution-parity.txt
+W09e.11: every reference of Examples/viewer's Mode C reaches the declaration Mode A's reaches, line by line, except 8 lines that the reviewed known-differences list names exactly

@@ -1,0 +1,29 @@
+# Known differences of Examples/charts for W09c.11 (task 0184). Read by scripts/examples/known_differences.py,
+# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
+# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
+
+at: WeatherStore:49
+text: let lowest = (values.min() ?? 0).rounded(.down)
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #FloatingPointSign.minus!enumelt
+A: WITNESS-DISPATCH: #FloatingPointSign.plus!enumelt
+A: WITNESS-DISPATCH: Swift.Double.sign.getter : Swift.FloatingPointSign
+C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
+reason: `.אָפּגעקײַלעכט(.אַראָפּ)` is the library's `FloatingPoint.rounded(_:)` wrapper used on a `Double`: Mode C reaches `Double`'s `round(_:)` through the `FloatingPoint` witness, Mode A binds to it statically. Both inline the same body (the same `int_floor`/`int_ceil`/`_roundSlowPath` switch); the witness's serialized body has `Double.sign` inlined (bit 63, and the unreachable trap of `FloatingPointSign(rawValue:)!`, the `_assertionFailure`), where Mode A calls `Double.sign.getter`. Reproduced bit-identical for 19 values (zeros, halves, infinities, NaNs, subnormals) under all six rules (evidence/W09/0184-repro, R2).
+
+at: WeatherStore:50
+text: let highest = (values.max() ?? 1).rounded(.up)
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #Double._value
+A: WITNESS-DISPATCH: #FloatingPointSign.minus!enumelt
+A: WITNESS-DISPATCH: #FloatingPointSign.plus!enumelt
+A: WITNESS-DISPATCH: Swift.Double.sign.getter : Swift.FloatingPointSign
+C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
+reason: As line 49, with `.up`: `Double`'s `round(_:)` reached through the `FloatingPoint` witness, `Double.sign` inlined in the witness's serialized body; bit-identical results (evidence/W09/0184-repro, R2).

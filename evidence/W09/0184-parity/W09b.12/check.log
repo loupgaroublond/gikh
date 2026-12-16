@@ -1,0 +1,6 @@
+# check.sh 2026-12-16T09:53:29Z commit d4795e497628d2552e1c041ce8a5b39bf6d0b765 tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09b.12 every protocol requirement of Examples/swiftui is witnessed in Mode C by the declaration that witnesses it in Mode A, never by a protocol extension's default — W09b.12: 2 requirements are witnessed differently in Mode C; first: the conformance <Content where Content : View> SectionCard<Content>: View module App exists only in Mode A (full log: .build/check-logs/W09b.12.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 3 passed, 1 failed

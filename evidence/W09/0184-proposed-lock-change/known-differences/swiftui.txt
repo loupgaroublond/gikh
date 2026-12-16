@@ -1,0 +1,5 @@
+# Known differences of Examples/swiftui for W09b.11 (task 0184). Read by scripts/examples/known_differences.py,
+# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
+# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
+
+# (no entry)

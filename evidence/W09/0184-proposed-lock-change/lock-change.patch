@@ -1,0 +1,1372 @@
+diff --git a/scripts/checks/W09.14.sh b/scripts/checks/W09.14.sh
+new file mode 100755
+index 0000000..e43d1dc
+--- /dev/null
++++ b/scripts/checks/W09.14.sh
+@@ -0,0 +1,6 @@
++#!/usr/bin/env bash
++# name: the known-differences list of W09x.11 fails on an unlisted, a stale, a changed and a malformed entry and passes on an exact one, and the helper's name rules hide no planted difference (task 0184)
++# scripts/examples/known_differences_selftest.py: part 1 is Python only; part 2 compiles a one-file made-up app to
++# canonical SIL with xcrun swiftc (no library, no screen) and runs sil_parity.py on it.
++export NO_COLOR=1
++exec python3 -I "$(dirname "${BASH_SOURCE[0]}")/../examples/known_differences_selftest.py"
+diff --git a/scripts/checks/W09a.11.sh b/scripts/checks/W09a.11.sh
+index a131b7d..63eb274 100644
+--- a/scripts/checks/W09a.11.sh
++++ b/scripts/checks/W09a.11.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# name: every reference in Examples/cli's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
++# name: every reference in Examples/cli's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
+ # docs/w09-test-plan.md §2.2 W09x.11. The shared helper does the work: scripts/examples/check-11.sh.
+ export NO_COLOR=1  # task 0111, D-0076
+ exec bash "$(dirname "${BASH_SOURCE[0]}")/../examples/check-11.sh" cli
+diff --git a/scripts/checks/W09b.11.sh b/scripts/checks/W09b.11.sh
+index 1dd2ece..b83266e 100644
+--- a/scripts/checks/W09b.11.sh
++++ b/scripts/checks/W09b.11.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# name: every reference in Examples/swiftui's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
++# name: every reference in Examples/swiftui's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
+ # docs/w09-test-plan.md §2.2 W09x.11. The shared helper does the work: scripts/examples/check-11.sh.
+ export NO_COLOR=1  # task 0111, D-0076
+ exec bash "$(dirname "${BASH_SOURCE[0]}")/../examples/check-11.sh" swiftui
+diff --git a/scripts/checks/W09c.11.sh b/scripts/checks/W09c.11.sh
+index a633ea5..8837dc7 100644
+--- a/scripts/checks/W09c.11.sh
++++ b/scripts/checks/W09c.11.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# name: every reference in Examples/charts's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
++# name: every reference in Examples/charts's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
+ # docs/w09-test-plan.md §2.2 W09x.11. The shared helper does the work: scripts/examples/check-11.sh.
+ export NO_COLOR=1  # task 0111, D-0076
+ exec bash "$(dirname "${BASH_SOURCE[0]}")/../examples/check-11.sh" charts
+diff --git a/scripts/checks/W09d.11.sh b/scripts/checks/W09d.11.sh
+index 3e351a7..7044d39 100644
+--- a/scripts/checks/W09d.11.sh
++++ b/scripts/checks/W09d.11.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# name: every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
++# name: every reference in Examples/swiftdata's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
+ # docs/w09-test-plan.md §2.2 W09x.11. The shared helper does the work: scripts/examples/check-11.sh.
+ export NO_COLOR=1  # task 0111, D-0076
+ exec bash "$(dirname "${BASH_SOURCE[0]}")/../examples/check-11.sh" swiftdata
+diff --git a/scripts/checks/W09e.11.sh b/scripts/checks/W09e.11.sh
+index d54ec9a..dcba942 100644
+--- a/scripts/checks/W09e.11.sh
++++ b/scripts/checks/W09e.11.sh
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env bash
+-# name: every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined)
++# name: every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined), except the lines its reviewed known-differences list names exactly (task 0184)
+ # docs/w09-test-plan.md §2.2 W09x.11. The shared helper does the work: scripts/examples/check-11.sh.
+ export NO_COLOR=1  # task 0111, D-0076
+ exec bash "$(dirname "${BASH_SOURCE[0]}")/../examples/check-11.sh" viewer
+diff --git a/scripts/examples/fixtures/known-differences/changed.txt b/scripts/examples/fixtures/known-differences/changed.txt
+new file mode 100644
+index 0000000..33117ba
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/changed.txt
+@@ -0,0 +1,21 @@
++# (d) Main:5 is listed, but its Mode C reference changed (a .none where the list says .some): FAIL CHANGED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
+diff --git a/scripts/examples/fixtures/known-differences/empty.txt b/scripts/examples/fixtures/known-differences/empty.txt
+new file mode 100644
+index 0000000..a8858e1
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/empty.txt
+@@ -0,0 +1 @@
++# (c') an empty list: PASS when nothing differs, FAIL UNLISTED otherwise
+diff --git a/scripts/examples/fixtures/known-differences/exact.txt b/scripts/examples/fixtures/known-differences/exact.txt
+new file mode 100644
+index 0000000..d361486
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/exact.txt
+@@ -0,0 +1,20 @@
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
+diff --git a/scripts/examples/fixtures/known-differences/malformed-at.txt b/scripts/examples/fixtures/known-differences/malformed-at.txt
+new file mode 100644
+index 0000000..6104455
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/malformed-at.txt
+@@ -0,0 +1,21 @@
++# (e) `at:` without a line: FAIL MALFORMED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
+diff --git a/scripts/examples/fixtures/known-differences/malformed-duplicate.txt b/scripts/examples/fixtures/known-differences/malformed-duplicate.txt
+new file mode 100644
+index 0000000..7defa0d
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/malformed-duplicate.txt
+@@ -0,0 +1,27 @@
++# (e) two entries for one line: FAIL MALFORMED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
+diff --git a/scripts/examples/fixtures/known-differences/malformed-field.txt b/scripts/examples/fixtures/known-differences/malformed-field.txt
+new file mode 100644
+index 0000000..26c6d33
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/malformed-field.txt
+@@ -0,0 +1,22 @@
++# (e) an unknown field: FAIL MALFORMED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++kinds: OPTIONAL
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
+diff --git a/scripts/examples/fixtures/known-differences/malformed-kind.txt b/scripts/examples/fixtures/known-differences/malformed-kind.txt
+new file mode 100644
+index 0000000..3187292
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/malformed-kind.txt
+@@ -0,0 +1,21 @@
++# (e) a kind that may not be listed: FAIL MALFORMED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: KEYPATH: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
+diff --git a/scripts/examples/fixtures/known-differences/malformed-norefs.txt b/scripts/examples/fixtures/known-differences/malformed-norefs.txt
+new file mode 100644
+index 0000000..af63db4
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/malformed-norefs.txt
+@@ -0,0 +1,25 @@
++# (e) an entry that lists no reference: FAIL MALFORMED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
++
++at: Main:7
++text: return String(data: Data(), encoding: .utf8)
++reason: nothing listed
+diff --git a/scripts/examples/fixtures/known-differences/malformed-notext.txt b/scripts/examples/fixtures/known-differences/malformed-notext.txt
+new file mode 100644
+index 0000000..89685be
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/malformed-notext.txt
+@@ -0,0 +1,20 @@
++# (e) an entry without `text:`: FAIL MALFORMED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
+diff --git a/scripts/examples/fixtures/known-differences/malformed-reason.txt b/scripts/examples/fixtures/known-differences/malformed-reason.txt
+new file mode 100644
+index 0000000..e79e5d4
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/malformed-reason.txt
+@@ -0,0 +1,20 @@
++# (e) an entry without a reason: FAIL MALFORMED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
+diff --git a/scripts/examples/fixtures/known-differences/mode-a-moved/Main.swift b/scripts/examples/fixtures/known-differences/mode-a-moved/Main.swift
+new file mode 100644
+index 0000000..1dc7d6d
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/mode-a-moved/Main.swift
+@@ -0,0 +1,16 @@
++// three lines added above the differing lines: the identities do not change
++
++
++import Foundation
++
++func load(_ name: String) -> String? {
++    let formatter = DateFormatter()
++    formatter.locale = Locale(identifier: "yi")
++    try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++    return String(data: Data(), encoding: .utf8)
++}
++
++func twice() {
++    formatter.locale = Locale(identifier: "yi")
++    formatter.locale = Locale(identifier: "yi")
++}
+diff --git a/scripts/examples/fixtures/known-differences/mode-a/Main.swift b/scripts/examples/fixtures/known-differences/mode-a/Main.swift
+new file mode 100644
+index 0000000..5286bc4
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/mode-a/Main.swift
+@@ -0,0 +1,13 @@
++import Foundation
++
++func load(_ name: String) -> String? {
++    let formatter = DateFormatter()
++    formatter.locale = Locale(identifier: "yi")
++    try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++    return String(data: Data(), encoding: .utf8)
++}
++
++func twice() {
++    formatter.locale = Locale(identifier: "yi")
++    formatter.locale = Locale(identifier: "yi")
++}
+diff --git a/scripts/examples/fixtures/known-differences/report-moved.txt b/scripts/examples/fixtures/known-differences/report-moved.txt
+new file mode 100644
+index 0000000..51c1f7d
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/report-moved.txt
+@@ -0,0 +1,12 @@
++alignment: (a fixture: the differences of a made-up comparison, in the format sil_parity.py prints)
++Main:8: differs
++    Mode C only: #Optional.none!enumelt
++    Mode C only: #Optional.some!enumelt
++    Mode C only: #Optional.some!enumelt
++Main:9: differs
++    Mode C only: #Bool._value
++    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++Main:15: differs
++    Mode A only: (extension):Swift.Collection.count.getter : Swift.Int
++    Mode C only: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++resolution: 30 references on 9 lines of Mode A compared (Mode C: 33)
+diff --git a/scripts/examples/fixtures/known-differences/report-none.txt b/scripts/examples/fixtures/known-differences/report-none.txt
+new file mode 100644
+index 0000000..6b5c88b
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/report-none.txt
+@@ -0,0 +1,2 @@
++alignment: nothing differs
++resolution: 30 references on 9 lines of Mode A compared (Mode C: 30)
+diff --git a/scripts/examples/fixtures/known-differences/report.txt b/scripts/examples/fixtures/known-differences/report.txt
+new file mode 100644
+index 0000000..88b78a1
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/report.txt
+@@ -0,0 +1,12 @@
++alignment: (a fixture: the differences of a made-up comparison, in the format sil_parity.py prints)
++Main:5: differs
++    Mode C only: #Optional.none!enumelt
++    Mode C only: #Optional.some!enumelt
++    Mode C only: #Optional.some!enumelt
++Main:6: differs
++    Mode C only: #Bool._value
++    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++Main:12: differs
++    Mode A only: (extension):Swift.Collection.count.getter : Swift.Int
++    Mode C only: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++resolution: 30 references on 9 lines of Mode A compared (Mode C: 33)
+diff --git a/scripts/examples/fixtures/known-differences/stale.txt b/scripts/examples/fixtures/known-differences/stale.txt
+new file mode 100644
+index 0000000..d98fa86
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/stale.txt
+@@ -0,0 +1,32 @@
++# (b) an entry for a line that does not differ (the second `formatter.locale` line, Main:11): FAIL STALE
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:6
++text:     try? FileManager.default.removeItem(at: URL(fileURLWithPath: name))
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: the error conversion is at `loc *` in Mode A
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
++
++at: Main:11
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 2
++C: OPTIONAL: #Optional.none!enumelt
++reason: listed, but the line does not differ
++
++at: Main:40
++text: let gone = 1
++C: OPTIONAL: #Optional.none!enumelt
++reason: listed, but the line does not exist
+diff --git a/scripts/examples/fixtures/known-differences/unlisted.txt b/scripts/examples/fixtures/known-differences/unlisted.txt
+new file mode 100644
+index 0000000..ced89a1
+--- /dev/null
++++ b/scripts/examples/fixtures/known-differences/unlisted.txt
+@@ -0,0 +1,15 @@
++# (a) Main:6 differs and is not listed: FAIL UNLISTED
++# (c) every differing line listed exactly: PASS
++at: Main:5
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: the wrapper property is Locale?; the same initialiser and setter are reached
++
++at: Main:12
++text: formatter.locale = Locale(identifier: "yi")
++occurrence: 3
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: the third line with this text (a fixture: the identity counts identical lines)
+diff --git a/scripts/examples/fixtures/parity-rules/a/Main.swift b/scripts/examples/fixtures/parity-rules/a/Main.swift
+new file mode 100644
+index 0000000..06a7d96
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/a/Main.swift
+@@ -0,0 +1,10 @@
++// Mode A of a made-up app (task 0184): own names declared in a `let` list and a generic parameter; line 10 keeps the names of `case a, b, c` read.
++struct Reading { let city: String, month: Int }
++struct Card<Content: Equatable>: Equatable { let content: Content }
++func describe(_ reading: Reading) -> Int { reading.month + reading.city.count }
++func make() -> Card<Int> { Card(content: Reading(city: "a", month: 2).month) }
++func flip(_ value: Int) -> Int { -value }
++func keep(_ value: Int) -> Int { value }
++func use() -> Int { keep(describe(Reading(city: "b", month: 3))) + make().content }
++enum Shelf { case all, favorites, long }
++func pick() -> Shelf { .favorites }
+diff --git a/scripts/examples/fixtures/parity-rules/c-planted/Main.swift b/scripts/examples/fixtures/parity-rules/c-planted/Main.swift
+new file mode 100644
+index 0000000..0f5900e
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/c-planted/Main.swift
+@@ -0,0 +1,10 @@
++// Mode C with planted differences (task 0184): lines 4 and 5 reach other declarations, and the Card conformance is gone.
++struct ״לײענונג { let שטאָט: String, חודש: Int }
++struct ״קאַרטל<״אינהאַלט: Equatable> { let אינהאַלט: ״אינהאַלט }
++func באַשרײַבן(_ לײענונג: ״לײענונג) -> Int { לײענונג.חודש + לײענונג.שטאָט.utf8.count }
++func מאַכן() -> ״קאַרטל<Int> { ״קאַרטל(אינהאַלט: ״לײענונג(שטאָט: "a", חודש: 2).חודש.hashValue) }
++func איבערקערן(_ װערט: Int) -> Int { -װערט }
++func האַלטן(_ װערט: Int) -> Int { װערט }
++func ניצן() -> Int { האַלטן(באַשרײַבן(״לײענונג(שטאָט: "b", חודש: 3))) + מאַכן().אינהאַלט }
++enum ״פּאָליצע { case אַלע, באַליבטע, לאַנג }
++func קלײַבן() -> ״פּאָליצע { .באַליבטע }
+diff --git a/scripts/examples/fixtures/parity-rules/c/Main.swift b/scripts/examples/fixtures/parity-rules/c/Main.swift
+new file mode 100644
+index 0000000..7baab95
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/c/Main.swift
+@@ -0,0 +1,10 @@
++// Mode C of a made-up app (task 0184): own names declared in a `let` list and a generic parameter.
++struct ״לײענונג { let שטאָט: String, חודש: Int }
++struct ״קאַרטל<״אינהאַלט: Equatable>: Equatable { let אינהאַלט: ״אינהאַלט }
++func באַשרײַבן(_ לײענונג: ״לײענונג) -> Int { לײענונג.חודש + לײענונג.שטאָט.count }
++func מאַכן() -> ״קאַרטל<Int> { ״קאַרטל(אינהאַלט: ״לײענונג(שטאָט: "a", חודש: 2).חודש) }
++func איבערקערן(_ װערט: Int) -> Int { -װערט }
++func האַלטן(_ װערט: Int) -> Int { װערט }
++func ניצן() -> Int { האַלטן(באַשרײַבן(״לײענונג(שטאָט: "b", חודש: 3))) + מאַכן().אינהאַלט }
++enum ״פּאָליצע { case אַלע, באַליבטע, לאַנג }
++func קלײַבן() -> ״פּאָליצע { .באַליבטע }
+diff --git a/scripts/examples/fixtures/parity-rules/lists/changed.txt b/scripts/examples/fixtures/parity-rules/lists/changed.txt
+new file mode 100644
+index 0000000..4e637cd
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/lists/changed.txt
+@@ -0,0 +1,13 @@
++# The planted differences of fixtures/parity-rules/c-planted, with Main:5's Mode C reference changed (d). The kinds are arbitrary listable
++# kinds: this fixture tests the mechanism, not a classification.
++at: Main:4
++text: func describe(_ reading: Reading) -> Int { reading.month + reading.city.count }
++A: WITNESS-DISPATCH: Swift.String.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.String.UTF8View.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.String.utf8.getter : Swift.String.UTF8View
++reason: planted (self-test)
++
++at: Main:5
++text: func make() -> Card<Int> { Card(content: Reading(city: "a", month: 2).month) }
++C: OPTIONAL: Swift.Int.description.getter : Swift.String
++reason: planted (self-test)
+diff --git a/scripts/examples/fixtures/parity-rules/lists/empty.txt b/scripts/examples/fixtures/parity-rules/lists/empty.txt
+new file mode 100644
+index 0000000..ebf6236
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/lists/empty.txt
+@@ -0,0 +1 @@
++# An empty list.
+diff --git a/scripts/examples/fixtures/parity-rules/lists/exact.txt b/scripts/examples/fixtures/parity-rules/lists/exact.txt
+new file mode 100644
+index 0000000..bd762e2
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/lists/exact.txt
+@@ -0,0 +1,13 @@
++# The planted differences of fixtures/parity-rules/c-planted, listed exactly. The kinds are arbitrary listable
++# kinds: this fixture tests the mechanism, not a classification.
++at: Main:4
++text: func describe(_ reading: Reading) -> Int { reading.month + reading.city.count }
++A: WITNESS-DISPATCH: Swift.String.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.String.UTF8View.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.String.utf8.getter : Swift.String.UTF8View
++reason: planted (self-test)
++
++at: Main:5
++text: func make() -> Card<Int> { Card(content: Reading(city: "a", month: 2).month) }
++C: OPTIONAL: Swift.Int.hashValue.getter : Swift.Int
++reason: planted (self-test)
+diff --git a/scripts/examples/fixtures/parity-rules/lists/malformed.txt b/scripts/examples/fixtures/parity-rules/lists/malformed.txt
+new file mode 100644
+index 0000000..559f68c
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/lists/malformed.txt
+@@ -0,0 +1,13 @@
++# The planted differences of fixtures/parity-rules/c-planted, with an entry of an unlistable kind (e). The kinds are arbitrary listable
++# kinds: this fixture tests the mechanism, not a classification.
++at: Main:4
++text: func describe(_ reading: Reading) -> Int { reading.month + reading.city.count }
++A: WITNESS-DISPATCH: Swift.String.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.String.UTF8View.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.String.utf8.getter : Swift.String.UTF8View
++reason: planted (self-test)
++
++at: Main:5
++text: func make() -> Card<Int> { Card(content: Reading(city: "a", month: 2).month) }
++C: PLANTED: Swift.Int.hashValue.getter : Swift.Int
++reason: planted (self-test)
+diff --git a/scripts/examples/fixtures/parity-rules/lists/unlisted.txt b/scripts/examples/fixtures/parity-rules/lists/unlisted.txt
+new file mode 100644
+index 0000000..ee8b112
+--- /dev/null
++++ b/scripts/examples/fixtures/parity-rules/lists/unlisted.txt
+@@ -0,0 +1,8 @@
++# The planted differences of fixtures/parity-rules/c-planted, with Main:5 left out (a). The kinds are arbitrary listable
++# kinds: this fixture tests the mechanism, not a classification.
++at: Main:4
++text: func describe(_ reading: Reading) -> Int { reading.month + reading.city.count }
++A: WITNESS-DISPATCH: Swift.String.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.String.UTF8View.count.getter : Swift.Int
++C: WITNESS-DISPATCH: Swift.String.utf8.getter : Swift.String.UTF8View
++reason: planted (self-test)
+diff --git a/scripts/examples/known-differences/charts.txt b/scripts/examples/known-differences/charts.txt
+new file mode 100644
+index 0000000..02fc775
+--- /dev/null
++++ b/scripts/examples/known-differences/charts.txt
+@@ -0,0 +1,29 @@
++# Known differences of Examples/charts for W09c.11 (task 0184). Read by scripts/examples/known_differences.py,
++# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
++# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
++
++at: WeatherStore:49
++text: let lowest = (values.min() ?? 0).rounded(.down)
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #FloatingPointSign.minus!enumelt
++A: WITNESS-DISPATCH: #FloatingPointSign.plus!enumelt
++A: WITNESS-DISPATCH: Swift.Double.sign.getter : Swift.FloatingPointSign
++C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
++reason: `.אָפּגעקײַלעכט(.אַראָפּ)` is the library's `FloatingPoint.rounded(_:)` wrapper used on a `Double`: Mode C reaches `Double`'s `round(_:)` through the `FloatingPoint` witness, Mode A binds to it statically. Both inline the same body (the same `int_floor`/`int_ceil`/`_roundSlowPath` switch); the witness's serialized body has `Double.sign` inlined (bit 63, and the unreachable trap of `FloatingPointSign(rawValue:)!`, the `_assertionFailure`), where Mode A calls `Double.sign.getter`. Reproduced bit-identical for 19 values (zeros, halves, infinities, NaNs, subnormals) under all six rules (evidence/W09/0184-repro, R2).
++
++at: WeatherStore:50
++text: let highest = (values.max() ?? 1).rounded(.up)
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #Double._value
++A: WITNESS-DISPATCH: #FloatingPointSign.minus!enumelt
++A: WITNESS-DISPATCH: #FloatingPointSign.plus!enumelt
++A: WITNESS-DISPATCH: Swift.Double.sign.getter : Swift.FloatingPointSign
++C: WITNESS-DISPATCH: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
++reason: As line 49, with `.up`: `Double`'s `round(_:)` reached through the `FloatingPoint` witness, `Double.sign` inlined in the witness's serialized body; bit-identical results (evidence/W09/0184-repro, R2).
+diff --git a/scripts/examples/known-differences/cli.txt b/scripts/examples/known-differences/cli.txt
+new file mode 100644
+index 0000000..b28da31
+--- /dev/null
++++ b/scripts/examples/known-differences/cli.txt
+@@ -0,0 +1,96 @@
++# Known differences of Examples/cli for W09a.11 (task 0184). Read by scripts/examples/known_differences.py,
++# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
++# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
++
++at: Commands:145
++text: formatter.locale = Locale(identifier: "yi")
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: The wrapper property is typed `Locale?` where the original is the implicitly unwrapped `Locale!`: Mode C wraps the new value in `.some`, tests it and unwraps it again (the `.none` branch is never taken) before the same `DateFormatter.locale.setter (Objective-C)` that Mode A calls with the same value from the same initialiser. Every reference of Mode A is on the line in Mode C too.
++
++at: Commands:146
++text: formatter.timeZone = TimeZone(secondsFromGMT: 0)
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: The wrapper property is typed `TimeZone?` where the original is the implicitly unwrapped `TimeZone!`: Mode C wraps the new value in `.some`, tests it and unwraps it again (the `.none` branch is never taken) before the same `DateFormatter.timeZone.setter (Objective-C)` that Mode A calls with the same value from the same initialiser. Every reference of Mode A is on the line in Mode C too.
++
++at: FileLoader:17
++text: guard let text = String(data: data, encoding: .utf8) else {
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
++
++at: FileLoader:27
++text: try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: #ObjCBool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper), in Mode C it comes out of the inlined wrapper with the call's location. The same `FileManager` method is called.
++
++at: FileLoader:31
++text: try? fileManager.removeItem(at: temporary)
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: #ObjCBool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper), in Mode C it comes out of the inlined wrapper with the call's location. The same `FileManager` method is called.
++
++at: FileLoader:37
++text: try fileManager.copyItem(at: temporary, to: location)
++C: AUTO-LOC: #Bool._value
++C: AUTO-LOC: #ObjCBool._value
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper), in Mode C it comes out of the inlined wrapper with the call's location. The same `FileManager` method is called.
++
++at: FileLoader:47
++text: let contents = try fileManager.contentsOfDirectory(
++C: LINE: #Optional.none!enumelt
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: LINE: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: A call over three lines (47 to 49). `URL._bridgeToObjectiveC()` of the `at:` argument and the `nil` (`#Optional.none`) of `includingPropertiesForKeys:` belong to their argument's lines (48, 49) in Mode A and to the call's line in Mode C (the wrapper is inlined at the call): LINE. One more `.none` and `.some`: the wrapper's Optional parameters re-wrapped (OPTIONAL). `_convertNSErrorToError` is at `loc *` in Mode A (AUTO-LOC). The same `FileManager.contentsOfDirectory(at:includingPropertiesForKeys:options:)` is called with the same arguments.
++
++at: FileLoader:48
++text: at: folder,
++A: LINE: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
++reason: The `URL._bridgeToObjectiveC()` of this argument is on the call's line 47 in Mode C (listed there).
++
++at: FileLoader:49
++text: includingPropertiesForKeys: nil,
++A: LINE: #Optional.none!enumelt
++reason: The `nil` of this argument (`#Optional.none`) is on the call's line 47 in Mode C (listed there).
++
++at: PageFetcher:20
++text: guard let location = URL(string: address), location.scheme != nil else {
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: The original `URL.init(string:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
++
++at: PageFetcher:27
++text: guard let markup = String(data: data, encoding: .utf8) else {
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
++
++at: TextStatistics:45
++text: let longest = words.first { $0.count == longestLength }
++A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
++C: WITNESS-DISPATCH: #Slice._endIndex
++C: WITNESS-DISPATCH: #Slice._startIndex
++C: WITNESS-DISPATCH: #Substring._slice
++C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
++reason: `$0.צאָל` on a `Substring`: there is no `Substring` wrapper, so the app uses the library's `Collection.צאָל`, whose body calls the requirement `count` through the witness table; devirtualised, the witness's body shows (`Substring._slice`, `Slice` indices, `Substring.distance(from:to:)`). Mode A binds statically to the default `Collection.count`. A conformance's witness is what the requirement means for the type; reproduced equal on every word of a mixed string (evidence/W09/0184-repro, R4).
+diff --git a/scripts/examples/known-differences/swiftdata.txt b/scripts/examples/known-differences/swiftdata.txt
+new file mode 100644
+index 0000000..7db4d3d
+--- /dev/null
++++ b/scripts/examples/known-differences/swiftdata.txt
+@@ -0,0 +1,8 @@
++# Known differences of Examples/swiftdata for W09d.11 (task 0184). Read by scripts/examples/known_differences.py,
++# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
++# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
++
++at: BookEditorView:20
++text: Text(author.name).tag(Author?.some(author))
++C: OPTIONAL: #Optional.some!enumelt
++reason: `Author?.some(author)` through the generic wrapper `Optional.עפּעס` builds the value in memory (init_enum_data_addr + inject_enum_addr, counted as one more `#Optional.some`); Mode A builds it with one `enum` instruction. The same `View.tag(_:includeOptional:)` gets the same `.some(author)`.
+diff --git a/scripts/examples/known-differences/swiftui.txt b/scripts/examples/known-differences/swiftui.txt
+new file mode 100644
+index 0000000..ac31a58
+--- /dev/null
++++ b/scripts/examples/known-differences/swiftui.txt
+@@ -0,0 +1,5 @@
++# Known differences of Examples/swiftui for W09b.11 (task 0184). Read by scripts/examples/known_differences.py,
++# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
++# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
++
++# (no entry)
+diff --git a/scripts/examples/known-differences/viewer.txt b/scripts/examples/known-differences/viewer.txt
+new file mode 100644
+index 0000000..55cc0b2
+--- /dev/null
++++ b/scripts/examples/known-differences/viewer.txt
+@@ -0,0 +1,57 @@
++# Known differences of Examples/viewer for W09e.11 (task 0184). Read by scripts/examples/known_differences.py,
++# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
++# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
++
++at: FileTree:24
++text: let contents = try? FileManager.default.contentsOfDirectory(
++C: OPTIONAL: #Optional.none!enumelt
++C: LINE: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: LINE: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
++C: LINE: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
++C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
++reason: A call over several lines (24 to 27). `URL._bridgeToObjectiveC()` (argument `at:`, line 25), `Array._bridgeToObjectiveC()` and the `.some` of `includingPropertiesForKeys: [.isDirectoryKey]` (line 26) are on the call's line in Mode C: LINE. One more `.none`/`.some`: the wrapper's Optional parameters re-wrapped (OPTIONAL). `_convertNSErrorToError` is at `loc *` in Mode A (AUTO-LOC). The same `FileManager.contentsOfDirectory(at:includingPropertiesForKeys:options:)` is called with the same arguments.
++
++at: FileTree:25
++text: at: folder,
++A: LINE: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
++reason: The `URL._bridgeToObjectiveC()` of this argument is on the call's line 24 in Mode C (listed there).
++
++at: FileTree:26
++text: includingPropertiesForKeys: [.isDirectoryKey],
++A: LINE: #Optional.some!enumelt
++A: LINE: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
++reason: The `Array._bridgeToObjectiveC()` and `.some` of this argument are on the call's line 24 in Mode C (listed there).
++
++at: SourceDocument:22
++text: let text = String(data: data, encoding: .utf8) else {
++C: OPTIONAL: #Optional.none!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++C: OPTIONAL: #Optional.some!enumelt
++reason: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
++
++at: SourceDocument:29
++text: FileWrapper(regularFileWithContents: Data(text.utf8))
++A: OBJC-INIT: __C.NSFileWrapper.__allocating_init(regularFileWithContents: Foundation.Data) -> __C.NSFileWrapper
++C: OBJC-INIT: #FileWrapper.init!initializer.foreign
++C: OBJC-INIT: Foundation.Data._bridgeToObjectiveC() -> __C.NSData
++reason: Mode A calls the imported `NSFileWrapper.__allocating_init(regularFileWithContents:)`; the wrapper's initialiser, inlined, is that allocation (`alloc_ref_dynamic [objc]` of the same `FileWrapper` metatype) plus `Data._bridgeToObjectiveC()` and the same Objective-C initialiser `initRegularFileWithContents:`, which is what the allocating initialiser does. Reproduced: the same class and contents (evidence/W09/0184-repro, R6).
++
++at: SourceTextView:72
++text: let result = NSMutableAttributedString(string: text, attributes: [
++A: OBJC-INIT: __C.NSMutableAttributedString.__allocating_init(string: Swift.String, attributes: [__C.NSAttributedStringKey : Any]?) -> __C.NSMutableAttributedString
++C: OBJC-INIT: #NSAttributedString.init!initializer.foreign
++C: OBJC-INIT: (extension):Swift.Dictionary._bridgeToObjectiveC() -> __C.NSDictionary
++C: OBJC-INIT: (extension):Swift.String._bridgeToObjectiveC() -> __C.NSString
++reason: Mode A calls the imported `NSMutableAttributedString.__allocating_init(string:attributes:)`; the wrapper (declared on `NSAttributedString`, called with the `NSMutableAttributedString` metatype) allocates an object of that metatype (`alloc_ref_dynamic [objc]`), bridges the `String` and the attribute `Dictionary`, and sends the same `initWithString:attributes:`. Reproduced: both give an `NSConcreteMutableAttributedString` and equal contents (evidence/W09/0184-repro, R6).
++
++at: SourceTextView:79
++text: result.addAttribute(.foregroundColor, value: color(for: token.kind), range: range)
++C: BRIDGE: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
++reason: The wrapper's `value` parameter is `Any`, so Mode C converts the `NSColor` with `_bridgeAnythingToObjectiveC` before the same `NSMutableAttributedString.addAttribute(_:value:range:)`; for a class instance that returns the same object.
++
++at: SourceTextView:81
++text: result.addAttribute(.font, value: bold, range: range)
++C: BRIDGE: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
++reason: The wrapper's `value` parameter is `Any`, so Mode C converts the `NSFont` with `_bridgeAnythingToObjectiveC` before the same `NSMutableAttributedString.addAttribute(_:value:range:)`; for a class instance that returns the same object.
+diff --git a/scripts/examples/known_differences.py b/scripts/examples/known_differences.py
+new file mode 100644
+index 0000000..5d4b44a
+--- /dev/null
++++ b/scripts/examples/known_differences.py
+@@ -0,0 +1,248 @@
++# name: W09x.11: the reviewed known-differences list of an app (task 0184), read and matched
++# W09x.11 (docs/w09-test-plan.md §2.2) passes when every differing line is in the app's reviewed list and
++# no entry of the list is stale (the user's decision of 2026-12-06, task 0184; the diagnosis report's P6).
++# The list is a shortcut, not the end state: task 0185 brings every list to empty; the mechanism stays.
++#
++# The lists are scripts/examples/known-differences/<app>.txt, so every change to one is a lock change and
++# is reviewed. Format (UTF-8; blank lines and lines starting with `#` are ignored):
++#
++#   at: <file stem>:<line>                 starts an entry; the line number is informational only
++#   text: <the Mode A line>                the line's identity (see below)
++#   occurrence: <n>                        optional; the n-th line of that file with this text (default 1)
++#   A: <KIND>: <reference>                 a reference only Mode A has on the line, as the report prints it
++#   C: <KIND>: <reference>                 a reference only Mode C has on the line, as the report prints it
++#   reason: <text>                         why the difference cannot change behaviour; may repeat
++#
++# A line is identified by its file stem, the text of its Mode A line (leading and trailing white space
++# dropped, inner runs of white space made one space) and, when several lines of the file have that text,
++# which of them it is. Edits elsewhere in the file move the line without changing its identity; an edit of
++# the line itself makes the entry stale and the line unlisted, so it is looked at again.
++#
++# Every entry must match its line exactly: the multiset of `A:` references must be the line's "Mode A only"
++# and the `C:` references its "Mode C only", one reference per row, repeated as often as it occurs. Each
++# row names its kind; only the kinds below may be listed (a new kind is a lock change of this file).
++#
++# The check fails on: a differing line that no entry names (UNLISTED); an entry whose line no longer
++# differs or no longer exists (STALE); an entry whose line differs otherwise than it says (CHANGED); a
++# list that cannot be read (MALFORMED). It prints every one of them.
++#
++#   python3 -I known_differences.py check <report> <Mode A dir> <list>
++# reads the differences from a report written by sil_parity.py (`<stem>:<line>: differs` blocks) and
++# prints the result; exit 0 when every difference is listed and nothing is stale.
++import collections, os, re, sys
++
++# The kinds of evidence/W09/0147-0153-diagnosis-report.md §4 that may stay on a list (task 0184): the
++# inlining artefacts, WITNESS-DISPATCH, and STATIC-ON-CONCRETE (none is left after task 0157).
++KINDS = {
++    "OPTIONAL": "a wrapper with an Optional parameter or result wraps, tests or unwraps a value the original passes as it is",
++    "BRIDGE": "a wrapper parameter typed Any is bridged with _bridgeAnythingToObjectiveC",
++    "AUTO-LOC": "code the compiler generates at `loc *` in Mode A comes out of an inlined wrapper with a plain location in Mode C",
++    "LINE": "a reference made for an argument belongs to the argument's line in one mode and to the call's in the other",
++    "OBJC-INIT": "an imported allocating initialiser in Mode A is the allocation plus the same Objective-C initialiser in Mode C",
++    "WITNESS-DISPATCH": "a protocol-level wrapper on a concrete type reaches the type's witness instead of the default Mode A binds to",
++    "STATIC-ON-CONCRETE": "a static of a constrained protocol extension reached on the concrete type",
++}
++
++def norm_text(s):
++    return " ".join(s.split())
++
++class Entry:
++    def __init__(self, where, lineno):
++        self.where = where          # (stem, line) as written, informational
++        self.lineno = lineno        # line of the list file
++        self.text = None
++        self.occurrence = 1
++        self.a = collections.Counter()
++        self.c = collections.Counter()
++        self.kinds = collections.Counter()
++        self.reason = []
++    def ident(self):
++        return (self.where[0], self.text, self.occurrence)
++    def label(self):
++        return "%s:%d" % self.where
++
++def load(path):
++    """(entries, errors). Errors make the list MALFORMED."""
++    entries, errors = [], []
++    try:
++        lines = open(path, encoding="utf-8").read().split("\n")
++    except (OSError, UnicodeDecodeError) as e:
++        return [], ["%s cannot be read: %s" % (path, e)]
++    cur = None
++    for n, raw in enumerate(lines, 1):
++        line = raw.rstrip()
++        if not line.strip() or line.lstrip().startswith("#"):
++            continue
++        m = re.match(r"^([a-zA-Z]+):(?: (.*))?$", line)
++        if not m:
++            errors.append("line %d: not `<field>: <value>`: %s" % (n, line))
++            continue
++        field, value = m.group(1), (m.group(2) or "").strip()
++        if field == "at":
++            w = re.match(r"^([^:\s]+):(\d+)$", value)
++            if not w:
++                errors.append("line %d: `at:` wants <file stem>:<line>, not %r" % (n, value))
++                cur = None
++                continue
++            cur = Entry((w.group(1), int(w.group(2))), n)
++            entries.append(cur)
++            continue
++        if cur is None:
++            errors.append("line %d: `%s:` outside an entry (an entry starts with `at:`)" % (n, field))
++            continue
++        if field == "text":
++            if cur.text is not None:
++                errors.append("line %d: a second `text:` in the entry at %s" % (n, cur.label()))
++            cur.text = norm_text(value)
++        elif field == "occurrence":
++            if not value.isdigit() or int(value) < 1:
++                errors.append("line %d: `occurrence:` wants a number from 1, not %r" % (n, value))
++            else:
++                cur.occurrence = int(value)
++        elif field in ("A", "C"):
++            k = re.match(r"^([A-Z][A-Z-]*): (.+)$", value)
++            if not k:
++                errors.append("line %d: `%s:` wants <KIND>: <reference>, not %r" % (n, field, value))
++                continue
++            if k.group(1) not in KINDS:
++                errors.append("line %d: unknown kind %s (listable kinds: %s)" % (n, k.group(1), ", ".join(sorted(KINDS))))
++                continue
++            (cur.a if field == "A" else cur.c)[k.group(2).strip()] += 1
++            cur.kinds[k.group(1)] += 1
++        elif field == "reason":
++            if value:
++                cur.reason.append(value)
++        else:
++            errors.append("line %d: unknown field `%s:`" % (n, field))
++    seen = {}
++    for e in entries:
++        if not e.text:
++            errors.append("the entry at %s (list line %d) has no `text:`" % (e.label(), e.lineno))
++        if not e.a and not e.c:
++            errors.append("the entry at %s (list line %d) lists no reference" % (e.label(), e.lineno))
++        if not e.reason:
++            errors.append("the entry at %s (list line %d) gives no reason" % (e.label(), e.lineno))
++        if e.text:
++            if e.ident() in seen:
++                errors.append("the entries at list lines %d and %d name the same line" % (seen[e.ident()], e.lineno))
++            seen[e.ident()] = e.lineno
++    return entries, errors
++
++def identities(path, stem):
++    """{line number: (stem, text, occurrence)} for every line of a Mode A file."""
++    out, count = {}, collections.Counter()
++    for n, raw in enumerate(open(path, encoding="utf-8", newline="").read().split("\n"), 1):
++        t = norm_text(raw.rstrip("\r"))
++        count[t] += 1
++        out[n] = (stem, t, count[t])
++    return out
++
++def match(entries, diffs, a_files):
++    """diffs: {(stem, line): (Counter only A, Counter only C)}; a_files: {stem: Mode A path}.
++    Returns (listed, unlisted, changed, stale, notes): listed and changed are [(key, entry)], unlisted
++    [key], stale [entry], notes [text]."""
++    ids = {}
++    for stem, path in a_files.items():
++        ids[stem] = identities(path, stem)
++    by_ident = {e.ident(): e for e in entries if e.text}
++    used = set()
++    listed, unlisted, changed, notes = [], [], [], []
++    for key in sorted(diffs):
++        ident = ids.get(key[0], {}).get(key[1])
++        e = by_ident.get(ident) if ident else None
++        if e is None:
++            unlisted.append(key)
++            continue
++        used.add(ident)
++        only_a, only_c = diffs[key]
++        if +only_a != +e.a or +only_c != +e.c:
++            changed.append((key, e))
++            continue
++        listed.append((key, e))
++        if e.where[1] != key[1]:
++            notes.append("the entry at %s matches line %d (the line moved; its identity did not)" % (e.label(), key[1]))
++    stale = [e for e in entries if e.text and e.ident() not in used]
++    return listed, unlisted, changed, stale, notes
++
++def describe(entry):
++    return "%s (%s)" % (entry.label(), ", ".join(sorted(entry.kinds)))
++
++def verdict(entries, errors, diffs, a_files, say):
++    """Prints the result with say(); returns the list of problems (empty: every difference is listed)."""
++    problems = []
++    if errors:
++        for e in errors:
++            say("MALFORMED known-differences list: %s" % e)
++        problems.append("the known-differences list is malformed (%d problems; first: %s)" % (len(errors), errors[0]))
++        return problems
++    listed, unlisted, changed, stale, notes = match(entries, diffs, a_files)
++    for key, e in listed:
++        say("LISTED %s:%d: %s" % (key[0], key[1], "; ".join(e.reason)[:200]))
++    for n in notes:
++        say("NOTE %s" % n)
++    for key in unlisted:
++        say("UNLISTED %s:%d: differs and is not on the known-differences list" % key)
++    for key, e in changed:
++        only_a, only_c = diffs[key]
++        say("CHANGED %s:%d: listed as %s, but differs otherwise now:" % (key[0], key[1], describe(e)))
++        for r in sorted((only_a - e.a).elements()):
++            say("    Mode A only, not listed: %s" % r)
++        for r in sorted((e.a - only_a).elements()):
++            say("    listed for Mode A, gone: %s" % r)
++        for r in sorted((only_c - e.c).elements()):
++            say("    Mode C only, not listed: %s" % r)
++        for r in sorted((e.c - only_c).elements()):
++            say("    listed for Mode C, gone: %s" % r)
++    for e in stale:
++        say("STALE %s: the listed line %r (occurrence %d) %s" % (describe(e), e.text, e.occurrence,
++            "no longer differs" if any(e.ident() == i for f in a_files for i in identities(a_files[f], f).values()) else "no longer exists in Mode A"))
++    kinds = collections.Counter()
++    for _k, e in listed:
++        kinds.update(e.kinds)
++    say("known differences: %d differing lines, %d listed (references by kind: %s), %d unlisted, %d changed; %d stale entries"
++        % (len(diffs), len(listed), ", ".join("%s %d" % kv for kv in sorted(kinds.items())) or "none",
++           len(unlisted), len(changed), len(stale)))
++    if unlisted:
++        problems.append("%d differing lines are not on the known-differences list; first: %s:%d" % ((len(unlisted),) + unlisted[0]))
++    if changed:
++        problems.append("%d listed lines differ otherwise than the list says; first: %s:%d" % ((len(changed),) + changed[0][0]))
++    if stale:
++        problems.append("%d entries of the known-differences list are stale; first: %s" % (len(stale), stale[0].label()))
++    return problems
++
++def read_report(path):
++    """The differences of a sil_parity.py resolution report: {(stem, line): (only A, only C)}."""
++    diffs, cur = {}, None
++    for line in open(path, encoding="utf-8"):
++        line = line.rstrip("\n")
++        m = re.match(r"^(\S+):(\d+): differs$", line)
++        if m:
++            cur = (m.group(1), int(m.group(2)))
++            diffs[cur] = (collections.Counter(), collections.Counter())
++            continue
++        m = re.match(r"^    Mode ([AC]) only: (.*)$", line)
++        if m and cur is not None:
++            diffs[cur][0 if m.group(1) == "A" else 1][m.group(2)] += 1
++            continue
++        cur = None
++    return diffs
++
++def stems(d):
++    out = {}
++    for dp, _dn, fn in os.walk(d):
++        for f in fn:
++            if f.endswith(".swift") and f != "_GikhImplicitImports.swift":
++                out[os.path.splitext(f)[0]] = os.path.join(dp, f)
++    return out
++
++if __name__ == "__main__":
++    sys.dont_write_bytecode = True
++    if len(sys.argv) != 5 or sys.argv[1] != "check":
++        print("usage: python3 -I known_differences.py check <report> <Mode A dir> <list>")
++        sys.exit(2)
++    entries, errors = load(sys.argv[4])
++    problems = verdict(entries, errors, read_report(sys.argv[2]), stems(sys.argv[3]), print)
++    if problems:
++        print(problems[0])
++        sys.exit(1)
++    print("every differing line is on the known-differences list, and no entry is stale")
+diff --git a/scripts/examples/known_differences_selftest.py b/scripts/examples/known_differences_selftest.py
+new file mode 100644
+index 0000000..be88785
+--- /dev/null
++++ b/scripts/examples/known_differences_selftest.py
+@@ -0,0 +1,107 @@
++# name: self-test of the known-differences list (known_differences.py) and of task 0184's name rules (sil_parity.py)
++# Task 0184. Run:  python3 -I scripts/examples/known_differences_selftest.py
++# Part 1 needs nothing but Python: a fixed report of differences (fixtures/known-differences/report.txt, in the
++# format sil_parity.py prints) is checked against lists that (a) leave a differing line out, (b) hold a stale
++# entry, (c) are exact, (d) list a line whose Mode C reference changed, (e) are malformed in seven ways; and
++# against a Mode A whose lines moved (the identities hold). Part 2 compiles a made-up one-file app to
++# canonical SIL (xcrun swiftc, as parity.sh does) and runs sil_parity.py itself: the own names of a `let` list
++# and a generic parameter that differ only by translation are not differences; planted differences on such
++# lines are still reported; --known lists them, or fails on them, as in part 1.
++# Prints one line per case and exits 1 when any case does not come out as expected.
++import os, subprocess, sys, tempfile, shutil
++sys.dont_write_bytecode = True
++HERE = os.path.dirname(os.path.abspath(__file__))
++FIX = os.path.join(HERE, "fixtures")
++KD = os.path.join(HERE, "known_differences.py")
++failures = 0
++
++def run(cmd):
++    p = subprocess.run(cmd, capture_output=True, text=True)
++    return p.returncode, p.stdout + p.stderr
++
++def expect(name, cmd, code, needles):
++    global failures
++    rc, out = run(cmd)
++    missing = [n for n in needles if n not in out]
++    ok = rc == code and not missing
++    print("%s %s (exit %d, expected %d%s)" % ("ok  " if ok else "FAIL", name, rc, code,
++          "" if not missing else "; missing in the output: %s" % missing))
++    if not ok:
++        failures += 1
++        print("    | " + "\n    | ".join(out.rstrip().split("\n")[-15:]))
++
++# ---- part 1: the list ----------------------------------------------------------------------------
++K = os.path.join(FIX, "known-differences")
++def kd(report, mode_a, lst):
++    return ["python3", "-I", KD, "check", os.path.join(K, report), os.path.join(K, mode_a), os.path.join(K, lst)]
++expect("(c) exact list passes", kd("report.txt", "mode-a", "exact.txt"), 0,
++       ["LISTED Main:5:", "LISTED Main:6:", "LISTED Main:12:", "3 listed", "every differing line is on the known-differences list"])
++expect("(c) exact list passes after unrelated lines moved the listed ones", kd("report-moved.txt", "mode-a-moved", "exact.txt"), 0,
++       ["NOTE the entry at Main:5 matches line 8", "LISTED Main:15:", "3 listed"])
++expect("(c) an empty list passes when nothing differs", kd("report-none.txt", "mode-a", "empty.txt"), 0,
++       ["0 differing lines", "every differing line is on the known-differences list"])
++expect("(a) an unlisted difference fails", kd("report.txt", "mode-a", "unlisted.txt"), 1,
++       ["UNLISTED Main:6:", "1 differing lines are not on the known-differences list"])
++expect("(a) an empty list fails when lines differ", kd("report.txt", "mode-a", "empty.txt"), 1,
++       ["UNLISTED Main:5:", "UNLISTED Main:6:", "UNLISTED Main:12:"])
++expect("(b) a stale entry fails (line does not differ; line does not exist)", kd("report.txt", "mode-a", "stale.txt"), 1,
++       ["STALE Main:11", "no longer differs", "STALE Main:40", "no longer exists in Mode A", "2 entries of the known-differences list are stale"])
++expect("(d) a listed line whose Mode C reference changed fails", kd("report.txt", "mode-a", "changed.txt"), 1,
++       ["CHANGED Main:5:", "Mode C only, not listed: #Optional.some!enumelt", "listed for Mode C, gone: #Optional.none!enumelt"])
++for f, needle in [("malformed-kind.txt", "unknown kind KEYPATH"), ("malformed-reason.txt", "gives no reason"),
++                  ("malformed-norefs.txt", "lists no reference"), ("malformed-field.txt", "unknown field `kinds:`"),
++                  ("malformed-duplicate.txt", "name the same line"), ("malformed-at.txt", "`at:` wants"),
++                  ("malformed-notext.txt", "has no `text:`")]:
++    expect("(e) a malformed list fails: %s" % needle, kd("report.txt", "mode-a", f), 1, ["MALFORMED", needle])
++expect("(e) a list that does not exist fails", kd("report.txt", "mode-a", "no-such-list.txt"), 1, ["MALFORMED", "cannot be read"])
++
++# ---- part 2: sil_parity.py on a compiled made-up app ----------------------------------------------
++P = os.path.join(FIX, "parity-rules")
++work = tempfile.mkdtemp(prefix="gikh-0184-selftest.")
++try:
++    sdk = subprocess.run(["xcrun", "--sdk", "macosx", "--show-sdk-path"], capture_output=True, text=True, check=True).stdout.strip()
++    def sil(src_dir, name):
++        out = os.path.join(work, name + ".sil")
++        cmd = ["xcrun", "swiftc", "-emit-sil", "-sdk", sdk, "-target", "arm64-apple-macosx27.0", "-swift-version", "6",
++               "-module-name", "App", "-parse-as-library", "-g", "-Xllvm", "-sil-print-debuginfo", "-wmo",
++               "Main.swift", "-o", out]
++        p = subprocess.run(cmd, cwd=src_dir, capture_output=True, text=True)
++        if p.returncode:
++            print("FAIL cannot compile %s: %s" % (src_dir, p.stderr.strip().split("\n")[0]))
++            sys.exit(1)
++        return out
++    a, c, cp = sil(os.path.join(P, "a"), "A"), sil(os.path.join(P, "c"), "C"), sil(os.path.join(P, "c-planted"), "Cp")
++    SP = os.path.join(HERE, "sil_parity.py")
++    rep = os.path.join(work, "report.txt")
++    def sp(kind, c_dir, c_sil, *extra):
++        return ["python3", "-I", SP, kind, os.path.join(P, "a"), a, os.path.join(P, c_dir), c_sil, rep, "1"] + list(extra)
++    expect("own names of a `let` list and a generic parameter: no difference (resolution)", sp("resolution", "c", c), 0,
++           ["Mode C resolves every reference as Mode A does"])
++    expect("own names of a `let` list and a generic parameter: no difference (witness)", sp("witness", "c", c), 0,
++           ["Mode C witnesses every requirement as Mode A does"])
++    expect("planted differences on lines with such names are still reported (resolution)", sp("resolution", "c-planted", cp), 1,
++           ["Main:4: differs", "Main:5: differs", "Swift.String.UTF8View.count.getter", "Swift.Int.hashValue.getter", "2 source lines resolve to other declarations"])
++    expect("a planted missing conformance with a translated generic parameter is still reported (witness)", sp("witness", "c-planted", cp), 1,
++           ["exists only in Mode A", "Card<Content>"])
++    L = os.path.join(P, "lists")
++    expect("--known, exact list of the planted lines: passes, and says so", sp("resolution", "c-planted", cp, "--known", os.path.join(L, "exact.txt")), 0,
++           ["LISTED Main:4:", "LISTED Main:5:", "except 2 lines that the reviewed known-differences list names exactly"])
++    expect("--known, (a) one planted line unlisted: fails", sp("resolution", "c-planted", cp, "--known", os.path.join(L, "unlisted.txt")), 1,
++           ["UNLISTED Main:5:", "1 differing lines are not on the known-differences list"])
++    expect("--known, (b) the planted list against the clean Mode C: every entry stale, fails", sp("resolution", "c", c, "--known", os.path.join(L, "exact.txt")), 1,
++           ["STALE Main:4", "STALE Main:5", "2 entries of the known-differences list are stale"])
++    expect("--known, (d) Main:5 listed with another Mode C reference: fails", sp("resolution", "c-planted", cp, "--known", os.path.join(L, "changed.txt")), 1,
++           ["CHANGED Main:5:", "1 listed lines differ otherwise"])
++    expect("--known, (e) malformed list: fails", sp("resolution", "c-planted", cp, "--known", os.path.join(L, "malformed.txt")), 1,
++           ["MALFORMED", "the known-differences list is malformed"])
++    expect("--known, an empty list and nothing differs: passes", sp("resolution", "c", c, "--known", os.path.join(L, "empty.txt")), 0,
++           ["Mode C resolves every reference as Mode A does"])
++    expect("--known is refused by the witness comparison", sp("witness", "c", c, "--known", os.path.join(L, "empty.txt")), 2,
++           ["--known is read by the resolution comparison only"])
++finally:
++    shutil.rmtree(work, ignore_errors=True)
++
++if failures:
++    print("%d self-test cases did not come out as expected" % failures)
++    sys.exit(1)
++print("every self-test case came out as expected")
+diff --git a/scripts/examples/parity.sh b/scripts/examples/parity.sh
+index baac377..f935517 100644
+--- a/scripts/examples/parity.sh
++++ b/scripts/examples/parity.sh
+@@ -14,6 +14,11 @@
+ # resolution through SIL, not through -dump-ast plus the manifest (the plan's wording): see the
+ # report's choices.
+ #
++# Known differences (task 0184, the user's decision of 2026-12-06): W09x.11 passes when every differing line
++# is in the app's reviewed list scripts/examples/known-differences/<app>.txt, exactly, and no entry is stale
++# (known_differences.py says how lines are identified and what fails). The file must exist; an empty list is
++# the end state (task 0185). W09x.12 has no list.
++#
+ # Floors (references or witness-table entries compared, per app): a check that compared almost
+ # nothing proves nothing. W09_PARITY_FLOOR lowers them for the scripts' own self-tests on tiny apps,
+ # and only together with W09_SELF_TEST=1; such a run prints its result, then a NOTE, and exits 3:
+@@ -71,19 +76,29 @@ emit_raw_sil() {
+         -Xllvm -sil-print-debuginfo -wmo "${files[@]}" -o "$2") > "$3" 2>&1
+ }
+ RAW=()
++KNOWN=()
++if [ "$KIND" = resolution ]; then
++    KNOWN_LIST="$W09_EXAMPLES_DIR/known-differences/$APP.txt"
++    [ -f "$KNOWN_LIST" ] || fail "the known-differences list $KNOWN_LIST does not exist (task 0184: every app has one, empty when nothing differs)"
++    KNOWN=(--known "$KNOWN_LIST")
++fi
+ if [ "$KIND" = resolution ]; then   # the witness comparison does not read it
+     emit_raw_sil "$WORK/c" "$WORK/C.raw.sil" "$WORK/Craw.err" \
+         || fail "Mode C's raw SIL could not be emitted: $(grep -m1 -E 'error:' "$WORK/Craw.err" || tail -n 1 "$WORK/Craw.err")"
+     RAW=("$WORK/C.raw.sil")
+ fi
+ 
+-python3 -I "$W09_EXAMPLES_DIR/sil_parity.py" "$KIND" "$WORK/a" "$WORK/A.sil" "$WORK/c" "$WORK/C.sil" "$EVID/$OUTNAME" "$FLOOR" ${RAW[@]+"${RAW[@]}"} > "$WORK/parity.out" 2>&1
++python3 -I "$W09_EXAMPLES_DIR/sil_parity.py" "$KIND" "$WORK/a" "$WORK/A.sil" "$WORK/c" "$WORK/C.sil" "$EVID/$OUTNAME" "$FLOOR" ${RAW[@]+"${RAW[@]}"} ${KNOWN[@]+"${KNOWN[@]}"} > "$WORK/parity.out" 2>&1
+ status=$?
+ tail -n 40 "$WORK/parity.out"
+ [ "$status" -eq 0 ] || fail "W09$LETTER.$W09_CHECK_NUMBER: $(tail -n 1 "$WORK/parity.out")"
+ echo "evidence: $EVID/$OUTNAME"
+ if [ "$KIND" = resolution ]; then
+-    echo "W09$LETTER.11: every reference of Examples/$APP's Mode C reaches the declaration Mode A's reaches, line by line"
++    if grep -q "^LISTED " "$WORK/parity.out"; then
++        echo "W09$LETTER.11: every reference of Examples/$APP's Mode C reaches the declaration Mode A's reaches, line by line, except $(grep -c '^LISTED ' "$WORK/parity.out") lines that the reviewed known-differences list names exactly"
++    else
++        echo "W09$LETTER.11: every reference of Examples/$APP's Mode C reaches the declaration Mode A's reaches, line by line"
++    fi
+ else
+     echo "W09$LETTER.12: every protocol requirement of Examples/$APP is witnessed in Mode C by the declaration that witnesses it in Mode A"
+ fi
+diff --git a/scripts/examples/sil_parity.py b/scripts/examples/sil_parity.py
+index 8934678..6026589 100644
+--- a/scripts/examples/sil_parity.py
++++ b/scripts/examples/sil_parity.py
+@@ -1,7 +1,7 @@
+ # W09x.11 and W09x.12 (docs/w09-test-plan.md §2.2, Q21): Mode C means what Mode A means.
+ # name: W09x.11/.12: Mode C resolves and witnesses as Mode A does, compared in canonical SIL
+ #
+-#   python3 -I sil_parity.py resolution|witness <Mode A dir> <A.sil> <Mode C dir> <C.sil> <out file> [<min refs> [<C raw .sil>]]
++#   python3 -I sil_parity.py resolution|witness <Mode A dir> <A.sil> <Mode C dir> <C.sil> <out file> [<min refs> [<C raw .sil>]] [--known <list>]
+ #
+ # Both SIL files are canonical SIL of the whole app (swiftc -emit-sil -g -Xllvm -sil-print-debuginfo
+ # -wmo, module name App), so every instruction carries the source location it came from, and every
+@@ -26,6 +26,12 @@
+ # and of a generic specialization (P1), and with the opaque result type of a wrapper written as its
+ # original's (P2: a wrapper's `some View` carries the wrapper's name; the wrapper's body says which
+ # original it forwards to).
++# With --known <list> (resolution only; task 0184): a differing line passes when the app's reviewed
++# known-differences list names it with exactly the references that differ; an unlisted line, a listed line
++# that differs otherwise, a stale entry and a malformed list fail (known_differences.py says how).
++# The app's declared names (review M3) are also every name of a `let`/`var` list (`let a: T, b: U`) and the
++# generic parameters of a declaration (`struct S<Content: View>`), task 0184: an own name that differs only
++# by translation is not a difference.
+ # witness (W09x.12): for every sil_witness_table of the app module, every entry must be witnessed the
+ # same way. A witness thunk's first callee is the witness; a witness of the app's own module is
+ # identified by its declaration's line (sil_scope of the callee) and its normalized name, so a
+@@ -38,9 +44,19 @@ sys.dont_write_bytecode = True  # no __pycache__ in the tree being checked
+ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ from swifttok import tokenize, word_char, word_start
+ 
+-mode, a_dir, a_sil, c_dir, c_sil, out_path = sys.argv[1:7]
+-min_refs = int(sys.argv[7]) if len(sys.argv) > 7 else 1
+-c_raw_sil = sys.argv[8] if len(sys.argv) > 8 else None   # Mode C's raw SIL (-emit-silgen), for the wrappers' default arguments
++argv = list(sys.argv)
++known_path = None   # task 0184: the app's reviewed known-differences list
++if "--known" in argv:
++    i = argv.index("--known")
++    if i + 1 >= len(argv):
++        print("--known wants the path of a known-differences list"); sys.exit(2)
++    known_path = argv[i + 1]
++    del argv[i:i + 2]
++mode, a_dir, a_sil, c_dir, c_sil, out_path = argv[1:7]
++min_refs = int(argv[7]) if len(argv) > 7 else 1
++c_raw_sil = argv[8] if len(argv) > 8 else None   # Mode C's raw SIL (-emit-silgen), for the wrappers' default arguments
++if known_path is not None and mode != "resolution":
++    print("--known is read by the resolution comparison only"); sys.exit(2)
+ report = open(out_path, "w", encoding="utf-8")
+ def say(msg):
+     print(msg)
+@@ -86,7 +102,9 @@ DECL = {"var", "let", "func", "case", "struct", "enum", "class", "actor", "typea
+ def declared_names(path):
+     """The names the app declares in a Mode A file (review M3): the word after a declaring keyword,
+     every name of `case a, b`, and the argument labels and parameter names of every func, init,
+-    subscript, macro and enum case with a parameter list."""
++    subscript, macro and enum case with a parameter list. Task 0184: also every further name of a
++    `let`/`var` list (`let a: T, b: U`, `var a = 1, b = 2`), and every generic parameter of a declaration
++    (`struct S<Content: View>`, `func f<T, U>`)."""
+     toks = [t for t in tokenize(open(path, encoding="utf-8", newline="").read(), "swift")
+             if t.kind not in ("ws", "nl", "marker", "line_comment", "block_comment")]
+     out = set()
+@@ -99,11 +117,33 @@ def declared_names(path):
+                 continue
+             out.add(toks[j].text.strip("`"))
+             j += 1
++            if t.text in ("let", "var"):   # task 0184: `let a: T, b: U` on the declaration's line
++                depth, k = 0, j
++                while k + 2 < len(toks) and toks[k].line == t.line:
++                    x = toks[k]
++                    if x.kind == "punct" or x.text in ("<", ">", ">>"):
++                        depth += sum(x.text.count(o) for o in "([{<") - sum(x.text.count(o) for o in ")]}>")
++                    if depth < 0 or (depth == 0 and x.text == "{"):
++                        break
++                    if depth == 0 and x.text == "," and toks[k + 1].kind == "word" and toks[k + 2].text in (":", "="):
++                        out.add(toks[k + 1].text.strip("`"))
++                    k += 1
+             if t.text == "case":     # case a, b, c   (not `case .x` or `case let`)
+                 k = j
+                 while k + 1 < len(toks) and toks[k].text == "," and toks[k + 1].kind == "word" and toks[k].line == t.line:
+                     out.add(toks[k + 1].text.strip("`"))
+                     k += 2
++        if j < len(toks) and toks[j].text == "<" and t.text not in ("var", "let", "case"):
++            # task 0184: generic parameters, the word after `<` or after a `,` at the first depth
++            depth, k = 0, j
++            while k < len(toks):
++                x = toks[k]
++                depth += x.text.count("<") - x.text.count(">")
++                if depth <= 0:
++                    break
++                if depth == 1 and x.kind == "word" and toks[k - 1].text in ("<", ","):
++                    out.add(x.text.strip("`"))
++                k += 1
+         if t.text not in ("func", "init", "subscript", "macro", "case"):
+             continue
+         if j < len(toks) and toks[j].text in ("?", "!"):
+@@ -436,24 +476,31 @@ if mode == "resolution":
+         % (inlined_defaults, len(set(OPAQUE_ORIGIN.values()))))
+     total = sum(sum(c.values()) for c in ta.values())
+     differing = 0
++    diffs = {}   # task 0184: (stem, line) -> (only A, only C), for the known-differences list
+     for key in sorted(set(ta) | set(tc)):
+         if ta.get(key, collections.Counter()) != tc.get(key, collections.Counter()):
+             differing += 1
+             only_a = ta.get(key, collections.Counter()) - tc.get(key, collections.Counter())
+             only_c = tc.get(key, collections.Counter()) - ta.get(key, collections.Counter())
++            diffs[key] = (only_a, only_c)
+             say("%s:%d: differs" % key)
+             for r in sorted(only_a.elements()):
+                 say("    Mode A only: %s" % r)
+             for r in sorted(only_c.elements()):
+                 say("    Mode C only: %s" % r)
+-            if not problems:
++            if not problems and known_path is None:
+                 first = (sorted(only_a.elements()) or ["-"])[0]
+                 problems.append("%s:%d resolves differently (Mode A: %s; Mode C: %s)" % (key[0], key[1], first, (sorted(only_c.elements()) or ["-"])[0]))
+     say("resolution: %d references on %d lines of Mode A compared (Mode C: %d); default-argument references left out: A %d, C %d"
+         % (total, len(ta), sum(sum(c.values()) for c in tc.values()), sa, sc))
+     if total < min_refs:
+         problems.append("only %d references were compared, fewer than the floor %d (did the SIL carry locations?)" % (total, min_refs))
+-    if differing:
++    if known_path is not None:
++        import known_differences
++        k_entries, k_errors = known_differences.load(known_path)
++        known_problems = known_differences.verdict(k_entries, k_errors, diffs, a_files, say)
++        problems[0:0] = known_problems
++    elif differing:
+         problems.insert(0, "%d source lines resolve to other declarations in Mode C than in Mode A; first: %s" % (differing, problems[0] if problems else "?"))
+ else:
+     def witness(sil, thunk):
+@@ -532,4 +579,7 @@ report.close()
+ if problems:
+     print(problems[0])
+     sys.exit(1)
+-print("Mode C %s as Mode A does" % ("resolves every reference" if mode == "resolution" else "witnesses every requirement"))
++if known_path is not None and differing:
++    print("Mode C resolves every reference as Mode A does, except %d lines that the reviewed known-differences list names exactly" % differing)
++else:
++    print("Mode C %s as Mode A does" % ("resolves every reference" if mode == "resolution" else "witnesses every requirement"))

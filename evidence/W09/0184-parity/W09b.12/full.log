@@ -1,0 +1,6 @@
+alignment: 103 declared names of the app, 569 word pairs, 100 name classes; 10 lines whose token shapes differ between A and C
+witness table <Content where Content : View> SectionCard<Content>: View module App exists only in Mode A
+witness table <״אינהאַלט where ״אינהאַלט : View> SectionCard<״אינהאַלט>: View module App exists only in Mode C
+witnesses: 33 witness tables, 137 entries in Mode A compared, 37 of them witnessed by the app's own declarations
+2 requirements are witnessed differently in Mode C; first: the conformance <Content where Content : View> SectionCard<Content>: View module App exists only in Mode A
+W09b.12: 2 requirements are witnessed differently in Mode C; first: the conformance <Content where Content : View> SectionCard<Content>: View module App exists only in Mode A

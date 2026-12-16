@@ -1,0 +1,6 @@
+# check.sh 2026-12-16T09:45:56Z commit d4795e497628d2552e1c041ce8a5b39bf6d0b765 tree clean
+PASS LOCK Tests/ and scripts/ match Tests/tests.lock
+PASS LOCK-PINNED the same, judged by the newest waypoint tag's verifier
+FAIL W09c.11 every reference in Examples/charts's Mode C reaches the declaration that the same line of Mode A reaches (canonical SIL, wrappers inlined) — W09c.11: 11 source lines resolve to other declarations in Mode C than in Mode A; first: ComparisonScreen:19 resolves differently (Mode A: #MonthlyAverage.month; Mode C: #MonthlyAverage.חודש) (full log: .build/check-logs/W09c.11.log)
+PASS LOCK-AFTER Tests/ and scripts/ still match after every check ran
+# 3 passed, 1 failed

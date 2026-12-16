@@ -1,0 +1,10 @@
+alignment: 101 declared names of the app, 657 word pairs, 99 name classes; 15 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 11 references; opaque result types of wrappers mapped to their originals': 23
+BookEditorView:20: differs
+    Mode C only: #Optional.some!enumelt
+resolution: 1282 references on 271 lines of Mode A compared (Mode C: 1283); default-argument references left out: A 42, C 24
+LISTED BookEditorView:20: `Author?.some(author)` through the generic wrapper `Optional.עפּעס` builds the value in memory (init_enum_data_addr + inject_enum_addr, counted as one more `#Optional.some`); Mode A builds it with one
+known differences: 1 differing lines, 1 listed (references by kind: OPTIONAL 1), 0 unlisted, 0 changed; 0 stale entries
+Mode C resolves every reference as Mode A does, except 1 lines that the reviewed known-differences list names exactly
+evidence: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/t0184/trial/W09d.11/swiftdata/resolution-parity.txt
+W09d.11: every reference of Examples/swiftdata's Mode C reaches the declaration Mode A's reaches, line by line, except 1 lines that the reviewed known-differences list names exactly

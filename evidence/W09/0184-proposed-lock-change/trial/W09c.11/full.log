@@ -1,0 +1,37 @@
+alignment: 120 declared names of the app, 737 word pairs, 118 name classes; 8 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 65 references; opaque result types of wrappers mapped to their originals': 45
+WeatherStore:49: differs
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #FloatingPointSign.minus!enumelt
+    Mode A only: #FloatingPointSign.plus!enumelt
+    Mode A only: Swift.Double.sign.getter : Swift.FloatingPointSign
+    Mode C only: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
+WeatherStore:50: differs
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #Double._value
+    Mode A only: #FloatingPointSign.minus!enumelt
+    Mode A only: #FloatingPointSign.plus!enumelt
+    Mode A only: Swift.Double.sign.getter : Swift.FloatingPointSign
+    Mode C only: Swift._assertionFailure(_: Swift.StaticString, _: Swift.StaticString, file: Swift.StaticString, line: Swift.UInt, flags: Swift.UInt32) -> Swift.Never
+WeatherStore:74: differs
+    Mode A only: Swift.Array.count.getter : Swift.Int
+    Mode A only: key path getter for Swift.Array.count : Swift.Int : [App.WeatherReading]
+    Mode C only: (extension):Swift.Array.count.getter : Swift.Int
+    Mode C only: key path getter for (extension):Swift.Array.count : Swift.Int : [App.WeatherReading]
+WeatherStore:75: differs
+    Mode C only: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.getter : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
+resolution: 1573 references on 315 lines of Mode A compared (Mode C: 1560); default-argument references left out: A 93, C 17
+LISTED WeatherStore:49: `.אָפּגעקײַלעכט(.אַראָפּ)` is the library's `FloatingPoint.rounded(_:)` wrapper used on a `Double`: Mode C reaches `Double`'s `round(_:)` through the `FloatingPoint` witness, Mode A binds to it static
+LISTED WeatherStore:50: As line 49, with `.up`: `Double`'s `round(_:)` reached through the `FloatingPoint` witness, `Double.sign` inlined in the witness's serialized body; bit-identical results (evidence/W09/0184-repro, R2).
+UNLISTED WeatherStore:74: differs and is not on the known-differences list
+UNLISTED WeatherStore:75: differs and is not on the known-differences list
+known differences: 4 differing lines, 2 listed (references by kind: WITNESS-DISPATCH 18), 2 unlisted, 0 changed; 0 stale entries
+2 differing lines are not on the known-differences list; first: WeatherStore:74
+W09c.11: 2 differing lines are not on the known-differences list; first: WeatherStore:74

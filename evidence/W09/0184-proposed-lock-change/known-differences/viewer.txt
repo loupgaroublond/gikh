@@ -1,0 +1,57 @@
+# Known differences of Examples/viewer for W09e.11 (task 0184). Read by scripts/examples/known_differences.py,
+# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
+# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
+
+at: FileTree:24
+text: let contents = try? FileManager.default.contentsOfDirectory(
+C: OPTIONAL: #Optional.none!enumelt
+C: LINE: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: LINE: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+C: LINE: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+reason: A call over several lines (24 to 27). `URL._bridgeToObjectiveC()` (argument `at:`, line 25), `Array._bridgeToObjectiveC()` and the `.some` of `includingPropertiesForKeys: [.isDirectoryKey]` (line 26) are on the call's line in Mode C: LINE. One more `.none`/`.some`: the wrapper's Optional parameters re-wrapped (OPTIONAL). `_convertNSErrorToError` is at `loc *` in Mode A (AUTO-LOC). The same `FileManager.contentsOfDirectory(at:includingPropertiesForKeys:options:)` is called with the same arguments.
+
+at: FileTree:25
+text: at: folder,
+A: LINE: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+reason: The `URL._bridgeToObjectiveC()` of this argument is on the call's line 24 in Mode C (listed there).
+
+at: FileTree:26
+text: includingPropertiesForKeys: [.isDirectoryKey],
+A: LINE: #Optional.some!enumelt
+A: LINE: (extension):Swift.Array._bridgeToObjectiveC() -> __C.NSArray
+reason: The `Array._bridgeToObjectiveC()` and `.some` of this argument are on the call's line 24 in Mode C (listed there).
+
+at: SourceDocument:22
+text: let text = String(data: data, encoding: .utf8) else {
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+reason: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
+
+at: SourceDocument:29
+text: FileWrapper(regularFileWithContents: Data(text.utf8))
+A: OBJC-INIT: __C.NSFileWrapper.__allocating_init(regularFileWithContents: Foundation.Data) -> __C.NSFileWrapper
+C: OBJC-INIT: #FileWrapper.init!initializer.foreign
+C: OBJC-INIT: Foundation.Data._bridgeToObjectiveC() -> __C.NSData
+reason: Mode A calls the imported `NSFileWrapper.__allocating_init(regularFileWithContents:)`; the wrapper's initialiser, inlined, is that allocation (`alloc_ref_dynamic [objc]` of the same `FileWrapper` metatype) plus `Data._bridgeToObjectiveC()` and the same Objective-C initialiser `initRegularFileWithContents:`, which is what the allocating initialiser does. Reproduced: the same class and contents (evidence/W09/0184-repro, R6).
+
+at: SourceTextView:72
+text: let result = NSMutableAttributedString(string: text, attributes: [
+A: OBJC-INIT: __C.NSMutableAttributedString.__allocating_init(string: Swift.String, attributes: [__C.NSAttributedStringKey : Any]?) -> __C.NSMutableAttributedString
+C: OBJC-INIT: #NSAttributedString.init!initializer.foreign
+C: OBJC-INIT: (extension):Swift.Dictionary._bridgeToObjectiveC() -> __C.NSDictionary
+C: OBJC-INIT: (extension):Swift.String._bridgeToObjectiveC() -> __C.NSString
+reason: Mode A calls the imported `NSMutableAttributedString.__allocating_init(string:attributes:)`; the wrapper (declared on `NSAttributedString`, called with the `NSMutableAttributedString` metatype) allocates an object of that metatype (`alloc_ref_dynamic [objc]`), bridges the `String` and the attribute `Dictionary`, and sends the same `initWithString:attributes:`. Reproduced: both give an `NSConcreteMutableAttributedString` and equal contents (evidence/W09/0184-repro, R6).
+
+at: SourceTextView:79
+text: result.addAttribute(.foregroundColor, value: color(for: token.kind), range: range)
+C: BRIDGE: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+reason: The wrapper's `value` parameter is `Any`, so Mode C converts the `NSColor` with `_bridgeAnythingToObjectiveC` before the same `NSMutableAttributedString.addAttribute(_:value:range:)`; for a class instance that returns the same object.
+
+at: SourceTextView:81
+text: result.addAttribute(.font, value: bold, range: range)
+C: BRIDGE: Swift._bridgeAnythingToObjectiveC<A>(A) -> Swift.AnyObject
+reason: The wrapper's `value` parameter is `Any`, so Mode C converts the `NSFont` with `_bridgeAnythingToObjectiveC` before the same `NSMutableAttributedString.addAttribute(_:value:range:)`; for a class instance that returns the same object.

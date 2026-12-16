@@ -1,0 +1,18 @@
+alignment: 105 declared names of the app, 574 word pairs, 102 name classes; 10 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 59 references; opaque result types of wrappers mapped to their originals': 46
+Styling:101: differs
+    Mode C only: #CGFloat.native
+    Mode C only: #CGFloat.native
+Styling:102: differs
+    Mode C only: #CGFloat.native
+    Mode C only: #CGFloat.native
+Styling:104: differs
+    Mode C only: #CGFloat.native
+    Mode C only: #CGFloat.native
+resolution: 1178 references on 346 lines of Mode A compared (Mode C: 1184); default-argument references left out: A 100, C 36
+UNLISTED Styling:101: differs and is not on the known-differences list
+UNLISTED Styling:102: differs and is not on the known-differences list
+UNLISTED Styling:104: differs and is not on the known-differences list
+known differences: 3 differing lines, 0 listed (references by kind: none), 3 unlisted, 0 changed; 0 stale entries
+3 differing lines are not on the known-differences list; first: Styling:101
+W09b.11: 3 differing lines are not on the known-differences list; first: Styling:101

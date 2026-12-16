@@ -1,0 +1,76 @@
+alignment: 131 declared names of the app, 610 word pairs, 128 name classes; 9 lines whose token shapes differ between A and C
+default arguments of wrappers inlined in Mode C and left out: 66 references; opaque result types of wrappers mapped to their originals': 0
+Commands:145: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+Commands:146: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+FileLoader:17: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+FileLoader:27: differs
+    Mode C only: #Bool._value
+    Mode C only: #ObjCBool._value
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileLoader:31: differs
+    Mode C only: #Bool._value
+    Mode C only: #ObjCBool._value
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileLoader:37: differs
+    Mode C only: #Bool._value
+    Mode C only: #ObjCBool._value
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileLoader:47: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+    Mode C only: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+FileLoader:48: differs
+    Mode A only: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+FileLoader:49: differs
+    Mode A only: #Optional.none!enumelt
+PageFetcher:20: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+PageFetcher:27: differs
+    Mode C only: #Optional.none!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+    Mode C only: #Optional.some!enumelt
+TextStatistics:45: differs
+    Mode A only: (extension):Swift.Collection.count.getter : Swift.Int
+    Mode C only: #Slice._endIndex
+    Mode C only: #Slice._startIndex
+    Mode C only: #Substring._slice
+    Mode C only: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
+TextStatistics:72: differs
+    Mode C only: implicit closure #1 () -> B in (extension):Swift.Dictionary.subscript.modify : (_: A, געװײנטלעך: @autoclosure () -> B) -> B
+resolution: 1164 references on 252 lines of Mode A compared (Mode C: 1204); default-argument references left out: A 111, C 32
+LISTED Commands:145: The wrapper property is typed `Locale?` where the original is the implicitly unwrapped `Locale!`: Mode C wraps the new value in `.some`, tests it and unwraps it again (the `.none` branch is never take
+LISTED Commands:146: The wrapper property is typed `TimeZone?` where the original is the implicitly unwrapped `TimeZone!`: Mode C wraps the new value in `.some`, tests it and unwraps it again (the `.none` branch is never 
+LISTED FileLoader:17: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mo
+LISTED FileLoader:27: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper),
+LISTED FileLoader:31: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper),
+LISTED FileLoader:37: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper),
+LISTED FileLoader:47: A call over three lines (47 to 49). `URL._bridgeToObjectiveC()` of the `at:` argument and the `nil` (`#Optional.none`) of `includingPropertiesForKeys:` belong to their argument's lines (48, 49) in Mod
+LISTED FileLoader:48: The `URL._bridgeToObjectiveC()` of this argument is on the call's line 47 in Mode C (listed there).
+LISTED FileLoader:49: The `nil` of this argument (`#Optional.none`) is on the call's line 47 in Mode C (listed there).
+LISTED PageFetcher:20: The original `URL.init(string:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses 
+LISTED PageFetcher:27: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mo
+LISTED TextStatistics:45: `$0.צאָל` on a `Substring`: there is no `Substring` wrapper, so the app uses the library's `Collection.צאָל`, whose body calls the requirement `count` through the witness table; devirtualised, the wit
+UNLISTED TextStatistics:72: differs and is not on the known-differences list
+known differences: 13 differing lines, 12 listed (references by kind: AUTO-LOC 10, LINE 4, OPTIONAL 26, WITNESS-DISPATCH 5), 1 unlisted, 0 changed; 0 stale entries

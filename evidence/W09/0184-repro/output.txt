@@ -1,0 +1,12 @@
+# evidence/W09/0184-repro/main.swift, built against the library of the workspace at d4795e49 (swift build, Debug):
+#   xcrun swiftc -sdk <macOS SDK> -target arm64-apple-macosx27.0 -swift-version 6 -I <products> main.swift <products>/{״גיך,״יסוד,״גיך־ו״י,״קערן־גראַפֿיק,״אַפּ־כּלים,ביבליאָטעק}.o -o repro
+# then ./repro:
+R1 English: d=[(key: "a", value: 2), (key: "x", value: 6)] read=6 defaultCalls=2
+R1 Yiddish: d=[(key: "a", value: 2), (key: "x", value: 6)] read=6 defaultCalls=2
+R1 same: true
+R2 compared 114 roundings, bit patterns differing: 0
+R3 compared 81 points, bit patterns differing: 0; CGFloat.NativeType is Double: true
+R4 substrings whose count differs: 0
+R5 values equal: true key paths equal: false
+R6 classes: NSConcreteMutableAttributedString NSConcreteMutableAttributedString equal: true
+R6 file wrappers: NSFileWrapper NSFileWrapper true true

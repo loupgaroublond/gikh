@@ -1,0 +1,96 @@
+# Known differences of Examples/cli for W09a.11 (task 0184). Read by scripts/examples/known_differences.py,
+# whose header gives the format and the listable kinds. Every entry was classified against both SIL files
+# (evidence/W09/0184-report.md). The list is a shortcut, not the end state: task 0185 empties it.
+
+at: Commands:145
+text: formatter.locale = Locale(identifier: "yi")
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+reason: The wrapper property is typed `Locale?` where the original is the implicitly unwrapped `Locale!`: Mode C wraps the new value in `.some`, tests it and unwraps it again (the `.none` branch is never taken) before the same `DateFormatter.locale.setter (Objective-C)` that Mode A calls with the same value from the same initialiser. Every reference of Mode A is on the line in Mode C too.
+
+at: Commands:146
+text: formatter.timeZone = TimeZone(secondsFromGMT: 0)
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+reason: The wrapper property is typed `TimeZone?` where the original is the implicitly unwrapped `TimeZone!`: Mode C wraps the new value in `.some`, tests it and unwraps it again (the `.none` branch is never taken) before the same `DateFormatter.timeZone.setter (Objective-C)` that Mode A calls with the same value from the same initialiser. Every reference of Mode A is on the line in Mode C too.
+
+at: FileLoader:17
+text: guard let text = String(data: data, encoding: .utf8) else {
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+reason: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
+
+at: FileLoader:27
+text: try fileManager.createDirectory(at: folder, withIntermediateDirectories: true)
+C: AUTO-LOC: #Bool._value
+C: AUTO-LOC: #ObjCBool._value
+C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+reason: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper), in Mode C it comes out of the inlined wrapper with the call's location. The same `FileManager` method is called.
+
+at: FileLoader:31
+text: try? fileManager.removeItem(at: temporary)
+C: AUTO-LOC: #Bool._value
+C: AUTO-LOC: #ObjCBool._value
+C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+reason: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper), in Mode C it comes out of the inlined wrapper with the call's location. The same `FileManager` method is called.
+
+at: FileLoader:37
+text: try fileManager.copyItem(at: temporary, to: location)
+C: AUTO-LOC: #Bool._value
+C: AUTO-LOC: #ObjCBool._value
+C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+reason: The error conversion of a throwing Objective-C call (`ObjCBool._value`, `Bool._value`, `_convertNSErrorToError`) is in both modes; in Mode A the compiler places it at `loc *` (left out by the helper), in Mode C it comes out of the inlined wrapper with the call's location. The same `FileManager` method is called.
+
+at: FileLoader:47
+text: let contents = try fileManager.contentsOfDirectory(
+C: LINE: #Optional.none!enumelt
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: LINE: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+C: AUTO-LOC: Foundation._convertNSErrorToError(__C.NSError?) -> Swift.Error
+reason: A call over three lines (47 to 49). `URL._bridgeToObjectiveC()` of the `at:` argument and the `nil` (`#Optional.none`) of `includingPropertiesForKeys:` belong to their argument's lines (48, 49) in Mode A and to the call's line in Mode C (the wrapper is inlined at the call): LINE. One more `.none` and `.some`: the wrapper's Optional parameters re-wrapped (OPTIONAL). `_convertNSErrorToError` is at `loc *` in Mode A (AUTO-LOC). The same `FileManager.contentsOfDirectory(at:includingPropertiesForKeys:options:)` is called with the same arguments.
+
+at: FileLoader:48
+text: at: folder,
+A: LINE: Foundation.URL._bridgeToObjectiveC() -> __C.NSURL
+reason: The `URL._bridgeToObjectiveC()` of this argument is on the call's line 47 in Mode C (listed there).
+
+at: FileLoader:49
+text: includingPropertiesForKeys: nil,
+A: LINE: #Optional.none!enumelt
+reason: The `nil` of this argument (`#Optional.none`) is on the call's line 47 in Mode C (listed there).
+
+at: PageFetcher:20
+text: guard let location = URL(string: address), location.scheme != nil else {
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+reason: The original `URL.init(string:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
+
+at: PageFetcher:27
+text: guard let markup = String(data: data, encoding: .utf8) else {
+C: OPTIONAL: #Optional.none!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+C: OPTIONAL: #Optional.some!enumelt
+reason: The original `String.init(data:encoding:)` is a failable initialiser; the wrapper returns its Optional result through a generic Optional in memory (init_enum_data_addr / inject_enum_addr / switch), Mode A uses it as a value. The same initialiser is called with the same arguments and its result is tested the same way; every reference of Mode A is on the line in Mode C too.
+
+at: TextStatistics:45
+text: let longest = words.first { $0.count == longestLength }
+A: WITNESS-DISPATCH: (extension):Swift.Collection.count.getter : Swift.Int
+C: WITNESS-DISPATCH: #Slice._endIndex
+C: WITNESS-DISPATCH: #Slice._startIndex
+C: WITNESS-DISPATCH: #Substring._slice
+C: WITNESS-DISPATCH: Swift.Substring.distance(from: Swift.String.Index, to: Swift.String.Index) -> Swift.Int
+reason: `$0.צאָל` on a `Substring`: there is no `Substring` wrapper, so the app uses the library's `Collection.צאָל`, whose body calls the requirement `count` through the witness table; devirtualised, the witness's body shows (`Substring._slice`, `Slice` indices, `Substring.distance(from:to:)`). Mode A binds statically to the default `Collection.count`. A conformance's witness is what the requirement means for the type; reproduced equal on every word of a mixed string (evidence/W09/0184-repro, R4).
