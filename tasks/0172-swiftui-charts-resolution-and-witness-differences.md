@@ -1,16 +1,16 @@
 +++
 id = "0172"
 title = "W09b.11, W09b.12, W09c.11: the first comparison of swiftui and charts (11 and 23 lines; 2 witnesses)"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-02T12:33:00Z
-updated = 2026-12-02T12:33:00Z
-evidence = ["evidence/W09/0151-merged-checks.log"]
-closed_reason = ""
+updated = 2026-12-16T11:25:00Z
+evidence = ["evidence/W09/0184-report.md", "evidence/W09/0184-review.md"]
+closed_reason = "D-0168: the lists are merged and locked; the one unlisted charts line is task 0169; the lists are brought to empty by task 0185"
 +++
 
 ## Acceptance criteria

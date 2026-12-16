@@ -1,16 +1,16 @@
 +++
 id = "0184"
 title = "Resolution parity passes on no unexplained difference: a reviewed known-differences list"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "test"
 priority = 1
 owner = ""
 depends_on = []
 created = 2026-12-06T20:20:00Z
-updated = 2026-12-06T20:20:00Z
-evidence = ["evidence/W09/0147-0153-diagnosis-report.md"]
-closed_reason = ""
+updated = 2026-12-16T11:25:00Z
+evidence = ["evidence/W09/0184-report.md", "evidence/W09/0184-review.md"]
+closed_reason = "D-0168: the lists are merged and locked; the one unlisted charts line is task 0169; the lists are brought to empty by task 0185"
 +++
 
 ## Acceptance criteria
