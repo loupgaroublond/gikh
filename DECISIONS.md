@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (1/**27**) | (2/**12**) | (1/**8**) | (4/**47**) |
+| checks | (2/**28**) | (2/**12**) | (1/**8**) | (5/**48**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(11/**126**)* | *(2/**30**)* | *(2/**18**)* | *(15/**174**)* |
+| *All* | *(12/**127**)* | *(2/**30**)* | *(2/**18**)* | *(16/**175**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0174 by `tools/decisions_table.py`.
-In effect: 132 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0175 by `tools/decisions_table.py`.
+In effect: 133 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5932,3 +5932,30 @@ In effect: 132 fully, 33 partly, 9 not.
      forwarded and the documentation says "accessor"; a dropped setter is not recorded in
      the manifest, the coverage or the fallback report; two Clang items of one module would
      share a label.
+
+## D-0175 — W11: tasks 0168 and 0099 closed `wontfix` on behaviour proofs; generated constants are not taken
+
+- **Addresses:** checks
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentative; reviewed with the other W11 closures in one round at task 0230
+- **Tasks:** tasks/0229-*.md, tasks/0168-*.md, tasks/0099-*.md, tasks/0098-*.md, tasks/0100-*.md, tasks/0232-generated-key-path-and-selector-constants.md, tasks/0226-*.md
+- **Record:**
+  1. **0168, key paths.** The rename is proven another key path
+     (`evidence/W11/wontfix/0168/`): the two compare unequal, a dictionary keyed by key
+     path misses it, `MemoryLayout.offset(of:)` gives `nil`. At `-O` the reflected name is
+     merged, so the proof rests on equality, lookup and offset.
+  2. **0099, `#selector`.** The `@objc` forwarder has another selector; a lookup by Apple's
+     name misses it.
+  3. **The route that is equal is not taken:** a generated static constant per member, with
+     the B→C step rewriting the literal to it. It is new library surface, not a rename (the
+     design's library is renames only); for key paths it needs the root type of every
+     `\.x`, which the B→C step does not have (D-0171; task 0226), and fails where a literal
+     converts to a function; no example app has a selector. The working sketch is kept in
+     the evidence; task 0232 (a feature, not started).
+  4. **0098 and 0100** have their evidence ready (`@main` is an unknown attribute in
+     Yiddish; SwiftData's member attributes lose their metadata, shown by a run; a wrapped
+     method inside `#Predicate` is refused by the macro, two wrapped properties crash in
+     SwiftData) and stay open until task 0227 lands, which removes their reducible part.

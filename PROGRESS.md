@@ -28,7 +28,7 @@ Run every check: `scripts/check.sh`.
 | **W09e** Example: Gikh code viewer | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (8 lines, D-0168) |
 | **WR** Release (the user, 2026-12-14; D-0149) | Packaged and installable: a fresh session installs Gikh and builds the five apps from a spec | merged, works locally: Homebrew formula, trimmed release repository, per-module products; the acceptance run of 2026-12-15 built the five programs; WR.1 to WR.7. Open: screenshots, publishing (waits for the user: a license) |
 | **W10** Code viewer features | Everything the design doc asks of the viewer, with evidence | tests first done and locked (`docs/w10-test-plan.md`, D-0170); the viewer already has all five features in code; 0 of 6 checks pass: every one needs the screen, W10.3 also needs the harness to build in Yiddish (task 0222) and one colour changed (task 0223) |
-| **W11** First fallback-reduction pass | Fewer English names in Mode C, one class at a time | tests first done and locked (`docs/w11-plan.md`, D-0172). Baseline: 214 English names (cli 33, swiftui 44, charts 36, swiftdata 76, viewer 25). The cut: Yiddish declarations of five macros take it to about 155 (task 0227); the other classes close as wontfix with reproducers (0228, 0229). 0 of 3 checks pass |
+| **W11** First fallback-reduction pass | Fewer English names in Mode C, one class at a time | tests first done and locked (`docs/w11-plan.md`, D-0172). Baseline: 214 English names (cli 33, swiftui 44, charts 36, swiftdata 76, viewer 25). The cut: Yiddish declarations of five macros take it to about 155 (task 0227); the other classes close as wontfix with reproducers (0228, 0229). 12 of the 17 fallback tasks are closed wontfix on reproducers and behaviour proofs (D-0173, D-0175). 0 of 3 checks pass |
 | **W12** Final audit | Everything verified from scratch; report for the user | not started |
 
 ## Last waypoint reached: W08 — Tooling
@@ -207,7 +207,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0229 (sonnet) | W11: behaviour proofs for the fallbacks that compile in Yiddish and mean something else (tasks 0229; 0168, 0099, the remainders of 0098 and 0100) | `.worktrees/t0229` | 2026-12-16 |
+| t0227-tests (sonnet) | W11: tests first for Yiddish declarations of five macros (task 0227) | `.worktrees/t0227` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -277,14 +277,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (1/**27**) | (2/**12**) | (1/**8**) | (4/**47**) |
+| checks | (2/**28**) | (2/**12**) | (1/**8**) | (5/**48**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(11/**126**)* | *(2/**30**)* | *(2/**18**)* | *(15/**174**)* |
+| *All* | *(12/**127**)* | *(2/**30**)* | *(2/**18**)* | *(16/**175**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0174 by `tools/decisions_table.py`.
-In effect: 132 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0175 by `tools/decisions_table.py`.
+In effect: 133 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
