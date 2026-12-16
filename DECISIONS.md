@@ -43,15 +43,15 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
+| process | (0/**0**) | (0/**18**) | (0/**3**) | (0/**21**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**10**)* | *(12/**162**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**11**)* | *(12/**163**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0162 by `tools/decisions_table.py`.
-In effect: 120 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0163 by `tools/decisions_table.py`.
+In effect: 121 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -5499,4 +5499,38 @@ In effect: 120 fully, 33 partly, 9 not.
   4. **Commit `ab368348` is split** into a tests-only commit and the rest, and `attempt-003`
      was force-pushed once for it. `testlock.py verify` is clean again; W00.3 can pass.
   5. Lanes run on cheaper models where the work allows (the orchestrator's choice per lane).
+
+## D-0163 — The acceptance run of the release phase happened; what it showed; the next round on task 0204
+
+- **Addresses:** process
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentative
+- **Tasks:** tasks/0192-*.md, tasks/0213-facts-cover-all-sources.md, tasks/0214-names-swift-needs-in-english.md, tasks/0215-evidence-with-account-name.md
+- **Record:**
+  1. **The acceptance run of 2026-12-15** (a fresh Claude session on Opus in tmux, in a directory
+     outside the repository, given the spec and the install instructions only) installed `gikh`
+     by Homebrew from a local tap, took the package by a `file://` URL in five XcodeGen
+     projects, and built the five programs in about 35 minutes. The independent review
+     (`evidence/WR/review.md` in the lane's workspace until the merge, `VERDICT: APPROVE WITH
+     CHANGES`) scanned all five transcripts: no read of this repository or of the examples.
+     Nothing was published. The release work is not merged; task 0192 stays open until the
+     review's changes are in and the screenshots are taken.
+  2. **Evidence of a session is collected as a derived summary only.** A session transcript
+     holds the user's email address and a terminal log the account name; neither goes into the
+     repository. One local commit held such a log; it was removed before any push.
+  3. **The release is a separate trimmed repository** holding only the tool (the user: the
+     example apps and the viewer are not published); until now the tag shipped the whole tree.
+  4. **Defects the run showed, to be fixed in the transpiler** (task 0214): names Swift needs in
+     English are translated — a custom `main` and a custom `CodingKeys` are silently ignored,
+     ArgumentParser option names become Yiddish, SwiftData `@Model` types with Yiddish names
+     crash at run time. And the wrapper library covers only what the five example apps use.
+  5. **Task 0204, third round** (review `evidence/W09/0211-review.md`, `VERDICT: APPROVE WITH
+     CHANGES`): the facts of a target cover the imports of all its Swift sources, `.gikh` and
+     `.swift` alike (task 0213). Sources another build plugin generates cannot be seen: a
+     recorded limit. If the next review finds another silent case, the user is asked whether
+     the label-restoring rule of D-0159 is kept at all: with D-0161 it now applies only in a
+     target without any unknown import.
 

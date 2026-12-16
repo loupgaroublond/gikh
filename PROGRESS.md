@@ -200,9 +200,9 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| wr-design (opus) | the release phase: its design and exit checks, the installable package, a Homebrew formula in a local tap, proof projects, the acceptance spec (task 0192, D-0162) | `.worktrees/wr` | 2026-12-15 |
-| t0211-tests (sonnet) | finishes the held tests for the review of the 0204 fix (task 0211, D-0161) | `.worktrees/rev-0204` | 2026-12-16 |
-| t0212-tests (sonnet) | corrects the held tests that pinned the withdrawn last-letter check of the build (task 0212, D-0162) | `.worktrees/rev-0206` | 2026-12-16 |
+| wr-fix (opus) | the changes the review of the release phase requires: evidence without private data, a stronger WR.6, a trimmed release, honest docs (task 0192) | `.worktrees/wr` | 2026-12-16 |
+| rev-0212 (opus) | final review of part 2 of the spelling pass, with the trace of an A to B regression in three apps | `.worktrees/rev-0212` | 2026-12-16 |
+| t0213-tests (sonnet) | held tests for the third round on task 0204 (task 0213) | `.worktrees/rev-0211` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
@@ -271,19 +271,20 @@ carrying out the work, and whether the user has reviewed it.
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (0/**18**) | (0/**2**) | (0/**20**) |
+| process | (0/**0**) | (0/**18**) | (0/**3**) | (0/**21**) |
 | checks | (0/**26**) | (0/**9**) | (1/**2**) | (1/**37**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**10**)* | *(12/**162**)* |
+| *All* | *(10/**125**)* | *(0/**27**)* | *(2/**11**)* | *(12/**163**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0162 by `tools/decisions_table.py`.
-In effect: 120 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0163 by `tools/decisions_table.py`.
+In effect: 121 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
 
+- [D-0163](DECISIONS.md) the acceptance run of the release phase happened and built the five programs; what it showed; the third round on task 0204
 - [D-0162](DECISIONS.md) the user: the build enforces no spelling style; the weather word stays; the release phase starts now; commit `ab368348` split and the branch force-pushed once
 - [D-0161](DECISIONS.md) the label-restoring rule of 0204 stands back in a file importing an unknown module and under the facts opt-out (a silent case the review built)
 - [D-0160](DECISIONS.md) part 2 after its second review: the build and `fmt` agree, one `fmt` call is one program, a project dictionary with two names on one word is an error
