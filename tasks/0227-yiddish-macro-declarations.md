@@ -1,7 +1,7 @@
 +++
 id = "0227"
 title = "Yiddish macro declarations for State, Observable, Model, Query and Predicate in the library; Mode C keeps their Yiddish names"
-status = "open"
+status = "done"
 waypoint = "W11"
 kind = "feature"
 priority = 1

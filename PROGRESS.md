@@ -184,6 +184,7 @@ before that time use checks alone; both figures are given in status reports.
 | 2026-12-16T20:45Z | 151 | 239 | 63 % | Both crashes diagnosed (D-0179). The swiftdata app: Core Data takes no entity or attribute name that is not ASCII, so Mode C must give a `@Model` class and its stored properties ASCII names (task 0214, already counted as large; question L1). The viewer: the ORIGINAL aborts at a third pane in a 900 pt window; one line, in the edit of task 0223. No unit added or earned |
 | 2026-12-16T22:20Z | 153 | 239 | 64 % | W10.4 and W09c.9 pass on the clean tree after the reviewed lock change D-0181 (headings, the triangle click, the `hover` step). By checks: 153 of 167, 92 % |
 | 2026-12-16T23:00Z | 152 | 239 | 64 % | W00.7 (the whole test run) fails at the tip and is taken out of the count: the 63 tests-first T0183 tests are red by design until the twin lands, and the count files are 174 short (the review of task 0227 measured both). Task 0227 is reviewed (approve with changes), not merged yet. By checks: 152 of 167, 91 % |
+| 2026-12-16T23:25Z | 155 | 239 | 65 % | Task 0227 merged with its reviewed lock change (D-0182): three units earned (large task done). English names in Mode C 214 -> 155. The screen checks are owed again on the merged tree. By checks: 152 of 167, 91 % |
 
 ## English fallbacks left in the example apps
 
@@ -223,6 +224,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
+| t0214-tests (sonnet) | tests first for the SwiftData model names (D-0179, tasks 0214 and 0178): a suite on the ASCII names in Mode C and a store proof that needs no screen | `.worktrees/t0227` | 2026-12-16 |
 | (orchestrator) | waits for the screen: W09b.8, W09c.8, W09c.9, W09e.8, W10.2, W10.4, W10.5 again on the tree with task 0227 merged (D-0182 item 5) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
