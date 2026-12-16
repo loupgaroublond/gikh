@@ -588,16 +588,6 @@ func toHybridCommand(_ arguments: [String]) -> Int32 {
         printError("\(path):1:1: error: no such file or directory")
         failed = true
     }
-    // D-0158 item 1: a `.gikh` input with a word that is not in its official final form is refused,
-    // as the build refuses it, before anything is written.
-    for file in files where file.url.pathExtension == "gikh" {
-        guard let text = readText(file.url) else { continue }
-        if let word = try? BuildForm.firstWordNotInFinalForm(text) {
-            printError(BuildForm.errorLine(input: file.display, word: word))
-            failed = true
-        }
-    }
-    if failed, missing.isEmpty { return 1 }
     if options.targetFacts == nil, !options.noTargetFacts {
         // D-0116: the `.gikh` files given are one target. Without its facts nothing is written:
         // a conversion with part of them would be wrong without saying so.

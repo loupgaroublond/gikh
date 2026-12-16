@@ -55,8 +55,8 @@ Two forms follow from this:
 - **fmt form** = the output of `fmt` with the compiled spelling table (all three steps). What
   `gikh fmt` writes and what `gikh verify` requires.
 - **build form** = the output of `fmt` with an empty spelling table (steps 1, 3 and
-  normalization), in which every word also ends in its official last letter (§7.1, D-0158
-  item 1). What `gikh transpile-for-build` (the build plugin), `gikh compile` and `gikh to-hybrid`
+  normalization). It enforces no spelling style: the last letter of a word is not part of it
+  (§7.1, D-0162 item 1). What `gikh transpile-for-build` (the build plugin), `gikh compile` and `gikh to-hybrid`
   require (§7). Every file in fmt form is in build form.
 
 ---
@@ -396,9 +396,9 @@ scalar, and `verify` reports it with that kind's message (§6.2).
 
 `SpellingTable.none` gives no word a final form, and C→B, which formats with it, gives back
 exactly the names of the Mode C file. Every other table, `SpellingTable(rows: [])` included,
-applies the default. **The build does not repair a last letter, it refuses it** (§7.1, D-0158
-item 1, which replaces the choice of task 0189 that final forms are no part of the build form):
-otherwise the build would keep `נעצ` and `נעץ` apart as two names and `fmt` would make them one.
+applies the default. **The build neither repairs nor refuses a last letter** (§7.1, D-0162
+item 1, which withdraws the check of D-0158 item 1): it keeps `נעצ` and `נעץ` apart as two names,
+and `fmt` refuses to make them one (§3.5a).
 
 ### 3.5a `fmt` never joins two names (D-0158 item 2)
 
@@ -436,7 +436,7 @@ What counts as two names (the decision names no rule; this one is the implemente
   §7), wherever they stand in the files of the call, since a program that builds today may hold
   both. A statement label and the name in an `import` are not declarations for this rule (a
   label joined with another is refused by Swift afterwards).
-- A spelling that is only used, never declared, and that the build refuses as written (an
+- A spelling that is only used, never declared, and that `fmt` would put right (an
   invisible character inside it, a last letter not in final form, a presentation form) is the
   same name typed carelessly. It is put right as before. So a file that declares `אבגד` once and
   uses it with a pasted U+200B in one place is formatted, with the removal line of §4.1.
@@ -820,35 +820,18 @@ table. Reasons:
 
 `gikh compile` checks too, so all three build paths accept the same files.
 
-### 7.1 The last letter of a word (D-0158 item 1)
+### 7.1 The last letter of a word (D-0162 item 1)
 
-After the check above, the build tools call `BuildForm.firstWordNotInFinalForm(text)` (the
-compiled spelling and keyword tables). **It is `fmt`'s own step 2** (§3.2, §3.5:
-`ModeBFormatter.spell` with those tables), so the build and `fmt` agree by construction
-(D-0160 item 1): it returns the first Yiddish word in code (names, keyword words, backticked
-words, the word after `#`, words in an interpolation; never string text, comments or regex
-literals) that `fmt` would rewrite and that
+The build enforces no spelling style. `gikh transpile-for-build`, `gikh compile` and
+`gikh to-hybrid` do not look at the last letter of a word: a name either resolves to a symbol or
+the compiler refuses it. Two names that differ only in the form of the last letter (`נעצ` and
+`נעץ`) are two names to the build, in Mode C as well, and a program may declare both. This holds
+for every place a name can stand (bare, in backticks, as a label, in an interpolation, after `#`).
 
-- has two letters or more and ends in a bare כ מ נ פ צ; or
-- is the word of an entry marked `non-final: true` typed with a final letter (`קם` for a marked
-  `קמ`; the table's row for that entry, §9).
-
-The official form it names is the one `fmt` writes: `נעץ` for `נעצ`, but `טיפּ` for `טיפ`, which
-is a recorded variant. A word `fmt` leaves is never refused: the official spelling of a marked
-entry, and a recorded variant of a keyword's word that `fmt` keeps as a name (D-0045; today
-`מיטטיפ`, in backticks or not). What `verify` passes and `fmt` leaves unchanged, the build takes.
-
-A word of one letter keeps its letter (D-0156 item 1), also inside a longer name (`נעץ־מ`). On a
-find they write nothing and exit 1 with
-
-```
-<input>:<line>:<column>: error: "נעצ" is not in its official form "נעץ" (the last letter of a word takes its final form unless its lexicon entry is marked non-final); run: gikh fmt <input>
-```
-
-at the word's first scalar, where `gikh verify` reports the same word (§6.2). `gikh to-hybrid`
-makes this check for every `.gikh` input before it writes anything (it prints the path as it
-was given). Nothing is rewritten: the build form is still `fmt` with no spelling. Recorded
-variants are still accepted by the build, for the reasons above.
+The final forms belong to the tools for writing: `gikh fmt` rewrites a bare last letter to its
+final form (not for an entry marked `non-final: true`, not for a name of one letter), also in a
+spelling that is only used, and `gikh verify` reports it (§6.2). `fmt` never joins two different
+names (§3.5a). The build's refusal of invisible format characters (§7 above) is unchanged.
 
 The marks are those of the lexicon compiled into the binary. A command given `--lexicon <dir>`
 still uses the compiled table for spelling (AB §3.2), so a mark that exists only in that

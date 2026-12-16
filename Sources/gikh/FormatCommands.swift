@@ -317,9 +317,6 @@ func requireBuildForm(_ source: String, input: URL) {
     do {
         if let position = try BuildForm.firstDifference(source) {
             printError(BuildForm.errorLine(input: input.path, position: position))
-        } else if let word = try BuildForm.firstWordNotInFinalForm(source) {
-            // D-0158 item 1: the official form of a word ends in its final letter.
-            printError(BuildForm.errorLine(input: input.path, word: word))
         } else {
             return
         }

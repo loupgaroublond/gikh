@@ -520,7 +520,7 @@ marked `non-final: true` only in the directory given is written with a final let
 (`grep` גרעפ comes out as גרעף); B→A reads it back, so the round trip is exact, and only the
 mark is not honoured. Honouring it would need the same option on `fmt`, `verify`,
 `transpile-for-build` and `compile` (and a way for the build plugin to pass it), or else
-`to-yiddish --lexicon` would write files those commands rewrite or refuse (FV §7.1).
+`to-yiddish --lexicon` would write files `fmt` rewrites (FV §7.1).
 
 **A `--lexicon` that respelling would merge is refused** (D-0054, task 0102). Right after the
 `--lexicon` is loaded, before any input is read, `LexiconCheck.respellingMerges(in:spellings:)` runs

@@ -280,7 +280,7 @@ public enum ModeBFormatter {
     /// - both are spellings the build accepts (they differ by a recorded variant only), so a
     ///   program that builds today may hold both, declared anywhere.
     ///
-    /// A spelling that is only used, and that the build refuses as written (an invisible character
+    /// A spelling that is only used, and that `fmt` would put right (an invisible character
     /// inside it, a last letter not in final form, a presentation form), is the same name typed
     /// carelessly: it is put right, as before. Each place carries the `file` label given. Results
     /// of ``format(_:spellings:)`` (no keyword table) take no part.
@@ -808,58 +808,6 @@ public enum BuildForm {
         var index = 0
         while index < given.count, index < wanted.count, given[index] == wanted[index] { index += 1 }
         return ModeBCharacters.positions(given)[index]
-    }
-
-    /// A word of a name or keyword that is not in its official final form (D-0158 item 1).
-    public struct WordNotInFinalForm: Hashable, Sendable {
-        /// The word as written, e.g. `נעצ`.
-        public var written: String
-        /// Its official form, e.g. `נעץ`.
-        public var official: String
-        /// The position of the word's first scalar in the text (where `gikh verify` reports it).
-        public var position: TextPosition
-    }
-
-    /// The first Yiddish word in the code of `text` (names, keyword words, backticked words, the
-    /// word after `#`, interpolations included; never string text, comments or regex literals) that
-    /// has two letters or more and ends in a bare כ מ נ פ צ, unless it is exactly the official
-    /// spelling of an entry marked `non-final: true` (D-0144 item 1, D-0158 item 1); or that is such
-    /// an entry's word typed with a final letter. Nil if there is none. A word of one letter keeps
-    /// its letter (D-0156 item 1).
-    ///
-    /// `marks` is the spelling table `gikh fmt` formats with (the compiled one for the build
-    /// tools); a table generated from the lexicon holds, for each marked entry, the row (the word
-    /// typed with a final letter → the word as the entry spells it). The check is `fmt`'s own
-    /// step 2 with `marks` and `keywords` (D-0160 item 1): a word is refused only if `fmt` would
-    /// rewrite it, and `official` is what `fmt` writes; so a recorded variant of a keyword's word
-    /// that `fmt` keeps as a name is accepted, and a recorded variant that ends in a bare letter
-    /// is refused with its recorded official spelling. The build form still rewrites nothing:
-    /// this is a refusal, not a repair. Throws the lexer's error.
-    public static func firstWordNotInFinalForm(
-        _ text: String, marks: SpellingTable = .compiled, keywords: KeywordTable = .compiled
-    ) throws(ModeBError) -> WordNotInFinalForm? {
-        // Exactly what `gikh fmt` would do with each word (D-0160 item 1): the same step 2, with
-        // the same tables. Only its rewrites of a last letter are refused here; a word it leaves
-        // (a keyword's recorded variant kept as a name) is not, and the official form named is
-        // the one it writes (`טיפּ` for the recorded variant `טיפ`, not `טיף`).
-        let tokens = try ModeBFormatter.lexer.lex(text).tokens
-        for change in ModeBFormatter.spell(tokens, spellings: marks, keywords: keywords).changes {
-            guard case .spellingVariant(let variant, let official) = change.kind else { continue }
-            let typed = Array(variant.unicodeScalars)
-            guard ModeBFormatter.finalForm(typed) != nil || ModeBFormatter.finalForm(Array(official.unicodeScalars)) == typed
-            else { continue }
-            return WordNotInFinalForm(written: variant, official: official, position: change.position)
-        }
-        return nil
-    }
-
-    /// `<input>:<line>:<column>: error: "נעצ" is not in its official form "נעץ" (the last letter
-    /// of a word takes its final form unless its lexicon entry is marked non-final); run: gikh fmt
-    /// <input>` (no line end).
-    public static func errorLine(input: String, word: WordNotInFinalForm) -> String {
-        "\(input):\(word.position.line):\(word.position.column): error: \"\(word.written)\" is not in its official form "
-            + "\"\(word.official)\" (the last letter of a word takes its final form unless its lexicon entry is marked non-final); "
-            + "run: gikh fmt \(input)"
     }
 
     /// `<input>:<line>:<column>: error: this file is not in gikh fmt form; run: gikh fmt <input>`
