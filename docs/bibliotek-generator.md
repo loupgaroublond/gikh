@@ -811,8 +811,9 @@ The table is `BibliotekMacros.implementations`; it is the only place the five ar
   `G.N` with the same English labels; the macro's labels become that initializer's Yiddish labels.
   The expansion copies the labels into a call `.init(<labels>: …)` (S2), so a Yiddish label the
   library has no initializer for would not compile. With the selection of SDK 27.3: `Query()`,
-  the three `Query` overloads of `init(filter:sort:transaction:)` and `init(filter:sort:order:transaction:)`
-  shapes, `State()` and `State(initialValue:)`; `State(wrappedValue:)` is not declared (no
+  the three labelled `Query` overloads (`filter:sort:transaction:`, and `filter:sort:order:transaction:`
+  with `Value` and with `Value?`), `State()` and `State(initialValue:)`, `Observable()`, `Model()` and the
+  one `Predicate` (Foundation's Clang synthesis repeats it; it is declared once); `State(wrappedValue:)` is not declared (no
   `init(wrappedValue:)` is selected), nor are `Query`'s `animation:` and `sectionBy:` overloads.
 - **Text.** The SDK's declaration with the Yiddish name and labels: each attribute on its own
   line, copied (§17's spacing), then `public macro <Yiddish><generics>(<parameters>)[ -> <result>]
