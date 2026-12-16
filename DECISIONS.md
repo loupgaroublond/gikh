@@ -6194,3 +6194,54 @@ In effect: 140 fully, 33 partly, 9 not.
      W10.4, W10.5) are run again at the next unlock; one that fails comes out of the count at
      once and is fixed forward.
   6. **Follow-ups of the review** (F1 to F10) go to the backlog as one task; none blocks.
+
+## D-0183 — Task 0214: the implementation's choices for SwiftData model names in Mode C (the forwarder rule, D-0179 item 6)
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** the implementer of task 0214 (claude-opus-5-5), where the locked suite T0214_1 and `scripts/w09/t0214-store.sh` leave a point open; pinned by the unlocked suite `Tests/GikhCoreTests/T0214_2_ImplementationChoices.swift` (14 tests, awaiting locking)
+- **Tasks:** tasks/0214-*.md
+- **Record:**
+  1. **Where the ASCII name comes from**, in this order: the project's names table (a model in the
+     module's namespace, a property in `<module>.<the model's ASCII name>`); else the lexicon's English
+     reading of the Yiddish name, the one B→A writes (״בוך → `Book`, זײַט־צאָל → `pageCount`), when the
+     reading has no issue; else the fixed spelling (point 2). A candidate must be an ASCII identifier that
+     is not a Swift keyword. *Why the lexicon:* the build plugin passes no names table, and `gikh to-hybrid`
+     and the build must write the same Mode C (W09x.7); the lexicon is the same in both, and its English is
+     the original's, so the store has the columns an English app would have.
+  2. **The fixed spelling:** `Y_` for a model, `y_` for a property, then one lowercase code per Unicode
+     scalar joined by `_`: א a, ב b, ג g, ד d, ה h, ו u, ז z, ח kh, ט t, י y, ך kf, כ k, ל l, ם mf, מ m,
+     ן nf, נ n, ס s, ע e, ף ff, פ p, ץ tsf, צ ts, ק q, ר r, ש sh, ת th, װ vv, ױ oy, ײ ey, ״ gs, ־ mk,
+     ׳ gr; points: patach pt, kamatz km, dagesh dg, rafe rf, hiriq hq; a digit as itself; an ASCII letter
+     `cu`/`cl` + the letter; anything else `x` + its hex value. One scalar, one code, no code a prefix
+     of another when joined by `_`, so the spelling is reversible (״בוך → `Y_gs_b_u_kf`, טיטל → `y_t_y_t_l`).
+  3. **A clash ignoring case** (SQLite's column names, Core Data's entities) between two models, or
+     between two properties of one model, sends all those names to the fixed spelling.
+  4. **The alias** follows the class's closing brace on the same line, `}; <access>typealias <Y> = <A>`,
+     with the class's access modifier. **The forwarder** follows the stored declaration on its line,
+     `; <modifiers>var <Y>: <type> { get { <A> } set { <A> = newValue } }`, with the property's
+     modifiers and its type as Mode C writes it; attributes and the default value stay on the stored one.
+  5. **ASCII is written** for a type that names a model (in every file, so the type is the class itself
+     and not the alias in diagnostics and the SIL), for the root and components of a key path that
+     SwiftData reads (the nearest call, attribute or macro, through labels and arrays only, is a sort
+     descriptor, a fetch descriptor, `@Query`, `@Relationship`, `#Index` or `#Unique`), and in the model's
+     own initializers for `self.<property>` and a bare `<property>` that no parameter or local shadows.
+     An expression naming the model (`״בוך()`, `״בוך.self`) and a key path elsewhere keep the Yiddish name.
+  6. **A predicate's member access** follows its base through the predicate's root type and the
+     relationships; a member whose base is not known is renamed only when every model gives that Yiddish
+     name the same ASCII name.
+  7. **The report:** every Latin token B→C writes for this rule has a row of class `model-name`, task
+     0214, including the names inside an inserted alias or forwarder (the type, the stored name twice,
+     `newValue`). These are not words waiting for a translation; the class is reported so that no English
+     is hidden. A row's task is 0214, whose kind is `bug`: W09x.10 needs the proposed lock change in
+     `evidence/W09/0214-proposed-lock-change/` to accept it.
+  8. **The facts file** carries `model⟶yiddish⟶ascii` and `model-property⟶model⟶yiddish⟶ascii⟶type`
+     lines, last, so a file that uses a model of another file writes the same names.
+  9. **C→B:** an inserted text of several tokens is one source-map entry with an empty Mode B text; C→B
+     drops it whole, so Mode B comes back byte for byte.
+  10. **Not handled** (left as they are, no forwarder): a `let`, a declaration with several bindings, a
+      property without a type annotation, a member inside `#if`; a nested model is looked up by its
+      simple name.

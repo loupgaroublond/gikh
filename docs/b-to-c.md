@@ -718,7 +718,7 @@ names were never rewritten.
 
 A word token is written by the first rule that claims it: dictionary 5's macros and selectors;
 then the fallback table (§4.2) and module names (§3.3); then the contexts of §4.7; then §4.8 to
-§4.10; then §4.13 to §4.16; then §4.17; then §4.18. In practice they do not meet (an attribute that is a macro
+§4.10; then §4.13 to §4.16; then §4.17; then §4.18; then §4.19 (a token an earlier rule wrote keeps its text). In practice they do not meet (an attribute that is a macro
 entry is a macro, not a built-in attribute), with one exception: a key-path component inside an
 `arguments: english` macro is a `macro-argument`, and a tuple label in a key path is a
 `tuple-label`, not a `key-path` fallback.
@@ -1040,6 +1040,38 @@ an unwrapped member with a label in such a target is refused by the compiler, as
    with an ambiguous word, is not restored or is restored as the compiled dictionaries read it.
 
 Code: `Sources/GikhCore/ModeCUnwrappedLabels.swift`.
+
+### 4.19 SwiftData models (task 0214; D-0179 item 6, D-0183; class `model-name`)
+
+Core Data stops a SwiftData app whose entity or attribute names are not ASCII (`NSUnknownKeyException`).
+Mode B is unchanged. In Mode C a class that carries the library's model macro (`@״מאָדעל`, or `@Model`)
+is declared with an ASCII name, and each persisted stored property with an ASCII name; the Yiddish names
+stay usable through text inserted on the same lines, so the line count is unchanged:
+
+```swift
+@Model
+final class Book {
+    var title: String; var טיטל: String { get { title } set { title = newValue } }
+}; typealias ״בוך = Book
+```
+
+- **Persisted** is a direct `var` member with one identifier binding and a type annotation that is not
+  `static`, `class`, `lazy` or `@Transient` and has no accessor other than `willSet`/`didSet`. Computed
+  properties, methods, statics, `let`s and several-binding declarations are left as they are.
+- **The ASCII name** comes from the project's names table, else the lexicon's English reading (what B→A
+  writes), else the fixed spelling of D-0183 point 2 (`Y_`/`y_` and one code per scalar). Names that clash
+  ignoring case all take the fixed spelling.
+- **Where ASCII is written:** a type naming a model; the key paths SwiftData reads (sort and fetch
+  descriptors, `@Query`, `@Relationship(inverse:)`, `#Index`, `#Unique`), root and components; the member
+  accesses inside `#Predicate`; `self.<p>` and an unshadowed bare `<p>` in the model's own initializers.
+  Everything else keeps the Yiddish names and reaches the stored property through the forwarder.
+- **Facts:** `TargetFacts` carries `model` and `model-property` lines, so every file of the target writes
+  the same names (§9).
+- **Report:** every Latin token the rule writes, those inside the inserted alias and forwarder included,
+  has a row of class `model-name`, task 0214.
+- **C→B:** the alias and each forwarder are one source-map entry with an empty Mode B text, dropped whole.
+
+Code: `Sources/GikhCore/ModeCModels.swift`.
 
 ---
 
