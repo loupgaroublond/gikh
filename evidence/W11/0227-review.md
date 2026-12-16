@@ -128,3 +128,143 @@ I compiled and ran cases 1 to 3 against the patched copy, M1 and M3; the results
 redirect any locked file, and never ran a check through a copy and reported it as the check's result: the README
 labels every such run "with the patch, from copies". So the copies are how a proposed lock change is evaluated before
 the orchestrator applies it, not a workaround. The reviewer did the same.
+
+## 2. Same expansion?
+
+### 2a. `t0227-expansion.sh`, patched copy (`GIKH_ROOT=<this workspace>`)
+
+Exit 0 after 24 s. All six pairs are equal:
+
+| Pair | Normalised lines equal |
+|---|---|
+| state | 67 |
+| observable | 128 |
+| model | 138 |
+| query | 112 |
+| query-sort | 112 |
+| predicate | 157 |
+
+These are the implementer's numbers.
+
+### 2b. Beyond the script: one program in the apps' forms, English and Yiddish, compiled and run headless
+
+Two `main.swift` programs, line for line the same except the five names, were compiled against this workspace's
+library (`-I`/`-L …/Products/Debug -lביבליאָטעק`). The forms covered:
+
+- `@Model` with `@Attribute(.unique)`, `@Relationship(deleteRule:inverse:)` and `@Transient`;
+- `@Observable`, with a nested observable;
+- `@State`, three ways: with a default value; private and optional with no value; with its value given in `init`
+  through `_c = ״צושטאַנד(אָנפֿאַנגיק־װערט: c)`;
+- `@Query`, three ways: plain; `(sort: \Book.title)`; `(sort: [SortDescriptor(\.rating, order: .reverse)])`;
+- `#Predicate<Book> { book in book.rating > min && book.title.contains("a") }`.
+
+The program does these things:
+
+- prints the SwiftData `Schema`'s entity and property names;
+- inserts and fetches with the predicate in an in-memory `ModelContainer`;
+- runs `withObservationTracking` on the outer and the nested observable;
+- builds the view.
+
+**Results:**
+
+- **Output identical.** Entities `Author [books, name]` and `Book [author, rating, title]`, the predicate's result,
+  both observation callbacks, and the relationship count are the same in both programs.
+- **The whole program's `-dump-macro-expansions` is identical** after `t0227_normalize.py`: 755 = 755 lines,
+  `diff` empty.
+- So `@״מאָדעל` gives the same entity names as `@Model`, and the schema is built headless.
+
+### 2c. Diagnostics inside a Yiddish macro
+
+The same planted errors were compiled in English and in Yiddish:
+
+- `@State let`;
+- `@Query(sort: \Book.nosuch)`;
+- `#Predicate { b in b.nosuch > 1 }`;
+- `@Model struct`.
+
+**Every diagnostic is on the same line in both, and on the same token.** The columns differ only because they are
+counted in UTF-8 bytes, and the Yiddish names are longer.
+
+One wording issue: the SDK's own text still says `'@Model' cannot be applied to struct type …` and `@Model requires
+an initializer …`, with only the `(from macro '״מאָדעל')` suffix in Yiddish. That text comes from the macro
+implementation, and Gikh cannot change it (follow-up F4).
+
+## 3. B→C
+
+All runs use `gikh to-hybrid` (this workspace's build) with `--fallback-report`, and the result was typechecked
+against the library.
+
+### 3a. Mode B with all five, the other macros and the `Query` label sets
+
+**The five.** All five are written in Yiddish with no `fallback` row:
+
+- `@״מאָדעל`, `@״באַאָבאַכטבאַר`, `@״צושטאַנד`, `@״אָנפֿרעג`;
+- `@״אָנפֿרעג(סאָרטירן:)`, `(סאָרטירן:סדר:)`, `(פֿילטרירן: #״פּרעדיקאַט…)`;
+- `#״פּרעדיקאַט` in an attribute argument and in a `return`.
+
+The members inside `#״פּרעדיקאַט` (`איז־לײדיק` → `isEmpty`) are written in English with a `macro-argument 0100`
+row, as before.
+
+**English and other macros.**
+
+- An English `@State` written in Mode B stays `@State`.
+- `@Attribute(.unique)`, `@Relationship(deleteRule:inverse:)`, `@Transient`: unchanged fallbacks of 0098, with the
+  same rows.
+- `@״סביבה(\.modelContext)`: the key-path row of 0168 is unchanged.
+- `@main` is still in `macros:`, unchanged.
+
+The Mode C typechecks.
+
+**`@״אָנפֿרעג(סדר: .איבערקערן)` alone.** No `macros:` entry has these labels, so the name stays Yiddish, as it did
+before the change. It fails to compile ("argument passed to macro expansion that takes no arguments"). That matches
+English: `@Query(order:)` has no overload either.
+
+**D-0178 item 2, the "ordered subsequence" rule.**
+
+- The rule is consulted only when a `macros:` entry exists for the exact label text, and the only such entry is
+  `Query(sort:)`. Its input is therefore always `[סאָרטירן]`.
+- Dictionary 2 has exactly two `SwiftData.Query` initializers, `(filter:sort:order:transaction:)` and
+  `(filter:sort:transaction:)`. Both have matching declared macros, with `sort:` (key path) and `sort:` (descriptors).
+  The library also declares the optional-key-path overload.
+- So with today's data there is no label set where the rule says yes and no macro accepts the call, nor the reverse.
+- In general, the rule checks dictionary 2's initializers, not the macro overloads actually declared, and it does not
+  check that the skipped labels have defaults. If a future `macros:` entry or initializer were added without its
+  macro overload, a use could stay Yiddish and fail to compile. That would be a build failure, not a silent one
+  (follow-up F5).
+
+### 3b. A file's own declaration named like one of the five
+
+The B→C text is untouched: an own `struct ״צושטאַנד` and an own `func ״אָנפֿרעג()` keep their names, and so does the
+`@״צושטאַנד` that uses them (T0227_2 locks this).
+
+The implementer's report, point 5, says "a project declaration of the same name shadows the library's as in Swift".
+**That is not what Swift does.**
+
+- I compiled `@propertyWrapper struct ״צושטאַנד` in the app, then `@״צושטאַנד var a = 0` with `import _גיך_ו_י`.
+  The backing storage is `SwiftUI.State<Swift.Int>`, and the own wrapper's `init` never runs.
+- The English control (an own `@propertyWrapper struct State` with `import SwiftUI`) is also `SwiftUI.State<Int>`.
+- So the imported macro wins over the module's own wrapper type in both languages. Mode C behaves as Swift does.
+
+Before the change, B→C wrote `@State` there, which reaches the same SwiftUI macro. So this is no regression, and it
+touches no app: no app declares these names. But the claim is wrong, and a project wrapper named `״צושטאַנד` silently
+gets SwiftUI's `State` (follow-up F3: correct the report's claim and BG §12.3's wording; consider a B→C warning when
+a file declares one of the five).
+
+### 3c. A module that does not import the framework
+
+`אימפּאָרט ״יסוד` only, with `@״צושטאַנד`: the Yiddish name is written, and the compiler says
+`t5.gikh:3:6: error: unknown attribute '״צושטאַנד'`, at the user's line.
+
+Before the change, the same file failed with `unknown attribute 'State'`. It fails either way, and the message is
+now in the user's language.
+
+### 3d. Round trips and `gikh verify`
+
+On the Mode B file with all five:
+
+- `gikh fmt` then `gikh verify`: "verified 1 files: no problems".
+- B → `to-english` → `to-yiddish`: equal to the original, except two lines that are expected:
+  - the English `@State` I planted comes back as `@״צושטאַנד`;
+  - a made-up word that held the keyword `איז` comes back as `is־אױס`.
+- Mode A has `@Model`, `@Observable`, `@State`, `@Query(sort:order:)`, `@Query(filter: #Predicate…)`.
+- `to-yiddish` of the Mode C itself returns the five as written, and turns the 0098 fallbacks back into Yiddish.
