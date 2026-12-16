@@ -208,6 +208,7 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | t0227-tests (sonnet) | W11: tests first for Yiddish declarations of five macros (task 0227) | `.worktrees/t0227` | 2026-12-16 |
+| triage (sonnet) | W12.2 preparation: an inventory of every task that is neither done nor wontfix, checked against the tree, with a class for each (`evidence/W12/open-tasks-triage.md`) | `.worktrees/triage` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
