@@ -268,3 +268,88 @@ On the Mode B file with all five:
   - a made-up word that held the keyword `איז` comes back as `is־אױס`.
 - Mode A has `@Model`, `@Observable`, `@State`, `@Query(sort:order:)`, `@Query(filter: #Predicate…)`.
 - `to-yiddish` of the Mode C itself returns the five as written, and turns the 0098 fallbacks back into Yiddish.
+
+## 4. The apps
+
+Each check was run alone, at this tree (`0b152e53`, which is `luqrnoqw` plus this report), with
+`NO_COLOR=1 GIKH_MODE_A_DIR=…/.mode-a scripts/check.sh --only <ID>`.
+
+The lock checks LOCK, LOCK-PINNED and LOCK-AFTER fail in every run, all for the same two expected reasons: the new
+`T0227_3_ImplementationChoices.swift` and `scripts/test-counts/T0227-impl` are not yet in `Tests/tests.lock`. That is
+the orchestrator's relock step (README of the proposed lock change).
+
+| Check | Result |
+|---|---|
+| W09a.7, W09b.7, W09c.7, W09d.7, W09e.7 | **pass** (about 210 s each) |
+| W09a.10 … W09e.10 | **pass** |
+| W09a.11 … W09e.11 | **pass**, with the known-differences lists unchanged |
+| W09a.12, W09b.12, W09c.12, W09e.12 | **pass**, as locked |
+| W09d.12 as locked | **fail**: 15 requirements witnessed differently. I checked mechanically that all 15 Mode A/Mode C pairs are equal once `@Model` / `@״מאָדעל` in the buffer name is replaced by one placeholder. |
+| W09d.12 with `lock-change.patch` applied in the working copy | **pass**: 37 tables, 135 entries, 38 witnessed by the app's own declarations |
+| W09.14 as locked, and with the patch | **pass**, both |
+| W09.0 (and W09.0b) | **pass** |
+| W09.13 | **pass** |
+| W07.1 (the run also reports W07.10 and W07.11) | **pass** |
+| W07.9 | **pass** |
+| W08.1 | **pass** |
+| W08.4 | **pass** |
+
+Notes on the runs:
+
+- **Applying the patch was not refused.** In this workspace I applied `lock-change.patch` with `patch -p1`, ran
+  W09d.12, W09.14 and the expansion script in place (all six pairs equal, 10 s), then ran `jj restore scripts Tests`.
+  The working copy is clean.
+- **Timeouts.** Three first runs (W09.0, W09.13, W07.1) were stopped by my own 110 s and 290 s limits. They are not
+  failures: each passed when rerun with a longer limit. No leftover processes were found.
+
+### The fallback counts, recounted
+
+I regenerated `gikh to-hybrid Examples/<app>/Sources --fallback-report` for each app, with this workspace's build,
+and compared it with `evidence/W11/after/` and `evidence/W11/baseline/`:
+
+| App | Rows (mine = after) | Baseline | `macro` rows now / baseline | Rows removed |
+|---|---|---|---|---|
+| cli | 33 | 33 | 1 / 1 | none |
+| swiftui | 30 | 44 | 1 / 15 | State 13, Observable 1 |
+| charts | 24 | 36 | 1 / 13 | State 11, Observable 1 |
+| swiftdata | 46 | 76 | 10 / 40 | State 12, Predicate 7 (0100), Query 5, sort 3, Model 3 |
+| viewer | 22 | 25 | 1 / 4 | State 2, Observable 1 |
+| **all** | **155** | **214** | **14 / 73** | 59 |
+
+- My reports are byte for byte the committed `after` files once the path prefix is removed.
+- No row was added.
+- Every row removed is a `macro` row of the five, or the `sort` label of `@״אָנפֿרעג(סאָרטירן:)`.
+
+### The two crashes found today (tasks 0178 and 0233)
+
+**swiftdata (0178), reproduced headless.** I wrote a program with `@Model` and two classes, a relationship with
+`inverse:`, and an on-disk `ModelConfiguration(url:)`, and built it four ways:
+
+| Class names | Macro | Result |
+|---|---|---|
+| Yiddish | English `@Model` | `NSUnknownKeyException: The key '״מחבר' is not defined for this NSKnownKeysDictionary`, 0178's exception |
+| Yiddish | Yiddish `@״מאָדעל` | identical abort |
+| ASCII, property names still Yiddish | `@Model` | `NSInvalidArgumentException … attempt to insert nil object` in `-[NSSQLEntity _generateInverseRelationshipsAndMore]` |
+| ASCII, property names still Yiddish | `@״מאָדעל` | identical abort |
+
+What follows:
+
+- The crash does not depend on the macro's name, so this change neither causes it nor masks it.
+- The schema's entity and property names are identical under both macros (printed before the store loads; also
+  §2b).
+- The macro expansions differ only in buffer names and in compiler-made unique generic-parameter names
+  (`$s3App5Inner10ObservablefMm_6MemberfMu_` against `…0022fdbaac…fMm_6MemberfMu_`). Neither is a run-time string.
+- Side finding, for 0178: Yiddish *property* names alone also abort the on-disk store, in inverse-relationship
+  generation.
+
+**viewer (0233).** I cannot run it without the screen. From the code:
+
+- The viewer's Mode C changes only in `@״צושטאַנד` ×2 and `@״באַאָבאַכטבאַר` ×1.
+- Their expansions are equal to the English ones (§2a, §2b).
+- `DocumentWindow`'s `_אַרבעטפּלאַץ = ״צושטאַנד(אָנפֿאַנגיק־װערט: …)` is the wrapper type's initializer, which is
+  unchanged.
+
+So the change cannot alter what the viewer does when a second file is selected. The screen runs W09b..e.9, which the
+task requires before merging, still have to confirm it.
+
+Disk: I deleted my five `Examples/*/.build` directories (about 3.8 GB).
