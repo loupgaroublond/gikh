@@ -216,7 +216,8 @@ At one agent lane at a time this is days, not hours.
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
 | t0227-impl (opus) | task 0227: the Yiddish macro declarations, implementation on the locked tests (28: 16 red at the base); the one library writer; a proposed lock change for the goldens and counts that legitimately move; not merged before W09x.9 ran on it | `.worktrees/t0227` | 2026-12-16 |
-| t0183-tests (sonnet) | task 0183, the English-labelled twin (D-0139, a condition of `w09-done`): the held tests of 2026-12-02 brought forward to today's tree, classified red/green, nothing implemented | `.worktrees/t0183b` (reads the old `.worktrees/t0183`) | 2026-12-16 |
+| (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
+| (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word.** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
 later; the main working copy is clean. When work resumes it is one agent lane at a time
