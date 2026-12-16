@@ -21,7 +21,7 @@ Run every check: `scripts/check.sh`.
 | **W06** A↔B | Import English Swift; render Yiddish for English readers | **done: tagged `w06-done` at `6ba4e1f`** (full check with the GUI check, 71 of 71, `evidence/W06/check.log`); independently reviewed twice |
 | **W07** ביבליאטעק generator and modules | The framework layer, generated, renames only | **done: tagged `w07-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit); independently reviewed three times |
 | **W08** Tooling | The rest of the command-line tools | **done: tagged `w08-done` at `486d64c`** (2026-12-02; every non-GUI check through W08 (`evidence/W08/check-non-gui-486d64c.log`) and the GUI checks W01.6, W01.8, W04.4b (`evidence/W08/check-gui-486d64c.log`) pass at that commit). Follow-ups that did not block the tag: task 0130 (F3, F5), the review of tasks 0138 to 0141 |
-| **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | converted, builds and runs in Yiddish, no name left English. Open: .8 (one help line wraps differently; task 0154, second lock change under review). .11 passes on its known-differences list (13 lines, D-0168) |
+| **W09a** Example: CLI tool | 100% Yiddish, transpiler-produced, built and running | converted, builds and runs in Yiddish, no name left English; every check passes (.8 since D-0169, .11 on its known-differences list of 13 lines, D-0168) |
 | **W09b** Example: SwiftUI app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (3 lines), .12 passes (D-0168) |
 | **W09c** Example: Charts app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen), .11 (one unlisted line: a key path that names a wrapper, task 0169; 3 lines listed) |
 | **W09d** Example: SwiftData app | 100% Yiddish, transpiler-produced, built and running | converted, builds in Yiddish. Open: .8, .9 (screen). .11 passes on its list (1 line, D-0168) |
@@ -166,6 +166,7 @@ tag, at every merge that changes the count, and at least once a day.
 | 2026-12-16T10:05Z | 138 | 166 | 83 % | W09a.9 passes (the cli's expected transcript and transcript script in the new spelling). The suite has no failing test (D-0167). Open in W09: 17 |
 | 2026-12-16T10:35Z | 137 | 166 | 83 % | Correction: W08.1 fails since task 0150 reworded a comment of the viewer's original without the matching golden of W08.1 (found by the review of task 0154, `evidence/W09/0154-review.md`). The fix goes with the lock change of task 0154 |
 | 2026-12-16T11:25Z | 143 | 167 | 86 % | W09a.11, W09b.11, W09d.11, W09e.11 pass on reviewed known-differences lists, W09b.12 passes, the new self-test W09.14 passes (lock change D-0168; the total grows by one). Open in W09: 10 (a.8; the eight screen checks; c.11 on one key-path line). W08.1 open until the lock change of task 0154 |
+| 2026-12-16T12:10Z | 145 | 167 | 87 % | W09a.8 passes (the cli's help line breaks alike in both builds) and W08.1 passes again (lock change D-0169, two checksum lines). Open in W09: 9 (the eight screen checks; c.11 on one key-path line) |
 
 ## English fallbacks left in the example apps
 
@@ -205,7 +206,6 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| rev-0154b (opus) | review of the two-line lock change of the W08.1 goldens (cli help line, viewer comment; task 0154, W09a.8, W08.1) | `.worktrees/t0154` | 2026-12-16 |
 | w10-tests (opus) | W10 tests first: survey of the viewer, test plan `docs/w10-test-plan.md`, the six check scripts, implementation tasks | `.worktrees/w10-tests` | 2026-12-16 |
 
 Two lanes at the user's word (D-0151 item 4). After the spelling lane: part 2 (tasks 0189, 0188), then the list below. Pushed head: `857a7fa` or
@@ -276,14 +276,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**10**) | (1/**5**) | (1/**41**) |
+| checks | (0/**26**) | (0/**10**) | (1/**6**) | (1/**42**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**15**)* | *(12/**168**)* |
+| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**16**)* | *(12/**169**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0168 by `tools/decisions_table.py`.
-In effect: 126 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0169 by `tools/decisions_table.py`.
+In effect: 127 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

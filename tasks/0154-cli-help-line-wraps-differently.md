@@ -1,16 +1,16 @@
 +++
 id = "0154"
 title = "W09a.8: one help line of the Yiddish cli wraps at another place than the English one"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 2
 owner = ""
 depends_on = []
 created = 2026-12-02T05:35:00Z
-updated = 2026-12-02T05:35:00Z
-evidence = ["evidence/W09/cli-yiddish-first-run.log"]
-closed_reason = ""
+updated = 2026-12-16T12:10:00Z
+evidence = ["evidence/W09/0154-report.md", "evidence/W09/0154-review-2.md"]
+closed_reason = "D-0169"
 +++
 
 ## Acceptance criteria

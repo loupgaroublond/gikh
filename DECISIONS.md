@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (0/**18**) | (0/**4**) | (0/**22**) |
-| checks | (0/**26**) | (0/**10**) | (1/**5**) | (1/**41**) |
+| checks | (0/**26**) | (0/**10**) | (1/**6**) | (1/**42**) |
 | design | (10/**61**) | (0/**0**) | (1/**2**) | (11/**63**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**15**)* | *(12/**168**)* |
+| *All* | *(10/**125**)* | *(0/**28**)* | *(2/**16**)* | *(12/**169**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0168 by `tools/decisions_table.py`.
-In effect: 126 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0169 by `tools/decisions_table.py`.
+In effect: 127 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
