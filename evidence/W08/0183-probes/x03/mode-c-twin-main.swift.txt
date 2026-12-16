@@ -1,0 +1,15 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+extension ״מאָדעל־קאָנפֿיגוראַציע {
+    init(פֿאַר סאָרט: any ״בלײַביק־מאָדעל.Type) { print("own"); self.init(for: סאָרט, Other.self, isStoredInMemoryOnly: true) }; init(for סאָרט: any ״בלײַביק־מאָדעל.Type) { self.init(פֿאַר: סאָרט) }
+}
+print(1); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self)
+print(2); _ = ״מאָדעל־קאָנפֿיגוראַציע.init(for: ״זאַך.self)
+print(3); let צע: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: ״זאַך.self); _ = צע
+print(4); _ = ״מאָדעל־קאָנפֿיגוראַציע.self.init(פֿאַר: ״זאַך.self)
+print(5); let k = ״מאָדעל־קאָנפֿיגוראַציע.self; _ = k.init(פֿאַר: ״זאַך.self)
+print(6); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self, Other.self)
+print("done")

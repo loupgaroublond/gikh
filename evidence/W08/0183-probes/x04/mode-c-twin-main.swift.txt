@@ -1,0 +1,11 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+extension ״מאָדעל־קאָנפֿיגוראַציע {
+    init(פֿאַר סאָרטן: ״זאַך.Type..., note: ״שטריקל = "") { print("own", סאָרטן.צאָל); self.init(isStoredInMemoryOnly: true) }; #error("gikh: this initializer has a variadic parameter and an argument label of a variadic initializer of the library; Gikh cannot write its English-labelled twin: give it another label or make it a static factory")
+}
+print(1); _ = ״מאָדעל־קאָנפֿיגוראַציע(פֿאַר: ״זאַך.self, ״זאַך.self, note: "y")
+print(2); _ = ״מאָדעל־קאָנפֿיגוראַציע(פֿאַר: ״זאַך.self, note: "x")
+print("done")

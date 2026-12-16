@@ -1,0 +1,11 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+print(1); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self)
+print(2); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: Other.self)
+print(3); let צע: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: ״זאַך.self); _ = צע
+print(4); _ = ״מאָדעל־קאָנפֿיגוראַציע.self.init(פֿאַר: Other.self)
+print(5); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self, Other.self)
+print("done")

@@ -1,0 +1,1 @@
+own type with init(for:) in its BODY called by implicit .init, in a program that also has an extension initializer with that label on T (false refusal under E1?)

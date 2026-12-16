@@ -1,0 +1,44 @@
+# swift test (whole suite) on the final prototype, scratch copy; 2026-12-02T18:38Z
+✘ Test run with 1188 tests in 166 suites failed after 69.754 seconds with 81 issues (including 5 known issues).
+# failing tests (all in T0157_*/T0158_*, red by design):
+✘ Test everySettableWrapperOfTheLibraryHasModifyExceptTheTypeCorrectedOnes() failed after 20.409 seconds with 3 issues.
+✘ Test theCompoundAssignmentReferencesWhatTheEnglishReferences() failed after 20.409 seconds with 1 issue.
+✘ Test theSubscriptWithADefaultYieldsTheOriginalsElement() failed after 20.408 seconds with 1 issue.
+✘ Test aSettablePropertyHasGetSetAndModify(_:) with 5 test cases failed after 20.408 seconds with 5 issues.
+✘ Test aSubscriptWithGetAndSetHasModifyToo() failed after 20.408 seconds with 1 issue.
+✘ Test everySetHasItsModifyAndNothingElseHasOne() failed after 20.408 seconds with 10 issues.
+✘ Test theDefaultRunsOnceAndTheValueIsMutatedInPlace(optimized:) with 2 test cases failed after 20.410 seconds with 6 issues.
+✘ Test everyWrapperReachesTheDeclarationTheEnglishReaches(optimized:) with 2 test cases failed after 20.409 seconds with 14 issues.
+✘ Test everyWrapperReferencesWhatTheEnglishReferences() failed after 20.410 seconds with 1 issue.
+✘ Test everyStaticOfASelfEqualityExtensionInTheLibraryHasTheForm() failed after 20.410 seconds with 1 issue.
+✘ Test theExpectedWrapperHasNoViolation() failed after 20.410 seconds with 1 issue.
+✘ Test theThreeStatementsAreAForwardingGetter() failed after 20.410 seconds with 2 issues.
+✘ Test aModifyAccessorThatYieldsTheSettersTargetForwards() failed after 20.410 seconds with 3 issues.
+✘ Test theThreeStatementsAreAForwardingFunctionBody() failed after 20.410 seconds with 1 issue.
+✘ Test aStaticPropertyGoesThroughTheProtocol(_:) with 3 test cases failed after 20.410 seconds with 3 issues.
+✘ Test aProtocolWithoutAssociatedTypesHasNoRequirement() failed after 20.410 seconds with 1 issue.
+✘ Test exactlyTheSevenWrappersOfThatShapeHaveTheForm() failed after 20.410 seconds with 5 issues.
+✘ Test aNameDeclaredForSeveralSelfTypesIsWrittenOncePerType() failed after 20.410 seconds with 2 issues.
+✘ Test theGeneratedWrapperIsTheExpectedFile() failed after 20.410 seconds with 2 issues.
+✘ Test aStaticFunctionGoesThroughTheProtocolWithItsArguments() failed after 20.410 seconds with 1 issue.
+✘ Test everyWrapperCountsAndCopiesAsItsOriginal(optimized:) with 2 test cases failed after 20.411 seconds with 12 issues.
+# suites that failed:
+✘ Suite T0158_3_Library failed after 20.432 seconds with 10 issues.
+✘ Suite T0158_1_ModifyAccessors failed after 20.432 seconds with 17 issues.
+✘ Suite T0157_2_ProtocolStaticsRun failed after 20.432 seconds with 14 issues.
+✘ Suite T0157_4_Library failed after 20.432 seconds with 2 issues.
+✘ Suite T0157_3_Forms failed after 20.432 seconds with 7 issues.
+✘ Suite T0157_1_ProtocolStatics failed after 20.432 seconds with 14 issues.
+✘ Suite T0158_2_ModifyRun failed after 20.435 seconds with 12 issues.
+# T0183 suites:
+✔ Suite T0183_5_ToolAndRemovals passed after 20.432 seconds.
+✔ Suite T0183_2_CallForms passed after 20.432 seconds.
+✔ Suite T0183_1_TwinText passed after 20.432 seconds.
+━ Suite T0183_4_Limits passed after 33.844 seconds with 5 known issues.
+✔ Suite T0183_3_MeaningOwnTypes passed after 43.346 seconds.
+✔ Suite T0183_3_Meaning passed after 69.752 seconds.
+# locked T0163/T0164/T0165 suites:
+✔ Suite T0163_2_OwnInitializerMeaning passed after 20.432 seconds.
+✔ Suite T0164_OwnNestedSyntactic passed after 20.432 seconds.
+✔ Suite T0163_1_OwnInitializerRuleB passed after 20.432 seconds.
+✔ Suite T0165_LexiconCheckException passed after 20.434 seconds.

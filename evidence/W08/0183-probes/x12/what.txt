@@ -1,0 +1,1 @@
+@Model class with an initializer in its extension and one in its body, both with an entry label

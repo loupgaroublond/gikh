@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# usage: mprobe.sh <root with .build> <gikh for to-hybrid> <case dir> <lib: gikh|english> [extra to-hybrid args]
+set -u; export NO_COLOR=1
+W="$1"; GH="$2"; D="$3"; LIBMODE="$4"; shift 4; cd "$D" || exit 1
+BIN=$W/.build/debug; G=$BIN/gikh
+SDK="$(xcrun --sdk macosx --show-sdk-path)"
+SWIFTC=(xcrun swiftc -sdk "$SDK" -target arm64-apple-macosx27.0 -swift-version 6)
+mkdir -p project out-en out-c
+for d in bLib bApp cLib cApp; do [ -d $d ] && mv $d old-$d-$$-$RANDOM; done
+# English: Lib as a static library module, App against it
+"${SWIFTC[@]}" -parse-as-library -emit-module -emit-library -static -module-name Lib a/Sources/Lib/*.swift -emit-module-path out-en/Lib.swiftmodule -o out-en/libLib.a > en-lib.log 2>&1 || { echo "EN Lib compile error"; grep error: en-lib.log | head; }
+"${SWIFTC[@]}" a/Sources/App/*.swift -I out-en -L out-en -lLib -o out-en/app > en-app.log 2>&1 && echo "EN: $(./out-en/app | tr '\n' ' ')" || { echo "EN App compile error"; grep error: en-app.log | head -3; }
+# Mode B of both modules, one project
+$G to-yiddish a/Sources/Lib -o bLib --project project --module Lib > to-yiddish-lib.log 2>&1 || { tail -3 to-yiddish-lib.log; echo "to-yiddish Lib failed"; }
+$G to-yiddish a/Sources/App -o bApp --project project --module App > to-yiddish-app.log 2>&1 || { tail -3 to-yiddish-app.log; echo "to-yiddish App failed"; }
+if [ "$LIBMODE" = gikh ]; then
+  $GH to-hybrid bLib -o cLib "$@" > to-hybrid-lib.log 2>&1 || { tail -5 to-hybrid-lib.log; echo "to-hybrid Lib FAILED"; }
+  LIBNAME=$(grep -h -o 'import [^ ]*' cApp/*.swift 2>/dev/null | head -0; echo)
+fi
+$GH to-hybrid bApp -o cApp "$@" > to-hybrid-app.log 2>&1 || { tail -5 to-hybrid-app.log; echo "to-hybrid App FAILED"; }
+$G implicit-imports cApp/_GikhImplicitImports.swift > /dev/null 2>&1
+# the module name the App's Mode C imports for Lib: the third import line of main
+MOD=$(grep -h '^import ' cApp/main.swift | sed -n 3p | sed 's/^import //')
+echo "App's Mode C imports: $MOD"
+if [ "$LIBMODE" = gikh ]; then
+  $G implicit-imports cLib/_GikhImplicitImports.swift > /dev/null 2>&1
+  "${SWIFTC[@]}" -parse-as-library -emit-module -emit-library -static -module-name "$MOD" cLib/*.swift -I "$BIN" -emit-module-path "out-c/$MOD.swiftmodule" -o "out-c/lib$MOD.a" > c-lib.log 2>&1 || { echo "C Lib compile error"; grep error: c-lib.log | head -5; }
+  LIBARGS=(-I out-c -L out-c "-l$MOD")
+else
+  LIBARGS=(-I out-en -L out-en -lLib)
+fi
+"${SWIFTC[@]}" -module-name App cApp/*.swift -I "$BIN" -L "$BIN" -lביבליאָטעק "${LIBARGS[@]}" -o out-c/app > c-app.log 2>&1 && echo "C:  $(./out-c/app | tr '\n' ' ')" || { echo "C App compile error"; grep error: c-app.log | sed 's#^.*/bApp/##' | head -4; }

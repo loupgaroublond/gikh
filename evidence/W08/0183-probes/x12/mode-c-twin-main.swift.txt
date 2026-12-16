@@ -1,0 +1,11 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {}; init(פֿאַר n: ״גאַנץ, איז־געשפּײַכלערט־אין־זכּרון־בלויז: ״בול) { self.n = n + 100 } }
+extension ״זאַך { convenience init(פֿאַר n: ״גאַנץ) { print("ext"); self.init(); self.n = n }; convenience init(for n: ״גאַנץ) { self.init(פֿאַר: n) } }
+print(״זאַך(פֿאַר: 1).n)
+print(״זאַך.init(פֿאַר: 2).n)
+let i: ״זאַך = .init(פֿאַר: 3); print(i.n)
+print(״זאַך(פֿאַר: 4, איז־געשפּײַכלערט־אין־זכּרון־בלויז: true).n)
+print([5].מאַפּירן(״זאַך.init(for:)).מאַפּירן(\.n))
+print("done")

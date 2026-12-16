@@ -1,0 +1,20 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+@Model final class Third { var n: ״גאַנץ = 0; init() {} }
+struct ״שלעכט: ״טעות {}
+extension ״מאָדעל־קאָנפֿיגוראַציע {
+    init?(פֿאַר סאָרט: ״זאַך.Type, איז־געשפּײַכלערט־אין־זכּרון־בלויז: ״בול) { print("own?"); if !איז־געשפּײַכלערט־אין־זכּרון־בלויז { return nil }; self.init(isStoredInMemoryOnly: true) }; init?(for סאָרט: ״זאַך.Type, isStoredInMemoryOnly איז־געשפּײַכלערט־אין־זכּרון־בלויז: ״בול) { self.init(פֿאַר: סאָרט, איז־געשפּײַכלערט־אין־זכּרון־בלויז: איז־געשפּײַכלערט־אין־זכּרון־בלויז) }
+    init(פֿאַר סאָרט: Other.Type) throws { print("own throws"); throw ״שלעכט() }; init(for סאָרט: Other.Type) throws { try self.init(פֿאַר: סאָרט) }
+    init(פֿאַר סאָרט: Third.Type) async { print("own async"); self.init(isStoredInMemoryOnly: true) }; init(for סאָרט: Third.Type) async { await self.init(פֿאַר: סאָרט) }
+    init!(פֿאַר סאָרט: ״גאַנץ) { print("own!"); self.init(isStoredInMemoryOnly: true) }; init!(for סאָרט: ״גאַנץ) { self.init(פֿאַר: סאָרט) }
+}
+print(1); print(״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self, isStoredInMemoryOnly: false) == nil)
+print(2); do { _ = try ״מאָדעל־קאָנפֿיגוראַציע(for: Other.self) } catch { print("caught") }
+print(3); _ = await ״מאָדעל־קאָנפֿיגוראַציע(for: Third.self)
+print(4); let צע: ״מאָדעל־קאָנפֿיגוראַציע? = .init(פֿאַר: ״זאַך.self, איז־געשפּײַכלערט־אין־זכּרון־בלויז: true); print(צע != nil)
+print(5); let d: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: 1); _ = d
+print(6); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self, Other.self, isStoredInMemoryOnly: true)
+print("done")

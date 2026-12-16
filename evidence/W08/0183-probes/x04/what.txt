@@ -1,0 +1,1 @@
+own VARIADIC init(for: Item.Type..., note: String = "") (cannot be forwarded)

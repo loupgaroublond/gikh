@@ -1,0 +1,550 @@
+== a1 [head]: alias in the same file: T(l:), Alias(l:), T.init(l:), Self(l:) in the alias extension
+EN: 1 own 2 own 3 own 4 own done 
+C:  1 2 own 3 4 own done 
+== a2 [head]: alias, extension and calls in three files
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== a3 [head]: alias in the same file, implicit .init(l:)
+EN: 1 own 2 own done 
+C compile error
+main.gikh:5:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:')
+main.gikh:7:21: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:')
+== a4 [head]: alias of an alias, the first module-qualified
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== a5 [head]: alias nested in an own type: extension Box.Setup
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== c1 [head]: implicit .init(l:), own initializer in another file (p7)
+EN: 1 own done 
+C compile error
+main.gikh:5:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+  |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+== f1 [head]: private alias of T in one file, a private own struct of the same name in another
+EN: 3 true 
+C compile error
+Alias.gikh:5:115: error: value of type 'Setup' (aka 'ModelConfiguration') has no member 'איז־געשפּײַכלערט־אין־זכּרון־בלויז'
+  |                                                                    `- error: value of type 'Setup' (aka 'ModelConfiguration') has no member 'איז־געשפּײַכלערט־אין־זכּרון־בלויז'
+== f2 [head]: private protocol T conforms to in one file, another private protocol of the same name in another
+EN: 0 true 
+C compile error
+Conf.gikh:7:99: error: value of type '״מאָדעל־קאָנפֿיגוראַציע' (aka 'ModelConfiguration') has no member 'איז־געשפּײַכלערט־אין־זכּרון־בלויז'
+  |                                                       `- error: value of type '״מאָדעל־קאָנפֿיגוראַציע' (aka 'ModelConfiguration') has no member 'איז־געשפּײַכלערט־אין־זכּרון־בלויז'
+== f3 [head]: own struct Schema-like: an own type nested in an own enum named like an alias path elsewhere? control: own protocol, only own types conform, label version
+EN: 0 0 
+C compile error
+main.gikh:9:48: error: type '״סכעמע' (aka 'Schema') has no member '״ווערסיע'
+   |                                    `- error: type '״סכעמע' (aka 'Schema') has no member '״ווערסיע'
+== h01 [head]: extension of a LIBRARY protocol, where Self == T
+EN: 1 2 3 done 
+C compile error
+main.gikh:16:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h02 [head]: extension of a library protocol constrained to an own protocol T conforms to
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:18:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h03 [head]: conformance written on a protocol ALIAS
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:19:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h04 [head]: conformance through a protocol COMPOSITION alias
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:20:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h05 [head]: nested protocols, inheritance written unqualified inside the namespace
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:21:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h06 [head]: extension through an alias in a generic own type
+EN compile error
+a/Sources/Probe/main.swift:6:1: error: extension of type 'Wrap<ModelConfiguration>.Inner' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Wrap<ModelConfiguration>.Inner' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+C compile error
+main.gikh:6:1: error: extension of type 'Wrap<״מאָדעל־קאָנפֿיגוראַציע>.״אינעווײניק' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Wrap<״מאָדעל־קאָנפֿיגוראַציע>.״אינעווײניק' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+main.gikh:17:108: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== h07 [head]: extension through an alias inherited from a superclass
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:18:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h08 [head]: extension through an alias declared in a protocol extension
+EN compile error
+a/Sources/Probe/main.swift:8:1: error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+C compile error
+main.gikh:8:1: error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+main.gikh:19:108: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== h09 [head]: extension through an INFERRED associated type
+EN compile error
+a/Sources/Probe/main.swift:7:1: error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+C compile error
+main.gikh:7:1: error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+   | |- error: extension of type 'Keeper.Setup' (aka 'ModelConfiguration') must be declared as an extension of 'ModelConfiguration'
+main.gikh:18:108: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== h10 [head]: alias written with parentheses
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:17:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h11 [head]: generic alias
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:17:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h12 [head]: alias and conformance inside #if
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:21:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h13 [head]: own nested type named like the library type; module-qualified call
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== h14 [head]: extension of Optional where Wrapped == T, implicit .init
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:5:42: error: cannot find type '״אײַנגעוויקלט' in scope
+   |                           `- error: cannot find type '״אײַנגעוויקלט' in scope
+main.gikh:12:66: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h15 [head]: own protocol requirement with the variadic shape; Self.init in a protocol extension
+EN: 1 done 
+C compile error
+main.gikh:7:1: error: initializer 'init(for:isStoredInMemoryOnly:)' has different argument labels from those required by protocol 'Mk' ('init(פֿאַר:איז־געשפּײַכלערט־אין־זכּרון־בלויז:)')
+   | `- error: initializer 'init(for:isStoredInMemoryOnly:)' has different argument labels from those required by protocol 'Mk' ('init(פֿאַר:איז־געשפּײַכלערט־אין־זכּרון־בלויז:)')
+== h16 [head]: static factory named like the type
+EN: 1 own 2 done 
+C compile error
+main.gikh:15:64: error: extra argument 'פֿאַר' in call
+   |                              `- error: extra argument 'פֿאַר' in call
+== h17 [head]: subclass of ModelContainer (is it final?)
+EN compile error
+a/Sources/Probe/main.swift:5:13: error: cannot inherit from non-open class 'ModelContainer' outside of its defining module
+  |             `- error: cannot inherit from non-open class 'ModelContainer' outside of its defining module
+C compile error
+main.gikh:5:13: error: cannot inherit from non-open class '״מאָדעל־באַהעלטער' (aka 'ModelContainer') outside of its defining module
+  |             `- error: cannot inherit from non-open class '״מאָדעל־באַהעלטער' (aka 'ModelContainer') outside of its defining module
+== h18 [head]: generic parameter named like the library type
+EN: 1 own done 
+C:  1 own done 
+== h19 [head]: protocol extension of an own protocol; conformance stated on an own protocol that inherits a nested-qualified one
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:18:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== h20 [head]: own type named like the library type in a FUNCTION body; module-qualified call
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== m1 [head]: two modules: Lib declares public init(isStoredInMemoryOnly: Bool) on ModelConfiguration; the English App is ambiguous (does not compile)
+-- lib=gikh
+EN App compile error
+a/Sources/App/main.swift:6:5: error: ambiguous use of 'init'
+   |     `- error: ambiguous use of 'init'
+a/Sources/App/main.swift:8:24: error: ambiguous use of 'init'
+App's Mode C imports: Lib
+C App compile error
+main.gikh:5:1: error: cannot find 'דרוקן' in scope
+   | `- error: cannot find 'דרוקן' in scope
+main.gikh:6:5: error: ambiguous use of 'init'
+   |     `- error: ambiguous use of 'init'
+-- lib=english
+EN App compile error
+a/Sources/App/main.swift:6:5: error: ambiguous use of 'init'
+   |     `- error: ambiguous use of 'init'
+a/Sources/App/main.swift:8:24: error: ambiguous use of 'init'
+App's Mode C imports: Lib
+C App compile error
+main.gikh:5:1: error: cannot find 'דרוקן' in scope
+   | `- error: cannot find 'דרוקן' in scope
+main.gikh:6:5: error: ambiguous use of 'init'
+   |     `- error: ambiguous use of 'init'
+== m2 [head]: two modules: Lib declares init(isStoredInMemoryOnly: Int)
+-- lib=gikh
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C App compile error
+main.gikh:10:61: error: no exact matches in call to initializer 
+   |                                `- error: no exact matches in call to initializer 
+-- lib=english
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C App compile error
+main.gikh:10:61: error: no exact matches in call to initializer 
+   |                                `- error: no exact matches in call to initializer 
+== m3 [head]: two modules: Lib declares init(schema: Schema) (a label of no variadic entry)
+-- lib=gikh
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 own 2 own 3 own done 
+-- lib=english
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 2 3 done 
+== m4 [head]: two modules: ModelContainer with a migration plan (types the library lacks; no result)
+-- lib=gikh
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C Lib compile error
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+$SCRATCH/probes/m4/bLib/Lib.gikh:5:111: error: cannot find type '״סכעמע־מיגראַציע־פּלאַן' in scope
+   |                                                                                 `- error: cannot find type '״סכעמע־מיגראַציע־פּלאַן' in scope
+C App compile error
+main.gikh:3:8: error: no such module 'Lib'
+   |        `- error: no such module 'Lib'
+-- lib=english
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C App compile error
+main.gikh:5:22: error: cannot find type '״סכעמע־מיגראַציע־פּלאַן' in scope
+   |             `- error: cannot find type '״סכעמע־מיגראַציע־פּלאַן' in scope
+main.gikh:6:30: error: cannot find type 'Versioned־סכעמע' in scope
+   |                              `- error: cannot find type 'Versioned־סכעמע' in scope
+== m5 [head]: two modules: Lib declares init(_ name: String, isStoredInMemoryOnly: Bool); T(…), T.init(…), implicit .init(…)
+-- lib=gikh
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 own 2 own 3 done 
+-- lib=english
+EN: 1 own 2 own 3 own done 
+App's Mode C imports: Lib
+C:  1 own 2 own 3 done 
+== n0 [head]: 
+EN: 1 done 
+C:  1 done 
+== n1 [head]: 
+EN: 1 own done 
+C:  1 own done 
+== n2 [head]: 
+EN: 1 own done 
+C:  1 own done 
+== n3 [head]: 
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n4 [head]: 
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== n5 [head]: 
+EN: 1 done 
+C:  1 done 
+== n6 [head]: 
+EN: 1 own 2 own done 
+C:  1 2 own done 
+== n7 [head]: 
+EN: 1 done 
+C:  1 done 
+== n8 [head]: 
+EN compile error
+a/Sources/Probe/main.swift:7:30: error: 'where' clause cannot be applied to a non-generic top-level declaration
+   |                              `- error: 'where' clause cannot be applied to a non-generic top-level declaration
+a/Sources/Probe/main.swift:7:1: error: trailing 'where' clause for extension of non-generic type 'ModelConfiguration'
+C compile error
+main.gikh:7:58: error: 'where' clause cannot be applied to a non-generic top-level declaration
+   |                               `- error: 'where' clause cannot be applied to a non-generic top-level declaration
+main.gikh:7:1: error: trailing 'where' clause for extension of non-generic type 'ModelConfiguration'
+== n10 [head]: 
+EN: 1 2 cache done 
+C:  1 2 cache done 
+== n11 [head]: 
+EN: 1 2 cache done 
+C:  1 2 cache done 
+== p1 [head]: T.init(l: …), own initializer in an extension of T
+EN: 1 own done 
+C:  1 own done 
+== p2 [head]: implicit .init(l: …) with the type from the context, own initializer in the same file
+EN: 1 own done 
+C compile error
+main.gikh:5:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+== p3 [head]: Self(l: …) and self.init(l: …) inside an extension of T
+EN: 1 own 2 own done 
+C:  1 own 2 own done 
+== p4 [head]: the own initializer in a module-qualified extension (extension SwiftData.ModelConfiguration)
+EN: 1 own done 
+C:  1 own done 
+== p5 [head]: the reference T.init(l:), stored and passed to map
+EN: 1 own 2 own done 
+C:  1 own 2 own done 
+== p6 [head]: M.T(l: …), M.T.init(l: …), Self.init(l: …)
+EN: 1 own 2 own 3 4 own done 
+C:  1 own 2 own 3 4 own done 
+== p7 [head]: implicit .init(l: …), own initializer in ANOTHER file of the target
+EN: 1 own done 
+C compile error
+main.gikh:5:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+  |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+== p8 [head]: control: implicit .init(l: …) in a program with no own initializer
+EN: 1 2 done 
+C:  1 2 done 
+== pe1 [head]: protocol extension init(isStoredInMemoryOnly: Int) (another parameter type), the library type conforms; T(l:), T.init(l:), .init(l:), then the framework's
+EN: 1 own 2 own 3 own 4 done 
+C compile error
+main.gikh:13:74: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+   |                                               `- error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+main.gikh:15:79: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+== pe2 [head]: protocol extension init(for: Item.Type) beside the framework's variadic init(for:...); T(for:), T.init(for:), .init(for:), metatype
+EN: 1 own 2 own 3 own 4 own done 
+C compile error
+main.gikh:18:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe3 [head]: protocol extension init(for: Item.Type, note: String = "") and a constrained extension where Self == ModelConfiguration
+EN: 1 done 
+C:  1 done 
+== pe4 [head]: pe2 with the protocol and its extension in Proto.swift, the conformance in Conf.swift, the calls in main.swift
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:10:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe5 [head]: the conformance through an own protocol that inherits: protocol Stored: MemoryMakeable; extension ModelConfiguration: Stored
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:19:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe6 [head]: protocol extension init(named:) (no entry label), the library type conforms; the framework call beside it
+EN: 1 own 2 3 own done 
+C:  1 own 2 3 own done 
+== pe7 [head]: protocol extension init(for:) with an entry label, only an OWN struct conforms (no library type); the framework call beside it
+EN: 1 own 2 own 3 done 
+C compile error
+main.gikh:16:19: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                   `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe8 [head]: constrained extension where Self: Tagged (the library type conforms to both protocols): init(for: Item.Type)
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:19:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe9 [head]: the conformance extension written on an alias: typealias Setup = ModelConfiguration; extension Setup: MemoryMakeable
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:19:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe10 [head]: pe5 across files: the inheriting protocol and the conformance in Conf.swift, the protocol and its extension in Proto.swift
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:10:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe11 [head]: the alias in Alias.swift, the conformance on the alias in Conf.swift, the protocol extension in Proto.swift
+EN: 1 own 2 own 3 own done 
+C compile error
+main.gikh:10:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== pe12 [head]: a where Self == Box constrained extension with init(for:); Box is an own struct; the library type conforms to the protocol too
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== q01 [head]: T.self.init(l: …), own initializer in an extension of T
+EN: 1 own done 
+C:  1 done 
+== q03 [head]: (T)(l: …) parenthesised and T?.some(T(l:…)) and [T(l:…)]
+EN: 1 own 2 own 1 done 
+C:  1 2 own 1 done 
+== q04 [head]: false refusal: an own type with init(for:) and an implicit .init(for:), no SwiftData at all
+EN: 3 2 
+C compile error
+main.gikh:9:19: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                   `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+main.gikh:10:23: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'ווערסיע:')
+== q05 [head]: own initializer with a trailing closure and one with a default argument
+EN: 1 own closure closure 2 own int 3 done 
+C compile error
+main.gikh:5:51: error: incorrect argument label in call (have 'isStoredInMemoryOnly:_:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:_:')
+   |                        `- error: incorrect argument label in call (have 'isStoredInMemoryOnly:_:', expected 'איז־געשפּײַכלערט־אין־זכּרון־בלויז:_:')
+main.gikh:7:74: error: integer literal value '1' cannot be used as a boolean; did you mean 'true'?
+== q07 [head]: own initializer with the entry's labels plus one more, defaulted, of a more specific type
+EN: 1 own done 
+C:  1 done 
+== q09 [head]: implicit .init(l:…) where the own initializer is on an OWN type and the context is the library type
+EN: 1 mine done 
+C compile error
+main.gikh:7:108: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+   |                                                                               `- error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== q10 [head]: a metatype value: let kind = T.self; kind.init(l: …); and a generic function over a protocol with the initializer
+EN: 1 own 2 own done 
+C:  1 2 done 
+== q11 [head]: own initializer found through a protocol the program declares: T conforms, generic code calls M.init(l:)
+EN: 1 own done 
+C:  1 done 
+== q11b [head]: protocol requirement init(named:) (no entry label) witnessed by an own initializer on the library type
+EN: 1 own done 
+C:  1 own done 
+== q11c [head]: protocol requirement init(isStoredInMemoryOnly:) and NO own initializer: the library type is declared to conform
+EN: 1 done 
+C:  1 done 
+== r1 [head]: RIGHT: own initializer with labels that are no entry's (named:), beside the framework's call
+EN: 1 own 2 done 
+C:  1 own 2 done 
+== r2 [head]: RIGHT: own init(for:) on a library type WITHOUT a variadic entry (Date), and on an own type in an extension
+EN: 1 own 5 4 3 done 
+C compile error
+main.gikh:7:62: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+   |                                                              `- error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== r3 [head]: own initializer with one entry label and one REQUIRED label of its own (name:for:) on ModelContainer
+EN: 1 own x 2 done 
+C:  1 own x 2 done 
+== r4 [head]: RIGHT: own unlabelled initializer and a static factory on ModelContainer; variadic call forms T.init / SwiftData.T / Self in an extension
+EN: 1 own 2 factory 3 4 done 
+*** Terminating app due to uncaught exception 'NSUnknownKeyException', reason: 'The key '״זאַך' is not defined for this NSKnownKeysDictionary'
+*** First throw call stack:
+(
+	0   CoreFoundation                      0x0000000184cca8c0 __exceptionPreprocess + 176
+	1   libobjc.A.dylib                     0x000000018472860c objc_exception_throw + 88
+	2   CoreData                            0x000000018cbf6f68 -[NSSQLEntity entityDescription] + 0
+	3   CoreData                            0x000000018cdaf038 -[NSSQLModel _generateModelWithError:] + 480
+	4   CoreData                            0x000000018cbf60fc -[NSSQLModel initWithManagedObjectModel:configurationName:retainHashHack:brokenHashVersion:] + 552
+	5   CoreData                            0x000000018cbf470c -[NSSQLCore initWithPersistentStoreCoordinator:configurationName:URL:options:] + 1400
+	6   CoreData                            0x000000018cbf2dd8 __91-[NSPersistentStoreCoordinator addPersistentStoreWithType:configuration:URL:options:error:]_block_invoke + 3000
+	7   CoreData                            0x000000018cbf1e40 gutsOfBlockToNSPersistentStoreCoordinatorPerform + 216
+	8   libdispatch.dylib                   0x00000001849f25a0 _dispatch_client_callout + 16
+	9   libdispatch.dylib                   0x00000001849e8490 _dispatch_lane_barrier_sync_invoke_and_complete + 56
+	10  CoreData                            0x000000018cce6788 _perform + 224
+	11  CoreData                            0x000000018cbf1208 -[NSPersistentStoreCoordinator addPersistentStoreWithType:configuration:URL:options:error:] + 424
+	12  CoreData                            0x000000018cbf06e8 -[NSPersistentStoreCoordinator _doAddPersistentStoreWithDescription:privateCopy:completeOnMainThread:withHandler:] + 400
+	13  CoreData                            0x000000018cbf04fc -[NSPersistentStoreCoordinator addPersistentStoreWithDescription:completionHandler:] + 228
+	14  CoreData                            0x000000018ce177c8 -[NSPersistentContainer _loadStoreDescriptions:withCompletionHandler:] + 256
+	15  CoreData                            0x000000018cbf0004 -[NSPersistentContainer loadPersistentStoresWithCompletionHandler:] + 264
+	16  CoreData                            0x000000018ce17d64 -[NSPersistentContainer(CoreDataSPI) load:] + 236
+	17  SwiftData                           0x0000000228581710 __swift_allocate_value_buffer + 189628
+	18  SwiftData                           0x0000000228582d3c __swift_allocate_value_buffer + 195304
+	19  SwiftData                           0x0000000228583070 __swift_allocate_value_buffer + 196124
+	20  SwiftData                           0x000000022859abf8 __swift_mutable_project_boxed_opaque_existential_1 + 676
+	21  SwiftData                           0x000000022858cbf8 block_destroy_helper + 22136
+	22  SwiftData                           0x000000022858c1bc block_destroy_helper + 19516
+	23  SwiftData                           0x000000022858bec4 block_destroy_helper + 18756
+	24  mc                                  0x0000000104dc98bc $s9SwiftData14ModelContainerC5ProbeEyAcD009fdbDcrsAkCmKcfC + 452
+	25  mc                                  0x0000000104dc9140 main + 192
+	26  dyld                                0x00000001847c3e80 start + 6688
+)
+libc++abi: terminating due to uncaught exception of type NSException
+C:  1 own 
+== s1 [head]: module-qualified extension SwiftData.ModelConfiguration
+EN: 1 own done 
+C:  1 own done 
+== s2 [head]: extension inside #if, and the initializer inside #if in the extension
+EN: 1 own done 
+C:  1 own done 
+== s3 [head]: alias nested in an own type declared in ANOTHER file; extension Box.Setup
+EN: 1 own done 
+C:  1 done 
+== t01 [head]: a Foundation-only program observes the type of CGPoint.x
+EN: Double true 
+C:  CGFloat false 
+
+real	4m23.932s
+user	3m47.960s
+sys	0m33.230s
+== x01 [head]: own GENERIC init<T>(for: T) on T against the framework's variadic; T(…), T.init(…), implicit .init, T.self.init, metatype value
+EN: 1 own 2 own 3 own 4 own 5 own 6 own done 
+C compile error
+main.gikh:11:75: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+   |                                              `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+main.gikh:12:71: error: incorrect argument label in call (have 'פֿאַר:', expected 'for:')
+== x02 [head]: own init(for: Any) against the framework's variadic; five call forms
+EN: 1 own 2 own 3 own 4 own 5 own done 
+C compile error
+main.gikh:11:75: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+   |                                              `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+main.gikh:12:71: error: incorrect argument label in call (have 'פֿאַר:', expected 'for:')
+== x03 [head]: own init(for: any PersistentModel.Type) (the variadic's element type); own body calls the framework's variadic with two arguments; five call forms
+EN: 1 own 2 own 3 own 4 own 5 own 6 done 
+C compile error
+main.gikh:11:75: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+   |                                              `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+main.gikh:12:71: error: incorrect argument label in call (have 'פֿאַר:', expected 'for:')
+== x04 [head]: own VARIADIC init(for: Item.Type..., note: String = "") (cannot be forwarded)
+EN: 1 own 2 2 own 1 done 
+C:  1 own 2 2 own 1 done 
+== x05 [head]: own init(for: Other.Type) not applicable to the call; the English picks the framework's variadic in forms rule B does not recognise
+EN: 1 2 3 4 5 own done 
+C compile error
+main.gikh:10:118: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+   |                                                                                         `- error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+main.gikh:11:84: error: extra argument 'פֿאַר' in call
+== x06 [head]: protocol requirement init(isStoredInMemoryOnly: Bool) witnessed by the framework's; own init(isStoredInMemoryOnly: Int) beside it; generic call
+EN: 1 2 own 3 4 own 5 done 
+C compile error
+main.gikh:15:75: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+   |                                              `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'isStoredInMemoryOnly:')
+main.gikh:16:115: error: extra argument 'gikh_writeTheTypeNameBeforeInit_task0163' in call
+== x07 [head]: own struct Box, no library type, no SwiftData: extension init(for:) with every call form
+EN: box 1 box 2 box 3 box 4 box 5 box 6 box 7 [6, 7] box 8 box 9 box 10 box 22 box 12 box 13 done 
+C compile error
+main.gikh:13:15: error: no exact matches in call to initializer 
+   |               `- error: no exact matches in call to initializer 
+main.gikh:16:1: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+== x09 [head]: protocol extension init(for:) and a conforming own type that declares init(for:) itself; a library type conforms too
+EN: 1 Box 2 P 3 P 4 P 5 P 6 done 
+C compile error
+main.gikh:13:67: error: cannot convert value of type 'Int' to expected argument type 'any PersistentModel.Type'
+   |                                        `- error: cannot convert value of type 'Int' to expected argument type 'any PersistentModel.Type'
+main.gikh:15:75: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== x10 [head]: constrained extensions: Optional<T>, Array where Element == T, an own generic type where T == Int
+EN: 1 wrap 2 wrap 3 opt 4 opt 5 arr 6 arr 1 done 
+C compile error
+main.gikh:11:44: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                     `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+main.gikh:12:73: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== x11 [head]: failable, throwing and async own initializers with entry labels
+EN: 1 own? true 2 own throws caught 3 4 own? true 5 own! 6 done 
+C compile error
+main.gikh:17:76: error: extraneous argument label 'gikh_writeTheTypeNameBeforeInit_task0163:' in call
+   |                                               `- error: extraneous argument label 'gikh_writeTheTypeNameBeforeInit_task0163:' in call
+main.gikh:17:119: error: cannot convert value of type '״זאַך.Type' to expected argument type 'String'
+== x12 [head]: @Model class with an initializer in its extension and one in its body, both with an entry label
+EN: ext 1 ext 2 ext 3 104 ext [5] done 
+C compile error
+main.gikh:8:26: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                    `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+main.gikh:10:1: error: failed to produce diagnostic for expression; please submit a bug report (https://swift.org/contributing/#reporting-bugs)
+== x13 [head]: two extensions of T in two other files, each with an own initializer; calls in main
+EN: 1 ownA 2 ownB ownA 3 ownA 4 ownB ownA 5 done 
+C compile error
+ExtB.gikh:3:98: error: cannot convert value of type '״זאַך.Type' to expected argument type 'Other.Type'
+  |                                                                              `- error: cannot convert value of type '״זאַך.Type' to expected argument type 'Other.Type'
+== x14 [head]: parameters: inout, @autoclosure, @escaping with a default, _ with a default, unnamed _, one name only, on an own type and on T
+EN: box 24 box 27 box 26 own 5 true 3 5 own 6 true 6 7 own 7 false 3 5 7 done 
+C compile error
+main.gikh:22:57: error: cannot convert value of type 'Int' to expected argument type 'any PersistentModel.Type'
+   |                              `- error: cannot convert value of type 'Int' to expected argument type 'any PersistentModel.Type'
+== x15 [head]: attributes and isolation: @MainActor, @available, nonisolated, public, an actor's extension, a class with a subclass, an enum
+EN: actor base base enum enum main plain nonisolated own own done 
+C compile error
+main.gikh:17:28: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                     `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+main.gikh:20:65: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+== x16 [head]: a signature over several lines with comments; #line after it; a generic own with a where clause; Optional parameter (ranked below the variadic?)
+EN: 16 1 own seq 2 3 4 own seq 5 own opt done 
+C compile error
+main.gikh:23:75: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+   |                                              `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+main.gikh:24:72: error: extraneous argument label 'gikh_writeTheTypeNameBeforeInit_task0163:' in call
+== x17 [head]: ModelContainer: own convenience init(for: Item.Type) throws beside the framework's variadic throws; Schema: own init(_:version:)-labelled
+EN: 1 own 2 own 3 own2 own 4 5 own done 
+C compile error
+main.gikh:12:69: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+   |                                                `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+main.gikh:15:60: error: no exact matches in call to initializer 
+== x18 [head]: protocol with a requirement init(for:) AND a default in its extension; the library type conforms; direct, generic and implicit calls
+EN: 1 2 default 3 4 default done 
+C compile error
+main.gikh:12:75: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                                              `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+== x19 [head]: own type with init(for:) in its BODY called by implicit .init, in a program that also has an extension initializer with that label on T (false refusal under E1?)
+EN: 1 box 2 own 3 own 4 own 5 own done 
+C compile error
+main.gikh:7:29: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+   |                             `- error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'פֿאַר:')
+main.gikh:8:75: error: incorrect argument label in call (have 'gikh_writeTheTypeNameBeforeInit_task0163:', expected 'for:')
+== x20 [head]: own with an entry label and one more defaulted label of its own, Optional parameter; implicit .init
+EN: 1 own 2 own 3 own done 
+C:  1 2 own 3 own done 
+== x21 [head]: x16's lower-ranked own (two owns, one Optional) reached through T.self.init, (T)(…), a metatype value and a generic function
+EN: 1 2 3 4 5 done 
+C compile error
+main.gikh:10:71: error: incorrect argument label in call (have 'פֿאַר:', expected 'for:')
+   |                                            `- error: incorrect argument label in call (have 'פֿאַר:', expected 'for:')
+main.gikh:11:63: error: incorrect argument label in call (have 'פֿאַר:', expected 'for:')

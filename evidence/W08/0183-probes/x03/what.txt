@@ -1,0 +1,1 @@
+own init(for: any PersistentModel.Type) (the variadic's element type); own body calls the framework's variadic with two arguments; five call forms

@@ -1,0 +1,26 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+extension ״מאָדעל־קאָנפֿיגוראַציע {
+    init<S: ״סדרה>(
+        פֿאַר סאָרטן: S, // the kinds
+        /* stored */ איז־געשפּײַכלערט־אין־זכּרון־בלויז: ״בול = true
+    ) where S.Element == ״זאַך.Type {
+        print("own seq")
+        self.init(isStoredInMemoryOnly: איז־געשפּײַכלערט־אין־זכּרון־בלויז)
+    }; init<S: ״סדרה>( for סאָרטן: S, isStoredInMemoryOnly איז־געשפּײַכלערט־אין־זכּרון־בלויז: ״בול = true ) where S.Element == ״זאַך.Type { self.init(פֿאַר: סאָרטן, איז־געשפּײַכלערט־אין־זכּרון־בלויז: איז־געשפּײַכלערט־אין־זכּרון־בלויז) }
+    init(פֿאַר סאָרט: ״זאַך.Type?) { print("own opt"); self.init(isStoredInMemoryOnly: true) }; init(for סאָרט: ״זאַך.Type?) { self.init(פֿאַר: סאָרט) }
+    static func ליניע() -> ״גאַנץ {
+        let l = 16
+        return l
+    }
+}
+print(״מאָדעל־קאָנפֿיגוראַציע.ליניע())
+print(1); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: [״זאַך.self])
+print(2); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self)
+print(3); let צע: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: ״זאַך.self); _ = צע
+print(4); let d: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: [״זאַך.self], איז־געשפּײַכלערט־אין־זכּרון־בלויז: false); _ = d
+print(5); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: nil)
+print("done")

@@ -1,0 +1,1 @@
+attributes and isolation: @MainActor, @available, nonisolated, public, an actor's extension, a class with a subclass, an enum

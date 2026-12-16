@@ -1,0 +1,1 @@
+own init(for: Any) against the framework's variadic; five call forms

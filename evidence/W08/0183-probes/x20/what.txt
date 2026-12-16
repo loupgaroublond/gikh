@@ -1,0 +1,1 @@
+own with an entry label and one more defaulted label of its own, Optional parameter; implicit .init

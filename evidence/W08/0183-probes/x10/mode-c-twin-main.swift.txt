@@ -1,0 +1,16 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+struct Wrap<״טע> { var ווע: ״טע? = nil; init() {} }
+extension Wrap where ״טע == ״גאַנץ { init(פֿאַר n: ״גאַנץ) { print("wrap"); self.init(); ווע = n }; init(for n: ״גאַנץ) { self.init(פֿאַר: n) } }
+extension ״אָפּציאָנעל<״מאָדעל־קאָנפֿיגוראַציע> { init(פֿאַר סאָרט: ״זאַך.Type) { print("opt"); self = .עפּעס(״מאָדעל־קאָנפֿיגוראַציע(isStoredInMemoryOnly: true)) }; init(for סאָרט: ״זאַך.Type) { self.init(פֿאַר: סאָרט) } }
+extension ״רײע where ״עלעמענט == ״מאָדעל־קאָנפֿיגוראַציע { init(פֿאַר סאָרט: ״זאַך.Type) { print("arr"); self.init(); אָנהענגען(״מאָדעל־קאָנפֿיגוראַציע(for: סאָרט)) }; init(for סאָרט: ״זאַך.Type) { self.init(פֿאַר: סאָרט) } }
+print(1); _ = Wrap<״גאַנץ>(פֿאַר: 1)
+print(2); let w: Wrap<״גאַנץ> = .init(פֿאַר: 2); _ = w
+print(3); let o: ״מאָדעל־קאָנפֿיגוראַציע? = .init(פֿאַר: ״זאַך.self); _ = o
+print(4); _ = ״אָפּציאָנעל<״מאָדעל־קאָנפֿיגוראַציע>(פֿאַר: ״זאַך.self)
+print(5); _ = [״מאָדעל־קאָנפֿיגוראַציע](פֿאַר: ״זאַך.self)
+print(6); let a: [״מאָדעל־קאָנפֿיגוראַציע] = .init(פֿאַר: ״זאַך.self); print(a.צאָל)
+print("done")

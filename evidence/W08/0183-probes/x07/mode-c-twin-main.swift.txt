@@ -1,0 +1,20 @@
+struct Box { var n = 0 }
+protocol Made { init(פֿאַר n: ״גאַנץ) }
+extension Box {
+    init(פֿאַר n: ״גאַנץ) { print("box", n); self.init(n: n) }; init(for n: ״גאַנץ) { self.init(פֿאַר: n) }
+    static func again() -> Box { Self(פֿאַר: 8) }
+    static func again2() -> Box { Self.init(פֿאַר: 9) }
+    init(twice n: ״גאַנץ) { self.init(פֿאַר: n * 2) }
+}
+extension Box: Made {}
+func מאַכן<M: Made>(_ סאָרט: M.Type) -> M { M(פֿאַר: 10) }
+_ = Box(פֿאַר: 1)
+_ = Box.init(פֿאַר: 2)
+let b: Box = .init(פֿאַר: 3); _ = b
+_ = Box.self.init(פֿאַר: 4)
+let k = Box.self; _ = k.init(פֿאַר: 5)
+print([6, 7].מאַפּירן(Box.init(for:)).מאַפּירן(\.n))
+_ = Box.again(); _ = Box.again2(); _ = מאַכן(Box.self); _ = Box(twice: 11)
+let f: (״גאַנץ) -> Box = Box.init(for:); _ = f(12)
+let o: Box? = .init(פֿאַר: 13); _ = o
+print("done")

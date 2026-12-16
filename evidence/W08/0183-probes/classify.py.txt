@@ -1,0 +1,39 @@
+import sys
+S='$SCRATCH/'
+def parse(f):
+    d={};cur=None
+    for l in open(S+f):
+        l=l.rstrip('\n')
+        if l.startswith('== '):
+            cur=l.split()[1]; d[cur]=[l]
+        elif cur: d[cur].append(l)
+    return d
+def cls(lines):
+    # split per lib mode if present
+    parts=[];cur=[]
+    for l in lines[1:]:
+        if l.startswith('-- lib='):
+            if cur: parts.append(cur)
+            cur=[l]
+        else: cur.append(l)
+    parts.append(cur)
+    out=[]
+    for part in parts:
+        en=[l for l in part if l.startswith('EN: ')]; c=[l for l in part if l.startswith('C:  ')]
+        err=[l for l in part if 'error' in l or 'FAILED' in l]
+        tag=part[0]+' ' if part and part[0].startswith('--') else ''
+        if not en: out.append(tag+'EN-ERR'); continue
+        e=en[0][4:].strip()
+        if c:
+            cc=c[0][4:].strip()
+            out.append(tag+('right' if cc==e else 'SILENT')+' [EN '+e+'] [C '+cc+']')
+        else:
+            m=[l for l in err if 'error:' in l]
+            out.append(tag+'loud [EN '+e+'] '+(m[0].strip()[:130] if m else ' '.join(err)[:130]))
+    return out
+files=sys.argv[1:]
+ds=[parse(f) for f in files]
+for k in ds[0]:
+    print(ds[0][k][0].replace(' [head]','').replace(' [proto]',''))
+    for f,d in zip(files,ds):
+        for o in cls(d.get(k,['',''])): print('   %-6s %s'%(f.replace('results-','').replace('.log',''),o))

@@ -1,0 +1,1 @@
+own init(for: Other.Type) not applicable to the call; the English picks the framework's variadic in forms rule B does not recognise

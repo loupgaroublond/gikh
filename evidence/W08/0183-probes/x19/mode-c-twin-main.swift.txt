@@ -1,0 +1,12 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+struct Box { var n = 0; init(פֿאַר n: ״גאַנץ) { self.n = n; print("box") } }
+extension ״מאָדעל־קאָנפֿיגוראַציע { init(פֿאַר סאָרט: ״זאַך.Type?) { print("own"); self.init(isStoredInMemoryOnly: true) }; init(for סאָרט: ״זאַך.Type?) { self.init(פֿאַר: סאָרט) } }
+print(1); let b: Box = .init(פֿאַר: 3); _ = b
+print(2); let צע: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: ״זאַך.self); _ = צע
+print(3); let d: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: nil); _ = d
+print(4); let k = ״מאָדעל־קאָנפֿיגוראַציע.self; _ = k.init(פֿאַר: ״זאַך.self)
+print(5); _ = ״מאָדעל־קאָנפֿיגוראַציע.self.init(פֿאַר: ״זאַך.self)
+print("done")

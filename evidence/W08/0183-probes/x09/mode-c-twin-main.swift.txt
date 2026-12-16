@@ -1,0 +1,17 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+protocol P { init() }
+extension P { init(פֿאַר n: ״גאַנץ) { print("P"); self.init() }; init(for n: ״גאַנץ) { self.init(פֿאַר: n) } }
+struct Box: P { init() {}; init(פֿאַר n: ״גאַנץ) { print("Box") } }
+extension ״מאָדעל־קאָנפֿיגוראַציע: P { init() { self.init(isStoredInMemoryOnly: true) } }
+func g<״טע: P>(_ סאָרט: ״טע.Type) -> ״טע { ״טע(פֿאַר: 1) }
+print(1); _ = Box(פֿאַר: 1)
+print(2); _ = g(Box.self)
+print(3); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: 1)
+print(4); _ = g(״מאָדעל־קאָנפֿיגוראַציע.self)
+print(5); let צע: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: 1); _ = צע
+print(6); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self)
+print("done")

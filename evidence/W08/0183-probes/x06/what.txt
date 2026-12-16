@@ -1,0 +1,1 @@
+protocol requirement init(isStoredInMemoryOnly: Bool) witnessed by the framework's; own init(isStoredInMemoryOnly: Int) beside it; generic call

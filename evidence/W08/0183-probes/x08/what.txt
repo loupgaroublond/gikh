@@ -1,0 +1,1 @@
+hand-written Mode B: n1 plus an initializer with the LATIN label isStoredInMemoryOnly beside the Yiddish-labelled one; the twin collides: 'invalid redeclaration' and 'ambiguous use of init' from the compiler (loud)

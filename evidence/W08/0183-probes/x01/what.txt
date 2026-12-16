@@ -1,0 +1,1 @@
+own GENERIC init<T>(for: T) on T against the framework's variadic; T(…), T.init(…), implicit .init, T.self.init, metatype value

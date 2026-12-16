@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# usage: run.sh <tool: head|proto> <case>... ; EXTRA env = extra to-hybrid args
+S=$SCRATCH
+T=$1; shift
+for q in "$@"; do
+  echo "== $q [$T${EXTRA:+ $EXTRA}]: $(head -1 $S/probes/$q/what.txt 2>/dev/null)"
+  if [ -d $S/probes/$q/a/Sources/Lib ]; then
+    for lm in gikh english; do echo "-- lib=$lm"; bash $S/probes/mprobe.sh $S/copy $S/tools/gikh-$T $S/probes/$q $lm $EXTRA 2>&1 | grep -v "illegal line count"; done
+  else
+    bash $S/probes/probe.sh $S/copy $S/tools/gikh-$T $S/probes/$q $EXTRA 2>&1
+    D=$S/probes/$q/c-$T${EXTRA:+-nf}; mkdir -p $D; cp $S/probes/$q/c/*.swift $D/ 2>/dev/null
+  fi
+done

@@ -1,0 +1,60 @@
+import subprocess, shutil, os, re, sys
+S='$SCRATCH'
+SRC=S+'/proto-src/Sources/GikhCore/'; DST=S+'/copy/Sources/GikhCore/'
+F='ModeCFallbackContexts.swift'; Wr='ModeCWriter.swift'; C='CToB.swift'
+M=[
+('M01','twins only in an extension of a library type',F,'            guard !initializerLabels.isEmpty else { return }\n            func visit(','            guard !initializerLabels.isEmpty, extendedLibraryType(node) != nil else { return }\n            func visit('),
+('M02','twin only when ALL labels are entry labels',F,'            guard any else { return }','            guard any, spec.parameters.allSatisfy({ $0.label == nil || $0.english != nil }) else { return }'),
+('M03','twin on a new line',Wr,'leading: "; ", text: twinText(twin)','leading: ";\\n", text: twinText(twin)'),
+('M04','no `try` in the forwarding',Wr,'(twin.isThrowing ? "try " : "") + (twin.isAsync','"" + (twin.isAsync'),
+('M05','no `await` in the forwarding',Wr,'(twin.isAsync ? "await " : "") + "self.init("','"self.init("'),
+('M06','`inout` forwarded without `&`',Wr,'                if p.isInout { value = "&" + value }\n',''),
+('M07','`@autoclosure` forwarded without the call',Wr,'value = (p.autoclosureThrows ? "try " : "") + (p.autoclosureAsync ? "await " : "") + value + "()"','value = value + ""'),
+('M08','own variadic parameter: a twin instead of `#error`',F,'                if parameter.ellipsis != nil { spec.cannotForward = true }\n',''),
+('M09','initializers inside `#if` get no twin',F,'''                    if let ifConfig = item.decl.as(IfConfigDeclSyntax.self) {
+                        for clause in ifConfig.clauses {
+                            if case .decls(let decls)? = clause.elements { visit(decls) }
+                        }
+                    } else if let''','''                    if let'''),
+('M10','twin also when the English label equals the Yiddish',F,'''                    if let english = initializerLabels[Array(tokens[i].text.unicodeScalars)],
+                        !HebrewText.sameScalars(tokens[i].text, english)
+                    {''','''                    if let english = initializerLabels[Array(tokens[i].text.unicodeScalars)] {'''),
+('M11','twin starts at `init` (attributes and modifiers dropped)',F,'let first = node.firstToken(viewMode: .sourceAccurate), let start = index(first),','let start = index(node.initKeyword),'),
+('M12','`T.self` not recognised',F,'access.declName.baseName.tokenKind == .keyword(.`self`), let base = access.base\n            {\n                return libraryType(base)','access.declName.baseName.tokenKind == .keyword(.`self`), let base = access.base, false\n            {\n                return libraryType(base)'),
+('M13','`(T)` not recognised',F,'tuple.elements.count == 1, let only = tuple.elements.first,\n                only.label == nil','tuple.elements.count == 1, let only = tuple.elements.first,\n                only.label == nil, false'),
+('M14','`(l: T)` (a labelled tuple element) counts as the type',F,'let only = tuple.elements.first,\n                only.label == nil\n','let only = tuple.elements.first\n'),
+('M15','`T.<any member>` counts as `T.self`',F,'access.declName.baseName.tokenKind == .keyword(.`self`), let base = access.base\n            {\n                return libraryType(base)','access.declName.baseName.tokenKind != .keyword(.`init`), access.base?.is(MemberAccessExprSyntax.self) == true || access.declName.baseName.tokenKind == .keyword(.`self`), let base = access.base\n            {\n                return libraryType(base)'),
+('M16','C→B keeps the twin (its removal deleted)',C,'if entry.gikhText.isEmpty, entry.kind == .fallback, twinScalars.count > text.unicodeScalars.count,','if false, entry.gikhText.isEmpty, entry.kind == .fallback, twinScalars.count > text.unicodeScalars.count,'),
+('M17','the twin keeps the Yiddish labels',Wr,'replace[label] = p.hasSecondName ? english : english + " " + (rendered[label] ?? "")','_ = english'),
+('M18','twins for initializers in a class body too',F,'            overrides(in: node.memberBlock, superclassNamespace: namespace)\n            return .visitChildren','            overrides(in: node.memberBlock, superclassNamespace: namespace)\n            for item in node.memberBlock.members { if let i = item.decl.as(InitializerDeclSyntax.self) { twin(i) } }\n            return .visitChildren'),
+('M19','the twin is reported in another class',Wr,'text: twinText(twin), kind: .fallback, fallbackClass: FallbackClass.variadic.rawValue','text: twinText(twin), kind: .fallback, fallbackClass: FallbackClass.override.rawValue'),
+('M20','only the labels of the FIRST initializer entry count',F,'for entry in tables.variadics where entry.english.baseName == "init" {\n                for (yiddish, english) in zip','for entry in tables.variadics.filter({ $0.english.baseName == "init" }).prefix(1) {\n                for (yiddish, english) in zip'),
+('M21','one generated name for every unnamed parameter',F,'p.unnamed = i\n                    p.generated = "gikh_p\\(n)"','p.unnamed = i\n                    p.generated = "gikh_p"'),
+('M22','an unlabelled parameter `_ x` forwarded WITH a label',Wr,'arguments.append((p.label.flatMap { rendered[$0] }.map { $0 + ": " } ?? "") + value)','arguments.append(((p.label ?? p.name).flatMap { rendered[$0] }.map { $0 + ": " } ?? "") + value)'),
+('M23','the twin forwards with the ENGLISH labels (to itself)',Wr,'arguments.append((p.label.flatMap { rendered[$0] }.map { $0 + ": " } ?? "") + value)','arguments.append((p.label.flatMap { p.english ?? rendered[$0] }.map { $0 + ": " } ?? "") + value)'),
+('M24','the rejected label back: implicit `.init` refused again (first label rewritten)',F,'            if node.declName.argumentNames != nil { variadicInitializerReference(ExprSyntax(node)) }','            if node.declName.argumentNames != nil { variadicInitializerReference(ExprSyntax(node)) } else if node.base == nil, node.declName.baseName.tokenKind == .keyword(.`init`), let call = node.parent?.as(FunctionCallExprSyntax.self), let first = call.arguments.first?.label, let text = scalars(first), initializerLabels[text] != nil { rewrite(first, to: "gikh_writeTheTypeNameBeforeInit_task0163", class: .variadic) }'),
+]
+only=sys.argv[1:]
+out=open(S+'/mutations.tsv','a')
+for (mid,what,f,old,new) in M:
+    if only and mid not in only: continue
+    for g in (F,Wr,C): shutil.copy(SRC+g,DST+g)
+    s=open(SRC+f).read()
+    if s.count(old)!=1:
+        print(mid,'PATTERN COUNT',s.count(old)); out.write(f'{mid}\t{what}\tPATTERN {s.count(old)}\n'); continue
+    open(DST+f,'w').write(s.replace(old,new))
+    b=subprocess.run(['swift','build','--build-tests'],cwd=S+'/copy',capture_output=True,text=True)
+    if b.returncode!=0:
+        err=[l for l in (b.stdout+b.stderr).split('\n') if 'error:' in l][:2]
+        print(mid,'BUILD FAILED',err); out.write(f'{mid}\t{what}\tBUILD FAILED\t{err}\n'); out.flush(); continue
+    try:
+        t=subprocess.run(['swift','test','--skip-build','--filter','T0183'],cwd=S+'/copy',capture_output=True,text=True,timeout=900)
+        log=t.stdout+t.stderr
+    except subprocess.TimeoutExpired:
+        log='TIMEOUT'
+    open(f'{S}/mut-{mid}.log','w').write(log)
+    failed=sorted(set(re.findall(r'^✘ Test (\w+)\(',log,re.M)))
+    run=re.findall(r'Test run with.*',log)
+    res=f'{mid}\t{what}\t{len(failed)}\t{", ".join(failed[:6])}{" …" if len(failed)>6 else ""}\t{run[-1][:80] if run else log[-200:]}'
+    print(res); out.write(res+'\n'); out.flush()
+for g in (F,Wr,C): shutil.copy(SRC+g,DST+g)

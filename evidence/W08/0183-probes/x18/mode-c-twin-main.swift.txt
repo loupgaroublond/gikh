@@ -1,0 +1,14 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+protocol P { init(פֿאַר סאָרט: ״זאַך.Type) }
+extension P where Self == ״מאָדעל־קאָנפֿיגוראַציע { init(פֿאַר סאָרט: ״זאַך.Type) { print("default"); self.init(איז־געשפּײַכלערט־אין־זכּרון־בלויז: true) }; init(for סאָרט: ״זאַך.Type) { self.init(פֿאַר: סאָרט) } }
+extension ״מאָדעל־קאָנפֿיגוראַציע: P {}
+func g<״טע: P>(_ סאָרט: ״טע.Type) -> ״טע { ״טע(פֿאַר: ״זאַך.self) }
+print(1); _ = ״מאָדעל־קאָנפֿיגוראַציע(for: ״זאַך.self)
+print(2); _ = g(״מאָדעל־קאָנפֿיגוראַציע.self)
+print(3); let צע: ״מאָדעל־קאָנפֿיגוראַציע = .init(פֿאַר: ״זאַך.self); _ = צע
+print(4); let k: any P.Type = ״מאָדעל־קאָנפֿיגוראַציע.self; _ = k.init(פֿאַר: ״זאַך.self)
+print("done")

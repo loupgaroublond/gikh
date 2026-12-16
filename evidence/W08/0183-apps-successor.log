@@ -1,0 +1,6 @@
+# gikh to-hybrid Examples/<app>/Sources -o … --fallback-report …, the head's tool (c5959250) against the final prototype's; diff -r of Mode C and .gikhmap, cmp of the reports
+charts: identical (16 files, 36 report rows)
+cli: identical (14 files, 33 report rows)
+swiftdata: identical (20 files, 76 report rows)
+swiftui: identical (16 files, 44 report rows)
+viewer: identical (18 files, 25 report rows)

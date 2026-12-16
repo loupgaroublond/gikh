@@ -1,0 +1,387 @@
+diff -ruN a/Sources/GikhCore/CToB.swift b/Sources/GikhCore/CToB.swift
+--- a/Sources/GikhCore/CToB.swift	2026-12-02 10:33:41
++++ b/Sources/GikhCore/CToB.swift	2026-12-02 10:33:41
+@@ -119,6 +119,19 @@
+             let column = position.utf8Offset - (lineStartUTF8[position.line] ?? position.utf8Offset) + 1
+             if let index = entryAt[LineColumn(line: position.line, column: column)] {
+                 let entry = sourceMap.entries[index]
++                // Task 0183 (prototype): an inserted twin is one entry of many tokens, written
++                // after `; `. It is removed whole.
++                let twinScalars = Array(entry.swiftText.unicodeScalars)
++                if entry.gikhText.isEmpty, entry.kind == .fallback, twinScalars.count > text.unicodeScalars.count,
++                    start + twinScalars.count <= scalars.count, Array(scalars[start..<(start + twinScalars.count)]) == twinScalars,
++                    start >= 2, scalars[start - 2] == ";", scalars[start - 1] == " "
++                {
++                    used.insert(index)
++                    result.append(Replacement(range: (start - 2)..<(start + twinScalars.count), text: ""))
++                    let endUTF8 = token.positionAfterSkippingLeadingTrivia.utf8Offset + entry.swiftText.utf8.count
++                    while k + 1 < tokens.count, tokens[k + 1].positionAfterSkippingLeadingTrivia.utf8Offset < endUTF8 { k += 1 }
++                    continue
++                }
+                 guard HebrewText.sameScalars(entry.swiftText, text) else { throw .sourceMapMismatch(entry) }
+                 used.insert(index)
+                 var range = start..<end
+diff -ruN a/Sources/GikhCore/ModeCFallbackContexts.swift b/Sources/GikhCore/ModeCFallbackContexts.swift
+--- a/Sources/GikhCore/ModeCFallbackContexts.swift	2026-12-02 10:33:41
++++ b/Sources/GikhCore/ModeCFallbackContexts.swift	2026-12-02 10:33:41
+@@ -37,15 +37,12 @@
+         var plan = ModeCPlan()
+         plan.rewrites = visitor.rewrites
+         plan.before = visitor.insertions
++        plan.twins = visitor.twinSpecs
+         return plan
+     }
+ 
+     typealias Scalars = [Unicode.Scalar]
+ 
+-    /// The label B→C writes for the first label of an implicit `.init(…)` it refuses (task 0163):
+-    /// no initializer has it, so the compiler rejects the call, and its text says what to do.
+-    static let refusedImplicitInitializer = "gikh_writeTheTypeNameBeforeInit_task0163"
+-
+     /// The manifest and the variadic table, indexed for the three rules.
+     struct Tables {
+         /// A Yiddish type name (`״בליק`) → the namespaces of the manifest types with that name.
+@@ -248,6 +245,13 @@
+         var rewrites: [Int: TreeRules.Rewrite] = [:]
+         /// Word token index → the English label inserted before it.
+         var insertions: [Int: [ModeCPlan.Insertion]] = [:]
++        /// Token index of an initializer's closing brace → its twin (task 0183).
++        var twinSpecs: [Int: ModeCPlan.Twin] = [:]
++        lazy var tokenAtOutputStart: [Int: Int] = {
++            var result: [Int: Int] = [:]
++            for (i, token) in tokens.enumerated() where !token.outputUTF8Range.isEmpty { result[token.outputUTF8Range.lowerBound] = i }
++            return result
++        }()
+         init(
+             tokens: [ModeBToken], wordAtOutputStart: [Int: Int], tables: Tables, own: OwnDeclarations,
+             declared: Set<Scalars>
+@@ -290,41 +294,104 @@
+ 
+         override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
+             overrides(in: node.memberBlock, superclassNamespace: nil)
+-            ownVariadicInitializers(node)
++            twins(node)
+             return .visitChildren
+         }
+ 
+-        /// `extension ״ט { init(l1 …) }` (task 0163, D-0126): an initializer the program declares in
+-        /// an extension of the one library type of that name, that writes at least one label and
+-        /// all of whose labels are those of a variadic entry of that type's initializer (the
+-        /// condition `variadicInitializer` puts on a call), gets the English labels that rule
+-        /// writes at its calls. So a call chooses between it and the type's originals as its
+-        /// English twin does. The first entry in order wins, as at the call. With a separate
+-        /// internal name the label is replaced; without one the English label is inserted and the
+-        /// Yiddish word stays as the internal name (as the `override` rule does, D-0085).
+-        private func ownVariadicInitializers(_ node: ExtensionDeclSyntax) {
+-            guard !tables.variadics.isEmpty, let namespace = extendedLibraryType(node) else { return }
+-            for member in FallbackContextRules.members(of: node.memberBlock, modeB: modeB)
+-            where member.kind == .initializer && !member.overrides {
+-                let labelled = member.parameters.filter { $0.first != nil }
+-                guard let english = variadicInitializerLabels(namespace, labelled.compactMap(\.first)) else { continue }
+-                for (parameter, (token, label)) in zip(labelled, english) {
+-                    guard let index = wordAtOutputStart[token.positionAfterSkippingLeadingTrivia.utf8Offset],
+-                        !HebrewText.sameScalars(tokens[index].text, label)
+-                    else { continue }
+-                    if parameter.hasSecondName {
+-                        rewrite(token, to: label, class: .variadic)
+-                    } else {
+-                        insertions[index] = [
+-                            ModeCPlan.Insertion(
+-                                text: label, kind: .fallback, trailing: " ",
+-                                fallbackClass: FallbackClass.variadic.rawValue, task: tables.tasks[.variadic] ?? "")
+-                        ]
++        /// Task 0183 (prototype): the English-labelled twin. For every initializer declared directly
++        /// in an extension, of anything, any of whose labels is a Yiddish label of any variadic
++        /// initializer entry, the writer adds a twin after the declaration's closing brace.
++        private func twins(_ node: ExtensionDeclSyntax) {
++            guard !initializerLabels.isEmpty else { return }
++            func visit(_ items: MemberBlockItemListSyntax) {
++                for item in items {
++                    if let ifConfig = item.decl.as(IfConfigDeclSyntax.self) {
++                        for clause in ifConfig.clauses {
++                            if case .decls(let decls)? = clause.elements { visit(decls) }
++                        }
++                    } else if let initializer = item.decl.as(InitializerDeclSyntax.self) {
++                        twin(initializer)
+                     }
+                 }
+             }
++            visit(node.memberBlock.members)
+         }
+ 
++        /// Yiddish label → English label, over every variadic initializer entry; the first wins.
++        private lazy var initializerLabels: [Scalars: String] = {
++            var result: [Scalars: String] = [:]
++            for entry in tables.variadics where entry.english.baseName == "init" {
++                for (yiddish, english) in zip(entry.yiddish.argumentLabels ?? [], entry.english.argumentLabels ?? [])
++                where english != "_" && yiddish != "_" {
++                    let key = Array(yiddish.unicodeScalars)
++                    if result[key] == nil { result[key] = english }
++                }
++            }
++            return result
++        }()
++
++        private func index(_ token: TokenSyntax) -> Int? { tokenAtOutputStart[token.positionAfterSkippingLeadingTrivia.utf8Offset] }
++
++        private func twin(_ node: InitializerDeclSyntax) {
++            guard let body = node.body, let first = node.firstToken(viewMode: .sourceAccurate), let start = index(first),
++                let open = index(body.leftBrace), let close = index(body.rightBrace)
++            else { return }
++            var spec = ModeCPlan.Twin(start: start, bodyOpen: open)
++            var any = false
++            for (n, parameter) in node.signature.parameterClause.parameters.enumerated() {
++                var p = ModeCPlan.Twin.Parameter()
++                if parameter.firstName.tokenKind != .wildcard {
++                    guard let i = index(parameter.firstName) else { return }
++                    p.label = i
++                    if let english = initializerLabels[Array(tokens[i].text.unicodeScalars)],
++                        !HebrewText.sameScalars(tokens[i].text, english)
++                    {
++                        p.english = english
++                        any = true
++                    }
++                }
++                if let second = parameter.secondName {
++                    guard let i = index(second) else { return }
++                    if second.tokenKind == .wildcard { p.unnamed = i; p.generated = "gikh_p\(n)" } else { p.name = i }
++                    p.hasSecondName = true
++                } else if parameter.firstName.tokenKind == .wildcard {
++                    guard let i = index(parameter.firstName) else { return }
++                    p.unnamed = i
++                    p.generated = "gikh_p\(n)"
++                } else {
++                    p.name = p.label
++                }
++                if parameter.ellipsis != nil { spec.cannotForward = true }
++                var type = parameter.type
++                if let attributed = type.as(AttributedTypeSyntax.self) {
++                    for specifier in attributed.specifiers {
++                        if case .simpleTypeSpecifier(let simple) = specifier, simple.specifier.tokenKind == .keyword(.inout) {
++                            p.isInout = true
++                        }
++                    }
++                    for attribute in attributed.attributes {
++                        if case .attribute(let a) = attribute, let name = a.attributeName.firstToken(viewMode: .sourceAccurate),
++                            let i = index(name)
++                        {
++                            p.attributeNames.append(i)
++                        }
++                    }
++                    type = attributed.baseType
++                }
++                if let function = type.as(FunctionTypeSyntax.self) {
++                    p.autoclosureThrows = function.effectSpecifiers?.throwsClause != nil
++                    p.autoclosureAsync = function.effectSpecifiers?.asyncSpecifier != nil
++                }
++                if type.is(PackExpansionTypeSyntax.self) { p.isPack = true }
++                spec.parameters.append(p)
++            }
++            guard any else { return }
++            spec.isThrowing = node.signature.effectSpecifiers?.throwsClause != nil
++            spec.isAsync = node.signature.effectSpecifiers?.asyncSpecifier != nil
++            spec.task = tables.tasks[.variadic] ?? ""
++            twinSpecs[close] = spec
++        }
++
+         /// The namespace of the library type an extension extends: `extension ״ט` (a name the
+         /// program does not declare) or `extension ״מ.״ט` (`״מ` a library module), when exactly
+         /// one library type has that name.
+@@ -371,7 +438,18 @@
+         }
+ 
+         /// The library type an expression names: `״ט`, `״מ.״ט`, or `Self` in an extension of one.
++        /// Also `T.self` and `(T)`, `T` any of these forms (task 0183, D-0139 point 2).
+         private func libraryType(_ expression: ExprSyntax) -> String? {
++            if let tuple = expression.as(TupleExprSyntax.self), tuple.elements.count == 1, let only = tuple.elements.first,
++                only.label == nil
++            {
++                return libraryType(only.expression)
++            }
++            if let access = expression.as(MemberAccessExprSyntax.self), access.declName.argumentNames == nil,
++                access.declName.baseName.tokenKind == .keyword(.`self`), let base = access.base
++            {
++                return libraryType(base)
++            }
+             if let reference = expression.as(DeclReferenceExprSyntax.self), reference.argumentNames == nil {
+                 if reference.baseName.tokenKind == .keyword(.Self) { return enclosingLibraryType(reference) }
+                 return libraryType(reference.baseName)
+@@ -428,46 +506,10 @@
+         }
+ 
+         override func visit(_ node: MemberAccessExprSyntax) -> SyntaxVisitorContinueKind {
+-            if let names = node.declName.argumentNames {
+-                variadicInitializerReference(ExprSyntax(node))
+-                implicitInitializer(node, labels: names.arguments.map(\.name).filter { $0.tokenKind != .wildcard })
+-            } else if let call = node.parent?.as(FunctionCallExprSyntax.self), call.calledExpression.id == node.id {
+-                implicitInitializer(node, labels: call.arguments.compactMap { $0.label })
+-            }
++            if node.declName.argumentNames != nil { variadicInitializerReference(ExprSyntax(node)) }
+             return .visitChildren
+         }
+ 
+-        /// Per variadic entry of an initializer: whether the program (this file, or the target by
+-        /// its facts) declares an initializer that writes a label and all of whose labels are the
+-        /// entry's. By labels, not by type: the facts do not say where an initializer stands.
+-        private lazy var entriesWithOwnInitializer: [Bool] = tables.variadics.map { entry in
+-            guard entry.english.baseName == "init" else { return false }
+-            let yiddish = entry.yiddish.argumentLabels ?? []
+-            return own.memberSignatures.contains { key in
+-                guard key.kind == .initializer else { return false }
+-                let labels = String(String.UnicodeScalarView(key.signature)).dropFirst().dropLast()
+-                    .split(separator: ":").filter { $0 != "_" }
+-                return !labels.isEmpty
+-                    && labels.allSatisfy { label in yiddish.contains { HebrewText.sameScalars($0, String(label)) } }
+-            }
+-        }
+-
+-        /// `.init(l1: …)` and `.init(l1:)` with no type written (task 0163): when its labels are all
+-        /// those of a variadic entry whose labels an own initializer has too, the call may mean
+-        /// that initializer, which `ownVariadicInitializers` writes in English when it extends the
+-        /// library type, or another type's. Syntax cannot tell which, so the call is refused: its
+-        /// first label is written as `refusedImplicitInitializer`, a label no initializer has, and
+-        /// the compiler reports the call at its line. (An error of B→C's own would be a new
+-        /// `BToCError` case, which the locked `fp(_: BToCError)` of the tests does not allow.)
+-        private func implicitInitializer(_ node: MemberAccessExprSyntax, labels: [TokenSyntax]) {
+-            guard node.base == nil, node.declName.baseName.tokenKind == .keyword(.`init`), let first = labels.first
+-            else { return }
+-            for (entry, hasOwn) in zip(tables.variadics, entriesWithOwnInitializer)
+-            where hasOwn && englishLabels(of: entry, for: labels) != nil {
+-                rewrite(first, to: FallbackContextRules.refusedImplicitInitializer, class: .variadic)
+-                return
+-            }
+-        }
+         private func overrides(in block: MemberBlockSyntax, superclassNamespace: String?) {
+             guard !tables.overrides.isEmpty else { return }
+             for member in FallbackContextRules.members(of: block, modeB: modeB) where member.overrides {
+diff -ruN a/Sources/GikhCore/ModeCWriter.swift b/Sources/GikhCore/ModeCWriter.swift
+--- a/Sources/GikhCore/ModeCWriter.swift	2026-12-02 10:33:41
++++ b/Sources/GikhCore/ModeCWriter.swift	2026-12-02 10:33:41
+@@ -68,6 +68,42 @@
+             emit(insertion.trailing, kind: nil, at: at, gikhText: "")
+         }
+ 
++        var rendered: [Int: String] = [:]
++        /// The twin's text: the signature as written in Mode C with the entry labels in English,
++        /// on one line, and a body that forwards to the declaration.
++        func twinText(_ twin: ModeCPlan.Twin) -> String {
++            if twin.cannotForward {
++                return "#error(\"gikh: this initializer has a variadic parameter and an argument label of a variadic initializer of the library; Gikh cannot write its English-labelled twin: give it another label or make it a static factory\")"
++            }
++            var replace: [Int: String] = [:]
++            var arguments: [String] = []
++            for p in twin.parameters {
++                if let label = p.label, let english = p.english {
++                    replace[label] = p.hasSecondName ? english : english + " " + (rendered[label] ?? "")
++                }
++                if let unnamed = p.unnamed {
++                    replace[unnamed] = p.hasSecondName ? p.generated : "_ " + p.generated
++                }
++                var value = p.name.flatMap { rendered[$0] } ?? p.generated
++                if p.isInout { value = "&" + value }
++                if p.attributeNames.contains(where: { rendered[$0] == "autoclosure" }) { value = (p.autoclosureThrows ? "try " : "") + (p.autoclosureAsync ? "await " : "") + value + "()" }
++                if p.isPack { value = "repeat each " + value }
++                arguments.append((p.label.flatMap { rendered[$0] }.map { $0 + ": " } ?? "") + value)
++            }
++            var signature = ""
++            for i in twin.start..<twin.bodyOpen {
++                switch tokens[i].kind {
++                case .marker: continue
++                case .whitespace, .newline, .lineComment, .blockComment:
++                    if !signature.hasSuffix(" ") { signature += " " }
++                default: signature += replace[i] ?? rendered[i] ?? ""
++                }
++            }
++            if !signature.hasSuffix(" ") { signature += " " }
++            return signature + "{ " + (twin.isThrowing ? "try " : "") + (twin.isAsync ? "await " : "") + "self.init("
++                + arguments.joined(separator: ", ") + ") }"
++        }
++
+         for (index, token) in tokens.enumerated() {
+             if token.kind == .marker { continue }
+             for insertion in plan.before[index] ?? [] { insert(insertion, at: token.range.start, before: token.text) }
+@@ -97,6 +133,14 @@
+                 kind = .text
+             }
+             emit(output, kind: kind, at: token.range.start, gikhText: token.text)
++            rendered[index] = output
++            if let twin = plan.twins[index] {
++                insert(
++                    ModeCPlan.Insertion(
++                        leading: "; ", text: twinText(twin), kind: .fallback, fallbackClass: FallbackClass.variadic.rawValue,
++                        task: twin.task),
++                    at: token.range.end, before: "")
++            }
+             for insertion in plan.after[index] ?? [] { insert(insertion, at: token.range.end, before: "") }
+         }
+         return ModeCFile(text: text, sourceMap: SourceMap(gikhPath: gikhPath, entries: entries), fallbacks: uses)
+@@ -424,11 +468,46 @@
+     /// Token index → the tokens inserted directly after it.
+     var after: [Int: [Insertion]] = [:]
+ 
++    /// Token index of an initializer's closing brace → the English-labelled twin written after it
++    /// (task 0183, prototype).
++    var twins: [Int: Twin] = [:]
++
++    struct Twin {
++        struct Parameter {
++            /// Token index of the first name when it is a label (not `_`).
++            var label: Int?
++            /// The English label, when the first name is a label of a variadic initializer entry.
++            var english: String?
++            var hasSecondName = false
++            /// Token index of the internal name.
++            var name: Int?
++            /// Token index of a `_` that stands where the internal name would; `generated` replaces it.
++            var unnamed: Int?
++            var generated = ""
++            var isInout = false
++            /// Token indexes of the attribute names of the parameter's type (`autoclosure` is read from the Mode C text).
++            var attributeNames: [Int] = []
++            var autoclosureThrows = false
++            var autoclosureAsync = false
++            var isPack = false
++        }
++        /// First token of the declaration (attributes and modifiers included); the body's `{`.
++        var start: Int
++        var bodyOpen: Int
++        var parameters: [Parameter] = []
++        var isThrowing = false
++        var isAsync = false
++        /// An own variadic parameter: Swift cannot forward it.
++        var cannotForward = false
++        var task = ""
++    }
++
+     /// Adds `other`; a token an earlier rule rewrote or inserted at keeps the earlier rule's.
+     mutating func merge(_ other: ModeCPlan) {
+         rewrites.merge(other.rewrites) { earlier, _ in earlier }
+         before.merge(other.before) { earlier, _ in earlier }
+         after.merge(other.after) { earlier, _ in earlier }
++        twins.merge(other.twins) { earlier, _ in earlier }
+     }
+ 
+     mutating func rewrite(_ index: Int, to english: String, in file: ModeCRuleFile, fallbackClass: String, task: String) {
+diff -ruN a/docs/b-to-c.md b/docs/b-to-c.md
+--- a/docs/b-to-c.md	2026-12-02 10:33:41
++++ b/docs/b-to-c.md	2026-12-02 10:33:41
+@@ -441,16 +441,9 @@
+   the same with `--no-target-facts`. An own initializer with a label the entry lacks stays
+   Yiddish, and so does a call with that label.
+ - **An implicit `.init(l1: …)`** (no type written; also the reference `.init(l1:)`) cannot be
+-  attributed to a type from syntax. It is left alone, and reaches the wrappers, unless the
+-  program (this file, or with the prepass any file of the target: `TargetFacts.ownMembers`)
+-  declares an initializer that writes a label and all of whose labels are those of a variadic
+-  initializer entry, and the call's labels are all labels of that same entry. Then the call may
+-  mean the own initializer, now English, and B→C refuses it: the first label is written as
+-  `gikh_writeTheTypeNameBeforeInit_task0163` (class `variadic`), which no initializer has, so the
+-  compiler rejects the call at its `.gikh` line. Write the type's name (`״ט.init(…)`, `״ט(…)`). The
+-  test is by labels, not by type (the facts do not say where an initializer stands), so an own
+-  type's initializer with such labels refuses an implicit `.init` of them too: a false refusal,
+-  never a silent difference.
++  attributed to a type from syntax. It is left alone, and reaches the wrappers and the program's
++  own initializers as written (task 0183, D-0139; the refusal of D-0131 is gone). PROTOTYPE TEXT:
++  the implementer of task 0183 rewrites this section for the twin.
+ - **Limits, each a silent difference** (task 0167): the extension written on an own typealias of
+   the library type (`typealias Setup = ״ט; extension Setup { init… }`), called through the type's
+   name; an initializer with those labels declared on the type by another module the target

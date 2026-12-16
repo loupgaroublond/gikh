@@ -1,0 +1,23 @@
+== q01 [proto2]: T.self.init(l: …), own initializer in an extension of T
+EN: 1 own done 
+C:  1 own done 
+== q03 [proto2]: (T)(l: …) parenthesised and T?.some(T(l:…)) and [T(l:…)]
+EN: 1 own 2 own 1 done 
+C:  1 own 2 own 1 done 
+== x21 [proto2]: x16's lower-ranked own (two owns, one Optional) reached through T.self.init, (T)(…), a metatype value and a generic function
+EN: 1 2 3 4 5 done 
+C:  1 2 3 4 own opt 5 own opt done 
+== x04 [proto2]: own VARIADIC init(for: Item.Type..., note: String = "") (cannot be forwarded)
+EN: 1 own 2 2 own 1 done 
+C compile error
+main.gikh:7:169: error: gikh: this initializer has a variadic parameter and an argument label of a variadic initializer of the library; Gikh cannot write its English-labelled twin: give it another label or make it a static factory
+   |                                                                                                                                  `- error: gikh: this initializer has a variadic parameter and an argument label of a variadic initializer of the library; Gikh cannot write its English-labelled twin: give it another label or make it a static factory
+== h01 [proto2]: extension of a LIBRARY protocol, where Self == T
+EN: 1 2 3 done 
+C:  1 2 3 own done 
+== x16 [proto2]: a signature over several lines with comments; #line after it; a generic own with a where clause; Optional parameter (ranked below the variadic?)
+EN: 16 1 own seq 2 3 4 own seq 5 own opt done 
+C:  16 1 own seq 2 3 own opt 4 own seq 5 own opt done 
+== x18 [proto2]: protocol with a requirement init(for:) AND a default in its extension; the library type conforms; direct, generic and implicit calls
+EN: 1 2 default 3 4 default done 
+C:  1 2 default 3 default 4 default done 

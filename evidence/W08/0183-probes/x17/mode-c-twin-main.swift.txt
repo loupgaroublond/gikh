@@ -1,0 +1,16 @@
+import _יסוד
+import _גיך_דאַטן
+
+@Model final class ״זאַך { var n: ״גאַנץ = 0; init() {} }
+@Model final class Other { var n: ״גאַנץ = 0; init() {} }
+struct ״אָפּשטעלן: ״טעות {}
+extension ״מאָדעל־באַהעלטער {
+    convenience init(פֿאַר סאָרט: ״זאַך.Type) throws { print("own"); throw ״אָפּשטעלן() }; convenience init(for סאָרט: ״זאַך.Type) throws { try self.init(פֿאַר: סאָרט) }
+    convenience init(פֿאַר סאָרט: Other.Type, קאָנפֿיגוראַציעס: ״גאַנץ) throws { print("own2"); try self.init(for: ״זאַך.self) }; convenience init(for סאָרט: Other.Type, configurations קאָנפֿיגוראַציעס: ״גאַנץ) throws { try self.init(פֿאַר: סאָרט, קאָנפֿיגוראַציעס: קאָנפֿיגוראַציעס) }
+}
+print(1); _ = try? ״מאָדעל־באַהעלטער(for: ״זאַך.self)
+print(2); let צע: ״מאָדעל־באַהעלטער? = try? .init(פֿאַר: ״זאַך.self); _ = צע
+print(3); _ = try? ״מאָדעל־באַהעלטער(for: Other.self, configurations: 1)
+print(4); let later = { try ״מאָדעל־באַהעלטער(for: Other.self, ״זאַך.self, configurations: ״מאָדעל־קאָנפֿיגוראַציע(isStoredInMemoryOnly: true)) }; _ = later
+print(5); _ = try? ״מאָדעל־באַהעלטער.self.init(פֿאַר: ״זאַך.self)
+print("done")

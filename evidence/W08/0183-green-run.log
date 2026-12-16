@@ -1,0 +1,203 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 5]
+[3 / 23] ״גיך
+Build complete! (1.05 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite T0183_5_ToolAndRemovals started.
+◇ Suite T0183_2_CallForms started.
+◇ Test theRejectedLabelIsGoneFromTheSourcesAndTheDocuments() started.
+◇ Suite T0183_3_Meaning started.
+◇ Test modeCHasTheTwinOnTheClosingBracesLineAndNoLineMore() started.
+◇ Test theFallbackReportHasOneRowPerTwin() started.
+◇ Test theOwnInitializerIsNotRewrittenAndItsCallIsInEnglish() started.
+◇ Test theFormsRuleBHadAreKept() started.
+◇ Test anImplicitInitIsLeftAloneWhateverTheProgramDeclares() started.
+◇ Suite T0183_1_TwinText started.
+◇ Test verifyFindsNoProblemInAFileWithATwin() started.
+◇ Test selfInAnExtensionOfTheTypeIsKept() started.
+◇ Suite T0183_4_Limits started.
+◇ Suite T0183_3_MeaningOwnTypes started.
+◇ Test theTypeDotSelfDotInit() started.
+◇ Test theNewFormsOnWhatDoesNotNameTheLibraryTypeAreLeftAlone() started.
+◇ Test theTypeInParentheses() started.
+◇ Test control_anOwnInitializerWithAnEntryLabelAndALabelOfItsOwn() started.
+◇ Test aThrowingInitializerIsForwardedWithTry() started.
+◇ Test aDeclarationOnOneLineWithItsExtension() started.
+◇ Test aSignatureOverSeveralLinesGivesATwinOnOneLineAfterTheClosingBrace() started.
+◇ Test aVariadicParameterWithoutAnEntryLabelIsLeftAlone() started.
+◇ Test anAsyncInitializerIsForwardedWithAwait() started.
+◇ Test theRuleDoesNotLookAtWhatIsExtended() started.
+◇ Test limit_implicitInitWithAnOwnInitializerInAnExtensionOfALibraryProtocol() started.
+◇ Test anInitializerInsideIfConfigInAnExtensionHasATwin() started.
+◇ Test noTwinWhenTheEnglishLabelsEqualTheYiddishOnes() started.
+◇ Test anInoutParameterIsForwardedWithAnAmpersand() started.
+◇ Test aSingleNameBecomesTheInternalNameOfTheTwinAndOtherLabelsAreUnchanged() started.
+◇ Test noTwinForAnInitializerInATypesBody() started.
+◇ Test anAutoclosureParameterIsForwardedAsACall() started.
+◇ Test theTwinIsOneInsertedFallbackEntryAndOneFallbackUseOfClassVariadic() started.
+◇ Test noTwinWithoutALabelOfAnEntry() started.
+◇ Test noTwinWithoutVariadicInitializerEntries() started.
+◇ Test everythingAtOnce() started.
+◇ Test cToBRemovesTheTwinAndItsSeparator() started.
+◇ Test aLabelOfAnyEntryCountsAndEveryEntryLabelIsWrittenInEnglish() started.
+◇ Test theDeclarationKeepsItsYiddishLabelsAndTheTwinFollowsOnTheSameLine() started.
+◇ Test attributesModifiersGenericsDefaultsAndTheWhereClauseAreCarried() started.
+◇ Test unlabelledAndUnnamedParametersAreForwarded() started.
+◇ Test anOwnVariadicParameterGivesAnErrorDirectiveInTheTwinsPlace() started.
+◇ Test anOwnTypeWithTheInitializerInItsBodyCalledImplicitly() started.
+✔ Test theOwnInitializerIsNotRewrittenAndItsCallIsInEnglish() passed after 0.147 seconds.
+✔ Test theRejectedLabelIsGoneFromTheSourcesAndTheDocuments() passed after 0.288 seconds.
+✔ Test anImplicitInitIsLeftAloneWhateverTheProgramDeclares() passed after 0.441 seconds.
+✔ Test selfInAnExtensionOfTheTypeIsKept() passed after 0.441 seconds.
+✔ Test aDeclarationOnOneLineWithItsExtension() passed after 0.441 seconds.
+✔ Test aSignatureOverSeveralLinesGivesATwinOnOneLineAfterTheClosingBrace() passed after 0.376 seconds.
+✔ Test theTypeDotSelfDotInit() passed after 0.441 seconds.
+✔ Test aThrowingInitializerIsForwardedWithTry() passed after 0.441 seconds.
+✔ Test aVariadicParameterWithoutAnEntryLabelIsLeftAlone() passed after 0.376 seconds.
+✔ Test theFormsRuleBHadAreKept() passed after 0.441 seconds.
+✔ Test anAsyncInitializerIsForwardedWithAwait() passed after 0.376 seconds.
+✔ Test anInitializerInsideIfConfigInAnExtensionHasATwin() passed after 0.376 seconds.
+✔ Test theTypeInParentheses() passed after 0.441 seconds.
+✔ Test noTwinWhenTheEnglishLabelsEqualTheYiddishOnes() passed after 0.376 seconds.
+✔ Test anInoutParameterIsForwardedWithAnAmpersand() passed after 0.376 seconds.
+✔ Test aSingleNameBecomesTheInternalNameOfTheTwinAndOtherLabelsAreUnchanged() passed after 0.376 seconds.
+✔ Test theTwinIsOneInsertedFallbackEntryAndOneFallbackUseOfClassVariadic() passed after 0.363 seconds.
+✔ Test anAutoclosureParameterIsForwardedAsACall() passed after 0.376 seconds.
+✔ Test noTwinWithoutVariadicInitializerEntries() passed after 0.363 seconds.
+✔ Test theNewFormsOnWhatDoesNotNameTheLibraryTypeAreLeftAlone() passed after 0.441 seconds.
+✔ Test noTwinWithoutALabelOfAnEntry() passed after 0.363 seconds.
+✔ Test everythingAtOnce() passed after 0.363 seconds.
+✔ Test aLabelOfAnyEntryCountsAndEveryEntryLabelIsWrittenInEnglish() passed after 0.363 seconds.
+✔ Test cToBRemovesTheTwinAndItsSeparator() passed after 0.363 seconds.
+✔ Test theDeclarationKeepsItsYiddishLabelsAndTheTwinFollowsOnTheSameLine() passed after 0.363 seconds.
+✔ Test noTwinForAnInitializerInATypesBody() passed after 0.376 seconds.
+✔ Test attributesModifiersGenericsDefaultsAndTheWhereClauseAreCarried() passed after 0.363 seconds.
+✔ Suite T0183_2_CallForms passed after 0.441 seconds.
+✔ Test unlabelledAndUnnamedParametersAreForwarded() passed after 0.369 seconds.
+✔ Test anOwnVariadicParameterGivesAnErrorDirectiveInTheTwinsPlace() passed after 0.371 seconds.
+✔ Test theRuleDoesNotLookAtWhatIsExtended() passed after 0.405 seconds.
+✔ Suite T0183_1_TwinText passed after 0.470 seconds.
+✔ Test modeCHasTheTwinOnTheClosingBracesLineAndNoLineMore() passed after 1.124 seconds.
+✔ Test theFallbackReportHasOneRowPerTwin() passed after 1.124 seconds.
+✔ Test anOwnTypeWithTheInitializerInItsBodyCalledImplicitly() passed after 1.781 seconds.
+◇ Test anOwnTypeWithTheInitializerInAnExtensionAndEveryCallForm() started.
+✔ Test control_anOwnInitializerWithAnEntryLabelAndALabelOfItsOwn() passed after 2.020 seconds.
+◇ Test theTypeDotSelfDotInit() started.
+━ Test limit_implicitInitWithAnOwnInitializerInAnExtensionOfALibraryProtocol() recorded a known issue at T0183_4_Limits.swift:40:29: Expectation failed: outcome == .printed(english)
+↳ documented limit of D-0139 point 4: limit-h01-library-protocol-extension
+↳ outcome == .printed(english) → false
+↳   outcome → printed "1 2 3 own done"
+↳     printed → "1 2 3 own done"
+↳   .printed(english) → printed "1 2 3 done"
+↳     printed → "1 2 3 done"
+━ Test limit_implicitInitWithAnOwnInitializerInAnExtensionOfALibraryProtocol() passed after 2.224 seconds with 1 known issue.
+◇ Test limit_implicitInitWithALowerRankedOwnInitializer() started.
+✔ Test anOwnTypeWithTheInitializerInAnExtensionAndEveryCallForm() passed after 1.530 seconds.
+◇ Test anOwnBodyInitializerBesideAnExtensionInitializerOfTheLibraryType() started.
+✔ Test verifyFindsNoProblemInAFileWithATwin() passed after 3.920 seconds.
+✔ Suite T0183_5_ToolAndRemovals passed after 3.920 seconds.
+✔ Test theTypeDotSelfDotInit() passed after 2.011 seconds.
+◇ Test theTypeInParentheses() started.
+━ Test limit_implicitInitWithALowerRankedOwnInitializer() recorded a known issue at T0183_4_Limits.swift:47:29: Expectation failed: outcome == .printed(english)
+↳ documented limit of D-0139 point 4: limit-x16-lower-ranked-own
+↳ outcome == .printed(english) → false
+↳   outcome → printed "16 1 own seq 2 3 own opt 4 own seq 5 own opt done"
+↳     printed → "16 1 own seq 2 3 own opt 4 own seq 5 own opt done"
+↳   .printed(english) → printed "16 1 own seq 2 3 4 own seq 5 own opt done"
+↳     printed → "16 1 own seq 2 3 4 own seq 5 own opt done"
+━ Test limit_implicitInitWithALowerRankedOwnInitializer() passed after 2.296 seconds with 1 known issue.
+◇ Test limit_implicitInitWithARequirementAndItsDefault() started.
+✔ Test anOwnBodyInitializerBesideAnExtensionInitializerOfTheLibraryType() passed after 2.185 seconds.
+◇ Test failableThrowingAndAsyncInitializers() started.
+✔ Test theTypeInParentheses() passed after 1.927 seconds.
+◇ Test aMetatypeValue() started.
+━ Test limit_implicitInitWithARequirementAndItsDefault() recorded a known issue at T0183_4_Limits.swift:55:29: Expectation failed: outcome == .printed(english)
+↳ documented limit of D-0139 point 4: limit-x18-requirement-default
+↳ outcome == .printed(english) → false
+↳   outcome → printed "1 2 default 3 default 4 default done"
+↳     printed → "1 2 default 3 default 4 default done"
+↳   .printed(english) → printed "1 2 default 3 4 default done"
+↳     printed → "1 2 default 3 4 default done"
+━ Test limit_implicitInitWithARequirementAndItsDefault() passed after 2.090 seconds with 1 known issue.
+◇ Test limit_aMetatypeValueAndAnImplicitInitWithALowerRankedOwnInitializer() started.
+✔ Test aMetatypeValue() passed after 1.877 seconds.
+◇ Test aProtocolWitness() started.
+✔ Test failableThrowingAndAsyncInitializers() passed after 2.275 seconds.
+◇ Test parametersOfEveryKind() started.
+━ Test limit_aMetatypeValueAndAnImplicitInitWithALowerRankedOwnInitializer() recorded a known issue at T0183_4_Limits.swift:63:29: Expectation failed: outcome == .printed(english)
+↳ documented limit of D-0139 point 4: limit-x21-unrecognised-forms
+↳ outcome == .printed(english) → false
+↳   outcome → printed "1 2 3 4 own opt 5 own opt done"
+↳     printed → "1 2 3 4 own opt 5 own opt done"
+↳   .printed(english) → printed "1 2 3 4 5 done"
+↳     printed → "1 2 3 4 5 done"
+━ Test limit_aMetatypeValueAndAnImplicitInitWithALowerRankedOwnInitializer() passed after 2.038 seconds with 1 known issue.
+◇ Test limit_anInitializerDeclaredByAnEnglishModule() started.
+✔ Test aProtocolWitness() passed after 1.915 seconds.
+◇ Test aDefaultedParameterOfAMoreSpecificType() started.
+✔ Test parametersOfEveryKind() passed after 2.134 seconds.
+◇ Test attributesAndIsolation() started.
+━ Test limit_anInitializerDeclaredByAnEnglishModule() recorded a known issue at T0183_4_Limits.swift:125:13: Expectation failed: outcome == .printed(english)
+↳ documented limit of D-0139 point 4: m5 with an English module
+↳ outcome == .printed(english) → false
+↳   outcome → printed "1 own 2 own 3 done"
+↳     printed → "1 own 2 own 3 done"
+↳   .printed(english) → printed "1 own 2 own 3 own done"
+↳     printed → "1 own 2 own 3 own done"
+━ Test limit_anInitializerDeclaredByAnEnglishModule() passed after 2.157 seconds with 1 known issue.
+◇ Test anInitializerDeclaredByAGikhModuleIsRight() started.
+✔ Test aDefaultedParameterOfAMoreSpecificType() passed after 2.037 seconds.
+◇ Test anEntryLabelAndADefaultedLabelOfItsOwn() started.
+✔ Test attributesAndIsolation() passed after 2.227 seconds.
+◇ Test aModelClass() started.
+✔ Test anEntryLabelAndADefaultedLabelOfItsOwn() passed after 2.118 seconds.
+◇ Test modelContainerAndSchema() started.
+✔ Test aModelClass() passed after 2.194 seconds.
+◇ Test twoExtensionsInTwoOtherFiles() started.
+✔ Test anInitializerDeclaredByAGikhModuleIsRight() passed after 3.698 seconds.
+━ Suite T0183_4_Limits passed after 14.571 seconds with 5 known issues.
+✔ Test modelContainerAndSchema() passed after 2.096 seconds.
+◇ Test throughAnAliasInTheSameFile() started.
+✔ Test twoExtensionsInTwoOtherFiles() passed after 2.642 seconds.
+◇ Test twoExtensionsInTwoOtherFilesWithoutTheFacts() started.
+✔ Test throughAnAliasInTheSameFile() passed after 1.826 seconds.
+◇ Test throughAnAliasInThreeFiles() started.
+✔ Test twoExtensionsInTwoOtherFilesWithoutTheFacts() passed after 2.615 seconds.
+◇ Test anOwnVariadicParameterIsAnErrorAtTheDeclarationsLine() started.
+✔ Test throughAnAliasInThreeFiles() passed after 2.319 seconds.
+◇ Test throughAnAliasInThreeFilesWithoutTheFacts() started.
+✔ Test anOwnVariadicParameterIsAnErrorAtTheDeclarationsLine() passed after 1.903 seconds.
+◇ Test noApplicableInitializerIsACompileError() started.
+✔ Test throughAnAliasInThreeFilesWithoutTheFacts() passed after 2.456 seconds.
+◇ Test throughANestedAliasOfAnotherFile() started.
+✔ Test noApplicableInitializerIsACompileError() passed after 1.781 seconds.
+✔ Suite T0183_3_MeaningOwnTypes passed after 23.352 seconds.
+✔ Test throughANestedAliasOfAnotherFile() passed after 2.032 seconds.
+◇ Test throughANestedAliasOfAnotherFileWithoutTheFacts() started.
+✔ Test throughANestedAliasOfAnotherFileWithoutTheFacts() passed after 2.048 seconds.
+◇ Test inAProtocolExtensionWithAConformance() started.
+✔ Test inAProtocolExtensionWithAConformance() passed after 2.108 seconds.
+◇ Test inAProtocolExtensionInThreeFiles() started.
+✔ Test inAProtocolExtensionInThreeFiles() passed after 2.764 seconds.
+◇ Test inAProtocolExtensionInThreeFilesWithoutTheFacts() started.
+✔ Test inAProtocolExtensionInThreeFilesWithoutTheFacts() passed after 2.457 seconds.
+◇ Test review29_aConstrainedExtensionOfALibraryProtocol() started.
+✔ Test review29_aConstrainedExtensionOfALibraryProtocol() passed after 2.027 seconds.
+◇ Test review29_aProtocolAlias() started.
+✔ Test review29_aProtocolAlias() passed after 2.075 seconds.
+◇ Test review29_aCompositionAlias() started.
+✔ Test review29_aCompositionAlias() passed after 1.981 seconds.
+◇ Test review29_nestedProtocols() started.
+✔ Test review29_nestedProtocols() passed after 1.938 seconds.
+◇ Test review29_anAliasInheritedFromASuperclass() started.
+✔ Test review29_anAliasInheritedFromASuperclass() passed after 1.981 seconds.
+◇ Test review29_anAliasWrittenWithParentheses() started.
+✔ Test review29_anAliasWrittenWithParentheses() passed after 2.087 seconds.
+◇ Test review29_aGenericAlias() started.
+✔ Test review29_aGenericAlias() passed after 2.034 seconds.
+✔ Suite T0183_3_Meaning passed after 48.147 seconds.
+━ Test run with 73 tests in 6 suites passed after 48.148 seconds with 5 known issues.

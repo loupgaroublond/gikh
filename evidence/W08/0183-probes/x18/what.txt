@@ -1,0 +1,1 @@
+protocol with a requirement init(for:) AND a default in its extension; the library type conforms; direct, generic and implicit calls

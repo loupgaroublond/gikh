@@ -1,0 +1,1 @@
+own struct Box, no library type, no SwiftData: extension init(for:) with every call form

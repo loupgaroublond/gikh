@@ -1,0 +1,1 @@
+protocol extension init(for:) and a conforming own type that declares init(for:) itself; a library type conforms too
