@@ -223,7 +223,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0227-st (sonnet) | the three self-test cases and the one print line the review of task 0227 asks for, the lock change assembled for the orchestrator to apply | `.worktrees/t0227` | 2026-12-16 |
+| (orchestrator) | waits for the screen: W09b.8, W09c.8, W09c.9, W09e.8, W10.2, W10.4, W10.5 again on the tree with task 0227 merged (D-0182 item 5) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
 
@@ -293,14 +293,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
-| checks | (2/**28**) | (2/**14**) | (1/**8**) | (5/**50**) |
+| checks | (2/**28**) | (2/**15**) | (1/**8**) | (5/**51**) |
 | design | (12/**63**) | (0/**0**) | (1/**2**) | (13/**65**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(14/**129**)* | *(3/**33**)* | *(3/**19**)* | *(20/**181**)* |
+| *All* | *(14/**129**)* | *(3/**34**)* | *(3/**19**)* | *(20/**182**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0181 by `tools/decisions_table.py`.
-In effect: 139 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0182 by `tools/decisions_table.py`.
+In effect: 140 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

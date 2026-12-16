@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
-| checks | (2/**28**) | (2/**14**) | (1/**8**) | (5/**50**) |
+| checks | (2/**28**) | (2/**15**) | (1/**8**) | (5/**51**) |
 | design | (12/**63**) | (0/**0**) | (1/**2**) | (13/**65**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(14/**129**)* | *(3/**33**)* | *(3/**19**)* | *(20/**181**)* |
+| *All* | *(14/**129**)* | *(3/**34**)* | *(3/**19**)* | *(20/**182**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0181 by `tools/decisions_table.py`.
-In effect: 139 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0182 by `tools/decisions_table.py`.
+In effect: 140 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6146,3 +6146,35 @@ In effect: 139 fully, 33 partly, 9 not.
   5. **Not taken now:** pressing the heading instead of the fixed point (the review's F1; it
      widens `click-button` for every app and swiftdata is unchecked). Follow-ups F2 to F5 are
      in the review.
+
+## D-0182 — Reviewed lock change for task 0227: the parity script maps a library macro's name, with self-test cases; task 0227 merged
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-0227, independent of the implementer and of the tests lanes; `evidence/W11/0227-review.md` (`APPROVE WITH CHANGES`, no blocking finding; its three required changes are made: the self-test cases of its §1c, the print line of its F2, and the correction of the implementation report's point 5 is noted here)
+- **Tasks:** tasks/0227-*.md
+- **Record:**
+  1. **Locked files replaced (three):** `scripts/examples/sil_parity.py` (in the name of a
+     macro expansion buffer, a Yiddish library macro's name anchored by `@` is read as the
+     English macro's; the recorded pairs are printed), `scripts/examples/known_differences_selftest.py`
+     (four cases), `scripts/w11/t0227-expansion.sh` (one line: the module directory).
+  2. **Added to the lock:** the six fixtures under `scripts/examples/fixtures/parity-rules/macro/`,
+     `Tests/GikhCoreTests/T0227_3_ImplementationChoices.swift` and `scripts/test-counts/T0227-impl`.
+  3. **Why the cases came first.** Before them W09.14 let two faulty forms of the rule
+     through ("map every name", "no `@` anchor"). A tests lane that wrote neither the rule nor
+     the review added the cases as the review wrote them out; each of three mutants now fails
+     the self-test (`evidence/W11/0227-selftest-report.md`). W09.14 and W09d.12 pass.
+  4. **Correction to `evidence/W11/0227-report.md`, point 5:** a project's own wrapper type
+     named ״צושטאַנד does not shadow the library's macro; the imported macro wins, in English
+     as in Yiddish. That is the behaviour before the change as well; no app is affected.
+  5. **Merged before the screen runs, on the orchestrator's judgement** (the user wants the
+     release this week, D-0180 item 6): the review found the expansions identical, the larger
+     program's output identical, and headless rendering reads a `@״צושטאַנד` value. The screen
+     checks that passed on the tree before the merge (W09b.8, W09c.8, W09c.9, W09e.8, W10.2,
+     W10.4, W10.5) are run again at the next unlock; one that fails comes out of the count at
+     once and is fixed forward.
+  6. **Follow-ups of the review** (F1 to F10) go to the backlog as one task; none blocks.
