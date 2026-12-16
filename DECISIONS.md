@@ -5722,3 +5722,35 @@ In effect: 126 fully, 33 partly, 9 not.
      `scripts/examples/sil_parity.py` (the list, the rules N1/N2, the correction of item 3).
      Added: the five lists, `scripts/checks/W09.14.sh`,
      `scripts/examples/known_differences_selftest.py` and its fixtures.
+
+## D-0169 — Task 0154: the cli's help line breaks alike in both builds; reviewed lock change of two checksum lines of the W08.1 goldens
+
+- **Addresses:** checks
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the reviews named below
+- **Reviewed by:** rev-0154b, independent of the implementer; `evidence/W09/0154-review-2.md` (`VERDICT: APPROVE`). The first form was rejected by rev-0154 (`evidence/W09/0154-review.md`)
+- **Tasks:** tasks/0154-*.md, tasks/0220-argumenthelp-wrapper-and-unknown-names.md
+- **Record:**
+  1. **The edit.** One line of the cli's English original (`Sources/Commands.swift:118`): the
+     argument's help string gets a forced line break before the list of values, so
+     ArgumentParser breaks `--help` at the same place in the English and the Yiddish build.
+     The comparison of the transcripts (`transcript_names.py`) is not loosened.
+  2. **Forms not taken.** Dropping the list (first proposal) lost `allCases`, `rawValue` and a
+     `joined(separator:)` and broke the pinned anchor `Swift.CaseIterable allCases` of
+     `Tests/Fixtures/W08/apps/cli/anchors.txt`: rejected. The list in `ArgumentHelp`'s
+     `discussion:` does not build in Yiddish: the library has no wrapper of `ArgumentHelp`
+     (task 0220).
+  3. **Known limit.** The layout holds while the Yiddish list of values is 26 to 34
+     graphemes long (29 today). A rename beyond that moves the break and `W09a.8` fails;
+     it cannot pass wrongly (the review planted a moved break).
+  4. **Locked files replaced (two, one line each):**
+     `Tests/Fixtures/W08/apps/cli/sources.sha256` (the checksum of `Sources/Commands.swift`) and
+     `Tests/Fixtures/W08/apps/viewer/sources.sha256` (the checksum of `Harness/main.swift`:
+     task 0150 reworded that file's header comment in Yiddish without the golden, so `W08.1`
+     failed since then; the review showed the difference is five comment lines). No scan
+     output and no anchor changes.
+  5. **Lesson recorded:** a lane or the orchestrator that edits an English original runs
+     `W08.1` before the merge.
