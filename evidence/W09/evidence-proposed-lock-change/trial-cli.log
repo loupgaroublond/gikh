@@ -1,0 +1,4 @@
+build log: BUILD SUCCEEDED, no diagnostic on a .swift file, no warning but the allowed Xcode note
+rebuilt: the transcript equals mode-a/expected-transcript.txt
+evidence: ~/.claude/jobs/7b2fa5e1/tmp/w09-evidence/trial-out/cli (copy into evidence/W09/cli/)
+W09a.2: the Mode A original built without warnings and ran its transcript, and its hashes are Examples/cli/mode-a.sha256
