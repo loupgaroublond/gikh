@@ -1,45 +1,50 @@
-2026-11-30 19:36:46.037 xcodebuild[49049:30346187] [MT] DVTPlugInLoading: Failed to load code for plug-in com.apple.dt.DVTCoreDeviceCore (/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework), error = Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}, dyldError = dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+build.sh: Version: 2.49.0, Xcode 27.3 Build version 27C47 
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+2026-12-16 00:07:33.444 xcodebuild[69957:69030823] [MT] DVTPlugInLoading: Failed to load code for plug-in com.apple.dt.DVTCoreDeviceCore (/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework), error = Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}, dyldError = dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice
-2026-11-30 19:36:46.038 xcodebuild[49049:30346187] [MT] DVTPlugInExtensionFaulting: Failed to fire fault for extension Xcode.Device.CoreDevice: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x759dc505a0 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+2026-12-16 00:07:33.444 xcodebuild[69957:69030823] [MT] DVTPlugInExtensionFaulting: Failed to fire fault for extension Xcode.Device.CoreDevice: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x7a3c2c4ae0 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
-2026-11-30 19:36:46.039 xcodebuild[49049:30346187] [MT] DVTAssertions: Warning in DVTFrameworks/DVTFoundation/Devices/DVTDevice.m:381
-Details:  No locator class for device extension 'Xcode.Device.CoreDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x759dc505a0 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+2026-12-16 00:07:33.445 xcodebuild[69957:69030823] [MT] DVTAssertions: Warning in DVTFrameworks/DVTFoundation/Devices/DVTDevice.m:381
+Details:  No locator class for device extension 'Xcode.Device.CoreDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x7a3c2c4ae0 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
 Object:   <DVTDevice>
 Method:   +_knownDeviceLocators
-Thread:   <_NSMainThread: 0x10291ce80>{number = 1, name = main}
+Thread:   <_NSMainThread: 0x104f197f0>{number = 1, name = main}
 Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
-Command line invocation:
-    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -project GikhViewer.xcodeproj -scheme GikhViewer -configuration Debug -destination platform=macOS -derivedDataPath /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd -skipPackagePluginValidation
-
-2026-11-30 19:36:46.049 xcodebuild[49049:30346306]  DVTErrorPresenter: Unable to load simulator devices.
+2026-12-16 00:07:33.463 xcodebuild[69957:69031135]  DVTErrorPresenter: Unable to load simulator devices.
 Domain: DVTCoreSimulatorAdditionsErrorDomain
 Code: 3
 Failure Reason: The version of the CoreSimulator framework installed on this Mac is out-of-date and not supported by this version of Xcode.
 Recovery Suggestion: Please ensure that you have installed all available updates to your Mac's software, and that you are running the most recent version of Xcode supported by macOS.
 --
-CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0).
+CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).
 Domain: DVTCoreSimulatorAdditionsErrorDomain
 Code: 3
 --
 
-2026-11-30 19:36:46.049 xcodebuild[49049:30346306]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0).}). Simulator device support disabled.
-2026-11-30 19:36:46.354 xcodebuild[49049:30346187] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-16 00:07:33.463 xcodebuild[69957:69031135]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).}). Simulator device support disabled.
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -project <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj -scheme GikhViewer -configuration Debug -destination platform=macOS -derivedDataPath <root>/Examples/viewer/.build/mode-a/DerivedData -skipPackagePluginValidation
+
+2026-12-16 00:07:33.640 xcodebuild[69957:69030823] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
 ComputePackagePrebuildTargetDependencyGraph
 
 Prepare packages
@@ -59,144 +64,144 @@ GatherProvisioningInputs
 
 CreateBuildDescription
 
-ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -x c -c /dev/null
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -x c -c /dev/null
 
 ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
 
 ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: 837131f0f58f7499f720fc07f0bb6a5b
-Build description path: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/XCBuildData/837131f0f58f7499f720fc07f0bb6a5b.xcbuilddata
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules
+Build description signature: e242881787a22d9b68118adbb1d906c3
+Build description path: <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/XCBuildData/e242881787a22d9b68118adbb1d906c3.xcbuilddata
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/CompilationCache.noindex
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/CompilationCache.noindex
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/CompilationCache.noindex
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/CompilationCache.noindex
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products
 
-ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk <root>/Examples/viewer/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -o <root>/Examples/viewer/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer-428dc293df2cbc5f97b817ec81a317cd-VFS/all-product-headers.yaml
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer-428dc293df2cbc5f97b817ec81a317cd-VFS/all-product-headers.yaml
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/PrecompiledHeaders
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/PrecompiledHeaders
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+CreateBuildDirectory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    builtin-create-build-directory <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/GikhViewer.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer-428dc293df2cbc5f97b817ec81a317cd-VFS/all-product-headers.yaml
+    cd <root>/Examples/viewer/.build/mode-a/GikhViewer.xcodeproj
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer-428dc293df2cbc5f97b817ec81a317cd-VFS/all-product-headers.yaml
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftConstValuesFileList (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftConstValuesFileList
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.hmap (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyStaticMetadataFileList (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyStaticMetadataFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyMetadataFileList (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyMetadataFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.hmap (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.hmap
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyMetadataFileList (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyMetadataFileList
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftConstValuesFileList (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftConstValuesFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyStaticMetadataFileList (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyStaticMetadataFileList
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.LinkFileList (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.LinkFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.LinkFileList (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.LinkFileList
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-non-framework-target-headers.hmap (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-non-framework-target-headers.hmap
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-non-framework-target-headers.hmap (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-non-framework-target-headers.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibPath-normal-arm64.txt (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibPath-normal-arm64.txt
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibPath-normal-arm64.txt (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibPath-normal-arm64.txt
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibInstallName-normal-arm64.txt (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibInstallName-normal-arm64.txt
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibInstallName-normal-arm64.txt (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibInstallName-normal-arm64.txt
 
-MkDir /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /bin/mkdir -p /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS
+WriteAuxiliaryFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/Entitlements.plist (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    write-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/Entitlements.plist
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/Entitlements.plist (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/Entitlements.plist
+MkDir <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Resources (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /bin/mkdir -p <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Resources
 
-MkDir /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Resources (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /bin/mkdir -p /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Resources
+MkDir <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /bin/mkdir -p <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS
 
-MkDir /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /bin/mkdir -p /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents
+MkDir <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /bin/mkdir -p <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents
 
-MkDir /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /bin/mkdir -p /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app
+MkDir <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /bin/mkdir -p <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app
 
-ProcessProductPackaging "" /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
+ProcessProductPackaging "" <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
     
     Entitlements:
     
@@ -204,245 +209,245 @@ ProcessProductPackaging "" /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0
     "com.apple.security.get-task-allow" = 1;
 }
     
-    builtin-productPackagingUtility -entitlements -format xml -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent
+    builtin-productPackagingUtility -entitlements -format xml -o <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent
 
-ProcessProductPackagingDER /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent.der (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /usr/bin/derq query -f xml -i /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent.der --raw
+ProcessProductPackagingDER <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent.der (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /usr/bin/derq query -f xml -i <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent -o <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent.der --raw
 
-Ld /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/__preview.dylib normal (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -F/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -install_name @rpath/GikhViewer.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/__preview.dylib
+Ld <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/__preview.dylib normal (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -F<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -install_name @rpath/GikhViewer.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_dependency_info.dat -Xlinker -no_adhoc_codesign -o <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/__preview.dylib
 
-ProcessInfoPlistFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Info.plist /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Support/Info.plist (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-infoPlistUtility /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Support/Info.plist -producttype com.apple.product-type.application -genpkginfo /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/PkgInfo -expandbuildsettings -platform macosx -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Info.plist
+CpResource <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Resources/Keywords.txt <root>/Examples/viewer/.build/mode-a/Resources/Keywords.txt (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks <root>/Examples/viewer/.build/mode-a/Resources/Keywords.txt <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Resources
 
-CpResource /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Resources/Keywords.txt /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Resources/Keywords.txt (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Resources/Keywords.txt /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Resources
+ProcessInfoPlistFile <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Info.plist <root>/Examples/viewer/.build/mode-a/Support/Info.plist (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-infoPlistUtility <root>/Examples/viewer/.build/mode-a/Support/Info.plist -producttype com.apple.product-type.application -genpkginfo <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/PkgInfo -expandbuildsettings -platform macosx -o <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Info.plist
 
 SwiftDriver GikhViewer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GikhViewer -Onone @/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -F /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/include -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h -working-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src -experimental-emit-module-separately -disable-cmo
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GikhViewer -Onone @<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos27.0 -g -module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path <root>/Examples/viewer/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -F <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json -Xcc -iquote -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap -Xcc -iquote -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/arm64 -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h -working-directory <root>/Examples/viewer/.build/mode-a -experimental-emit-module-separately -disable-cmo
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/DeveloperToolsSupport-1UP4K6NBX7ETA0O37Y2YPVE9B.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-Y5R345JHXDZZZTLVKUR56O.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_stddef-DN2J8CB2FTZZ8RRWVWDRW471V.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-8VZOB16QQUFD6M521KEFQJY4O.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_float-6TAU0CTCGNZLIQ5YJRAZCN4LC.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-BUKY0F5K4FXX2D4QBA21NS18G.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_stdarg-14IG3UA38YYMP89553XR97RGR.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-BGKVIOC4KUDJ9JFIQJO8THRF6.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/SwiftShims-EXYCRZMTP8Z738IPHP1UU1HXC.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ptrauth-EKPTYR6BJVOT4R4JSEAW2Q2AI.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/ptrauth-1JB5631GGAQOVT8RQHEDJU5CV.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/DeveloperToolsSupport-A3F22TSL2HBEDSSFQK5T11UZH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-6730TEOWQ6C3Q19NKY6XEQZPW.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-958TLT8O5AEXFWLDKJY7ZK6PJ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/ptrcheck-6F3PJWRUBJCKTXVPKLEOZNACF.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-5X5OR9AWFO14NQ54RFPGPCATX.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_stdbool-8QIW6GDPY5VYMS6YCLFRMW17U.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-3Z21Q3FU15WOP7W0RU0Y85YBD.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_AvailabilityInternal-2XNRYKJAKLX424WVKHYJP010F.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-GZ2P307VLUJR0R50UEO0A1M4.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_DarwinFoundation1-9FBDDTH9QVCM2OF8YSH3M8YR4.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-5AZPHBF67CPK2PTXCE90GNRGH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_limits-ADO2NXKQGK5H3TZFPTJAOZOO6.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-7B0GQ7C6YJN0WSQ5MNWGQOMBG.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_DarwinFoundation2-DSMZMJC139HDZCK5W671GA6AU.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-7QMWMBJK1AUZRM5XYBDD87EH3.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_stdint-30I8AFUNX2TOA08QIMRRPQB8K.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-AFEQZ2U06XKNTCDK5QY3O5GU8.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/string_h-CI6QBMFQGL9ZGWIS33BMW2254.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/sys_types-DZ3C8T6O8XEHBQQB5P0JQET7G.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/sys_types-2EF4T546CJDTZKZBTQKHLWVGP.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/string_h-91FPSMWID89L5R6ZYWSPK0YPL.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_tgmath-5FJON0TCR2ZPUBE7CVBARFM09.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_tgmath-5I6L85YUSGCKFMZI50MVGECZ4.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_DarwinFoundation3-7D89H8FJ3WXWYKEVO1R31JTT6.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_intrinsics-EZTXS0O6NN7TLEG4LVE6QB5K2.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_stdatomic-EAK90KG0F7ASLGRH5LVDFRSTZ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/libDER-5IHTAQT3CAUT5ERK63713D5K5.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_intrinsics-2RBBESKPIKXYUSQI3LMBX9DSV.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdatomic-CSXW0ZE4H1CHQ9MUYQS6PBHFF.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/libDER-L1LG7V7FJQ96S9IE2XEDDGBB.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-6BX5IA8S1W8DJQRGW0VSW4Y5S.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/_Builtin_inttypes-5P94WE0UIURD7FSW4JGRXU39R.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-APV89A8BF1U2G94GPD1M1G2QG.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/Darwin-513HH51HP2L3Y1YI5KXRB11J6.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/simd-9J0XHX9EX485G7KUP7RTNYGY.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/simd-EBHGWVPCJKQM3778UXVJP51HB.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Darwin-ZXFFH1NVK8V35ACMDBCDVZP.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/MachO-3BXLPT02ZFZR06NVU52I7HW97.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/libkern-35AMQ32N0NVQR6U93LBETOTKH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/libkern-9B130WGQ5U1ZL9RH8W5W2HY6H.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/MachO-340IBO2BQGPQVCP6U46ZRCNOQ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/launch-15TDALNFMC4UW2GQUJ9Q9CSM.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CUPS-A3CSWAH927Q3M1CNGHIG7OMT8.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CUPS-50XTIW1AQC0S0F1P27OSW3HZT.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/launch-1OG8AD489WIWGQCJVMF0FHGKW.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/ObjectiveC-BG5Z4ZUUF2VVQKUQPZHYWQ628.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Spatial-C6G1MNST5VSO6CHJNKPIO3K2X.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/Spatial-8P5H2U8RLEN1QMY2QOTS7BJUJ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-D86WJ9UDW6VFNPI4VDFGY8SYY.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/os_object-BWXLRJGPV1YKPPHFRP5JY8WIF.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os_object-11HNOGQS6I6VFBKEPOP5ML7A2.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/os_workgroup-Q4N51Z53UC3KNQTP6HGYXX34.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-9KZ8C2E6AHMF39DPSCBC8ZHOD.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/Dispatch-37UD29NAJSK3G7AL6AUZ0H6MO.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Dispatch-EER309E0D4GTCAIEQ8BQQ4JVP.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreFoundation-69EP10QUFXNBCIJ154QC8Y839.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/XPC-E1AEW0F425MVR7MNNHBH5V5JS.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/XPC-4ZHKWOU563YL6S563QX5WD6U0.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-3E3YQOSKSAS43Z7BA9QHMAUY7.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/os-830ZAYCXLMUKYKZJKS3PB17AR.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os-77476Q73B4XRPKLCCM44G8AC5.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreAudioTypes-4EB32M4SE7YH3XM0G9T6BTDJS.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ColorSync-9YGQ3IBEA80U5JKKKJBS77QNC.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/ColorSync-5UOKPOE0FWG79QVSTNTS3FILQ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-CJK4B6E7PR8BWTR56FPU9MVIJ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CFNetwork-5XXTL9APUEGZP21K6MMKC41E0.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/IOKit-8LPDJCFNLYUQYVA07WBIZKA7E.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/Security-6CFVOHTYDO15D62OZTOJHSTSF.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Security-D7806OW47QBB4H5L5Y1WHALYJ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/IOKit-5JPZJESDMFIHQW2HDS657B4E9.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreAudioTypes-6VBN5N0B30O8ALUXDK1KPMRKW.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/DiskArbitration-EH6AJI9XDUU29ID7KD8KMZD5E.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/DiskArbitration-59CA22QCZXAM963XXCBML34V6.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreGraphics-1CVGG9ZUORE3FRCO051P5LBQS.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreGraphics-463YYV4L0ZK2LG272RCQQNPQZ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreServices-CRVYZ7S381PJ7G2K5USCV3ZRU.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreServices-2GUZ5GT1AKXOX4LLH96WA1HKL.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreText-8OEHYIVG72KVZLK1FPT5KTQNG.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreText-E8JBRSMKZ65P960VUN3NERXDX.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/ImageIO-10EO2FABQPWDGA4TFDA44O3L8.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ImageIO-3V83U5Z7R1MJ6V2NWXOLL7JN9.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/Foundation-769MR4GHHAS0R2G8DV5VYIORB.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Foundation-79VFNRBRC4BSYCYLRRCKNU03F.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreAudio-AL7MOCF3IYJMW7BL4EEBZMB46.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/OSLog-9OED4YLE33IB9GPTHEMU846S5.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/OSLog-5EUB03POELQIH04ZQ7RCLUGQK.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreData-BWF7BL3H8EDE4H3YGFWFLGQRB.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/IOSurface-CZDFWW0M1H09YEOQP1JWUYXQI.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreAudio-9F3474SYW8Y5HMELVN7K5E324.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/Accessibility-480O3ZUIQBG6BYA4NEYRWV9MH.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/IOSurface-PT0VFMY5553GI8DXUOR4DKQH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/DataDetection-23NW3XZ3J3CH1FDJ3GXDZK5Y4.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Accessibility-3C6B1N9M30WEPGKOXFA7W3SCB.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/ApplicationServices-6L7VKT602HXNMFNC6W2K34IY.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/DataDetection-6DHUM7S2R2BYWYN4NJECT4MOX.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreData-219NFK1RMS7GHGVMPROU3ELD7.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Symbols-71F6ZVQ1BZQDG5OHQWUZ4UK3N.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreTransferable-DS40AE95H56TI9IF4QK6M6YXN.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-7MBKVSBHG81H3RYBSECZXWWY2.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-14XW7XUDBYPU1VYKXLMPE5FQC.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ApplicationServices-3AMTJFMTSJOV1T9FUV4BJWMPX.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/Symbols-99VLZNBU5OFQANBG3AC4ZVBDT.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreTransferable-BGBA1STOLW8PDGCWISYWN437P.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/Metal-7QBK8VN1DPOSE24OBWMXUYLYU.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/OpenGL-3TUNN8NEQL6SRBB94QFIJ2ORA.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/OpenGL-7Y90ZMVOU34KQ9QK2GYEMQS5X.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Metal-J3X7DE0JYXKALJ4RSW9QMZJV.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreVideo-9U9BTZSJVNVTNIWGN5Y8OKZU2.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreVideo-DW7CY19SGNDUWFWSIZV3VQZCY.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreImage-FZD9XBOUQ69O5K7HAJ6ZWCKR.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreImage-3KU70RN3Z5IJE1R4F4C1WLH3W.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/QuartzCore-6EMNRV3XSWSU225KBU0EXTNYU.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/QuartzCore-9S67WO8JQRIOFD7SS4OKWNRN5.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/CoreMedia-C6SVH7CR9W8TL3FGEVOPF7ZKY.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreMedia-6XKIYKKSPXTBEU5P305UR9ORM.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/SwiftUICore-3XXN40MVAKN1IHL026YI5ZKUJ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/AppKit-294JTJK0XVE3Q1GQHF5VV7YHC.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/AppKit-EKIZU45SVCP27RKBMNPW8URHV.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/SwiftUICore-9LU9HI2RR8J0U6OWQ6HGZHXRC.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules/SwiftUI-1EPXQ1BW7YJI8MI6E0U87P1Z4.pcm
-
-SwiftCompile normal arm64 Compiling\ FileTree.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/FileTree.swift (in target 'GikhViewer' from project 'GikhViewer')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/FileTree.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-SwiftPerFileCompile FileTree.swift
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/SwiftUI-4RPW8NM54MAHTDFL0U2ZBETMT.pcm
 
 SwiftEmitModule normal arm64 Emitting\ module\ for\ GikhViewer (in target 'GikhViewer' from project 'GikhViewer')
 
 SwiftCompile normal arm64 (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
+    cd <root>/Examples/viewer/.build/mode-a
     
 
-SwiftCompile normal arm64 Compiling\ SourceTextView.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/SourceTextView.swift (in target 'GikhViewer' from project 'GikhViewer')
+SwiftCompile normal arm64 Compiling\ SyntaxHighlighter.swift <root>/Examples/viewer/.build/mode-a/Sources/SyntaxHighlighter.swift (in target 'GikhViewer' from project 'GikhViewer')
 
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/SourceTextView.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-SwiftPerFileCompile SourceTextView.swift
-
-SwiftCompile normal arm64 Compiling\ Workspace.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/Workspace.swift (in target 'GikhViewer' from project 'GikhViewer')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/Workspace.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-SwiftPerFileCompile Workspace.swift
-
-SwiftCompile normal arm64 Compiling\ KeywordList.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/KeywordList.swift (in target 'GikhViewer' from project 'GikhViewer')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/KeywordList.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-SwiftPerFileCompile KeywordList.swift
-
-SwiftCompile normal arm64 Compiling\ CodeViewerApp.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/CodeViewerApp.swift (in target 'GikhViewer' from project 'GikhViewer')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/CodeViewerApp.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-SwiftPerFileCompile CodeViewerApp.swift
-
-SwiftCompile normal arm64 Compiling\ DocumentWindow.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/DocumentWindow.swift (in target 'GikhViewer' from project 'GikhViewer')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/DocumentWindow.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-SwiftPerFileCompile DocumentWindow.swift
-
-SwiftCompile normal arm64 Compiling\ SyntaxHighlighter.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/SyntaxHighlighter.swift (in target 'GikhViewer' from project 'GikhViewer')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/SyntaxHighlighter.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/SyntaxHighlighter.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
     builtin-SwiftPerFileCompile SyntaxHighlighter.swift
 
-SwiftCompile normal arm64 Compiling\ PaneViews.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/PaneViews.swift (in target 'GikhViewer' from project 'GikhViewer')
+SwiftCompile normal arm64 Compiling\ PaneViews.swift <root>/Examples/viewer/.build/mode-a/Sources/PaneViews.swift (in target 'GikhViewer' from project 'GikhViewer')
 
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/PaneViews.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/PaneViews.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
     builtin-SwiftPerFileCompile PaneViews.swift
 
-SwiftCompile normal arm64 Compiling\ SourceDocument.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/SourceDocument.swift (in target 'GikhViewer' from project 'GikhViewer')
+SwiftCompile normal arm64 Compiling\ KeywordList.swift <root>/Examples/viewer/.build/mode-a/Sources/KeywordList.swift (in target 'GikhViewer' from project 'GikhViewer')
 
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src/Sources/SourceDocument.swift (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/KeywordList.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-SwiftPerFileCompile KeywordList.swift
+
+SwiftCompile normal arm64 Compiling\ DocumentWindow.swift <root>/Examples/viewer/.build/mode-a/Sources/DocumentWindow.swift (in target 'GikhViewer' from project 'GikhViewer')
+
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/DocumentWindow.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-SwiftPerFileCompile DocumentWindow.swift
+
+SwiftCompile normal arm64 Compiling\ CodeViewerApp.swift <root>/Examples/viewer/.build/mode-a/Sources/CodeViewerApp.swift (in target 'GikhViewer' from project 'GikhViewer')
+
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/CodeViewerApp.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-SwiftPerFileCompile CodeViewerApp.swift
+
+SwiftCompile normal arm64 Compiling\ Workspace.swift <root>/Examples/viewer/.build/mode-a/Sources/Workspace.swift (in target 'GikhViewer' from project 'GikhViewer')
+
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/Workspace.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-SwiftPerFileCompile Workspace.swift
+
+SwiftCompile normal arm64 Compiling\ FileTree.swift <root>/Examples/viewer/.build/mode-a/Sources/FileTree.swift (in target 'GikhViewer' from project 'GikhViewer')
+
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/FileTree.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-SwiftPerFileCompile FileTree.swift
+
+SwiftCompile normal arm64 Compiling\ SourceDocument.swift <root>/Examples/viewer/.build/mode-a/Sources/SourceDocument.swift (in target 'GikhViewer' from project 'GikhViewer')
+
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/SourceDocument.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
     builtin-SwiftPerFileCompile SourceDocument.swift
+
+SwiftCompile normal arm64 Compiling\ SourceTextView.swift <root>/Examples/viewer/.build/mode-a/Sources/SourceTextView.swift (in target 'GikhViewer' from project 'GikhViewer')
+
+SwiftCompile normal arm64 <root>/Examples/viewer/.build/mode-a/Sources/SourceTextView.swift (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-SwiftPerFileCompile SourceTextView.swift
 
 SwiftDriverJobDiscovery normal arm64 Emitting module for GikhViewer (in target 'GikhViewer' from project 'GikhViewer')
 
 SwiftDriver\ Compilation\ Requirements GikhViewer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GikhViewer -Onone @/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -F /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/include -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h -working-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src -experimental-emit-module-separately -disable-cmo
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GikhViewer -Onone @<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos27.0 -g -module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path <root>/Examples/viewer/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -F <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json -Xcc -iquote -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap -Xcc -iquote -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/arm64 -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h -working-directory <root>/Examples/viewer/.build/mode-a -experimental-emit-module-separately -disable-cmo
 
-SwiftMergeGeneratedHeaders /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/GikhViewer-Swift.h /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-swiftHeaderTool -arch arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/GikhViewer-Swift.h
+SwiftMergeGeneratedHeaders <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/GikhViewer-Swift.h <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-swiftHeaderTool -arch arm64 <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h -o <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/GikhViewer-Swift.h
 
-Copy /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.swiftmodule /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.swiftmodule
+Copy <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.swiftmodule <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.swiftmodule
 
-Copy /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.swiftdoc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftdoc (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftdoc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.swiftdoc
+Copy <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.swiftdoc <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftdoc (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftdoc <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.swiftdoc
 
-Copy /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.abi.json /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.abi.json (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.abi.json /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.abi.json
+Copy <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.abi.json <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.abi.json (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.abi.json <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.swiftmodule/arm64-apple-macos.abi.json
 
-Copy /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftsourceinfo (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftsourceinfo /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+Copy <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftsourceinfo (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftsourceinfo <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
 
 SwiftDriverJobDiscovery normal arm64 Compiling SyntaxHighlighter.swift (in target 'GikhViewer' from project 'GikhViewer')
 
@@ -452,85 +457,86 @@ SwiftDriverJobDiscovery normal arm64 Compiling FileTree.swift (in target 'GikhVi
 
 SwiftDriverJobDiscovery normal arm64 Compiling Workspace.swift (in target 'GikhViewer' from project 'GikhViewer')
 
-SwiftDriverJobDiscovery normal arm64 Compiling SourceDocument.swift (in target 'GikhViewer' from project 'GikhViewer')
-
 SwiftDriverJobDiscovery normal arm64 Compiling CodeViewerApp.swift (in target 'GikhViewer' from project 'GikhViewer')
 
-SwiftDriverJobDiscovery normal arm64 Compiling SourceTextView.swift (in target 'GikhViewer' from project 'GikhViewer')
-
-SwiftDriverJobDiscovery normal arm64 Compiling DocumentWindow.swift (in target 'GikhViewer' from project 'GikhViewer')
+SwiftDriverJobDiscovery normal arm64 Compiling SourceDocument.swift (in target 'GikhViewer' from project 'GikhViewer')
 
 SwiftDriverJobDiscovery normal arm64 Compiling PaneViews.swift (in target 'GikhViewer' from project 'GikhViewer')
 
+SwiftDriverJobDiscovery normal arm64 Compiling DocumentWindow.swift (in target 'GikhViewer' from project 'GikhViewer')
+
+SwiftDriverJobDiscovery normal arm64 Compiling SourceTextView.swift (in target 'GikhViewer' from project 'GikhViewer')
+
 SwiftDriver\ Compilation GikhViewer normal arm64 com.apple.xcode.tools.swift.compiler (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GikhViewer -Onone @/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -F /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/include -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h -working-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src -experimental-emit-module-separately -disable-cmo
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name GikhViewer -Onone @<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos27.0 -g -module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path <root>/Examples/viewer/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -F <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file <root>/Examples/viewer/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_const_extract_protocols.json -Xcc -iquote -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-generated-files.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-own-target-headers.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-all-target-headers.hmap -Xcc -iquote -Xcc <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-project-headers.hmap -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources/arm64 -Xcc -I<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer-Swift.h -working-directory <root>/Examples/viewer/.build/mode-a -experimental-emit-module-separately -disable-cmo
 
-Ld /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib normal (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -F/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -filelist /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.LinkFileList -install_name @rpath/GikhViewer.debug.dylib -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib
+Ld <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib normal (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -F<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -filelist <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.LinkFileList -install_name @rpath/GikhViewer.debug.dylib -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib
 
-ConstructStubExecutorLinkFileList /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-ExecutorLinkFileList-normal-arm64.txt (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    construct-stub-executor-link-file-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-ExecutorLinkFileList-normal-arm64.txt
+ConstructStubExecutorLinkFileList <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-ExecutorLinkFileList-normal-arm64.txt (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    construct-stub-executor-link-file-list <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-ExecutorLinkFileList-normal-arm64.txt
 note: Using stub executor library with Swift entry point. (in target 'GikhViewer' from project 'GikhViewer')
 
-Ld /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer normal (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -F/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-ExecutorLinkFileList-normal-arm64.txt /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer
+Ld <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer normal (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -F<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer-ExecutorLinkFileList-normal-arm64.txt <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib -Xlinker -no_adhoc_codesign -o <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer
+
+CopySwiftLibs <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib --scan-folder <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Frameworks --scan-folder <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/PlugIns --scan-folder <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Library/SystemExtensions --scan-folder <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 
 ExtractAppIntentsMetadata (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name GikhViewer --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 27.0 --bundle-identifier org.gikh.example.viewer --output /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Resources --target-triple arm64-apple-macos27.0 --binary-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer --dependency-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_dependency_info.dat --stringsdata-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList --metadata-file-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyMetadataFileList --static-metadata-file-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyStaticMetadataFileList --swift-const-vals-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
-2026-11-30 19:36:58.556 appintentsmetadataprocessor[49470:30347712] Starting App Intents metadata extraction
-2026-11-30 19:36:58.557 appintentsmetadataprocessor[49470:30347712] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+    cd <root>/Examples/viewer/.build/mode-a
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name GikhViewer --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk --xcode-version 27C47 --platform-family macOS --deployment-target 27.0 --bundle-identifier org.gikh.example.viewer --output <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/Resources --target-triple arm64-apple-macos27.0 --binary-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer --dependency-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer_dependency_info.dat --stringsdata-file <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftFileList --metadata-file-list <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyMetadataFileList --static-metadata-file-list <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.DependencyStaticMetadataFileList --swift-const-vals-list <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/Objects-normal/arm64/GikhViewer.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-16 00:07:43.774 appintentsmetadataprocessor[70492:69035034] Starting App Intents metadata extraction
+2026-12-16 00:07:43.776 appintentsmetadataprocessor[70492:69035034] warning: Metadata extraction skipped, no AppIntents.framework dependency found
 
-CopySwiftLibs /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib --scan-folder /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Frameworks --scan-folder /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/PlugIns --scan-folder /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Library/SystemExtensions --scan-folder /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
-
-CodeSign /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
+CodeSign <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
     
     Signing Identity:     "Sign to Run Locally"
     
-    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/GikhViewer.debug.dylib
 
-CodeSign /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/__preview.dylib (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
+CodeSign <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/__preview.dylib (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
     
     Signing Identity:     "Sign to Run Locally"
     
-    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app/Contents/MacOS/__preview.dylib
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app/Contents/MacOS/__preview.dylib
 
-CodeSign /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
+CodeSign <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
     
     Signing Identity:     "Sign to Run Locally"
     
-    /usr/bin/codesign --force --sign - --entitlements /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app
+    /usr/bin/codesign --force --sign - --entitlements <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/GikhViewer.build/Debug/GikhViewer.build/GikhViewer.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app
 
-RegisterExecutionPolicyException /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-RegisterExecutionPolicyException /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app
+RegisterExecutionPolicyException <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-RegisterExecutionPolicyException <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app
 
-Validate /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-validationUtility /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+Validate <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-validationUtility <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app -no-validate-extension -infoplist-subpath Contents/Info.plist
 
-Touch /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    /usr/bin/touch -c /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app
+Touch <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    /usr/bin/touch -c <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app
 
-RegisterWithLaunchServices /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/src
-    builtin-lsregisterurl --record-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Products/Debug/GikhViewer.app
+RegisterWithLaunchServices <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app (in target 'GikhViewer' from project 'GikhViewer')
+    cd <root>/Examples/viewer/.build/mode-a
+    builtin-lsregisterurl --record-path <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app
 
-PruneExplicitPrecompiledModules /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+PruneExplicitPrecompiledModules <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
 
-PruneExplicitPrecompiledModules /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+PruneExplicitPrecompiledModules <root>/Examples/viewer/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
 
-PruneExplicitPrecompiledModules /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/viewer/dd/SDKExplicitPrecompiledModules
+PruneExplicitPrecompiledModules <root>/Examples/viewer/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
 
 ** BUILD SUCCEEDED **
 
+<root>/Examples/viewer/.build/mode-a/DerivedData/Build/Products/Debug/GikhViewer.app

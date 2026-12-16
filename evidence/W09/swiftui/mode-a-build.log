@@ -1,45 +1,50 @@
-2026-11-30 19:34:29.957 xcodebuild[45943:30331822] [MT] DVTPlugInLoading: Failed to load code for plug-in com.apple.dt.DVTCoreDeviceCore (/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework), error = Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}, dyldError = dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+build.sh: Version: 2.49.0, Xcode 27.3 Build version 27C47 
+⚙️  Generating plists...
+⚙️  Generating project...
+⚙️  Writing project...
+Created project at <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+2026-12-16 00:05:33.786 xcodebuild[63566:68979284] [MT] DVTPlugInLoading: Failed to load code for plug-in com.apple.dt.DVTCoreDeviceCore (/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework), error = Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}, dyldError = dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice
-2026-11-30 19:34:29.957 xcodebuild[45943:30331822] [MT] DVTPlugInExtensionFaulting: Failed to fire fault for extension Xcode.Device.CoreDevice: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x7c42dab630 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+2026-12-16 00:05:33.786 xcodebuild[63566:68979284] [MT] DVTPlugInExtensionFaulting: Failed to fire fault for extension Xcode.Device.CoreDevice: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x7cce2e0ba0 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
-2026-11-30 19:34:29.958 xcodebuild[45943:30331822] [MT] DVTAssertions: Warning in DVTFrameworks/DVTFoundation/Devices/DVTDevice.m:381
-Details:  No locator class for device extension 'Xcode.Device.CoreDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x7c42dab630 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
-  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice17DetailedOperationC7metricsSDySSAA12CodableValueOGvg
-  Referenced from: <C3AF8E6F-9685-3FC2-BD75-EDEFA794C7E0> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+2026-12-16 00:05:33.786 xcodebuild[63566:68979284] [MT] DVTAssertions: Warning in DVTFrameworks/DVTFoundation/Devices/DVTDevice.m:381
+Details:  No locator class for device extension 'Xcode.Device.CoreDevice', error: Error Domain=DVTPlugInErrorDomain Code=2 "Loading a plug-in failed." UserInfo={DVTPlugInIdentifierErrorKey=com.apple.dt.DVTCoreDeviceCore, DVTPlugInExecutablePathErrorKey=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSLocalizedRecoverySuggestion=The plug-in or one of its prerequisite plug-ins may be missing or damaged and may need to be reinstalled., DVTPlugInDYLDErrorMessageErrorKey=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0000): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSLocalizedDescription=Loading a plug-in failed., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedFailureReason=The plug-in “com.apple.dt.DVTCoreDeviceCore” at path “/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework” could not be loaded.  The plug-in or one of its prerequisite plug-ins may be missing or damaged., NSUnderlyingError=0x7cce2e0ba0 {Error Domain=NSCocoaErrorDomain Code=3588 "dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
+  Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice" UserInfo={NSLocalizedFailureReason=The bundle couldn’t be loaded., NSLocalizedRecoverySuggestion=Try reinstalling the bundle., NSFilePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, NSDebugDescription=dlopen(/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/DVTCoreDeviceCore, 0x0109): Symbol not found: _$s10CoreDevice0aB5ErrorV0aB9UtilitiesE14deviceNotFoundACvgZ
+  Referenced from: <BED33EC9-B054-3652-B767-6AA187115C9A> /Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework/Versions/A/DVTCoreDeviceCore
   Expected in:     <BF770DE4-8425-37CA-99BB-029235010A99> /Library/Developer/PrivateFrameworks/CoreDevice.framework/Versions/A/CoreDevice, NSBundlePath=/Applications/Xcode.app/Contents/SharedFrameworks/DVTCoreDeviceCore.framework, NSLocalizedDescription=The bundle “DVTCoreDeviceCore” couldn’t be loaded.}}}
 Object:   <DVTDevice>
 Method:   +_knownDeviceLocators
-Thread:   <_NSMainThread: 0x1047b8e80>{number = 1, name = main}
+Thread:   <_NSMainThread: 0x1034657f0>{number = 1, name = main}
 Please file a bug at https://feedbackassistant.apple.com with this warning message and any useful information you can provide.
-Command line invocation:
-    2026-11-30 19:34:29.999 xcodebuild[45943:30331944]  DVTErrorPresenter: Unable to load simulator devices.
+2026-12-16 00:05:33.788 xcodebuild[63566:68979588]  DVTErrorPresenter: Unable to load simulator devices.
 Domain: DVTCoreSimulatorAdditionsErrorDomain
 Code: 3
 Failure Reason: The version of the CoreSimulator framework installed on this Mac is out-of-date and not supported by this version of Xcode.
 Recovery Suggestion: Please ensure that you have installed all available updates to your Mac's software, and that you are running the most recent version of Xcode supported by macOS.
 --
-CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0).
+CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).
 Domain: DVTCoreSimulatorAdditionsErrorDomain
 Code: 3
 --
 
-/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -project RecipeBook.xcodeproj -scheme RecipeBook -configuration Debug -destination platform=macOS -derivedDataPath /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd -skipPackagePluginValidation
+2026-12-16 00:05:33.788 xcodebuild[63566:68979588]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1215.3.0).}). Simulator device support disabled.
+Command line invocation:
+    /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild build -project <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj -scheme RecipeBook -configuration Debug -destination platform=macOS -derivedDataPath <root>/Examples/swiftui/.build/mode-a/DerivedData -skipPackagePluginValidation
 
-2026-11-30 19:34:29.999 xcodebuild[45943:30331944]  iOSSimulator: [SimServiceContext sharedServiceContextForDeveloperDir:error:] returned nil (Error Domain=DVTCoreSimulatorAdditionsErrorDomain Code=3 "CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0)." UserInfo={NSLocalizedDescription=CoreSimulator is out of date. Current version (1051.55.0) is older than build version (1174.21.0).}). Simulator device support disabled.
-2026-11-30 19:34:30.288 xcodebuild[45943:30331822] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
+2026-12-16 00:05:33.957 xcodebuild[63566:68979284] [MT] IDERunDestination: Supported platforms for the buildables in the current scheme is empty.
 ComputePackagePrebuildTargetDependencyGraph
 
 Prepare packages
@@ -59,144 +64,144 @@ GatherProvisioningInputs
 
 CreateBuildDescription
 
-ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -x c -c /dev/null
+ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -v -E -dM -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -x c -c /dev/null
 
 ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc --version
 
 ExecuteExternalTool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld -version_details
 
-Build description signature: 0d76b7baf7b008cd1865aa71ff00a201
-Build description path: /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/XCBuildData/0d76b7baf7b008cd1865aa71ff00a201.xcbuilddata
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/CompilationCache.noindex
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/CompilationCache.noindex
+Build description signature: 962266fb21e60b9b90f583f8b0debf68
+Build description path: <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/XCBuildData/962266fb21e60b9b90f583f8b0debf68.xcbuilddata
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/CompilationCache.noindex
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/CompilationCache.noindex
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products
 
-ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex
+ClangStatCache /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang-stat-cache /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -o <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/PrecompiledHeaders
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/PrecompiledHeaders
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/PrecompiledHeaders
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook-4dac5fd4ef90ad964ba1bfcc4fbaac39-VFS/all-product-headers.yaml
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook-4dac5fd4ef90ad964ba1bfcc4fbaac39-VFS/all-product-headers.yaml
+CreateBuildDirectory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    builtin-create-build-directory <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug
 
-CreateBuildDirectory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/RecipeBook.xcodeproj
-    builtin-create-build-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook-4dac5fd4ef90ad964ba1bfcc4fbaac39-VFS/all-product-headers.yaml
+    cd <root>/Examples/swiftui/.build/mode-a/RecipeBook.xcodeproj
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook-4dac5fd4ef90ad964ba1bfcc4fbaac39-VFS/all-product-headers.yaml
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.hmap (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.hmap
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyStaticMetadataFileList (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyStaticMetadataFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyStaticMetadataFileList (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyStaticMetadataFileList
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyMetadataFileList (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyMetadataFileList
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyMetadataFileList (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyMetadataFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/empty-RecipeBook.plist (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/empty-RecipeBook.plist
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-non-framework-target-headers.hmap (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-non-framework-target-headers.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.hmap (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.hmap
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-non-framework-target-headers.hmap (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-non-framework-target-headers.hmap
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/empty-RecipeBook.plist (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/empty-RecipeBook.plist
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibPath-normal-arm64.txt (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibPath-normal-arm64.txt
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibPath-normal-arm64.txt (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibPath-normal-arm64.txt
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibInstallName-normal-arm64.txt (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibInstallName-normal-arm64.txt
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibInstallName-normal-arm64.txt (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibInstallName-normal-arm64.txt
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftConstValuesFileList (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftConstValuesFileList
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftConstValuesFileList (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftConstValuesFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.LinkFileList (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.LinkFileList
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.LinkFileList (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.LinkFileList
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json
 
-MkDir /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /bin/mkdir -p /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents
+WriteAuxiliaryFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/Entitlements.plist (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    write-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/Entitlements.plist
 
-MkDir /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /bin/mkdir -p /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS
+MkDir <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    /bin/mkdir -p <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS
 
-WriteAuxiliaryFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/Entitlements.plist (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    write-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/Entitlements.plist
+MkDir <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    /bin/mkdir -p <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents
 
-MkDir /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /bin/mkdir -p /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app
+MkDir <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    /bin/mkdir -p <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app
 
-ProcessProductPackaging "" /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
+ProcessProductPackaging "" <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
     
     Entitlements:
     
@@ -204,235 +209,235 @@ ProcessProductPackaging "" /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0
     "com.apple.security.get-task-allow" = 1;
 }
     
-    builtin-productPackagingUtility -entitlements -format xml -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent
+    builtin-productPackagingUtility -entitlements -format xml -o <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent
 
-ProcessProductPackagingDER /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent.der (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /usr/bin/derq query -f xml -i /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent.der --raw
+ProcessProductPackagingDER <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent.der (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    /usr/bin/derq query -f xml -i <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent -o <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent.der --raw
 
-Ld /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/__preview.dylib normal (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -F/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -install_name @rpath/RecipeBook.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_dependency_info.dat -Xlinker -no_adhoc_codesign -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/__preview.dylib
+Ld <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/__preview.dylib normal (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -F<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -install_name @rpath/RecipeBook.debug.dylib -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_dependency_info.dat -Xlinker -no_adhoc_codesign -o <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/__preview.dylib
 
-ProcessInfoPlistFile /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/Info.plist /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/empty-RecipeBook.plist (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-infoPlistUtility /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/empty-RecipeBook.plist -producttype com.apple.product-type.application -genpkginfo /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/PkgInfo -expandbuildsettings -platform macosx -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/Info.plist
+ProcessInfoPlistFile <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/Info.plist <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/empty-RecipeBook.plist (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-infoPlistUtility <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/empty-RecipeBook.plist -producttype com.apple.product-type.application -genpkginfo <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/PkgInfo -expandbuildsettings -platform macosx -o <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/Info.plist
 
 SwiftDriver RecipeBook normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RecipeBook -Onone @/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -F /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/include -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h -working-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src -experimental-emit-module-separately -disable-cmo
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-SwiftDriver -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RecipeBook -Onone @<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos27.0 -g -module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -F <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json -Xcc -iquote -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap -Xcc -iquote -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/arm64 -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h -working-directory <root>/Examples/swiftui/.build/mode-a -experimental-emit-module-separately -disable-cmo
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_stdarg-ESJ226Y463UHHL4SVTQGTBTDT.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/DeveloperToolsSupport-4V4CVFPXLB00AJZNAJE91AJID.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/ptrauth-37UY6HZUJ4JAYEZBFPZINUCRY.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdarg-6G2AQ02A5594IY7Y6RQGBGUGJ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_AvailabilityInternal-61N922YK2J2W9P1WH1O7BSWZR.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-D2UNSFJZW5EI6S6Q2JGJ93X1A.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/SwiftShims-3CTX4L6LSYCDKE75RMW42CZ9K.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ptrcheck-DNUAQ5T33NTFAL3D88MT7RYQ1.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_stddef-5IWLJ6TSOSRUFZR4HBPKE0DCF.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/SwiftShims-AHHENTRZSLUSGRHW281B6ATVH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_stdbool-4CD2BGELQN96086SS74895TG1.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ptrauth-AWZWNUEW0VNOL89Z2ULC1J229.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_SwiftConcurrencyShims-304MKEZW02NXC6MRDFVZFQJ8X.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_float-9CKXK1MR7W6O0FUTY4DLP041B.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_float-AZHVGM0E2YPHT5ONL39IQJBOA.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdbool-6XSNBCSAUACZ5GWK7CTKTGHVZ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/ptrcheck-2S9B4VM46LYT5797XTSATSWCS.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stddef-DN7X8YELQNWAGIO87669YKXGG.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/DeveloperToolsSupport-4WC19Z3A2C50T2V63WYM3XW4P.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_AvailabilityInternal-7KI141UGSNX3BRGXL61EPYTGE.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_DarwinFoundation1-3GRDILDLURZ0K710BMGAM13JP.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation1-E08VML73ZBCH7EE6E18BBYM1I.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_DarwinFoundation2-B46B29T90ZJZLLCAAEVNSGAEY.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation2-5SKU7K7NCKE8YJX81JZYEB1XW.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_limits-HT0SK2U0EROCOV43F277JAXL.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_limits-DVE0DB5SS004M8BJQ0ZUKEH5O.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_tgmath-18ID6F9HBY965Z8VD30SV61FD.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdint-DQDSG8FNAUGQ8BW5VUS1YXIGA.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/sys_types-116PQK82XBUDF1TGSZTIKQIAN.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_tgmath-C97C5WX43DKKPXXVXOF9UXUSU.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_stdint-54E8Z7WXHR5E01TF8YCCA9KBI.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/string_h-EA41JN0INLJ8YWVF7FJPTI629.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/string_h-B6595MHSPB0PSO87RDPHTTJVS.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/sys_types-5VBGEINYE0T1O0MZBBLMNKYPH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_DarwinFoundation3-8646OQXCCZELB7QC0IQHIMJ8A.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/libDER-3I49KD6YHAK2V1L6YHX7H4BAA.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_intrinsics-FZFJV9J25QWG3O7BXFOC5A0H.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_DarwinFoundation3-BL9BZ3OL1J4D3UT0933K7IIPT.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_stdatomic-1B90EPLRGRHX74K14E5U5JYL0.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_stdatomic-7RT6H5OVPQ0SQP3N2MOVON3U0.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/libDER-AJO5IPAQ1CPRP9DH321LSYSM1.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_intrinsics-8BAMREECFES5UN9PF9L3E2O4G.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/_Builtin_inttypes-9O4S6FSIVO1KXFRV3ZGDN5ZUD.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/_Builtin_inttypes-EV02W45CL6DCM24YI3JK3TLHQ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/Darwin-B9090UD3QCX3092QL16RJBYLY.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Darwin-44K6A0UNR1SXZJO2PRL4SB2I4.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/simd-8UYHJOUT12E8JQKYO0UBRP2BK.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/simd-DZA9KJ58CFBAO04PMPH5XTRY6.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/launch-1UF4BWEEAALWQKEHO4JCSZ2IC.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/launch-9FYHQXIX7EVCBOY0YHOP21Q5Z.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/libkern-AGGB1RR28HZTE4WX0QSFWCCLH.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CUPS-EJHOAM95C8XHFBHU3K0SC6YC3.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CUPS-29S5JNQ9KLHSD6RFCR84AGITW.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/libkern-CQ9WVO6Y2RWRPQWJR9KGJV0QV.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/MachO-93UVBVOZYV0LSDMKX0FOKPZY6.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/MachO-2WUJXIIYV241NYTRC0F4XGRL9.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/ObjectiveC-6P7YHXURGMHDRUSBN90NRPR9K.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Spatial-AVT107VGS1I0O45S6Z5AQCVFA.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/os_object-D4HV4ZWPUGRSA0NE0G8OWI2UJ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ObjectiveC-DAQHZQ5DE7ZOOANXJ6TI6DSST.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/Spatial-E1CX9AHJZVEXSX2IZ1065N8SI.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os_object-ANNFWEH2KJCM1AG3T30ODDJFS.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/os_workgroup-DRLZP1FWY948MG2HWRJ1SKNZJ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os_workgroup-DLEO7DFRI9ZFCKOTX4A4SR46D.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/Dispatch-5274W6H7XKXLDRRZZRR6VISL9.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Dispatch-EIMGMI4I808X7YVG3KGC4UB8Y.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreFoundation-4PVUG4G1PVHJLJE6J61QEHG5Q.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreFoundation-66W7V5O4BQSZBDHM1PJDU2WW8.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/XPC-CU0Y8RCFLGB2IGS1LZJ2CFT3S.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/XPC-2GBS5J8E6THN4UYONSXVC4ZJS.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/os-3T2FXEZFF3AU2FZDCPIFX63V0.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/os-DW4U0UGUL3BW0RNV4AX1BJVQY.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/IOKit-AYGG7H257VMBSNESBJMO4REW0.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreAudioTypes-2TNENJP3AGNCEBTLO90ZKYB03.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreAudioTypes-CNF4XCVF2PWJBIZS02MA5HIMA.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Security-5O2BCMDPTJJ1FW7NH7Q6FCGOT.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CFNetwork-33DFGH2A6GG9XVP3YVP2OZN8.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/IOKit-7JG7LUC3JB42GJGG53UVF8JLB.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/ColorSync-8MKM7BIYWZC8RORLOARL7IGEG.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CFNetwork-BJOVZVCC4R28QGNMAO5ZQ9FWJ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/Security-4R64HU3NA9MUGWC44ZXGVX2Z3.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ColorSync-3PUC4UPD8O6AKE772VO6GNAGG.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreGraphics-B5CMCT8K0M1MUAB5ONK4BO7X9.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/DiskArbitration-7H27EWN2IF7B8KQYD7ZKN76AI.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/DiskArbitration-6INUEQEFSHZ79K2IY4ZG45083.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreGraphics-C0O6TO4MAURAOHQ17A46WV0RO.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreServices-25XLOO6KND5R3910MI33MI0XW.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreServices-7LDYCBZL58RYG2MSYDUTU670I.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/ImageIO-4MOJ1Y30ZDUQTD704T7F8G6CB.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ImageIO-4PEWHFHJ0UNFZRXU4CGM3ZLJC.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreText-193IU62Y5Z5HZCU21YQ456G8A.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreText-56MEGMUTN192UG5I7L50QHQQZ.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/Foundation-BG9CRN27H99O17CYT2HV9WNDN.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Foundation-DPW9BS9KNWRJZH0ORHMCHTR3R.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/OSLog-A3BOBRJMO6NKK68HURYTJMZOZ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreAudio-REQGUPH97XNXU7YEC8WYCFC5.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreData-ALVL55GGV4KG8CGFUVXWKEA6H.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Symbols-Q2GME56OQR5HRFSGSSIWF361.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/Symbols-29OJ1UP30WNE7FB40D8HPFSK7.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/ApplicationServices-EBRT7R1V82FUFK0MZX8AP41GS.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreAudio-9WHZTY08YR0OU93UXCM07K2RR.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Accessibility-A7EV2RS4J2HPC5R56QRNB0XQ0.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/Accessibility-9W75TZOXSD7A4S68E0M1WYS4Z.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreData-ASETXU97PWRHYEW32AS9HJZQI.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreTransferable-EQEH1FTBU8K7NB5V3YBRI34L7.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreTransferable-UN99UFOBM3U3A6Y9B3ITS50P.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-BVPB8OQ1XBUT1UFIJPHZTF08G.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/DataDetection-B239M3Q6HB68HP1PIPRKV5FFH.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/ApplicationServices-C2HSION72HLUHOOIXRRJWH9MI.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/UniformTypeIdentifiers-70ZDO0W7YPU7IEV383KAC71CU.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/DataDetection-A62YTAWXNVPABFYXZ1TIRO52R.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/OSLog-B79IQUU0DDMU151DV8VBT99Y2.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/IOSurface-7KUGLC4VDIVZOYGO85H8XK0OE.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/IOSurface-EEL8TKWS28PI9RUEAXCHLT741.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/Metal-A93S98LLVBNQ4396JPG03QXYR.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/OpenGL-BX6VFRV4DX3H5JL1WFMIGNXAW.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/OpenGL-AH7QLR77ASJ8CQI18PB0VVUF6.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/Metal-BCTRBR1H5VP7ZCZCURPFVVUI7.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreVideo-8ESJ4H3WF2RZ5JQN62HRLJUB7.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreVideo-1BXSQ9VE3JRJIFRVN4PJZVWKE.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreMedia-4YC8CG801JYDR41MRLRI3KHHH.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/QuartzCore-BUIC3PCLXEBJ09RWST4UC8WZG.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/CoreImage-1T6ZPX7N738OOP7Y73MZ0CVIJ.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreMedia-2WOE8N9QZSZR4FOVKOZ74DNQP.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/QuartzCore-381K8GJJRSCYA4ARLNLTI4DC1.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/CoreImage-BRQ8ZTFQAXMVEMMW78WJQA1U3.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/SwiftUICore-4O0CAUC6KWCYK3K6Q5DN9AYF3.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/SwiftUICore-C11CHG8LDFYIGMSK05LX86CWN.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/AppKit-ECS7NSPONRX2N2KDQOQNPK5YY.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/AppKit-2QKYMUIP91WWQWV59EVRIBPD9.pcm
 
-SwiftExplicitDependencyGeneratePcm arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules/SwiftUI-4WQBJL2E286R0A1MLWV2QXE5K.pcm
+SwiftExplicitDependencyGeneratePcm arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules/SwiftUI-DXAG3RB3HQKQR8DWENDFQSD3P.pcm
 
-SwiftCompile normal arm64 Compiling\ PlateStudioView.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/PlateStudioView.swift (in target 'RecipeBook' from project 'RecipeBook')
+SwiftCompile normal arm64 Compiling\ RecipeStore.swift <root>/Examples/swiftui/.build/mode-a/Sources/RecipeStore.swift (in target 'RecipeBook' from project 'RecipeBook')
 
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/PlateStudioView.swift (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-SwiftPerFileCompile PlateStudioView.swift
-
-SwiftCompile normal arm64 Compiling\ Styling.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/Styling.swift (in target 'RecipeBook' from project 'RecipeBook')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/Styling.swift (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-SwiftPerFileCompile Styling.swift
+SwiftCompile normal arm64 <root>/Examples/swiftui/.build/mode-a/Sources/RecipeStore.swift (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-SwiftPerFileCompile RecipeStore.swift
 
 SwiftEmitModule normal arm64 Emitting\ module\ for\ RecipeBook (in target 'RecipeBook' from project 'RecipeBook')
 
 SwiftCompile normal arm64 (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
+    cd <root>/Examples/swiftui/.build/mode-a
     
 
-SwiftCompile normal arm64 Compiling\ RecipeDetailView.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/RecipeDetailView.swift (in target 'RecipeBook' from project 'RecipeBook')
+SwiftCompile normal arm64 Compiling\ RecipeBookApp.swift <root>/Examples/swiftui/.build/mode-a/Sources/RecipeBookApp.swift (in target 'RecipeBook' from project 'RecipeBook')
 
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/RecipeDetailView.swift (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-SwiftPerFileCompile RecipeDetailView.swift
-
-SwiftCompile normal arm64 Compiling\ ContentView.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/ContentView.swift (in target 'RecipeBook' from project 'RecipeBook')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/ContentView.swift (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-SwiftPerFileCompile ContentView.swift
-
-SwiftCompile normal arm64 Compiling\ RecipeStore.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/RecipeStore.swift (in target 'RecipeBook' from project 'RecipeBook')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/RecipeStore.swift (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-SwiftPerFileCompile RecipeStore.swift
-
-SwiftCompile normal arm64 Compiling\ RecipeBookApp.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/RecipeBookApp.swift (in target 'RecipeBook' from project 'RecipeBook')
-
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/RecipeBookApp.swift (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
+SwiftCompile normal arm64 <root>/Examples/swiftui/.build/mode-a/Sources/RecipeBookApp.swift (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
     builtin-SwiftPerFileCompile RecipeBookApp.swift
 
-SwiftCompile normal arm64 Compiling\ RecipeEditorView.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/RecipeEditorView.swift (in target 'RecipeBook' from project 'RecipeBook')
+SwiftCompile normal arm64 Compiling\ ContentView.swift <root>/Examples/swiftui/.build/mode-a/Sources/ContentView.swift (in target 'RecipeBook' from project 'RecipeBook')
 
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/RecipeEditorView.swift (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
+SwiftCompile normal arm64 <root>/Examples/swiftui/.build/mode-a/Sources/ContentView.swift (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-SwiftPerFileCompile ContentView.swift
+
+SwiftCompile normal arm64 Compiling\ Models.swift <root>/Examples/swiftui/.build/mode-a/Sources/Models.swift (in target 'RecipeBook' from project 'RecipeBook')
+
+SwiftCompile normal arm64 <root>/Examples/swiftui/.build/mode-a/Sources/Models.swift (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-SwiftPerFileCompile Models.swift
+
+SwiftCompile normal arm64 Compiling\ Styling.swift <root>/Examples/swiftui/.build/mode-a/Sources/Styling.swift (in target 'RecipeBook' from project 'RecipeBook')
+
+SwiftCompile normal arm64 <root>/Examples/swiftui/.build/mode-a/Sources/Styling.swift (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-SwiftPerFileCompile Styling.swift
+
+SwiftCompile normal arm64 Compiling\ PlateStudioView.swift <root>/Examples/swiftui/.build/mode-a/Sources/PlateStudioView.swift (in target 'RecipeBook' from project 'RecipeBook')
+
+SwiftCompile normal arm64 <root>/Examples/swiftui/.build/mode-a/Sources/PlateStudioView.swift (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-SwiftPerFileCompile PlateStudioView.swift
+
+SwiftCompile normal arm64 Compiling\ RecipeEditorView.swift <root>/Examples/swiftui/.build/mode-a/Sources/RecipeEditorView.swift (in target 'RecipeBook' from project 'RecipeBook')
+
+SwiftCompile normal arm64 <root>/Examples/swiftui/.build/mode-a/Sources/RecipeEditorView.swift (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
     builtin-SwiftPerFileCompile RecipeEditorView.swift
 
-SwiftCompile normal arm64 Compiling\ Models.swift /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/Models.swift (in target 'RecipeBook' from project 'RecipeBook')
+SwiftCompile normal arm64 Compiling\ RecipeDetailView.swift <root>/Examples/swiftui/.build/mode-a/Sources/RecipeDetailView.swift (in target 'RecipeBook' from project 'RecipeBook')
 
-SwiftCompile normal arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src/Sources/Models.swift (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-SwiftPerFileCompile Models.swift
+SwiftCompile normal arm64 <root>/Examples/swiftui/.build/mode-a/Sources/RecipeDetailView.swift (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-SwiftPerFileCompile RecipeDetailView.swift
 
 SwiftDriverJobDiscovery normal arm64 Emitting module for RecipeBook (in target 'RecipeBook' from project 'RecipeBook')
 
 SwiftDriver\ Compilation\ Requirements RecipeBook normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RecipeBook -Onone @/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -F /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/include -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h -working-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src -experimental-emit-module-separately -disable-cmo
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RecipeBook -Onone @<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos27.0 -g -module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -F <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json -Xcc -iquote -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap -Xcc -iquote -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/arm64 -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h -working-directory <root>/Examples/swiftui/.build/mode-a -experimental-emit-module-separately -disable-cmo
 
-SwiftMergeGeneratedHeaders /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/RecipeBook-Swift.h /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-swiftHeaderTool -arch arm64 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/RecipeBook-Swift.h
+SwiftMergeGeneratedHeaders <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/RecipeBook-Swift.h <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-swiftHeaderTool -arch arm64 <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h -o <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/RecipeBook-Swift.h
 
-Copy /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.swiftmodule /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.swiftmodule
+Copy <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.swiftmodule <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.swiftmodule
 
-Copy /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.swiftdoc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftdoc (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftdoc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.swiftdoc
+Copy <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.swiftdoc <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftdoc (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftdoc <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.swiftdoc
 
-Copy /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.abi.json /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.abi.json (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.abi.json /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.abi.json
+Copy <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.abi.json <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.abi.json (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.abi.json <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.swiftmodule/arm64-apple-macos.abi.json
 
-Copy /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftsourceinfo (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftsourceinfo /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
+Copy <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftsourceinfo (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftsourceinfo <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.swiftmodule/Project/arm64-apple-macos.swiftsourceinfo
 
 SwiftDriverJobDiscovery normal arm64 Compiling RecipeStore.swift (in target 'RecipeBook' from project 'RecipeBook')
 
@@ -442,83 +447,84 @@ SwiftDriverJobDiscovery normal arm64 Compiling RecipeBookApp.swift (in target 'R
 
 SwiftDriverJobDiscovery normal arm64 Compiling Styling.swift (in target 'RecipeBook' from project 'RecipeBook')
 
+SwiftDriverJobDiscovery normal arm64 Compiling RecipeEditorView.swift (in target 'RecipeBook' from project 'RecipeBook')
+
 SwiftDriverJobDiscovery normal arm64 Compiling RecipeDetailView.swift (in target 'RecipeBook' from project 'RecipeBook')
 
 SwiftDriverJobDiscovery normal arm64 Compiling PlateStudioView.swift (in target 'RecipeBook' from project 'RecipeBook')
 
-SwiftDriverJobDiscovery normal arm64 Compiling RecipeEditorView.swift (in target 'RecipeBook' from project 'RecipeBook')
-
 SwiftDriverJobDiscovery normal arm64 Compiling ContentView.swift (in target 'RecipeBook' from project 'RecipeBook')
 
 SwiftDriver\ Compilation RecipeBook normal arm64 com.apple.xcode.tools.swift.compiler (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RecipeBook -Onone @/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -target arm64-apple-macos27.0 -g -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -F /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKStatCaches.noindex/macosx27.2-26B118-a7ff82d74745d5ef33555b35c4238456.sdkstatcache -output-file-map /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex -sdk-module-cache-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap -Xcc -iquote -Xcc /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/include -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources-normal/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/arm64 -Xcc -I/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h -working-directory /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src -experimental-emit-module-separately -disable-cmo
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-Swift-Compilation -- /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name RecipeBook -Onone @<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList -DDEBUG -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -target arm64-apple-macos27.0 -g -module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -warnings-as-errors -index-store-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 6 -I <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -F <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -c -j10 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKStatCaches.noindex/macosx27.3-26C57-60bbb079a850423d2fe444141f48ebf6.sdkstatcache -output-file-map <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex -sdk-module-cache-path <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file <root>/Examples/swiftui/.build/mode-a/DerivedData/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_const_extract_protocols.json -Xcc -iquote -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-generated-files.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-own-target-headers.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-all-target-headers.hmap -Xcc -iquote -Xcc <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-project-headers.hmap -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/include -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources-normal/arm64 -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources/arm64 -Xcc -I<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook-Swift.h -working-directory <root>/Examples/swiftui/.build/mode-a -experimental-emit-module-separately -disable-cmo
 
-Ld /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib normal (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -F/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -filelist /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.LinkFileList -install_name @rpath/RecipeBook.debug.dylib -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib
+Ld <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib normal (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -dynamiclib -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -L<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -F<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/EagerLinkingTBDs/Debug -F<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -filelist <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.LinkFileList -install_name @rpath/RecipeBook.debug.dylib -Xlinker -rpath -Xlinker @executable_path/../Frameworks -Xlinker -object_path_lto -Xlinker <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_lto.o -rdynamic -Xlinker -no_deduplicate -Xlinker -dependency_info -Xlinker <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_dependency_info.dat -fobjc-link-runtime -L/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/macosx -L/usr/lib/swift -Xlinker -add_ast_path -Xlinker <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.swiftmodule -Xlinker -alias -Xlinker _main -Xlinker ___debug_main_executable_dylib_entry_point -Xlinker -no_adhoc_codesign -o <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib
 
-ConstructStubExecutorLinkFileList /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-ExecutorLinkFileList-normal-arm64.txt (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    construct-stub-executor-link-file-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-ExecutorLinkFileList-normal-arm64.txt
+ConstructStubExecutorLinkFileList <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-ExecutorLinkFileList-normal-arm64.txt (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    construct-stub-executor-link-file-list <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor_no_swift_entry_point.a /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib/libPreviewsJITStubExecutor.a --output <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-ExecutorLinkFileList-normal-arm64.txt
 note: Using stub executor library with Swift entry point. (in target 'RecipeBook' from project 'RecipeBook')
 
-Ld /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook normal (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -F/Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-ExecutorLinkFileList-normal-arm64.txt /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib -Xlinker -no_adhoc_codesign -o /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook
+Ld <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook normal (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang -Xlinker -reproducible -target arm64-apple-macos27.0 -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk -O0 -Xlinker -no_warn_duplicate_libraries -L<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -F<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug -Xlinker -rpath -Xlinker @executable_path -Xlinker -rpath -Xlinker @executable_path/../Frameworks -rdynamic -Xlinker -no_deduplicate -e ___debug_blank_executor_main -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_dylib -Xlinker <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibPath-normal-arm64.txt -Xlinker -sectcreate -Xlinker __TEXT -Xlinker __debug_instlnm -Xlinker <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-DebugDylibInstallName-normal-arm64.txt -Xlinker -filelist -Xlinker <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook-ExecutorLinkFileList-normal-arm64.txt <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib -Xlinker -no_adhoc_codesign -o <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook
+
+CopySwiftLibs <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib --scan-folder <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/Frameworks --scan-folder <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/PlugIns --scan-folder <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/Library/SystemExtensions --scan-folder <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
 
 ExtractAppIntentsMetadata (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name RecipeBook --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk --xcode-version 27B52 --platform-family macOS --deployment-target 27.0 --bundle-identifier org.gikh.example.RecipeBook --output /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/Resources --target-triple arm64-apple-macos27.0 --binary-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook --dependency-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_dependency_info.dat --stringsdata-file /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList --metadata-file-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyMetadataFileList --static-metadata-file-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyStaticMetadataFileList --swift-const-vals-list /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
-2026-11-30 19:34:48.372 appintentsmetadataprocessor[46577:30334165] Starting App Intents metadata extraction
-2026-11-30 19:34:48.378 appintentsmetadataprocessor[46577:30334165] warning: Metadata extraction skipped, no AppIntents.framework dependency found
+    cd <root>/Examples/swiftui/.build/mode-a
+    /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsmetadataprocessor --toolchain-dir /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --module-name RecipeBook --sdk-root /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.3.sdk --xcode-version 27C47 --platform-family macOS --deployment-target 27.0 --bundle-identifier org.gikh.example.RecipeBook --output <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/Resources --target-triple arm64-apple-macos27.0 --binary-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook --dependency-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook_dependency_info.dat --stringsdata-file <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/ExtractedAppShortcutsMetadata.stringsdata --source-file-list <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftFileList --metadata-file-list <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyMetadataFileList --static-metadata-file-list <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.DependencyStaticMetadataFileList --swift-const-vals-list <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/Objects-normal/arm64/RecipeBook.SwiftConstValuesFileList --compile-time-extraction --deployment-aware-processing --no-app-shortcuts-localization
+2026-12-16 00:05:44.827 appintentsmetadataprocessor[64140:68983616] Starting App Intents metadata extraction
+2026-12-16 00:05:44.829 appintentsmetadataprocessor[64140:68983616] warning: Metadata extraction skipped, no AppIntents.framework dependency found
 
-CopySwiftLibs /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-swiftStdLibTool --copy --verbose --sign - --scan-executable /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib --scan-folder /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/Frameworks --scan-folder /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/PlugIns --scan-folder /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/Library/SystemExtensions --scan-folder /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/Extensions --platform macosx --toolchain /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain --destination /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/Frameworks --strip-bitcode --strip-bitcode-tool /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip --emit-dependency-info /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/SwiftStdLibToolInputDependencies.dep --filter-for-swift-os
-
-CodeSign /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
+CodeSign <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
     
     Signing Identity:     "Sign to Run Locally"
     
-    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/RecipeBook.debug.dylib
 
-CodeSign /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/__preview.dylib (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
+CodeSign <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/__preview.dylib (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
     
     Signing Identity:     "Sign to Run Locally"
     
-    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app/Contents/MacOS/__preview.dylib
+    /usr/bin/codesign --force --sign - --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app/Contents/MacOS/__preview.dylib
 
-CodeSign /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
+CodeSign <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
     
     Signing Identity:     "Sign to Run Locally"
     
-    /usr/bin/codesign --force --sign - --entitlements /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app
+    /usr/bin/codesign --force --sign - --entitlements <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/RecipeBook.build/Debug/RecipeBook.build/RecipeBook.app.xcent --timestamp\=none --generate-entitlement-der --strip-disallowed-xattrs <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app
 
-RegisterExecutionPolicyException /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-RegisterExecutionPolicyException /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app
+RegisterExecutionPolicyException <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-RegisterExecutionPolicyException <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app
 
-Validate /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-validationUtility /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app -no-validate-extension -infoplist-subpath Contents/Info.plist
+Validate <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-validationUtility <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app -no-validate-extension -infoplist-subpath Contents/Info.plist
 
-Touch /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    /usr/bin/touch -c /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app
+Touch <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    /usr/bin/touch -c <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app
 
-RegisterWithLaunchServices /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
-    cd /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/src
-    builtin-lsregisterurl --record-path /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Products/Debug/RecipeBook.app
+RegisterWithLaunchServices <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app (in target 'RecipeBook' from project 'RecipeBook')
+    cd <root>/Examples/swiftui/.build/mode-a
+    builtin-lsregisterurl --record-path <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/XCBuildData/registered-launchservices.txt -- /System/Library/Frameworks/CoreServices.framework/Versions/Current/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister -f -R -trusted <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app
 
-PruneExplicitPrecompiledModules /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+PruneExplicitPrecompiledModules <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/ExplicitPrecompiledModules
 
-PruneExplicitPrecompiledModules /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/Build/Intermediates.noindex/ExplicitPrecompiledModules
+PruneExplicitPrecompiledModules <root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
 
-PruneExplicitPrecompiledModules /Users/yankee/.claude/jobs/7b2fa5e1/tmp/checks-w09/l0build/swiftui/dd/SDKExplicitPrecompiledModules
+PruneExplicitPrecompiledModules <root>/Examples/swiftui/.build/mode-a/DerivedData/SDKExplicitPrecompiledModules
 
 ** BUILD SUCCEEDED **
 
+<root>/Examples/swiftui/.build/mode-a/DerivedData/Build/Products/Debug/RecipeBook.app
