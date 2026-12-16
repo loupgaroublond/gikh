@@ -1,0 +1,62 @@
+# WR proof run, 2026-12-16T03:05:13Z, tree cccbe9c4966e, swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3), Xcode 27.3, Version: 2.49.0, Homebrew 7.0.17-22-ga301b1c
+# scripts/release/check.sh WR.1 WR.2 WR.3 WR.4 WR.5 (WR.6 needs the acceptance run)
+PASS WR.1: the package has a library product per wrapper module of bibliotek/manifest.yaml, named as the module, plus the GikhPlugin plugin and the gikh executable
+PASS WR.2: a SwiftPM package outside the repository, written in .gikh and depending on the Gikh package by path and on one wrapper product, builds with swift build and runs with the expected output
+PASS WR.3: an XcodeGen app project outside the repository, with .gikh sources, one wrapper product and the plugin, generates with xcodegen and builds with xcodebuild
+PASS WR.4: a local release installs with Homebrew from a local tap: gikh on PATH prints its version, converts a file outside the repository to Yiddish and back, passes brew test; the released package builds both proof projects by its file:// URL; everything is uninstalled and untapped afterwards
+PASS WR.5: the public documents are fit to publish: install.md renders with no token left and names only wrapper products that exist; the acceptance spec has no Yiddish, no example file names and no repository paths; no WR file holds a home-directory path
+
+## full output of WR.1
+12 wrapper products, each named as its module: ״גיך ״אָביעקטיװ־צע ״יסוד ״באַאָבאַכטונג ״קערן־גראַפֿיק ״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן ״סימבאָלן ״גיך־ו״י ״דיאַגראַמען ״גיך־דאַטן ״אַפּ־כּלים ״אַרגומענט־צעגלידערער
+
+## full output of WR.2
+proof-build.sh: swiftpm, package by path: ~/Documents/Projects/gikh/.worktrees/wr 
+apple 2
+pear 1
+plum 1
+ok
+swift build: ok; swift run hello: the expected output; implicit imports: plugins/outputs/swiftpm/hello/destination/GikhPlugin/_GikhImplicitImports.swift
+
+## full output of WR.3
+proof-build.sh: xcode, package by path: ~/Documents/Projects/gikh/.worktrees/wr 
+xcodegen generate: ok; xcodebuild build: BUILD SUCCEEDED; product: ״צאָל־אַפּ.app (1.0M)
+
+## full output of WR.4
+local release 0.1.0 in /private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release
+VERSION='0.1.0'
+PACKAGE_URL='file:///private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/gikh.git'
+TARBALL_URL='file:///private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/gikh-0.1.0.tar.gz'
+TAP_URL='/private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/homebrew-gikh'
+==> Tapping gikh-wrcheck/gikh
+Cloning into '/opt/homebrew/Library/Taps/gikh-wrcheck/homebrew-gikh'...
+done.
+Tapped 1 formula (14 files, 6.7KB).
++ brew install gikh-wrcheck/gikh/gikh
+  ==> Fetching downloads for: gikh
+  ==> Installing gikh from gikh-wrcheck/gikh
+  🍺  /opt/homebrew/Cellar/gikh/0.1.0: 5 files, 24.4MB, built in 4 minutes 27 seconds
++ gikh --version
+gikh 0.1.0
++ gikh to-yiddish hello.swift -o yi
+to-yiddish: 1 files, 0 names stay English; untranslated words: none
+‏⁧לאָז טעקסט = ⁨"hello"⁩⁩
+‏⁧לאָז צאָל = טעקסט.צאָל⁩
+‏⁧דרוקן(טעקסט, צאָל)⁩
++ gikh to-english yi/hello.gikh -o en
+to-english: 1 files, 0 ambiguous places
+to-yiddish then to-english gives the file back, byte for byte
++ brew test gikh-wrcheck/gikh/gikh
+brew test: passed
+docs/install.md renders with no token left
+proof-build.sh: swiftpm, package by url: file:///private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/gikh.git (from 0.1.0)
+apple 2
+pear 1
+plum 1
+ok
+swift build: ok; swift run hello: the expected output; implicit imports: plugins/outputs/swiftpm/hello/destination/GikhPlugin/_GikhImplicitImports.swift
+proof-build.sh: xcode, package by url: file:///private/var/folders/ds/nj6jw9xn0373m586yf1lbp_40000gn/T/tmp.cmGqV12ERm/release/gikh.git (from 0.1.0)
+xcodegen generate: ok; xcodebuild build: BUILD SUCCEEDED; product: ״צאָל־אַפּ.app (1.0M)
+installed by brew from a local tap; the released package builds both proofs by URL
+
+## full output of WR.5
+install.md renders; it names the 12 wrapper products and nothing else; the spec is clean; no home paths
