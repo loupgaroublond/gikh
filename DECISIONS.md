@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (2/**21**) | (1/**6**) | (3/**27**) |
-| checks | (2/**28**) | (3/**20**) | (1/**8**) | (6/**56**) |
+| checks | (2/**28**) | (3/**21**) | (1/**8**) | (6/**57**) |
 | design | (14/**65**) | (0/**0**) | (1/**2**) | (15/**67**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(16/**131**)* | *(5/**41**)* | *(3/**20**)* | *(24/**192**)* |
+| *All* | *(16/**131**)* | *(5/**42**)* | *(3/**20**)* | *(24/**193**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0192 by `tools/decisions_table.py`.
-In effect: 150 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0193 by `tools/decisions_table.py`.
+In effect: 151 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6525,3 +6525,33 @@ In effect: 150 fully, 33 partly, 9 not.
   5. **Accepted for the first release** under D-0191: the gate "the acceptance run repeated on
      the present tree" is met by items 1 and 2; the user decides at the go whether WR.6 must
      be green first.
+
+## D-0193 — Reviewed lock change for task 0240: the acceptance collector and WR.6 take an app by the name the session gave it
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-0240, independent of the implementer; `evidence/WR/0240-review.md` (`VERDICT: APPROVE WITH CHANGES`: the logic as it is, three comment lines corrected; applied exactly)
+- **Tasks:** tasks/0240-*.md, tasks/0192-*.md
+- **Record:**
+  1. **Locked files replaced (three):** `scripts/release/collect-acceptance.sh`,
+     `scripts/release/checks/WR.6.sh`, `scripts/release/acceptance.sh`
+     (`evidence/WR/0240-proposed-lock-change/product-name.patch` plus the review's three
+     comment corrections).
+  2. **What changes:** the collector's rebuild takes, for a GUI program, the one `.app` of the
+     products directory that holds an executable file, whatever its name (none or several:
+     `no-product`); WR.6 accepts `app:<name>.app` only when it equals the product the session
+     itself built (`products.tsv`). The rule for the command-line tool and every other test of
+     WR.6 are unchanged. The scripts now say: collect and check WR.6 before `--cleanup`,
+     because collecting reads the live Homebrew install.
+  3. **Can WR.6 pass wrongly now?** The review ran the patched check on twenty variants of the
+     evidence: every broken one fails (a missing, empty or incomplete product table; another
+     program's product; no product; an empty name; a path in the name; a failed build; an
+     altered checksum); the unchanged committed evidence still fails as before. What is given
+     up: the product's name need not be the directory's; the product stays tied to the
+     program by the scheme, the sources' checksum and the plugin outputs.
+  4. **WR.6 is still not passed**: it turns green only with a new acceptance run collected by
+     the changed collector (D-0192 item 4).
