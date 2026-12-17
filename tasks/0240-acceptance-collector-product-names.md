@@ -1,7 +1,7 @@
 +++
 id = "0240"
 title = "The acceptance collector and WR.6 accept an app whose product name is not the directory's name"
-status = "open"
+status = "done"
 waypoint = "W12"
 kind = "bug"
 priority = 2
@@ -9,7 +9,7 @@ owner = ""
 depends_on = []
 created = 2026-12-16T22:40:00Z
 updated = 2026-12-16T22:40:00Z
-evidence = ["evidence/WR/acceptance/rebuild.tsv", "evidence/WR/acceptance/products.tsv"]
+evidence = ["evidence/WR/0240-report.md", "evidence/WR/0240-review.md", "evidence/WR/acceptance/rebuild.tsv"]
 closed_reason = ""
 +++
 
@@ -25,3 +25,5 @@ directory that holds an executable under `Contents/MacOS/`, whatever its name; W
 `app:<any>.app` and compares it with the session's own `products.tsv`. Then WR.6 turns green
 only with a new collection, which needs the run's Homebrew install: collect and check BEFORE
 `--cleanup`.
+
+2026-12-16: done (D-0193, D-0194). The second acceptance run, collected by the changed collector, passes WR.6 with four Yiddish product names.

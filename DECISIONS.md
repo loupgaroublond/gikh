@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (2/**21**) | (1/**6**) | (3/**27**) |
-| checks | (2/**28**) | (3/**21**) | (1/**8**) | (6/**57**) |
+| checks | (2/**28**) | (4/**22**) | (1/**8**) | (7/**58**) |
 | design | (14/**65**) | (0/**0**) | (1/**2**) | (15/**67**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(16/**131**)* | *(5/**42**)* | *(3/**20**)* | *(24/**193**)* |
+| *All* | *(16/**131**)* | *(6/**43**)* | *(3/**20**)* | *(25/**194**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0193 by `tools/decisions_table.py`.
-In effect: 151 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0194 by `tools/decisions_table.py`.
+In effect: 152 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6555,3 +6555,29 @@ In effect: 151 fully, 33 partly, 9 not.
      program by the scheme, the sources' checksum and the plugin outputs.
   4. **WR.6 is still not passed**: it turns green only with a new acceptance run collected by
      the changed collector (D-0192 item 4).
+
+## D-0194 — The release candidate: WR.1 to WR.7 pass on the second acceptance run; ready for the user's go, nothing published
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), under D-0191; the user: "we'll do that this weekend, just prep and be ready"
+- **Tasks:** tasks/0192-*.md, tasks/0240-*.md
+- **Record:**
+  1. **The second acceptance run** (`evidence/WR/acceptance/`, replacing the first run's
+     collection, which stays in history at commit `c0aceb1f`; a fresh session on Opus on the
+     tree of commit `87cac3b0`): DONE after 29 minutes; the clean rebuild of all five
+     programs succeeded; four apps carry Yiddish product names of the session's choosing.
+     Collected before the cleanup (D-0192 item 4).
+  2. **On commit `c1fdb230`: WR.1, WR.2, WR.3, WR.4, WR.5, WR.6, WR.7 pass.** The whole test
+     run (W00.7, 1507 tests) passed on `b2b55c16`; what changed since is three release
+     scripts, records and evidence. The full lock verification is clean (1561 files).
+  3. **Ready:** `docs/known-issues.md` (the release notes), `docs/publish-runbook.md` (every
+     step that leaves the machine is marked and has not been run), `LICENSE.md`, the install
+     text corrected for SwiftData.
+  4. **Not done, by the ruling:** nothing is pushed anywhere but this branch. The user gives
+     the repository's and the tap's names, the version (0.1.0 in the tree) and the go.
+  5. **Backlog under D-0191**, unchanged: the closing checks and tags of W10 to W12, ten
+     waypoint checks not passed (157 of 167), 61 open tasks.

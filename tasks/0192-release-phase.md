@@ -25,3 +25,5 @@ The user's instruction of 2026-12-14 (D-0149). Starts when `w09-done` is tagged;
 ## Notes
 
 Not started.
+
+2026-12-16: ready to publish, not published (D-0194). WR.1 to WR.7 pass on commit c1fdb230; `docs/publish-runbook.md` has the steps; `docs/known-issues.md` the notes. Open: the user's names for the repository and the tap, the version, the go.
