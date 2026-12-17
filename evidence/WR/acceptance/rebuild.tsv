@@ -1,6 +1,6 @@
 program	result	product	seconds	plugin_outputs	sources_sha256
-cli	succeeded	executable:cli	45	13	aeb37e82e205a69fb6f8c8574c137598651d4d04cf4ddff92b2191870b23a58b
-recipes	succeeded	app:recipes.app	46	12	84cc4057454cf94a3e5a33004488345c48dd415058d91d905cf4265d6721a44e
-charts	succeeded	app:charts.app	44	11	1db42f531da8e4b4ee2df1e50738148f595acc7e271a15e065e0b6800efb5580
-library	succeeded	app:library.app	46	12	706fe6cab5cd23bc951211e3b12d922d21c00ca94c700fb334bde93d7ad4eb80
-viewer	no-product	-	45	12	25f9d5f1e6f6b693d35249bc2dbd916a3720e44aeeea7fac70cf3c2019c952a7
+cli	succeeded	executable:cli	48	14	0b07d683248ab204f0bd0e0f58b1fff5a8838ef09cab5dca2769443c9598c280
+recipes	succeeded	app:רעצעפּטן.app	44	10	bd7cbdf1347db3f56db5a3abe9a5e167fd46f68cd94b9df1f8c172ed50e6c606
+charts	succeeded	app:װעטער־דיאַגראַמען.app	46	12	8bb1e1de0a8d1daacea1ed9e7f68b0bae589cbc866892867958879f4abaf2a22
+library	succeeded	app:ביבליאָטעק.app	46	12	7e6fefc3aeb68e9982c375a473adf68e82027dfc198d8159d0dea27f56781746
+viewer	succeeded	app:גיך־לײענער.app	44	11	52ff6e6a1c985e5fbb0d52a9a342ecdc05f693f1b3afa026044aa4144320ce9c

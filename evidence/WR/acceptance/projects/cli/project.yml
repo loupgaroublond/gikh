@@ -5,7 +5,7 @@ options:
     macOS: "27.0"
 packages:
   gikh:
-    url: file://~/gikh-acceptance-20261216-212338/release/gikh.git
+    url: file://~/gikh-acceptance-20261216-224212/release/gikh.git
     from: "0.1.0"
 settings:
   base:

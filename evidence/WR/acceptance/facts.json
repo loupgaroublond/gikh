@@ -1,42 +1,39 @@
 {
-  "started": "2026-12-17T05:23:40Z",
-  "collected": "2026-12-17T06:17:34Z",
+  "started": "2026-12-17T06:42:14Z",
+  "collected": "2026-12-17T07:11:44Z",
   "release_version": "0.1.0",
   "work_dir_entries": [
     "BUILD-LOG.md",
     "INSTALL.md",
     "SPEC.md",
     "STATUS",
-    "_probe",
     "charts",
     "cli",
     "english",
     "library",
     "recipes",
-    "samples",
+    "sample",
     "viewer"
   ],
   "transcripts": {
     "count": 5,
     "main_session_found": true,
     "sha256": [
-      "1aefbc7dbbe1b3e5cd9de04e60f74086aa886d5540b6c762d12e5dc1e9675551",
-      "23de62411ab7f697e6fdb153d9c49df00ffd8706364556a06fd7bc29e41371d2",
-      "b4e7681fad7f78679d1670291098580763c39813eb39cd6d2179f264dd2f4bed",
-      "ba97d9d3f054e0cf700de3c8580ab3837f0113de4d84c59ef97ba39332449b9a",
-      "cf0bb06e4253ec213bfdea5825b04367d72dfeae71901bca7fa88d43e9fdc72a"
+      "347a9f223d8b691c0f61d4a10894a09581ffdd402b3763ff0afa5ab056564033",
+      "6d4d9fe1b692443073ba115ad762e17df1491e99e9878b679614a04779064ac8",
+      "bb881312c1b48a50287bc051470ecb2999730ee402fdb4ce9b710fb2fb2683dc",
+      "cf7b169403d4700a43a12e346f22cf04e94c231220521fc1a053db78c091ab36",
+      "ee74bb0388e61b51d270f718f4a8719ff3140ac42c711b2fb5e9d0149581d314"
     ]
   },
   "tool_uses": {
-    "Agent": 4,
-    "Bash": 411,
-    "Edit": 2,
-    "Read": 68,
-    "ReadNotifications": 1,
-    "SubagentHandback": 4,
-    "Write": 9
+    "Agent": 8,
+    "Bash": 252,
+    "Read": 38,
+    "Write": 1
   },
   "brew_commands": [
+    "brew --version",
     "brew tap gikh-local/gikh <run>/release/homebrew-gikh 2>&1",
     "brew install gikh-local/gikh/gikh 2>&1"
   ],
@@ -56,8 +53,7 @@
     "checkouts_gikh_DECISIONS.md_in_tool_inputs": 0,
     "checkouts_gikh_DECISIONS.md_anywhere": 0,
     "read_tool_paths_outside_work_and_release": {
-      "/private/tmp": 59,
-      "~/.claude/projects": 1
+      "/private/tmp": 34
     }
   },
   "homebrew_now": {
@@ -65,7 +61,7 @@
     "prefix_is_homebrew": true,
     "receipt": {
       "tap": "gikh-local/gikh",
-      "time": "2026-12-17T05:41:25Z",
+      "time": "2026-12-17T06:46:43Z",
       "installed_after_start": true
     },
     "formula_url_is_the_runs_tarball": true,

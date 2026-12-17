@@ -1,1 +1,2 @@
 DONE
+All five programs (cli, recipes, charts, library, viewer) build with xcodegen + xcodebuild with no errors; see BUILD-LOG.md.

@@ -5,19 +5,19 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>גיך־קוקער</string>
+	<string>גיך־לײענער</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleTypeName</key>
-			<string>גיך־מקור־טעקע</string>
+			<string>גיך־קװאַלטעקסט</string>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>org.example.viewer.source</string>
+				<string>org.example.gikh.source</string>
 			</array>
 		</dict>
 	</array>
@@ -44,9 +44,9 @@
 				<string>public.plain-text</string>
 			</array>
 			<key>UTTypeDescription</key>
-			<string>גיך־מקור־טעקע</string>
+			<string>גיך־קװאַלטעקסט</string>
 			<key>UTTypeIdentifier</key>
-			<string>org.example.viewer.source</string>
+			<string>org.example.gikh.source</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

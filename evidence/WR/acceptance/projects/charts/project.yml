@@ -5,7 +5,7 @@ options:
     macOS: "27.0"
 packages:
   gikh:
-    url: file://~/gikh-acceptance-20261216-212338/release/gikh.git
+    url: file://~/gikh-acceptance-20261216-224212/release/gikh.git
     from: "0.1.0"
 settings:
   base:
@@ -26,6 +26,8 @@ targets:
       base:
         EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
         PRODUCT_BUNDLE_IDENTIFIER: org.example.charts
+        PRODUCT_NAME: "װעטער־דיאַגראַמען"
+        PRODUCT_MODULE_NAME: charts
     dependencies:
       - package: gikh
         product: ״דיאַגראַמען

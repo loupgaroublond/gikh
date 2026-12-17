@@ -1,6 +1,6 @@
 program	occurrences	names
-cli	20	customLong customShort exitCode for fputs fullMessage isSuccess main message parseAsRoot run stderr
-recipes	1	sidebar
-charts	0	
-library	237	Author Book Tag author autosaveEnabled birthYear books isExpanded isFavorite modelContainer name onDeleteCommand pageCount published rating status summary tags title
-viewer	19	NSColor NSEvent NSRange alignment autoresizingMask backgroundColor baseWritingDirection filenameExtension length location mouseDown string textBackgroundColor textColor width with
+cli	28	ArgumentHelp customLong customShort exitCode for fullMessage main parseAsRoot precondition run standardError success valueName whitespacesAndNewlines write
+recipes	9	CommandGroup action bottom commands newItem replacing sidebar
+charts	8	component midX midY position startOfDay x y
+library	8	component from modelContainer numeric onDeleteCommand search text year
+viewer	77	NSEvent NSFilePathErrorKey NSString alignment as autoresizingMask baseWritingDirection becomeFirstResponder borderType conformingTo decimalNumber drawsBackground enclosingMark event fileReadInapplicableStringEncoding filenameExtension frame generalCategory greatestFiniteMagnitude isAlphabetic isDirectoryKey isHorizontallyResizable isRichText isVerticallyResizable label length location maxSize minSize mouseDown noBorder nonspacingMark path pathComponents percentEncoded reserveCapacity right rightToLeft scroll skipsPackageDescendants spacingMark standardizedFileURL startAccessingSecurityScopedResource stopAccessingSecurityScopedResource substring systemBrown tag tagClass textBackgroundColor textColor textContainer textContainerInset titleAndIcon types utf16 validating width widthTracksTextView with zero
