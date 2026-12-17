@@ -1,7 +1,7 @@
 +++
 id = "0233"
 title = "The viewer aborts when a second file is selected in the sidebar (update-constraints exception from a hosting view)"
-status = "open"
+status = "done"
 waypoint = "W10"
 kind = "bug"
 priority = 1
@@ -35,3 +35,5 @@ part of the single edit of task 0223), or only the Yiddish build.
 2026-12-16: diagnosed (`evidence/W10/0233/diagnosis.md`, D-0179 item 5). The title's reading does not hold: the abort comes at the third pane (row 5), in the English original as well, in a window 900 pt wide: the panes' minimum widths (260 pt, up to four) do not fit. Fix: one line of the original (`minWidth: 120`), tested in scratch; it goes into the single edit of task 0223 together with a step that adds three panes.
 
 2026-12-16: the fix is in the original (D-0185). Closes when W09e.9 passes at the screen with row 5 adding three panes.
+
+2026-12-16: done. W09e.9 passes at the screen with row 5 adding three panes.
