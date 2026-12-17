@@ -145,7 +145,8 @@ public struct FallbackUse: Hashable, Sendable {
     public var line: Int
     public var column: Int
     /// `requirement`, `override`, `enum-case-pattern`, `variadic`, `macro`, `macro-argument`,
-    /// `selector`, `attribute`, `builtin-label`, `tuple-label`, `key-path` or `untranslated`.
+    /// `selector`, `attribute`, `builtin-label`, `tuple-label`, `key-path`, `untranslated` or
+    /// `model-name` (a SwiftData model's ASCII name, task 0214, docs/b-to-c.md §4.19).
     public var fallbackClass: String
     /// The id of the task that tracks it; empty when no table names one.
     public var task: String
