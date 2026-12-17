@@ -186,6 +186,7 @@ before that time use checks alone; both figures are given in status reports.
 | 2026-12-16T23:00Z | 152 | 239 | 64 % | W00.7 (the whole test run) fails at the tip and is taken out of the count: the 63 tests-first T0183 tests are red by design until the twin lands, and the count files are 174 short (the review of task 0227 measured both). Task 0227 is reviewed (approve with changes), not merged yet. By checks: 152 of 167, 91 % |
 | 2026-12-16T23:25Z | 155 | 239 | 65 % | Task 0227 merged with its reviewed lock change (D-0182): three units earned (large task done). English names in Mode C 214 -> 155. The screen checks are owed again on the merged tree. By checks: 152 of 167, 91 % |
 | 2026-12-17T02:15Z | 155 | 239 | 65 % | Task 0214's model part merged with its reviewed lock change (D-0184): the swiftdata app's model layer opens a store, in memory and on disk, without the screen. No unit is taken until W09d.8 and W09d.9 pass at the screen. By checks: 152 of 167, 91 % |
+| 2026-12-17T03:40Z | 155 | 221 | 70 % | The user ruled six large open tasks out of the first release (D-0187): 18 units leave the total; nothing earned. By checks: 152 of 167, 91 % |
 
 ## English fallbacks left in the example apps
 
@@ -295,15 +296,15 @@ carrying out the work, and whether the user has reviewed it.
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (1/**20**) | (1/**5**) | (2/**25**) |
+| process | (0/**0**) | (1/**20**) | (1/**6**) | (2/**26**) |
 | checks | (2/**28**) | (2/**17**) | (1/**8**) | (5/**53**) |
 | design | (13/**64**) | (0/**0**) | (1/**2**) | (14/**66**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(15/**130**)* | *(3/**37**)* | *(3/**19**)* | *(21/**186**)* |
+| *All* | *(15/**130**)* | *(3/**37**)* | *(3/**20**)* | *(21/**187**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0186 by `tools/decisions_table.py`.
-In effect: 144 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0187 by `tools/decisions_table.py`.
+In effect: 145 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

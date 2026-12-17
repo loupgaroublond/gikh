@@ -18,3 +18,5 @@ closed_reason = ""
 Review 28 F9 (older, D-0074): overload choice can differ silently.
 
 - Probes that show when the meaning differs; tests first; fixed, refused, or a documented limit recorded as a decision. A condition of `w09-done`.
+
+2026-12-16: out of scope for the first release by the user's ruling (D-0187); stays open, listed among the release's known issues.

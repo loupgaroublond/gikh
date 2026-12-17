@@ -23,3 +23,5 @@ Notes N1 to N3 of `evidence/W09/0158-review.md`:
 ## Notes
 
 D-0167 item 4.
+
+2026-12-16: out of scope for the first release by the user's ruling (D-0187); stays open, listed among the release's known issues.

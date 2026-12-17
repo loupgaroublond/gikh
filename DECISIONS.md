@@ -43,15 +43,15 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (1/**20**) | (1/**5**) | (2/**25**) |
+| process | (0/**0**) | (1/**20**) | (1/**6**) | (2/**26**) |
 | checks | (2/**28**) | (2/**17**) | (1/**8**) | (5/**53**) |
 | design | (13/**64**) | (0/**0**) | (1/**2**) | (14/**66**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(15/**130**)* | *(3/**37**)* | *(3/**19**)* | *(21/**186**)* |
+| *All* | *(15/**130**)* | *(3/**37**)* | *(3/**20**)* | *(21/**187**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0186 by `tools/decisions_table.py`.
-In effect: 144 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0187 by `tools/decisions_table.py`.
+In effect: 145 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6345,3 +6345,36 @@ In effect: 144 fully, 33 partly, 9 not.
   3. **The rule stays:** no rewriting of pushed history without the user's word for that one
      case. From now on a lane's commits are checked with the full verification before the
      bookmark moves, and a push is never chained behind a check in one command.
+
+## D-0187 — Six large open tasks are out of scope for the first release (the user's ruling)
+
+- **Addresses:** process
+- **Kind:** mixed
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** the user, in session ("sure, let's get a release, no idea what those six things even are"), on the orchestrator's (claude-fable-5-2) proposal; the reasons below are the orchestrator's
+- **Tasks:** tasks/0131-*.md, tasks/0221-*.md, tasks/0181-*.md, tasks/0198-*.md, tasks/0207-*.md, tasks/0161-*.md, tasks/0219-*.md, tasks/0226-*.md
+- **Record:** None of the six stops Gikh from being installed, from converting a program, or
+  from building the five example apps. Each stays open, goes into the release's list of known
+  issues with the line below, and is taken up after the release.
+  1. **0131, a trailing closure given to an `@autoclosure` parameter** of a generic or
+     function result: the library's wrapper is chosen by a rule that is wrong for that form.
+     Rare; the compiler reports it.
+  2. **0221 with 0181, `CGPoint` and `CGFloat`**: a `CGPoint` built from `CGFloat` values goes
+     through the `Double` wrapper, and a Foundation-only program sees `CGPoint.x` as `Double`
+     while its Mode C sees `CGFloat`. Costs a conversion, or a compile error with a clear
+     type message.
+  3. **0198, a word that mixes a ligature with a two-letter digraph**: `gikh fmt` does not
+     rewrite it and `gikh verify` does not report it. Such a word is then not a known symbol
+     and the build says so.
+  4. **0207 with 0161, library members that have no Yiddish wrapper yet** (bare calls, base
+     names made of lexicon words, `self.init`), and two names English→Yiddish produces that
+     Yiddish→compiler does not know (`type(of:)`, `TaskPriority.background`). The fallback
+     report lists the first kind; the second is a compile error on a name.
+  5. **0219, a static used through a concrete type** reaches the protocol's member; two gaps
+     of check W07.8.
+  6. **0226, key paths that name a wrapper**: today they are reported (D-0171); deciding
+     their root from a first build's index store is an improvement, not a repair.
+  7. **The figure (D-0177).** The six carried 18 units of the total. They leave it: the
+     adjusted total is 221. Nothing is counted as earned for them.

@@ -26,3 +26,5 @@ that source does not compile (`cannot find 'טיפּ' in scope`; `type 'TaskPrio
   position (a sweep: every name A→B can produce against what B→C can resolve).
 - Tests first; either the library wraps it, or A→B leaves it English and reports it as a
   fallback. No example app uses either today.
+
+2026-12-16: out of scope for the first release by the user's ruling (D-0187); stays open, listed among the release's known issues.

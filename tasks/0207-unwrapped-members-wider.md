@@ -23,3 +23,5 @@ closed_reason = ""
 ## Notes
 
 D-0159. Not started.
+
+2026-12-16: out of scope for the first release by the user's ruling (D-0187); stays open, listed among the release's known issues.

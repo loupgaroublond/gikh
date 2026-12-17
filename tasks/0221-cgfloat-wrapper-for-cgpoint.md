@@ -21,3 +21,5 @@ closed_reason = ""
 ## Notes
 
 Finding of task 0184 (`evidence/W09/0184-report.md`, reproduction R3): results are bit-identical, so the lines are listed as a known difference for now.
+
+2026-12-16: out of scope for the first release by the user's ruling (D-0187); stays open, listed among the release's known issues.

@@ -21,3 +21,5 @@ closed_reason = ""
 ## Notes
 
 From the review of the spelling pass, `evidence/W09/0186-review.md`.
+
+2026-12-16: out of scope for the first release by the user's ruling (D-0187); stays open, listed among the release's known issues.

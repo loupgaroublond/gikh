@@ -22,3 +22,5 @@ From `evidence/W07/0106-review.md` (must-fix). D-0074 item 4 says an `@autoclosu
 - D-0074 item 4 is amended; `scripts/checks/W07.8.sh` `reachable_params` changes under a second reviewed lock change (D-0075 encodes the wrong rule).
 - W07.9 fixture cases 14 and 15 (D-0084 says they assume H2) are checked against the new rule; any change to them is a reviewed lock change.
 - Not required for the `w07-done` tag (D-0097); required before `w09-done`.
+
+2026-12-16: out of scope for the first release by the user's ruling (D-0187); stays open, listed among the release's known issues.

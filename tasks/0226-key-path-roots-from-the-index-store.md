@@ -37,3 +37,5 @@ the app builds only), what a build without an index store does, and how C→B ke
 ## Notes
 
 Not started. Filed by task 0169 on the orchestrator's ruling.
+
+2026-12-16: out of scope for the first release by the user's ruling (D-0187); stays open, listed among the release's known issues.
