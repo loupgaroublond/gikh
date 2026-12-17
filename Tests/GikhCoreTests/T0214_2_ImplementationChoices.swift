@@ -139,6 +139,7 @@ import GikhCore
 
     // MARK: 4. Not persisted
 
+    // A property without a type annotation is refused with a message (the review's finding F1); the others are left as they are.
     @Test func aLetAStaticAPropertyWithoutATypeAndTwoBindingsAreLeftAsTheyAre() throws {
         let modeB = """
             אימפּאָרט ״גיך־דאַטן
@@ -153,7 +154,7 @@ import GikhCore
             """
         let code = Self.code(try Self.convert([modeB]).file)
         Self.expectContains(
-            code, ["    let קאָד: ״שטריקל = \"k\"\n", "    static var צאָל: ״גאַנץ = 0\n", "    var זײַט־צאָל = 0\n", "    var א: ״גאַנץ = 0, ב: ״גאַנץ = 0\n"])
+            code, ["    let קאָד: ״שטריקל = \"k\"\n", "    static var צאָל: ״גאַנץ = 0\n", "    var זײַט־צאָל = 0; #error(\"a stored property of a SwiftData model needs a type annotation", "    var א: ״גאַנץ = 0, ב: ״גאַנץ = 0\n"])
         #expect(code.range(of: "; var ", options: .literal) == nil, "\(code)")
     }
 
