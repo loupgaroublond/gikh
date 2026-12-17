@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**20**) | (1/**6**) | (2/**26**) |
-| checks | (2/**28**) | (2/**18**) | (1/**8**) | (5/**54**) |
+| checks | (2/**28**) | (2/**19**) | (1/**8**) | (5/**55**) |
 | design | (14/**65**) | (0/**0**) | (1/**2**) | (15/**67**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(16/**131**)* | *(3/**38**)* | *(3/**20**)* | *(22/**189**)* |
+| *All* | *(16/**131**)* | *(3/**39**)* | *(3/**20**)* | *(22/**190**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0189 by `tools/decisions_table.py`.
-In effect: 147 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0190 by `tools/decisions_table.py`.
+In effect: 148 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6437,3 +6437,33 @@ In effect: 147 fully, 33 partly, 9 not.
      would redeclare it). The example apps are unaffected.
   4. **Tasks:** 0183, 0163 and 0166 close with this. 0137 (a memberwise `self.init`) is not
      covered and stays open.
+
+## D-0190 — Reviewed lock change: the swiftdata original edited once (a tag row can be selected), three goldens renewed
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-sd-tag, independent of the implementer; `evidence/W09/swiftdata/tag-row/review.md` (`VERDICT: APPROVE` for the edit and for the re-pin; no blocking finding)
+- **Tasks:** tasks/0224-*.md
+- **Record:**
+  1. **Locked files replaced (three):** `Tests/Fixtures/W08/apps/swiftdata/sources.sha256`
+     (the checksum of `ContentView.swift`), `Tests/Fixtures/W08/apps/swiftdata/scan.table.txt`
+     and `Tests/Fixtures/W08/apps/swiftdata/scan.yaml` (the uses of `tag(_:includeOptional:)`
+     go from 5 to 6). Six changed lines, each following from the edit; no row is added or
+     removed, `scan.diff` is unchanged, no check becomes weaker.
+  2. **The edit of the original** (`evidence/W09/swiftdata/tag-row/original-edit.patch`; one
+     line): in the sidebar the tag is applied after the badge. Before it, a click on a tag
+     row selected nothing, in the English original and in the Yiddish build alike
+     (`evidence/W09/swiftdata/screens-report.md`), so row 4 of the locked check W09d.9 could
+     not pass. By D-0180 this is the kind of flaw that is fixed: a locked check needs it.
+     The review compared the original with the backup: exactly that line.
+  3. **The Yiddish source** is regenerated and differs in that one line.
+  4. **Without the screen:** W08.1 (fails without the re-pin, passes with it), W09d.3, W09d.7,
+     W09d.10, W09d.11, W09d.12 pass. **Owed at the screen:** W09d.2 (rebuilt), W09d.8, W09d.9;
+     W09d.8 leaves the count until it passes again.
+  5. **Known limits of the example, not fixed (D-0180):** the delete key does nothing in the
+     list, in both builds (rows 11 and 13 show no deletion); the three narrow filters search
+     the title only.

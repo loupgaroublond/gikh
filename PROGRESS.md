@@ -191,6 +191,7 @@ before that time use checks alone; both figures are given in status reports.
 | 2026-12-17T04:35Z | 160 | 221 | 72 % | At the screen: W09d.8 passes (the swiftdata app launches; task 0178 done) and W09e.9 passes (the viewer's screenshots, row 5 with three added panes; task 0233 done): two checks earned, the tasks are covered by them. The seven earlier screen checks pass again on the merged tree. W09d.9 at its first run: 9 of 13 rows. By checks: 154 of 167, 92 % |
 | 2026-12-17T04:50Z | 161 | 221 | 73 % | W10.3 passes at the screen (the highlighter's cases and the colour distances, after the one edit of the viewer's original); W09e.2 passes again on the rebuilt original. By checks: 155 of 167, 93 % |
 | 2026-12-17T05:35Z | 162 | 221 | 73 % | W00.7 passes again (the whole test run, 1507 tests, with the eight count files and the twin). W09d.9: 12 of 13 rows after the steps were tuned; row 4 is a defect of the example itself (a tag row cannot be selected, English and Yiddish alike), a lane is on it. By checks: 156 of 167, 93 % |
+| 2026-12-17T06:25Z | 161 | 221 | 73 % | The tag-row edit of the swiftdata example merged on its review (D-0190). W09d.8 leaves the count until it passes again on the edited app (D-0190 item 4). By checks: 155 of 167, 93 % |
 
 ## English fallbacks left in the example apps
 
@@ -230,7 +231,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t-sd-tag (sonnet) | the tag row of the swiftdata example (the badge hides the selection tag): one edit of the English original, the Yiddish sources regenerated, the pins, W09d.9 and its neighbours | `.worktrees/t0224` | 2026-12-16 |
+| (orchestrator) | waits for the screen: W09d.2 rebuilt, W09d.8, W09d.9 twice, after the tag-row edit (D-0190) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
 
@@ -300,14 +301,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**20**) | (1/**6**) | (2/**26**) |
-| checks | (2/**28**) | (2/**18**) | (1/**8**) | (5/**54**) |
+| checks | (2/**28**) | (2/**19**) | (1/**8**) | (5/**55**) |
 | design | (14/**65**) | (0/**0**) | (1/**2**) | (15/**67**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(16/**131**)* | *(3/**38**)* | *(3/**20**)* | *(22/**189**)* |
+| *All* | *(16/**131**)* | *(3/**39**)* | *(3/**20**)* | *(22/**190**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0189 by `tools/decisions_table.py`.
-In effect: 147 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0190 by `tools/decisions_table.py`.
+In effect: 148 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
