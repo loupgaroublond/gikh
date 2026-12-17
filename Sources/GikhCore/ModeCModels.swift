@@ -234,12 +234,16 @@ struct ModelDeclaration {
     /// an identifier pattern and a type annotation, no accessor but `willSet`/`didSet`, not
     /// `static`, `class` or `lazy`, without `@Transient`.
     var properties: [Property]
+    /// Persisted `var`s without a type annotation: the forwarder cannot be written, so B→C puts an
+    /// `#error` on their line rather than leave a Yiddish attribute name for Core Data to abort on.
+    var untyped: [VariableDeclSyntax] = []
 
     static func all(in file: ModeCRuleFile, words: ModelWords) -> [ModelDeclaration] {
         final class Finder: SyntaxVisitor {
             let file: ModeCRuleFile
             let words: ModelWords
             var found: [ModelDeclaration] = []
+            var untyped: [VariableDeclSyntax] = []
             init(file: ModeCRuleFile, words: ModelWords) {
                 self.file = file
                 self.words = words
@@ -250,18 +254,19 @@ struct ModelDeclaration {
                     $0.as(AttributeSyntax.self).map { words.isModelMacro($0, in: file) } ?? false
                 }
                 if isModel {
+                    untyped = []
+                    let properties = node.memberBlock.members.compactMap { property($0.decl) }
                     found.append(
                         ModelDeclaration(
-                            yiddish: file.modeB(node.name) ?? node.name.text, node: node,
-                            properties: node.memberBlock.members.compactMap { property($0.decl) }))
+                            yiddish: file.modeB(node.name) ?? node.name.text, node: node, properties: properties,
+                            untyped: untyped))
                 }
                 return .visitChildren
             }
             private func property(_ decl: DeclSyntax) -> Property? {
                 guard let variable = decl.as(VariableDeclSyntax.self), variable.bindingSpecifier.tokenKind == .keyword(.var),
                     variable.bindings.count == 1, let binding = variable.bindings.first,
-                    let pattern = binding.pattern.as(IdentifierPatternSyntax.self), let type = binding.typeAnnotation?.type,
-                    let name = file.modeB(pattern.identifier)
+                    let pattern = binding.pattern.as(IdentifierPatternSyntax.self), let name = file.modeB(pattern.identifier)
                 else { return nil }
                 let modifiers = variable.modifiers.map(\.name.tokenKind)
                 if modifiers.contains(.keyword(.static)) || modifiers.contains(.keyword(.class))
@@ -280,6 +285,10 @@ struct ModelDeclaration {
                             $0.accessorSpecifier.tokenKind == .keyword(.willSet) || $0.accessorSpecifier.tokenKind == .keyword(.didSet)
                         })
                     else { return nil }
+                }
+                guard let type = binding.typeAnnotation?.type else {
+                    untyped.append(variable)
+                    return nil
                 }
                 return Property(yiddish: name, type: type.trimmedDescription, name: pattern.identifier, declaration: variable)
             }
@@ -406,6 +415,14 @@ enum ModelRules {
                 ModeCPlan.Insertion(
                     text: "; \(access)typealias \(model.yiddish) = \(ascii)", kind: .text, fallbackClass: ModelNames.fallbackClass,
                     task: ModelNames.task, reports: [report(ascii, model.yiddish)]))
+            for variable in model.untyped {
+                guard let last = variable.lastToken(viewMode: .sourceAccurate) else { continue }
+                insert(
+                    after: last,
+                    ModeCPlan.Insertion(
+                        text: "; #error(\"a stored property of a SwiftData model needs a type annotation in Gikh (D-0183 point 10)\")",
+                        kind: .text, fallbackClass: ModelNames.fallbackClass, task: ModelNames.task))
+            }
             for property in model.properties {
                 guard let index = file.index(of: property.name), current.rewrites[index] == nil,
                     let entry = table.properties[name]?[Array(property.yiddish.unicodeScalars)],
@@ -580,6 +597,8 @@ enum ModelRules {
             if let root = node.root?.as(IdentifierTypeSyntax.self) {
                 model = table.model(ofType: String(String.UnicodeScalarView(file.name(root.name))))
                 known = model != nil
+                // A key path rooted at a type that is no model names that type's members.
+                if !known { return .visitChildren }
                 // The root is a type position like any other here (outside SwiftData it stays
                 // Yiddish: the key path is the forwarder's there).
                 if let model, let ascii = table.models[model] { rename(root.name, to: ascii) }
