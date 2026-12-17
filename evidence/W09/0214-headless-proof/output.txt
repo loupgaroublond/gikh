@@ -1,0 +1,15 @@
+memory: entity Author: birthYear,books,name
+memory: entity Book: author,isFavorite,pageCount,publicationDate,rating,status,summary,tags,title
+memory: entity Tag: books,name
+memory: found ["לאַנג"] author אסתר books of author 1 tags ["ראָמאַן"]
+disk: entity Author: birthYear,books,name
+disk: entity Book: author,isFavorite,pageCount,publicationDate,rating,status,summary,tags,title
+disk: entity Tag: books,name
+disk: found ["לאַנג"] author אסתר books of author 1 tags ["ראָמאַן"]
+disk reopened: ["קורץ/40/0", "לאַנג/400/5"]
+PASS
+--- sqlite3 .tables
+ACHANGE          ATRANSACTIONSTRING     ZBOOK     Z_2TAGS        Z_MODELCACHE
+ATRANSACTION     ZAUTHOR                ZTAG      Z_METADATA     Z_PRIMARYKEY
+--- ZBOOK columns
+Z_PK Z_ENT Z_OPT ZISFAVORITE ZPAGECOUNT ZRATING ZAUTHOR ZPUBLICATIONDATE ZSTATUS ZSUMMARY ZTITLE 
