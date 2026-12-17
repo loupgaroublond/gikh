@@ -224,7 +224,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0214 (opus) | implementer of the SwiftData model names (D-0179 item 6, the forwarder; suite T0214_1 locked, 27 red); the store script and W09d.7, .10 to .12 without the screen | `.worktrees/t0227` | 2026-12-16 |
+| rev-0214 (opus) | the one review of task 0214 (the forwarder rule for SwiftData models, D-0179 item 6 and D-0183) and of its four proposed lock patches; adversarial programs against a real store | `.worktrees/t0227` | 2026-12-16 |
 | (orchestrator) | waits for the screen: W09b.8, W09c.8, W09c.9, W09e.8, W10.2, W10.4, W10.5 again on the tree with task 0227 merged (D-0182 item 5) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
