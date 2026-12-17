@@ -1,0 +1,21 @@
+23351
+launched /Users/yankee/Documents/Projects/gikh/.worktrees/t0224/Examples/swiftdata/.build/DerivedData/Build/Products/Debug/״ביכערײַ.app (pid 3695)
+01 main-empty: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/01-main-empty.png
+02 book-detail: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/02-book-detail.png
+03 filter-long-books: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/03-filter-long-books.png
+05 search-query: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/05-search-query.png
+06 search-empty: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/06-search-empty.png
+07 sort-order: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/07-sort-order.png
+23370
+08 new-book-sheet: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/08-new-book-sheet.png
+23384
+09 edit-book-sheet: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/09-edit-book-sheet.png
+23398
+10 delete-confirmation: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/10-delete-confirmation.png
+23407
+11 undo-delete: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/11-undo-delete.png
+23415
+12 summary-sheet: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/12-summary-sheet.png
+23424
+13 delete-key: 2200x1400 /Users/yankee/.claude/jobs/7b2fa5e1/tmp/tsd/ev2/swiftdata/screens/13-delete-key.png
+row 04 (filter-tag): the screenshot equals the previous one (the steps changed nothing)

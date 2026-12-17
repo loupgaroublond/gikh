@@ -4,9 +4,9 @@
 2	book-detail	click-row עמאַ
 3	filter-long-books	click-row לאַנגע ביכער
 4	filter-tag	click-row קלאַסיק
-5	search-query	key cmd+f ; type אָסטין
-6	search-empty	key cmd+a ; type zzz
-7	sort-order	click-button סאָרטירן לויט ; wait 1
+5	search-query	click-row אַלע ביכער ; click-at 250,26 ; type אָסטין
+6	search-empty	click-at 250,26 ; key cmd+a ; type zzz
+7	sort-order	click-at 250,26 ; key cmd+a ; key delete ; click-at 553,26 ; click-button צאָל זײַטן ; wait 1
 8	new-book-sheet	relaunch ; click-button נײַ בוך	sheet
 9	edit-book-sheet	relaunch ; click-row עמאַ ; click-button רעדאַקטירן	sheet
 10	delete-confirmation	relaunch ; click-row עמאַ ; click-button אויסמעקן	sheet
