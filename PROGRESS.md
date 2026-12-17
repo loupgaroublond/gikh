@@ -231,6 +231,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
+| t0230 (sonnet) | task 0230: the W11 records regenerated on the present tree, W11.1 to W11.3 run, what stands before a W11 tag | `.worktrees/t0183b` | 2026-12-16 |
 | (orchestrator) | waits for the screen: W09d.2 rebuilt, W09d.8, W09d.9 twice, after the tag-row edit (D-0190) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
