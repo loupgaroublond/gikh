@@ -43,15 +43,15 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (1/**20**) | (1/**6**) | (2/**26**) |
+| process | (0/**0**) | (2/**21**) | (1/**6**) | (3/**27**) |
 | checks | (2/**28**) | (2/**19**) | (1/**8**) | (5/**55**) |
 | design | (14/**65**) | (0/**0**) | (1/**2**) | (15/**67**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(16/**131**)* | *(3/**39**)* | *(3/**20**)* | *(22/**190**)* |
+| *All* | *(16/**131**)* | *(4/**40**)* | *(3/**20**)* | *(23/**191**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0190 by `tools/decisions_table.py`.
-In effect: 148 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0191 by `tools/decisions_table.py`.
+In effect: 149 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6467,3 +6467,29 @@ In effect: 148 fully, 33 partly, 9 not.
   5. **Known limits of the example, not fixed (D-0180):** the delete key does nothing in the
      list, in both builds (rows 11 and 13 show no deletion); the three narrow filters search
      the title only.
+
+## D-0191 — The shortest path to a release: the gate is the acceptance run on the present tree; the rest goes to the backlog (the user's ruling)
+
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** the user ("what's the shortest path to being publish ready? we can punt on anything to the backlog as needed"; "yes" to the path below), recorded by the orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0192-*.md, tasks/0230-*.md, tasks/0225-*.md
+- **Record:**
+  1. **The gate for the first release** is: the acceptance run of the release phase repeated
+     on the present tree (a fresh session installs Gikh by Homebrew and the Swift package and
+     builds the five programs from the spec; the run of 2026-12-15 predates the macro
+     declarations, the SwiftData names and the twin), the release checks WR.1 to WR.7, the
+     whole test run and the lock verification on the final commit, and a known-issues list.
+     Only the tool is published (D-0150).
+  2. **Moved to the backlog, not gating:** the closing checks and tags of W10, W11 and W12
+     (tasks 0225 and 0230, stopped where they stand); the screen checks still open (W09d.9
+     and its reruns, the pinch row of W09b.9, the assisted minute of W10.1); every open task
+     and the reviews' follow-ups; the two older tasks still owed an independent review. They
+     stay open and are listed as known issues; no locked check is loosened or removed, and
+     the percent figures keep counting them as not passed.
+  3. **Still the user's, before anything is pushed:** the name of the public release
+     repository and of the Homebrew tap, the version number (0.1.0 proposed), and the go.
+     Question L1 (the ASCII names of SwiftData models) ships as it is.
