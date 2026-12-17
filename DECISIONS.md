@@ -6378,3 +6378,34 @@ In effect: 145 fully, 33 partly, 9 not.
      their root from a first build's index store is an improvement, not a repair.
   7. **The figure (D-0177).** The six carried 18 units of the total. They leave it: the
      adjusted total is 221. Nothing is counted as earned for them.
+
+## D-0188 — Task 0183: the implementation's choices for the English-labelled twin (D-0139)
+
+- **Addresses:** design
+- **Kind:** output
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** the implementer of task 0183 (claude-opus-5-5), where the locked suites `T0183_1` to `T0183_5` and D-0139 leave a point open; pinned by the unlocked suite `Tests/GikhCoreTests/T0183_6_ImplementationChoices.swift` (2 tests, awaiting locking)
+- **Tasks:** tasks/0183-*.md; supersedes tasks 0137, 0163, 0166 as the report `evidence/W09/0183-impl-report.md` says
+- **Record:**
+  1. **The text of the twin is the prototype's** (`evidence/W08/0183-prototype.diff`), because the locked
+     `T0183_1` pins it exactly: `; ` after the declaration's `}`, the signature on one line, the body
+     `{ [try] [await] self.init(…) }`, `gikh_p<index>` for a parameter without a name, `rethrows` forwarded
+     with `try`, an own variadic parameter giving the `#error` in the twin's place (not the alternative of
+     keeping D-0126's rewriting for such a declaration, which the prototype's report mentioned).
+  2. **C→B removes the twin in the branch task 0214 added for inserted texts of several tokens:** an
+     inserted entry of kind `fallback` that spans more than its first token and stands after `; ` is
+     removed together with that `; ` and nothing after it (so `… {}; init(…) { … } }` gives back
+     `… {} }`). The model rule's inserted texts are of kind `text` and keep their own handling.
+  3. **The model rule of task 0214 (D-0183) writes nothing for a name that is already its own ASCII
+     name.** A model class or stored property written in Latin in Mode B (`@Model final class Item {
+     var n: Int }`, as the T0183 programs declare it) got `; typealias Item = Item` and
+     `; var n: Int { get { n } set { n = newValue } }`, which the compiler refuses (circular reference,
+     invalid redeclaration). Now: no alias when the class's name equals its ASCII name, no rename and no
+     forwarder for such a property. Mode B written by A→B is all Yiddish, so the five apps do not
+     change (their Mode C, maps and reports are byte-identical before and after).
+  4. **`docs/b-to-c.md` §4.7** describes the twin, the two new call forms, the `#error`, the implicit
+     `.init`, and D-0139's two documented limits; the three limits of task 0167 are restated: the alias
+     extension and the implicit `.init` in another file are right under the twin, the other module's
+     declaration is limit (2).
