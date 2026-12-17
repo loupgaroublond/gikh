@@ -53,6 +53,9 @@ KINDS = {
     "FORWARDED-AUTOCLOSURE": "a wrapper forwards its @autoclosure argument to the original's @autoclosure parameter through a closure of its own",
     "CGFLOAT-DOUBLE": "a CGFloat argument reaches the original through a wrapper taking Double (CGFloat.NativeType is Double)",
     "KEYPATH-AS-FUNCTION": "a key-path literal passed as a function is the wrapper property's key path; it only becomes a closure, so its identity is never observed",
+    # D-0179 item 6 (task 0214): a SwiftData model's persisted property is stored under its ASCII name and the
+    # Yiddish name is a computed forwarder on the same line, whose accessors call the stored property's.
+    "FORWARDER": "the Yiddish forwarder of a SwiftData model's persisted property, declared on the property's line, calls the ASCII stored property's getter or setter",
 }
 
 def norm_text(s):

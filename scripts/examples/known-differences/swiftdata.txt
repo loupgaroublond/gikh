@@ -6,3 +6,88 @@ at: BookEditorView:20
 text: Text(author.name).tag(Author?.some(author))
 C: OPTIONAL: #Optional.some!enumelt
 reason: `Author?.some(author)` through the generic wrapper `Optional.עפּעס` builds the value in memory (init_enum_data_addr + inject_enum_addr, counted as one more `#Optional.some`); Mode A builds it with one `enum` instruction. The same `View.tag(_:includeOptional:)` gets the same `.some(author)`.
+
+at: Models:27
+text: @Attribute(.unique) var name: String
+C: FORWARDER: App.Author.name.getter : Swift.String
+C: FORWARDER: App.Author.name.setter : Swift.String
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:28
+text: var birthYear: Int
+C: FORWARDER: App.Author.birthYear.getter : Swift.Int
+C: FORWARDER: App.Author.birthYear.setter : Swift.Int
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:29
+text: @Relationship(deleteRule: .cascade, inverse: \Book.author) var books: [Book] = []
+C: FORWARDER: App.Author.books.getter : [App.Book]
+C: FORWARDER: App.Author.books.setter : [App.Book]
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:39
+text: @Attribute(.unique) var name: String
+occurrence: 2
+C: FORWARDER: App.Tag.name.getter : Swift.String
+C: FORWARDER: App.Tag.name.setter : Swift.String
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:40
+text: var books: [Book] = []
+C: FORWARDER: App.Tag.books.getter : [App.Book]
+C: FORWARDER: App.Tag.books.setter : [App.Book]
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:48
+text: var title: String
+C: FORWARDER: App.Book.title.getter : Swift.String
+C: FORWARDER: App.Book.title.setter : Swift.String
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:49
+text: var summary: String
+C: FORWARDER: App.Book.summary.getter : Swift.String
+C: FORWARDER: App.Book.summary.setter : Swift.String
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:50
+text: var pageCount: Int
+C: FORWARDER: App.Book.pageCount.getter : Swift.Int
+C: FORWARDER: App.Book.pageCount.setter : Swift.Int
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:51
+text: var publicationDate: Date
+C: FORWARDER: App.Book.publicationDate.getter : Foundation.Date
+C: FORWARDER: App.Book.publicationDate.setter : Foundation.Date
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:52
+text: var status: ReadingStatus
+C: FORWARDER: App.Book.status.getter : App.ReadingStatus
+C: FORWARDER: App.Book.status.setter : App.ReadingStatus
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:53
+text: var rating: Int
+C: FORWARDER: App.Book.rating.getter : Swift.Int
+C: FORWARDER: App.Book.rating.setter : Swift.Int
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:54
+text: var isFavorite: Bool
+C: FORWARDER: App.Book.isFavorite.getter : Swift.Bool
+C: FORWARDER: App.Book.isFavorite.setter : Swift.Bool
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:55
+text: var author: Author?
+C: FORWARDER: App.Book.author.getter : App.Author?
+C: FORWARDER: App.Book.author.setter : App.Author?
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.
+
+at: Models:56
+text: @Relationship(deleteRule: .nullify, inverse: \Tag.books) var tags: [Tag] = []
+C: FORWARDER: App.Book.tags.getter : [App.Tag]
+C: FORWARDER: App.Book.tags.setter : [App.Tag]
+reason: D-0179 item 6 (task 0214): Mode C declares this persisted property of a SwiftData model with its ASCII name and, on the same line, the Yiddish forwarder `{ get { <ASCII> } set { <ASCII> = newValue } }`, whose accessors reach the stored property's getter and setter. Every use elsewhere goes through the inlined forwarder and resolves as in Mode A; the forwarder itself is the only extra reference.

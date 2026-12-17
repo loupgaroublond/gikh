@@ -32,7 +32,12 @@ from swifttok import tokenize, is_latin_letter
 
 app, report, modec, table, tasks_dir, progress, out = sys.argv[1:8]
 CLASSES = ["requirement", "override", "enum-case-pattern", "variadic", "untranslated", "unsupported", "macro",
-           "macro-argument", "selector", "implicit-name", "builtin-label", "tuple-label", "attribute", "key-path"]
+           "macro-argument", "selector", "implicit-name", "builtin-label", "tuple-label", "attribute", "key-path",
+           "model-name"]
+# D-0179/D-0183 (task 0214): `model-name` rows are SwiftData's model names, which Core Data needs in ASCII. They are a
+# spelling the framework forces (as D-0022's module names), not words waiting for a translation: their task must exist
+# but need not be of kind "fallback".
+FORCED = {"model-name": "0214"}
 problems = []
 def problem(msg):
     problems.append(msg)
@@ -60,6 +65,9 @@ for r in rows:
     tid = r["task"].lstrip("#")
     if tid not in task_kinds:
         problem("class %s: task %r has no file tasks/%s-*.md" % (r["class"], r["task"], tid))
+    elif r["class"] in FORCED:
+        if tid != FORCED[r["class"]]:
+            problem("class %s: task %s, not %s (%s:%d)" % (r["class"], tid, FORCED[r["class"]], r["file"], r["line"]))
     elif task_kinds[tid] != "fallback":
         problem("task %s (class %s) has kind = %r, not \"fallback\"" % (tid, r["class"], task_kinds[tid]))
 
@@ -82,6 +90,13 @@ modec_files = [p for p in sorted(glob.glob(os.path.join(modec, "**", "*.swift"),
                if os.path.basename(p) != "_GikhImplicitImports.swift"]
 if not modec_files:   # review S2: nothing to count is not "no fallback"
     problem("the Mode C directory %s holds no .swift file" % modec)
+# D-0183: a model-name row is a model's ASCII name (the alias's target), a forwarded stored property, or `newValue`.
+modec_text = "".join(open(p, encoding="utf-8").read() for p in modec_files)
+forced_names = set(re.findall(r"typealias \S+ = ([A-Za-z_][A-Za-z0-9_]*)", modec_text))
+forced_names |= set(re.findall(r"\{ get \{ ([A-Za-z_][A-Za-z0-9_]*) \} set \{", modec_text)) | {"newValue"}
+for r in rows:
+    if r["class"] in FORCED and r["english"] not in forced_names:
+        problem("class %s: %r (%s:%d) is not a model or a forwarded property in Mode C" % (r["class"], r["english"], r["file"], r["line"]))
 for p in sorted(glob.glob(os.path.join(modec, "**", "*.swift"), recursive=True)):
     if os.path.basename(p) == "_GikhImplicitImports.swift":
         continue
