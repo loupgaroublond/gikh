@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
-| checks | (2/**28**) | (2/**15**) | (1/**8**) | (5/**51**) |
-| design | (12/**63**) | (0/**0**) | (1/**2**) | (13/**65**) |
+| checks | (2/**28**) | (2/**16**) | (1/**8**) | (5/**52**) |
+| design | (13/**64**) | (0/**0**) | (1/**2**) | (14/**66**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(14/**129**)* | *(3/**34**)* | *(3/**19**)* | *(20/**182**)* |
+| *All* | *(15/**130**)* | *(3/**35**)* | *(3/**19**)* | *(21/**184**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0182 by `tools/decisions_table.py`.
-In effect: 140 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0184 by `tools/decisions_table.py`.
+In effect: 142 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6249,3 +6249,48 @@ In effect: 140 fully, 33 partly, 9 not.
       `SwiftData`) or `@Model` written in English. A `Model` macro of another module (the `Kit` stand-in of
       the W07 and W09 fixtures) is left alone: Core Data's names are what the rule is for, and the locked
       W07_6 and W09_6 tests pin such a class's Mode C as it was.
+
+## D-0184 — Reviewed lock change for task 0214: the SwiftData model names; task 0214 merged
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-0214, independent of the implementer and of the tests lane; `evidence/W09/0214-review.md` (implementation `APPROVE WITH CHANGES`; patches 2 and 4 `APPROVE`, patches 1 and 3 `APPROVE WITH CHANGES`; the review's diffs are applied as written, `evidence/W09/0214-apply-report.md`)
+- **Tasks:** tasks/0214-*.md, tasks/0178-*.md
+- **Record:**
+  1. **Locked files replaced (six):** `Tests/GikhCoreTests/T0214_1_ModelNamesInModeC.swift`
+     (its helper read a type up to the next space and so found nothing on the line shape the
+     suite itself pins; the review's stricter filter is in),
+     `Tests/GikhCoreTests/T0227_2_MacroNamesInModeC.swift` and
+     `Tests/Fixtures/T0227/btoc/all-five.expected` (three tests pinned a model class as it
+     was before D-0179; they now expect the forwarder shape, and what task 0227 claims, the
+     macro rows, is compared as before), `scripts/examples/fallbacks.py` (the report class
+     `model-name`: only under task 0214, and each row must name a model or a forwarded
+     property of Mode C, so a missing word cannot hide in it),
+     `scripts/examples/known_differences.py` and
+     `scripts/examples/known-differences/swiftdata.txt` (a listable kind `FORWARDER`; 14
+     entries, each a line that differs from the English build only by its forwarder).
+  2. **Added to the lock:** `Tests/GikhCoreTests/T0214_2_ImplementationChoices.swift` and
+     `scripts/test-counts/T0214-impl` (the implementer's 14 tests of its choices, D-0183; one
+     expectation follows the review's finding F1).
+  3. **The review's blocking finding F1, fixed:** a stored property of a model written
+     without a type annotation kept its Yiddish name, compiled, and aborted when the store
+     was made. It now stops the build with a message at the line of the Yiddish source.
+  4. **Proofs without the screen:** the store script passes (in memory and on disk); the
+     app's generated models open a SQLite store with ASCII entity and attribute names;
+     W09d.7, W09d.10, W09d.11, W09d.12 and W09.14 pass; the other four apps' Mode C is byte
+     for byte what it was; mutants of the two corrected patches fail. The whole test run has
+     the 63 tests-first tests of task 0183 red and nothing else.
+  5. **Owed at the screen:** W09d.8 and W09d.9 (the app launches and its screenshots).
+  6. **The reason given in D-0179 item 3 for English names holds only in part** (the review's
+     §4): an English and a Yiddish build open each other's store, but a record with an
+     enum-typed value does not decode across them, because the stored value is the case's
+     name. Put to the user with question L1.
+  7. **For the user's review** (D-0183 is marked so): the naming order, which differs between
+     the build (the lexicon) and `gikh to-hybrid --project` (the project's names table
+     first); the fixed spelling, which reaches the store as column names; that only
+     SwiftData's own macro starts the rule; that `model-name` rows are not counted as missing
+     words. Follow-ups of the review go to the backlog as one task.

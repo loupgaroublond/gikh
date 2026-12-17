@@ -185,6 +185,7 @@ before that time use checks alone; both figures are given in status reports.
 | 2026-12-16T22:20Z | 153 | 239 | 64 % | W10.4 and W09c.9 pass on the clean tree after the reviewed lock change D-0181 (headings, the triangle click, the `hover` step). By checks: 153 of 167, 92 % |
 | 2026-12-16T23:00Z | 152 | 239 | 64 % | W00.7 (the whole test run) fails at the tip and is taken out of the count: the 63 tests-first T0183 tests are red by design until the twin lands, and the count files are 174 short (the review of task 0227 measured both). Task 0227 is reviewed (approve with changes), not merged yet. By checks: 152 of 167, 91 % |
 | 2026-12-16T23:25Z | 155 | 239 | 65 % | Task 0227 merged with its reviewed lock change (D-0182): three units earned (large task done). English names in Mode C 214 -> 155. The screen checks are owed again on the merged tree. By checks: 152 of 167, 91 % |
+| 2026-12-17T02:15Z | 155 | 239 | 65 % | Task 0214's model part merged with its reviewed lock change (D-0184): the swiftdata app's model layer opens a store, in memory and on disk, without the screen. No unit is taken until W09d.8 and W09d.9 pass at the screen. By checks: 152 of 167, 91 % |
 
 ## English fallbacks left in the example apps
 
@@ -224,7 +225,6 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0214-apply (sonnet) | applies what the review of task 0214 approved (finding F1 in Sources, the four lock patches with the two corrections), in commits split for the lock's history rule; the orchestrator relocks | `.worktrees/t0227` | 2026-12-16 |
 | (orchestrator) | waits for the screen: W09b.8, W09c.8, W09c.9, W09e.8, W10.2, W10.4, W10.5 again on the tree with task 0227 merged (D-0182 item 5) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
@@ -295,14 +295,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
-| checks | (2/**28**) | (2/**15**) | (1/**8**) | (5/**51**) |
-| design | (12/**63**) | (0/**0**) | (1/**2**) | (13/**65**) |
+| checks | (2/**28**) | (2/**16**) | (1/**8**) | (5/**52**) |
+| design | (13/**64**) | (0/**0**) | (1/**2**) | (14/**66**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(14/**129**)* | *(3/**34**)* | *(3/**19**)* | *(20/**182**)* |
+| *All* | *(15/**130**)* | *(3/**35**)* | *(3/**19**)* | *(21/**184**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0182 by `tools/decisions_table.py`.
-In effect: 140 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0184 by `tools/decisions_table.py`.
+In effect: 142 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
