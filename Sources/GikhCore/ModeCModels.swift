@@ -400,6 +400,9 @@ enum ModelRules {
             let name = Array(model.yiddish.unicodeScalars)
             guard let ascii = table.models[name], let classIndex = file.index(of: model.node.name) else { continue }
             plan.rewrite(classIndex, to: ascii, in: file, fallbackClass: ModelNames.fallbackClass, task: ModelNames.task)
+            // A name that is its own ASCII name (written in Latin in Mode B) is neither renamed nor
+            // aliased nor forwarded: the alias or forwarder would redeclare it (task 0183).
+            let aliased = !HebrewText.sameScalars(model.yiddish, ascii)
             let access = model.node.modifiers.compactMap { modifier -> String? in
                 switch modifier.name.tokenKind {
                 case .keyword(.public), .keyword(.open): return "public "
@@ -410,11 +413,13 @@ enum ModelRules {
                 default: return nil
                 }
             }.joined()
-            insert(
-                after: model.node.memberBlock.rightBrace,
-                ModeCPlan.Insertion(
-                    text: "; \(access)typealias \(model.yiddish) = \(ascii)", kind: .text, fallbackClass: ModelNames.fallbackClass,
-                    task: ModelNames.task, reports: [report(ascii, model.yiddish)]))
+            if aliased {
+                insert(
+                    after: model.node.memberBlock.rightBrace,
+                    ModeCPlan.Insertion(
+                        text: "; \(access)typealias \(model.yiddish) = \(ascii)", kind: .text,
+                        fallbackClass: ModelNames.fallbackClass, task: ModelNames.task, reports: [report(ascii, model.yiddish)]))
+            }
             for variable in model.untyped {
                 guard let last = variable.lastToken(viewMode: .sourceAccurate) else { continue }
                 insert(
@@ -427,7 +432,8 @@ enum ModelRules {
                 guard let index = file.index(of: property.name), current.rewrites[index] == nil,
                     let entry = table.properties[name]?[Array(property.yiddish.unicodeScalars)],
                     let binding = property.declaration.bindings.first, let type = binding.typeAnnotation?.type,
-                    let last = property.declaration.lastToken(viewMode: .sourceAccurate)
+                    let last = property.declaration.lastToken(viewMode: .sourceAccurate),
+                    !HebrewText.sameScalars(property.yiddish, entry.ascii)
                 else { continue }
                 plan.rewrite(index, to: entry.ascii, in: file, fallbackClass: ModelNames.fallbackClass, task: ModelNames.task)
                 let modifiers = property.declaration.modifiers.map { modeC($0) }

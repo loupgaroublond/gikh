@@ -138,6 +138,14 @@ public enum CToB {
                 }
                 used.insert(index)
                 var range = start..<stop
+                if entry.gikhText.isEmpty, entry.kind == .fallback, stop > end, start >= 2, scalars[start - 2] == ";",
+                    scalars[start - 1] == " "
+                {
+                    // Task 0183 (D-0139): an initializer's English-labelled twin, written after `; `
+                    // on the declaration's closing line; removed whole with its separator.
+                    result.append(Replacement(range: (start - 2)..<stop, text: ""))
+                    continue
+                }
                 if entry.gikhText.isEmpty {
                     // An inserted token goes with the one space B→C wrote beside it: after an
                     // inserted label, before an inserted keyword or name; none beside `(` and `)`.

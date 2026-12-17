@@ -457,16 +457,9 @@ it. Code: `Sources/GikhCore/ModeCFallbackContexts.swift`.
   the same with `--no-target-facts`. An own initializer with a label the entry lacks stays
   Yiddish, and so does a call with that label.
 - **An implicit `.init(l1: …)`** (no type written; also the reference `.init(l1:)`) cannot be
-  attributed to a type from syntax. It is left alone, and reaches the wrappers, unless the
-  program (this file, or with the prepass any file of the target: `TargetFacts.ownMembers`)
-  declares an initializer that writes a label and all of whose labels are those of a variadic
-  initializer entry, and the call's labels are all labels of that same entry. Then the call may
-  mean the own initializer, now English, and B→C refuses it: the first label is written as
-  `gikh_writeTheTypeNameBeforeInit_task0163` (class `variadic`), which no initializer has, so the
-  compiler rejects the call at its `.gikh` line. Write the type's name (`״ט.init(…)`, `״ט(…)`). The
-  test is by labels, not by type (the facts do not say where an initializer stands), so an own
-  type's initializer with such labels refuses an implicit `.init` of them too: a false refusal,
-  never a silent difference.
+  attributed to a type from syntax. It is left alone, and reaches the wrappers and the program's
+  own initializers as written (task 0183, D-0139; the refusal of D-0131 is gone). PROTOTYPE TEXT:
+  the implementer of task 0183 rewrites this section for the twin.
 - **Limits, each a silent difference** (task 0167): the extension written on an own typealias of
   the library type (`typealias Setup = ״ט; extension Setup { init… }`), called through the type's
   name; an initializer with those labels declared on the type by another module the target

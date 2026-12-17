@@ -83,6 +83,42 @@ enum ModeCWriter {
             emit(insertion.trailing, kind: nil, at: at, gikhText: "")
         }
 
+        var rendered: [Int: String] = [:]
+        /// The twin's text: the signature as written in Mode C with the entry labels in English,
+        /// on one line, and a body that forwards to the declaration.
+        func twinText(_ twin: ModeCPlan.Twin) -> String {
+            if twin.cannotForward {
+                return "#error(\"gikh: this initializer has a variadic parameter and an argument label of a variadic initializer of the library; Gikh cannot write its English-labelled twin: give it another label or make it a static factory\")"
+            }
+            var replace: [Int: String] = [:]
+            var arguments: [String] = []
+            for p in twin.parameters {
+                if let label = p.label, let english = p.english {
+                    replace[label] = p.hasSecondName ? english : english + " " + (rendered[label] ?? "")
+                }
+                if let unnamed = p.unnamed {
+                    replace[unnamed] = p.hasSecondName ? p.generated : "_ " + p.generated
+                }
+                var value = p.name.flatMap { rendered[$0] } ?? p.generated
+                if p.isInout { value = "&" + value }
+                if p.attributeNames.contains(where: { rendered[$0] == "autoclosure" }) { value = (p.autoclosureThrows ? "try " : "") + (p.autoclosureAsync ? "await " : "") + value + "()" }
+                if p.isPack { value = "repeat each " + value }
+                arguments.append((p.label.flatMap { rendered[$0] }.map { $0 + ": " } ?? "") + value)
+            }
+            var signature = ""
+            for i in twin.start..<twin.bodyOpen {
+                switch tokens[i].kind {
+                case .marker: continue
+                case .whitespace, .newline, .lineComment, .blockComment:
+                    if !signature.hasSuffix(" ") { signature += " " }
+                default: signature += replace[i] ?? rendered[i] ?? ""
+                }
+            }
+            if !signature.hasSuffix(" ") { signature += " " }
+            return signature + "{ " + (twin.isThrowing ? "try " : "") + (twin.isAsync ? "await " : "") + "self.init("
+                + arguments.joined(separator: ", ") + ") }"
+        }
+
         for (index, token) in tokens.enumerated() {
             if token.kind == .marker { continue }
             for insertion in plan.before[index] ?? [] { insert(insertion, at: token.range.start, before: token.text) }
@@ -118,6 +154,14 @@ enum ModeCWriter {
                 kind = .text
             }
             emit(output, kind: kind, at: token.range.start, gikhText: token.text)
+            rendered[index] = output
+            if let twin = plan.twins[index] {
+                insert(
+                    ModeCPlan.Insertion(
+                        leading: "; ", text: twinText(twin), kind: .fallback, fallbackClass: FallbackClass.variadic.rawValue,
+                        task: twin.task),
+                    at: token.range.end, before: "")
+            }
             for insertion in plan.after[index] ?? [] { insert(insertion, at: token.range.end, before: "") }
         }
         return ModeCFile(
@@ -460,12 +504,47 @@ struct ModeCPlan {
     /// (docs/b-to-c.md §4.17a); reported only when no rule rewrites the token.
     var keyPathWrappers: [Int: (reason: String, english: [String])] = [:]
 
+    /// Token index of an initializer's closing brace → the English-labelled twin written after it
+    /// (task 0183, prototype).
+    var twins: [Int: Twin] = [:]
+
+    struct Twin {
+        struct Parameter {
+            /// Token index of the first name when it is a label (not `_`).
+            var label: Int?
+            /// The English label, when the first name is a label of a variadic initializer entry.
+            var english: String?
+            var hasSecondName = false
+            /// Token index of the internal name.
+            var name: Int?
+            /// Token index of a `_` that stands where the internal name would; `generated` replaces it.
+            var unnamed: Int?
+            var generated = ""
+            var isInout = false
+            /// Token indexes of the attribute names of the parameter's type (`autoclosure` is read from the Mode C text).
+            var attributeNames: [Int] = []
+            var autoclosureThrows = false
+            var autoclosureAsync = false
+            var isPack = false
+        }
+        /// First token of the declaration (attributes and modifiers included); the body's `{`.
+        var start: Int
+        var bodyOpen: Int
+        var parameters: [Parameter] = []
+        var isThrowing = false
+        var isAsync = false
+        /// An own variadic parameter: Swift cannot forward it.
+        var cannotForward = false
+        var task = ""
+    }
+
     /// Adds `other`; a token an earlier rule rewrote or inserted at keeps the earlier rule's.
     mutating func merge(_ other: ModeCPlan) {
         rewrites.merge(other.rewrites) { earlier, _ in earlier }
         before.merge(other.before) { earlier, _ in earlier }
         after.merge(other.after) { earlier, _ in earlier }
         keyPathWrappers.merge(other.keyPathWrappers) { earlier, _ in earlier }
+        twins.merge(other.twins) { earlier, _ in earlier }
     }
 
     mutating func rewrite(_ index: Int, to english: String, in file: ModeCRuleFile, fallbackClass: String, task: String) {
