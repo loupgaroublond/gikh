@@ -223,7 +223,8 @@ import GikhCore
             guard let colon = rest.firstIndex(of: ":") else { continue }
             let name = String(rest[..<colon])
             let after = rest[rest.index(after: colon)...].drop { $0 == " " }
-            if String(after.prefix { !$0.isWhitespace && $0 != "=" }) == type { result.append(name) }
+            // `;` ends the type too: the stored property's line goes on with its forwarder (`var x: T; var y: T {…}`).
+            if String(after.prefix { !$0.isWhitespace && $0 != "=" && $0 != ";" }) == type { result.append(name) }
         }
         return result
     }
@@ -748,7 +749,9 @@ import GikhCore
             #expect(Self.isIdentifier(target), "\(target)")
         }
         let models = try String(contentsOf: root.appending(path: "out/Models.swift"), encoding: .utf8)
-        let strings = Self.propertyNames(models, ofType: "״שטריקל") + Self.propertyNames(models, ofType: "״גאַנץ")
+        // Only declarations that do not open a body: the enum's computed `טיטל {` keeps its name.
+        let stored = models.split(separator: "\n").filter { !$0.hasSuffix("{") }.joined(separator: "\n")
+        let strings = Self.propertyNames(stored, ofType: "״שטריקל") + Self.propertyNames(stored, ofType: "״גאַנץ")
         #expect(strings.count >= 5 && strings.allSatisfy(Self.isIdentifier), "\(strings)")
     }
 

@@ -67,8 +67,13 @@ import GikhCore
     @Test func modelStaysYiddishAndItsMemberAttributesStayEnglish() throws {
         let modeB = "@״מאָדעל\nענדגילטיק קלאַס ״ב {\n    @״אַטריבוט(.אײנציקאַרטיק) באַשטימען נאָמען: ״שטריקל\n}\n"
         let file = try Self.transpile(modeB)
-        W09.expectCodeLines(file, "@״מאָדעל\nfinal class ״ב {\n    @Attribute(.unique) var נאָמען: ״שטריקל\n}\n")
-        #expect(Self.rows(file) == ["macro Attribute", "macro-argument unique"])
+        // D-0179 item 6 (task 0214): the model and its stored property have ASCII names in Mode C, with the forwarder
+        // and the alias; the rows of task 0214's own class are left out here (T0214_1 pins them).
+        W09.expectCodeLines(
+            file,
+            "@״מאָדעל\nfinal class Y_gs_b {\n    @Attribute(.unique) var name: ״שטריקל; var נאָמען: ״שטריקל { get { name } set { name = newValue } }\n}; typealias ״ב = Y_gs_b\n"
+        )
+        #expect(Self.rows(file).filter { !$0.hasPrefix("model-name ") } == ["macro Attribute", "macro-argument unique"])
     }
 
     /// Passes when dictionary 5 has no `Predicate` entry; the members stay English as today (E14).
@@ -176,14 +181,16 @@ import GikhCore
     @Test func theFixtureWithAllFiveIsWrittenAsExpected() throws {
         let file = try Self.transpile(try Self.fixture("all-five.gikh"))
         W09.expectCodeLines(file, try Self.fixture("all-five.expected"))
+        // D-0179 item 6 (task 0214): the renames of the model's names are fallback entries of their own class.
         #expect(
-            file.sourceMap.entries.filter { $0.kind == .fallback }.map(\.swiftText)
+            file.fallbacks.filter { $0.fallbackClass != "model-name" }.map(\.english)
                 == ["Attribute", "unique", "Transient", "persistentModelID", "main"])
     }
 
     @Test func theFallbackReportLosesTheMacroRowsOfTheFiveAndNothingElseMoves() throws {
         let file = try Self.transpile(try Self.fixture("all-five.gikh"))
-        let text = FallbackReport.render([(path: Self.report, fallbacks: file.fallbacks)])
+        // D-0179 item 6 (task 0214): the rows of the model names' own class are not task 0227's.
+        let text = FallbackReport.render([(path: Self.report, fallbacks: file.fallbacks.filter { $0.fallbackClass != "model-name" })])
         expectBytes(text, try Self.fixture("all-five.report.after.tsv"), "fallback report")
     }
 

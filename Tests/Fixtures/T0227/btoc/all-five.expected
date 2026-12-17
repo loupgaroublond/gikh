@@ -1,15 +1,15 @@
 @״מאָדעל
-final class ״ב {
-    @Attribute(.unique) var נאָמען: ״שטריקל
+final class Y_gs_b {
+    @Attribute(.unique) var name: ״שטריקל; var נאָמען: ״שטריקל { get { name } set { name = newValue } }
     @Transient var א: ״בול = false
-}
+}; typealias ״ב = Y_gs_b
 @״באַאָבאַכטבאַר
 class ״ל { }
 struct ״ג {
     @״צושטאַנד private var ק = 0
-    @״אָנפֿרעג(סאָרטירן: \״ב.נאָמען) private var ע: [״ב]
-    @״אָנפֿרעג private var ה: [״ב]
+    @״אָנפֿרעג(סאָרטירן: \Y_gs_b.name) private var ע: [Y_gs_b]
+    @״אָנפֿרעג private var ה: [Y_gs_b]
 }
-לאז פ = #״פּרעדיקאַט<״ב> { ב in ב.persistentModelID == אי }
+לאז פ = #״פּרעדיקאַט<Y_gs_b> { ב in ב.persistentModelID == אי }
 @main
 struct ״אַפּ { }
