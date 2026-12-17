@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**20**) | (1/**6**) | (2/**26**) |
-| checks | (2/**28**) | (2/**17**) | (1/**8**) | (5/**53**) |
-| design | (13/**64**) | (0/**0**) | (1/**2**) | (14/**66**) |
+| checks | (2/**28**) | (2/**18**) | (1/**8**) | (5/**54**) |
+| design | (14/**65**) | (0/**0**) | (1/**2**) | (15/**67**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(15/**130**)* | *(3/**37**)* | *(3/**20**)* | *(21/**187**)* |
+| *All* | *(16/**131**)* | *(3/**38**)* | *(3/**20**)* | *(22/**189**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0187 by `tools/decisions_table.py`.
-In effect: 145 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0189 by `tools/decisions_table.py`.
+In effect: 147 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6409,3 +6409,31 @@ In effect: 145 fully, 33 partly, 9 not.
      `.init`, and D-0139's two documented limits; the three limits of task 0167 are restated: the alias
      extension and the implicit `.init` in another file are right under the twin, the other module's
      declaration is limit (2).
+
+## D-0189 — Task 0183 merged on its review: the twin; eight missing test-count files added
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-0183, independent of the implementer and of the tests lanes; `evidence/W09/0183-review.md` (`VERDICT: APPROVE`, no blocking finding; its note N1 on the docs is applied)
+- **Tasks:** tasks/0183-*.md, tasks/0163-*.md, tasks/0166-*.md, tasks/0137-*.md
+- **Record:**
+  1. **The twin** (D-0139; the implementer's choices are D-0188) is merged. The five locked
+     suites pass, 73 of 73, the five known issues being D-0139's documented limits. The
+     review's own nine programs give the English program's output and come back from C→B
+     byte for byte. The Mode C of the five example apps is byte for byte what it was.
+  2. **No locked file is replaced.** Added to the lock:
+     `Tests/GikhCoreTests/T0183_6_ImplementationChoices.swift`, `scripts/test-counts/T0183-impl`,
+     and eight count files that were never written: `scripts/test-counts/T0189` (39), `T0204`
+     (13), `T0205` (14), `T0206` (38), `T0210` (31), `T0211` (17), `T0213` (13), `T0222` (9).
+     The review confirmed each number from the test listing and that every existing file
+     matches; the files now sum to 1507, the number of tests in the tree. With the twin's 63
+     tests green, this is what the check W00.7 needs.
+  3. **A change to the SwiftData rule of D-0179 item 6** (D-0188 point 3, reviewed): a model
+     or stored property whose name is already ASCII gets no alias, rename or forwarder (they
+     would redeclare it). The example apps are unaffected.
+  4. **Tasks:** 0183, 0163 and 0166 close with this. 0137 (a memberwise `self.init`) is not
+     covered and stays open.

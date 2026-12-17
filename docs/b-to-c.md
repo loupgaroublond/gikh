@@ -1084,6 +1084,8 @@ final class Book {
 - **Report:** every Latin token the rule writes, those inside the inserted alias and forwarder included,
   has a row of class `model-name`, task 0214.
 - **C→B:** the alias and each forwarder are one source-map entry with an empty Mode B text, dropped whole.
+- **A name that is already its ASCII name** (a model or stored property written in Latin in Mode B) is neither
+  renamed, aliased nor forwarded (D-0188 point 3): the alias or forwarder would redeclare it.
 
 Code: `Sources/GikhCore/ModeCModels.swift`.
 

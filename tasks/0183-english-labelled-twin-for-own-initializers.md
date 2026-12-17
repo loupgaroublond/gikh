@@ -1,7 +1,7 @@
 +++
 id = "0183"
 title = "Evaluate an English-labelled twin beside every extension initializer with a variadic entry's label (D-0138)"
-status = "open"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
@@ -20,3 +20,5 @@ closed_reason = ""
 - Tests first for whichever is taken. A condition of `w09-done`.
 
 2026-12-02T18:20Z: evaluated (82 of 108 rows right, 4 silent); D-0139 takes the plain twin. Next: held tests (tests-0183b), then the implementation, then an independent review.
+
+2026-12-16: done with the twin's merge (D-0189).

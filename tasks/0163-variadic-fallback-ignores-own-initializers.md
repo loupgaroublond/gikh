@@ -1,7 +1,7 @@
 +++
 id = "0163"
 title = "B→C: the variadic fallback of task 0140 ignores the program's own initializers on a library type (silent change of meaning)"
-status = "review"
+status = "done"
 waypoint = "W09"
 kind = "bug"
 priority = 1
@@ -27,3 +27,5 @@ Review of tasks 0138 to 0141, finding F1 (must-fix). With an own `extension Mode
 2026-12-02T12:33:00Z: implemented and merged (D-0131, which amends D-0126). Open: tasks 0167 and 0171; independent review with task 0170.
 
 - Review 28 DISAGREES with this rule; D-0133 and D-0137 replace it (task 0175).
+
+2026-12-16: done with the twin's merge (D-0189).
