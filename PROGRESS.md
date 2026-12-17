@@ -225,6 +225,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
+| t0223 (opus) | the one edit of the viewer's original, cut by D-0180 (pane minimum width, the two colours, the harness keywords), the Yiddish viewer regenerated, the re-pins as a proposed lock change | `.worktrees/t0227` | 2026-12-16 |
 | (orchestrator) | waits for the screen: W09b.8, W09c.8, W09c.9, W09e.8, W10.2, W10.4, W10.5 again on the tree with task 0227 merged (D-0182 item 5) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
