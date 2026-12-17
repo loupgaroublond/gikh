@@ -43,15 +43,15 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 <!-- decisions-table:begin -->
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
-| process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
+| process | (0/**0**) | (1/**20**) | (1/**5**) | (2/**25**) |
 | checks | (2/**28**) | (2/**17**) | (1/**8**) | (5/**53**) |
 | design | (13/**64**) | (0/**0**) | (1/**2**) | (14/**66**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(15/**130**)* | *(3/**36**)* | *(3/**19**)* | *(21/**185**)* |
+| *All* | *(15/**130**)* | *(3/**37**)* | *(3/**19**)* | *(21/**186**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0185 by `tools/decisions_table.py`.
-In effect: 143 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0186 by `tools/decisions_table.py`.
+In effect: 144 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6321,3 +6321,27 @@ In effect: 143 fully, 33 partly, 9 not.
   4. **Without the screen:** W08.1, W09e.3, W09e.7, W09e.10, W09e.11, W09e.12 pass, and
      every step of W10.3, W10.4, W10.5 that needs no screen. **Owed at the screen:** W09e.2
      (rebuilt), W09e.8, W09e.9, W10.2 to W10.5.
+
+## D-0186 — One force-push of `attempt-003`, approved by the user, to repair the lock's history rule
+
+- **Addresses:** process
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** the user, in session ("yes", to the question whether the branch may be force-pushed once for this); carried out by orchestrator (claude-fable-5-2)
+- **Tasks:** tasks/0214-*.md
+- **Record:**
+  1. **The slip.** The orchestrator pushed two commits of the tests lane of task 0214 that
+     changed files under `Tests/` together with a script and a report. The lock's verifier
+     refuses that for every commit since its base, so the lock lines of every check failed.
+     The push was chained behind the verification in one command and went out before the
+     failure was read.
+  2. **The repair.** Each of the two commits was split into a commit of `Tests/` alone and a
+     commit of the rest; the commits above them were rebased by jj without change. The tree
+     at the tip is byte for byte the one that was pushed (an empty diff between `80d0bd38`
+     and `a04bbeb4`); `testlock.py verify` passes with 1551 files. The branch moved sideways
+     from `80d0bd38` to `a04bbeb4` in one push.
+  3. **The rule stays:** no rewriting of pushed history without the user's word for that one
+     case. From now on a lane's commits are checked with the full verification before the
+     bookmark moves, and a push is never chained behind a check in one command.
