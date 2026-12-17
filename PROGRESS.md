@@ -232,7 +232,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| (orchestrator) | the acceptance run on the present tree (D-0191): a fresh session in tmux `gikh-acceptance`, run directory `~/gikh-acceptance-20261216-212338`; then collect, WR.1 to WR.7 | main checkout | 2026-12-16 |
+| (orchestrator) | release preparation (D-0191): the whole test run and lock verification on the final commit, the install text, the publish runbook | main checkout | 2026-12-16 |
 | (orchestrator) | waits for the screen: W09d.2 rebuilt, W09d.8, W09d.9 twice, after the tag-row edit (D-0190) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
@@ -303,14 +303,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (2/**21**) | (1/**6**) | (3/**27**) |
-| checks | (2/**28**) | (2/**19**) | (1/**8**) | (5/**55**) |
+| checks | (2/**28**) | (3/**20**) | (1/**8**) | (6/**56**) |
 | design | (14/**65**) | (0/**0**) | (1/**2**) | (15/**67**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(16/**131**)* | *(4/**40**)* | *(3/**20**)* | *(23/**191**)* |
+| *All* | *(16/**131**)* | *(5/**41**)* | *(3/**20**)* | *(24/**192**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0191 by `tools/decisions_table.py`.
-In effect: 149 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0192 by `tools/decisions_table.py`.
+In effect: 150 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:

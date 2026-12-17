@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (2/**21**) | (1/**6**) | (3/**27**) |
-| checks | (2/**28**) | (2/**19**) | (1/**8**) | (5/**55**) |
+| checks | (2/**28**) | (3/**20**) | (1/**8**) | (6/**56**) |
 | design | (14/**65**) | (0/**0**) | (1/**2**) | (15/**67**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(16/**131**)* | *(4/**40**)* | *(3/**20**)* | *(23/**191**)* |
+| *All* | *(16/**131**)* | *(5/**41**)* | *(3/**20**)* | *(24/**192**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0191 by `tools/decisions_table.py`.
-In effect: 149 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0192 by `tools/decisions_table.py`.
+In effect: 150 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6493,3 +6493,35 @@ In effect: 149 fully, 33 partly, 9 not.
   3. **Still the user's, before anything is pushed:** the name of the public release
      repository and of the Homebrew tap, the version number (0.1.0 proposed), and the go.
      Question L1 (the ASCII names of SwiftData models) ships as it is.
+
+## D-0192 — The acceptance run on the present tree succeeded; WR.6 fails on a product's name only and is accepted so for the release (tentative)
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** true
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), tentative, under D-0191
+- **Tasks:** tasks/0192-*.md, tasks/0240-*.md
+- **Record:**
+  1. **The run** (`evidence/WR/acceptance/`; a fresh session on Opus, given the spec and the
+     install text only, on the tree of commit `2c20ec11`): `gikh` 0.1.0 installed by Homebrew
+     from the local tap, the package taken by its release URL in five XcodeGen projects, all
+     five programs built from `.gikh` sources only; status DONE after about 54 minutes, 12 of
+     them at Claude Code's folder-trust prompt, which the launcher does not answer (the user
+     allowed answering it for folders we create). The derived facts show no read of this
+     repository, of the examples, tests, evidence, tasks or the decision log.
+  2. **The clean rebuild** from the collected sources succeeded for all five (`** BUILD
+     SUCCEEDED **`). For the viewer the collector wrote `no-product`: the session named the
+     product `גיך־קוקער.app` and the collector looks for `viewer.app`. The spec asks only for
+     a `.app`. A Yiddish product name is something Gikh is meant to allow.
+  3. **Release checks on this evidence:** WR.1, WR.2, WR.3, WR.4, WR.5, WR.7 pass. **WR.6
+     fails with two problems, both the product's name.** It is not counted as passed and no
+     locked file is changed for it now; the fix is task 0240 (a reviewed lock change and a
+     new collection).
+  4. **My slip:** I removed the run's Homebrew install (needed by WR.4) before the collection
+     was known to be good, so the collection cannot be repeated on this run. From now on:
+     collect, check WR.6, then clean up.
+  5. **Accepted for the first release** under D-0191: the gate "the acceptance run repeated on
+     the present tree" is met by items 1 and 2; the user decides at the go whether WR.6 must
+     be green first.
