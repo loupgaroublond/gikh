@@ -192,6 +192,7 @@ before that time use checks alone; both figures are given in status reports.
 | 2026-12-17T04:50Z | 161 | 221 | 73 % | W10.3 passes at the screen (the highlighter's cases and the colour distances, after the one edit of the viewer's original); W09e.2 passes again on the rebuilt original. By checks: 155 of 167, 93 % |
 | 2026-12-17T05:35Z | 162 | 221 | 73 % | W00.7 passes again (the whole test run, 1507 tests, with the eight count files and the twin). W09d.9: 12 of 13 rows after the steps were tuned; row 4 is a defect of the example itself (a tag row cannot be selected, English and Yiddish alike), a lane is on it. By checks: 156 of 167, 93 % |
 | 2026-12-17T06:25Z | 161 | 221 | 73 % | The tag-row edit of the swiftdata example merged on its review (D-0190). W09d.8 leaves the count until it passes again on the edited app (D-0190 item 4). By checks: 155 of 167, 93 % |
+| 2026-12-17T06:45Z | 163 | 221 | 74 % | At the screen after the tag-row edit: W09d.8 passes again and W09d.9 passes twice in a row (all 13 rows); W09d.2 passes on the rebuilt original. The row 4 screenshot of the passing run is not kept (the check removes its directory): backlog. By checks: 157 of 167, 94 % |
 
 ## English fallbacks left in the example apps
 
