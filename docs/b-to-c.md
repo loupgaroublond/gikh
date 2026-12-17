@@ -1045,7 +1045,8 @@ Code: `Sources/GikhCore/ModeCUnwrappedLabels.swift`.
 
 Core Data stops a SwiftData app whose entity or attribute names are not ASCII (`NSUnknownKeyException`).
 Mode B is unchanged. In Mode C a class that carries the library's model macro (`@״מאָדעל`, or `@Model`)
-is declared with an ASCII name, and each persisted stored property with an ASCII name; the Yiddish names
+is declared with an ASCII name (only SwiftData's macro: an entry of module `SwiftData`, or `@Model` in
+English; D-0183 point 11), and each persisted stored property with an ASCII name; the Yiddish names
 stay usable through text inserted on the same lines, so the line count is unchanged:
 
 ```swift

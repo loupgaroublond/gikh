@@ -6245,3 +6245,7 @@ In effect: 140 fully, 33 partly, 9 not.
   10. **Not handled** (left as they are, no forwarder): a `let`, a declaration with several bindings, a
       property without a type annotation, a member inside `#if`; a nested model is looked up by its
       simple name.
+  11. **Only SwiftData's macro** triggers the rule: the library's model macro (its entry is of module
+      `SwiftData`) or `@Model` written in English. A `Model` macro of another module (the `Kit` stand-in of
+      the W07 and W09 fixtures) is left alone: Core Data's names are what the rule is for, and the locked
+      W07_6 and W09_6 tests pin such a class's Mode C as it was.

@@ -184,11 +184,15 @@ enum ModelNames {
 struct ModelWords {
     typealias Scalars = [Unicode.Scalar]
     private var english: [Scalars: String] = [:]
+    /// The Yiddish names of a `Model` macro that is not SwiftData's (D-0183 point 11).
+    private var otherModelMacros: Set<Scalars> = []
 
     init(_ dictionaries: ModeCDictionaries) {
         for entry in dictionaries.macros
         where entry.keepsName || entry.entry.namespace == MacroSelectorDictionary.macroNamespace {
-            english[Array(entry.entry.yiddish.baseName.unicodeScalars)] = entry.entry.english.baseName
+            let name = Array(entry.entry.yiddish.baseName.unicodeScalars)
+            english[name] = entry.entry.english.baseName
+            if entry.entry.english.baseName == "Model" && entry.module != "SwiftData" { otherModelMacros.insert(name) }
         }
         for entry in dictionaries.bibliotek?.entries ?? []
         where entry.kind == .type && ["SortDescriptor", "FetchDescriptor"].contains(entry.english.baseName) {
@@ -199,6 +203,13 @@ struct ModelWords {
     func english(_ token: TokenSyntax, in file: ModeCRuleFile) -> String {
         let name = file.name(token)
         return english[name] ?? String(String.UnicodeScalarView(name))
+    }
+
+    /// Whether `attribute` is SwiftData's model macro: the library's (an entry of module SwiftData) or `@Model`
+    /// written in English. A `Model` macro of another module is not (Core Data's names are what the rule is for).
+    func isModelMacro(_ attribute: AttributeSyntax, in file: ModeCRuleFile) -> Bool {
+        guard let name = attribute.attributeName.as(IdentifierTypeSyntax.self)?.name else { return false }
+        return english(name, in: file) == "Model" && !otherModelMacros.contains(file.name(name))
     }
 
     /// The English name of an attribute, nil for one that is not a plain name.
@@ -236,7 +247,7 @@ struct ModelDeclaration {
             }
             override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind {
                 let isModel = node.attributes.contains {
-                    $0.as(AttributeSyntax.self).flatMap { words.attribute($0, in: file) } == "Model"
+                    $0.as(AttributeSyntax.self).map { words.isModelMacro($0, in: file) } ?? false
                 }
                 if isModel {
                     found.append(
