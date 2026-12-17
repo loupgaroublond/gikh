@@ -44,14 +44,14 @@ after adding an entry or changing an attribute (`--check` only reports whether t
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
-| checks | (2/**28**) | (2/**16**) | (1/**8**) | (5/**52**) |
+| checks | (2/**28**) | (2/**17**) | (1/**8**) | (5/**53**) |
 | design | (13/**64**) | (0/**0**) | (1/**2**) | (14/**66**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(15/**130**)* | *(3/**35**)* | *(3/**19**)* | *(21/**184**)* |
+| *All* | *(15/**130**)* | *(3/**36**)* | *(3/**19**)* | *(21/**185**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0184 by `tools/decisions_table.py`.
-In effect: 142 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0185 by `tools/decisions_table.py`.
+In effect: 143 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 ## Entry template
@@ -6294,3 +6294,30 @@ In effect: 142 fully, 33 partly, 9 not.
      first); the fixed spelling, which reaches the store as column names; that only
      SwiftData's own macro starts the rule; that `model-name` rows are not counted as missing
      words. Follow-ups of the review go to the backlog as one task.
+
+## D-0185 — Reviewed lock change for task 0223: the viewer original edited once, one pin renewed
+
+- **Addresses:** checks
+- **Kind:** execution
+- **Human review:** false
+- **In effect:** yes
+- **Date:** 2026-12-16
+- **Decided by:** orchestrator (claude-fable-5-2), on the review named below
+- **Reviewed by:** rev-0223, independent of the implementer; `evidence/W10/0223-review.md` (`VERDICT: APPROVE` for the edit and for the re-pin; no blocking finding)
+- **Tasks:** tasks/0223-*.md, tasks/0233-*.md
+- **Record:**
+  1. **Locked file replaced (one):** `Tests/Fixtures/W08/apps/viewer/sources.sha256`, three
+     lines: the checksums of `PaneViews.swift`, `SourceTextView.swift` and `Harness/main.swift`
+     of the viewer's original.
+  2. **The edit of the original** (`evidence/W10/0223/original-edit.patch`; cut by D-0180 to
+     what a check or an abort needs): the pane minimum width 260 → 120 (task 0233: the
+     original aborted at a third pane in a 900 pt window); strings and numbers exchange their
+     colours, so keyword and string are 55.4 and 57.5 apart where W10.3 asks 20 (they were
+     15.4 and 16.5); the harness case writes the keyword `if` in the lexicon's present
+     spelling, and the stale keyword list of the original is the generator's output again.
+     The review compared the original with the backup: exactly that patch.
+  3. **The Yiddish viewer** is regenerated and differs on the three edited lines only; row 5
+     of its steps now adds a pane three times. Its known limits (D-0180) are in `SCREENS.md`.
+  4. **Without the screen:** W08.1, W09e.3, W09e.7, W09e.10, W09e.11, W09e.12 pass, and
+     every step of W10.3, W10.4, W10.5 that needs no screen. **Owed at the screen:** W09e.2
+     (rebuilt), W09e.8, W09e.9, W10.2 to W10.5.

@@ -225,7 +225,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| rev-0223 (sonnet) | the one short review of task 0223 (the viewer original's edit, the regenerated Yiddish viewer) and of its re-pin of one locked checksum file | `.worktrees/t0227` | 2026-12-16 |
+| t0183 (opus) | implementer of the twin (task 0183; five locked suites, 63 red by design), which also brings the whole test run W00.7 back | `.worktrees/t0183b` | 2026-12-16 |
 | (orchestrator) | waits for the screen: W09b.8, W09c.8, W09c.9, W09e.8, W10.2, W10.4, W10.5 again on the tree with task 0227 merged (D-0182 item 5) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
@@ -296,14 +296,14 @@ carrying out the work, and whether the user has reviewed it.
 | Addresses | output | execution | mixed | All |
 |---|---|---|---|---|
 | process | (0/**0**) | (1/**19**) | (1/**5**) | (2/**24**) |
-| checks | (2/**28**) | (2/**16**) | (1/**8**) | (5/**52**) |
+| checks | (2/**28**) | (2/**17**) | (1/**8**) | (5/**53**) |
 | design | (13/**64**) | (0/**0**) | (1/**2**) | (14/**66**) |
 | code | (0/**33**) | (0/**0**) | (0/**4**) | (0/**37**) |
 | examples | (0/**5**) | (0/**0**) | (0/**0**) | (0/**5**) |
-| *All* | *(15/**130**)* | *(3/**35**)* | *(3/**19**)* | *(21/**184**)* |
+| *All* | *(15/**130**)* | *(3/**36**)* | *(3/**19**)* | *(21/**185**)* |
 
-Each cell is (reviewed by the user / entries). Counted through D-0184 by `tools/decisions_table.py`.
-In effect: 142 fully, 33 partly, 9 not.
+Each cell is (reviewed by the user / entries). Counted through D-0185 by `tools/decisions_table.py`.
+In effect: 143 fully, 33 partly, 9 not.
 <!-- decisions-table:end -->
 
 The latest:
