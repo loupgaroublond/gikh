@@ -58,16 +58,23 @@ for p in PROGRAMS:
 # The rebuild ties the products to these sources.
 rows = [l.split("\t") for l in (read("rebuild.tsv") or "").strip().split("\n")[1:] if l]
 seen = {r[0]: r for r in rows if len(r) == 6}
+built = {r[0]: r[2] for r in (l.split("\t") for l in (read("products.tsv") or "").strip().split("\n")[1:] if l) if len(r) == 4}
 for p in PROGRAMS:
     r = seen.get(p)
     if not r:
         problems.append("%s: not in rebuild.tsv" % p); continue
     _, result, product, secs, plugin, sha = r
-    want = "executable:cli" if p == "cli" else "app:%s.app" % p
     if result != "succeeded":
         problems.append("%s: the clean rebuild did not succeed (%s)" % (p, result))
-    if product != want:
-        problems.append("%s: the rebuild's product is %s, not %s" % (p, product, want))
+    if p == "cli":
+        if product != "executable:cli":
+            problems.append("%s: the rebuild's product is %s, not executable:cli" % (p, product))
+    else:
+        mine = os.path.basename(built.get(p, ""))
+        if not (product.startswith("app:") and product.endswith(".app") and len(product) > len("app:.app")):
+            problems.append("%s: the rebuild's product is %s, not app:<name>.app" % (p, product))
+        elif product != "app:" + mine:
+            problems.append("%s: the rebuild's product is %s, not the session's own product %s" % (p, product, mine or "(none in products.tsv)"))
     if not plugin.isdigit() or int(plugin) < gikh_count.get(p, 1):
         problems.append("%s: the rebuild has %s plugin outputs for %d .gikh files" % (p, plugin, gikh_count.get(p, 0)))
     if p in shas and sha != shas[p]:

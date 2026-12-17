@@ -10,7 +10,8 @@
 # release). Starts `claude` in the detached tmux session gikh-acceptance with a fixed prompt and a
 # fixed session id, logs the pane to <run-dir>/tmux.log, and writes <run-dir>/run.env.
 # The session installs gikh with brew from the tap gikh-local/gikh: that is the run's own install,
-# and collect-acceptance.sh --cleanup removes it afterwards.
+# and collect-acceptance.sh --cleanup removes it afterwards. Collect and run WR.6 BEFORE --cleanup:
+# collecting reads the live Homebrew install, so a rejected collection can be redone only while it is there.
 #   GIKH_ACCEPTANCE_CLAUDE_FLAGS   flags for claude (default: --safe-mode --permission-mode auto)
 #   GIKH_ACCEPTANCE_MODEL          --model for the session (default: claude's default)
 set -euo pipefail
@@ -60,5 +61,5 @@ It has finished when $RUN/work/STATUS exists (first line DONE or BLOCKED: ...), 
 shows [claude exited]. Then:
   scripts/release/collect-acceptance.sh $RUN            copy the evidence into evidence/WR/acceptance/
   scripts/release/check.sh WR.6                         check it
-  scripts/release/collect-acceptance.sh $RUN --cleanup  then: kill the tmux session, brew uninstall gikh, untap
+  scripts/release/collect-acceptance.sh $RUN --cleanup  only AFTER WR.6 passes (collecting needs the install): kill the tmux session, brew uninstall gikh, untap
 MSG

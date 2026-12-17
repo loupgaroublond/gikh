@@ -5,6 +5,8 @@
 #   scripts/release/collect-acceptance.sh <run-dir>              collect (replaces evidence/WR/acceptance/)
 #   scripts/release/collect-acceptance.sh <run-dir> --cleanup    afterwards: kill the tmux session,
 #                                                                brew uninstall gikh, brew untap
+# Collect and run scripts/release/check.sh WR.6 BEFORE --cleanup: collecting reads the live Homebrew
+# install (facts.json), so a collection WR.6 rejects can be redone only while it is there.
 #
 # Nothing raw is copied: no session transcript, no tmux pane log (they hold the account name, the
 # user's email address, session ids and temporary paths). Writes, into a staging directory:
@@ -222,6 +224,17 @@ tree_sha() { python3 -I -c 'import hashlib, os, sys
 r = sys.argv[1]
 fs = sorted(os.path.relpath(os.path.join(a, b), r) for a, _, bs in os.walk(r) for b in bs if b != ".DS_Store")
 print(hashlib.sha256("".join("%s\t%s\n" % (f, hashlib.sha256(open(os.path.join(r, f), "rb").read()).hexdigest()) for f in fs).encode()).hexdigest())' "$1"; }
+# A GUI program's product: the one *.app directly in the products directory $1 that has an
+# executable regular file in Contents/MacOS, whatever its name; prints its name, else fails.
+gui_product() {
+    local a n=0 name=
+    for a in "$1"/*.app; do
+        [ -d "$a" ] || continue
+        [ -n "$(find "$a/Contents/MacOS" -maxdepth 1 -type f -perm -u+x 2> /dev/null)" ] || continue
+        n=$((n + 1)); name="${a##*/}"
+    done
+    [ "$n" -eq 1 ] && printf '%s' "$name"
+}
 printf 'program\tresult\tproduct\tseconds\tplugin_outputs\tsources_sha256\n' > "$STAGE/rebuild.tsv"
 for p in cli recipes charts library viewer; do
     src="$STAGE/projects/$p"
@@ -239,7 +252,7 @@ for p in cli recipes charts library viewer; do
         && grep -q '\*\* BUILD SUCCEEDED \*\*' "$SCRATCH/build-$p.log"; then
         D="$B/DerivedData/Build/Products/Debug"
         if [ "$p" = cli ] && [ -x "$D/cli" ] && [ -f "$D/cli" ]; then product=executable:cli; result=succeeded
-        elif [ "$p" != cli ] && [ -x "$D/$p.app/Contents/MacOS/$p" ]; then product="app:$p.app"; result=succeeded
+        elif [ "$p" != cli ] && app="$(gui_product "$D")"; then product="app:$app"; result=succeeded
         else result=no-product; fi
         plugin="$(find "$B/DerivedData" -path '*GikhPlugin*' -name '*.swift' 2> /dev/null | wc -l | tr -d ' ')"
     else
