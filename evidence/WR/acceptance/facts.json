@@ -1,47 +1,44 @@
 {
-  "started": "2026-12-16T03:19:28Z",
-  "collected": "2026-12-16T04:43:42Z",
+  "started": "2026-12-17T05:23:40Z",
+  "collected": "2026-12-17T06:17:34Z",
   "release_version": "0.1.0",
   "work_dir_entries": [
-    "21493",
     "BUILD-LOG.md",
     "INSTALL.md",
     "SPEC.md",
     "STATUS",
+    "_probe",
     "charts",
     "cli",
-    "drafts",
+    "english",
     "library",
     "recipes",
-    "sample-project",
+    "samples",
     "viewer"
   ],
   "transcripts": {
     "count": 5,
     "main_session_found": true,
     "sha256": [
-      "12ef1ce48bf4a183645ca60410ad2c719caea8de02b09e9abde84c4bc9e9da69",
-      "2278d463ae20a16d08899b17606c22d9ef205c6dc1f70432a0e22bd9256a4321",
-      "75f7731c4a50d6218ccf86143c932a1a8af886db5daa56a10b80a0176948e1da",
-      "79e9e9f141ea076320d9d29aaef836f918ad5c492a49fb72b7228891214e27a0",
-      "c9bef098ae768d6a75124a693d1d6464016205e289718bc1817775bc7164dcc1"
+      "1aefbc7dbbe1b3e5cd9de04e60f74086aa886d5540b6c762d12e5dc1e9675551",
+      "23de62411ab7f697e6fdb153d9c49df00ffd8706364556a06fd7bc29e41371d2",
+      "b4e7681fad7f78679d1670291098580763c39813eb39cd6d2179f264dd2f4bed",
+      "ba97d9d3f054e0cf700de3c8580ab3837f0113de4d84c59ef97ba39332449b9a",
+      "cf0bb06e4253ec213bfdea5825b04367d72dfeae71901bca7fa88d43e9fdc72a"
     ]
   },
   "tool_uses": {
     "Agent": 4,
-    "Bash": 488,
+    "Bash": 411,
     "Edit": 2,
-    "Read": 55,
+    "Read": 68,
     "ReadNotifications": 1,
-    "SendMessage": 22,
-    "ToolSearch": 10,
-    "Write": 1
+    "SubagentHandback": 4,
+    "Write": 9
   },
   "brew_commands": [
     "brew tap gikh-local/gikh <run>/release/homebrew-gikh 2>&1",
-    "brew install gikh-local/gikh/gikh 2>&1",
-    "brew tap gikh-local/gikh <run>/release/homebrew-gikh",
-    "brew install gikh-local/gikh/gikh"
+    "brew install gikh-local/gikh/gikh 2>&1"
   ],
   "brew_install_ran": true,
   "reads": {
@@ -59,7 +56,8 @@
     "checkouts_gikh_DECISIONS.md_in_tool_inputs": 0,
     "checkouts_gikh_DECISIONS.md_anywhere": 0,
     "read_tool_paths_outside_work_and_release": {
-      "/private/tmp": 48
+      "/private/tmp": 59,
+      "~/.claude/projects": 1
     }
   },
   "homebrew_now": {
@@ -67,7 +65,7 @@
     "prefix_is_homebrew": true,
     "receipt": {
       "tap": "gikh-local/gikh",
-      "time": "2026-12-16T03:24:15Z",
+      "time": "2026-12-17T05:41:25Z",
       "installed_after_start": true
     },
     "formula_url_is_the_runs_tarball": true,

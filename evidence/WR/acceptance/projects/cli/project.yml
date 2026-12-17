@@ -5,7 +5,7 @@ options:
     macOS: "27.0"
 packages:
   gikh:
-    url: file://~/gikh-acceptance-20261215-191922/release/gikh.git
+    url: file://~/gikh-acceptance-20261216-212338/release/gikh.git
     from: "0.1.0"
 settings:
   base:
@@ -28,9 +28,9 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: org.example.cli
     dependencies:
       - package: gikh
-        product: ״יסוד
-      - package: gikh
         product: ״אַרגומענט־צעגלידערער
+      - package: gikh
+        product: ״יסוד
     buildToolPlugins:
       - plugin: GikhPlugin
         package: gikh

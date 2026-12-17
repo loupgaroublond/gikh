@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>גיך־קוקער</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -15,7 +17,7 @@
 			<string>Owner</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>org.example.viewer.gikh</string>
+				<string>org.example.viewer.source</string>
 			</array>
 		</dict>
 	</array>
@@ -44,7 +46,7 @@
 			<key>UTTypeDescription</key>
 			<string>גיך־מקור־טעקע</string>
 			<key>UTTypeIdentifier</key>
-			<string>org.example.viewer.gikh</string>
+			<string>org.example.viewer.source</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
 				<key>public.filename-extension</key>

@@ -1,6 +1,6 @@
 program	occurrences	names
-cli	22	Never customLong customShort exit exitCode for fullMessage isSuccess main parseAsRoot run standardError write
-recipes	2	bottom sidebar
+cli	20	customLong customShort exitCode for fputs fullMessage isSuccess main message parseAsRoot run stderr
+recipes	1	sidebar
 charts	0	
-library	109	Author Book Tag active author autosaveEnabled birthYear books isFavorite modelContainer name onDeleteCommand pageCount perform publicationDate rating removeAllActions scenePhase search status summary tags text
-viewer	13	NSColor NSEvent autoresizingMask filenameExtension length location maxSize mouseDown textColor width with
+library	237	Author Book Tag author autosaveEnabled birthYear books isExpanded isFavorite modelContainer name onDeleteCommand pageCount published rating status summary tags title
+viewer	19	NSColor NSEvent NSRange alignment autoresizingMask backgroundColor baseWritingDirection filenameExtension length location mouseDown string textBackgroundColor textColor width with

@@ -1,154 +1,209 @@
 # Build log
 
-Toolchain (as INSTALL.md says):
+Toolchain: installed exactly as INSTALL.md says —
+`brew tap gikh-local/gikh ~/gikh-acceptance-20261216-212338/release/homebrew-gikh`,
+`brew install gikh-local/gikh/gikh` (`gikh --version` → `gikh 0.1.0`); XcodeGen was already installed.
+Each project depends on the Swift package `file://~/gikh-acceptance-20261216-212338/release/gikh.git` `from: "0.1.0"`.
+Xcode 27.3, Swift 6.4.4, macOS 27.
+
+## General decisions
+
+- English drafts live in `english/<program>/` (outside the five program directories), converted with
+  `gikh to-yiddish english/<program>/ -o <program>/Sources/ --project <program> --module <Target>`.
+  None of the program directories contain `.swift` sources.
+- After every conversion, `english/<program>/fixup.sh` puts back the few names that must stay English
+  (INSTALL.md §6 and §7) with `sed`, then runs `gikh fmt Sources/` and `gikh verify Sources/`. This keeps the
+  `.gikh` files reproducible from the drafts (INSTALL §7 warns that a reconversion undoes hand fixes).
+- When `to-yiddish` warned that a word of my own names had no lexicon word, I renamed it with common words
+  (e.g. `stats` → `summary`, `html` → `markup`, `largest` → `maximum`) and converted again.
+- When the build reported an API the wrapper modules lack, I first rewrote the English draft to use an API
+  they do have (e.g. `TimeZone(secondsFromGMT: 0)` instead of `TimeZone(identifier:)`, `fatalError` instead of
+  `precondition`, inline `(?is)` regex flags instead of `.dotMatchesNewlines()`), and only kept an English name
+  when no alternative existed.
+- No project dictionary (`לעקסיקאן.yaml`) was written by `to-yiddish --project` for any program (no name needed one).
+- Sample inputs: `samples/cli/` (text files, HTML page, JSON reports); `samples/viewer-project/` (viewer sample).
+- Scratch work: `_probe/` (build logs, lexicon probes, notes).
+- The four GUI programs were built by parallel sub-agents following the same workflow (see each section).
+
+## 1. cli
+
+Target `cli`, type `tool`, products `״אַרגומענט־צעגלידערער` and `״יסוד`. Root command name `cli`.
 
 ```sh
-brew tap gikh-local/gikh ~/gikh-acceptance-20261215-191922/release/homebrew-gikh
-brew install gikh-local/gikh/gikh
-gikh --version            # gikh 0.1.0
+cd cli
+xcodegen generate
+xcodebuild build -project cli.xcodeproj -scheme cli -configuration Debug \
+    -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation
 ```
 
-XcodeGen was already installed. Each project depends on the Swift package
-`file://~/gikh-acceptance-20261215-191922/release/gikh.git` from 0.1.0, as INSTALL.md §4 shows.
-Machine: macOS 27.0.1, Xcode 27.3.
+Product: `cli/DerivedData/Build/Products/Debug/cli`
 
-## How the sources are made
+Decisions:
+- JSON keys are the Yiddish property names of the `Codable` report types (no `CodingKeys`): `נאָמען`, `רעזומע`
+  {`ליניעס`, `װערטער`, `אותיות`, `לענגסטער`, `אָפֿט` [{`װאָרט`, `צאָל`}]}; `total` decodes the same types.
+- Errors: every subcommand runs its body through `זיכער { … }` (`safe`), which prints `פֿעלער: <message>` to
+  standard error and exits 1. To make ArgumentParser's own output Yiddish too, the root command has a custom
+  `static func main()` that parses with `parseAsRoot()`, prints help with ArgumentParser's standard layout but
+  its English headings translated (`OVERVIEW:` → `איבערבליק:`, `USAGE:` → `באַניץ:`, …), and turns usage
+  errors (missing argument, bad value, unknown option) into one Yiddish line on standard error with exit 1.
+- Plain `replace` builds a dynamic `Regex` from the search text with every non-alphanumeric character escaped;
+  `--expression` uses `Regex(search)`; `--ignore-case` applies `.ignoresCase()` to either.
+- `--write` writes to a hidden temporary file next to the target, then `FileManager.replaceItemAt`; a `defer`
+  removes the temporary file in every case.
+- `title` capitalizes the first letter of each word (word = run of letters, digits, apostrophes) and lowercases
+  the rest. The date in `report` uses `DateFormatter` with `Locale("yi")`, UTC and the pattern `EEEE, d MMMM y`.
+- `fetch` of a `file://` path that does not exist reports "file not found"; other URLSession failures report
+  a Yiddish "could not load <address>" error.
+- English names left in the `.gikh` files (all applied by `english/cli/fixup.sh`):
+  `customLong`/`customShort` and `main` (INSTALL §7); `parseAsRoot`, `exitCode(for:)`, `fullMessage(for:)`,
+  `message(for:)`, `isSuccess`, `run()` on `any ParsableCommand` (not in the ArgumentParser wrapper, §6);
+  `fputs`/`stderr` (C functions with no Yiddish name; `FileHandle.standardError.write` is not wrapped either).
 
-- The English Swift drafts are in `drafts/<program>/en/`, outside the five program directories. The program
-  directories hold only `.gikh` sources.
-- `drafts/tools/build.sh <program>` runs the whole pipeline:
-  1. `gikh to-yiddish drafts/<program>/en/ -o <program>/Sources/ --project <program> --module <target>`
-  2. applies `drafts/<program>/english-names.sed`, if there is one. This puts back the English API names
-     the wrapper modules do not provide (INSTALL.md §6).
-  3. `gikh fmt Sources/` and `gikh verify Sources/`
-  4. `xcodegen generate` and the `xcodebuild` line below, run in the program directory.
-- `to-yiddish` wrote no `לעקסיקאן.yaml` for any program; no project dictionary entries were needed.
-- Each target name is the directory name, in ASCII, so the scheme, product and paths are predictable. Each
-  GUI app gets a Yiddish `CFBundleDisplayName`. Bundle identifiers are `org.example.<program>`.
+Checks run (from `samples/cli/`): `count` (text and `--json`, `-t`), `total` over two JSON reports, `replace`
+(plain, `--ignore-case`, `--expression`, regex metacharacter in plain mode, `--write`, invalid regex), `fetch`
+(`file://` page with title/style/script/entities, `https://example.com`, an HTTP 404, an invalid address, a
+missing file, a non-UTF-8 body), `convert` with all four styles and an invalid style, `report` with `--date`,
+without it, with an invalid date and a missing folder, `count`/`total` on missing and non-report files, and help
+for the tool and each subcommand. All outputs matched the spec; errors exit 1, success and help exit 0.
 
-## Commands per program (run inside the program directory)
+## 2. recipes
 
-| Program | Commands | Product (relative to the working directory) |
-|---|---|---|
-| cli | `xcodegen generate`<br>`xcodebuild build -project cli.xcodeproj -scheme cli -configuration Debug -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation` | `cli/DerivedData/Build/Products/Debug/cli` |
-| recipes | `xcodegen generate`<br>`xcodebuild build -project recipes.xcodeproj -scheme recipes -configuration Debug -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation` | `recipes/DerivedData/Build/Products/Debug/recipes.app` |
-| charts | `xcodegen generate`<br>`xcodebuild build -project charts.xcodeproj -scheme charts -configuration Debug -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation` | `charts/DerivedData/Build/Products/Debug/charts.app` |
-| library | `xcodegen generate`<br>`xcodebuild build -project library.xcodeproj -scheme library -configuration Debug -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation` | `library/DerivedData/Build/Products/Debug/library.app` |
-| viewer | `xcodegen generate`<br>`xcodebuild build -project viewer.xcodeproj -scheme viewer -configuration Debug -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation` | `viewer/DerivedData/Build/Products/Debug/viewer.app` |
+Target `recipes`, type `application`, product `״גיך־ו״י`. Drafts `english/recipes/`, fixups `english/recipes/fixup.sh`.
 
-Final check: every program was converted again from its drafts and rebuilt. Each ended with `** BUILD SUCCEEDED **`
-and `gikh verify` reported no problems. Each GUI app was launched and was still running with a window after
-several seconds (library with `--in-memory`; viewer with a sample `.gikh` file). The CLI's subcommands were
-run on sample files (below).
+```sh
+cd recipes
+xcodegen generate
+xcodebuild build -project recipes.xcodeproj -scheme recipes -configuration Debug \
+    -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation
+```
 
-Work split: I built `cli` myself. The four apps were built by four parallel subagents, all following one brief
-(`drafts/tools/BRIEF.md`). I then rebuilt and launch-checked each app myself.
+Product: `recipes/DerivedData/Build/Products/Debug/recipes.app`
 
-## cli
+Decisions:
+- `@Observable` store in `@State` of the App, injected with `.environment`; selection is
+  `enum Selection { case recipe(UUID), studio }`; the editor opens with `sheet(item:)`; a recipe is "new" when the
+  store does not yet hold its id.
+- `Quantity` is `count(Int)`, `amount(Double, unit:)`, `pinch`, formatted with a `switch`. The editor's stepper
+  works on a computed count (0 = a pinch).
+- Search uses `localizedStandardContains` (case- and diacritic-insensitive). Sorting goes through a generic
+  key-path `Sequence` extension.
+- Plate Studio: custom leaf `Shape` with `animatableData`, `@GestureState` for the drag lift, `MagnifyGesture`
+  clamped to 0.5…2.5, `LongPressGesture(minimumDuration: 0.6)` toggling a 0°/360° rotation, swatch ring via
+  `matchedGeometryEffect`, highlight pulsing with `phaseAnimator`.
+- Wrapper gaps worked around with wrapped APIs: `Button(title, systemImage:)` instead of `Button(action:label:)`,
+  `Stepper(title, value:in:)`, `Text.monospacedDigit()`, `.keyboardShortcut("n")` (Command is the default),
+  `.subheadline` for `.callout`, fewer `UnitPoint`s (the leaf gradient runs top→center). `CommandGroup` is not
+  wrapped, so Cmd-N comes from the toolbar button's shortcut.
+- English names left: `.sidebar` in `searchable(…, placement: .sidebar)` (not wrapped; the spec puts search in
+  the sidebar).
+- Checked by clicking through the running app: sidebar sorting, dots and stars, detail, star toggle, ingredient
+  push, Cmd-N editor (Save disabled while the name is empty), save/select, delete with the deleted placeholder,
+  studio swatches and leaf drag. Pinch and long-press were not verifiable by automation (no crash).
 
-- Depends on `״יסוד` and `״אַרגומענט־צעגלידערער`. The tool's command name is `cli`.
-- ArgumentParser takes option and subcommand names from Swift identifiers, and Gikh makes those Yiddish. So
-  every user-typed name is given as an English string literal: `commandName: "count"`,
-  `.customLong("top")`, `.customShort("t")`, and the enum raw values `"upper"`, `"lower"`, and so on.
-- Help: the root command has a custom async `main()` that catches help (CleanExit). It replaces the standard
-  layout's English headings with Yiddish (USAGE→באַניץ, OPTIONS→אָפּציעס, …), so the layout stays
-  ArgumentParser's own. One leftover is ArgumentParser's value placeholder `<top>`, which comes from the
-  English option name. Renaming it needs `ArgumentHelp(valueName:)`, which the wrapper does not provide.
-- Errors are one line on stderr, `טעות: <Yiddish message>`, with exit status 1. ArgumentParser's own usage
-  errors (for example a missing argument or an unknown style) print a general Yiddish usage error, also with
-  status 1. Help exits 0.
-- JSON keys are the Yiddish property names (`טעקע`, `סטאַטיסטיק`, `ליניעס`, `װערטער`, `אותיות`,
-  `לענגסטער־װאָרט`, `אָפֿט־װערטער`, `װאָרט`, `צאָל`). Gikh translates the name `CodingKeys`, so Swift ignores
-  a custom CodingKeys enum; I dropped it.
-- Plain-mode replace escapes the search text into a regex built at run time (the wrapper has no
-  `Regex(verbatim:)` name). That plain-mode regex has no multiline anchors.
-- `report` formats the date with a `DateFormatter` in locale `yi` and time zone GMT+0 (the wrapper has no
-  `TimeZone(identifier:)`), with format `EEEE, d MMMM y`.
-- English names in the `.gikh` files (`drafts/cli/english-names.sed`):
-  - `customShort` and `customLong`: needed for English option names.
-  - `parseAsRoot`, `exitCode(for:)`, `.isSuccess` and `fullMessage(for:)`: for the custom error and help output.
-  - `main`: Gikh translated it, and the custom entry point was then silently not used.
-  - `run()`: for the sync help command.
-  - `standardError.write` and `exit`.
-  - `Never`: to-yiddish leaves it English.
-- Checks: sample files are in `drafts/cli/samples/` (two text files, an HTML page with a title, style, script,
-  `&amp;` and `&quot;`, a folder with a hidden file, a non-UTF-8 file, and a non-report JSON file). I ran every
-  subcommand and every error case: missing file, unreadable text, bad regex, bad address, HTTP 404, non-report
-  JSON, bad date, missing folder. Output matched the spec, and the exit codes were 0 for success and help, 1 for
-  errors.
+## 3. charts
 
-## recipes
+Target `charts`, type `application`, product `״דיאַגראַמען`. Drafts `english/charts/`, fixups `english/charts/fixup.sh`
+(only fmt/verify).
 
-- No English names left from conversion; `english-names.sed` puts back `.bottom` (a `LinearGradient` end
-  point) and `.sidebar` (the search field placement), which the wrapper lacks.
-- Dropped `.commands { CommandGroup(replacing: .newItem) }`, which is not wrapped. Cmd-N goes to the toolbar
-  plus button through `.keyboardShortcut("n")`.
-- The long-press and pinch are two separate `.gesture`s on the plate, because `simultaneousGesture` is not
-  wrapped.
-- The ingredient stepper is bound to a computed count. Stepping turns an amount or a pinch into a count of
-  items.
-- Checked with screenshots: the empty placeholder, the detail view, Plate Studio, the editor, and Cmd-N. The
-  gestures and right-click Delete compile but were not driven by script.
+```sh
+cd charts
+xcodegen generate
+xcodebuild build -project charts.xcodeproj -scheme charts -configuration Debug \
+    -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation
+```
 
-## charts
+Product: `charts/DerivedData/Build/Products/Debug/charts.app`
 
-- No English names in the `.gikh` files and no sed file. Every gap in the wrappers was worked around in the
-  draft, for example `Location` instead of `Place` and `Sample` instead of `Reading`.
-- Month and day labels use a `DateFormatter` with locale `yi`, because format-style `.locale(...)` is not
-  wrapped.
-- The plot area border is an overlay stroke, because `.border` is not wrapped. The donut centre label is
-  placed through the plot frame's `midX`/`midY`.
-- Checked with screenshots of all five screens. Hover, click and shuffle compile but were not driven by script.
+Decisions:
+- Places (all Yiddish): פֿראָסטבערג (cold, blue), זונשטאָט (warm, orange), נעפּלטאָל (wet, purple), זאַמדפֿעלד
+  (dry, green). 180 daily samples from 1 January 2026 from sine formulas over day, place and seed.
+- The wrapper lacks `Calendar.component`, `startOfDay`, `DateComponents` members and the `.dateTime` field styles,
+  so day/month positions come from precomputed arrays of the 2026 days and month starts (built with
+  `date(byAdding:)`), and month names/dates shown are Yiddish text written by hand; `.formatted` is used for
+  numbers. `cos` is missing, so the yearly cycle uses `sin(x + π/2)`.
+- One shared `chartForegroundStyleScale` domain/range for places (enabled ones) and for conditions.
+- Other wrapped substitutes: `Toggle(title, isOn:)`, `Picker(title, selection:)`, `Button(title, systemImage:)`,
+  `Color.gray` etc., overlay stroke instead of `.border`, `offset` instead of `.position`.
+- The toolbar measurement menu shows the measurement's icon only.
+- English names left: none.
+- Checked: all five screens in screenshots, hover card, shuffle, Explorer click caption.
 
-## library
+## 4. library
 
-- SwiftData crashes when an entity or stored property has a non-ASCII name; the subagent reproduced this in
-  standalone tests. So the model classes `Book`, `Author` and `Tag` and their stored properties stay English,
-  put back by `english-names.sed`. All other code uses Yiddish typealiases and Yiddish names. This is the
-  largest group of English names.
-- Other English names the wrappers lack: `modelContainer`, `autosaveEnabled`, `scenePhase`, `.active`,
-  `onDeleteCommand(perform:)`, `removeAllActions` and `search(text:)`.
-- The empty-search view is the system `ContentUnavailableView.search(text:)`, as the spec requires. Its wording
-  comes from macOS and is English on this machine, like the system menus. The delete `confirmationDialog` has a
-  Yiddish title and buttons but no `message:` text: the wrapper has no overload with `message:`.
-- Undo: SwiftData loses an undone deletion at the next save if the deletion was already saved. So deletions are
-  not saved immediately. Each save clears the undo stack, and the app saves when it stops being active. Autosave
-  is off, so the editor's Cancel (`rollback`) really discards changes.
-- The store file is `~/Library/Application Support/org.example.library.store`. `--in-memory` or
-  `LIBRARY_IN_MEMORY` keeps the store in memory. Dates show in Yiddish because `developmentLanguage: yi` is set
-  and the app sets `AppleLocale=yi` in its own defaults domain.
-- `.frame(minWidth:minHeight:)` on the root view kept the window from appearing, so the app uses
-  `.defaultSize(width: 1250, height: 700)` instead.
-- Checked by driving the app with `--in-memory`: filters, search, sort, detail, favourite, edit, delete with
-  confirmation and undo, plus and cancel, the summary sheet and the Delete key. Seeding happened only once
-  across two persistent launches.
+Target `library`, type `application`, products `״גיך־ו״י` and `״גיך־דאַטן`. Drafts `english/library/`,
+fixups `english/library/fixup.sh`.
 
-## viewer
+```sh
+cd library
+xcodegen generate
+xcodebuild build -project library.xcodeproj -scheme library -configuration Debug \
+    -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation
+```
 
-- The sample project is `sample-project/` in the working directory. It was converted with to-yiddish from
-  `drafts/viewer-sample/en` by `drafts/viewer-sample/make.sh`. `view/ListView.gikh` is 34 lines long and
-  contains a left-to-right isolated `#/SwiftUI/#` run.
-- The keyword resource `viewer/Resources/keywords.txt` has 118 keywords. It was collected from
-  `drafts/viewer-keywords/en/Keywords.swift` (every Swift keyword) after conversion, using
-  `drafts/viewer-keywords/collect.py`.
-- Exported type `org.example.viewer.gikh` (extension `gikh`, conforming to public.source-code and
-  public.plain-text), with the document type set to Viewer, in `project.yml` Info.plist properties.
-  `readableContentTypes` also accepts whatever type the system reports for `.gikh`: other apps on this
-  machine already claim the extension, and the DocumentGroup otherwise opened no window.
-- The toolbar buttons are icon-only, with Yiddish help text. In the mirrored split view, titled buttons fell
-  into the overflow menu.
-- English names (to-yiddish left them English or the wrappers lack them): `NSColor.textColor`,
-  `NSRange(location:length:)`, `NSEvent`, `mouseDown(with:)`, `filenameExtension`, `autoresizingMask = [.width]`
-  and `maxSize`.
-- Highlighter unit tests are in `drafts/viewer-tests/main.swift`, built with swiftc from the English draft; all
-  pass. Checked with screenshots: a sample document opens, all four sample files can be selected, three and four
-  panes work, focus moves on close, and an invalid file shows the error placeholder.
+Product: `library/DerivedData/Build/Products/Debug/library.app`
 
-## Decisions overall
+Decisions:
+- The whole SwiftData model stays English (INSTALL §7): `Book`, `Author`, `Tag` and their properties. The reading
+  status `Codable` enum is Yiddish (saving works with it, in memory and on disk).
+- Seed (Yiddish): 4 authors, 5 tags, 5 classic novels with 2–3 tags each; two are long; two are finished, rated 5
+  and favorite. `--in-memory` or `LIBRARY_IN_MEMORY` gives an in-memory store.
+- The store is named `gikh-library-books`, so it cannot clash with another app's `Library.store`.
+- `autosaveEnabled = false`, so Cancel's `rollback` really discards edits; every change is saved explicitly.
+  The context's undo manager is set from `@Environment(\.undoManager)` (Edit ▸ Undo restores a deleted book).
+- `developmentLanguage: yi`, so `formatted(date:time:)` gives Yiddish dates.
+- The wrappers lack `message:` on `confirmationDialog` (the undo hint is in the title), `role:` on buttons and
+  `ContentUnavailableView.search(text:)` (plain `.search` is used; its text is the system's).
+- English names left: the model types and properties (§7); `modelContainer`, `autosaveEnabled`, `onDeleteCommand`
+  (not wrapped; `onKeyPress` is not wrapped either).
+- Checked: launched with and without `--in-memory`; sidebar counts, search, add/edit/save, summary sheet,
+  delete + confirmation + undo, the Delete key, and persistence across a relaunch.
 
-- System-supplied UI text (the app menus, the system search placeholder, the system's file-read error
-  messages) is macOS's own and appears in English on this English-language Mac; the apps' own visible text is
-  all Yiddish.
-- English names were kept only where a wrapper does not provide the Yiddish name, or where something outside
-  the code reads the spelling (CLI option names, SwiftData schema names). Every one comes from a sed file under
-  `drafts/`, so the conversion can be reproduced.
+## 5. viewer
+
+Target `viewer`, type `application`, product name `גיך־קוקער` (module `viewer`), products `״גיך־ו״י` and
+`״אַפּ־כּלים`. Drafts `english/viewer/app/`, fixups `english/viewer/fixup.sh`.
+
+```sh
+cd viewer
+xcodegen generate
+xcodebuild build -project viewer.xcodeproj -scheme viewer -configuration Debug \
+    -destination platform=macOS -derivedDataPath DerivedData -skipPackagePluginValidation
+```
+
+Product: `viewer/DerivedData/Build/Products/Debug/גיך־קוקער.app`
+
+Sample project: `samples/viewer-project/` (root `ליסטע־אַפּ.gikh`; `model/` with two files, one of 36 lines with
+three indentation levels and a comment-only line; `view/` with a line holding an LTR-isolated run), converted from
+`english/viewer/sample/` by `english/viewer/make-sample.sh`. Launch:
+`open -n -a "$PWD/viewer/DerivedData/Build/Products/Debug/גיך־קוקער.app" "$PWD/samples/viewer-project/ליסטע־אַפּ.gikh"`.
+
+Decisions:
+- Keywords: `english/viewer/keywords/Keywords.swift` uses every Swift keyword; `english/viewer/make-keywords.sh`
+  converts it with `gikh to-yiddish` and collects the Yiddish forms into `viewer/Resources/keywords.txt`
+  (118 keywords), bundled as a resource. Words are compared as arrays of Unicode scalars.
+- The document type (role Viewer) and exported type `org.example.viewer.source` (conforming to source code and
+  plain text, extension `gikh`) are declared under `info:` in `project.yml`. Other apps on this Mac already claim
+  `.gikh`, so the readable types also include the system's type for the extension.
+- The document's text is decoded so that it re-encodes to the same bytes (BOM and invisible marks kept);
+  invalid UTF-8 is a read error.
+- Mirroring: the app sets `AppleTextDirection`/`NSForceRightToLeftWritingDirection` in its own defaults, which
+  mirrors the whole window (SwiftUI's layout direction alone hid the toolbar buttons).
+- English names left: AppKit/UTType API that the wrapper lacks — `NSTextView` `backgroundColor`,
+  `baseWritingDirection`, `alignment`, `string`, `autoresizingMask`/`.width`, `NSTextStorage.length`,
+  `NSColor.textColor`/`textBackgroundColor`, `NSRange(location:length:)`, `mouseDown(with:)`/`NSEvent`, and the
+  label of `UTType(filenameExtension:)`.
+- Checked: highlighter test program (`_probe/viewer-test/main.swift`, compiled from the English draft) passed;
+  in the app: right-to-left right-aligned text with invisible marks, folder tree (folders first), switching all
+  sample files, four panes (add disabled at four), closing/focus, Open Folder, the error placeholder.
+
+## Final verification
+
+On 2026-12-16 I regenerated and rebuilt all five projects with the commands above: every build printed
+`** BUILD SUCCEEDED **`. The only lines containing `error:` came from Xcode's CoreDevice plugin, not the build.
+No `.swift` files are in the program directories. I launched the four apps together (library with
+`--in-memory`, viewer with the sample document); all were still running after 8 seconds, and the viewer
+screenshot showed the mirrored, highlighted sample. Then I quit them.
+
+Known limits (from the toolchain, not the programs): system-supplied text (AppKit menus, the system
+search-empty placeholder, system error descriptions) is
+English because macOS has no Yiddish localization.

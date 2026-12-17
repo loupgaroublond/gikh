@@ -5,7 +5,7 @@ options:
     macOS: "27.0"
 packages:
   gikh:
-    url: file://~/gikh-acceptance-20261215-191922/release/gikh.git
+    url: file://~/gikh-acceptance-20261216-212338/release/gikh.git
     from: "0.1.0"
 settings:
   base:
@@ -27,14 +27,15 @@ targets:
     info:
       path: Info.plist
       properties:
+        CFBundleDisplayName: גיך־קוקער
         CFBundleDocumentTypes:
           - CFBundleTypeName: גיך־מקור־טעקע
             CFBundleTypeRole: Viewer
             LSHandlerRank: Owner
             LSItemContentTypes:
-              - org.example.viewer.gikh
+              - org.example.viewer.source
         UTExportedTypeDeclarations:
-          - UTTypeIdentifier: org.example.viewer.gikh
+          - UTTypeIdentifier: org.example.viewer.source
             UTTypeDescription: גיך־מקור־טעקע
             UTTypeConformsTo:
               - public.source-code
@@ -46,18 +47,13 @@ targets:
       base:
         EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
         PRODUCT_BUNDLE_IDENTIFIER: org.example.viewer
-        INFOPLIST_KEY_CFBundleDisplayName: גיך־קוקער
+        PRODUCT_NAME: גיך־קוקער
+        PRODUCT_MODULE_NAME: viewer
     dependencies:
       - package: gikh
         product: ״גיך־ו״י
       - package: gikh
         product: ״אַפּ־כּלים
-      - package: gikh
-        product: ״אײנהײטלעך־טיפּ־אידענטיפֿיקאַטאָרן
-      - package: gikh
-        product: ״יסוד
-      - package: gikh
-        product: ״באַאָבאַכטונג
     buildToolPlugins:
       - plugin: GikhPlugin
         package: gikh

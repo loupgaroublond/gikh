@@ -5,7 +5,7 @@ options:
     macOS: "27.0"
 packages:
   gikh:
-    url: file://~/gikh-acceptance-20261215-191922/release/gikh.git
+    url: file://~/gikh-acceptance-20261216-212338/release/gikh.git
     from: "0.1.0"
 settings:
   base:
@@ -19,7 +19,6 @@ targets:
   recipes:
     type: application
     platform: macOS
-    deploymentTarget: "27.0"
     sources:
       - path: Sources
         buildPhase: sources
@@ -27,7 +26,6 @@ targets:
       base:
         EXCLUDED_SOURCE_FILE_NAMES: "*.gikh"
         PRODUCT_BUNDLE_IDENTIFIER: org.example.recipes
-        INFOPLIST_KEY_CFBundleDisplayName: "רעצעפּטן"
     dependencies:
       - package: gikh
         product: ״גיך־ו״י
