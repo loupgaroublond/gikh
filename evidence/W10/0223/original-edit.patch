@@ -1,0 +1,167 @@
+diff -ruN mode-a-viewer-backup/Harness/main.swift b/.mode-a/viewer/Harness/main.swift
+--- mode-a-viewer-backup/Harness/main.swift	2026-12-15 23:01:26
++++ b/.mode-a/viewer/Harness/main.swift	2026-12-16 18:04:15
+@@ -40,7 +40,7 @@
+     ("״זאַך()", [("״זאַך", .typeName), ("(", .punctuation), (")", .punctuation)]),
+     ("/.נאָמען", [("/", .punctuation), (".", .punctuation), ("נאָמען", .name)]),
+     ("א \\ ב", [("א", .name), ("\\", .punctuation), ("ב", .name)]),
+-    ("#אויב #פֿאַרבאָרגן", [("#אויב", .keyword), ("#", .punctuation), ("פֿאַרבאָרגן", .name)]),
++    ("#אױב #פֿאַרבאָרגן", [("#אױב", .keyword), ("#", .punctuation), ("פֿאַרבאָרגן", .name)]),
+     ("#\"א\u{2F}(ב)\"#", [("#\"א\u{2F}(ב)\"#", .string)]),
+     ("12.5 0x1F 1e-3 א.0", [("12.5", .number), ("0x1F", .number), ("1e-3", .number), ("א", .name), (".", .punctuation), ("0", .number)]),
+     ("`קלאַס` $0 $נאָמען ״זיך", [("`קלאַס`", .name), ("$0", .name), ("$נאָמען", .name), ("״זיך", .keyword)]),
+diff -ruN mode-a-viewer-backup/Resources/Keywords.txt b/.mode-a/viewer/Resources/Keywords.txt
+--- mode-a-viewer-backup/Resources/Keywords.txt	2026-11-28 13:01:09
++++ b/.mode-a/viewer/Resources/Keywords.txt	2026-12-16 18:04:15
+@@ -1,33 +1,33 @@
+ #אַנדערש
+-#אַנדערשאויב
+-#אויב
++#אַנדערשאױב
++#אױב
+ #בילד־ליטעראַל
+ #טעקע־ליטעראַל
+ #מקור־אָרט
+ #נישטאָ
+ #סעלעקטאָר
+-#ענדאויב
++#ענדאױב
+ #פֿאַראַן
+ #קאָליר־ליטעראַל
+-#שליסל־וועג
++#שליסל־װעג
+ אַבי
+-אַוועקוואַרפֿן
+ אַלס
+ אַנדערש
+-אַסאָציִאַטיוויטעט
++אַסאָציִאַטיװיטעט
+ אַסינכראָן
+ אַקטיאָר
+-אַרײַנאַרויס
++אַרײַנאַרױס
++אַװעקװאַרפֿן
+ אָפּלײגן
+ אָפּעראַטאָר
+ אָפּציאָנעל
+ אָפּשאַפֿן
+ אָפֿן
+-אויב
+ אומאיזאָלירט
+ אומדירעקט
+ אומזיכער
+ אומענדערנדיק
++אומשיקנדיק
+ איבערחזרן
+ איבערשרײַבן
+ איז
+@@ -38,30 +38,25 @@
+ אינערלעך
+ אינפֿיקס
+ אמת
+-באַקוועם
++אױב
++באַקװעם
+ באַשטימונג
+ באַשטימען
+ באָרגנדיק
+ ברעכן
+ בשעת
+ גאָרנישט
+-געוויינטלעך
+-דורכפֿאַלן
++געװײנטלעך
++דורך־פֿאַלן
+ דינאַמיש
+-היטער
+-העכער־ווי
++היתר
++העכער־װי
+ הפֿקר
+-וואַרטן
+-וואַרפֿט
+-וואַרפֿן
+-וווּ
+-וועקסל
+-ווײַטערוואַרפֿט
+ זיך
+ זיכער
+ טאָן
+ טיפּנאָמען
+-טעקעפּריוואַט
++טעקעפּריװאַט
+ יעדער
+ כאַפּן
+ לאָז
+@@ -70,7 +65,7 @@
+ מיטטיפּ
+ ממשיכן
+ נאָכן־שטעלן
+-נידעריקער־ווי
++נידעריקער־װי
+ סופּער
+ סטאַטיש
+ סטרוקטור
+@@ -85,7 +80,7 @@
+ פּרובירן
+ פּריאָריטעט
+ פּריאָריטעטגרופּע
+-פּריוואַט
++פּריװאַט
+ פּרעפֿיקס
+ פֿאַל
+ פֿאַלש
+@@ -96,8 +91,8 @@
+ פֿאַרצערן
+ פֿאַרצערנדיק
+ פֿאַרשפּרײט
+-פֿויל
+ פֿונקציע
++פֿױל
+ צוריק
+ קאָפּירן
+ קלאַס
+@@ -105,9 +100,15 @@
+ קײנס
+ רעכטס
+ שאַפֿן
+-שוואַך
+ שטעלן
+ שיקנדיק
++שװאַך
++װאַרטן
++װאַרפֿט
++װאַרפֿן
++װוּ
++װעקסל
++װײַטערװאַרפֿט
+ ״אַבי
+ ״זיך
+ ״טיפּ
+diff -ruN mode-a-viewer-backup/Sources/PaneViews.swift b/.mode-a/viewer/Sources/PaneViews.swift
+--- mode-a-viewer-backup/Sources/PaneViews.swift	2026-11-30 09:08:43
++++ b/.mode-a/viewer/Sources/PaneViews.swift	2026-12-16 18:04:15
+@@ -15,7 +15,7 @@
+                     focusAction: { workspace.focus(pane.id) },
+                     closeAction: { workspace.closePane(pane.id) }
+                 )
+-                .frame(minWidth: 260, maxWidth: .infinity, maxHeight: .infinity)
++                .frame(minWidth: 120, maxWidth: .infinity, maxHeight: .infinity)
+             }
+         }
+     }
+diff -ruN mode-a-viewer-backup/Sources/SourceTextView.swift b/.mode-a/viewer/Sources/SourceTextView.swift
+--- mode-a-viewer-backup/Sources/SourceTextView.swift	2026-11-28 18:15:10
++++ b/.mode-a/viewer/Sources/SourceTextView.swift	2026-12-16 18:04:15
+@@ -54,9 +54,9 @@
+         case .keyword: .systemPink
+         case .typeName: .systemPurple
+         case .name: .systemTeal
+-        case .string: .systemRed
++        case .string: .systemOrange
+         case .comment: .systemGreen
+-        case .number: .systemOrange
++        case .number: .systemRed
+         case .punctuation: .secondaryLabelColor
+         case .marker: .clear
+         }
