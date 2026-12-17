@@ -226,7 +226,7 @@ At one agent lane at a time this is days, not hours.
 
 | Lane | Task | Workspace | Started |
 |---|---|---|---|
-| t0183 (opus) | implementer of the twin (task 0183; five locked suites, 63 red by design), which also brings the whole test run W00.7 back | `.worktrees/t0183b` | 2026-12-16 |
+| rev-0183 (opus) | the one review of the twin (task 0183, D-0188), its change to the SwiftData rule for names already ASCII, and the count-gap table | `.worktrees/t0183b` | 2026-12-16 |
 | (orchestrator) | waits for the screen: W09b.8, W09c.8, W09c.9, W09e.8, W10.2, W10.4, W10.5 again on the tree with task 0227 merged (D-0182 item 5) | main checkout | 2026-12-16 |
 | (orchestrator) | the eight W09 screen checks, one after another, by a runner that waits for an unlocked screen (15 minutes at most per check) | main checkout | 2026-12-16 |
 | (held) | **One lane at a time since 2026-12-16T18:00Z, on the user's word (a second only for a task that needs it; the weekly token allotment).** Next in line, not started: the implementer of task 0183 (tests locked: 73, 63 red) | `.worktrees/t0183b` | |
