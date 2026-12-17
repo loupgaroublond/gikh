@@ -25,8 +25,18 @@ sRGB as AppKit resolves them (macOS 27.0.1; the probe's method), CIE76 ΔE as `w
 | number (not measured by the check) | systemOrange | **systemRed** |
 | type name, name, comment | systemPurple, systemTeal, systemGreen | unchanged |
 
-Keyword vs string: light 15.4 → see §3 (computed before the edit: the worst pair over all nine measured pairs, both
-appearances, is ΔE 55.4 with string = systemOrange). Why a swap and not one value: the one-value change (string →
+Distances (CIE76 ΔE, `w10_pixels.py`'s formula on the values above; W10.3's own step printed "every required pair of
+class colours is at least ΔE 20 apart, in both appearances"):
+
+| Pair | dark before → after | light before → after |
+|---|---|---|
+| keyword / string | 16.5 → **57.5** | 15.4 → **55.4** |
+| name / string | 125.3 → 111.1 | 126.5 → 111.8 |
+| string / comment | 136.2 → 101.0 | 134.4 → 100.6 |
+| type name / string | 104.1 → 136.3 | 103.5 → 132.6 |
+| the five pairs without string | unchanged (least: name/comment 72.5 dark, 66.9 light) | |
+
+Worst pair after the edit: 55.4 (≥ 25 asked). Why a swap and not one value: the one-value change (string →
 orange) passes too, but gives strings and numbers the same colour; the swap keeps every class its own colour with
 symbols already selected and worded (`.סיסטעם־אָראַנזש`, `.סיסטעם־רױט`), so no selection, library regeneration or
 new word is needed (every unselected candidate, `systemBrown` … `systemCyan`, would need all three).
@@ -67,4 +77,48 @@ English "Hide Sidebar".
 
 ## 4. Checks
 
-(filled in below as they run)
+Each run alone, `NO_COLOR=1 GIKH_MODE_A_DIR=<main>/.mode-a scripts/check.sh --only <ID>`, with the proposed
+re-pin applied in the working copy (restored before the last commit). Every run's LOCK, LOCK-PINNED and LOCK-AFTER
+lines FAIL, as expected: "locked file changed without a manifest update: Tests/Fixtures/W08/apps/viewer/sources.sha256"
+(4 problems; the uncommitted re-pin plus the orchestrator's known history problem). The checks' own lines:
+
+| Check | Line |
+|---|---|
+| W09e.3 | PASS gikh to-english of Examples/viewer reproduces the Mode A originals byte for byte (mode-a.sha256), and to-yiddish plus fmt of that gives the committed .gikh files back |
+| W08.1 | PASS gikh scan on the Mode A source of each of the five example apps prints the pinned table, yaml and diff goldens byte for byte, and the yaml loads as a selection (with the re-pin) |
+| W09e.7 | PASS xcodebuild with warnings as errors builds the Yiddish .app from Examples/viewer's .gikh files, and the generated Mode C is gikh to-hybrid's |
+| W09e.10 | PASS every English fallback in Examples/viewer's Mode C is reported by class and task, none is hidden, none is untranslated, and PROGRESS.md records the counts |
+| W09e.11 | PASS every reference in Examples/viewer's Mode C reaches the declaration that the same line of Mode A reaches … except the lines its reviewed known-differences list names exactly |
+| W09e.12 | PASS every protocol requirement of Examples/viewer is witnessed in Mode C by the declaration that witnesses it in Mode A |
+| W10.3 (no screen) | every non-screen step passes: classification `ALL PASS: 31 cases`, its negative control, **the Yiddish harness `ALL PASS (14 cases, 4 sample files)`**, the probe's colour section (all PASS, 105 tokens), **"every required pair of class colours is at least ΔE 20 apart, in both appearances"**, "the built app bundles Keywords.txt"; then NOT RUN for the screen step (no GIKH_GUI_LOCK) |
+| W10.4 (no screen) | 20 PASS lines, no FAIL; then NOT RUN for the screen step |
+| W10.5 (no screen) | 16 PASS lines, no FAIL; then NOT RUN for the screen step |
+
+PROGRESS.md's fallbacks row: unchanged (W09e.10 passes against it).
+
+## 5. What remains for the screen
+
+The screen was locked at every look (`ioreg … CGSSessionScreenIsLocked` printed 1), so no window was launched and
+no screenshot taken. With the screen unlocked, the lock change applied, the GUI lock free and no W09/W10 check
+running, one at a time:
+
+```
+NO_COLOR=1 GIKH_GUI_LOCK=<lock> GIKH_MODE_A_DIR=/Users/yankee/Documents/Projects/gikh/.mode-a scripts/check.sh --only W09e.8
+… --only W09e.9     (row 5 now adds four panes: the test of task 0233's fix)
+… --only W10.3      (pixel step, 03-highlighting.png)
+… --only W10.4
+… --only W10.5
+… --only W10.2
+GIKH_REBUILD=1 … --only W09e.2   (renews W09e.2's evidence: build logs and mode-a-main.png of the edited original)
+```
+
+W09e.2's evidence other than `mode-a-sources.sha256` (build logs, `mode-a-main.png`, `mode-a/*`) still shows the
+original before this edit; it is renewed by that run (docs/w10-test-plan.md §3.1). The original as edited was built
+from source only as the English harness (`swiftc`), and as part of W09e.7's Yiddish build via the converted files;
+the English `.app` was not built.
+
+## 6. What changed (`jj diff --stat` over the task's commits)
+
+Only `Examples/viewer/` (Harness/main.gikh, Sources/PaneViews.gikh, Sources/SourceTextView.gikh, mode-a.sha256,
+SCREENS.md, screens.tsv), `evidence/` (W09/viewer/mode-a-sources.sha256, W10/0223*, this report). Nothing under
+`Sources/`, `lexicon/`, `bibliotek/`, `Tests/`, `scripts/` or another app; the locked re-pin only as the proposal.
