@@ -1,3 +1,29 @@
+diff --git a/Tests/Fixtures/W08/apps/swiftdata/scan.table.txt b/Tests/Fixtures/W08/apps/swiftdata/scan.table.txt
+index ba66227c53..7d8f857414 100644
+--- a/Tests/Fixtures/W08/apps/swiftdata/scan.table.txt
++++ b/Tests/Fixtures/W08/apps/swiftdata/scan.table.txt
+@@ -215,7 +215,7 @@ covered       SwiftUI.View                              searchable(text:placemen
+ covered       SwiftUI.View                              searchable(text:placement:prompt:)                                                                                                                 func       1   wrapped
+ covered       SwiftUI.View                              sheet(isPresented:onDismiss:content:)                                                                                                              func       2   wrapped
+ covered       SwiftUI.View                              sheet(item:onDismiss:content:)                                                                                                                     func       1   wrapped
+-covered       SwiftUI.View                              tag(_:includeOptional:)                                                                                                                            func       5   wrapped
++covered       SwiftUI.View                              tag(_:includeOptional:)                                                                                                                            func       6   wrapped
+ covered       SwiftUI.View                              task(name:priority:file:line:_:)                                                                                                                   func       1   wrapped
+ covered       SwiftUI.View                              toolbar(content:)                                                                                                                                  func       3   wrapped
+ covered       SwiftUI.Visibility                        visible                                                                                                                                            case       1   wrapped; fallback: enum-case-pattern
+diff --git a/Tests/Fixtures/W08/apps/swiftdata/scan.yaml b/Tests/Fixtures/W08/apps/swiftdata/scan.yaml
+index f0a6140a18..e5fee1455b 100644
+--- a/Tests/Fixtures/W08/apps/swiftdata/scan.yaml
++++ b/Tests/Fixtures/W08/apps/swiftdata/scan.yaml
+@@ -213,7 +213,7 @@ symbols:
+   - {namespace: SwiftUI.View, english: "searchable(text:placement:prompt:)"}  # covered: func, uses: 1; wrapped
+   - {namespace: SwiftUI.View, english: "sheet(isPresented:onDismiss:content:)"}  # covered: func, uses: 2; wrapped
+   - {namespace: SwiftUI.View, english: "sheet(item:onDismiss:content:)"}  # covered: func, uses: 1; wrapped
+-  - {namespace: SwiftUI.View, english: "tag(_:includeOptional:)"}  # covered: func, uses: 5; wrapped
++  - {namespace: SwiftUI.View, english: "tag(_:includeOptional:)"}  # covered: func, uses: 6; wrapped
+   - {namespace: SwiftUI.View, english: "task(name:priority:file:line:_:)"}  # covered: func, uses: 1; wrapped
+   - {namespace: SwiftUI.View, english: "toolbar(content:)"}  # covered: func, uses: 3; wrapped
+   - {namespace: SwiftUI.Visibility, english: "visible"}  # covered: case, uses: 1; wrapped; fallback: enum-case-pattern
 diff --git a/Tests/Fixtures/W08/apps/swiftdata/sources.sha256 b/Tests/Fixtures/W08/apps/swiftdata/sources.sha256
 index f8a2a0793d..8196a08a7e 100644
 --- a/Tests/Fixtures/W08/apps/swiftdata/sources.sha256
