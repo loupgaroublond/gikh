@@ -193,13 +193,13 @@ Occurrences/distinct English names in each app's Mode C, by class, as check W09x
 differs from what it computes.
 
 <!-- W09-fallbacks:begin -->
-| App | requirement | override | enum-case-pattern | variadic | untranslated | unsupported | macro | macro-argument | selector | implicit-name | builtin-label | tuple-label | attribute | key-path |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| cli | 14/3 | 0/0 | 0/0 | 16/2 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 2/2 |
-| swiftui | 24/6 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 2/1 | 1/1 | 1/1 | 1/1 |
-| charts | 18/3 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 5/1 | 0/0 | 0/0 | 0/0 |
-| swiftdata | 10/2 | 0/0 | 0/0 | 3/3 | 0/0 | 0/0 | 10/6 | 15/7 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 8/3 |
-| viewer | 17/9 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 3/2 |
+| App | requirement | override | enum-case-pattern | variadic | untranslated | unsupported | macro | macro-argument | selector | implicit-name | builtin-label | tuple-label | attribute | key-path | model-name |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| cli | 14/3 | 0/0 | 0/0 | 16/2 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 2/2 | 0/0 |
+| swiftui | 24/6 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 2/1 | 1/1 | 1/1 | 1/1 | 0/0 |
+| charts | 18/3 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 5/1 | 0/0 | 0/0 | 0/0 | 0/0 |
+| swiftdata | 10/2 | 0/0 | 0/0 | 3/3 | 0/0 | 0/0 | 10/6 | 15/7 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 8/3 | 140/16 |
+| viewer | 17/9 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 1/1 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 0/0 | 3/2 | 0/0 |
 <!-- W09-fallbacks:end -->
 
 ## How far there is to go
