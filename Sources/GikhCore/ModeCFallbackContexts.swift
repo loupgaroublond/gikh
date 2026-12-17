@@ -298,7 +298,7 @@ enum FallbackContextRules {
             return .visitChildren
         }
 
-        /// Task 0183 (prototype): the English-labelled twin. For every initializer declared directly
+        /// Task 0183 (D-0139, docs/b-to-c.md §4.7): the English-labelled twin. For every initializer declared directly
         /// in an extension, of anything, any of whose labels is a Yiddish label of any variadic
         /// initializer entry, the writer adds a twin after the declaration's closing brace.
         private func twins(_ node: ExtensionDeclSyntax) {
@@ -697,8 +697,8 @@ enum FallbackContextRules {
         /// name stays, so the call reaches the type's original initializers, the variadic one
         /// included, as its English twin does. The first entry in order wins. True when applied.
         /// The callee may also be `״מ.״ט`, `״ט.init`, or `Self`, `Self.init` and `self.init` in an
-        /// extension of the type (task 0163): an initializer the program declares there carries
-        /// the English labels too (`ownVariadicInitializers`).
+        /// extension of the type (task 0163), `״ט.self.init` and `(״ט)` (task 0183): an
+        /// initializer the program declares in an extension is reached through its twin.
         private func variadicInitializer(_ node: FunctionCallExprSyntax) -> Bool {
             guard let target = initializerOfLibraryType(node.calledExpression), target.names == nil,
                 let labelRewrites = variadicInitializerLabels(target.namespace, node.arguments.compactMap { $0.label })

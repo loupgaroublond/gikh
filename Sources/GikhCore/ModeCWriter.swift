@@ -505,7 +505,7 @@ struct ModeCPlan {
     var keyPathWrappers: [Int: (reason: String, english: [String])] = [:]
 
     /// Token index of an initializer's closing brace → the English-labelled twin written after it
-    /// (task 0183, prototype).
+    /// (task 0183, D-0139).
     var twins: [Int: Twin] = [:]
 
     struct Twin {

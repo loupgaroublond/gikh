@@ -441,31 +441,51 @@ it. Code: `Sources/GikhCore/ModeCFallbackContexts.swift`.
   directly in an extension of the type (not in a type nested in it), `Self(l1: …)`,
   `Self.init(l1: …)` and `self.init(l1: …)`. Not covered: a specialized `״ט<A>(…)`, a metatype value
   (`type(of: x).init(…)`), a call through an own typealias of the type (task 0167).
-- **The program's own initializer on the type** (task 0163, D-0126). An initializer the program
-  declares in `extension ״ט { … }` or `extension ״מ.״ט { … }` (also inside `#if`; not `required`),
-  that writes at least one label and all of whose labels are Yiddish labels of one variadic entry
-  of the type's initializer, gets the same English labels: the label is replaced when the
-  parameter has a second name (`init(for א: Int)`), and inserted before the name when it has one
-  (`init(פאר: Int)` → `init(for פאר: Int)`; the word stays the internal name, as for `override`,
-  D-0085). Class `variadic` in the source map and the fallback report; C→B gives the Mode B text
-  back. Why: the calls carry English labels, so an own initializer left Yiddish would no longer be
-  named by them and the call would silently reach the framework's. With the same labels on both
-  sides the compiler ranks the own initializer against the originals exactly as in the English
-  (an initializer in a protocol extension, or one with a further defaulted parameter, still loses
-  to the framework's exact one). Leaving the call Yiddish instead is wrong for those two cases
-  (D-0126). The rule looks only at the file of the declaration: it needs no target facts and is
-  the same with `--no-target-facts`. An own initializer with a label the entry lacks stays
-  Yiddish, and so does a call with that label.
+- **Two more call forms** (task 0183, D-0139 point 2): `״ט.self.init(l1: …)` and `(״ט)(l1: …)`,
+  on the same condition. Both are recursive: `((״ט))(…)`, `(״מ.״ט).self.init(…)`, `(״ט).init(…)`
+  and the reference `״ט.self.init(l1:l2:)` are recognised too. A tuple of several elements or with
+  a labelled element, a member other than `self` after the type, and a metatype value do not name
+  the type and are left alone.
+- **The program's own initializer: the English-labelled twin** (task 0183, D-0139; replaces the
+  label rewriting of D-0126/D-0131 and the refusals of D-0133/D-0137). For every initializer with
+  a body declared directly in an extension (of anything; inside `#if` too; not in a type nested in
+  the extension, not in a type's own body, not a protocol requirement) any of whose first names is
+  a Yiddish label of any variadic initializer entry (one table Yiddish → English over all entries;
+  the first entry wins) and differs from its English, Mode C keeps the declaration as written and
+  writes after its closing brace, on the same line, `; ` and a twin:
+  - the declaration's own Mode C tokens from its first token (attributes and modifiers) to the body,
+    each line end and comment replaced by one space, every entry label in English (a single name
+    `פֿאַר: T` becomes `for פֿאַר: T`, the word staying the internal name; other labels unchanged);
+  - the body `{ [try] [await] self.init(<the Yiddish labels>: <the names>) }`: `try` when the
+    declaration `throws` or `rethrows`, `await` when it is `async`; an `inout` parameter is passed as
+    `&x`, an `@autoclosure` one as `x()` (with `try`/`await` as its type has them), a pack as
+    `repeat each x`; `_ x` is passed without a label; a parameter without an internal name (`_`,
+    `l _`) is named `gikh_p<index>` in the twin.
+  No line is added, so `#sourceLocation` and the map's lines stay right. The twin is one inserted
+  map entry (kind `fallback`, empty `gikhText`) and one fallback report row (class `variadic`, task
+  0095, at the position after the `}`, `english` the whole twin, `yiddish` empty). C→B removes the
+  twin with its `; `. A call rule B writes with English labels reaches the twin and through it the
+  program's initializer, ranked against the framework's exactly as in the English; a call rule B
+  does not recognise keeps its Yiddish labels and reaches the declaration as written. The rule
+  reads no target facts; nothing is refused.
+- **An own initializer with a variadic parameter** cannot be forwarded by Swift: in the twin's place
+  Mode C writes `#error("gikh: this initializer has a variadic parameter and an argument label of a
+  variadic initializer of the library; …")`, which names the remedy (another label, or a static
+  factory). The compiler stops at the declaration's line.
 - **An implicit `.init(l1: …)`** (no type written; also the reference `.init(l1:)`) cannot be
-  attributed to a type from syntax. It is left alone, and reaches the wrappers and the program's
-  own initializers as written (task 0183, D-0139; the refusal of D-0131 is gone). PROTOTYPE TEXT:
-  the implementer of task 0183 rewrites this section for the twin.
-- **Limits, each a silent difference** (task 0167): the extension written on an own typealias of
-  the library type (`typealias Setup = ״ט; extension Setup { init… }`), called through the type's
-  name; an initializer with those labels declared on the type by another module the target
-  imports; and an implicit `.init(l1: …)` in a file other than the one declaring the own
-  initializer when the conversion has no target facts (`--no-target-facts`, a single file): the
-  call reaches the framework's where the English reaches the program's.
+  attributed to a type from syntax. It is left alone and reaches the wrappers and the program's own
+  initializers as written. No `gikh_` label is written for it.
+- **Documented limits of the twin** (D-0139; the corner ends here): (1) a call form rule B does not
+  recognise (an implicit `.init`, a metatype value such as `type(of: x).init(…)`) where the English
+  picks the framework's variadic initializer over a lower-ranked own initializer with the same
+  labels: Mode C reaches the program's initializer (probes h01, x16, x18, x21); (2) an initializer
+  with those labels declared by an English module the target imports (m5): rule B's English call
+  reaches the framework's where the English reaches the module's. Each is pinned by a `limit_` test
+  of `T0183_4_Limits`.
+- **The limits of task 0167 under the twin**: an extension written on an own typealias of the
+  library type is twinned like any extension, so its calls through the type's name are right; an
+  implicit `.init(l1: …)` in another file, with or without target facts, reaches the program's
+  initializer as written. What remains is limit (2) above (another module's declaration).
 - A call `N(…)` matches entries whose namespace is a module (no `.`); `M.N(…)` with M a manifest
   module's Yiddish name matches that module's entries; any other `x.N(…)` matches entries whose
   namespace is a type. N must equal the entry's Yiddish base name and every argument label of the
