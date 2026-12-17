@@ -228,9 +228,11 @@ These are limits of this release, not mistakes in your code.
     English options, give the name explicitly with `name: .customLong("count")` and
     `.customShort("c")`, and keep those two calls in English too: `to-yiddish` translates them as
     well.
-  - The type and property names of a SwiftData `@Model` class. Translated, the program builds and
-    then crashes when it saves (`NSInvalidArgumentException … attempt to insert nil`). Keep the
-    whole model in English.
+- **A SwiftData `@Model` class may have Yiddish names.** The build gives the class and each
+  persisted property an ASCII name for the store and keeps the Yiddish name in your code. Give
+  every persisted `var` a type annotation (the build stops with a message otherwise), and write
+  `#Index` and `#Unique` in English. A store written by a build with other names is not read
+  back completely.
 - **The wrapper modules cover part of Apple's frameworks** (what Gikh's own example programs use).
   Your first ordinary program will likely use something they lack; the build error names the
   Yiddish name `to-yiddish` gave it. Write that name in English (§6).
