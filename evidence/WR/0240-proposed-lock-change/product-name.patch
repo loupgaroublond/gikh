@@ -1,0 +1,91 @@
+diff --git a/scripts/release/acceptance.sh b/scripts/release/acceptance.sh
+index 2408963d..bdbb6f16 100755
+--- a/scripts/release/acceptance.sh
++++ b/scripts/release/acceptance.sh
+@@ -10,7 +10,8 @@
+ # release). Starts `claude` in the detached tmux session gikh-acceptance with a fixed prompt and a
+ # fixed session id, logs the pane to <run-dir>/tmux.log, and writes <run-dir>/run.env.
+ # The session installs gikh with brew from the tap gikh-local/gikh: that is the run's own install,
+-# and collect-acceptance.sh --cleanup removes it afterwards.
++# and collect-acceptance.sh --cleanup removes it afterwards. Collect and run WR.6 BEFORE --cleanup:
++# WR.6 reads the live Homebrew install.
+ #   GIKH_ACCEPTANCE_CLAUDE_FLAGS   flags for claude (default: --safe-mode --permission-mode auto)
+ #   GIKH_ACCEPTANCE_MODEL          --model for the session (default: claude's default)
+ set -euo pipefail
+@@ -60,5 +61,5 @@ It has finished when $RUN/work/STATUS exists (first line DONE or BLOCKED: ...),
+ shows [claude exited]. Then:
+   scripts/release/collect-acceptance.sh $RUN            copy the evidence into evidence/WR/acceptance/
+   scripts/release/check.sh WR.6                         check it
+-  scripts/release/collect-acceptance.sh $RUN --cleanup  then: kill the tmux session, brew uninstall gikh, untap
++  scripts/release/collect-acceptance.sh $RUN --cleanup  only AFTER WR.6 (it reads the live install): kill the tmux session, brew uninstall gikh, untap
+ MSG
+diff --git a/scripts/release/checks/WR.6.sh b/scripts/release/checks/WR.6.sh
+index 572b29b2..0cd70a66 100644
+--- a/scripts/release/checks/WR.6.sh
++++ b/scripts/release/checks/WR.6.sh
+@@ -58,16 +58,23 @@ for p in PROGRAMS:
+ # The rebuild ties the products to these sources.
+ rows = [l.split("\t") for l in (read("rebuild.tsv") or "").strip().split("\n")[1:] if l]
+ seen = {r[0]: r for r in rows if len(r) == 6}
++built = {r[0]: r[2] for r in (l.split("\t") for l in (read("products.tsv") or "").strip().split("\n")[1:] if l) if len(r) == 4}
+ for p in PROGRAMS:
+     r = seen.get(p)
+     if not r:
+         problems.append("%s: not in rebuild.tsv" % p); continue
+     _, result, product, secs, plugin, sha = r
+-    want = "executable:cli" if p == "cli" else "app:%s.app" % p
+     if result != "succeeded":
+         problems.append("%s: the clean rebuild did not succeed (%s)" % (p, result))
+-    if product != want:
+-        problems.append("%s: the rebuild's product is %s, not %s" % (p, product, want))
++    if p == "cli":
++        if product != "executable:cli":
++            problems.append("%s: the rebuild's product is %s, not executable:cli" % (p, product))
++    else:
++        mine = os.path.basename(built.get(p, ""))
++        if not (product.startswith("app:") and product.endswith(".app") and len(product) > len("app:.app")):
++            problems.append("%s: the rebuild's product is %s, not app:<name>.app" % (p, product))
++        elif product != "app:" + mine:
++            problems.append("%s: the rebuild's product is %s, not the session's own product %s" % (p, product, mine or "(none in products.tsv)"))
+     if not plugin.isdigit() or int(plugin) < gikh_count.get(p, 1):
+         problems.append("%s: the rebuild has %s plugin outputs for %d .gikh files" % (p, plugin, gikh_count.get(p, 0)))
+     if p in shas and sha != shas[p]:
+diff --git a/scripts/release/collect-acceptance.sh b/scripts/release/collect-acceptance.sh
+index 95b04f8a..5a327f56 100755
+--- a/scripts/release/collect-acceptance.sh
++++ b/scripts/release/collect-acceptance.sh
+@@ -5,6 +5,7 @@
+ #   scripts/release/collect-acceptance.sh <run-dir>              collect (replaces evidence/WR/acceptance/)
+ #   scripts/release/collect-acceptance.sh <run-dir> --cleanup    afterwards: kill the tmux session,
+ #                                                                brew uninstall gikh, brew untap
++# Collect and run scripts/release/check.sh WR.6 BEFORE --cleanup: WR.6 reads the live Homebrew install.
+ #
+ # Nothing raw is copied: no session transcript, no tmux pane log (they hold the account name, the
+ # user's email address, session ids and temporary paths). Writes, into a staging directory:
+@@ -222,6 +223,17 @@ tree_sha() { python3 -I -c 'import hashlib, os, sys
+ r = sys.argv[1]
+ fs = sorted(os.path.relpath(os.path.join(a, b), r) for a, _, bs in os.walk(r) for b in bs if b != ".DS_Store")
+ print(hashlib.sha256("".join("%s\t%s\n" % (f, hashlib.sha256(open(os.path.join(r, f), "rb").read()).hexdigest()) for f in fs).encode()).hexdigest())' "$1"; }
++# A GUI program's product: the one *.app directly in the products directory $1 that has an
++# executable regular file in Contents/MacOS, whatever its name; prints its name, else fails.
++gui_product() {
++    local a n=0 name=
++    for a in "$1"/*.app; do
++        [ -d "$a" ] || continue
++        [ -n "$(find "$a/Contents/MacOS" -maxdepth 1 -type f -perm -u+x 2> /dev/null)" ] || continue
++        n=$((n + 1)); name="${a##*/}"
++    done
++    [ "$n" -eq 1 ] && printf '%s' "$name"
++}
+ printf 'program\tresult\tproduct\tseconds\tplugin_outputs\tsources_sha256\n' > "$STAGE/rebuild.tsv"
+ for p in cli recipes charts library viewer; do
+     src="$STAGE/projects/$p"
+@@ -239,7 +251,7 @@ for p in cli recipes charts library viewer; do
+         && grep -q '\*\* BUILD SUCCEEDED \*\*' "$SCRATCH/build-$p.log"; then
+         D="$B/DerivedData/Build/Products/Debug"
+         if [ "$p" = cli ] && [ -x "$D/cli" ] && [ -f "$D/cli" ]; then product=executable:cli; result=succeeded
+-        elif [ "$p" != cli ] && [ -x "$D/$p.app/Contents/MacOS/$p" ]; then product="app:$p.app"; result=succeeded
++        elif [ "$p" != cli ] && app="$(gui_product "$D")"; then product="app:$app"; result=succeeded
+         else result=no-product; fi
+         plugin="$(find "$B/DerivedData" -path '*GikhPlugin*' -name '*.swift' 2> /dev/null | wc -l | tr -d ' ')"
+     else
