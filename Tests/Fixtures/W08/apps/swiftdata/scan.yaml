@@ -213,7 +213,7 @@ symbols:
   - {namespace: SwiftUI.View, english: "searchable(text:placement:prompt:)"}  # covered: func, uses: 1; wrapped
   - {namespace: SwiftUI.View, english: "sheet(isPresented:onDismiss:content:)"}  # covered: func, uses: 2; wrapped
   - {namespace: SwiftUI.View, english: "sheet(item:onDismiss:content:)"}  # covered: func, uses: 1; wrapped
-  - {namespace: SwiftUI.View, english: "tag(_:includeOptional:)"}  # covered: func, uses: 5; wrapped
+  - {namespace: SwiftUI.View, english: "tag(_:includeOptional:)"}  # covered: func, uses: 6; wrapped
   - {namespace: SwiftUI.View, english: "task(name:priority:file:line:_:)"}  # covered: func, uses: 1; wrapped
   - {namespace: SwiftUI.View, english: "toolbar(content:)"}  # covered: func, uses: 3; wrapped
   - {namespace: SwiftUI.Visibility, english: "visible"}  # covered: case, uses: 1; wrapped; fallback: enum-case-pattern
