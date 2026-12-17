@@ -98,4 +98,21 @@ See `evidence/W09/0183-count-gap.md`.
 
 ## 7. Commits
 
-RESULTS-COMMITS
+In order, on `attempt-003` (`knmklkmt`), each with explicit paths; the `Tests/` commit touches nothing else:
+
+1. `pslsztnl` the twin (Sources: `CToB`, `ModeCFallbackContexts`, `ModeCWriter`, `ModeCModels`; `docs/b-to-c.md`)
+2. `vnwznpxv` `docs/b-to-c.md` §4.7 and two source comments
+3. `kxxrvupl` `Tests/GikhCoreTests/T0183_6_ImplementationChoices.swift` (unlocked)
+4. `qvunvzws` `scripts/test-counts/T0183-impl` (unlocked)
+5. `ovxxkurx` `DECISIONS.md` D-0188
+6. `onnzxtyq` this report and `evidence/W09/0183-count-gap.md`
+7. this report's commit list
+
+## 8. What remains
+
+- Locking `T0183_6_ImplementationChoices.swift` and `scripts/test-counts/T0183-impl` (orchestrator), and an
+  independent review of the twin (task 0183's note asks for one).
+- The eight count files of `0183-count-gap.md` (a reviewed lock change).
+- Task 0137 stays open (not covered, section 5); tasks 0163 and 0166 can close with this one.
+- Not done: `.10`/`.11`/`.12` of the apps (no Mode C changed); the mutation run of the prototype was not repeated
+  on the implementation.
