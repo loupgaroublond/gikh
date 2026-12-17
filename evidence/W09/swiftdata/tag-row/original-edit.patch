@@ -1,0 +1,11 @@
+--- mode-a-swiftdata-backup/Sources/ContentView.swift	2026-12-16 20:29:22
++++ b/Sources/ContentView.swift	2026-12-16 20:29:37
+@@ -21,7 +21,7 @@
+                 }
+                 Section("עטיקעטן") {
+                     ForEach(tags) { tag in
+-                        row(for: .taggedWith(tag.name)).badge(tag.books.count)
++                        row(for: .taggedWith(tag.name)).badge(tag.books.count).tag(LibraryFilter.taggedWith(tag.name))
+                     }
+                 }
+             }
